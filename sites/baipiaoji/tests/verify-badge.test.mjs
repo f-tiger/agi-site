@@ -176,6 +176,7 @@ test('POST /api/verify-badge blocks SSRF & unsafe redirects, verifies SVG recipr
     fetchImpl: async () =>
       new Response(`<html><body>${hugePadding}<a href="https://baipiaoji.com">Late link</a></body></html>`, {
         status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' },
       }),
   });
   const cappedJson = await cappedRes.json();
@@ -201,10 +202,16 @@ test('POST /api/verify-badge blocks SSRF & unsafe redirects, verifies SVG recipr
       HITS: d1,
       __VERIFY_BADGE_FETCH: async (fetchedUrl) => {
         if (fetchedUrl === 'https://acme-agent.ai/app') {
-          return new Response('<html><body><main>App Login</main></body></html>', { status: 200 });
+          return new Response('<html><body><main>App Login</main></body></html>', {
+            status: 200,
+            headers: { 'Content-Type': 'text/html; charset=utf-8' },
+          });
         }
         assert.equal(fetchedUrl, 'https://acme-agent.ai/');
-        return new Response(badgeHtml, { status: 200 });
+        return new Response(badgeHtml, {
+          status: 200,
+          headers: { 'Content-Type': 'text/html; charset=utf-8' },
+        });
       },
     },
   });
@@ -305,3 +312,120 @@ test('Self-hosted SVG badge, Dual Fast-Track Gate invariants (RATCHET-005/013/01
     assert.ok(noindexedVsCount >= 100, `Expected >=100 combinatoric tail /vs/ pages on CRAWL_BUDGET_NOINDEX diet, got ${noindexedVsCount}`);
   }
 });
+
+test('P2-R3/R4-01 & P2-R3/R4-02: linear-time O(N) scanner (<500ms on 512 KiB ReDoS/stack-DoS payloads) & HTML5 cloaking/container/entity hardening', () => {
+  // Warm up V8 JIT once before timing linear-time budgets to eliminate cold-start CI flakes (R4-P2-2)
+  inspectReciprocalBadgeHtml('<a href="https://baipiaoji.com">w</a>');
+
+  // P2-R3-01 & P2-R4-01: 512 KiB adversarial unclosed-quote, unclosed-anchor, and mismatched-close-tag stack-DoS inputs must each finish in < 500 ms
+  const redosCases = [
+    ['unclosed_<a_"', '<a "'.repeat(Math.floor(MAX_VERIFY_HTML_BYTES / 4)), 500_000],
+    ['unclosed_<meta_"', '<meta "'.repeat(Math.floor(MAX_VERIFY_HTML_BYTES / 7)), 500_000],
+    ['unclosed_<script_"', '<script "'.repeat(Math.floor(MAX_VERIFY_HTML_BYTES / 9)), 500_000],
+    ['unclosed_<a_href>', '<a href="x">'.repeat(Math.floor(MAX_VERIFY_HTML_BYTES / 12)), 500_000],
+    ['unclosed_<template>', '<template>'.repeat(Math.floor(MAX_VERIFY_HTML_BYTES / 10)), 500_000],
+    [
+      'stack_dos_5k_19k',
+      '<a href="https://baipiaoji.com">' + '<b hidden>'.repeat(5000) + '</i>'.repeat(19000) + 'BPJ</a>',
+      120_000,
+    ],
+    [
+      'stack_dos_492kib_20k_76k',
+      '<a href="https://baipiaoji.com">' + '<b hidden>'.repeat(20000) + '</i>'.repeat(76000) + 'BPJ</a>',
+      500_000,
+    ],
+  ];
+  for (const [label, payload, minLen] of redosCases) {
+    assert.ok(payload.length >= minLen, `${label} must be >= ${minLen} bytes (got ${payload.length})`);
+    const t0 = performance.now();
+    const res = inspectReciprocalBadgeHtml(payload);
+    const elapsedMs = performance.now() - t0;
+    assert.equal(res.dofollow, false, `${label} must not verify`);
+    assert.ok(elapsedMs < 500, `${label} took ${elapsedMs.toFixed(1)}ms (>= 500ms linear-time budget)`);
+  }
+
+  // Stray '<' fast visible-text short-circuit inside <a> stays strictly linear and fast
+  const strayLtPayload = '<a href="https://baipiaoji.com">' + '<'.repeat(500_000) + '</a>';
+  const t0Stray = performance.now();
+  const strayRes = inspectReciprocalBadgeHtml(strayLtPayload);
+  const strayMs = performance.now() - t0Stray;
+  assert.equal(strayRes.dofollow, true);
+  assert.ok(strayMs < 500, `stray_lt_500k took ${strayMs.toFixed(1)}ms (>= 500ms budget)`);
+
+  // P2-R3-02 & P2-R4-02: HTML5 entities, RCDATA/rawtext/plaintext containers, template breakout, hidden ancestors, nested same-tag cloaking, CSS4
+  const blockedVectors = [
+    ['entity_dec_nofollow', '<a href="https://baipiaoji.com" rel="&#110;ofollow">BPJ</a>', 'nofollow_present'],
+    ['entity_hex_nofollow', '<a href="https://baipiaoji.com" rel="&#x6e;ofollow">BPJ</a>', 'nofollow_present'],
+    ['entity_dec_sponsored', '<a href="https://baipiaoji.com" rel="&#115;ponsored">BPJ</a>', 'sponsored_or_ugc_present'],
+    ['meta_entity_nofollow', '<meta name="robots" content="&#110;ofollow"><a href="https://baipiaoji.com">BPJ</a>', 'page_robots_nofollow'],
+    ['meta_entity_none', '<meta name="robots" content="&#x6e;one"><a href="https://baipiaoji.com">BPJ</a>', 'page_robots_nofollow'],
+    ['style_entity_colon', '<a href="https://baipiaoji.com" style="display&#58;none">BPJ</a>', 'empty_anchor_rejected'],
+    ['style_named_colon', '<a href="https://baipiaoji.com" style="display&colon;none">BPJ</a>', 'empty_anchor_rejected'],
+    ['rcdata_textarea', '<textarea><a href="https://baipiaoji.com">BPJ</a></textarea>', 'backlink_not_found'],
+    ['rcdata_title', '<head><title><a href="https://baipiaoji.com">BPJ</a></title></head><body>hi</body>', 'backlink_not_found'],
+    ['unclosed_script', '<script><a href="https://baipiaoji.com">BPJ</a>', 'backlink_not_found'],
+    ['nested_template', '<template><template>x</template><a href="https://baipiaoji.com">BPJ</a></template>', 'backlink_not_found'],
+    ['template_script_breakout', '<template><script>var s="</template>";</script><a href="https://baipiaoji.com">BPJ</a></template>', 'backlink_not_found'],
+    ['template_textarea_breakout', '<template><textarea></template></textarea><a href="https://baipiaoji.com">BPJ</a></template>', 'backlink_not_found'],
+    ['template_style_breakout', '<template><style>/*</template>*/</style><a href="https://baipiaoji.com">BPJ</a></template>', 'backlink_not_found'],
+    ['template_comment_breakout', '<template><!-- </template> --><a href="https://baipiaoji.com">BPJ</a></template>', 'backlink_not_found'],
+    ['rawtext_iframe', '<iframe><a href="https://baipiaoji.com">BPJ</a></iframe>', 'backlink_not_found'],
+    ['rawtext_xmp', '<xmp><a href="https://baipiaoji.com">BPJ</a></xmp>', 'backlink_not_found'],
+    ['rawtext_noembed', '<noembed><a href="https://baipiaoji.com">BPJ</a></noembed>', 'backlink_not_found'],
+    ['rawtext_noframes', '<noframes><a href="https://baipiaoji.com">BPJ</a></noframes>', 'backlink_not_found'],
+    ['plaintext_container', '<plaintext><a href="https://baipiaoji.com">BPJ</a>', 'backlink_not_found'],
+    ['hidden_ancestor_display_none', '<div style="display:none"><a href="https://baipiaoji.com">Listed on BaiPiaoJi</a></div>', 'empty_anchor_rejected'],
+    ['hidden_ancestor_attr_img', '<div hidden><a href="https://baipiaoji.com"><img src="https://baipiaoji.com/badge.svg" width="160" height="36"></a></div>', 'empty_anchor_rejected'],
+    ['hidden_ancestor_visibility', '<footer style="visibility:hidden"><a href="https://baipiaoji.com">BPJ</a></footer>', 'empty_anchor_rejected'],
+    ['nested_same_tag_hidden_span', '<a href="https://baipiaoji.com"><span style="display:none"><span></span>BPJ</span></a>', 'empty_anchor_rejected'],
+    ['misnested_ancestor_close_cloak', '<div class="ok"><a href="https://baipiaoji.com"><span style="display:none"></div>BPJ</span></a>', 'empty_anchor_rejected'],
+    ['css_opacity_dot0', '<a href="https://baipiaoji.com" style="opacity:.0">BPJ</a>', 'empty_anchor_rejected'],
+    ['css_opacity_0pct', '<a href="https://baipiaoji.com" style="opacity:0%">BPJ</a>', 'empty_anchor_rejected'],
+    ['css_visibility_collapse', '<a href="https://baipiaoji.com" style="visibility:collapse">BPJ</a>', 'empty_anchor_rejected'],
+    ['css_fontsize_dot0px', '<a href="https://baipiaoji.com" style="font-size:.0px">BPJ</a>', 'empty_anchor_rejected'],
+    ['css_fontsize_0vw', '<a href="https://baipiaoji.com" style="font-size:0vw">BPJ</a>', 'empty_anchor_rejected'],
+    ['css_comment_display_none', '<a href="https://baipiaoji.com" style="display:/**/none">BPJ</a>', 'empty_anchor_rejected'],
+    ['css_width_0', '<a href="https://baipiaoji.com" style="width:0px">BPJ</a>', 'empty_anchor_rejected'],
+    ['css_height_0', '<a href="https://baipiaoji.com" style="height:.0%">BPJ</a>', 'empty_anchor_rejected'],
+    ['empty_img_no_src', '<a href="https://baipiaoji.com"><img></a>', 'empty_anchor_rejected'],
+    ['img_0px_dims', '<a href="https://baipiaoji.com"><img src="https://example.com/a.png" width="0px" height="0px"></a>', 'empty_anchor_rejected'],
+    ['img_00_width', '<a href="https://baipiaoji.com"><img src="https://example.com/a.png" width="00"></a>', 'empty_anchor_rejected'],
+    ['img_0pct_height', '<a href="https://baipiaoji.com"><img src="https://example.com/a.png" height="0%"></a>', 'empty_anchor_rejected'],
+    ['leading_zero_zwsp', '<a href="https://baipiaoji.com">&#08203;</a>', 'empty_anchor_rejected'],
+    ['named_zwsp', '<a href="https://baipiaoji.com">&ZeroWidthSpace;</a>', 'empty_anchor_rejected'],
+    ['named_nobreak', '<a href="https://baipiaoji.com">&NoBreak;</a>', 'empty_anchor_rejected'],
+    ['named_neg_thin_space', '<a href="https://baipiaoji.com">&NegativeThinSpace;</a>', 'empty_anchor_rejected'],
+    ['named_neg_med_space', '<a href="https://baipiaoji.com">&NegativeMediumSpace;</a>', 'empty_anchor_rejected'],
+    ['named_neg_thick_space', '<a href="https://baipiaoji.com">&NegativeThickSpace;</a>', 'empty_anchor_rejected'],
+    ['named_neg_very_thin_space', '<a href="https://baipiaoji.com">&NegativeVeryThinSpace;</a>', 'empty_anchor_rejected'],
+    ['named_thin_space', '<a href="https://baipiaoji.com">&ThinSpace;</a>', 'empty_anchor_rejected'],
+    ['named_med_space', '<a href="https://baipiaoji.com">&MediumSpace;</a>', 'empty_anchor_rejected'],
+    ['named_thick_space', '<a href="https://baipiaoji.com">&ThickSpace;</a>', 'empty_anchor_rejected'],
+    ['named_very_thin_space', '<a href="https://baipiaoji.com">&VeryThinSpace;</a>', 'empty_anchor_rejected'],
+    ['numeric_space_32', '<a href="https://baipiaoji.com">&#32;</a>', 'empty_anchor_rejected'],
+    ['hidden_span_child', '<a href="https://baipiaoji.com"><span style="display:none">BPJ</span></a>', 'empty_anchor_rejected'],
+  ];
+  for (const [label, html, expectedReason] of blockedVectors) {
+    const res = inspectReciprocalBadgeHtml(html);
+    assert.equal(res.dofollow, false, `${label} must be rejected, got ${JSON.stringify(res)}`);
+    assert.equal(res.reason, expectedReason, `${label} expected ${expectedReason}, got ${res.reason}`);
+  }
+
+  // Positive controls: genuine badge, text link, and links following closed hidden ancestors / templates / unclosed children
+  const okBadge = inspectReciprocalBadgeHtml(
+    '<a href="https://baipiaoji.com" rel="noopener"><img src="https://baipiaoji.com/assets/featured-badge.svg" alt="BaiPiaoJi" width="176" height="32"></a>'
+  );
+  assert.equal(okBadge.dofollow, true);
+  assert.equal(okBadge.badgeEmbedded, true);
+
+  for (const [label, html] of [
+    ['after_hidden_div_unclosed_p', '<div hidden><p>notice</div><a href="https://baipiaoji.com">BPJ</a>'],
+    ['after_non_target_anchor_unclosed_hidden', '<a href="https://other.example"><span hidden>tip</a><a href="https://baipiaoji.com">BPJ</a>'],
+    ['after_closed_template', '<template><div>ignored</div></template><a href="https://baipiaoji.com">Featured on BaiPiaoJi</a>'],
+  ]) {
+    const ok = inspectReciprocalBadgeHtml(html);
+    assert.equal(ok.dofollow, true, `${label} positive control must verify, got ${JSON.stringify(ok)}`);
+  }
+});
+
+

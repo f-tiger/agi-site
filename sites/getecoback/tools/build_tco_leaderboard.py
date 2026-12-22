@@ -131,8 +131,8 @@ def render_html() -> str:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Luftentfeuchter 3-Jahres-Stromkosten-Matrix 2026 (12 Modelle im Vergleich) | EcoBack</title>
-<meta name="description" content="Offene 3-Jahres-Stromkosten- und TCO-Rangliste fuer 12 Kompressor- und Adsorptions-Luftentfeuchter in Deutschland (BDEW 0,37 EUR/kWh, DIN 4108-2, ehrliche 10-Grad-Nachweise).">
+<title>Luftentfeuchter 3-Jahres-TCO-Matrix 2026 (12 Modelle) | EcoBack</title>
+<meta name="description" content="3-Jahres-Stromkosten fuer 12 Kompressor- und Adsorptions-Luftentfeuchter in Deutschland (BDEW 0,37 EUR/kWh, DIN 4108-2, ehrliche 10-Grad-Nachweise).">
 <link rel="canonical" href="{CANONICAL}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="EcoBack Ratgeber" href="/feed.xml">
@@ -358,7 +358,7 @@ def render_html() -> str:
   }}
 }})();
 </script>
-<script type="module" src="/analytics-assets/consent.mjs?v=9fff07b5cc70" data-ga4-id="G-E2V0Q9SJ9V" data-ga4-host="getecoback.com" data-ga4-page="{CANONICAL}" data-ga4-title="Luftentfeuchter 3-Jahres-Stromkosten-Matrix 2026 (12 Modelle im Vergleich) | EcoBack"></script>
+<script type="module" src="/analytics-assets/consent.mjs?v=9fff07b5cc70" data-ga4-id="G-E2V0Q9SJ9V" data-ga4-host="getecoback.com" data-ga4-page="{CANONICAL}" data-ga4-title="Luftentfeuchter 3-Jahres-TCO-Matrix 2026 (12 Modelle) | EcoBack"></script>
 </body>
 </html>
 """

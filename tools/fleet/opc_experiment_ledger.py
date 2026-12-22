@@ -222,12 +222,22 @@ def normalize_and_validate_record(raw: dict[str, Any], *, now_utc: dt.datetime |
     target = _reject_line_breaks("target_url_or_asset", raw.get("target_url_or_asset"))
     if not target:
         raise ValueError("Missing required 'target_url_or_asset'")
+    if re.search(r"[\x00-\x1f\x7f]", target):
+        raise ValueError(f"Control characters forbidden in 'target_url_or_asset': {target!r}")
+    target_compact = re.sub(r"[\x00-\x20\s]+", "", target)
+    if target_compact.startswith("//"):
+        raise ValueError(f"Protocol-relative URL forbidden in 'target_url_or_asset': {target!r}")
+    scheme_m = re.match(r"^([a-zA-Z][a-zA-Z0-9+.-]*):", target_compact)
+    if scheme_m and scheme_m.group(1).lower() not in ("http", "https"):
+        raise ValueError(f"Unsafe URI scheme forbidden in 'target_url_or_asset': {target!r}")
 
     now = (now_utc or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).replace(microsecond=0)
     shipped_raw = _reject_line_breaks("shipped_utc", raw.get("shipped_utc")) or now.isoformat().replace("+00:00", "Z")
     parsed_ship = _parse_iso_utc(shipped_raw)
     if parsed_ship is None:
         raise ValueError(f"Invalid ISO-8601 shipped_utc: {shipped_raw!r}")
+    if parsed_ship > now + dt.timedelta(hours=24):
+        raise ValueError(f"Future shipped_utc (>24h ahead of now) is forbidden: {shipped_raw!r}")
     shipped_utc = parsed_ship.replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
     base_in = raw.get("baseline_t0") if isinstance(raw.get("baseline_t0"), dict) else {}

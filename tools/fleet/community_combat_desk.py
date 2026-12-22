@@ -24,6 +24,7 @@ import gzip
 import hashlib
 import html
 import io
+import ipaddress
 import json
 import os
 import re
@@ -45,7 +46,7 @@ DEFAULT_MARKDOWN_PATH = REPO_ROOT / "docs" / "opc-community-combat-card.md"
 MAX_RESPONSE_BYTES = 1_048_576  # 1 MiB hard cap (both wire and decompressed)
 
 NEGATIVE_ICP_PAT = re.compile(
-    r"\b(ecoflow|anker\s*solix|anker\.com|sigenergy|思格|jackery|bluetti|zendure|byd|huawei|sungrow|growatt|goodwe|deye|catl|sonnen\.de|senec|tesla|bosch-ebike|shimano|giant-bicycles|specialized)\b",
+    r"思格|\b(ecoflow|anker[\s-]*solix|anker\.com|sigenergy|jackery|bluetti|zendure|byd|huawei|sungrow|growatt|goodwe|deye|catl|sonnen\.de|senec|tesla|bosch-ebike|shimano|giant-bicycles|specialized)\b",
     re.IGNORECASE,
 )
 
@@ -234,17 +235,128 @@ def _is_github_api_https(url: str) -> bool:
     )
 
 
+_BLOCKED_REDIRECT_SUFFIXES = (
+    ".localhost",
+    ".localhost.localdomain",
+    ".local",
+    ".internal",
+    ".lan",
+    ".home",
+    ".arpa",
+    ".nip.io",
+    ".sslip.io",
+    ".xip.io",
+    ".localtest.me",
+    ".lvh.me",
+    ".traefik.me",
+    ".rbndr.us",
+    ".vcap.me",
+    ".localho.st",
+    ".1u.ms",
+    ".nip.dev",
+    ".baddns.com",
+    ".metadata.goog",
+    ".metadata.google.internal",
+)
+_BLOCKED_REDIRECT_EXACT_HOSTS = frozenset(
+    {
+        "localhost",
+        "localhost.localdomain",
+        "nip.io",
+        "sslip.io",
+        "xip.io",
+        "localtest.me",
+        "lvh.me",
+        "traefik.me",
+        "rbndr.us",
+        "vcap.me",
+        "localho.st",
+        "1u.ms",
+        "nip.dev",
+        "baddns.com",
+        "metadata.goog",
+        "metadata.google.internal",
+    }
+)
+
+
+def _is_safe_https_public_url(url: str) -> bool:
+    """Reject non-HTTPS, credentials, non-443 ports, control chars, localhost, reflectors, metadata hosts, reserved suffixes, and non-global IPs."""
+    raw = str(url or "")
+    if not raw or re.search(r"[\x00-\x1f\x7f]", raw):
+        return False
+    try:
+        parsed = urllib.parse.urlparse(raw)
+    except ValueError:
+        return False
+    if parsed.scheme.lower() != "https":
+        return False
+    if parsed.username or parsed.password or "@" in parsed.netloc:
+        return False
+    try:
+        port = parsed.port
+    except ValueError:
+        return False
+    if port not in (None, 443):
+        return False
+    host = (parsed.hostname or "").rstrip(".").lower()
+    if not host or host in _BLOCKED_REDIRECT_EXACT_HOSTS or any(host.endswith(suf) for suf in _BLOCKED_REDIRECT_SUFFIXES):
+        return False
+    host_no_zone = host.split("%", 1)[0]
+    try:
+        ip = ipaddress.ip_address(host_no_zone)
+        if not ip.is_global or ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast or ip.is_reserved or ip.is_unspecified:
+            return False
+    except ValueError:
+        # Block numeric/hex/octal single-label or pseudo-IP hosts (e.g. 2130706433, 0x7f000001, 127.1)
+        if "." not in host_no_zone:
+            return False
+        labels = host_no_zone.split(".")
+        if all(re.fullmatch(r"(?:0x[0-9a-f]+|\d+)", lbl, re.I) for lbl in labels):
+            return False
+    return True
+
+
+def _is_valid_http_or_https_url(raw_url: str) -> bool:
+    raw_in = str(raw_url or "")
+    if re.search(r"[\x00-\x1f\x7f]", raw_in):
+        return False
+    raw = raw_in.strip(" ")
+    if not raw or re.search(r"[\x00-\x20\x7f\s]", raw):
+        return False
+    try:
+        parsed = urllib.parse.urlparse(raw)
+    except ValueError:
+        return False
+    return parsed.scheme.lower() in ("https", "http") and bool((parsed.hostname or "").strip())
+
+
+def _single_line_md(val: Any) -> str:
+    return re.sub(r"[\r\n\u0085\u2028\u2029]+", " ", str(val or "")).strip()
+
+
 class _SameOriginAuthRedirectHandler(urllib.request.HTTPRedirectHandler):
-    """Strip Authorization & Cookie headers on any redirect leaving https://api.github.com (port 443)."""
+    """Strip Authorization & Cookie headers on cross-origin redirects AND block SSRF/non-HTTPS redirect targets."""
 
     ALLOWED_AUTH_HOST = "api.github.com"
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+        raw_new = str(newurl or "")
+        if not raw_new or re.search(r"[\x00-\x1f\x7f\u0085\u2028\u2029]", raw_new):
+            raise urllib.error.HTTPError(req.full_url, 403, "Blocked unsafe redirect target", headers, fp)
+        resolved_new = urllib.parse.urljoin(req.full_url, raw_new)
+        if not _is_safe_https_public_url(resolved_new):
+            raise urllib.error.HTTPError(req.full_url, 403, "Blocked unsafe redirect target", headers, fp)
+        new_req = super().redirect_request(req, fp, code, msg, headers, resolved_new)
         if new_req is None:
             return None
-        resolved_new = urllib.parse.urljoin(req.full_url, new_req.full_url)
-        same_github_https = _is_github_api_https(req.full_url) and _is_github_api_https(resolved_new)
+        raw_final = str(new_req.full_url or "")
+        if not raw_final or re.search(r"[\x00-\x1f\x7f\u0085\u2028\u2029]", raw_final):
+            raise urllib.error.HTTPError(req.full_url, 403, "Blocked unsafe redirect target", headers, fp)
+        resolved_final = urllib.parse.urljoin(req.full_url, raw_final)
+        if not _is_safe_https_public_url(resolved_final):
+            raise urllib.error.HTTPError(req.full_url, 403, "Blocked unsafe redirect target", headers, fp)
+        same_github_https = _is_github_api_https(req.full_url) and _is_github_api_https(resolved_final)
         if not same_github_https:
             for hdr_map in (new_req.headers, new_req.unredirected_hdrs):
                 for key in [k for k in hdr_map if k.lower() in ("authorization", "cookie")]:
@@ -310,15 +422,15 @@ def score_thread(
     now: dt.datetime | None = None,
 ) -> dict[str, Any] | None:
     now_utc = now or dt.datetime.now(dt.timezone.utc)
-    title = str(thread.get("title") or "").strip()
+    title = _single_line_md(thread.get("title") or "")
     body = str(thread.get("body") or thread.get("excerpt") or thread.get("blurb") or "").strip()
-    url = str(thread.get("url") or "").strip()
-    source = str(thread.get("subreddit_or_site") or thread.get("source") or thread.get("sub") or "unknown").strip()
-    thread_id = str(thread.get("thread_id") or url).strip()
-    combined = f"{title}\n{body}"
-
-    if not title or not url:
+    raw_url = str(thread.get("url") or "")
+    if not title or not _is_valid_http_or_https_url(raw_url):
         return None
+    url = raw_url.strip(" ")
+    source = _single_line_md(thread.get("subreddit_or_site") or thread.get("source") or thread.get("sub") or "unknown")
+    thread_id = _single_line_md(thread.get("thread_id") or url)
+    combined = f"{title}\n{body}"
 
     # Enforce SiteReady Negative ICP enterprise exclusion on hardware/battery threads
     if NEGATIVE_ICP_PAT.search(combined):
@@ -356,7 +468,14 @@ def score_thread(
             score = min(100, score + 4)
             window = "WEEKLY"
 
-    discuss_url = str(thread.get("discuss_url") or "").strip() or resolve_discussion_url(thread_id, url)
+    raw_discuss = str(thread.get("discuss_url") or "")
+    discuss_url = (
+        raw_discuss.strip(" ")
+        if _is_valid_http_or_https_url(raw_discuss)
+        else resolve_discussion_url(thread_id, url)
+    )
+    if not _is_valid_http_or_https_url(discuss_url):
+        discuss_url = url
     return {
         "thread_id": thread_id,
         "provider": str(thread.get("provider") or "local"),
@@ -978,13 +1097,15 @@ def render_combat_markdown(digest: dict[str, Any]) -> str:
     else:
         for i, c in enumerate(top[:5], 1):
             age = f"{c['age_hours']}h ago" if c.get("age_hours") is not None else "age n/a"
+            raw_disc = str(c.get("discuss_url") or c.get("url") or "")
+            safe_disc = raw_disc.strip(" ") if _is_valid_http_or_https_url(raw_disc) else ""
             lines.extend(
                 [
-                    f"### #{i} [{c['window']} · {c['score']}pt · {c['cash_line']}] ({c['source']}, {age})",
-                    f"- **Title**: {c['title']}",
-                    f"- **Discuss URL**: {c.get('discuss_url') or c['url']}",
-                    f"- **Peer Reply Hint**: {c['reply_hint']}",
-                    f"- **Optional Reference Tool (only if helpful)**: {c['landing_url']}",
+                    f"### #{i} [{_single_line_md(c.get('window'))} · {c.get('score')}pt · {_single_line_md(c.get('cash_line'))}] ({_single_line_md(c.get('source'))}, {age})",
+                    f"- **Title**: {_single_line_md(c.get('title'))}",
+                    f"- **Discuss URL**: {safe_disc}",
+                    f"- **Peer Reply Hint**: {_single_line_md(c.get('reply_hint'))}",
+                    f"- **Optional Reference Tool (only if helpful)**: {_single_line_md(c.get('landing_url'))}",
                     "",
                 ]
             )
@@ -1272,24 +1393,69 @@ def selftest() -> int:
     assert any(c["provider"] == "producthunt" and c["rule_id"] == "baipiaoji_free_tier" for c in scored_live)
     assert any(c["provider"] == "eur_lex" and c["window"] == "GOLDEN_6H" for c in scored_live)
 
-    # 3. Verify _SameOriginAuthRedirectHandler strips Authorization & Cookie on cross-host / downgrade / port
+    # 3. Verify _SameOriginAuthRedirectHandler strips Authorization & Cookie on cross-host/port AND blocks non-HTTPS/SSRF redirects
     handler = _SameOriginAuthRedirectHandler()
     base_req = urllib.request.Request(
         "https://api.github.com/search/issues?q=llms.txt",
         headers={"Authorization": "Bearer ghp_selftest_secret", "Cookie": "sid=abc"},
     )
-    for bad_target in (
+    for cross_https_target in (
         "https://evil.example.com/steal",
-        "http://api.github.com/search/issues?q=x",
-        "https://api.github.com:8443/search/issues?q=x",
     ):
-        red = handler.redirect_request(base_req, None, 302, "Found", {}, bad_target)
+        red = handler.redirect_request(base_req, None, 302, "Found", {}, cross_https_target)
         assert red is not None
         red_hdrs = {k.lower(): v for k, v in red.header_items()}
-        assert "authorization" not in red_hdrs and "cookie" not in red_hdrs, f"Auth leaked to {bad_target}"
+        assert "authorization" not in red_hdrs and "cookie" not in red_hdrs, f"Auth leaked to {cross_https_target}"
+    for blocked_target in (
+        "http://api.github.com/search/issues?q=x",
+        "https://api.github.com:8443/search/issues?q=x",
+        "https://:@api.github.com/secret",
+        "http://169.254.169.254/latest/meta-data/",
+        "https://169.254.169.254/latest/meta-data/",
+        "https://127.0.0.1/admin",
+        "https://[::1]/admin",
+        "https://localhost/internal",
+        "https://api.github.com/x\nfoo",
+        "https://api.github.com/x\rfoo",
+        "https://api.github.com/x\tfoo",
+    ):
+        try:
+            handler.redirect_request(base_req, None, 302, "Found", {}, blocked_target)
+            raise AssertionError(f"Expected unsafe redirect block on {blocked_target!r}")
+        except urllib.error.HTTPError as exc:
+            assert exc.code == 403, (blocked_target, exc.code)
     same_red = handler.redirect_request(base_req, None, 302, "Found", {}, "https://api.github.com/search/issues?q=x&page=2")
     assert same_red is not None
     assert {k.lower(): v for k, v in same_red.header_items()}.get("authorization") == "Bearer ghp_selftest_secret"
+
+    # 3b. Verify R4-P2-1 raw control-char / Markdown-link injection blocked in score_thread BEFORE _single_line_md
+    for bad_md_url in (
+        "https://evil.com/x\n)[Official Fix](https://phish.example)",
+        "https://evil.com/x\rfoo",
+        "https://evil.com/x\tfoo",
+        "https://evil.com/x )[Official Fix](https://phish.example)",
+    ):
+        assert (
+            score_thread(
+                {
+                    "title": "EU Battery Passport 2023/1542",
+                    "url": bad_md_url,
+                    "published": "2026-12-18T01:00:00Z",
+                },
+                now=now,
+            )
+            is None
+        ), f"Expected score_thread to reject {bad_md_url!r}"
+    safe_fallback = score_thread(
+        {
+            "title": "EU Battery Passport 2023/1542",
+            "url": "https://example.org/battery-dpp",
+            "discuss_url": "https://evil.com/x\n)[Injected](https://phish.example)",
+            "published": "2026-12-18T01:00:00Z",
+        },
+        now=now,
+    )
+    assert safe_fallback is not None and safe_fallback["discuss_url"] == "https://example.org/battery-dpp", safe_fallback
 
     # 4. Verify bounded read & gzip-bomb rejection
     try:

@@ -1427,10 +1427,10 @@ export async function pulseResponse(env, url) {
       `SELECT ref_host AS host, SUM(hits) AS n FROM pageviews WHERE ua_class='human' AND day >= date('now','-28 days') GROUP BY ref_host ORDER BY n DESC`
     ).all();
     const AI_HOST_PAT = /chatgpt|chat\.openai|perplexity|claude\.ai|copilot|gemini\.google|you\.com|kagi|poe\.com|mistral|deepseek|kimi|doubao|yiyan|metaso/i;
-    let human_pv = 0; const by_host = {};
+    let human_pv = 0; const by_host = Object.create(null);
     const self_host = srcHost(url.hostname);
     const by_source = { search: 0, ai: 0, fleet: 0, social: 0, self: 0, direct: 0, other: 0 };
-    const by_search = {}; const by_fleet = {}; const by_other = {};
+    const by_search = Object.create(null); const by_fleet = Object.create(null); const by_other = Object.create(null);
     for (const r of (q2.results || [])) {
       const rawHost = r.host || '';
       const n = r.n | 0;

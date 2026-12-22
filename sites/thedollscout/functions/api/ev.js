@@ -38,7 +38,7 @@ export async function onRequestPost(ctx) {
     if (!path.startsWith('/') || path.startsWith('//') || /[\s\x00-\x1f\x7f\\]|\.\./.test(path) || !ctx.env.HITS) return new Response(null, { status: 204 });
     if (qaURL('https://thedollscout.com'+String(body.p))) return new Response(null, {status:204});
     let ref = '';
-    try { ref = body.r ? new URL(body.r).hostname.slice(0, 60) : ''; } catch (e) {}
+    try { const h = body.r ? new URL(body.r).hostname.slice(0, 60) : ''; ref = h.includes('.') ? h : ''; } catch (e) {}
     if(MARKET_EVENTS.includes(body.e)){const metric=marketMeasurement(body);if(!metric)return new Response(null,{status:204});ref=metric.ref;}
     if(REGIONAL_ACTIONS.includes(body.e)&&!regionalMeasurement(body))return new Response(null,{status:204});
     const paidReview = PAID_REVIEW_ACTIONS.includes(body.e);

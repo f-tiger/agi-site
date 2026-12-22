@@ -13,7 +13,7 @@ export const MCP_OBS_SCHEMA_SQL = `CREATE TABLE IF NOT EXISTS bpj_mcp_obs_daily 
   PRIMARY KEY (day, tool, outcome, caller_class, client_signal, arg_shape)
 ) WITHOUT ROWID`;
 
-const EXCLUDED_QUERY_PARAMS = ['qa', '__qa', 'ci', '__ci', '__probe', 'dnt', 'demo'];
+const EXCLUDED_QUERY_PARAMS = ['qa', '__qa', 'ci', '__ci', '__probe', 'ci_audit', 'dnt', 'demo'];
 
 const CI_UA_PAT =
   /bpj-ci-selfcheck|bpj-ci-selftest|deploy-selfcheck-bot|deploy-smoke-bot|agi-site-mcp-registration|FleetAnalyticsProbe|fleet[-_]?analytics[-_]?probe|crawlprobe|github-actions/i;
@@ -315,7 +315,7 @@ export function buildUsagePayload(rows, { days = 28, now = new Date() } = {}) {
       signal_attribution:
         'client_info:* is self-declared MCP client metadata; user_agent:* is a User-Agent heuristic; unknown means unattributed. None establish verified people or referring websites.',
       privacy_exclusions:
-        'Requests with DNT: 1, Sec-GPC: 1, X-Probe, X-QA-Skip-Telemetry: 1, or ?qa/?__qa/?ci/?__ci/?__probe/?dnt/?demo are excluded before storage. No raw UAs, IPs, credentials, or customer argument values are stored.',
+        'Requests with DNT: 1, Sec-GPC: 1, X-Probe, X-QA-Skip-Telemetry: 1, or ?qa/?__qa/?ci/?__ci/?__probe/?ci_audit/?dnt/?demo are excluded before storage. No raw UAs, IPs, credentials, or customer argument values are stored.',
       demand_rule:
         "demand_caller requires caller_class='other', >=10 argument-bearing calls, >=5 distinct complete UTC days, and argument-shape variety >= 1/4 of those calls (shape_only).",
       unsupported_routes: ['GET /api/mcp (HTTP 405 stateless JSON-RPC)', 'DELETE /api/mcp'],

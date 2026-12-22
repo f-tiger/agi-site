@@ -71,10 +71,10 @@ async function readPulse({ request, env }) {
     ).all();
     let human_pv = 0;
     let affiliate_click_28d = 0;
-    const by_host = {};
+    const by_host = Object.create(null);
     const self_host = srcHost(new URL(request.url).hostname);
     const by_source = { search: 0, ai: 0, fleet: 0, social: 0, self: 0, direct: 0, other: 0 };
-    const by_search = {}; const by_fleet = {}; const by_other = {};
+    const by_search = Object.create(null); const by_fleet = Object.create(null); const by_other = Object.create(null);
     for (const r of (q.results || [])) {
       const ev = String(r.ev == null ? '' : r.ev);
       const n = r.n | 0;

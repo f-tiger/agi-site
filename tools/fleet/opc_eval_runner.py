@@ -74,7 +74,7 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
 def _assert_zero_pii(text: str, label: str) -> None:
     m = opc_casebook.PII_OR_SECRET_PAT.search(text)
     if m:
-        raise ValueError(f"Zero-PII guard blocked {label}: matched near {m.group(0)[:18]!r}")
+        raise ValueError(f"Zero-PII guard blocked {label}: redacted_secret_or_pii")
 
 
 def _write_text_atomic(path: Path, text: str, label: str) -> None:

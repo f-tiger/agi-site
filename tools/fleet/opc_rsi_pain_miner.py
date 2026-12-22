@@ -45,7 +45,7 @@ MEMORY_PATH = ROOT / "data" / "rsi-company" / "rsi-memory.json"
 OUT_PATH = ROOT / "data" / "rsi-company" / "pain-ledger.json"
 
 NEGATIVE_ICP_PAT = re.compile(
-    r"\b(ecoflow|anker\s*solix|anker\.com|sigenergy|思格|jackery|bluetti|bluettipower|"
+    r"思格|\b(ecoflow|anker[\s-]*solix|anker\.com|sigenergy|jackery|bluetti|bluettipower|"
     r"zendure|byd\.com|\bbyd\b|huawei|sungrow|growatt|goodwe|deye|catl|sonnen\.de|"
     r"senec|tesla|bosch-ebike|shimano|giant-bicycles|specialized)\b",
     re.IGNORECASE,
@@ -95,7 +95,7 @@ def _write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
     raw = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
     m = PII_OR_SECRET_PAT.search(raw)
     if m:
-        raise ValueError(f"Zero-PII guard blocked pain-ledger write near {m.group(0)[:18]!r}")
+        raise ValueError("Zero-PII guard blocked pain-ledger write: redacted_secret_or_pii")
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(raw, encoding="utf-8")

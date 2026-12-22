@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ai_referrals import ENDPOINTS  # noqa: E402  端点表只维护一份
@@ -71,9 +72,9 @@ FLEET_RE = re.compile(
     re.I,
 )
 
-_IPV4_RE = re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?$")
-_HOST_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$")
-_TLD_RE = re.compile(r"^(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$")
+_IPV4_RE = re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?\Z")
+_HOST_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+\Z")
+_TLD_RE = re.compile(r"^(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})\Z")
 _EMAIL_OR_SECRET_RE = re.compile(r"@|sk_(?:live|test)_|re_[A-Za-z0-9]{16,}|ghp_|creem_(?:live|test)_", re.I)
 _PRIVATE_SUFFIXES = (".local", ".localhost", ".internal", ".pages.dev", ".workers.dev", ".test", ".invalid")
 
@@ -97,8 +98,11 @@ def filter_public_referrers(raw_map: dict | None) -> dict[str, int]:
     if not isinstance(raw_map, dict):
         return cleaned
     for raw_host, raw_count in raw_map.items():
-        host = str(raw_host or "").strip().lower().rstrip(".")
-        if not host or "." not in host or len(host) > 253:
+        raw_stripped = str(raw_host or "").strip()
+        if not raw_stripped or not raw_stripped.isascii():
+            continue
+        host = raw_stripped.lower().removesuffix(".")
+        if not host or "." not in host or len(host) > 253 or any(ch.isspace() for ch in host):
             continue
         if host == "localhost" or _IPV4_RE.match(host) or ":" in host:
             continue
@@ -141,7 +145,14 @@ def load_local_traffic_sources(path: str = TRAFFIC_SOURCES) -> dict[str, dict[st
             doc = json.load(f)
     except Exception:
         return by_site
-    for entry in doc.get("sites") or []:
+    if not isinstance(doc, dict):
+        return by_site
+    sites_list = doc.get("sites")
+    if not isinstance(sites_list, list):
+        return by_site
+    for entry in sites_list:
+        if not isinstance(entry, dict):
+            continue
         site = str(entry.get("site") or "").strip()
         if site not in ACTIVE_SITE_HOSTS or site in FROZEN_SITES:
             continue
@@ -286,8 +297,14 @@ def inspect_viral_artifacts() -> dict:
     return summary
 
 
-def build_snapshot(from_local: bool = False) -> tuple[dict, list[str], list[str]]:
-    prev = {t["repo"]: t for t in (load_last().get("targets") or [])}
+def build_snapshot(from_local: bool = False, last_path: str = OUT) -> tuple[dict, list[str], list[str]]:
+    last_doc = load_last(last_path)
+    raw_prev_targets = last_doc.get("targets") if isinstance(last_doc, dict) else None
+    prev: dict[str, dict] = {}
+    if isinstance(raw_prev_targets, list):
+        for t in raw_prev_targets:
+            if isinstance(t, dict) and isinstance(t.get("repo"), str) and t.get("repo"):
+                prev[t["repo"]] = t
     rows, errs = earned(from_local=from_local)
     targets, unverified = check_targets(from_local=from_local)
     lost = [
@@ -318,10 +335,11 @@ def build_snapshot(from_local: bool = False) -> tuple[dict, list[str], list[str]
     return snap, lost, errs
 
 
-def load_last() -> dict:
+def load_last(path: str = OUT) -> dict:
     try:
-        with open(OUT, encoding="utf-8") as f:
-            return json.load(f)
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        return doc if isinstance(doc, dict) else {}
     except Exception:
         return {}
 
@@ -365,6 +383,47 @@ def selftest() -> int:
         "Example.COM": 10,
         "example.com": 2,
     })
+    edge_newline_inject = filter_public_referrers({
+        "foo.local\n.": 5,
+        "example.com\n.": 3,
+        "example.com .": 2,
+        "  Example.ORG.  ": 2,
+    })
+    edge_trailing_dot_newline = filter_public_referrers({
+        "example.com.\n": 4,
+    })
+    edge_multi_dot = filter_public_referrers({
+        "example.com...": 5,
+        "example.com..": 3,
+    })
+    edge_kelvin_homoglyph = filter_public_referrers({
+        "example.\u212aom": 5,
+    })
+    corrupted_last_ok = True
+    with tempfile.TemporaryDirectory() as td_last:
+        for idx, payload in enumerate((
+            "[]",
+            "123",
+            '{"targets": "bad"}',
+            json.dumps({
+                "targets": [
+                    123,
+                    None,
+                    {},
+                    {"repo": ["bad"], "present": True},
+                    {"repo": "punkpeye/awesome-mcp-servers", "present": True},
+                ]
+            }),
+        )):
+            p_last = os.path.join(td_last, f"last_{idx}.json")
+            with open(p_last, "w", encoding="utf-8") as fh:
+                fh.write(payload)
+            loaded = load_last(p_last)
+            if not isinstance(loaded, dict):
+                corrupted_last_ok = False
+            _, lost_c, _ = build_snapshot(from_local=True, last_path=p_last)
+            if idx == 3 and "punkpeye/awesome-mcp-servers" not in lost_c:
+                corrupted_last_ok = False
     snap, _, _ = build_snapshot(from_local=True)
     snap_json = json.dumps(snap, ensure_ascii=False)
     earned_sites = {r["site"] for r in snap["earned"]}
@@ -397,6 +456,16 @@ def selftest() -> int:
          edge_short_ipv4 == {"idn.xn--p1ai": 6}),
         ("filter_public_referrers 大小写重复域累加而非覆盖",
          edge_case_dups == {"example.com": 12}),
+        ("filter_public_referrers 严格 \\Z 拒绝内嵌换行/空白注入 (foo.local\\n., example.com\\n., example.com .)",
+         edge_newline_inject == {"example.org": 2}),
+        ("filter_public_referrers 接受合法尾点+换行 (example.com.\\n)",
+         edge_trailing_dot_newline == {"example.com": 4}),
+        ("filter_public_referrers 严格拒绝多尾点 (example.com..., example.com..)",
+         edge_multi_dot == {}),
+        ("filter_public_referrers 大小写折叠前拒绝非 ASCII 同形异义符 (Kelvin \\u212a)",
+         edge_kelvin_homoglyph == {}),
+        ("load_last 与 build_snapshot 对损坏 JSON 根与非 dict targets 优雅降级",
+         corrupted_last_ok),
         ("离线快照 generated >= 2026-12-22 且覆盖准确 6 活跃站",
          snap["generated"] >= "2026-12-22" and earned_sites == set(ACTIVE_SITE_HOSTS.keys())),
         ("离线快照 errors 与 earned 零冻结子站", not frozen_in_errors and not frozen_in_earned),

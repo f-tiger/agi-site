@@ -36,14 +36,63 @@ from typing import Any, Sequence
 from xml.sax.saxutils import escape as xml_escape
 
 _LINE_BREAK_CHARS = ("\r", "\n", "\u0085", "\u2028", "\u2029")
+_XML_ILLEGAL_CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
+
+INDEXNOW_KEYS_BY_HOST: dict[str, str] = {
+    "siteready.agiscorecard.com": "e8a4f92c1b7d4e6a9c3f0b2d5e7a8c1f",
+    "getecoback.com": "dc2860e32f47689a11c7bc07a21f6ffb",
+    "thedollscout.com": "0252657e77641154c50b39045dc829f8",
+    "source.agiscorecard.com": "16507d8e1997c4be371f5fbaf7ac1985",
+    "baipiaoji.com": "eff219820305c3a59bff78b81c57ffe9",
+    "agiscorecard.com": "16507d8e1997c4be371f5fbaf7ac1985",
+}
+
+FROZEN_SUBSITE_HOSTS: frozenset[str] = frozenset(
+    {
+        "35.agiscorecard.com",
+        "calls.agiscorecard.com",
+        "codeword.agiscorecard.com",
+        "compute.agiscorecard.com",
+        "disclosures.agiscorecard.com",
+        "evidence.agiscorecard.com",
+        "fanzha.agiscorecard.com",
+        "filinglens.agiscorecard.com",
+        "firstjob.agiscorecard.com",
+        "games.agiscorecard.com",
+        "goldrush.agiscorecard.com",
+        "incentives.agiscorecard.com",
+        "learn.agiscorecard.com",
+        "localebatch.agiscorecard.com",
+        "modelmeter.agiscorecard.com",
+        "permit.agiscorecard.com",
+        "play.agiscorecard.com",
+        "powerbill.agiscorecard.com",
+        "proof.agiscorecard.com",
+        "protocol.agiscorecard.com",
+        "querysprint.agiscorecard.com",
+        "reconcile.agiscorecard.com",
+        "rfqdesk.agiscorecard.com",
+        "route.agiscorecard.com",
+        "verify.agiscorecard.com",
+        "web3.agiscorecard.com",
+    }
+)
+
+
+def _strip_xml_illegal_chars(value: str) -> str:
+    return _XML_ILLEGAL_CTRL_RE.sub("", str(value or ""))
+
+
+def _xml_text_escape(value: str) -> str:
+    return xml_escape(_strip_xml_illegal_chars(value))
 
 
 def _xml_attr_escape(value: str) -> str:
-    return xml_escape(str(value), {'"': "&quot;", "'": "&apos;"})
+    return xml_escape(_strip_xml_illegal_chars(value), {'"': "&quot;", "'": "&apos;"})
 
 
 def _reject_line_breaks(field_name: str, value: str) -> str:
-    cleaned = str(value or "").strip()
+    cleaned = _strip_xml_illegal_chars(str(value or "")).strip()
     if any(ch in cleaned for ch in _LINE_BREAK_CHARS):
         raise ValueError(f"Manifest '{field_name}' must be single-line (newline characters forbidden)")
     return cleaned
@@ -66,10 +115,24 @@ def _parse_iso_utc(raw: str) -> dt.datetime | None:
 
 def _validate_https_url(field_name: str, raw_url: str) -> tuple[str, str]:
     url = _reject_line_breaks(field_name, raw_url)
-    parsed = urllib.parse.urlparse(url)
-    host = parsed.netloc
-    if parsed.scheme != "https" or not host or any(c in host for c in ('"', "'", "<", ">", " ", "\t")):
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme != "https":
         raise ValueError(f"Manifest '{field_name}' must be a valid https:// URL with host")
+    if "@" in parsed.netloc or parsed.username is not None or parsed.password is not None:
+        raise ValueError(f"Manifest '{field_name}' must not contain userinfo credentials")
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise ValueError(f"Manifest '{field_name}' has invalid port") from exc
+    if port is not None:
+        raise ValueError(f"Manifest '{field_name}' must not specify non-standard port :{port}")
+    host = parsed.netloc
+    hostname = (parsed.hostname or "").rstrip(".").lower()
+    bare_host = hostname[4:] if hostname.startswith("www.") else hostname
+    if not host or not hostname or any(c in host for c in ('"', "'", "<", ">", " ", "\t", ":")):
+        raise ValueError(f"Manifest '{field_name}' must be a valid https:// URL with host")
+    if hostname in FROZEN_SUBSITE_HOSTS or bare_host in FROZEN_SUBSITE_HOSTS:
+        raise ValueError(f"Manifest '{field_name}' targets frozen subsite host {hostname!r} (0h constitutional lock)")
     return url, host
 
 
@@ -142,8 +205,8 @@ def _validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
     ops_engine_id = _reject_line_breaks(
         "ops_engine_id", str(manifest.get("ops_engine_id") or "ENG_06_ATOMIZER_SHIP_LOUDLY")
     )
-    title = str(manifest.get("title") or "").strip()
-    summary = str(manifest.get("summary") or "").strip()
+    title = _strip_xml_illegal_chars(str(manifest.get("title") or "")).strip()
+    summary = _strip_xml_illegal_chars(str(manifest.get("summary") or "")).strip()
     if not engine_site:
         raise ValueError("Manifest missing required 'engine_site'")
     if not title:
@@ -170,7 +233,7 @@ def _validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
     if isinstance(metrics_raw, list):
         for item in metrics_raw:
             if isinstance(item, dict) and item.get("label") is not None and item.get("value") is not None:
-                label = str(item["label"]).strip()
+                label = _strip_xml_illegal_chars(str(item["label"])).strip()
                 raw_val = item["value"]
                 if not label:
                     raise ValueError("Manifest metric missing non-empty 'label'")
@@ -186,7 +249,7 @@ def _validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
                     {
                         "label": label,
                         "value": val,
-                        "unit": str(item.get("unit") or "").strip(),
+                        "unit": _strip_xml_illegal_chars(str(item.get("unit") or "")).strip(),
                     }
                 )
     if not metrics:
@@ -197,7 +260,12 @@ def _validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
     if isinstance(faqs_raw, list):
         for fq in faqs_raw:
             if isinstance(fq, dict) and fq.get("q") and fq.get("a"):
-                faqs.append({"q": str(fq["q"]).strip(), "a": str(fq["a"]).strip()})
+                faqs.append(
+                    {
+                        "q": _strip_xml_illegal_chars(str(fq["q"])).strip(),
+                        "a": _strip_xml_illegal_chars(str(fq["a"])).strip(),
+                    }
+                )
     if not faqs:
         faqs = [
             {
@@ -304,6 +372,17 @@ def _build_01_web_indexnow(m: dict[str, Any]) -> str:
             for fq in m["faqs"]
         ],
     }
+    norm_host = m["host"].rstrip(".").lower()
+    bare_host = norm_host[4:] if norm_host.startswith("www.") else norm_host
+    indexnow_key = INDEXNOW_KEYS_BY_HOST.get(bare_host, "")
+    indexnow_payload: dict[str, Any] = {"host": m["host"]}
+    if indexnow_key:
+        indexnow_payload["key"] = indexnow_key
+        indexnow_payload["keyLocation"] = f"https://{m['host']}/{indexnow_key}.txt"
+    else:
+        indexnow_payload["keyLocation"] = f"https://{m['host']}/indexnow-key.txt"
+    indexnow_payload["urlList"] = m["url_list"]
+
     payload = {
         "schema_version": 1,
         "launch_id": m["launch_id"],
@@ -313,11 +392,7 @@ def _build_01_web_indexnow(m: dict[str, Any]) -> str:
         "canonical_url": m["canonical_url"],
         "host": m["host"],
         "urlList": m["url_list"],
-        "indexnow_payload": {
-            "host": m["host"],
-            "keyLocation": f"https://{m['host']}/indexnow-key.txt",
-            "urlList": m["url_list"],
-        },
+        "indexnow_payload": indexnow_payload,
         "json_ld": {
             "dataset": dataset_ld,
             "faq_page": faq_ld,
@@ -425,8 +500,8 @@ def _build_04_svg_card(m: dict[str, Any]) -> str:
         y = start_y + idx * row_h
         frac = min(1.0, max(0.04, abs(item["value"]) / max_val))
         bw = int(round(bar_max_w * frac))
-        label = xml_escape(item["label"][:34])
-        val_txt = xml_escape(f"{item['value']:g}{(' ' + item['unit']) if item['unit'] else ''}")
+        label = _xml_text_escape(item["label"][:34])
+        val_txt = _xml_text_escape(f"{item['value']:g}{(' ' + item['unit']) if item['unit'] else ''}")
         fill = "#10b981" if idx == 0 else ("#38bdf8" if idx % 2 == 1 else "#818cf8")
         bars_svg.append(
             f'  <text x="64" y="{y + 24}" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600">{label}</text>'
@@ -441,12 +516,12 @@ def _build_04_svg_card(m: dict[str, Any]) -> str:
             f'  <text x="{bar_x + bar_max_w + 18}" y="{y + 24}" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="20" font-weight="700">{val_txt}</text>'
         )
 
-    title_trunc = m["title"][:70]
-    title_esc = xml_escape(title_trunc)
+    title_trunc = _strip_xml_illegal_chars(m["title"])[:70]
+    title_esc = _xml_text_escape(title_trunc)
     title_attr_esc = _xml_attr_escape(title_trunc)
-    host_esc = xml_escape(m["host"])
-    date_esc = xml_escape(m["published_utc"][:10])
-    lic_esc = xml_escape(m["license"])
+    host_esc = _xml_text_escape(m["host"])
+    date_esc = _xml_text_escape(m["published_utc"][:10])
+    lic_esc = _xml_text_escape(m["license"])
 
     svg = "\n".join(
         [
@@ -503,7 +578,9 @@ def _build_04_x_thread(m: dict[str, Any]) -> tuple[str, list[str]]:
 def _build_05_video_short_hook(m: dict[str, Any]) -> str:
     top = m["metrics"][0]
     top_str = f"{top['label']}: {top['value']:g}{(' ' + top['unit']) if top['unit'] else ''}"
-    payload = {
+    norm_host = m["host"].rstrip(".").lower()
+    is_ecoback = norm_host in ("getecoback.com", "www.getecoback.com")
+    payload: dict[str, Any] = {
         "schema_version": 1,
         "launch_id": m["launch_id"],
         "engine_site": m["engine_site"],
@@ -512,19 +589,37 @@ def _build_05_video_short_hook(m: dict[str, Any]) -> str:
         "schedule_utc": "17:00 UTC",
         "off_peak_dispatch_forbidden": True,
         "short_code": m["short_code"],
-        "go_hub_label": f"Rechner #{m['short_code']}",
-        "go_hub_url": f"https://{m['host']}/go.html#{m['short_code']}",
-        "target_url": m["canonical_url"],
-        "utm_campaign": f"atomizer-{m['launch_id']}",
-        "opening_hook_3s": f"{top_str} — check the live verified breakdown on {m['host']} (#{m['short_code']}).",
-        "visual_bridge_overlay": f"{m['host']}/go · #{m['short_code']}",
-        "duration_target_sec": 35,
-        "scenes": [
-            {"scene": 1, "sec": "0-3", "cue": f"Hook stat overlay: {top_str}"},
-            {"scene": 2, "sec": "3-18", "cue": f"Screen walkthrough of {m['canonical_url']} verified table"},
-            {"scene": 3, "sec": "18-35", "cue": f"Persistent CTA bridge: {m['host']}/go · #{m['short_code']}"},
-        ],
     }
+    if is_ecoback:
+        overlay_text = f"getecoback.com/go · #{m['short_code']}"
+        payload["go_hub_label"] = f"Rechner #{m['short_code']}"
+        payload["go_hub_url"] = f"https://getecoback.com/go.html#{m['short_code']}"
+    else:
+        overlay_text = f"{m['host']} · Launch #{m['short_code']}"
+        payload["cta_label"] = f"Launch #{m['short_code']}"
+        payload["cta_url"] = m["canonical_url"]
+    payload.update(
+        {
+            "target_url": m["canonical_url"],
+            "utm_campaign": f"atomizer-{m['launch_id']}",
+            "opening_hook_3s": f"{top_str} — check the live verified breakdown on {m['host']} (#{m['short_code']}).",
+            "visual_bridge_overlay": overlay_text,
+            "duration_target_sec": 35,
+            "scenes": [
+                {"scene": 1, "sec": "0-3", "cue": f"Hook stat overlay: {top_str}"},
+                {"scene": 2, "sec": "3-18", "cue": f"Screen walkthrough of {m['canonical_url']} verified table"},
+                {
+                    "scene": 3,
+                    "sec": "18-35",
+                    "cue": (
+                        f"Persistent CTA bridge: {overlay_text}"
+                        if is_ecoback
+                        else f"Persistent CTA: {m['canonical_url']} (#{m['short_code']})"
+                    ),
+                },
+            ],
+        }
+    )
     return json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
 
 
@@ -539,17 +634,17 @@ def _build_06_atom_xml(m: dict[str, Any]) -> str:
         [
             '<?xml version="1.0" encoding="UTF-8"?>',
             '<feed xmlns="http://www.w3.org/2005/Atom">',
-            f"  <title>{xml_escape(m['host'])} — Verified Data &amp; Tool Releases</title>",
-            f"  <id>{xml_escape(feed_id)}</id>",
-            f"  <updated>{xml_escape(m['published_utc'])}</updated>",
+            f"  <title>{_xml_text_escape(m['host'])} — Verified Data &amp; Tool Releases</title>",
+            f"  <id>{_xml_text_escape(feed_id)}</id>",
+            f"  <updated>{_xml_text_escape(m['published_utc'])}</updated>",
             f'  <link href="{_xml_attr_escape(feed_id)}" rel="self" type="application/atom+xml"/>',
             f'  <link href="https://{_xml_attr_escape(m["host"])}/" rel="alternate" type="text/html"/>',
             "  <entry>",
-            f"    <title>{xml_escape(m['title'])}</title>",
-            f"    <id>{xml_escape(entry_id)}</id>",
-            f"    <updated>{xml_escape(m['published_utc'])}</updated>",
+            f"    <title>{_xml_text_escape(m['title'])}</title>",
+            f"    <id>{_xml_text_escape(entry_id)}</id>",
+            f"    <updated>{_xml_text_escape(m['published_utc'])}</updated>",
             f'    <link href="{_xml_attr_escape(m["canonical_url"])}" rel="alternate" type="text/html"/>',
-            f"    <summary>{xml_escape(m['summary'] + ' | ' + metrics_txt)}</summary>",
+            f"    <summary>{_xml_text_escape(m['summary'] + ' | ' + metrics_txt)}</summary>",
             "  </entry>",
             "</feed>",
             "",
@@ -577,6 +672,16 @@ def _build_07_viral_embed_n8n(m: dict[str, Any]) -> str:
     md_alt = re.sub(r"[\r\n\u0085\u2028\u2029]+", " ", m["title"]).replace("[", "\\[").replace("]", "\\]")
     markdown_badge = f"[![{md_alt}]({m['badge_svg_url']})]({m['canonical_url']})"
 
+    parsed_api = urllib.parse.urlsplit(m["api_endpoint"])
+    n8n_fetch_url = m["api_endpoint"]
+    api_q_keys = {k.lower() for k, _ in urllib.parse.parse_qsl(parsed_api.query, keep_blank_values=True)}
+    if parsed_api.path.rstrip("/") == "/api/public/audit-json" and "url" not in api_q_keys:
+        base_no_frag = urllib.parse.urlunsplit(parsed_api._replace(fragment=""))
+        sep = "&" if parsed_api.query else "?"
+        n8n_fetch_url = (
+            f'={base_no_frag}{sep}url={{{{encodeURIComponent($env.TARGET_AUDIT_URL || "https://example.com")}}}}'
+        )
+
     n8n_workflow = {
         "name": f"{m['host']} — {m['title']} Weekly Monitor",
         "active": False,
@@ -590,7 +695,7 @@ def _build_07_viral_embed_n8n(m: dict[str, Any]) -> str:
                 "position": [240, 300],
             },
             {
-                "parameters": {"method": "GET", "url": m["api_endpoint"], "options": {"timeout": 15000}},
+                "parameters": {"method": "GET", "url": n8n_fetch_url, "options": {"timeout": 15000}},
                 "id": "fetch-public-oracle",
                 "name": "Fetch Public Verified Data",
                 "type": "n8n-nodes-base.httpRequest",

@@ -44,6 +44,6 @@ const bad = await crowdResponse({ EVENTS: { prepare() { throw new Error('d1 down
 assert.equal(bad.status, 503);
 assert.equal(bad.headers.get('cache-control'), 'no-store');
 const W = fs.readFileSync(new URL('analytics-worker/index.js', import.meta.url), 'utf8');
-assert.match(W, /aggregateCache\(request, ctx, 'crowd', 3600, \(\) => crowdResponse\(env\)\)/);
+assert.match(W, /aggregateCache\(request, ctx, 'crowd', 7200, \(\) => crowdResponse\(env\)\)/);
 assert.match(W, /'crowd_view'/);
 console.log('crowd: OK');

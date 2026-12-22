@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "launch_id": "launch-2026-12-22-siteready-profound-rescue-n273",
+  "engine_site": "E2_siteready_b2b",
+  "ops_engine_id": "ENG_07_AI_VIDEO_SPOKE",
+  "spoke_only_notice": "AI Video is strictly 1 of 10 engines (hard-capped <=2.0/20 ops pts). Never run video-only cycles.",
+  "schedule_utc": "17:00 UTC",
+  "off_peak_dispatch_forbidden": true,
+  "short_code": "27",
+  "cta_label": "Launch #27",
+  "cta_url": "https://siteready.agiscorecard.com/vs/profound",
+  "target_url": "https://siteready.agiscorecard.com/vs/profound",
+  "utm_campaign": "atomizer-launch-2026-12-22-siteready-profound-rescue-n273",
+  "opening_hook_3s": "Websites Audited (SMB+OSS): 273 sites — check the live verified breakdown on siteready.agiscorecard.com (#27).",
+  "visual_bridge_overlay": "siteready.agiscorecard.com · Launch #27",
+  "duration_target_sec": 35,
+  "scenes": [
+    {
+      "scene": 1,
+      "sec": "0-3",
+      "cue": "Hook stat overlay: Websites Audited (SMB+OSS): 273 sites"
+    },
+    {
+      "scene": 2,
+      "sec": "3-18",
+      "cue": "Screen walkthrough of https://siteready.agiscorecard.com/vs/profound verified table"
+    },
+    {
+      "scene": 3,
+      "sec": "18-35",
+      "cue": "Persistent CTA: https://siteready.agiscorecard.com/vs/profound (#27)"
+    }
+  ]
+}

@@ -1078,8 +1078,14 @@ jobs:
       - name: Dispatch verified changes to watch webhooks
         if: (github.event_name != 'push') && env.OUTCOME_READ_ONLY_RELEASE != 'true'
         id: st_dispatch
+        env:
+          DISPATCH_BEARER_SECRET: ${{ secrets.ADS_WATCH_SECRET }}
         run: |
-          r=$(curl -s -m 30 -X POST 'https://baipiaoji.com/api/dispatch-changes')
+          if [ -z "$DISPATCH_BEARER_SECRET" ]; then
+            echo "::warning::ADS_WATCH_SECRET 未配置，跳过 dispatch-changes 鉴权触发"
+            exit 0
+          fi
+          r=$(curl -s -m 30 -X POST 'https://baipiaoji.com/api/dispatch-changes' -H "Authorization: Bearer $DISPATCH_BEARER_SECRET")
           echo "$r"
           echo "$r" | grep -q '"ok":true' || { echo "::error::dispatch-changes 未返回 ok"; exit 1; }
         continue-on-error: true

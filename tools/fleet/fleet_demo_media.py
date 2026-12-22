@@ -34,6 +34,7 @@ import html
 import importlib.util
 import json
 import math
+import posixpath
 import re
 import shutil
 import subprocess
@@ -64,17 +65,24 @@ FROZEN_SUBSITE_PREFIXES: tuple[str, ...] = (
     "sites/agent-delivery-lab/",
 )
 
-_FORBIDDEN_CAPTURE_PATH_PREFIXES: tuple[str, ...] = (
-    "/01/",
-    "/p/",
-    "/auth/",
+ALLOWED_E2_E5_HOSTS: frozenset[str] = frozenset(
+    {
+        "siteready.agiscorecard.com",
+        "thedollscout.com",
+        "source.agiscorecard.com",
+        "baipiaoji.com",
+    }
+)
+
+_FORBIDDEN_CAPTURE_PATH_SEGMENTS: tuple[str, ...] = (
+    "/01",
+    "/p",
     "/auth",
-    "/account/",
     "/account",
-    "/members/",
     "/members",
 )
 
+_SAFE_ID_RE = re.compile(r"^[A-Za-z0-9_-]+\Z")
 _ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _ISO_DURATION_RE = re.compile(r"^PT(?:\d+H)?(?:\d+M)?\d+S$")
 
@@ -269,7 +277,7 @@ def build_engine_specs(repo_root: Path = REPO_ROOT) -> dict[str, dict[str, Any]]
 
 
 def _assert_safe_out_dir(out_dir: Path, *, repo_root: Path = REPO_ROOT) -> Path:
-    """Block output paths touching forbidden docs/opc-*, data/*, ecoback_shorts/*, or 13 frozen subsites."""
+    """Block output paths touching forbidden docs/opc-*, data/*, ecoback_shorts/*, sites/getecoback/*, .github/*, or 13 frozen subsites."""
     resolved = Path(out_dir).expanduser().resolve()
     root_resolved = repo_root.resolve()
     try:
@@ -286,34 +294,89 @@ def _assert_safe_out_dir(out_dir: Path, *, repo_root: Path = REPO_ROOT) -> Path:
         raise ValueError(f"Forbidden output path under data/: {rel_posix}")
     if rel_posix.startswith("ecoback_shorts/"):
         raise ValueError(f"Forbidden output path inside @ecobackde ecoback_shorts/: {rel_posix}")
+    if rel_posix.startswith("sites/getecoback/"):
+        raise ValueError(f"Forbidden output path inside @ecobackde sites/getecoback/: {rel_posix}")
+    if rel_posix.startswith(".github/"):
+        raise ValueError(f"Forbidden output path inside .github/: {rel_posix}")
     for frozen in FROZEN_SUBSITE_PREFIXES:
         if rel_posix.startswith(frozen):
             raise ValueError(f"Forbidden output path inside frozen subsite {frozen}: {rel_posix}")
     return resolved
 
 
+_ASCII_CTRL_RE = re.compile(r"[\x00-\x1f\x7f]")
+
+
+def _normalize_capture_path(raw_path: str) -> str:
+    """Iteratively percent-decode to fixed point, reject control chars, `;` params & residual `%`, collapse //, and posix-normalize."""
+    decoded = str(raw_path or "/")
+    if _ASCII_CTRL_RE.search(decoded):
+        raise ValueError(f"ASCII control characters forbidden in capture URL path: {raw_path!r}")
+    if ";" in decoded:
+        raise ValueError(f"Semicolon path parameter smuggling forbidden in capture URL path: {raw_path!r}")
+    for _ in range(10):
+        nxt = urllib.parse.unquote(decoded)
+        if nxt == decoded:
+            break
+        decoded = nxt
+    else:
+        if urllib.parse.unquote(decoded) != decoded:
+            raise ValueError(f"Excessive nested percent-encoding (>10 rounds) blocked in capture URL: {raw_path!r}")
+    if _ASCII_CTRL_RE.search(decoded):
+        raise ValueError(f"Percent-encoded ASCII control characters forbidden in capture URL path: {raw_path!r}")
+    if ";" in decoded or "%" in decoded:
+        raise ValueError(f"Residual percent-encoding or semicolon forbidden in capture URL path: {raw_path!r}")
+    decoded = decoded.replace("\\", "/")
+    collapsed = re.sub(r"/+", "/", decoded)
+    if not collapsed.startswith("/"):
+        collapsed = "/" + collapsed
+    norm = posixpath.normpath(collapsed)
+    if not norm.startswith("/"):
+        norm = "/" + norm
+    return norm.lower()
+
+
 def enforce_qa_audit_url(url: str) -> str:
-    """Enforce HTTPS, E2-E5 isolation, and mandatory `?ci_audit=1&__qa=1` GA4/D1 suppression params."""
-    raw = str(url or "").strip()
-    parsed = urllib.parse.urlparse(raw)
-    host = (parsed.hostname or "").lower()
-    if parsed.scheme != "https" or not host:
-        raise ValueError(f"Capture URL must use https:// with valid host: {url!r}")
+    """Enforce HTTPS, strict E2-E5 host allowlist, statutory/private route isolation, and `?ci_audit=1&__qa=1`."""
+    raw_in = str(url or "")
+    if _ASCII_CTRL_RE.search(raw_in):
+        raise ValueError(f"Capture URL must contain no ASCII control characters: {url!r}")
+    raw = raw_in.strip()
+    if not raw:
+        raise ValueError(f"Capture URL must be non-empty: {url!r}")
+    parsed = urllib.parse.urlsplit(raw)
+    if (
+        parsed.scheme != "https"
+        or not parsed.hostname
+        or parsed.username
+        or parsed.password
+        or "@" in parsed.netloc
+    ):
+        raise ValueError(f"Capture URL must use https:// with valid host and no credentials: {url!r}")
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise ValueError(f"Capture URL has invalid port: {url!r}") from exc
+    if port not in (None, 443):
+        raise ValueError(f"Capture URL must use default HTTPS port 443: {url!r}")
+
+    host = parsed.hostname.rstrip(".").lower()
     if host == "getecoback.com" or host.endswith(".getecoback.com"):
         raise ValueError(f"fleet_demo_media is strictly isolated from getecoback.com/@ecobackde: {url!r}")
-    path_lower = (parsed.path or "/").lower()
-    for blocked in _FORBIDDEN_CAPTURE_PATH_PREFIXES:
-        if path_lower == blocked or path_lower.startswith(blocked if blocked.endswith("/") else blocked + "/"):
+    if host not in ALLOWED_E2_E5_HOSTS:
+        raise ValueError(f"Capture URL host {host!r} not in strict E2-E5 allowlist: {url!r}")
+
+    norm_path = _normalize_capture_path(parsed.path or "/")
+    for blocked in _FORBIDDEN_CAPTURE_PATH_SEGMENTS:
+        if norm_path == blocked or norm_path.startswith(blocked + "/"):
             raise ValueError(f"Capture URL blocked on statutory/private route ({blocked}): {url!r}")
 
     query_pairs = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
-    existing = dict(query_pairs)
     filtered = [(k, v) for k, v in query_pairs if k not in ("ci_audit", "__qa")]
     filtered.append(("ci_audit", "1"))
     filtered.append(("__qa", "1"))
     new_query = urllib.parse.urlencode(filtered)
-    _ = existing  # keep explicit ordering with zero duplicate ci_audit/__qa keys
-    return urllib.parse.urlunparse(parsed._replace(query=new_query))
+    return urllib.parse.urlunsplit(parsed._replace(netloc=host, path=norm_path, query=new_query))
 
 
 def build_video_object_jsonld(spec: dict[str, Any]) -> dict[str, Any]:
@@ -639,7 +702,15 @@ def build_demo_bundle(
 ) -> dict[str, Any]:
     """Generate poster SVG, procedural WAV, VideoObject JSON-LD, and optional capture/render metadata."""
     safe_dir = _assert_safe_out_dir(out_dir, repo_root=repo_root)
-    engine_dir = safe_dir / spec["engine_id"]
+    engine_id = str(spec.get("engine_id") or "")
+    slug = str(spec.get("slug") or "")
+    if not _SAFE_ID_RE.match(engine_id):
+        raise ValueError(f"Invalid engine_id {engine_id!r}; must match ^[A-Za-z0-9_-]+$")
+    if not _SAFE_ID_RE.match(slug):
+        raise ValueError(f"Invalid slug {slug!r}; must match ^[A-Za-z0-9_-]+$")
+    engine_dir = (safe_dir / engine_id).resolve()
+    if not engine_dir.is_relative_to(safe_dir.resolve()):
+        raise ValueError(f"Engine output path escaped safe_dir: {engine_id!r}")
     engine_dir.mkdir(parents=True, exist_ok=True)
 
     video_ld = build_video_object_jsonld(spec)

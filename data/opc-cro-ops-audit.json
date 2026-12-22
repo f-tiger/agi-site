@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-22T06:56:51Z",
-  "overall_status": "ACTION_NEEDED",
+  "generated_at": "2026-12-22T19:54:19Z",
+  "overall_status": "CRITICAL_LEAK",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
     "E2_siteready_b2b": "STAGE_1_TRAFFIC_STARVED",
@@ -11,25 +11,25 @@
     "E3_thedollscout_us": "STAGE_2_CONVERSION_LEAK"
   },
   "counts": {
-    "p0_critical": 0,
-    "p1_high": 5,
+    "p0_critical": 1,
+    "p1_high": 9,
     "p2_medium": 2,
-    "info_optional_human_token": 2,
-    "autonomous_actionable_total": 7
+    "info_optional_human_token": 0,
+    "autonomous_actionable_total": 12
   },
   "top_autonomous_action": {
-    "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
-    "severity": "P1",
-    "engine": "E1_getecoback_de_au",
-    "leak_type": "AFFILIATE_SEARCH_LEAKAGE",
+    "id": "CRO_FLEET_WOW_SEVERE_CONTRACTION",
+    "severity": "P0",
+    "engine": "FLEET_ALL_ENGINES",
+    "leak_type": "TRAFFIC_WOW_CONTRACTION",
     "auto_owner": "morning_cro_0700",
-    "evidence": "getecoback 28d direct /dp/ click share is 26.7% (4/15 clicks < 50% target).",
-    "concrete_fix": "Audit top-clicked German pages in fleet-money.json and replace remaining /s?k= links with 5-gate verified /dp/ ASINs.",
+    "evidence": "GA4 v2 fleet external engaged sessions contracted -35.0% WoW (prev_7d=60).",
+    "concrete_fix": "Execute multi-engine external acquisition breakout (DR96 leaderboard/dataset + Dual A2A/SKILL + IndexNow + Ship-Loudly drop).",
     "target_files": [
-      "sites/getecoback/tools/apply_winter_cro_v3.py",
-      "sites/getecoback/data/winter-products-de.json"
+      "data/opc-ga4-truth.json",
+      "data/opc-cro-coo-scorecard.json"
     ],
-    "verification_cmd": "python3 tools/verify_getecoback.py"
+    "verification_cmd": "python3 tools/fleet/opc_cro_coo_scorecard.py --selftest --write"
   },
   "engines": {
     "E1_getecoback_de_au": {
@@ -69,9 +69,9 @@
         }
       ],
       "casefold_integrity_ok": true,
-      "clicks_28d": 15,
+      "clicks_28d": 16,
       "dp_clicks_28d": 4,
-      "dp_share_pct_28d": 26.7,
+      "dp_share_pct_28d": 25.0,
       "post_short_deploy_failed": false,
       "shorts_public_metrics": {
         "generated_at": "2026-12-22T06:56:39Z",
@@ -83,22 +83,17 @@
         "top_winner_views": 628,
         "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html"
       },
-      "channel_token_notes": [
-        {
-          "channel": "tiktok_api",
-          "status": "EXPIRED_INVALID_GRANT",
-          "detail": "TIKTOK_REFRESH_TOKEN returned invalid_grant (Ready-Pack artifact still exported cleanly; optional Chairman refresh unlocks API auto-publish)."
-        },
-        {
-          "channel": "youtube_oauth",
-          "status": "UPLOAD_ONLY_SCOPE",
-          "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks commentThreads.insert / videos.update; public view-count telemetry is already automated via zero-token Atom RSS)."
-        }
-      ],
+      "channel_token_notes": [],
       "funnel_stage": "STAGE_2_CONVERSION_LEAK"
     },
     "E2_siteready_b2b": {
-      "scans_7d": 0,
+      "scans_7d": 4,
+      "scans_7d_d1": 0,
+      "scans_7d_fused": 4,
+      "ga4_569305475_audit_viewed_28d": 17,
+      "ga4_569305475_audit_engaged_28d": 5,
+      "ga4_569305475_pricing_cta_clicked_28d": 1,
+      "ga4_569305475_ext_users_7d": 23,
       "checkout_starts_7d": 0,
       "checkout_errors_7d": 0,
       "hard_bounce_rate_pct": 0.0,
@@ -108,13 +103,13 @@
     "E4_buysomething_sourceradar": {
       "card_checkout_ok": true,
       "paid_orders_creem": 0,
-      "newest_sample_csv": "sample-2026-W51.csv",
-      "newest_sample_csv_age_days": 0.0,
+      "newest_sample_csv": "sample-2026-W52.csv",
+      "newest_sample_csv_age_days": 1.5,
       "funnel_stage": "STAGE_1_TRAFFIC_STARVED"
     },
     "E5_baipiaoji": {
       "payment_rails_ok": true,
-      "submit_post_views_7d": 157,
+      "submit_post_views_7d": 159,
       "submit_actions_7d": 0,
       "submit_ctr_pct": 0.0,
       "funnel_stage": "STAGE_2_CONVERSION_LEAK"
@@ -139,7 +134,7 @@
   "ga4_daily_operator_digest": {
     "checked": true,
     "schema_version": 2,
-    "age_hours": 0.0,
+    "age_hours": 8.4,
     "fresh_le_18h": true,
     "yesterday_fleet_external_users": 11,
     "yesterday_fleet_external_engaged": 7,
@@ -250,14 +245,54 @@
       "E5_baipiaoji"
     ]
   },
+  "ten_engine_ops_health": {
+    "checked": true,
+    "fleet_wow_engaged_delta_pct": -35.0,
+    "contracting_engines": [
+      {
+        "engine_id": "E1_getecoback_de_au",
+        "wow_engaged_pct": -30.8,
+        "prev_7d": 13.0
+      },
+      {
+        "engine_id": "E5_baipiaoji",
+        "wow_engaged_pct": -42.9,
+        "prev_7d": 28.0
+      },
+      {
+        "engine_id": "F0_agiscorecard_feeder",
+        "wow_engaged_pct": -46.2,
+        "prev_7d": 13.0
+      }
+    ],
+    "active_engines_7d": 10,
+    "dormant_engines_7d": [],
+    "final_grade": "C-",
+    "max_single_engine_share_7d_pct": 17.6,
+    "recommended_grade_ceiling": "A+"
+  },
   "auto_cro_actions": [
+    {
+      "id": "CRO_FLEET_WOW_SEVERE_CONTRACTION",
+      "severity": "P0",
+      "engine": "FLEET_ALL_ENGINES",
+      "leak_type": "TRAFFIC_WOW_CONTRACTION",
+      "auto_owner": "morning_cro_0700",
+      "evidence": "GA4 v2 fleet external engaged sessions contracted -35.0% WoW (prev_7d=60).",
+      "concrete_fix": "Execute multi-engine external acquisition breakout (DR96 leaderboard/dataset + Dual A2A/SKILL + IndexNow + Ship-Loudly drop).",
+      "target_files": [
+        "data/opc-ga4-truth.json",
+        "data/opc-cro-coo-scorecard.json"
+      ],
+      "verification_cmd": "python3 tools/fleet/opc_cro_coo_scorecard.py --selftest --write"
+    },
     {
       "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
       "severity": "P1",
       "engine": "E1_getecoback_de_au",
       "leak_type": "AFFILIATE_SEARCH_LEAKAGE",
       "auto_owner": "morning_cro_0700",
-      "evidence": "getecoback 28d direct /dp/ click share is 26.7% (4/15 clicks < 50% target).",
+      "evidence": "getecoback 28d direct /dp/ click share is 25.0% (4/16 clicks < 50% target).",
       "concrete_fix": "Audit top-clicked German pages in fleet-money.json and replace remaining /s?k= links with 5-gate verified /dp/ ASINs.",
       "target_files": [
         "sites/getecoback/tools/apply_winter_cro_v3.py",
@@ -281,6 +316,19 @@
       "verification_cmd": "python3 tools/verify_getecoback.py"
     },
     {
+      "id": "CRO_GA4_WOW_CONTRACTION_E1",
+      "severity": "P1",
+      "engine": "E1_getecoback_de_au",
+      "leak_type": "ENGINE_WOW_CONTRACTION",
+      "auto_owner": "morning_cro_0700",
+      "evidence": "E1_getecoback_de_au external engaged sessions contracted -30.8% WoW (prev_7d=13).",
+      "concrete_fix": "Clone top sprouting external queries, verify IndexNow/crawl-diet, and ship an off-site DR96/viral artifact drop.",
+      "target_files": [
+        "data/opc-ga4-truth.json"
+      ],
+      "verification_cmd": "python3 tools/fleet/opc_rsi_pain_miner.py --write"
+    },
+    {
       "id": "CRO_GA4_F0_DEEP_ARTICLES_ZERO_BRIDGE_CLICKS",
       "severity": "P1",
       "engine": "E2_siteready_b2b",
@@ -292,6 +340,19 @@
         "sites/agiscorecard/tools/build_home_focus.py"
       ],
       "verification_cmd": "python3 tools/fleet-analytics/coverage.py --site agiscorecard"
+    },
+    {
+      "id": "CRO_SR_GA4_ENGAGED_NO_PAID",
+      "severity": "P1",
+      "engine": "E2_siteready_b2b",
+      "leak_type": "CHECKOUT_PRE_PAY_FRICTION",
+      "auto_owner": "morning_cro_0700",
+      "evidence": "GA4 Property 569305475 recorded sr_audit_viewed=17, sr_audit_engaged=5, sr_pricing_cta_clicked=1 (ext_users_7d=23) with 0 verified paid orders.",
+      "concrete_fix": "Surface /vs/profound self-serve rescue ($9.90/$29/$79/$499) and 1-click badge drawer next to live audit scorecards.",
+      "target_files": [
+        "../siteready-cloud-private/apps/web/src/app/(marketing)/"
+      ],
+      "verification_cmd": "gh run list -R f-tiger/siteready-cloud-private --workflow ci.yml -L 2"
     },
     {
       "id": "CRO_TDS_US_KEEPALIVE_ZERO_CLICKS",
@@ -312,13 +373,39 @@
       "engine": "E5_baipiaoji",
       "leak_type": "CONVERSION_FUNNEL_DROPOFF",
       "auto_owner": "morning_cro_0700",
-      "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/157 views < 2.0%).",
+      "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/159 views < 2.0%).",
       "concrete_fix": "Sharpen post-submit OAuth/Creem $29/$79 instant dofollow value proof and keep search_empty < 25%.",
       "target_files": [
         "sites/baipiaoji/lib/search-results.mjs",
         "sites/baipiaoji/functions/api/submit.js"
       ],
       "verification_cmd": "node --test sites/baipiaoji/tests/*.test.mjs"
+    },
+    {
+      "id": "CRO_GA4_WOW_CONTRACTION_E5",
+      "severity": "P1",
+      "engine": "E5_baipiaoji",
+      "leak_type": "ENGINE_WOW_CONTRACTION",
+      "auto_owner": "morning_cro_0700",
+      "evidence": "E5_baipiaoji external engaged sessions contracted -42.9% WoW (prev_7d=28).",
+      "concrete_fix": "Clone top sprouting external queries, verify IndexNow/crawl-diet, and ship an off-site DR96/viral artifact drop.",
+      "target_files": [
+        "data/opc-ga4-truth.json"
+      ],
+      "verification_cmd": "python3 tools/fleet/opc_rsi_pain_miner.py --write"
+    },
+    {
+      "id": "CRO_GA4_WOW_CONTRACTION_F0",
+      "severity": "P1",
+      "engine": "F0_agiscorecard_feeder",
+      "leak_type": "ENGINE_WOW_CONTRACTION",
+      "auto_owner": "morning_cro_0700",
+      "evidence": "F0_agiscorecard_feeder external engaged sessions contracted -46.2% WoW (prev_7d=13).",
+      "concrete_fix": "Clone top sprouting external queries, verify IndexNow/crawl-diet, and ship an off-site DR96/viral artifact drop.",
+      "target_files": [
+        "data/opc-ga4-truth.json"
+      ],
+      "verification_cmd": "python3 tools/fleet/opc_rsi_pain_miner.py --write"
     },
     {
       "id": "CRO_GA4_MOBILE_ENGAGEMENT_DROP_E1",
@@ -345,33 +432,7 @@
         "tools/fleet/opc_customer_ux_audit.py"
       ],
       "verification_cmd": "python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read"
-    },
-    {
-      "id": "TOKEN_OPT_TIKTOK_REFRESH",
-      "severity": "INFO",
-      "engine": "E1_getecoback_de_au",
-      "leak_type": "OPTIONAL_EXTERNAL_TOKEN_EXPIRED",
-      "auto_owner": "optional_human_token",
-      "evidence": "Latest daily_ecoback_short.yml log reported TikTok refresh token invalid_grant.",
-      "concrete_fix": "Optional non-blocking: refresh TIKTOK_REFRESH_TOKEN secret when convenient (MOSS/CRO do not wait).",
-      "target_files": [
-        ".github/workflows/daily_ecoback_short.yml"
-      ],
-      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
-    },
-    {
-      "id": "TOKEN_OPT_YOUTUBE_FORCE_SSL",
-      "severity": "INFO",
-      "engine": "E1_getecoback_de_au",
-      "leak_type": "OPTIONAL_EXTERNAL_SCOPE_LIMITED",
-      "auto_owner": "optional_human_token",
-      "evidence": "Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS).",
-      "concrete_fix": "Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait).",
-      "target_files": [
-        "ecoback_shorts/run_daily_short.py"
-      ],
-      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
     }
   ],
-  "gh_probe_checked": true
+  "gh_probe_checked": false
 }

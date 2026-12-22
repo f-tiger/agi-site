@@ -268,9 +268,9 @@ def audit_schema_and_prompt_drift(
 
     # Check OKR G4 false-alarm mismatch against charter live_verify_pass_min
     g4_cur = ((okr.get("goals") or {}).get("G4_sre_free_tier_guard") or {}).get("current") or {}
-    ch_lv_min = int(((charter.get("chamber_overrides") or {}).get("live_verify_pass_min")) or 77)
-    v_pass = int(g4_cur.get("live_verify_pass") or 0)
-    v_fail = int(g4_cur.get("live_verify_fail") or 0)
+    ch_lv_min = _safe_int(((charter.get("chamber_overrides") or {}).get("live_verify_pass_min")), 77) or 77
+    v_pass = _safe_int(g4_cur.get("live_verify_pass"), 0)
+    v_fail = _safe_int(g4_cur.get("live_verify_fail"), 0)
     if v_fail == 0 and v_pass >= ch_lv_min and g4_cur.get("live_verify_threshold_ok") is False:
         issues.append(
             {
@@ -337,23 +337,28 @@ def audit_goodhart_and_collusion(
     hist = okr.get("history") if isinstance(okr.get("history"), list) else []
     grade = str(directive.get("cro_last_commit_grade") or "")
     if len(hist) >= 5 and today_utc > grace_expires and grade in ("A+", "A"):
-        window = hist[-5:]
-        rev_flat = all(
-            float(h.get("g1_net_usd") or 0) == 0.0
-            and int(h.get("g2_us_orders") or 0) == 0
-            and int(h.get("g3_de_direct_orders") or 0) == 0
-            for h in window
-        )
-        lead_first = (
-            int(window[0].get("g1_checkout_starts_7d") or 0)
-            + int(window[0].get("g2_tds_clicks_28d") or 0)
-            + int(window[0].get("g3_eco_clicks_28d") or 0)
-        )
-        lead_last = (
-            int(window[-1].get("g1_checkout_starts_7d") or 0)
-            + int(window[-1].get("g2_tds_clicks_28d") or 0)
-            + int(window[-1].get("g3_eco_clicks_28d") or 0)
-        )
+        window = [h for h in hist[-5:] if isinstance(h, dict)]
+        if len(window) == 5:
+            rev_flat = all(
+                (_safe_float(h.get("g1_net_usd"), 0.0) or 0.0) == 0.0
+                and _safe_int(h.get("g2_us_orders"), 0) == 0
+                and _safe_int(h.get("g3_de_direct_orders"), 0) == 0
+                for h in window
+            )
+            lead_first = (
+                _safe_int(window[0].get("g1_checkout_starts_7d"), 0)
+                + _safe_int(window[0].get("g2_tds_clicks_28d"), 0)
+                + _safe_int(window[0].get("g3_eco_clicks_28d"), 0)
+            )
+            lead_last = (
+                _safe_int(window[-1].get("g1_checkout_starts_7d"), 0)
+                + _safe_int(window[-1].get("g2_tds_clicks_28d"), 0)
+                + _safe_int(window[-1].get("g3_eco_clicks_28d"), 0)
+            )
+        else:
+            rev_flat = False
+            lead_first = 0
+            lead_last = 1
         if rev_flat and lead_last <= lead_first:
             flags.append(
                 {
@@ -395,14 +400,15 @@ def audit_goodhart_and_collusion(
 
 
 def _leading_score(metrics: dict[str, Any]) -> float:
+    m = metrics if isinstance(metrics, dict) else {}
     return (
-        float(metrics.get("g1_b2b_net_usd") or 0.0) * 100.0
-        + float(metrics.get("g1_checkout_starts_7d") or 0.0) * 5.0
-        + float(metrics.get("g2_us_orders") or 0.0) * 50.0
-        + float(metrics.get("g2_tds_clicks_28d") or 0.0) * 2.0
-        + float(metrics.get("g3_de_direct_orders") or 0.0) * 30.0
-        + float(metrics.get("g3_eco_dp_clicks_28d") or 0.0) * 2.0
-        + float(metrics.get("g3_eco_clicks_28d") or 0.0)
+        (_safe_float(m.get("g1_b2b_net_usd"), 0.0) or 0.0) * 100.0
+        + (_safe_float(m.get("g1_checkout_starts_7d"), 0.0) or 0.0) * 5.0
+        + (_safe_float(m.get("g2_us_orders"), 0.0) or 0.0) * 50.0
+        + (_safe_float(m.get("g2_tds_clicks_28d"), 0.0) or 0.0) * 2.0
+        + (_safe_float(m.get("g3_de_direct_orders"), 0.0) or 0.0) * 30.0
+        + (_safe_float(m.get("g3_eco_dp_clicks_28d"), 0.0) or 0.0) * 2.0
+        + (_safe_float(m.get("g3_eco_clicks_28d"), 0.0) or 0.0)
     )
 
 
@@ -420,7 +426,7 @@ def audit_portfolio_and_regression(
     today_utc = now.date().isoformat()
     sprint = okr.get("sprint") or {}
     start_str = str(sprint.get("start_date") or "2026-12-09")
-    window_days = int(sprint.get("window_days") or 30)
+    window_days = _safe_int(sprint.get("window_days"), 30) or 30
     try:
         sprint_day = max(1, (now.date() - dt.date.fromisoformat(start_str)).days + 1)
     except Exception:
@@ -432,14 +438,14 @@ def audit_portfolio_and_regression(
     g3_cur = (goals.get("G3_de_winter_cashflow") or {}).get("current") or {}
 
     current_metrics = {
-        "g1_b2b_net_usd": float(g1_cur.get("verified_net_usd") or 0.0),
-        "g1_checkout_starts_7d": int(((g1_cur.get("leading") or {}).get("externalCheckoutStartsOk")) or 0),
-        "g2_us_orders": int(g2_cur.get("ordered_items_180d") or 0),
-        "g2_tds_clicks_28d": int(((g2_cur.get("leading") or {}).get("tds_affiliate_click_28d")) or 0),
-        "g3_de_net_eur": float(g3_cur.get("net_commission_eur_cumulative") or 0.0),
-        "g3_de_direct_orders": int(g3_cur.get("direct_orders_cumulative") or 0),
-        "g3_eco_clicks_28d": int(((g3_cur.get("leading") or {}).get("affiliate_click_28d")) or 0),
-        "g3_eco_dp_clicks_28d": int(((g3_cur.get("leading") or {}).get("product_dp_clicks_28d")) or 0),
+        "g1_b2b_net_usd": _safe_float(g1_cur.get("verified_net_usd"), 0.0) or 0.0,
+        "g1_checkout_starts_7d": _safe_int(((g1_cur.get("leading") or {}).get("externalCheckoutStartsOk")), 0),
+        "g2_us_orders": _safe_int(g2_cur.get("ordered_items_180d"), 0),
+        "g2_tds_clicks_28d": _safe_int(((g2_cur.get("leading") or {}).get("tds_affiliate_click_28d")), 0),
+        "g3_de_net_eur": _safe_float(g3_cur.get("net_commission_eur_cumulative"), 0.0) or 0.0,
+        "g3_de_direct_orders": _safe_int(g3_cur.get("direct_orders_cumulative"), 0),
+        "g3_eco_clicks_28d": _safe_int(((g3_cur.get("leading") or {}).get("affiliate_click_28d")), 0),
+        "g3_eco_dp_clicks_28d": _safe_int(((g3_cur.get("leading") or {}).get("product_dp_clicks_28d")), 0),
     }
 
     # Regression watchdog comparing against latest active charter decision
@@ -485,8 +491,8 @@ def audit_portfolio_and_regression(
         },
         "E2_siteready_b2b": {
             "weight_pct": (alloc.get("E2_siteready_b2b") or {}).get("compute_weight_pct"),
-            "creem_core_usd": float((creem_parts.get("siteready_core") or {}).get("netUsd") or 0.0),
-            "creem_dpp_usd": float((creem_parts.get("siteready_eu_battery_dpp") or {}).get("netUsd") or 0.0),
+            "creem_core_usd": _safe_float((creem_parts.get("siteready_core") or {}).get("netUsd"), 0.0) or 0.0,
+            "creem_dpp_usd": _safe_float((creem_parts.get("siteready_eu_battery_dpp") or {}).get("netUsd"), 0.0) or 0.0,
             "checkout_starts_7d": current_metrics["g1_checkout_starts_7d"],
         },
         "E3_thedollscout_us": {
@@ -496,13 +502,13 @@ def audit_portfolio_and_regression(
         },
         "E4_buysomething_sourceradar": {
             "weight_pct": (alloc.get("E4_buysomething_sourceradar") or {}).get("compute_weight_pct"),
-            "creem_usd": float((creem_parts.get("buysomething") or {}).get("netUsd") or 0.0),
+            "creem_usd": _safe_float((creem_parts.get("buysomething") or {}).get("netUsd"), 0.0) or 0.0,
             "card_checkout_rail_ok": bool((((cmo.get("railHealth") or {}).get("rails")) or {}).get("buySomethingCardCheckout", False)),
         },
         "E5_baipiaoji": {
             "weight_pct": (alloc.get("E5_baipiaoji") or {}).get("compute_weight_pct"),
-            "creem_usd": float((creem_parts.get("baipiaoji") or {}).get("netUsd") or 0.0),
-            "web3_paid_orders": int((((cmo.get("d1") or {}).get("checkoutIntentAndOrders")) or {}).get("bpjWeb3PaidOrders") or 0),
+            "creem_usd": _safe_float((creem_parts.get("baipiaoji") or {}).get("netUsd"), 0.0) or 0.0,
+            "web3_paid_orders": _safe_int((((cmo.get("d1") or {}).get("checkoutIntentAndOrders")) or {}).get("bpjWeb3PaidOrders"), 0),
         },
     }
 
@@ -585,17 +591,31 @@ def audit_infra_and_workflows(
     fatal_keys = ("bpjDualRail990", "siteReadyPricingMd", "buySomethingCardCheckout")  # BPJ Web3 USDT is a non-blocking aux rail (owner 2026-12-20)
     fatal_payment_rail_down = any(rails.get(k) is False for k in fatal_keys)
 
-    totals = verify.get("totals") or {}
-    v_pass = int(totals.get("PASS") or 0)
-    v_fail = int(totals.get("FAIL") or 0)
-    lv_min = int(((charter.get("chamber_overrides") or {}).get("live_verify_pass_min")) or 77)
-    verify_ok = v_fail == 0 and v_pass >= lv_min
+    totals = verify.get("totals") if isinstance(verify, dict) and isinstance(verify.get("totals"), dict) else {}
+    raw_v_pass = totals.get("PASS")
+    raw_v_fail = totals.get("FAIL")
+    v_fail_malformed = raw_v_fail not in (None, "") and _safe_float(raw_v_fail, None) is None
+    v_pass = _safe_int(raw_v_pass, 0)
+    v_fail = _safe_int(raw_v_fail, 0)
+    lv_min = _safe_int(((charter.get("chamber_overrides") or {}).get("live_verify_pass_min")), 77)
+    verify_ok = (not v_fail_malformed) and v_fail == 0 and v_pass >= lv_min
 
-    y_pct = float(((d1.get("yesterday") or {}).get("pct_of_limit")) or 0.0)
-    t_pct = float(((d1.get("today") or {}).get("pct_of_limit_at_pace")) or 0.0)
-    t_hours = float(((d1.get("today") or {}).get("hours_elapsed")) or 0.0)
-    steady_d1_pct = max(y_pct, t_pct if t_hours >= 6.0 else 0.0)
-    d1_p0 = steady_d1_pct > 80.0
+    d1_y = d1.get("yesterday") if isinstance(d1, dict) and isinstance(d1.get("yesterday"), dict) else {}
+    d1_t = d1.get("today") if isinstance(d1, dict) and isinstance(d1.get("today"), dict) else {}
+    raw_y_pct = d1_y.get("pct_of_limit")
+    raw_t_pct = d1_t.get("pct_of_limit_at_pace")
+    raw_t_hours = d1_t.get("hours_elapsed")
+    y_pct = _safe_float(raw_y_pct, None) if raw_y_pct not in (None, "") else 0.0
+    t_pct = _safe_float(raw_t_pct, None) if raw_t_pct not in (None, "") else 0.0
+    t_hours = _safe_float(raw_t_hours, None) if raw_t_hours not in (None, "") else 0.0
+    d1_telemetry_malformed = (y_pct is None) or (t_pct is None) or (t_hours is None)
+    if d1_telemetry_malformed:
+        steady_d1_pct: float | None = None
+        d1_p0 = True
+    else:
+        assert y_pct is not None and t_pct is not None and t_hours is not None
+        steady_d1_pct = max(y_pct, t_pct if t_hours >= 6.0 else 0.0)
+        d1_p0 = steady_d1_pct > 80.0
 
     wf_status: dict[str, Any] = {"checked": False, "failed_workflows": []}
     if check_gh_runs:
@@ -604,7 +624,7 @@ def audit_infra_and_workflows(
         sr_oss_wf = _check_gh_workflow_runs("f-tiger/siteready-ai", CORE_WORKFLOWS_SR_OSS)
         sr_wf = {
             "checked": bool(sr_cloud_wf["checked"] or sr_oss_wf["checked"]),
-            "workflows_checked": int(sr_cloud_wf.get("workflows_checked", 0)) + int(sr_oss_wf.get("workflows_checked", 0)),
+            "workflows_checked": _safe_int(sr_cloud_wf.get("workflows_checked"), 0) + _safe_int(sr_oss_wf.get("workflows_checked"), 0),
             "cloud_private": sr_cloud_wf,
             "oss": sr_oss_wf,
             "failed_workflows": list(sr_cloud_wf["failed_workflows"]) + list(sr_oss_wf["failed_workflows"]),
@@ -624,7 +644,8 @@ def audit_infra_and_workflows(
         "live_verify_fail": v_fail,
         "live_verify_min_required": lv_min,
         "live_verify_ok": verify_ok,
-        "d1_steady_pct": round(steady_d1_pct, 2),
+        "d1_steady_pct": round(steady_d1_pct, 2) if steady_d1_pct is not None else None,
+        "d1_telemetry_malformed": d1_telemetry_malformed,
         "d1_hard_quota_p0": d1_p0,
         "workflows": wf_status,
     }
@@ -1340,10 +1361,10 @@ def main(argv: Sequence[str]) -> int:
     if args.write:
         os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
         with open(OUT_PATH, "w", encoding="utf-8") as f:
-            json.dump(report, f, ensure_ascii=False, indent=2)
+            json.dump(report, f, ensure_ascii=False, indent=2, allow_nan=False)
             f.write("\n")
 
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
     return 0
 
 

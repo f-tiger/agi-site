@@ -93,7 +93,7 @@ def render_html() -> str:
     faq_items = [
         (
             "How is the 2026 US-China Tariff Shock & Recall Index calculated?",
-            f"Every figure on this page is compiled directly from official public datasets: {len(entries)} Chapter 99 Section 301 headings from USITC HTS ({ladder.get('hts_release', '2026')}), {changes.get('count', len(fr_changes))} Federal Register general import-rule filings over the past {changes.get('window_days', 120)} days, and {recalls.get('window_days', 365)}-day CPSC recall keyword counts across {len(ranked_recalls)} curated consumer-goods categories.",
+            f"Every figure on this page is compiled directly from official public datasets: {len(entries)} Chapter 99 Section 301 headings from USITC HTS ({ladder.get('hts_release') or '2026'}), {changes.get('count', len(fr_changes))} Federal Register general import-rule filings over the past {changes.get('window_days', 120)} days, and {recalls.get('window_days', 365)}-day CPSC recall keyword counts across {len(ranked_recalls)} curated consumer-goods categories.",
         ),
         (
             "Does the $800 de minimis exemption apply to China-origin parcels in 2026?",
@@ -219,7 +219,7 @@ def render_html() -> str:
 
   <main>
     <section class="hero container">
-      <p class="hero-kicker">Updated {_esc(date_modified)} &middot; USITC HTS ({_esc(ladder.get('hts_release', '2026'))}) &middot; Federal Register &middot; CPSC API &middot; CC BY 4.0</p>
+      <p class="hero-kicker">Updated {_esc(date_modified)} &middot; USITC HTS ({_esc(ladder.get('hts_release') or '2026')}) &middot; Federal Register &middot; CPSC API &middot; CC BY 4.0</p>
       <h1>2026 US-China <span class="accent">Tariff Shock &amp; Recall Index</span></h1>
       <p class="hero-sub">
         Public ranked benchmark built strictly from official U.S. trade records: {len(entries)} Chapter 99 Section 301

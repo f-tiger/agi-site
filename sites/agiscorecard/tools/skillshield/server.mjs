@@ -1124,7 +1124,12 @@ export async function skillshieldRoute(request, env, ctx, options = {}) {
 
     // REST fallback: GET/POST /api/skillshield/mcp/<toolName>
     if (path.startsWith('/api/skillshield/mcp/')) {
-      const restTool = decodeURIComponent(path.slice('/api/skillshield/mcp/'.length));
+      let restTool;
+      try {
+        restTool = decodeURIComponent(path.slice('/api/skillshield/mcp/'.length));
+      } catch {
+        return jsonNoStore({ ok: false, error: 'Malformed tool path encoding' }, 400, corsHeaders);
+      }
       if (!SKILLSHIELD_TOOL_NAMES.has(restTool)) {
         return jsonNoStore({ ok: false, error: 'Unknown SkillShield MCP tool' }, 404, corsHeaders);
       }

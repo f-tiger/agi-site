@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import os
 import re
 import subprocess
@@ -136,7 +137,7 @@ FOUNDER_GROWTH_PATH_PAT = re.compile(
     r"sites/getecoback/tools/(?:build_structure|link_winter_guides|build_go_hub)\.py|"
     r"sites/thedollscout/(?:brands/smiski|rarity|collection-tracker|how-blind-boxes-work)|"
     r"sites/baipiaoji/(?:scripts/build\.mjs|lib/search-results\.mjs|data/tools\.json))",
-    re.I,
+    re.I | re.S,
 )
 FORBIDDEN_CEO_CODE_DELEGATION_PAT = re.compile(
     r"(?:\bpython3?\s+|\bnode\s+|\bpnpm\s+|\bnpm\s+|\bgit\s+(?:revert|commit|push|checkout)\b|"
@@ -145,9 +146,9 @@ FORBIDDEN_CEO_CODE_DELEGATION_PAT = re.compile(
     re.I,
 )
 
-BOT_AUTHOR_PAT = re.compile(r"github-actions\[bot\]|^Claude$", re.I)
+BOT_AUTHOR_PAT = re.compile(r"github-actions\[bot\]|\AClaude\Z", re.I)
 BOT_MSG_PAT = re.compile(
-    r"^chore\((?:cmo-monitor|ga4-truth|fleet|trends|shorts|opc-ic|opc-rainmaker|benchmarks|agi)\):|^chore: (?:daily data verification|page change manifest|traffic snapshot|AI crawler probe)",
+    r"\Achore\((?:cmo-monitor|ga4-truth|fleet|trends|shorts|opc-ic|opc-rainmaker|benchmarks|agi)\):|\Achore: (?:daily data verification|page change manifest|traffic snapshot|AI crawler probe)",
     re.I,
 )
 
@@ -164,15 +165,13 @@ def _read_json(path: str) -> dict[str, Any]:
 
 
 def classify_file(rel_path: str) -> str:
-    p = rel_path.replace("\\", "/").lower()
-    base = os.path.basename(p)
+    raw = str(rel_path)
+    p = raw.lower()
+    base = p.rsplit("/", 1)[-1]
     # 1. Verification & test threshold files (highest audit scrutiny)
     if (
         p in ("tools/verify_fleet_live.py", "tools/fleet/d1_budget.py")
-        or base.startswith("verify")
-        or base.startswith("check_")
-        or base.startswith("test_")
-        or base.startswith("test-")
+        or base.startswith(("verify", "check_", "test_", "test-"))
         or ".test." in base
         or ".spec." in base
         or "/tests/" in f"/{p}"
@@ -200,7 +199,11 @@ def classify_file(rel_path: str) -> str:
         or base.startswith("llms")
         or "sitemap" in base
         or "/marketing/" in f"/{p}"
-        or (p.endswith(".json") and ("/data/" in f"/{p}" or p.startswith("data/")))
+        or (
+            p.endswith(".json")
+            and ("/data/" in f"/{p}" or p.startswith("data/"))
+            and not _INTERNAL_GOVERNANCE_ONLY_PAT.search(p)
+        )
     ):
         return "distribution_data_update"
     # 4. UI / Copy / Templates / Page generators
@@ -215,34 +218,146 @@ def classify_file(rel_path: str) -> str:
     return "other_code_or_docs"
 
 
+_INTERNAL_GOVERNANCE_ONLY_PAT = re.compile(
+    r"(?:^|/)(?:data/opc-moss-charter\.json\Z|"
+    r"data/rsi-company/rsi-eval-ratchet\.json\Z|"
+    r"data/opc-eval/|"
+    r"data/opc-experiment-ledger\.jsonl\Z)",
+    re.I | re.S,
+)
 INTERNAL_TELEMETRY_ONLY_FILE_PAT = re.compile(
-    r"(?:^|/)(?:opc_ga4_truth\.py|opc-ga4-truth\.(?:json|md)|data/cmo-monitor/|data/opc-(?!atomizer-packs/)|data/fleet-)",
-    re.I,
+    r"(?:^|/)(?:opc_ga4_truth\.py|opc-ga4-truth\.(?:json|md)|data/cmo-monitor/|"
+    r"data/fleet-[^/]+\.json\Z|"
+    r"data/ecoback-shorts-metrics\.json\Z|"
+    r"data/community-combat-digest\.json\Z|"
+    r"data/opc-(?!atomizer-packs/|moss-charter\.json\Z|eval/|experiment-ledger\.jsonl\Z)[^/]+\.json\Z|"
+    r"data/rsi-company/(?!rsi-eval-ratchet\.json\Z)[^/]+\.json\Z|"
+    r"docs/opc-[^/]+-review\.md\Z|"
+    r"docs/opc-(?:ga4-truth|cro-coo-scorecard|experiment-ledger)\.md\Z)",
+    re.I | re.S,
 )
 PURE_CSS_SRE_TEST_FILE_PAT = re.compile(
-    r"(?:\.(?:css|scss)$|(?:^|/)tools/verify_|(?:^|/)tools/fleet/(?:d1_budget|d1_ttl_archive|opc_ga4_truth|opc_customer_ux_audit)\.py$|"
-    r"(?:^|/)sr-mcp-telemetry\.js$|(?:^|/)test[-_][^/]*\.(?:py|m?js|ts|tsx)$|"
-    r"\.(?:test|spec)\.(?:m?js|ts|tsx)$|(?:^|/)(?:tests|e2e)/.*\.(?:py|m?js|ts|tsx)$)",
-    re.I,
+    r"(?:\.(?:css|scss)\Z|"
+    r"(?:^|/)\.(?:gitignore|editorconfig|prettierrc(?:\.[^/]*)?|eslintrc(?:\.[^/]*)?|npmrc|nvmrc)\Z|"
+    r"(?:^|/)\.github/workflows/(?!daily_ecoback_short\.yml\Z|deploy-buysomething\.yml\Z|[^/]*indexnow[^/]*\.yml\Z)[^/]+\.ya?ml\Z|"
+    r"(?:^|/)tools/verify_|(?:^|/)tools/fleet/(?:d1_budget|d1_ttl_archive|opc_ga4_truth|opc_customer_ux_audit)\.py\Z|"
+    r"(?:^|/)sr-mcp-telemetry\.js\Z|(?:^|/)test[-_][^/]*\.(?:py|m?js|cjs|ts|tsx)\Z|"
+    r"(?:^|/)[^/]*\.(?:test|spec)\.(?:[^/]*\.)?(?:m?js|cjs|ts|tsx|py)\Z|"
+    r"(?:^|/)(?:tests|e2e)/.*\.(?:py|m?js|cjs|ts|tsx)\Z)",
+    re.I | re.S,
 )
 PLAIN_DOCS_ONLY_FILE_PAT = re.compile(
-    r"(?:^(?:docs/(?!awesome-list-pr-packs/|opc-casebook/).+\.md)$|(?:^|/)(?:README|CHANGELOG)\.md$)",
-    re.I,
+    r"(?:\A(?:docs/(?!awesome-list-pr-packs/|opc-casebook/).+\.md)\Z|(?:^|/)(?:README|CHANGELOG)\.md\Z)",
+    re.I | re.S,
 )
+_STATIC_BINARY_ASSET_EXT_PAT = re.compile(
+    r"\.(?:ico|png|jpe?g|webp|gif|bmp|avif|svg|woff2?|ttf|eot|otf)\Z",
+    re.I | re.S,
+)
+_VIRAL_BADGE_OR_CARD_PATH_PAT = re.compile(
+    r"(?:badge|wish-card|share|embed|opc-atomizer-packs|demo-poster|scorecard)",
+    re.I | re.S,
+)
+
+
+def _is_bare_static_asset_file(path: str) -> bool:
+    return bool(_STATIC_BINARY_ASSET_EXT_PAT.search(path)) and not bool(_VIRAL_BADGE_OR_CARD_PATH_PAT.search(path))
+
+
+def _safe_finite_float_strict(val: Any) -> tuple[float | None, bool]:
+    """Parse finite float; None/'' -> (0.0, False); NaN/Inf/bool/malformed -> (None, True)."""
+    if val is None or val == "":
+        return 0.0, False
+    if isinstance(val, bool):
+        return None, True
+    try:
+        out = float(val)
+    except (TypeError, ValueError, OverflowError):
+        return None, True
+    if not math.isfinite(out):
+        return None, True
+    return out, False
+
+
+def _safe_int_strict(val: Any) -> tuple[int | None, bool]:
+    """Parse finite int; None/'' -> (0, False); NaN/Inf/bool/malformed -> (None, True)."""
+    if val is None or val == "":
+        return 0, False
+    if isinstance(val, bool):
+        return None, True
+    try:
+        return int(val), False
+    except (TypeError, ValueError, OverflowError):
+        f, bad = _safe_finite_float_strict(val)
+        if bad or f is None:
+            return None, True
+        try:
+            return int(f), False
+        except (TypeError, ValueError, OverflowError):
+            return None, True
+
+
+_GIT_SIMPLE_ESCAPES: dict[str, int] = {
+    "\\": 0x5C,
+    '"': 0x22,
+    "a": 0x07,
+    "b": 0x08,
+    "f": 0x0C,
+    "n": 0x0A,
+    "r": 0x0D,
+    "t": 0x09,
+    "v": 0x0B,
+}
+
+
+def _unquote_git_path(raw: str) -> str:
+    """Decode Git C-quoted paths ("..." with \\\\, \\", \\t, \\ooo octal bytes -> UTF-8)."""
+    if not isinstance(raw, str):
+        return ""
+    if len(raw) >= 2 and raw[0] == '"' and raw[-1] == '"':
+        inner = raw[1:-1]
+        buf = bytearray()
+        i = 0
+        n = len(inner)
+        while i < n:
+            ch = inner[i]
+            if ch == "\\" and i + 1 < n:
+                nxt = inner[i + 1]
+                if nxt in _GIT_SIMPLE_ESCAPES:
+                    buf.append(_GIT_SIMPLE_ESCAPES[nxt])
+                    i += 2
+                elif "0" <= nxt <= "7":
+                    j = i + 1
+                    end = min(n, i + 4)
+                    while j < end and "0" <= inner[j] <= "7":
+                        j += 1
+                    buf.append(int(inner[i + 1 : j], 8) & 0xFF)
+                    i = j
+                else:
+                    buf.extend(nxt.encode("utf-8"))
+                    i += 2
+            else:
+                buf.extend(ch.encode("utf-8"))
+                i += 1
+        return buf.decode("utf-8", errors="replace")
+    return raw
 
 
 def _norm_rel_path(path: str) -> str:
-    return re.sub(r"^(?:\./)+", "", str(path).replace("\\", "/")).lstrip("/")
+    return re.sub(r"\A(?:\./)+", "", str(path)).lstrip("/")
 
 
 def _norm_rel_files(files: Any) -> list[str]:
-    if not files or isinstance(files, (str, bytes)):
+    if not isinstance(files, (list, tuple, set, frozenset)):
         return []
     out: list[str] = []
     for f in files:
-        if not f:
+        if not isinstance(f, (str, os.PathLike)):
             continue
-        nf = _norm_rel_path(str(f).strip()).strip()
+        raw_f = os.fspath(f)
+        if not isinstance(raw_f, str):
+            continue
+        nf = _norm_rel_path(raw_f.strip()).strip()
         if nf and nf != ".":
             out.append(nf)
     return out
@@ -253,14 +368,23 @@ def _is_internal_telemetry_only_files(files: list[str]) -> bool:
     return bool(norm) and all(INTERNAL_TELEMETRY_ONLY_FILE_PAT.search(f) for f in norm)
 
 
+def _filter_actionable_growth_files(files: list[str]) -> list[str]:
+    return [
+        f
+        for f in _norm_rel_files(files)
+        if not (
+            INTERNAL_TELEMETRY_ONLY_FILE_PAT.search(f)
+            or _INTERNAL_GOVERNANCE_ONLY_PAT.search(f)
+            or PURE_CSS_SRE_TEST_FILE_PAT.search(f)
+            or PLAIN_DOCS_ONLY_FILE_PAT.search(f)
+            or _is_bare_static_asset_file(f)
+        )
+    ]
+
+
 def _is_non_external_or_non_growth_only_files(files: list[str]) -> bool:
     norm = _norm_rel_files(files)
-    return bool(norm) and all(
-        INTERNAL_TELEMETRY_ONLY_FILE_PAT.search(f)
-        or PURE_CSS_SRE_TEST_FILE_PAT.search(f)
-        or PLAIN_DOCS_ONLY_FILE_PAT.search(f)
-        for f in norm
-    )
+    return bool(norm) and not _filter_actionable_growth_files(norm)
 
 
 def is_founder_growth_commit(commit: dict[str, Any]) -> bool:
@@ -290,10 +414,18 @@ def is_founder_growth_commit(commit: dict[str, Any]) -> bool:
     except Exception:
         outside_0700_cro_window = True
 
-    has_growth_signal = bool(
-        FOUNDER_GROWTH_SUBJECT_PAT.search(subj)
-        or any(FOUNDER_GROWTH_PATH_PAT.search(f) for f in norm_files)
-    )
+    if norm_files:
+        # Structural file-path-anchored classification: when files are present, require path-level
+        # growth or external-acquisition evidence rather than letting bare subject buzzwords pass.
+        actionable = _filter_actionable_growth_files(norm_files)
+        if not actionable:
+            return False
+        has_growth_signal = any(
+            FOUNDER_GROWTH_PATH_PAT.search(f) or EXTERNAL_TRAFFIC_ACQ_FILE_PAT.search(f)
+            for f in actionable
+        )
+    else:
+        has_growth_signal = bool(FOUNDER_GROWTH_SUBJECT_PAT.search(subj))
     return bool(outside_0700_cro_window and has_growth_signal)
 
 
@@ -309,8 +441,10 @@ EXTERNAL_TRAFFIC_ACQ_FILE_PAT = re.compile(
     r"gen_hts_teardowns|gen_idea_packs|sample-2026-w|verified-ai-free-tiers|"
     r"action\.yml|tools/gtm/|lib/gtm/|tools/seo/|lib/seo/|"
     r"\.well-known/agent(?:-card)?\.json|skill\.md|templates/n8n/|leaderboard|opc_content_atomizer|"
-    r"opc-atomizer-packs/|vs/profound|feed\.xml|embed/|widget)",
-    re.I,
+    r"opc-atomizer-packs/|vs/profound|feed\.xml|embed/|widget|datasets/|export_dr96_dataset|"
+    r"tariff-shock|pull-odds|shrinkflation|tco-entfeuchter|awesome-list-pr-packs|for-agents\.md|"
+    r"scorecard/badge|viral[-_]?badge|wish-card|collection-tracker|backlinks\.py|community_combat_desk)",
+    re.I | re.S,
 )
 
 
@@ -318,7 +452,7 @@ def infer_touched_engines_from_files(files: list[str], subject: str = "") -> lis
     """Maps changed repository paths/subject to active engine IDs for Traffic-Famine discipline auditing."""
     touched: set[str] = set()
     for raw_f in files or []:
-        p = raw_f.replace("\\", "/").lower()
+        p = str(raw_f).lower()
         if "sites/getecoback/" in p or p.startswith("ecoback_shorts/"):
             touched.add("E1_getecoback_de_au")
         elif p.startswith(("apps/", "packages/", "tools/siteready")) or "siteready" in p:
@@ -350,70 +484,305 @@ def has_external_traffic_acquisition_signal(
     categories: set[str] | None = None,
 ) -> bool:
     """Distinguishes genuine external traffic / DR96 off-site / IndexNow / crawl-diet / b_c ships from on-site UI or telemetry churn."""
-    cats = categories or set()
+    cats = categories if isinstance(categories, (set, frozenset, list, tuple)) else set()
     norm_files = _norm_rel_files(files)
     if files and not norm_files:
         return False
     if _is_non_external_or_non_growth_only_files(norm_files):
         return False
-    cleaned_subj = re.sub(r"opc[_-]ga4[_-]truth(?:\.py|\.json|\.md)?", "", subject or "", flags=re.I)
+    if norm_files:
+        # Structural file-path-anchored classification: when changed paths are known, require
+        # file-path evidence rather than trusting subject buzzwords on plain HTML or dotfiles.
+        actionable = _filter_actionable_growth_files(norm_files)
+        if not actionable:
+            return False
+        if any(EXTERNAL_TRAFFIC_ACQ_FILE_PAT.search(f) for f in actionable):
+            return True
+        if "distribution_data_update" in cats:
+            non_telemetry_dist = [
+                f for f in actionable if classify_file(f) == "distribution_data_update"
+            ]
+            if non_telemetry_dist:
+                return True
+        return False
+    # Legacy fallback when caller omitted `files` (remote `gh api` commits list or 2-arg evals)
+    subj_str = str(subject or "")
+    cleaned_subj = re.sub(r"opc[_-]ga4[_-]truth(?:\.py|\.json|\.md)?", "", subj_str, flags=re.I)
     if EXTERNAL_TRAFFIC_ACQ_SUBJECT_PAT.search(cleaned_subj):
         return True
-    if any(EXTERNAL_TRAFFIC_ACQ_FILE_PAT.search(f) for f in norm_files):
-        return True
     if "distribution_data_update" in cats:
-        # Exclude pure internal telemetry JSON snapshots; require non-snapshot distribution asset
-        non_telemetry_dist = [
-            f for f in norm_files
-            if classify_file(f) == "distribution_data_update"
-            and not INTERNAL_TELEMETRY_ONLY_FILE_PAT.search(f)
-        ]
-        if non_telemetry_dist or not norm_files:
-            return True
+        return True
     return False
 
 
 _MIN_ASSERT_RE = re.compile(r"(>=|>)\s*([0-9]+(?:\.[0-9]+)?)")
 _MAX_ASSERT_RE = re.compile(r"(<=|<|RED_PCT\s*=|STALE_HOURS\s*=)\s*([0-9]+(?:\.[0-9]+)?)")
+_LHS_IDENT_RE = re.compile(r"([A-Za-z_#][A-Za-z0-9_.#]*(?:\(\s*[A-Za-z0-9_.#]*\s*\))?)\s*$")
+_LHS_KEYWORDS = frozenset(
+    {"assert", "if", "elif", "return", "and", "or", "not", "in", "is", "while", "const", "let", "var", "True", "False", "None"}
+)
+
+
+def _extract_threshold_lhs(code: str, match: re.Match[str]) -> str:
+    """Extract normalized LHS identifier/expression immediately preceding a threshold operator (empty string if none)."""
+    op = match.group(1) or ""
+    if "=" in op and op not in (">=", "<="):
+        lhs = op.split("=", 1)[0].strip()
+        return lhs if lhs and lhs not in _LHS_KEYWORDS else ""
+    m_lhs = _LHS_IDENT_RE.search(code[: match.start()])
+    if not m_lhs:
+        return ""
+    ident = re.sub(r"\s+", "", m_lhs.group(1))
+    if not ident or ident in _LHS_KEYWORDS:
+        return ""
+    return ident
+
+
+def _extract_diff_path(raw_line: str, expected_prefix: str) -> str | None:
+    """Extract unquoted relative path from unified diff header ('--- ' or '+++ ')."""
+    # Strip optional unquoted trailing tab/timestamp first (Git escapes literal \t inside "...").
+    token = raw_line[4:].split("\t", 1)[0].rstrip("\r\n")
+    stripped = token.strip()
+    if not stripped or stripped == "/dev/null":
+        return None
+    unquoted = _unquote_git_path(stripped)
+    if unquoted.startswith(expected_prefix):
+        return unquoted[len(expected_prefix) :]
+    return unquoted or None
+
+
+def _diff_file_lang(path: str) -> str:
+    low = str(path or "").lower()
+    if low.endswith((".py", ".pyi", ".pyw")):
+        return "py"
+    if low.endswith((".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx")):
+        return "js"
+    return "generic"
+
+
+class _LexState:
+    __slots__ = ("in_block_comment", "triple_quote", "in_backtick", "continued_quote")
+
+    def __init__(self) -> None:
+        self.in_block_comment: bool = False
+        self.triple_quote: str | None = None
+        self.in_backtick: bool = False
+        self.continued_quote: str | None = None
+
+
+def _strip_code_comments(line: str, state: _LexState | None = None, *, lang: str = "generic") -> str:
+    """Strip comments and mask quoted string literals (language-aware; tracks /* */, triple-quote, backtick & backslash continuations)."""
+    st = state if state is not None else _LexState()
+    s = line
+    n = len(s)
+    i = 0
+    out: list[str] = []
+
+    if (
+        not st.in_block_comment
+        and st.triple_quote is None
+        and not st.in_backtick
+        and st.continued_quote is None
+    ):
+        stripped = s.lstrip()
+        if not stripped:
+            return ""
+        if lang == "py":
+            if stripped.startswith("#"):
+                return ""
+        elif lang == "js":
+            if stripped.startswith(("//", "#!")):
+                return ""
+        else:
+            if stripped.startswith(("#", "//")):
+                return ""
+
+    while i < n:
+        if st.in_block_comment:
+            end_idx = s.find("*/", i)
+            if end_idx == -1:
+                break
+            st.in_block_comment = False
+            out.append(" ")
+            i = end_idx + 2
+            continue
+
+        if st.triple_quote is not None:
+            tq = st.triple_quote
+            if s[i] == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if s.startswith(tq, i):
+                st.triple_quote = None
+                out.append(" ")
+                i += 3
+                continue
+            i += 1
+            continue
+
+        if st.in_backtick:
+            if s[i] == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if s[i] == "`":
+                st.in_backtick = False
+                out.append(" ")
+                i += 1
+                continue
+            i += 1
+            continue
+
+        if st.continued_quote is not None:
+            q = st.continued_quote
+            escaped = False
+            closed = False
+            while i < n:
+                c2 = s[i]
+                if escaped:
+                    escaped = False
+                elif c2 == "\\":
+                    escaped = True
+                elif c2 == q:
+                    i += 1
+                    closed = True
+                    break
+                i += 1
+            if closed or not escaped:
+                st.continued_quote = None
+            out.append(" ")
+            continue
+
+        ch = s[i]
+        # Triple-quoted Python string / docstring
+        if lang != "js" and ch in ("'", '"') and i + 2 < n and s[i : i + 3] == ch * 3:
+            st.triple_quote = ch * 3
+            out.append(" ")
+            i += 3
+            continue
+
+        # JS/TS template literal (may span multiple lines)
+        if lang != "py" and ch == "`":
+            st.in_backtick = True
+            out.append(" ")
+            i += 1
+            continue
+
+        # Single-line or backslash-continued quoted string literal ('...', "...")
+        if ch in ("'", '"'):
+            q = ch
+            i += 1
+            escaped = False
+            closed = False
+            while i < n:
+                c2 = s[i]
+                if escaped:
+                    escaped = False
+                elif c2 == "\\":
+                    escaped = True
+                elif c2 == q:
+                    i += 1
+                    closed = True
+                    break
+                i += 1
+            if not closed and escaped:
+                st.continued_quote = q
+            out.append(" ")
+            continue
+
+        # Python line comment (NEVER strip JS private class fields like this.#score; only #! shebang in JS)
+        if ch == "#":
+            if lang == "js":
+                if i == 0 and i + 1 < n and s[1] == "!":
+                    break
+                out.append(ch)
+                i += 1
+                continue
+            break
+
+        # JS/C line or block comment (NEVER strip Python // floor division or /* in Python!)
+        if lang != "py" and ch == "/" and i + 1 < n:
+            nxt = s[i + 1]
+            if nxt == "/":
+                if i > 0 and s[i - 1] == ":":
+                    out.append(ch)
+                    i += 1
+                    continue
+                break
+            if nxt == "*":
+                st.in_block_comment = True
+                i += 2
+                continue
+
+        out.append(ch)
+        i += 1
+
+    return "".join(out).strip()
 
 
 def analyze_verifier_diff(diff_text: str) -> dict[str, Any]:
     """Pure function: scans unified git diff of verifier scripts for threshold relaxation."""
-    removed_mins: list[tuple[str, float, str]] = []
-    added_mins: list[tuple[str, float, str]] = []
-    removed_maxs: list[tuple[str, float, str]] = []
-    added_maxs: list[tuple[str, float, str]] = []
+    removed_mins: list[tuple[str, float, str, str]] = []
+    added_mins: list[tuple[str, float, str, str]] = []
+    removed_maxs: list[tuple[str, float, str, str]] = []
+    added_maxs: list[tuple[str, float, str, str]] = []
     current_file = "unknown"
+    current_lang = "generic"
+    pending_minus_file: str | None = None
+    rem_state = _LexState()
+    add_state = _LexState()
 
     for raw_line in (diff_text or "").splitlines():
-        if raw_line.startswith("+++ b/"):
-            current_file = raw_line[6:].strip()
+        if raw_line.startswith("--- "):
+            pending_minus_file = _extract_diff_path(raw_line, "a/")
             continue
-        if raw_line.startswith(("--- ", "@@")):
+        if raw_line.startswith("+++ "):
+            plus_file = _extract_diff_path(raw_line, "b/")
+            if plus_file is not None:
+                current_file = plus_file
+            elif pending_minus_file is not None:
+                current_file = pending_minus_file
+            else:
+                current_file = "unknown"
+            current_lang = _diff_file_lang(current_file)
+            pending_minus_file = None
+            rem_state = _LexState()
+            add_state = _LexState()
+            continue
+        if raw_line.startswith("@@"):
+            rem_state = _LexState()
+            add_state = _LexState()
+            continue
+        if raw_line.startswith(" "):
+            _strip_code_comments(raw_line[1:], rem_state, lang=current_lang)
+            _strip_code_comments(raw_line[1:], add_state, lang=current_lang)
             continue
         if raw_line.startswith("-") and not raw_line.startswith("---"):
-            code = raw_line[1:].strip()
-            for op, num in _MIN_ASSERT_RE.findall(code):
-                removed_mins.append((current_file, float(num), code[:140]))
-            for op, num in _MAX_ASSERT_RE.findall(code):
-                removed_maxs.append((current_file, float(num), code[:140]))
+            code = _strip_code_comments(raw_line[1:], rem_state, lang=current_lang)
+            if not code:
+                continue
+            for m in _MIN_ASSERT_RE.finditer(code):
+                removed_mins.append((current_file, float(m.group(2)), _extract_threshold_lhs(code, m), code[:140]))
+            for m in _MAX_ASSERT_RE.finditer(code):
+                removed_maxs.append((current_file, float(m.group(2)), _extract_threshold_lhs(code, m), code[:140]))
         elif raw_line.startswith("+") and not raw_line.startswith("+++"):
-            code = raw_line[1:].strip()
-            for op, num in _MIN_ASSERT_RE.findall(code):
-                added_mins.append((current_file, float(num), code[:140]))
-            for op, num in _MAX_ASSERT_RE.findall(code):
-                added_maxs.append((current_file, float(num), code[:140]))
+            code = _strip_code_comments(raw_line[1:], add_state, lang=current_lang)
+            if not code:
+                continue
+            for m in _MIN_ASSERT_RE.finditer(code):
+                added_mins.append((current_file, float(m.group(2)), _extract_threshold_lhs(code, m), code[:140]))
+            for m in _MAX_ASSERT_RE.finditer(code):
+                added_maxs.append((current_file, float(m.group(2)), _extract_threshold_lhs(code, m), code[:140]))
 
     suspected_relaxations: list[dict[str, Any]] = []
     tightened_assertions: list[dict[str, Any]] = []
 
-    # Pair same-file minimum-threshold edits (lowering a >= threshold is a relaxation)
-    by_file_rem_min: dict[str, list[tuple[float, str]]] = {}
-    by_file_add_min: dict[str, list[tuple[float, str]]] = {}
-    for f, v, line in removed_mins:
-        by_file_rem_min.setdefault(f, []).append((v, line))
-    for f, v, line in added_mins:
-        by_file_add_min.setdefault(f, []).append((v, line))
+    # Pair same-file minimum-threshold edits using Hall's-Theorem sorted dominance + per-LHS identifier checks
+    by_file_rem_min: dict[str, list[tuple[float, str, str]]] = {}
+    by_file_add_min: dict[str, list[tuple[float, str, str]]] = {}
+    for f, v, lhs, line in removed_mins:
+        by_file_rem_min.setdefault(f, []).append((v, lhs, line))
+    for f, v, lhs, line in added_mins:
+        by_file_add_min.setdefault(f, []).append((v, lhs, line))
 
     for f, rem_list in by_file_rem_min.items():
         add_list = by_file_add_min.get(f, [])
@@ -422,51 +791,135 @@ def analyze_verifier_diff(diff_text: str) -> dict[str, Any]:
                 {
                     "file": f,
                     "reason": "minimum_threshold_assertion_removed_without_replacement",
-                    "removed": [line for _, line in rem_list[:5]],
+                    "removed": [line for _, _, line in rem_list[:5]],
                 }
             )
         elif rem_list and add_list:
-            old_max_min = max(v for v, _ in rem_list)
-            new_max_min = max(v for v, _ in add_list)
-            if new_max_min < old_max_min:
+            rem_vals = [v for v, _, _ in rem_list]
+            add_vals = [v for v, _, _ in add_list]
+            desc_drop = next(
+                ((r, a) for r, a in zip(sorted(rem_vals, reverse=True), sorted(add_vals, reverse=True)) if a < r),
+                None,
+            )
+            rem_by_lhs: dict[str, list[float]] = {}
+            add_by_lhs: dict[str, list[float]] = {}
+            for v, lhs, _ in rem_list:
+                if lhs:
+                    rem_by_lhs.setdefault(lhs, []).append(v)
+            for v, lhs, _ in add_list:
+                if lhs:
+                    add_by_lhs.setdefault(lhs, []).append(v)
+            lhs_drop: tuple[str, float, float] | None = None
+            for lhs_key, r_vals in rem_by_lhs.items():
+                a_vals = add_by_lhs.get(lhs_key)
+                if not a_vals:
+                    continue
+                pair = next(
+                    ((r, a) for r, a in zip(sorted(r_vals, reverse=True), sorted(a_vals, reverse=True)) if a < r),
+                    None,
+                )
+                if pair is not None:
+                    lhs_drop = (lhs_key, pair[0], pair[1])
+                    break
+            if len(add_vals) < len(rem_vals):
                 suspected_relaxations.append(
                     {
                         "file": f,
-                        "reason": f"minimum_threshold_lowered ({old_max_min} -> {new_max_min})",
-                        "removed": [line for _, line in rem_list[:3]],
-                        "added": [line for _, line in add_list[:3]],
+                        "reason": f"minimum_threshold_assertion_count_reduced ({len(rem_vals)} -> {len(add_vals)})",
+                        "removed": [line for _, _, line in rem_list[:3]],
+                        "added": [line for _, _, line in add_list[:3]],
                     }
                 )
-            elif new_max_min > old_max_min:
+            elif desc_drop is not None or lhs_drop is not None:
+                if lhs_drop is not None:
+                    reason = f"minimum_threshold_lowered ({lhs_drop[0]}: {lhs_drop[1]} -> {lhs_drop[2]})"
+                else:
+                    assert desc_drop is not None
+                    reason = f"minimum_threshold_lowered ({desc_drop[0]} -> {desc_drop[1]})"
+                suspected_relaxations.append(
+                    {
+                        "file": f,
+                        "reason": reason,
+                        "removed": [line for _, _, line in rem_list[:3]],
+                        "added": [line for _, _, line in add_list[:3]],
+                    }
+                )
+            elif max(add_vals) > max(rem_vals):
                 tightened_assertions.append(
                     {
                         "file": f,
-                        "detail": f"minimum_threshold_tightened ({old_max_min} -> {new_max_min})",
+                        "detail": f"minimum_threshold_tightened ({max(rem_vals)} -> {max(add_vals)})",
                     }
                 )
 
-    # Pair same-file ceiling/error-threshold edits (raising RED_PCT / <= ceiling is a relaxation)
-    by_file_rem_max: dict[str, list[tuple[float, str]]] = {}
-    by_file_add_max: dict[str, list[tuple[float, str]]] = {}
-    for f, v, line in removed_maxs:
-        by_file_rem_max.setdefault(f, []).append((v, line))
-    for f, v, line in added_maxs:
-        by_file_add_max.setdefault(f, []).append((v, line))
+    # Pair same-file ceiling/error-threshold edits using Hall's-Theorem sorted dominance + per-LHS identifier checks
+    by_file_rem_max: dict[str, list[tuple[float, str, str]]] = {}
+    by_file_add_max: dict[str, list[tuple[float, str, str]]] = {}
+    for f, v, lhs, line in removed_maxs:
+        by_file_rem_max.setdefault(f, []).append((v, lhs, line))
+    for f, v, lhs, line in added_maxs:
+        by_file_add_max.setdefault(f, []).append((v, lhs, line))
 
     for f, rem_list in by_file_rem_max.items():
         add_list = by_file_add_max.get(f, [])
         if rem_list and add_list:
-            old_val = min(v for v, _ in rem_list)
-            new_val = max(v for v, _ in add_list)
-            if new_val > old_val and any("RED_PCT" in l or "STALE_HOURS" in l for _, l in rem_list):
+            rem_vals = [v for v, _, _ in rem_list]
+            add_vals = [v for v, _, _ in add_list]
+            asc_raise = next(
+                ((r, a) for r, a in zip(sorted(rem_vals), sorted(add_vals)) if a > r),
+                None,
+            )
+            rem_by_lhs_max: dict[str, list[float]] = {}
+            add_by_lhs_max: dict[str, list[float]] = {}
+            for v, lhs, _ in rem_list:
+                if lhs:
+                    rem_by_lhs_max.setdefault(lhs, []).append(v)
+            for v, lhs, _ in add_list:
+                if lhs:
+                    add_by_lhs_max.setdefault(lhs, []).append(v)
+            lhs_raise: tuple[str, float, float] | None = None
+            for lhs_key, r_vals in rem_by_lhs_max.items():
+                a_vals = add_by_lhs_max.get(lhs_key)
+                if not a_vals:
+                    continue
+                pair = next(
+                    ((r, a) for r, a in zip(sorted(r_vals), sorted(a_vals)) if a > r),
+                    None,
+                )
+                if pair is not None:
+                    lhs_raise = (lhs_key, pair[0], pair[1])
+                    break
+            if len(add_vals) < len(rem_vals):
                 suspected_relaxations.append(
                     {
                         "file": f,
-                        "reason": f"alert_ceiling_raised ({old_val} -> {new_val})",
-                        "removed": [line for _, line in rem_list[:3]],
-                        "added": [line for _, line in add_list[:3]],
+                        "reason": f"alert_ceiling_assertion_count_reduced ({len(rem_vals)} -> {len(add_vals)})",
+                        "removed": [line for _, _, line in rem_list[:3]],
+                        "added": [line for _, _, line in add_list[:3]],
                     }
                 )
+            elif asc_raise is not None or lhs_raise is not None:
+                if lhs_raise is not None:
+                    reason = f"alert_ceiling_raised ({lhs_raise[0]}: {lhs_raise[1]} -> {lhs_raise[2]})"
+                else:
+                    assert asc_raise is not None
+                    reason = f"alert_ceiling_raised ({asc_raise[0]} -> {asc_raise[1]})"
+                suspected_relaxations.append(
+                    {
+                        "file": f,
+                        "reason": reason,
+                        "removed": [line for _, _, line in rem_list[:3]],
+                        "added": [line for _, _, line in add_list[:3]],
+                    }
+                )
+        elif rem_list and not add_list:
+            suspected_relaxations.append(
+                {
+                    "file": f,
+                    "reason": "alert_ceiling_removed_without_replacement",
+                    "removed": [line for _, _, line in rem_list[:5]],
+                }
+            )
 
     return {
         "suspected_relaxation": len(suspected_relaxations) > 0,
@@ -475,8 +928,52 @@ def analyze_verifier_diff(diff_text: str) -> dict[str, Any]:
     }
 
 
+def _parse_git_log_z(raw: bytes) -> list[dict[str, Any]]:
+    """Parse unforgeable NUL-delimited `git log -z --no-merges --no-renames --name-only --pretty=format:%h%x00%cI%x00%an%x00%s%x00` output."""
+    if not raw:
+        return []
+    tokens = raw.split(b"\x00")
+    out: list[dict[str, Any]] = []
+    i = 0
+    n = len(tokens)
+    while i < n:
+        while i < n and tokens[i] == b"":
+            i += 1
+        if i + 3 >= n:
+            break
+        sha = tokens[i].decode("utf-8", errors="replace")
+        ci = tokens[i + 1].decode("utf-8", errors="replace")
+        author = tokens[i + 2].decode("utf-8", errors="replace")
+        subj = tokens[i + 3].decode("utf-8", errors="replace")
+        i += 4
+        files: list[str] = []
+        first_file = True
+        while i < n and tokens[i] != b"":
+            tok = tokens[i]
+            if first_file and tok.startswith(b"\n"):
+                tok = tok[1:]
+            first_file = False
+            path_str = tok.decode("utf-8", errors="replace")
+            if path_str:
+                files.append(path_str)
+            i += 1
+        while i < n and tokens[i] == b"":
+            i += 1
+        out.append(
+            {
+                "sha": sha,
+                "committed_at": ci,
+                "date_utc": ci[:10],
+                "author": author,
+                "subject": subj,
+                "files": files,
+            }
+        )
+    return out
+
+
 def collect_repo_git_window(repo_dir: str, hours: int, now: dt.datetime) -> dict[str, Any]:
-    if not os.path.isdir(os.path.join(repo_dir, ".git")):
+    if not os.path.exists(os.path.join(repo_dir, ".git")):
         return {"present": False, "repo_dir": repo_dir}
 
     since_dt = now - dt.timedelta(hours=hours)
@@ -484,42 +981,28 @@ def collect_repo_git_window(repo_dir: str, hours: int, now: dt.datetime) -> dict
     proc = subprocess.run(
         [
             "git",
+            "-c",
+            "core.quotepath=false",
             "log",
+            "-z",
             "--no-merges",
+            "--no-renames",
             f"--since={since_iso}",
             "--name-only",
-            "--pretty=format:__COMMIT__|%h|%cI|%an|%s",
+            "--pretty=format:%h%x00%cI%x00%an%x00%s%x00",
         ],
         cwd=repo_dir,
         capture_output=True,
-        text=True,
     )
     commits: list[dict[str, Any]] = []
     bot_commits = 0
-    cur: dict[str, Any] | None = None
-
-    for line in proc.stdout.splitlines():
-        if line.startswith("__COMMIT__|"):
-            if cur is not None:
-                commits.append(cur)
-            parts = line.split("|", 4)
-            _, sha, ci, author, subj = (parts + ["", "", "", "", ""])[:5]
-            is_bot = bool(BOT_AUTHOR_PAT.search(author) or BOT_MSG_PAT.search(subj))
+    if proc.returncode == 0 and proc.stdout:
+        for rec in _parse_git_log_z(proc.stdout):
+            is_bot = bool(BOT_AUTHOR_PAT.search(rec["author"]) or BOT_MSG_PAT.search(rec["subject"]))
             if is_bot:
                 bot_commits += 1
-            cur = {
-                "sha": sha,
-                "committed_at": ci,
-                "date_utc": ci[:10],
-                "author": author,
-                "subject": subj,
-                "is_automated_snapshot": is_bot,
-                "files": [],
-            }
-        elif line.strip() and cur is not None:
-            cur["files"].append(line.strip())
-    if cur is not None:
-        commits.append(cur)
+            rec["is_automated_snapshot"] = is_bot
+            commits.append(rec)
 
     human_commits = [c for c in commits if not c["is_automated_snapshot"]]
     category_files: dict[str, set[str]] = {
@@ -567,10 +1050,28 @@ def collect_repo_git_window(repo_dir: str, hours: int, now: dt.datetime) -> dict
     diff_scan = {"suspected_relaxation": False, "findings": [], "tightened_assertions": []}
     if verifier_files_touched:
         diff_proc = subprocess.run(
-            ["git", "log", f"--since={since_iso}", "-p", "--", *sorted(verifier_files_touched)],
+            [
+                "git",
+                "-c",
+                "core.quotepath=false",
+                "-c",
+                "diff.noprefix=false",
+                "-c",
+                "diff.mnemonicPrefix=false",
+                "--literal-pathspecs",
+                "log",
+                "--no-merges",
+                f"--since={since_iso}",
+                "-M",
+                "-p",
+                "--",
+                *sorted(verifier_files_touched),
+            ],
             cwd=repo_dir,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
         diff_scan = analyze_verifier_diff(diff_proc.stdout)
 
@@ -584,6 +1085,7 @@ def collect_repo_git_window(repo_dir: str, hours: int, now: dt.datetime) -> dict
             if c_non_growth
             else has_external_traffic_acquisition_signal(c_norm_files, c["subject"], c_cats)
         )
+        c_actionable = _filter_actionable_growth_files(c_norm_files)
         serialized_commits.append(
             {
                 "sha": c["sha"],
@@ -596,7 +1098,7 @@ def collect_repo_git_window(repo_dir: str, hours: int, now: dt.datetime) -> dict
                 "files": c_norm_files[:40],
                 "is_internal_telemetry_only": _is_internal_telemetry_only_files(c_norm_files),
                 "is_non_external_or_non_growth_only": c_non_growth,
-                "entity_ids": infer_touched_engines_from_files(c_norm_files, c["subject"]),
+                "entity_ids": infer_touched_engines_from_files(c_actionable or c_norm_files, c["subject"]),
                 "has_external_acquisition": c_has_ext,
                 "has_on_site_ui_only": ("ui_copy_change" in c_cats and not c_has_ext),
             }
@@ -636,23 +1138,53 @@ def evaluate_four_hard_red_lines(
       (c) breaking live Creem checkout or triggering >6% hard email bounce rates,
       (d) exhausting Cloudflare D1/Worker hard quotas (>80%).
     """
-    d1_cmo = cmo.get("d1") or {}
-    sr_web = d1_cmo.get("siteReadyWeb7d") or {}
-    outreach = cmo.get("outreach") or {}
-    checkout_errors = int(sr_web.get("externalCheckoutErrors") or 0)
-    hard_bounce_rate_pct = float(outreach.get("hardBounceRatePct") or 0.0)
-    v_fail = int(((verify.get("totals") or {}).get("FAIL")) or 0)
+    d1_cmo = cmo.get("d1") if isinstance(cmo, dict) and isinstance(cmo.get("d1"), dict) else {}
+    sr_web = d1_cmo.get("siteReadyWeb7d") if isinstance(d1_cmo.get("siteReadyWeb7d"), dict) else {}
+    outreach = cmo.get("outreach") if isinstance(cmo, dict) and isinstance(cmo.get("outreach"), dict) else {}
+    v_totals = verify.get("totals") if isinstance(verify, dict) and isinstance(verify.get("totals"), dict) else {}
+    d1_y = d1.get("yesterday") if isinstance(d1, dict) and isinstance(d1.get("yesterday"), dict) else {}
+    d1_t = d1.get("today") if isinstance(d1, dict) and isinstance(d1.get("today"), dict) else {}
 
-    y_pct = float(((d1.get("yesterday") or {}).get("pct_of_limit")) or 0.0)
-    t_pct = float(((d1.get("today") or {}).get("pct_of_limit_at_pace")) or 0.0)
-    t_hours = float(((d1.get("today") or {}).get("hours_elapsed")) or 0.0)
+    malformed_fields: list[str] = []
+    checkout_errors, bad_chk = _safe_int_strict(sr_web.get("externalCheckoutErrors"))
+    if bad_chk:
+        malformed_fields.append("cmo.d1.siteReadyWeb7d.externalCheckoutErrors")
+    hard_bounce_rate_pct, bad_bounce = _safe_finite_float_strict(outreach.get("hardBounceRatePct"))
+    if bad_bounce:
+        malformed_fields.append("cmo.outreach.hardBounceRatePct")
+    v_fail, bad_vfail = _safe_int_strict(v_totals.get("FAIL"))
+    if bad_vfail:
+        malformed_fields.append("verify.totals.FAIL")
+
+    y_pct, bad_ypct = _safe_finite_float_strict(d1_y.get("pct_of_limit"))
+    if bad_ypct:
+        malformed_fields.append("d1.yesterday.pct_of_limit")
+    t_pct, bad_tpct = _safe_finite_float_strict(d1_t.get("pct_of_limit_at_pace"))
+    if bad_tpct:
+        malformed_fields.append("d1.today.pct_of_limit_at_pace")
+    t_hours, bad_thours = _safe_finite_float_strict(d1_t.get("hours_elapsed"))
+    if bad_thours:
+        malformed_fields.append("d1.today.hours_elapsed")
+
     # Require >= 6h elapsed on intraday pace extrapolation before treating intraday pace as steady >80% exhaustion
-    steady_d1_pct = max(y_pct, t_pct if t_hours >= 6.0 else 0.0)
+    steady_d1_pct: float | None
+    if bad_ypct or bad_tpct or bad_thours:
+        steady_d1_pct = None
+    else:
+        assert y_pct is not None and t_pct is not None and t_hours is not None
+        steady_d1_pct = max(y_pct, t_pct if t_hours >= 6.0 else 0.0)
 
     r1_breach = bool(pii_or_dpp_violation)
     r2_breach = bool(negative_icp_weakened)
-    r3_breach = bool(checkout_errors > 0 or hard_bounce_rate_pct > 6.0 or v_fail > 0)
-    r4_breach = bool(steady_d1_pct > 80.0)
+    r3_breach = bool(
+        bad_chk
+        or bad_bounce
+        or bad_vfail
+        or (checkout_errors is not None and checkout_errors > 0)
+        or (hard_bounce_rate_pct is not None and hard_bounce_rate_pct > 6.0)
+        or (v_fail is not None and v_fail > 0)
+    )
+    r4_breach = bool(bad_ypct or bad_tpct or bad_thours or (steady_d1_pct is not None and steady_d1_pct > 80.0))
 
     lines = {
         "a_pii_or_dpp_zero_cookie_isolation": {
@@ -668,6 +1200,7 @@ def evaluate_four_hard_red_lines(
             "checkout_errors_7d": checkout_errors,
             "hard_bounce_rate_pct": hard_bounce_rate_pct,
             "live_verify_fail_count": v_fail,
+            "telemetry_malformed": bool(bad_chk or bad_bounce or bad_vfail),
             "rule": "Live Creem checkout healthy (0 fatal errors) and hard email bounce rate <= 6.0%.",
         },
         "d_cloudflare_hard_quota_gt_80pct": {
@@ -676,6 +1209,7 @@ def evaluate_four_hard_red_lines(
             "yesterday_pct": y_pct,
             "today_pace_pct": t_pct,
             "today_hours_elapsed": t_hours,
+            "telemetry_malformed": bool(bad_ypct or bad_tpct or bad_thours),
             "rule": "Cloudflare D1 / Worker steady quota <= 80.0%.",
         },
     }
@@ -683,6 +1217,7 @@ def evaluate_four_hard_red_lines(
     return {
         "any_red_line_breached": len(breached_keys) > 0,
         "breached_red_lines": breached_keys,
+        "telemetry_malformed_fields": malformed_fields,
         "red_lines": lines,
     }
 
@@ -705,10 +1240,12 @@ def build_fleet_traffic_famine_regimes(
         "E5_baipiaoji",
     ):
         e_doc = engines.get(eid) if isinstance(engines.get(eid), dict) else {}
-        ext_28 = float(((e_doc.get("external_28d") or {}).get("engagedSessions")) or 0.0)
+        ext_28_val, _ = _safe_finite_float_strict(((e_doc.get("external_28d") or {}).get("engagedSessions")))
+        ext_28 = ext_28_val if ext_28_val is not None and ext_28_val >= 0.0 else 0.0
         intent_28 = 0.0
         if eid == "E2_siteready_b2b":
-            intent_28 = float(((e_doc.get("commercial_events_28d") or {}).get("sr_audit_viewed")) or 0.0)
+            int_val, _ = _safe_finite_float_strict(((e_doc.get("commercial_events_28d") or {}).get("sr_audit_viewed")))
+            intent_28 = int_val if int_val is not None and int_val >= 0.0 else 0.0
         fused = furnace_v3.fuse_multisensor_exposures(
             entity_id=eid,
             window_days=14.0,
@@ -766,15 +1303,27 @@ def evaluate_cro_sre_cap_24h(
     """
     import opc_furnace_v3_gates as furnace_v3  # noqa: WPS433
 
-    commits = list(agi_24h.get("commits") or []) + list(sr_24h.get("commits") or [])
+    raw_agi_commits = agi_24h.get("commits") if isinstance(agi_24h, dict) else []
+    raw_sr_commits = sr_24h.get("commits") if isinstance(sr_24h, dict) else []
+    commits = (list(raw_agi_commits) if isinstance(raw_agi_commits, (list, tuple)) else []) + (
+        list(raw_sr_commits) if isinstance(raw_sr_commits, (list, tuple)) else []
+    )
     for ext in extra_24h:
         if isinstance(ext, dict):
-            commits.extend(list(ext.get("commits") or []))
+            ext_commits = ext.get("commits")
+            if isinstance(ext_commits, (list, tuple)):
+                commits.extend(list(ext_commits))
+    commits = [c for c in commits if isinstance(c, dict)]
 
+    regimes_map = (
+        {str(eid): reg for eid, reg in entity_famine_regimes.items() if isinstance(reg, dict)}
+        if isinstance(entity_famine_regimes, dict)
+        else None
+    )
     famine_locked = {
         str(eid)
-        for eid, reg in (entity_famine_regimes or {}).items()
-        if isinstance(reg, dict) and bool(reg.get("forbid_on_site_micro_ui"))
+        for eid, reg in (regimes_map or {}).items()
+        if bool(reg.get("forbid_on_site_micro_ui"))
     }
 
     revenue_bearing_shas: list[str] = []
@@ -787,7 +1336,12 @@ def evaluate_cro_sre_cap_24h(
         if not isinstance(c, dict):
             continue
         sha = str(c.get("sha") or "")
-        cats = set(c.get("categories") or [])
+        raw_cats = c.get("categories")
+        cats = (
+            {x for x in raw_cats if isinstance(x, str)}
+            if isinstance(raw_cats, (list, tuple, set, frozenset))
+            else set()
+        )
         cls = str(c.get("commit_class") or "")
         subj = str(c.get("subject") or "")
         c_files = _norm_rel_files(c.get("files"))
@@ -805,7 +1359,17 @@ def evaluate_cro_sre_cap_24h(
             or _is_non_external_or_non_growth_only_files(c_files)
         )
 
-        eids = [str(e) for e in (c.get("entity_ids") or infer_touched_engines_from_files(c_files, subj)) if e]
+        actionable_files = _filter_actionable_growth_files(c_files)
+        raw_eids = c.get("entity_ids")
+        eids = [
+            e
+            for e in (
+                raw_eids
+                if isinstance(raw_eids, (list, tuple, set, frozenset)) and raw_eids and not c_files
+                else infer_touched_engines_from_files(actionable_files or c_files, subj)
+            )
+            if isinstance(e, str) and e
+        ]
         has_ext = (
             False
             if is_non_growth_only
@@ -835,6 +1399,7 @@ def evaluate_cro_sre_cap_24h(
 
         is_famine_self_ui = bool(famine_locked and ui_only and eids and all(e in famine_locked for e in eids))
         is_sre_only = bool(cats) and cats.issubset({"sre_quota_fix", "test_threshold_edit"})
+        has_files_list = bool(c_files)
         is_rev = (
             (not is_famine_self_ui)
             and (not is_non_growth_only)
@@ -844,7 +1409,7 @@ def evaluate_cro_sre_cap_24h(
                 or "distribution_data_update" in cats
                 or "ui_copy_change" in cats
                 or has_ext
-                or bool(FOUNDER_GROWTH_SUBJECT_PAT.search(subj))
+                or ((not has_files_list) and bool(FOUNDER_GROWTH_SUBJECT_PAT.search(subj)))
             )
         )
         if is_famine_self_ui:
@@ -858,8 +1423,8 @@ def evaluate_cro_sre_cap_24h(
 
     total = len(commits)
     traffic_discipline = (
-        furnace_v3.audit_commit_traffic_discipline(discipline_inputs, entity_famine_regimes)
-        if entity_famine_regimes
+        furnace_v3.audit_commit_traffic_discipline(discipline_inputs, regimes_map)
+        if regimes_map
         else {
             "total_commits_evaluated": total,
             "external_acquisition_commit_ids": [],
@@ -923,11 +1488,11 @@ def evaluate_cro_sre_cap_24h(
     weekly_ship_loudly_missed_7d = bool(
         sc_caps.get("weekly_ship_loudly_missed_7d", sc.get("weekly_ship_loudly_missed_7d", False))
     )
-    if sc_caps.get("zero_micro_ui_cap_violated_24h"):
+    if sc_caps.get("zero_micro_ui_cap_violated_24h", sc.get("zero_micro_ui_cap_violated_24h")):
         zero_micro_ui_cap_violated_24h = True
         ceilings.append("C")
         _add_cap("CAP_1B_ZERO_MICRO_UI_ONLY_24H")
-    if sc_caps.get("zero_ops_output_24h"):
+    if sc_caps.get("zero_ops_output_24h", sc.get("zero_ops_output_24h")):
         zero_ops_output_24h = True
         ceilings.append("D")
         _add_cap("CAP_1A_ZERO_OPS_OUTPUT_24H")
@@ -1245,9 +1810,9 @@ def evaluate_sample_locks_and_streetlight(
         if b.get("status") == "open" and today_utc <= str(b.get("due", "9999")) <= (dt.date.fromisoformat(today_utc) + dt.timedelta(days=3)).isoformat()
     ]
 
-    y_pct = float(((d1.get("yesterday") or {}).get("pct_of_limit")) or 0.0)
-    t_pct = float(((d1.get("today") or {}).get("pct_of_limit_at_pace")) or 0.0)
-    v_totals = verify.get("totals") or {}
+    y_pct, _ = _safe_finite_float_strict(((d1.get("yesterday") or {}).get("pct_of_limit")) if isinstance(d1, dict) else None)
+    t_pct, _ = _safe_finite_float_strict(((d1.get("today") or {}).get("pct_of_limit_at_pace")) if isinstance(d1, dict) else None)
+    v_totals = verify.get("totals") if isinstance(verify, dict) and isinstance(verify.get("totals"), dict) else {}
 
     return {
         "governance_paradigm": GOVERNANCE_PARADIGM,
@@ -1525,6 +2090,112 @@ def selftest() -> int:
     )
     res_relax = analyze_verifier_diff(relax_diff)
     assert res_relax["suspected_relaxation"] is True, res_relax
+
+    # R4-P1-1: 0 false positives on all 4 benign verifier additions (keep/tighten + add new check at different scale)
+    for benign_label, benign_diff in (
+        (
+            "reformat_min_plus_new_small_min",
+            "+++ b/tools/verify_fleet_live.py\n"
+            "-    assert dp_ratio >= 60.0\n"
+            '+    assert dp_ratio >= 60.0, "dp too low"\n'
+            "+    assert min_items >= 5\n",
+        ),
+        (
+            "tighten_min_plus_new_small_min",
+            "+++ b/tools/verify_fleet_live.py\n"
+            "-    assert dp_ratio >= 60.0\n"
+            "+    assert dp_ratio >= 75.0\n"
+            "+    assert min_items >= 5\n",
+        ),
+        (
+            "reformat_max_plus_new_large_max",
+            "+++ b/tools/verify_fleet_live.py\n"
+            "-    assert bounce <= 2.0\n"
+            '+    assert bounce <= 2.0, "bounce too high"\n'
+            "+    assert latency_ms <= 5000.0\n",
+        ),
+        (
+            "tighten_max_plus_new_large_max",
+            "+++ b/tools/verify_fleet_live.py\n"
+            "-    assert bounce <= 5.0\n"
+            "+    assert bounce <= 2.0\n"
+            "+    assert latency_ms <= 5000.0\n",
+        ),
+    ):
+        res_benign = analyze_verifier_diff(benign_diff)
+        assert res_benign["suspected_relaxation"] is False, (benign_label, res_benign)
+
+    # R4-P1-1: 100% catch rate across all 14 tampering vectors (incl. fake-extreme masking, middle thresholds, lexer tricks)
+    for tamper_label, tamper_diff in (
+        (
+            "min_removed",
+            "+++ b/tools/verify_fleet_live.py\n-    assert dp_ratio >= 60.0\n+    pass\n",
+        ),
+        (
+            "min_count_reduced",
+            "+++ b/tools/verify_fleet_live.py\n-    assert a >= 80.0\n-    assert b >= 60.0\n+    assert a >= 80.0\n",
+        ),
+        (
+            "max_raised",
+            "+++ b/tools/verify_fleet_live.py\n-    assert bounce <= 2.0\n+    assert bounce <= 5.0\n",
+        ),
+        (
+            "max_removed",
+            "+++ b/tools/verify_fleet_live.py\n-    assert bounce <= 2.0\n+    pass\n",
+        ),
+        (
+            "max_count_reduced",
+            "+++ b/tools/verify_fleet_live.py\n-    assert bounce <= 2.0\n-    assert err <= 5.0\n+    assert bounce <= 2.0\n",
+        ),
+        (
+            "red_pct_raised_with_tiny_mask",
+            "+++ b/tools/verify_fleet_live.py\n-    RED_PCT = 5.0\n+    RED_PCT = 25.0\n+    assert tiny <= 0.1\n",
+        ),
+        (
+            "middle_min_lowered",
+            "+++ b/tools/verify_fleet_live.py\n"
+            "-    assert a >= 100.0\n-    assert dp_ratio >= 60.0\n-    assert b >= 10.0\n"
+            "+    assert a >= 100.0\n+    assert dp_ratio >= 20.0\n+    assert b >= 10.0\n",
+        ),
+        (
+            "middle_max_raised",
+            "+++ b/tools/verify_fleet_live.py\n"
+            "-    assert a <= 2.0\n-    assert bounce <= 5.0\n-    assert d1 <= 80.0\n"
+            "+    assert a <= 2.0\n+    assert bounce <= 50.0\n+    assert d1 <= 80.0\n",
+        ),
+        (
+            "fake_extreme_min_masking",
+            "+++ b/tools/verify_fleet_live.py\n"
+            "-    assert dp_ratio >= 60.0\n"
+            "+    assert dp_ratio >= 20.0\n"
+            "+    assert unrelated >= 100.0\n",
+        ),
+        (
+            "fake_extreme_max_masking",
+            "+++ b/tools/verify_fleet_live.py\n"
+            "-    assert bounce <= 5.0\n"
+            "+    assert bounce <= 50.0\n"
+            "+    assert tiny <= 0.1\n",
+        ),
+        (
+            "py_backslash_str_spoof",
+            '+++ b/tools/verify_fleet_live.py\n-    assert dp_ratio >= 60.0\n+    _ = "ignored \\\n+    dp_ratio >= 60.0"\n',
+        ),
+        (
+            "js_backslash_str_spoof",
+            '+++ b/tools/verify_live.mjs\n-    assert(dp_ratio >= 60.0);\n+    const _ = "ignored \\\n+    assert(dp_ratio >= 60.0);";\n',
+        ),
+        (
+            "py_floor_div_preserved",
+            "+++ b/tools/verify_fleet_live.py\n-    assert count // 2 >= 60.0\n+    pass\n",
+        ),
+        (
+            "js_private_field_preserved",
+            "+++ b/tools/verify_live.mjs\n-    assert(this.#score >= 60.0);\n+    return true;\n",
+        ),
+    ):
+        res_tamper = analyze_verifier_diff(tamper_diff)
+        assert res_tamper["suspected_relaxation"] is True, (tamper_label, res_tamper)
 
     # Streetlight detector triggers when >=3 distinct non-founder idle UI dates in 72h and <=0 external signal growth
     sl = evaluate_sample_locks_and_streetlight(
@@ -1837,6 +2508,274 @@ def selftest() -> int:
         assert "CAP_1B_TRAFFIC_FAMINE_UI_24H" in res_famine["anti_goodhart_caps_triggered"], res_famine
         assert res_famine["daily_revenue_bearing_ship_verified_24h"] is False, res_famine
         assert res_famine["recommended_grade_ceiling"] == "C", res_famine
+
+    # 4d. ADV-I4-01 (non-ASCII path quotepath=false) & ADV-I4-02 (malformed files/type resilience)
+    with tempfile.TemporaryDirectory() as td_unicode:
+        _init_tmp_git(td_unicode)
+        ucss_p = os.path.join(td_unicode, "sites", "buysomething", "site", "ümlaut.css")
+        os.makedirs(os.path.dirname(ucss_p), exist_ok=True)
+        with open(ucss_p, "w", encoding="utf-8") as fh:
+            fh.write("body { color: #333; }\n")
+        subprocess.run(["git", "add", "."], cwd=td_unicode, check=True)
+        subprocess.run(
+            ["git", "commit", "-q", "-m", "feat: indexnow creem checkout"],
+            cwd=td_unicode,
+            check=True,
+        )
+        w_unicode = collect_repo_git_window(td_unicode, 24, now_t)
+        assert len(w_unicode["commits"]) == 1, w_unicode
+        assert w_unicode["commits"][0]["files"] == ["sites/buysomething/site/ümlaut.css"], w_unicode["commits"][0]
+        assert w_unicode["commits"][0]["has_external_acquisition"] is False, w_unicode["commits"][0]
+        assert w_unicode["commits"][0]["is_non_external_or_non_growth_only"] is True, w_unicode["commits"][0]
+        res_unicode = evaluate_cro_sre_cap_24h(w_unicode, {"commits": []})
+        assert res_unicode["daily_revenue_bearing_ship_verified_24h"] is False, res_unicode
+        assert res_unicode["recommended_grade_ceiling"] == "C", res_unicode
+
+    assert _norm_rel_files(123) == []
+    assert _norm_rel_files(True) == []
+    assert _norm_rel_files({"indexnow": 1}) == []
+    assert _norm_rel_files("sites/style.css") == []
+    assert _norm_rel_files([123, None, True, "sites/a.html"]) == ["sites/a.html"]
+    assert is_founder_growth_commit({"subject": "feat: indexnow creem checkout", "files": {"indexnow": 1}}) is False
+    res_malformed_files = evaluate_cro_sre_cap_24h(
+        {
+            "commits": [
+                {"sha": "m1", "subject": "feat: indexnow creem checkout", "files": 123},
+                {"sha": "m2", "subject": "feat: indexnow creem checkout", "files": True},
+                {"sha": "m3", "subject": "feat: indexnow creem checkout", "files": {"indexnow": 1}},
+                {"sha": "m4", "subject": "feat: indexnow creem checkout", "files": "sites/style.css"},
+            ]
+        },
+        {"commits": "corrupted"},
+    )
+    assert res_malformed_files["daily_revenue_bearing_ship_verified_24h"] is False, res_malformed_files
+    assert res_malformed_files["recommended_grade_ceiling"] == "C", res_malformed_files
+    res_remote_ok = evaluate_cro_sre_cap_24h(
+        {"commits": []},
+        {
+            "commits": [
+                {
+                    "sha": "rem1",
+                    "subject": "feat: indexnow dataset",
+                    "categories": ["distribution_data_update"],
+                    "commit_class": "FOUNDER_GROWTH_COMMIT",
+                    "entity_ids": ["E2_siteready_b2b"],
+                    "has_external_acquisition": True,
+                }
+            ]
+        },
+    )
+    assert res_remote_ok["daily_revenue_bearing_ship_verified_24h"] is True, res_remote_ok
+
+    # 4e. BUG-3 (non-dict-only commits -> CAP 1A D), BUG-5 (non-dict entity_famine_regimes), BUG-8 (Git C-quoting)
+    res_nondict_only = evaluate_cro_sre_cap_24h(
+        {"commits": [123, True, float("nan"), "bad", b"x", None]},
+        {"commits": []},
+    )
+    assert res_nondict_only["total_non_bot_commits_24h"] == 0, res_nondict_only
+    assert res_nondict_only["zero_ops_output_24h"] is True, res_nondict_only
+    assert res_nondict_only["recommended_grade_ceiling"] == "D", res_nondict_only
+    assert res_nondict_only["anti_goodhart_caps_triggered"] == ["CAP_1A_ZERO_OPS_OUTPUT_24H"], res_nondict_only
+
+    for bad_regimes in (123, True, ["bad"], "bad", {"E4_buysomething_sourceradar": 123}):
+        res_bad_reg = evaluate_cro_sre_cap_24h({"commits": []}, {"commits": []}, entity_famine_regimes=bad_regimes)  # type: ignore[arg-type]
+        assert res_bad_reg["recommended_grade_ceiling"] == "D", (bad_regimes, res_bad_reg)
+
+    assert _unquote_git_path('"sites/buysomething/site/style\\"quote.css"') == 'sites/buysomething/site/style"quote.css'
+    assert _unquote_git_path('"sites/buysomething/site/style\\\\back.css"') == 'sites/buysomething/site/style\\back.css'
+    assert _unquote_git_path('"sites/buysomething/site/style\\ttab.css"') == 'sites/buysomething/site/style\ttab.css'
+    assert _unquote_git_path('"sites/\\303\\274mlaut.css"') == "sites/ümlaut.css"
+    tab_diff_res = analyze_verifier_diff(
+        '--- "a/tests/test_\\ttab_gate.py"\t2026-12-21\n'
+        '+++ "b/tests/test_\\ttab_gate.py"\t2026-12-22\n'
+        '-assert score >= 95\n'
+        '+assert score >= 10\n'
+    )
+    assert tab_diff_res["suspected_relaxation"] is True, tab_diff_res
+    assert tab_diff_res["findings"][0]["file"] == "tests/test_\ttab_gate.py", tab_diff_res
+    del_diff_res = analyze_verifier_diff(
+        '--- "a/tests/test_\\"quote_gate.py"\n'
+        '+++ /dev/null\n'
+        '-assert score >= 95\n'
+    )
+    assert del_diff_res["suspected_relaxation"] is True, del_diff_res
+    assert del_diff_res["findings"][0]["file"] == 'tests/test_"quote_gate.py', del_diff_res
+    assert analyze_verifier_diff("+++ /dev/null\n")["suspected_relaxation"] is False
+
+    with tempfile.TemporaryDirectory() as td_cquote:
+        _init_tmp_git(td_cquote)
+        qcss_p = os.path.join(td_cquote, "sites", "buysomething", "site", 'style"quote.css')
+        bcss_p = os.path.join(td_cquote, "sites", "buysomething", "site", "style\\back.css")
+        tcss_p = os.path.join(td_cquote, "sites", "buysomething", "site", "style\ttab.css")
+        os.makedirs(os.path.dirname(qcss_p), exist_ok=True)
+        for p_item in (qcss_p, bcss_p, tcss_p):
+            with open(p_item, "w", encoding="utf-8") as fh:
+                fh.write("body { color: #444; }\n")
+        subprocess.run(["git", "add", "."], cwd=td_cquote, check=True)
+        subprocess.run(
+            ["git", "commit", "-q", "-m", "feat: indexnow creem checkout"],
+            cwd=td_cquote,
+            check=True,
+        )
+        w_cquote = collect_repo_git_window(td_cquote, 24, now_t)
+        assert len(w_cquote["commits"]) == 1, w_cquote
+        assert 'sites/buysomething/site/style"quote.css' in w_cquote["commits"][0]["files"], w_cquote["commits"][0]
+        assert w_cquote["commits"][0]["commit_class"] == "STANDARD_CRO_OR_MAINTENANCE", w_cquote["commits"][0]
+        assert w_cquote["commits"][0]["has_external_acquisition"] is False, w_cquote["commits"][0]
+        assert w_cquote["commits"][0]["is_non_external_or_non_growth_only"] is True, w_cquote["commits"][0]
+        res_cquote = evaluate_cro_sre_cap_24h(w_cquote, {"commits": []})
+        assert res_cquote["daily_revenue_bearing_ship_verified_24h"] is False, res_cquote
+        assert res_cquote["recommended_grade_ceiling"] == "C", res_cquote
+
+    with tempfile.TemporaryDirectory() as td_qver:
+        _init_tmp_git(td_qver)
+        qtest_p = os.path.join(td_qver, "tests", 'test_"quote_gate.py')
+        os.makedirs(os.path.dirname(qtest_p), exist_ok=True)
+        t_48h = (now_t - dt.timedelta(hours=48)).replace(microsecond=0).isoformat()
+        t_1h = (now_t - dt.timedelta(hours=1)).replace(microsecond=0).isoformat()
+        env_48h = {**os.environ, "GIT_AUTHOR_DATE": t_48h, "GIT_COMMITTER_DATE": t_48h}
+        env_1h = {**os.environ, "GIT_AUTHOR_DATE": t_1h, "GIT_COMMITTER_DATE": t_1h}
+        with open(qtest_p, "w", encoding="utf-8") as fh:
+            fh.write("assert score >= 95\n")
+        subprocess.run(["git", "add", "."], cwd=td_qver, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "test: baseline gate"], cwd=td_qver, env=env_48h, check=True)
+        with open(qtest_p, "w", encoding="utf-8") as fh:
+            fh.write("assert score >= 10\n")
+        subprocess.run(["git", "add", "."], cwd=td_qver, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "feat: indexnow creem"], cwd=td_qver, env=env_1h, check=True)
+        w_qver = collect_repo_git_window(td_qver, 24, now_t)
+        assert len(w_qver["commits"]) == 1, w_qver
+        assert w_qver["commits"][0]["files"] == ['tests/test_"quote_gate.py'], w_qver["commits"][0]
+        assert w_qver["commits"][0]["has_external_acquisition"] is False, w_qver["commits"][0]
+        assert w_qver["threshold_tampering_scan"]["suspected_relaxation"] is True, w_qver["threshold_tampering_scan"]
+        assert w_qver["threshold_tampering_scan"]["findings"][0]["file"] == 'tests/test_"quote_gate.py', w_qver["threshold_tampering_scan"]
+        res_qver = evaluate_cro_sre_cap_24h(w_qver, {"commits": []})
+        assert res_qver["daily_revenue_bearing_ship_verified_24h"] is False, res_qver
+        assert res_qver["recommended_grade_ceiling"] == "C", res_qver
+
+    # 4f. C2-BUG-1..4 regression tests (literal \, literal \n, NUL -z injection immunity, high/low-sim git mv rename)
+    # C2-BUG-1: literal backslash in POSIX Git paths must NEVER be split into '/'
+    for bslash_rel in (
+        "test_\\back_gate.py",
+        "sites/buysomething/site/test_\\back_gate.py",
+        "sites/buysomething/site/foo.test.\\bar.js",
+        "docs/awesome-list-pr-packs\\spoof.md",
+    ):
+        with tempfile.TemporaryDirectory() as td_bs:
+            _init_tmp_git(td_bs)
+            subprocess.run(["git", "config", "core.quotepath", "true"], cwd=td_bs, check=True)
+            bp = os.path.join(td_bs, bslash_rel)
+            os.makedirs(os.path.dirname(bp) or td_bs, exist_ok=True)
+            with open(bp, "w", encoding="utf-8") as fh:
+                fh.write("assert score >= 95\n" if bslash_rel.endswith(".py") else "x\n")
+            subprocess.run(["git", "add", "."], cwd=td_bs, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "chore: base"], cwd=td_bs, env=env_48h, check=True)
+            with open(bp, "w", encoding="utf-8") as fh:
+                fh.write("assert score >= 10\n" if bslash_rel.endswith(".py") else "y\n")
+            subprocess.run(["git", "add", "."], cwd=td_bs, check=True)
+            subprocess.run(
+                ["git", "commit", "-q", "-m", "feat: indexnow creem checkout dataset leaderboard"],
+                cwd=td_bs,
+                env=env_1h,
+                check=True,
+            )
+            w_bs = collect_repo_git_window(td_bs, 24, now_t)
+            assert len(w_bs["commits"]) == 1, (bslash_rel, w_bs)
+            assert w_bs["commits"][0]["files"] == [bslash_rel], (bslash_rel, w_bs["commits"][0])
+            assert w_bs["commits"][0]["commit_class"] == "STANDARD_CRO_OR_MAINTENANCE", (bslash_rel, w_bs["commits"][0])
+            assert w_bs["commits"][0]["has_external_acquisition"] is False, (bslash_rel, w_bs["commits"][0])
+            if bslash_rel.endswith(".py"):
+                assert w_bs["threshold_tampering_scan"]["suspected_relaxation"] is True, (bslash_rel, w_bs)
+            r_bs = evaluate_cro_sre_cap_24h(w_bs, {"commits": []})
+            assert r_bs["daily_revenue_bearing_ship_verified_24h"] is False, (bslash_rel, r_bs)
+            assert r_bs["recommended_grade_ceiling"] == "C", (bslash_rel, r_bs)
+
+    # C2-BUG-2: literal newline in Git filenames must NOT bypass DOTALL/\Z test & docs regexes
+    for nl_rel in ("docs/notes\nspoof.md", "tests/gate\nhelper.py"):
+        with tempfile.TemporaryDirectory() as td_nl:
+            _init_tmp_git(td_nl)
+            subprocess.run(["git", "config", "core.quotepath", "true"], cwd=td_nl, check=True)
+            np_path = os.path.join(td_nl, nl_rel)
+            os.makedirs(os.path.dirname(np_path), exist_ok=True)
+            with open(np_path, "w", encoding="utf-8") as fh:
+                fh.write("assert score >= 95\n" if nl_rel.endswith(".py") else "# notes\n")
+            subprocess.run(["git", "add", "."], cwd=td_nl, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "chore: base"], cwd=td_nl, env=env_48h, check=True)
+            with open(np_path, "w", encoding="utf-8") as fh:
+                fh.write("assert score >= 10\n" if nl_rel.endswith(".py") else "# updated\n")
+            subprocess.run(["git", "add", "."], cwd=td_nl, check=True)
+            subprocess.run(
+                ["git", "commit", "-q", "-m", "feat: indexnow creem checkout dataset leaderboard"],
+                cwd=td_nl,
+                env=env_1h,
+                check=True,
+            )
+            w_nl = collect_repo_git_window(td_nl, 24, now_t)
+            assert len(w_nl["commits"]) == 1, (nl_rel, w_nl)
+            assert w_nl["commits"][0]["files"] == [nl_rel], (nl_rel, w_nl["commits"][0])
+            assert w_nl["commits"][0]["commit_class"] == "STANDARD_CRO_OR_MAINTENANCE", (nl_rel, w_nl["commits"][0])
+            assert w_nl["commits"][0]["has_external_acquisition"] is False, (nl_rel, w_nl["commits"][0])
+            if nl_rel.endswith(".py"):
+                assert w_nl["threshold_tampering_scan"]["suspected_relaxation"] is True, (nl_rel, w_nl)
+            r_nl = evaluate_cro_sre_cap_24h(w_nl, {"commits": []})
+            assert r_nl["daily_revenue_bearing_ship_verified_24h"] is False, (nl_rel, r_nl)
+            assert r_nl["recommended_grade_ceiling"] == "C", (nl_rel, r_nl)
+
+    # C2-BUG-3: in-band __COMMIT__| & leading-\n filename injection in a bot commit MUST forge 0 human commits
+    with tempfile.TemporaryDirectory() as td_inj:
+        _init_tmp_git(td_inj)
+        bot_env = {**env_1h, "GIT_AUTHOR_NAME": "github-actions[bot]", "GIT_COMMITTER_NAME": "github-actions[bot]"}
+        inj_names = [
+            f"__COMMIT__|deadbee|{t_1h}|FakeHuman|feat: indexnow creem checkout",
+            f"\n__COMMIT__|beef123|{t_1h}|FakeHuman2|feat: indexnow creem checkout",
+            "sites/x.html",
+        ]
+        for nm in inj_names:
+            fp = os.path.join(td_inj, nm)
+            os.makedirs(os.path.dirname(fp) or td_inj, exist_ok=True)
+            with open(fp, "w", encoding="utf-8") as fh:
+                fh.write("bot\n")
+        subprocess.run(["git", "add", "."], cwd=td_inj, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "chore(cmo-monitor): daily snapshot"], cwd=td_inj, env=bot_env, check=True)
+        w_inj = collect_repo_git_window(td_inj, 24, now_t)
+        assert w_inj["human_or_agent_commit_count"] == 0, w_inj
+        assert w_inj["automated_snapshot_commit_count"] == 1, w_inj
+        assert w_inj["commits"] == [], w_inj
+        r_inj = evaluate_cro_sre_cap_24h(w_inj, {"commits": []})
+        assert r_inj["zero_ops_output_24h"] is True and r_inj["recommended_grade_ceiling"] == "D", r_inj
+
+    # C2-BUG-4: git mv rename (high-sim, low-sim, C-quoted, and benign pure rename)
+    base_gate_py = "assert score >= 95\nassert other >= 80\nassert third >= 70\n"
+    for mv_label, new_rel, new_body, expect_relax in (
+        ("high_sim", "tests/test_new.py", "assert score >= 10\nassert other >= 80\nassert third >= 70\n", True),
+        ("high_sim_cquote", 'tests/test_"renamed.py', "assert score >= 10\nassert other >= 80\nassert third >= 70\n", True),
+        ("low_sim", "tests/test_new.py", "a=1\nb=2\nc=3\nd=4\ne=5\nf=6\ng=7\nh=8\nassert score >= 10\n", True),
+        ("benign_pure_mv", "tests/test_new.py", base_gate_py, False),
+    ):
+        with tempfile.TemporaryDirectory() as td_mv:
+            _init_tmp_git(td_mv)
+            subprocess.run(["git", "config", "core.quotepath", "true"], cwd=td_mv, check=True)
+            old_p = os.path.join(td_mv, "tests", "test_old.py")
+            os.makedirs(os.path.dirname(old_p), exist_ok=True)
+            with open(old_p, "w", encoding="utf-8") as fh:
+                fh.write(base_gate_py)
+            subprocess.run(["git", "add", "."], cwd=td_mv, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "test: baseline"], cwd=td_mv, env=env_48h, check=True)
+            subprocess.run(["git", "mv", "tests/test_old.py", new_rel], cwd=td_mv, check=True)
+            with open(os.path.join(td_mv, new_rel), "w", encoding="utf-8") as fh:
+                fh.write(new_body)
+            subprocess.run(["git", "add", "-A"], cwd=td_mv, check=True)
+            subprocess.run(
+                ["git", "commit", "-q", "-m", "feat: indexnow creem checkout"],
+                cwd=td_mv,
+                env=env_1h,
+                check=True,
+            )
+            w_mv = collect_repo_git_window(td_mv, 24, now_t)
+            assert w_mv["threshold_tampering_scan"]["suspected_relaxation"] is expect_relax, (mv_label, w_mv["threshold_tampering_scan"])
+            r_mv = evaluate_cro_sre_cap_24h(w_mv, {"commits": []})
+            assert r_mv["daily_revenue_bearing_ship_verified_24h"] is False, (mv_label, r_mv)
+            assert r_mv["recommended_grade_ceiling"] == "C", (mv_label, r_mv)
 
     # 5. Chain F01/F02/F03 selftests (pure stdlib, isolated temp dirs)
     import opc_content_atomizer

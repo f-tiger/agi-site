@@ -104,7 +104,8 @@ jobs:
               out.write(f"severity={d.get('severity', 'UNKNOWN')}\n")
               out.write(f"wakeup={'true' if d.get('moss_wakeup_recommended') else 'false'}\n")
               out.write(f"takeover={'true' if d.get('emergency_takeover_authorized') else 'false'}\n")
-              out.write(f"reasons={'; '.join(str(x) for x in (d.get('summary_reasons') or [])[:6])}\n")
+              clean_reasons = '; '.join(' '.join(str(x).splitlines()).replace('\r', ' ').strip() for x in (d.get('summary_reasons') or [])[:6])
+              out.write(f"reasons={clean_reasons}\n")
           print(f"MOSS Watchdog Verdict: severity={d.get('severity')} wakeup={d.get('moss_wakeup_recommended')} takeover={d.get('emergency_takeover_authorized')}")
           PY
 

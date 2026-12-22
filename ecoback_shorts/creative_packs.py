@@ -178,12 +178,12 @@ def format_first3s_cta_badge(meta: dict | None) -> str:
     """Build compact first-3s visible CTA pill text ('getecoback.com/19 · #19' or '/go' fallback)."""
     m = meta if isinstance(meta, dict) else {}
     raw_code = str(m.get("short_code") or m.get("go_code") or m.get("video_code") or "").strip().lstrip("#/")
-    if raw_code.isdigit():
+    if raw_code.isascii() and raw_code.isdigit():
         num = int(raw_code)
-        if num > 0:
+        if 1 <= num <= 9999:
             return f"RECHNER: getecoback.com/{num} · #{num:02d}"
         return "RECHNER: getecoback.com/go"
-    if raw_code and raw_code.replace("-", "").replace("_", "").isalnum():
+    if raw_code and raw_code.isascii() and raw_code.replace("-", "").replace("_", "").isalnum():
         return f"RECHNER: getecoback.com/go · #{raw_code[:12]}"
     return "RECHNER: getecoback.com/go"
 

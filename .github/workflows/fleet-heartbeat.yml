@@ -350,13 +350,30 @@ jobs:
           pip install -q opentimestamps-client 2>/dev/null || { echo "::warning::ots client install failed; ledger proofs not upgraded today"; exit 0; }
           python3 tools/fleet/ots_anchor.py --group ledger --upgrade-only
 
+      # 舰队互学矩阵(每周一,脚本自己判星期,不新增 cron):同一套判据打在 14 个站上,
+      # 谁在哪条已验证做法上最好、谁缺它,一张表看完。第一次跑就推翻了直觉——
+      # 带日期的新鲜度标注 bpj 12/16 是全舰队最好,agi 只有 4/16(而它站规里写着这条)。
+      # 只读自家页面,零外部副作用;测不到只 warning,不红(它是选题输入,不是告警器)。
+      - name: Weekly cross-site pattern matrix
+        continue-on-error: true
+        run: python3 tools/fleet/page_patterns.py
+
+      # 外链监测(每周一,脚本自己判星期,不新增 cron)。两半:①各站 by_other = 真的把人
+      # 送过来的站外来源域(第一方,不花钱不靠第三方工具);②目标清单核对——只读 README,
+      # **机器永不自动提 PR、永不发帖**(同 Reddit 那条规矩)。掉链会 warning。
+      - name: Weekly backlink monitor (read-only)
+        continue-on-error: true
+        run: python3 tools/fleet/backlinks.py
+
       - name: Commit health snapshot
         run: |
           cd "$GITHUB_WORKSPACE"
           git config user.email noreply@anthropic.com
           git config user.name Claude
           git add data/fleet-health.json
-          git add data/fleet-ai-access.json data/fleet-ai-referrals.json data/fleet-traffic-sources.json data/fleet-money.json data/fleet-page-patterns.json data/fleet-backlinks.json data/fleet-mcp-usage.json data/fleet-d1-budget.json data/fleet-forecast-record.json data/futureeval-coverage.json 2>/dev/null || true
+          git add data/fleet-ai-access.json data/fleet-ai-referrals.json data/fleet-traffic-sources.json data/fleet-money.json data/fleet-mcp-usage.json data/fleet-d1-budget.json data/fleet-forecast-record.json data/futureeval-coverage.json 2>/dev/null || true
+          git add data/fleet-page-patterns.json 2>/dev/null || true
+          git add data/fleet-backlinks.json 2>/dev/null || true
           git add data/ots sites/agiscorecard/ots 2>/dev/null || true
           git add data/metaculus/ots 2>/dev/null || true   # 只在 bot 关着时由上面的 --upgrade-only 改动
           # 各占一行:revealed.jsonl 在第一道题关闭前不存在,而一条 git add 里只要一个路径不存在,整条就一个也不加。
@@ -459,21 +476,6 @@ jobs:
             echo "::error::sitemap_guard failed: $(printf '%s\n' "$out" | grep -E 'ERR|FAIL|->|301|302|307|308|403|404|500|noindex|baipiaoji' | tail -n 10 | tr '\n' ' ')"
             exit "$st"
           fi
-
-      # 舰队互学矩阵(每周一,脚本自己判星期,不新增 cron):同一套判据打在 14 个站上,
-      # 谁在哪条已验证做法上最好、谁缺它,一张表看完。第一次跑就推翻了直觉——
-      # 带日期的新鲜度标注 bpj 12/16 是全舰队最好,agi 只有 4/16(而它站规里写着这条)。
-      # 只读自家页面,零外部副作用;测不到只 warning,不红(它是选题输入,不是告警器)。
-      - name: Weekly cross-site pattern matrix
-        continue-on-error: true
-        run: python3 tools/fleet/page_patterns.py
-
-      # 外链监测(每周一,脚本自己判星期,不新增 cron)。两半:①各站 by_other = 真的把人
-      # 送过来的站外来源域(第一方,不花钱不靠第三方工具);②目标清单核对——只读 README,
-      # **机器永不自动提 PR、永不发帖**(同 Reddit 那条规矩)。掉链会 warning。
-      - name: Weekly backlink monitor (read-only)
-        continue-on-error: true
-        run: python3 tools/fleet/backlinks.py
 
       # 每日总任务看门狗(2026-09-27,owner:「重建每天的定时任务」+「你要避免每天任务无法读取agi-site仓库，从而执行发布」)。
       # v1 总任务自绑定在一个会话上,那个会话 09-15 被归档,此后 12 天没有任何每日循环,而且没有任何东西发现——

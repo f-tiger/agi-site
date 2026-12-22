@@ -609,7 +609,7 @@ def format_shortcode_bridge_label(meta: dict | None = None, short_code: str | No
     """Build persistent visual bridge label `getecoback.com/go · Rechner #XX` with graceful fallback."""
     raw = short_code if short_code is not None else (meta or {}).get("short_code")
     code = str(raw or "").strip().lstrip("#")
-    if code.isdigit():
+    if code.isascii() and code.isdigit():
         code = f"{int(code):02d}"
     if code:
         return f"getecoback.com/go · Rechner #{code}"
@@ -705,7 +705,7 @@ def render_scene4_endcard_overlay(meta: dict, angle_index: int, out_png: Path, c
     d = ImageDraw.Draw(im)
     skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
     raw_code = str(meta.get("short_code") or "").strip().lstrip("#")
-    norm_code = f"{int(raw_code):02d}" if raw_code.isdigit() else raw_code
+    norm_code = f"{int(raw_code):02d}" if (raw_code.isascii() and raw_code.isdigit()) else raw_code
 
     d.rounded_rectangle((56, 168, 924, 1282), radius=32, fill=(255, 255, 255, 244), outline=skin["card_border"], width=5)
     _draw_pill_badge(

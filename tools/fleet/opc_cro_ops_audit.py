@@ -328,9 +328,9 @@ def audit_ecoback_shorts_and_cro(
     # 1E. 28d D1 /dp/ click share check
     money_by_site = {s.get("site"): (s.get("money") or {}) for s in (money.get("sites") or []) if isinstance(s, dict)}
     eco_money = money_by_site.get("getecoback") or {}
-    clicks_28d = int(eco_money.get("affiliate_click_28d") or 0)
+    clicks_28d = _safe_int(eco_money.get("affiliate_click_28d"), 0)
     dest_28d = ((eco_money.get("affiliate_diagnostics") or {}).get("destinations_28d")) or {}
-    dp_clicks_28d = int(dest_28d.get("product_dp") or dest_28d.get("product") or 0)
+    dp_clicks_28d = _safe_int(dest_28d.get("product_dp"), 0) or _safe_int(dest_28d.get("product"), 0)
     dp_share_pct = round((dp_clicks_28d / clicks_28d) * 100.0, 1) if clicks_28d > 0 else 0.0
     if clicks_28d >= 10 and dp_share_pct < 50.0:
         actions.append(
@@ -412,7 +412,7 @@ def audit_ecoback_shorts_and_cro(
     # 1G. Zero-token public YouTube Shorts winner metrics & /go.html viral pinning guard
     m_sum = (shorts_metrics or {}).get("summary") or {}
     top_vid = str(m_sum.get("top_winner_video_id") or "")
-    top_views = int(m_sum.get("top_winner_views") or 0)
+    top_views = _safe_int(m_sum.get("top_winner_views"), 0)
     top_path = str(m_sum.get("top_winner_guide_path") or "")
     top_slug = os.path.splitext(os.path.basename(top_path))[0].lower() if top_path else ""
     if top_views >= 200 and top_path and top_slug not in ECO_EDITORIAL_ZERO_AMAZON_SLUGS and top_path not in go_html:
@@ -443,10 +443,10 @@ def audit_ecoback_shorts_and_cro(
         "post_short_deploy_failed": post_short_deploy_failed,
         "shorts_public_metrics": {
             "generated_at": str((shorts_metrics or {}).get("generated_at") or ""),
-            "live_video_count": int(m_sum.get("live_video_count") or 0),
-            "unavailable_video_count": int(m_sum.get("unavailable_video_count") or 0),
-            "total_views_tracked": int(m_sum.get("total_views_tracked") or 0),
-            "median_views": float(m_sum.get("median_views") or 0.0),
+            "live_video_count": _safe_int(m_sum.get("live_video_count"), 0),
+            "unavailable_video_count": _safe_int(m_sum.get("unavailable_video_count"), 0),
+            "total_views_tracked": _safe_int(m_sum.get("total_views_tracked"), 0),
+            "median_views": _safe_float(m_sum.get("median_views"), 0.0) or 0.0,
             "top_winner_video_id": top_vid,
             "top_winner_views": top_views,
             "top_winner_guide_path": top_path,
@@ -471,14 +471,18 @@ def audit_other_four_engines(
     creem_parts = (((cmo.get("creem") or {}).get("summary")) or {}).get("byPartition") or {}
 
     # Engine 2: SiteReady B2B (fuse D1 siteReadyWeb7d + cookieless GA4 Property 569305475)
-    sr_web = d1_cmo.get("siteReadyWeb7d") or {}
-    outreach = cmo.get("outreach") or {}
-    sr_scans = int(sr_web.get("externalScansOk") or 0)
-    sr_starts = int(sr_web.get("externalCheckoutStartsOk") or 0)
-    sr_errors = int(sr_web.get("externalCheckoutErrors") or 0)
-    sr_bounce = float(outreach.get("hardBounceRatePct") or 0.0)
-    sr_paid = int((creem_parts.get("siteready_core") or {}).get("paidOrders") or 0) + int(
-        (creem_parts.get("siteready_eu_battery_dpp") or {}).get("paidOrders") or 0
+    sr_web = d1_cmo.get("siteReadyWeb7d") if isinstance(d1_cmo.get("siteReadyWeb7d"), dict) else {}
+    outreach = cmo.get("outreach") if isinstance(cmo.get("outreach"), dict) else {}
+    sr_scans = _safe_int(sr_web.get("externalScansOk"), 0)
+    sr_starts = _safe_int(sr_web.get("externalCheckoutStartsOk"), 0)
+    raw_sr_err = sr_web.get("externalCheckoutErrors")
+    sr_errors_malformed = raw_sr_err not in (None, "") and _safe_float(raw_sr_err, None) is None
+    sr_errors = _safe_int(raw_sr_err, 0)
+    raw_sr_bounce = outreach.get("hardBounceRatePct")
+    sr_bounce_malformed = raw_sr_bounce not in (None, "") and _safe_float(raw_sr_bounce, None) is None
+    sr_bounce = _safe_float(raw_sr_bounce, None) if raw_sr_bounce not in (None, "") else 0.0
+    sr_paid = _safe_int((creem_parts.get("siteready_core") or {}).get("paidOrders"), 0) + _safe_int(
+        (creem_parts.get("siteready_eu_battery_dpp") or {}).get("paidOrders"), 0
     )
 
     ga4_engines_map = ga4_truth.get("engines") if isinstance(ga4_truth, dict) and isinstance(ga4_truth.get("engines"), dict) else {}
@@ -492,7 +496,7 @@ def audit_other_four_engines(
     sr_ga4_audits_7d_est = max(1, int(round(sr_ga4_audit_viewed_28d / 4.0))) if sr_ga4_audit_viewed_28d > 0 else 0
     sr_scans_fused_7d = max(sr_scans, sr_ga4_audits_7d_est)
 
-    if sr_errors > 0:
+    if sr_errors > 0 or sr_errors_malformed:
         actions.append(
             _action(
                 action_id="CRO_SR_CHECKOUT_ERRORS",
@@ -500,21 +504,29 @@ def audit_other_four_engines(
                 engine="E2_siteready_b2b",
                 leak_type="PAYMENT_CHECKOUT_FAILURE",
                 auto_owner="morning_cro_0700",
-                evidence=f"SiteReady reported externalCheckoutErrors={sr_errors} in 7d.",
+                evidence=(
+                    f"SiteReady reported externalCheckoutErrors={sr_errors} in 7d."
+                    if not sr_errors_malformed
+                    else f"SiteReady externalCheckoutErrors telemetry malformed/non-finite ({raw_sr_err!r})."
+                ),
                 concrete_fix="Inspect SiteReady Creem checkout route & server logs immediately; fix and live-verify HTTP 200.",
                 target_files=["../siteready-cloud-private/apps/web/src/app/api/checkout/route.ts"],
                 verification_cmd="curl -sS https://siteready.agiscorecard.com/pricing.md | head -n 5",
             )
         )
-    if sr_bounce > 2.0:
+    if sr_bounce_malformed or (sr_bounce is not None and sr_bounce > 2.0):
         actions.append(
             _action(
                 action_id="CRO_SR_OUTREACH_BOUNCE_WARN",
-                severity="P0" if sr_bounce >= 6.0 else "P1",
+                severity="P0" if (sr_bounce is not None and sr_bounce >= 6.0) else "P1",
                 engine="E2_siteready_b2b",
                 leak_type="OUTREACH_DELIVERABILITY_RISK",
                 auto_owner="morning_cro_0700",
-                evidence=f"Hard email bounce rate is {sr_bounce}% (gold standard <2.0%, hard red line 6.0%).",
+                evidence=(
+                    f"Hard email bounce rate is {sr_bounce}% (gold standard <2.0%, hard red line 6.0%)."
+                    if not sr_bounce_malformed
+                    else f"Hard email bounce rate telemetry malformed/non-finite ({raw_sr_bounce!r}); fail-closed warning raised."
+                ),
                 concrete_fix="Tighten MX/SMTP recipient hygiene in siteready-lead-radar before next non-DE batch.",
                 target_files=["../siteready-cloud-private/tools/siteready-lead-radar/"],
                 verification_cmd="gh run list -R f-tiger/siteready-cloud-private --workflow gtm-governance-cron.yml -L 2",
@@ -555,7 +567,8 @@ def audit_other_four_engines(
 
     # Engine 4: BuySomething / SourceRadar
     bs_card_ok = rails.get("buySomethingCardCheckout", True) is not False
-    bs_paid = int((creem_parts.get("buysomething") or {}).get("paidOrders") or 0)
+    bs_part = creem_parts.get("buysomething") if isinstance(creem_parts, dict) and isinstance(creem_parts.get("buysomething"), dict) else {}
+    bs_paid = _safe_int(bs_part.get("paidOrders"), 0)
     newest_csv_age_days: float | None = None
     newest_csv_name = ""
     if buysomething_csv_paths:
@@ -598,13 +611,13 @@ def audit_other_four_engines(
         )
 
     # Engine 5: BaiPiaoJi
-    sub_funnel = d1_cmo.get("submitFunnel7d") or {}
-    bpj_views = int(sub_funnel.get("submitPostViews") or 0)
-    bpj_drafts = int(((d1_cmo.get("checkoutIntentAndOrders") or {}).get("bpjCardDraftsCreated")) or 0)
+    sub_funnel = d1_cmo.get("submitFunnel7d") if isinstance(d1_cmo.get("submitFunnel7d"), dict) else {}
+    bpj_views = _safe_int(sub_funnel.get("submitPostViews"), 0)
+    bpj_drafts = _safe_int(((d1_cmo.get("checkoutIntentAndOrders") or {}).get("bpjCardDraftsCreated")), 0)
     bpj_actions = (
-        int(sub_funnel.get("badgeVerifiedCount") or 0)
-        + int(sub_funnel.get("sponsorCtaClicks") or 0)
-        + int(sub_funnel.get("siteReadyClicks") or 0)
+        _safe_int(sub_funnel.get("badgeVerifiedCount"), 0)
+        + _safe_int(sub_funnel.get("sponsorCtaClicks"), 0)
+        + _safe_int(sub_funnel.get("siteReadyClicks"), 0)
         + bpj_drafts
     )
     bpj_ctr = round((bpj_actions / bpj_views) * 100.0, 2) if bpj_views > 0 else 0.0
@@ -640,9 +653,10 @@ def audit_other_four_engines(
 
     # Engine 3: TheDollScout US (ACTIVE revenue engine; >=3 orders/180d PA-API floor)
     g2_cur = ((okr.get("goals") or {}).get("G2_us_associates_keepalive") or {}).get("current") or {}
-    us_orders = int(g2_cur.get("ordered_items_180d") or 0)
+    us_orders = _safe_int(g2_cur.get("ordered_items_180d") if isinstance(g2_cur, dict) else 0, 0)
     money_by_site = {s.get("site"): (s.get("money") or {}) for s in (money.get("sites") or []) if isinstance(s, dict)}
-    tds_clicks_28d = int((money_by_site.get("thedollscout") or {}).get("affiliate_click_28d") or 0)
+    tds_money = money_by_site.get("thedollscout") if isinstance(money_by_site.get("thedollscout"), dict) else {}
+    tds_clicks_28d = _safe_int(tds_money.get("affiliate_click_28d"), 0)
     if us_orders < 3 and tds_clicks_28d == 0:
         actions.append(
             _action(
@@ -778,10 +792,10 @@ def audit_customer_ux_defects(customer_ux_audit: dict[str, Any] | None) -> tuple
         "generated_at": customer_ux_audit.get("generated_at"),
         "mode": customer_ux_audit.get("mode"),
         "probe_status": customer_ux_audit.get("probe_status"),
-        "total_checks": int(customer_ux_audit.get("total_checks") or 0),
-        "p0_critical": int(counts.get("p0_critical") or 0),
-        "p1_high": int(counts.get("p1_high") or 0),
-        "p2_medium": int(counts.get("p2_medium") or 0),
+        "total_checks": _safe_int(customer_ux_audit.get("total_checks"), 0),
+        "p0_critical": _safe_int(counts.get("p0_critical"), 0),
+        "p1_high": _safe_int(counts.get("p1_high"), 0),
+        "p2_medium": _safe_int(counts.get("p2_medium"), 0),
     }
     seen: set[tuple[str, str, str]] = set()
     for it in customer_ux_audit.get("issues") or []:
@@ -825,36 +839,36 @@ def classify_engine_funnel_stage(
     if any(a.get("severity") == "P0" for a in engine_actions):
         return "STAGE_0_PIPE_BROKEN"
     if engine_id == "E1_getecoback_de_au":
-        live_cnt = int(((eng_summary.get("shorts_public_metrics") or {}).get("live_video_count")) or 0)
-        clicks = int(eng_summary.get("clicks_28d") or 0)
-        dp_share = float(eng_summary.get("dp_share_pct_28d") or 0.0)
+        live_cnt = _safe_int(((eng_summary.get("shorts_public_metrics") or {}).get("live_video_count")), 0)
+        clicks = _safe_int(eng_summary.get("clicks_28d"), 0)
+        dp_share = _safe_float(eng_summary.get("dp_share_pct_28d"), 0.0) or 0.0
         if clicks < 10 and live_cnt < 5:
             return "STAGE_1_TRAFFIC_STARVED"
         if dp_share < 50.0 or engine_actions:
             return "STAGE_2_CONVERSION_LEAK"
         return "STAGE_3_SCALING"
     if engine_id == "E2_siteready_b2b":
-        scans = int(eng_summary.get("scans_7d") or 0)
-        paid = int(eng_summary.get("paid_orders_creem") or 0)
+        scans = _safe_int(eng_summary.get("scans_7d"), 0)
+        paid = _safe_int(eng_summary.get("paid_orders_creem"), 0)
         if scans < 5:
             return "STAGE_1_TRAFFIC_STARVED"
         if paid == 0 or engine_actions:
             return "STAGE_2_CONVERSION_LEAK"
         return "STAGE_3_SCALING"
     if engine_id == "E3_thedollscout_us":
-        clicks = int(eng_summary.get("affiliate_clicks_28d") or 0)
-        orders = int(eng_summary.get("us_orders_180d") or 0)
+        clicks = _safe_int(eng_summary.get("affiliate_clicks_28d"), 0)
+        orders = _safe_int(eng_summary.get("us_orders_180d"), 0)
         if clicks == 0 and orders < 3:
             return "STAGE_2_CONVERSION_LEAK"
         return "STAGE_3_SCALING" if orders >= 3 else "STAGE_2_CONVERSION_LEAK"
     if engine_id == "E4_buysomething_sourceradar":
-        paid = int(eng_summary.get("paid_orders_creem") or 0)
+        paid = _safe_int(eng_summary.get("paid_orders_creem"), 0)
         if engine_actions or paid == 0:
             return "STAGE_1_TRAFFIC_STARVED"
         return "STAGE_3_SCALING"
     if engine_id == "E5_baipiaoji":
-        views = int(eng_summary.get("submit_post_views_7d") or 0)
-        ctr = float(eng_summary.get("submit_ctr_pct") or 0.0)
+        views = _safe_int(eng_summary.get("submit_post_views_7d"), 0)
+        ctr = _safe_float(eng_summary.get("submit_ctr_pct"), 0.0) or 0.0
         if views < 15:
             return "STAGE_1_TRAFFIC_STARVED"
         if ctr < 2.0 or engine_actions:
@@ -1644,14 +1658,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.write:
         os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
         with open(OUT_JSON, "w", encoding="utf-8") as f:
-            json.dump(audit, f, ensure_ascii=False, indent=2)
+            json.dump(audit, f, ensure_ascii=False, indent=2, allow_nan=False)
             f.write("\n")
         os.makedirs(os.path.dirname(OUT_MD), exist_ok=True)
         with open(OUT_MD, "w", encoding="utf-8") as f:
             f.write(render_markdown(audit))
             f.write("\n")
 
-    print(json.dumps(audit, ensure_ascii=False, indent=2))
+    print(json.dumps(audit, ensure_ascii=False, indent=2, allow_nan=False))
     return 0
 
 

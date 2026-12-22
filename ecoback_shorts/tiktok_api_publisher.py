@@ -28,7 +28,7 @@ import subprocess
 import time
 from typing import Any
 import urllib.error
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, urljoin, urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 try:
@@ -91,13 +91,16 @@ class TikTokApiError(RuntimeError):
         self.log_id = log_id
 
 
+_FORBIDDEN_ENV_VALUE_RE = re.compile(r"[\x00-\x1f\x7f\u0085\u2028\u2029]")
+
+
 def load_local_tiktok_env(env_path: Path = DEFAULT_LOCAL_ENV_PATH) -> dict[str, str]:
     """Load key=value pairs from gitignored `.env.tiktok.local` if it exists."""
     values: dict[str, str] = {}
     if not env_path.exists():
         return values
-    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
+    for raw_line in env_path.read_text(encoding="utf-8").split("\n"):
+        line = raw_line.rstrip("\r").strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
         k, v = line.split("=", 1)
@@ -106,20 +109,44 @@ def load_local_tiktok_env(env_path: Path = DEFAULT_LOCAL_ENV_PATH) -> dict[str, 
 
 
 def save_local_tiktok_env(updates: dict[str, str], env_path: Path = DEFAULT_LOCAL_ENV_PATH) -> None:
-    """Persist updated OAuth tokens into gitignored `.env.tiktok.local` with 0600 permissions."""
+    """Persist updated OAuth tokens into gitignored `.env.tiktok.local` atomically with 0600 permissions."""
     merged = load_local_tiktok_env(env_path)
     for k, v in updates.items():
         if v:
-            merged[k] = str(v)
+            ks = str(k)
+            vs = str(v)
+            if not ks or any(ch in ks for ch in ("\r", "\n", "\x00", "=")) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", ks):
+                raise ValueError(f"Invalid env key for TikTok local env: {ks!r}")
+            if _FORBIDDEN_ENV_VALUE_RE.search(vs):
+                raise ValueError(f"Forbidden newline/control character in TikTok env value for key {ks!r}")
+            merged[ks] = vs
     lines = ["# Gitignored local TikTok OAuth v2 credentials — DO NOT COMMIT"]
     for k in sorted(merged):
-        lines.append(f"{k}={merged[k]}")
+        val = str(merged[k])
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", k) or _FORBIDDEN_ENV_VALUE_RE.search(val):
+            raise ValueError(f"Forbidden newline/control character in TikTok env entry {k!r}")
+        lines.append(f"{k}={val}")
+    content = ("\n".join(lines) + "\n").encode("utf-8")
     env_path.parent.mkdir(parents=True, exist_ok=True)
-    env_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tmp_path = env_path.with_name(f".{env_path.name}.tmp.{os.getpid()}")
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    fd = os.open(str(tmp_path), flags, 0o600)
     try:
-        os.chmod(env_path, 0o600)
-    except OSError:
-        pass
+        try:
+            os.fchmod(fd, 0o600)
+        except OSError:
+            pass
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(content)
+        os.replace(tmp_path, env_path)
+    except Exception:
+        try:
+            tmp_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
 
 
 def _redact_secrets(text: str, values: Sequence[str] = ()) -> str:
@@ -136,16 +163,25 @@ class _CloudflareSameHostRedirectHandler(HTTPRedirectHandler):
     """Reject any redirect leaving https://api.cloudflare.com (port 443) to prevent Bearer token leakage."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        parsed = urlparse(newurl)
+        raw_new = str(newurl or "")
+        if not raw_new or _FORBIDDEN_ENV_VALUE_RE.search(raw_new):
+            raise urllib.error.HTTPError(req.full_url, 403, "Blocked cross-host redirect", headers, fp)
+        resolved = urljoin(req.full_url, raw_new)
+        try:
+            parsed = urlparse(resolved)
+            port = parsed.port
+        except ValueError:
+            raise urllib.error.HTTPError(req.full_url, 403, "Blocked cross-host redirect", headers, fp)
         if (
             parsed.scheme.lower() != "https"
             or (parsed.hostname or "").lower() != CLOUDFLARE_API_HOST
-            or parsed.port not in (None, 443)
+            or port not in (None, 443)
             or parsed.username
             or parsed.password
+            or "@" in parsed.netloc
         ):
             raise urllib.error.HTTPError(req.full_url, 403, "Blocked cross-host redirect", headers, fp)
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+        return super().redirect_request(req, fp, code, msg, headers, resolved)
 
 
 def resolve_cloudflare_kv_config(env: Mapping[str, str] | None = None) -> dict[str, str] | None:
@@ -346,9 +382,9 @@ def format_tiktok_shortcode_cta_bridge(
     m = meta if isinstance(meta, Mapping) else {}
     raw_in = short_code if short_code is not None else (m.get("short_code") or m.get("go_code") or m.get("video_code") or "")
     raw = str(raw_in).strip().lstrip("#/")
-    if raw.isdigit():
+    if raw.isascii() and raw.isdigit():
         num = int(raw)
-        if num > 0:
+        if 1 <= num <= 9999:
             padded = f"{num:02d}"
             return {
                 "short_code": padded,
@@ -665,12 +701,50 @@ def _safe_json(resp: Any) -> dict[str, Any]:
         return {}
 
 
-def _extract_v2_data(resp: Any, action_label: str) -> dict[str, Any]:
+TRUSTED_TIKTOK_UPLOAD_HOST_SUFFIXES: tuple[str, ...] = (
+    "tiktokapis.com",
+    "tiktokv.com",
+    "tiktokcdn.com",
+    "tiktokcdn-us.com",
+    "tiktokcdn-eu.com",
+)
+
+
+def _validate_tiktok_upload_url(upload_url: str) -> str:
+    raw = str(upload_url or "").strip()
+    if not raw:
+        raise TikTokApiError("TikTok init response returned empty upload_url", error_code="empty_upload_url")
+    parsed = urlparse(raw)
+    host = (parsed.hostname or "").rstrip(".").lower()
+    trusted = any(host == suf or host.endswith(f".{suf}") for suf in TRUSTED_TIKTOK_UPLOAD_HOST_SUFFIXES)
+    if (
+        parsed.scheme.lower() != "https"
+        or not host
+        or not trusted
+        or parsed.port not in (None, 443)
+        or parsed.username
+        or parsed.password
+    ):
+        raise TikTokApiError(
+            "TikTok init response returned untrusted upload_url host or scheme",
+            error_code="unsafe_upload_url",
+        )
+    return raw
+
+
+def _extract_v2_data(
+    resp: Any,
+    action_label: str,
+    *,
+    redact_values: Sequence[str] = (),
+) -> dict[str, Any]:
     payload = _safe_json(resp)
     err = payload.get("error") or {}
     err_code = str(err.get("code") or ("ok" if resp.status_code < 400 else f"http_{resp.status_code}"))
     if resp.status_code >= 400 or (err_code and err_code != "ok"):
-        err_msg = str(err.get("message") or payload.get("message") or resp.text[:240])
+        raw_msg = str(err.get("message") or payload.get("message") or getattr(resp, "text", "")[:240])
+        err_msg = _redact_secrets(raw_msg, redact_values)
+        err_msg = re.sub(r"\b(?:act|rft|Bearer)\.[A-Za-z0-9._-]{8,}", "[REDACTED]", err_msg)
         log_id = str(err.get("log_id") or err.get("logid") or "")
         raise TikTokApiError(
             f"TikTok {action_label} failed ({err_code}): {err_msg}",
@@ -696,7 +770,7 @@ def query_creator_info(
         },
         timeout=25,
     )
-    return _extract_v2_data(resp, "creator_info/query")
+    return _extract_v2_data(resp, "creator_info/query", redact_values=(access_token,))
 
 
 def init_direct_post(
@@ -739,7 +813,7 @@ def init_direct_post(
         data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
         timeout=30,
     )
-    return _extract_v2_data(resp, "post/publish/video/init")
+    return _extract_v2_data(resp, "post/publish/video/init", redact_values=(access_token,))
 
 
 def init_inbox_draft_upload(
@@ -759,7 +833,7 @@ def init_inbox_draft_upload(
         data=json.dumps(body).encode("utf-8"),
         timeout=30,
     )
-    return _extract_v2_data(resp, "post/publish/inbox/video/init")
+    return _extract_v2_data(resp, "post/publish/inbox/video/init", redact_values=(access_token,))
 
 
 def upload_video_chunks(
@@ -771,8 +845,7 @@ def upload_video_chunks(
     session: requests.Session | Any = requests,
 ) -> None:
     """Upload MP4 binary chunks via `PUT {upload_url}` with exact `Content-Range` headers."""
-    if not upload_url:
-        raise TikTokApiError("TikTok init response returned empty upload_url", error_code="empty_upload_url")
+    validated_url = _validate_tiktok_upload_url(upload_url)
 
     with video_path.open("rb") as fh:
         for idx, (start, end) in enumerate(chunks):
@@ -783,7 +856,7 @@ def upload_video_chunks(
                 raise IOError(f"Short read on chunk {idx}: got {len(chunk_bytes)} bytes, expected {expected_len}")
 
             resp = session.put(
-                upload_url,
+                validated_url,
                 headers={
                     "Content-Type": "video/mp4",
                     "Content-Length": str(expected_len),
@@ -791,10 +864,11 @@ def upload_video_chunks(
                 },
                 data=chunk_bytes,
                 timeout=180,
+                allow_redirects=False,
             )
             if resp.status_code not in {200, 201, 206}:
                 raise TikTokApiError(
-                    f"TikTok binary PUT chunk {idx + 1}/{len(chunks)} failed (HTTP {resp.status_code}): {resp.text[:200]}",
+                    f"TikTok binary PUT chunk {idx + 1}/{len(chunks)} failed (HTTP {resp.status_code}): {_redact_secrets(resp.text[:200])}",
                     error_code=f"upload_http_{resp.status_code}",
                     http_status=resp.status_code,
                 )
@@ -821,7 +895,7 @@ def poll_publish_status(
             data=json.dumps({"publish_id": publish_id}).encode("utf-8"),
             timeout=25,
         )
-        last_data = _extract_v2_data(resp, "post/publish/status/fetch")
+        last_data = _extract_v2_data(resp, "post/publish/status/fetch", redact_values=(access_token,))
         status = str(last_data.get("status") or "").upper()
         if status in {"PUBLISH_COMPLETE", "SEND_TO_USER_INBOX"}:
             return last_data

@@ -59,6 +59,19 @@ def fetch(url):
     return json.loads(body)
 
 
+def _is_strict_int(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def _strict_int(v, default=0):
+    if isinstance(v, bool) or v is None:
+        return default
+    try:
+        return int(v)
+    except (TypeError, ValueError, OverflowError):
+        return default
+
+
 def normalise(cfg, payload):
     """Pure: one site's payload → the common row. Missing answers are named, never zeroed."""
     row = {"site": cfg["site"], "endpoint": cfg["endpoint"], "exposed": True, "missing": []}
@@ -66,11 +79,13 @@ def normalise(cfg, payload):
         m = (payload or {}).get("mcp")
         if not isinstance(m, dict):
             return {**row, "exposed": False, "missing": ["mcp block absent from /api/pulse"]}
+        raw_demand = m.get("demand_callers", 0)
+        demand_val = raw_demand if _is_strict_int(raw_demand) else None
         row.update({
-            "days": m.get("days"), "calls": m.get("calls", 0), "ci": m.get("ci", 0),
-            "operator": m.get("operator", 0), "indexer": m.get("indexer", 0), "other": m.get("other", 0),
-            "with_args": m.get("with_args", 0), "callers": m.get("callers", 0),
-            "demand_callers": m.get("demand_callers", 0), "variety": m.get("variety"),
+            "days": m.get("days"), "calls": _strict_int(m.get("calls"), 0), "ci": _strict_int(m.get("ci"), 0),
+            "operator": _strict_int(m.get("operator"), 0), "indexer": _strict_int(m.get("indexer"), 0), "other": _strict_int(m.get("other"), 0),
+            "with_args": _strict_int(m.get("with_args"), 0), "callers": _strict_int(m.get("callers"), 0),
+            "demand_callers": demand_val, "variety": m.get("variety"),
             "best_caller": m.get("best"),
         })
         return row
@@ -78,25 +93,25 @@ def normalise(cfg, payload):
         tools = (payload or {}).get("mcp")
         if not isinstance(tools, list):
             return {**row, "exposed": False, "missing": ["mcp block absent from /api/trend"]}
-        by_tool = {str(t.get("tool")): int(t.get("n") or 0) for t in tools}
+        by_tool = {str(t.get("tool")): _strict_int(t.get("n"), 0) for t in tools}
         obs = (payload or {}).get("mcp_observability")
-        if isinstance(obs, dict) and isinstance(obs.get("demand_callers"), int):
+        if isinstance(obs, dict) and _is_strict_int(obs.get("demand_callers")):
             row.update({
                 "days": obs.get("days", 28),
-                "calls": int(obs.get("calls", sum(by_tool.values()))),
+                "calls": _strict_int(obs.get("calls"), sum(by_tool.values())),
                 "by_tool": by_tool,
-                "ci": int(obs.get("ci", 0)),
-                "operator": int(obs.get("operator", 0)),
-                "indexer": int(obs.get("indexer", 0)),
-                "other": int(obs.get("other", 0)),
-                "with_args": int(obs.get("with_args", 0)),
-                "callers": int(obs.get("callers", 0)),
-                "demand_callers": int(obs.get("demand_callers", 0)),
+                "ci": _strict_int(obs.get("ci"), 0),
+                "operator": _strict_int(obs.get("operator"), 0),
+                "indexer": _strict_int(obs.get("indexer"), 0),
+                "other": _strict_int(obs.get("other"), 0),
+                "with_args": _strict_int(obs.get("with_args"), 0),
+                "callers": _strict_int(obs.get("callers"), 0),
+                "demand_callers": int(obs.get("demand_callers")),
                 "variety": obs.get("variety", "shape_only"),
                 "best_caller": obs.get("best"),
             })
             return row
-        calls = sum(int(t.get("n") or 0) for t in tools)
+        calls = sum(_strict_int(t.get("n"), 0) for t in tools)
         return {**row, "days": 28, "calls": calls, "by_tool": by_tool,
                 "ci": 0, "ci_note": "the worker already refuses to log its own smoke UA, so these are non-CI calls",
                 "missing": ["caller classes", "argument variety", "demand_callers"],
@@ -107,10 +122,10 @@ def normalise(cfg, payload):
 def summarise(rows):
     """Pure: fleet totals + the one sentence that decides the open bets."""
     seen = [r for r in rows if r.get("exposed")]
-    calls = sum(int(r.get("calls") or 0) for r in seen)
-    demand = [r for r in seen if isinstance(r.get("demand_callers"), int)]
+    calls = sum(_strict_int(r.get("calls"), 0) for r in seen)
+    demand = [r for r in seen if _is_strict_int(r.get("demand_callers"))]
     demand_total = sum(r["demand_callers"] for r in demand)
-    unknown = [r["site"] for r in seen if r.get("demand_callers") is None] + [r["site"] for r in rows if not r.get("exposed")]
+    unknown = [r["site"] for r in seen if not _is_strict_int(r.get("demand_callers"))] + [r["site"] for r in rows if not r.get("exposed")]
     return {
         "calls_28d": calls,
         "demand_callers": demand_total,

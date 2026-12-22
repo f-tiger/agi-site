@@ -102,9 +102,10 @@ export async function onRequestPost({ request, env }) {
       } catch {}
     }
 
-    // 查无此人也回 ok：否则这个接口就成了「某个邮箱在不在名单里」的查询器，
+    // 查无此人也回统一的 ok + done：否则这个接口就成了「某个邮箱在不在名单里」的查询器，
     // 等于把订阅者名单暴露给任何人枚举。
-    return json({ ok: true, code: changed ? 'done' : 'notfound' });
+    void changed;
+    return json({ ok: true, code: 'done' });
   } catch (e) {
     return json({ ok: false, code: 'error' }, 500);
   }

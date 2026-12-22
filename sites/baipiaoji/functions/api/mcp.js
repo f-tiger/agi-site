@@ -477,8 +477,9 @@ async function callTool(ctx, name, args = {}, reportValue) {
   if (name === 'compare_free_tiers') {
     const cat = String(args.category || '').toLowerCase();
     const q = await loadAsset(ctx, lang === 'en' ? '/en/quotas.json' : '/quotas.json');
-    const block = q.categories?.[cat];
-    if (!block) {
+    const cats = q.categories && typeof q.categories === 'object' ? q.categories : {};
+    const block = Object.hasOwn(cats, cat) ? cats[cat] : undefined;
+    if (!block || !Array.isArray(block.entries)) {
       return { found: false, available: Object.keys(q.categories || {}),
         hint: lang === 'zh' ? '该类目尚未完成数值结构化——工厂按已证实需求逐类推进，未完成的不假装有。' : 'That category is not structured yet — categories are converted one at a time by demand, and we do not pretend to have what we do not.' };
     }
@@ -529,13 +530,19 @@ async function callTool(ctx, name, args = {}, reportValue) {
     // 不让它们分叉是有代价的教训——分叉之后引用方按哪个写都会在某天被我们改坏。
     if (args.since && /^\d{4}-\d{2}-\d{2}$/.test(String(args.since))) {
       xs = xs.filter((x) => x.date >= String(args.since));
-    } else if (args.days) {
-      // 用日志里的最新一条做基准日，而不是服务端当天——数据是每日构建产出的，
-      // 拿运行时时钟去减会在构建落后一天时把当天的变更全筛掉。
-      const newest = (c.changes || []).map((x) => x.date).sort().pop();
-      if (newest) {
-        const cut = new Date(new Date(newest).getTime() - Number(args.days) * 86400000).toISOString().slice(0, 10);
-        xs = xs.filter((x) => x.date >= cut);
+    } else if (args.days !== undefined && args.days !== null && args.days !== '') {
+      const dNum = Number(args.days);
+      if (Number.isFinite(dNum) && dNum > 0 && dNum <= 36500) {
+        // 用日志里的最新一条做基准日，而不是服务端当天——数据是每日构建产出的，
+        // 拿运行时时钟去减会在构建落后一天时把当天的变更全筛掉。
+        const newest = (c.changes || []).map((x) => x.date).sort().pop();
+        if (newest) {
+          const baseMs = new Date(newest).getTime();
+          if (Number.isFinite(baseMs)) {
+            const cut = new Date(baseMs - dNum * 86400000).toISOString().slice(0, 10);
+            xs = xs.filter((x) => x.date >= cut);
+          }
+        }
       }
     }
     return {

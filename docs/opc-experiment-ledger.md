@@ -1,10 +1,10 @@
 # OPC Closed-Loop Experiment Attribution Ledger (`T+1 / T+3 / T+7`)
 
-- **Generated (UTC)**: `2026-12-22T13:15:24Z`
+- **Generated (UTC)**: `2026-12-22T18:41:24Z`
 - **Isolation Contract**: Stored strictly in `data/opc-experiment-ledger.jsonl` (zero coupling to `data/opc-eval/results/bet-outcomes.jsonl`).
-- **Total Campaigns**: `0` | **Due T+7**: `0` | **Graded Due T+7**: `0` (`100.0%` closure)
-- **Verdicts**: `WIN=0` · `FLAT=0` · `KILL=0` · `PENDING=0`
-- **7d Velocity**: `campaigns_shipped_7d=0` · `atomized_launches_7d=0`
+- **Total Campaigns**: `5` | **Due T+7**: `0` | **Graded Due T+7**: `0` (`100.0%` closure)
+- **Verdicts**: `WIN=0` · `FLAT=0` · `KILL=0` · `PENDING=5`
+- **7d Velocity**: `campaigns_shipped_7d=5` · `atomized_launches_7d=1`
 
 ## Auto-Grading Rubric
 - **`T+1` (24h)**: Live sanity & initial exposure snapshot.
@@ -16,4 +16,10 @@
 
 ## Registered Campaigns
 
-_No operational campaigns registered yet (awaiting Weekly Ship-Loudly Launch #1 via `opc_experiment_ledger.py --register ... --write`)._
+| Campaign ID | Engine | Ops Engine | Shipped (UTC) | Pivot? | Verdict | Action | Target Asset |
+| :--- | :--- | :--- | :--- | :-: | :-: | :--- | :--- |
+| `exp-2026-12-22-e1-tco-leaderboard-widgets` | `E1_getecoback_de_au` | `ENG_04_OSS_LEADERBOARDS` | `2026-12-22T16:46:48Z` | no | `PENDING` | `OBSERVE` | `https://getecoback.com/leaderboard/tco-entfeuchter-2026.html` |
+| `exp-2026-12-22-e3-pull-odds-wish-card` | `E3_thedollscout_us` | `ENG_05_VIRAL_ARTIFACTS_BC` | `2026-12-22T16:46:48Z` | YES | `PENDING` | `OBSERVE` | `https://thedollscout.com/leaderboard/pull-odds.html` |
+| `exp-2026-12-22-e4-tariff-shock-index` | `E4_buysomething_sourceradar` | `ENG_04_OSS_LEADERBOARDS` | `2026-12-22T16:46:48Z` | YES | `PENDING` | `OBSERVE` | `https://source.agiscorecard.com/tariff-shock-index.html` |
+| `exp-2026-12-22-e5-bpj-badge-flywheel` | `E5_baipiaoji` | `ENG_05_VIRAL_ARTIFACTS_BC` | `2026-12-22T16:46:48Z` | YES | `PENDING` | `OBSERVE` | `https://baipiaoji.com/submit` |
+| `launch-2026-12-22-siteready-profound-rescue-n273` | `E2_siteready_b2b` | `ENG_06_ATOMIZER_SHIP_LOUDLY` | `2026-12-22T17:00:00Z` | YES | `PENDING` | `OBSERVE` | `https://siteready.agiscorecard.com/vs/profound` |

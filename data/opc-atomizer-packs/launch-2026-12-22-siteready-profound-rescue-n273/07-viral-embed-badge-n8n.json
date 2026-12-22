@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "launch_id": "launch-2026-12-22-siteready-profound-rescue-n273",
+  "engine_site": "E2_siteready_b2b",
+  "ops_engine_id": "ENG_05_VIRAL_ARTIFACTS_BC",
+  "svg_badge_html": "<a href=\"https://siteready.agiscorecard.com/vs/profound\" rel=\"noopener\"><img src=\"https://siteready.agiscorecard.com/api/scorecard/badge/siteready.agiscorecard.com\" alt=\"Verified by siteready.agiscorecard.com — SiteReady vs Profound + n=273 EU SMB AI &amp; Battery DPP Benchmark\" width=\"220\" height=\"36\" loading=\"lazy\" /></a>",
+  "iframe_embed_html": "<iframe src=\"https://siteready.agiscorecard.com/benchmarks\" title=\"SiteReady vs Profound + n=273 EU SMB AI &amp; Battery DPP Benchmark\" width=\"100%\" height=\"460\" style=\"border:1px solid #e2e8f0;border-radius:12px;\" loading=\"lazy\"></iframe>",
+  "markdown_badge": "[![SiteReady vs Profound + n=273 EU SMB AI & Battery DPP Benchmark](https://siteready.agiscorecard.com/api/scorecard/badge/siteready.agiscorecard.com)](https://siteready.agiscorecard.com/vs/profound)",
+  "n8n_workflow": {
+    "name": "siteready.agiscorecard.com — SiteReady vs Profound + n=273 EU SMB AI & Battery DPP Benchmark Weekly Monitor",
+    "active": false,
+    "nodes": [
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "weeks",
+                "weeksInterval": 1
+              }
+            ]
+          }
+        },
+        "id": "trigger-weekly",
+        "name": "Weekly Schedule Trigger",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          240,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "method": "GET",
+          "url": "=https://siteready.agiscorecard.com/api/public/audit-json?url={{encodeURIComponent($env.TARGET_AUDIT_URL || \"https://example.com\")}}",
+          "options": {
+            "timeout": 15000
+          }
+        },
+        "id": "fetch-public-oracle",
+        "name": "Fetch Public Verified Data",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          480,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json;\nreturn [{ json: { source: \"https://siteready.agiscorecard.com/vs/profound\", checked_at: new Date().toISOString(), payload: item } }];"
+        },
+        "id": "format-digest",
+        "name": "Format Alert Payload",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          720,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "={{$env.ALERT_WEBHOOK_URL}}",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{$json}}"
+        },
+        "id": "post-webhook",
+        "name": "Send Alert Webhook (Env Var)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          960,
+          300
+        ]
+      }
+    ],
+    "connections": {
+      "Weekly Schedule Trigger": {
+        "main": [
+          [
+            {
+              "node": "Fetch Public Verified Data",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Fetch Public Verified Data": {
+        "main": [
+          [
+            {
+              "node": "Format Alert Payload",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Format Alert Payload": {
+        "main": [
+          [
+            {
+              "node": "Send Alert Webhook (Env Var)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "meta": {
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://siteready.agiscorecard.com/vs/profound"
+    }
+  }
+}

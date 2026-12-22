@@ -1,8 +1,20 @@
 import {json,settings,resolveAdSku,validate,ensure,digest,creem,stripe,seconds} from '../../lib/ad-commerce.js';
 import {getAccount,normalizeEmail,tokenFrom} from '../../lib/free-account.js';
 
+const CANONICAL_ORIGIN = 'https://baipiaoji.com';
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const DEFAULT_MAIL_FROM = 'BaiPiaoJi <verify@baipiaoji.com>';
+
+function timingSafeEqualHex(a, b) {
+ const sa = String(a || '');
+ const sb = String(b || '');
+ if (sa.length !== sb.length || sa.length === 0) return false;
+ let diff = 0;
+ for (let i = 0; i < sa.length; i++) {
+  diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+ }
+ return diff === 0;
+}
 
 export async function ensureRescueSchema(db) {
  await db.prepare(`CREATE TABLE IF NOT EXISTS bpj_ad_rescue (
@@ -200,13 +212,13 @@ export async function onRequestPost({request,env}) {
   if(!env?.HITS || secret.length < 32) return json({ok:false,code:'not_configured'},503);
   const auth = String(request.headers.get('Authorization') || '');
   const bearer = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
-  if(!bearer || (await digest(secret)) !== (await digest(bearer))){
+  if(!bearer || !timingSafeEqualHex(await digest(secret), await digest(bearer))){
    return json({ok:false,code:'unauthorized'},401);
   }
   try{
    const result = await dispatchAbandonedAdDraftRescue({
     env,
-    origin: reqOrigin,
+    origin: CANONICAL_ORIGIN,
     now: seconds(),
     dryRun: b.dry_run === true,
     minAgeSeconds: b.min_age_seconds,

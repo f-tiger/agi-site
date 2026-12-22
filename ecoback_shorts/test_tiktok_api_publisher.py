@@ -134,7 +134,8 @@ class _FakeTikTokSession:
             )
         raise AssertionError(f"Unexpected POST url: {url}")
 
-    def put(self, url: str, headers: dict | None = None, data: bytes = b"", timeout: int = 180) -> _FakeResponse:
+    def put(self, url: str, headers: dict | None = None, data: bytes = b"", timeout: int = 180, allow_redirects: bool = True) -> _FakeResponse:
+        assert allow_redirects is False, "upload_video_chunks must pass allow_redirects=False"
         self.puts.append((url, headers or {}, bytes(data)))
         return _FakeResponse(201, {})
 

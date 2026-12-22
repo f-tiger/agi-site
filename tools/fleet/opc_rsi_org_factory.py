@@ -56,7 +56,7 @@ def _read_json(path: Path, default: Any = None) -> Any:
 def _write_text_atomic(path: Path, text: str, label: str) -> None:
     m = PII_OR_SECRET_PAT.search(text)
     if m:
-        raise ValueError(f"Zero-PII guard blocked {label} near {m.group(0)[:18]!r}")
+        raise ValueError(f"Zero-PII guard blocked {label}: redacted_secret_or_pii")
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(text, encoding="utf-8")

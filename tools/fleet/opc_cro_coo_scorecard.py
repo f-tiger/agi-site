@@ -122,32 +122,58 @@ GRADE_ORDER: tuple[str, ...] = (
     "A+",
 )
 
-BOT_AUTHOR_PAT = re.compile(r"github-actions\[bot\]|^github-actions$|^dependabot|^Claude$", re.I)
+BOT_AUTHOR_PAT = re.compile(r"github-actions\[bot\]|\Agithub-actions\Z|\Adependabot|\AClaude\Z", re.I)
 BOT_MSG_PAT = re.compile(
-    r"^chore\((?:cmo-monitor|ga4-truth|fleet|trends|shorts|opc-ic|opc-rainmaker|opc-moss|benchmarks|agi|d1)\):|"
+    r"\Achore\((?:cmo-monitor|ga4-truth|fleet|trends|shorts|opc-ic|opc-rainmaker|opc-moss|benchmarks|agi|d1)\):|"
     r"\[skip ci\].*(?:refresh|snapshot|heartbeat|metrics|watchdog|daily-refresh)",
     re.I,
 )
 
 EXCLUDED_TELEMETRY_FILE_PAT = re.compile(
-    r"(?:^|/)(?:opc_ga4_truth\.py|opc-ga4-truth\.(?:json|md)|data/cmo-monitor/|data/fleet-d1-budget\.json|"
-    r"data/fleet-live-verify-report\.json|data/opc-customer-ux-audit\.json|data/opc-moss-watchdog\.json|"
-    r"data/opc-okr-ledger\.json)",
-    re.I,
+    r"(?:^|/)(?:opc_ga4_truth\.py|opc-ga4-truth\.(?:json|md)|data/cmo-monitor/|"
+    r"data/fleet-[^/]+\.json\Z|"
+    r"data/ecoback-shorts-metrics\.json\Z|"
+    r"data/community-combat-digest\.json\Z|"
+    r"data/opc-(?!atomizer-packs/|moss-charter\.json\Z|eval/|experiment-ledger\.jsonl\Z)[^/]+\.json\Z|"
+    r"data/rsi-company/(?!rsi-eval-ratchet\.json\Z)[^/]+\.json\Z|"
+    r"docs/opc-[^/]+-review\.md\Z|"
+    r"docs/opc-(?:ga4-truth|cro-coo-scorecard|experiment-ledger)\.md\Z)",
+    re.I | re.S,
 )
 
 SRE_OR_MICRO_UI_ONLY_FILE_PAT = re.compile(
-    r"(?:\.(?:css|scss)$|(?:^|/)tools/verify_|(?:^|/)tools/fleet/d1_budget\.py|(?:^|/)tools/fleet/d1_ttl_archive\.py|"
-    r"(?:^|/)tools/fleet/opc_ga4_truth\.py|(?:^|/)tools/fleet/opc_customer_ux_|(?:^|/)sr-mcp-telemetry\.js$|"
-    r"(?:^|/)test[-_][^/]*\.(?:py|m?js|ts|tsx)$|\.(?:test|spec)\.(?:m?js|ts|tsx)$|"
-    r"(?:^|/)(?:tests|e2e)/.*\.(?:py|m?js|ts|tsx)$)",
-    re.I,
+    r"(?:\.(?:css|scss)\Z|"
+    r"(?:^|/)\.(?:gitignore|editorconfig|prettierrc(?:\.[^/]*)?|eslintrc(?:\.[^/]*)?|npmrc|nvmrc)\Z|"
+    r"(?:^|/)\.github/workflows/(?!daily_ecoback_short\.yml\Z|deploy-buysomething\.yml\Z|[^/]*indexnow[^/]*\.yml\Z)[^/]+\.ya?ml\Z|"
+    r"(?:^|/)tools/verify_|(?:^|/)tools/fleet/d1_budget\.py\Z|(?:^|/)tools/fleet/d1_ttl_archive\.py\Z|"
+    r"(?:^|/)tools/fleet/opc_ga4_truth\.py\Z|(?:^|/)tools/fleet/opc_customer_ux_|(?:^|/)sr-mcp-telemetry\.js\Z|"
+    r"(?:^|/)test[-_][^/]*\.(?:py|m?js|cjs|ts|tsx)\Z|"
+    r"(?:^|/)[^/]*\.(?:test|spec)\.(?:[^/]*\.)?(?:m?js|cjs|ts|tsx|py)\Z|"
+    r"(?:^|/)(?:tests|e2e)/.*\.(?:py|m?js|cjs|ts|tsx)\Z)",
+    re.I | re.S,
 )
 
 PLAIN_AGI_DOCS_ONLY_FILE_PAT = re.compile(
-    r"(?:^(?:docs/(?!awesome-list-pr-packs/|opc-casebook/).+\.md)$|(?:^|/)(?:README|CHANGELOG)\.md$)",
-    re.I,
+    r"(?:\A(?:docs/(?!awesome-list-pr-packs/|opc-casebook/).+\.md)\Z|(?:^|/)(?:README|CHANGELOG)\.md\Z)",
+    re.I | re.S,
 )
+
+_STATIC_BINARY_ASSET_EXT_PAT = re.compile(
+    r"\.(?:ico|png|jpe?g|webp|gif|bmp|avif|svg|woff2?|ttf|eot|otf)\Z",
+    re.I | re.S,
+)
+_VIRAL_BADGE_OR_CARD_PATH_PAT = re.compile(
+    r"(?:badge|wish-card|share|embed|opc-atomizer-packs|demo-poster|scorecard)",
+    re.I | re.S,
+)
+VIDEO_ONLY_FILE_PAT = re.compile(
+    r"(?:\Aecoback_shorts/|(?:^|/)\.github/workflows/daily_ecoback_short\.yml\Z|(?:^|/)tools/fleet/fleet_demo_media\.py\Z)",
+    re.I | re.S,
+)
+
+
+def _is_bare_static_asset_file(path: str) -> bool:
+    return bool(_STATIC_BINARY_ASSET_EXT_PAT.search(path)) and not bool(_VIRAL_BADGE_OR_CARD_PATH_PAT.search(path))
 
 ENGINE_CLASSIFIERS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
@@ -155,7 +181,7 @@ ENGINE_CLASSIFIERS: tuple[tuple[str, re.Pattern[str]], ...] = (
         re.compile(
             r"(?:indexnow|sitemap|robots\.txt|llms(?:-full)?\.txt|for-agents\.md|noindex|crawl[-_ ]?(?:budget|diet)|"
             r"\bgsc\b|tools/seo/|lib/seo/|faqpage|geo[-_ ]?diet)",
-            re.I,
+            re.I | re.S,
         ),
     ),
     (
@@ -163,27 +189,28 @@ ENGINE_CLASSIFIERS: tuple[tuple[str, re.Pattern[str]], ...] = (
         re.compile(
             r"(?:\.well-known/agent(?:-card)?\.json|agent-card|skill\.md|mcp-registry|agiscorecard-mcp|getecoback-mcp|"
             r"api/mcp|api/public/audit-json|action\.yml|awesome-list|pr-comment|@siteready/)",
-            re.I,
+            re.I | re.S,
         ),
     ),
     (
         "ENG_03_WORKFLOW_TEMPLATES",
-        re.compile(r"(?:templates/n8n|\bn8n\b|workflow[-_ ]?template|example-pr-gate|shopify-woocommerce-eu-battery-dpp)", re.I),
+        re.compile(r"(?:templates/n8n|\bn8n\b|workflow[-_ ]?template|example-pr-gate|shopify-woocommerce-eu-battery-dpp)", re.I | re.S),
     ),
     (
         "ENG_04_OSS_LEADERBOARDS",
         re.compile(
             r"(?:leaderboard|/benchmarks|sample-2026-w|export_dr96_dataset|datasets/|tariff-shock|pull-odds|"
             r"shrinkflation|tco-entfeuchter|verified-ai-free-tiers|gen_hts_teardowns|gen_idea_packs|/hts/)",
-            re.I,
+            re.I | re.S,
         ),
     ),
     (
         "ENG_05_VIRAL_ARTIFACTS_BC",
         re.compile(
-            r"(?:verify-badge|scorecard/badge|svg[-_ ]?badge|embed/|tradetwin-widget|wish-card|collection-tracker|"
+            r"(?:verify-badge|scorecard/badge|svg[-_ ]?badge|featured-badge|viral[-_ ]?badge|badge[-_ ]?drawer|"
+            r"badge/[^/]+\.svg|embed/|tradetwin-widget|wish-card|collection-tracker|"
             r"bofu[-_ ]?bridge|backlinks\.py|\bb_c\b|shareable[-_ ]?card|widget\.html)",
-            re.I,
+            re.I | re.S,
         ),
     ),
     (
@@ -191,7 +218,7 @@ ENGINE_CLASSIFIERS: tuple[tuple[str, re.Pattern[str]], ...] = (
         re.compile(
             r"(?:opc_content_atomizer|opc-atomizer-packs|feed\.xml|community_combat_desk|ship[-_ ]?loudly|"
             r"gen_tradetwin_growth_pack|atomiz|x-thread)",
-            re.I,
+            re.I | re.S,
         ),
     ),
     (
@@ -199,15 +226,16 @@ ENGINE_CLASSIFIERS: tuple[tuple[str, re.Pattern[str]], ...] = (
         re.compile(
             r"(?:ecoback_shorts/|daily_ecoback_short|tiktok_api_publisher|fleet_demo_media|youtube_public_metrics|"
             r"\bshorts?\b|\btiktok\b|video[-_ ]?spoke)",
-            re.I,
+            re.I | re.S,
         ),
     ),
     (
         "ENG_08_COMPETITOR_VACUUM",
         re.compile(
             r"(?:vs/profound|profound[-_ ]?vacuum|competitor[-_ ]?vacuum|secret-odds|eu-battery/guides|"
-            r"woocommerce-ai-shopping-rescue|alternativen|comparison[-_ ]?warfare)",
-            re.I,
+            r"woocommerce-ai-shopping-rescue|alternativen|comparison[-_ ]?warfare|"
+            r"sites/getecoback/site/guide/[^/]+-(?:test|alternativen|vergleich)\.html\Z)",
+            re.I | re.S,
         ),
     ),
     (
@@ -215,15 +243,15 @@ ENGINE_CLASSIFIERS: tuple[tuple[str, re.Pattern[str]], ...] = (
         re.compile(
             r"(?:creem|checkout|pricing|tripwire|dispatch-changes|auto-dispatcher|outreach|1-touch|energy-partner|"
             r"ad-draft|verify_asins|apply_winter_cro|winter-products|/dp/|affiliate|paywall|fasttrack)",
-            re.I,
+            re.I | re.S,
         ),
     ),
     (
         "ENG_10_EXPERIMENTS_GOVERNANCE",
         re.compile(
             r"(?:opc_cro_coo_scorecard|opc_experiment_ledger|opc_ic_audit_pack|opc_moss_watchdog|opc_rsi_|"
-            r"opc_casebook|rsi-eval-ratchet|opc-moss-charter|opc_furnace_v3_gates|evolutionary-furnace)",
-            re.I,
+            r"opc_casebook|data/opc-eval/|rsi-eval-ratchet|opc-moss-charter|opc_furnace_v3_gates|evolutionary-furnace)",
+            re.I | re.S,
         ),
     ),
 )
@@ -243,6 +271,10 @@ def _as_dict(val: Any) -> dict[str, Any]:
     return val if isinstance(val, dict) else {}
 
 
+def _as_list(val: Any) -> list[Any]:
+    return list(val) if isinstance(val, (list, tuple)) else []
+
+
 def _safe_float(val: Any) -> float | None:
     if val is None or isinstance(val, bool):
         return None
@@ -260,19 +292,30 @@ def _safe_nonneg_float(val: Any, default: float = 0.0) -> float:
     return 0.0 if out == 0.0 else out
 
 
+_MAX_SAFE_INT = 10**15
+
+
 def _safe_int(val: Any, default: int = 0) -> int:
     if val is None or isinstance(val, bool):
         return default
     try:
-        return int(val)
+        out = int(val)
     except (TypeError, ValueError, OverflowError):
         f = _safe_float(val)
         if f is None:
             return default
         try:
-            return int(f)
+            out = int(f)
         except (TypeError, ValueError, OverflowError):
             return default
+    if abs(out) > _MAX_SAFE_INT:
+        return default
+    try:
+        if not math.isfinite(float(out)):
+            return default
+    except (OverflowError, ValueError):
+        return default
+    return out
 
 
 def _safe_nonneg_int(val: Any, default: int = 0) -> int:
@@ -314,8 +357,54 @@ def score_to_raw_grade(score: float) -> str:
     return "F"
 
 
+_GIT_SIMPLE_ESCAPES: dict[str, int] = {
+    "\\": 0x5C,
+    '"': 0x22,
+    "a": 0x07,
+    "b": 0x08,
+    "f": 0x0C,
+    "n": 0x0A,
+    "r": 0x0D,
+    "t": 0x09,
+    "v": 0x0B,
+}
+
+
+def _unquote_git_path(raw: str) -> str:
+    """Decode Git C-quoted paths ("..." with \\\\, \\", \\t, \\ooo octal bytes -> UTF-8)."""
+    if not isinstance(raw, str):
+        return ""
+    if len(raw) >= 2 and raw[0] == '"' and raw[-1] == '"':
+        inner = raw[1:-1]
+        buf = bytearray()
+        i = 0
+        n = len(inner)
+        while i < n:
+            ch = inner[i]
+            if ch == "\\" and i + 1 < n:
+                nxt = inner[i + 1]
+                if nxt in _GIT_SIMPLE_ESCAPES:
+                    buf.append(_GIT_SIMPLE_ESCAPES[nxt])
+                    i += 2
+                elif "0" <= nxt <= "7":
+                    j = i + 1
+                    end = min(n, i + 4)
+                    while j < end and "0" <= inner[j] <= "7":
+                        j += 1
+                    buf.append(int(inner[i + 1 : j], 8) & 0xFF)
+                    i = j
+                else:
+                    buf.extend(nxt.encode("utf-8"))
+                    i += 2
+            else:
+                buf.extend(ch.encode("utf-8"))
+                i += 1
+        return buf.decode("utf-8", errors="replace")
+    return raw
+
+
 def _norm_rel_path(path: str) -> str:
-    return re.sub(r"^(?:\./)+", "", str(path).replace("\\", "/")).lstrip("/")
+    return re.sub(r"\A(?:\./)+", "", str(path)).lstrip("/")
 
 
 def classify_commit_to_ops_engines(
@@ -329,11 +418,19 @@ def classify_commit_to_ops_engines(
     and plain `agi-site` docs-only (`README.md`, `CHANGELOG.md`, plain `docs/*.md` excluding
     `docs/awesome-list-pr-packs/` & `docs/opc-casebook/`) from external acquisition or ENG_01..ENG_09.
     """
-    norm_files = [
-        nf
-        for f in (files or [])
-        if f and (nf := _norm_rel_path(str(f).strip())) and nf != "."
-    ]
+    if not isinstance(files, (list, tuple, set, frozenset)):
+        norm_files: list[str] = []
+    else:
+        norm_files = []
+        for f in files:
+            if not isinstance(f, (str, os.PathLike)):
+                continue
+            raw_f = os.fspath(f)
+            if not isinstance(raw_f, str):
+                continue
+            nf = _norm_rel_path(raw_f.strip()).strip()
+            if nf and nf != ".":
+                norm_files.append(nf)
     if not norm_files:
         return {
             "ops_engines": [],
@@ -341,42 +438,91 @@ def classify_commit_to_ops_engines(
             "is_video_only": False,
             "is_micro_ui_or_sre_only": True,
         }
-    non_telemetry_files = [f for f in norm_files if not EXCLUDED_TELEMETRY_FILE_PAT.search(f)]
-    subj = str(subject or "")
+    repo_str = repo_name.strip() if isinstance(repo_name, str) else "agi-site"
+    if not repo_str:
+        repo_str = "agi-site"
 
-    # Strip opc_ga4_truth mentions from subject before external matching so it can NEVER falsely count
-    cleaned_subj = re.sub(r"opc[_-]ga4[_-]truth(?:\.py|\.json|\.md)?", "", subj, flags=re.I)
-    haystack_parts = [cleaned_subj] + non_telemetry_files
-    if repo_name and repo_name != "agi-site":
-        haystack_parts.append(repo_name)
-    haystack = " ".join(haystack_parts)
+    # Pure telemetry, pure micro-UI/CSS/SRE/test/dotfile/CI, bare static binary assets, or plain agi-site docs-only check
+    def _is_non_actionable_file(f: str) -> bool:
+        return bool(
+            EXCLUDED_TELEMETRY_FILE_PAT.search(f)
+            or SRE_OR_MICRO_UI_ONLY_FILE_PAT.search(f)
+            or _is_bare_static_asset_file(f)
+            or (repo_str == "agi-site" and PLAIN_AGI_DOCS_ONLY_FILE_PAT.search(f))
+        )
 
-    matched: list[str] = []
-    for eng_id, pat in ENGINE_CLASSIFIERS:
-        if pat.search(haystack):
-            matched.append(eng_id)
+    actionable_files = [f for f in norm_files if not _is_non_actionable_file(f)]
+    only_telemetry_or_sre = not actionable_files
+    all_actionable_are_video = bool(actionable_files) and all(VIDEO_ONLY_FILE_PAT.search(f) for f in actionable_files)
 
-    # Pure telemetry, pure micro-UI/CSS/SRE/test, or plain agi-site docs-only check
-    only_telemetry_or_sre = all(
-        EXCLUDED_TELEMETRY_FILE_PAT.search(f)
-        or SRE_OR_MICRO_UI_ONLY_FILE_PAT.search(f)
-        or (repo_name == "agi-site" and PLAIN_AGI_DOCS_ONLY_FILE_PAT.search(f))
-        for f in norm_files
-    )
     if only_telemetry_or_sre:
-        matched = [e for e in matched if e == "ENG_10_EXPERIMENTS_GOVERNANCE"]
+        matched: list[str] = []
+        external_or_rev_engines: list[str] = []
         is_external_or_revenue_ship = False
+    elif all_actionable_are_video:
+        # 100% video-only actionable file edits can NEVER smuggle non-video engines via subject buzzwords or dummy/telemetry files.
+        matched = ["ENG_07_AI_VIDEO_SPOKE"]
+        external_or_rev_engines = ["ENG_07_AI_VIDEO_SPOKE"]
+        is_external_or_revenue_ship = True
     else:
+        # Structural file-path-anchored classification: NEVER allow commit subject keywords to claim
+        # engines that lack matching actionable file-path (or non-agi-site repo) evidence!
+        haystack_parts = list(actionable_files)
+        if repo_str != "agi-site":
+            haystack_parts.append(repo_str)
+        haystack = " ".join(haystack_parts)
+        matched = [eng_id for eng_id, pat in ENGINE_CLASSIFIERS if pat.search(haystack)]
         external_or_rev_engines = [e for e in matched if e != "ENG_10_EXPERIMENTS_GOVERNANCE"]
         is_external_or_revenue_ship = bool(external_or_rev_engines)
 
-    is_video_only = matched == ["ENG_07_AI_VIDEO_SPOKE"]
+    is_video_only = bool(external_or_rev_engines) and all(
+        e == "ENG_07_AI_VIDEO_SPOKE" for e in external_or_rev_engines
+    )
     return {
         "ops_engines": matched,
         "is_external_or_revenue_ship": is_external_or_revenue_ship,
         "is_video_only": is_video_only,
-        "is_micro_ui_or_sre_only": not is_external_or_revenue_ship,
+        "is_micro_ui_or_sre_only": only_telemetry_or_sre or not is_external_or_revenue_ship,
     }
+
+
+def _parse_git_log_z(raw: bytes) -> list[dict[str, Any]]:
+    """Parse unforgeable NUL-delimited `git log -z --no-merges --no-renames --name-only --pretty=format:%h%x00%cI%x00%an%x00%s%x00` output."""
+    if not raw:
+        return []
+    tokens = raw.split(b"\x00")
+    out: list[dict[str, Any]] = []
+    i = 0
+    n = len(tokens)
+    while i + 3 < n:
+        sha = tokens[i].decode("utf-8", errors="replace")
+        c_iso = tokens[i + 1].decode("utf-8", errors="replace")
+        author = tokens[i + 2].decode("utf-8", errors="replace")
+        subj = tokens[i + 3].decode("utf-8", errors="replace")
+        i += 4
+        files: list[str] = []
+        first_file = True
+        while i < n and tokens[i] != b"":
+            tok = tokens[i]
+            if first_file and tok.startswith(b"\n"):
+                tok = tok[1:]
+            first_file = False
+            path_str = tok.decode("utf-8", errors="replace")
+            if path_str:
+                files.append(path_str)
+            i += 1
+        if i < n and tokens[i] == b"":
+            i += 1
+        out.append(
+            {
+                "sha": sha.strip(),
+                "committed_at": c_iso.strip(),
+                "author": author.strip(),
+                "subject": subj.strip(),
+                "files": files,
+            }
+        )
+    return out
 
 
 def _collect_repo_commits(repo_dir: Path, repo_name: str, hours: int, now: dt.datetime) -> list[dict[str, Any]]:
@@ -387,15 +533,18 @@ def _collect_repo_commits(repo_dir: Path, repo_name: str, hours: int, now: dt.da
         proc = subprocess.run(
             [
                 "git",
+                "-c",
+                "core.quotepath=false",
                 "log",
+                "-z",
                 "--no-merges",
+                "--no-renames",
                 f"--since={since_iso}",
                 "--name-only",
-                "--pretty=format:__COMMIT__|%h|%cI|%an|%s",
+                "--pretty=format:%h%x00%cI%x00%an%x00%s%x00",
             ],
             cwd=str(repo_dir),
             capture_output=True,
-            text=True,
             timeout=15,
             check=False,
         )
@@ -405,34 +554,12 @@ def _collect_repo_commits(repo_dir: Path, repo_name: str, hours: int, now: dt.da
         return []
 
     commits: list[dict[str, Any]] = []
-    cur: dict[str, Any] | None = None
-    for line in proc.stdout.splitlines():
-        if line.startswith("__COMMIT__|"):
-            if cur is not None:
-                commits.append(cur)
-            parts = line.split("|", 4)
-            if len(parts) < 5:
-                cur = None
-                continue
-            _, sha, c_iso, author, subj = parts
-            if BOT_AUTHOR_PAT.search(author) or BOT_MSG_PAT.search(subj):
-                cur = None
-                continue
-            cur = {
-                "repo": repo_name,
-                "sha": sha.strip(),
-                "committed_at": c_iso.strip(),
-                "author": author.strip(),
-                "subject": subj.strip(),
-                "files": [],
-            }
-        elif cur is not None and line.strip():
-            cur["files"].append(line.strip())
-    if cur is not None:
-        commits.append(cur)
-
-    for c in commits:
+    for rec in _parse_git_log_z(proc.stdout):
+        if BOT_AUTHOR_PAT.search(rec["author"]) or BOT_MSG_PAT.search(rec["subject"]):
+            continue
+        c = {"repo": repo_name, **rec}
         c.update(classify_commit_to_ops_engines(c["files"], c["subject"], repo_name=repo_name))
+        commits.append(c)
     return commits
 
 
@@ -551,32 +678,36 @@ def compute_cro_coo_scorecard(
     now_utc = now.astimezone(dt.timezone.utc).replace(microsecond=0)
     now_iso = now_utc.isoformat().replace("+00:00", "Z")
 
-    ga4 = ga4_truth or {}
-    cmo_doc = cmo or {}
-    money_doc = money or {}
-    okr_doc = okr or {}
-    d1_doc = d1_budget or {}
-    verify_doc = verify or {}
-    ux_doc = customer_ux or {}
-    mcp_doc = mcp_usage or {}
+    ga4 = _as_dict(ga4_truth)
+    cmo_doc = _as_dict(cmo)
+    money_doc = _as_dict(money)
+    okr_doc = _as_dict(okr)
+    d1_doc = _as_dict(d1_budget)
+    verify_doc = _as_dict(verify)
+    ux_doc = _as_dict(customer_ux)
+    mcp_doc = _as_dict(mcp_usage)
 
     # Normalize commit classifications if caller passed raw dicts
     norm_24h: list[dict[str, Any]] = []
-    for c in commits_24h:
+    for c in _as_list(commits_24h):
         if not isinstance(c, dict):
             continue
         item = dict(c)
         if "ops_engines" not in item:
-            item.update(classify_commit_to_ops_engines(item.get("files") or [], str(item.get("subject") or ""), str(item.get("repo") or "agi-site")))
+            raw_repo = item.get("repo")
+            repo_arg = raw_repo.strip() if isinstance(raw_repo, str) and raw_repo.strip() else "agi-site"
+            item.update(classify_commit_to_ops_engines(item.get("files"), str(item.get("subject") or ""), repo_arg))
         norm_24h.append(item)
 
     norm_7d: list[dict[str, Any]] = []
-    for c in commits_7d:
+    for c in _as_list(commits_7d):
         if not isinstance(c, dict):
             continue
         item = dict(c)
         if "ops_engines" not in item:
-            item.update(classify_commit_to_ops_engines(item.get("files") or [], str(item.get("subject") or ""), str(item.get("repo") or "agi-site")))
+            raw_repo = item.get("repo")
+            repo_arg = raw_repo.strip() if isinstance(raw_repo, str) and raw_repo.strip() else "agi-site"
+            item.update(classify_commit_to_ops_engines(item.get("files"), str(item.get("subject") or ""), repo_arg))
         norm_7d.append(item)
 
     # 1. Per-Engine 24h & 7d activity counts
@@ -585,13 +716,13 @@ def compute_cro_coo_scorecard(
     repos_by_engine: dict[str, set[str]] = {e: set() for e in OPS_ENGINE_IDS}
 
     for c in norm_24h:
-        for e in c.get("ops_engines") or []:
-            if e in actions_24h:
+        for e in _as_list(c.get("ops_engines")):
+            if isinstance(e, str) and e in actions_24h:
                 actions_24h[e] += 1
     for c in norm_7d:
         repo = str(c.get("repo") or "agi-site")
-        for e in c.get("ops_engines") or []:
-            if e in actions_7d:
+        for e in _as_list(c.get("ops_engines")):
+            if isinstance(e, str) and e in actions_7d:
                 actions_7d[e] += 1
                 repos_by_engine[e].add(repo)
 
@@ -600,7 +731,7 @@ def compute_cro_coo_scorecard(
     graded_due_t7_count = 0
     ledger_atomized_7d = 0
     pivot_engines_14d: set[str] = set()
-    for rec in experiment_records:
+    for rec in _as_list(experiment_records):
         if not isinstance(rec, dict):
             continue
         verdict = str(rec.get("verdict") or "PENDING").upper()
@@ -655,7 +786,12 @@ def compute_cro_coo_scorecard(
     ext_rev_commits_24h = [c for c in norm_24h if bool(c.get("is_external_or_revenue_ship"))]
     video_only_commits_24h = [c for c in norm_24h if bool(c.get("is_video_only"))]
     non_video_ops_commits_24h = [
-        c for c in norm_24h if any(e != "ENG_07_AI_VIDEO_SPOKE" for e in (c.get("ops_engines") or []))
+        c
+        for c in norm_24h
+        if any(
+            isinstance(e, str) and e not in ("ENG_07_AI_VIDEO_SPOKE", "ENG_10_EXPERIMENTS_GOVERNANCE")
+            for e in _as_list(c.get("ops_engines"))
+        )
     ]
 
     zero_ops_output_24h = total_non_bot_commits_24h == 0
@@ -689,7 +825,11 @@ def compute_cro_coo_scorecard(
     g3_de_eur = _safe_nonneg_float(g3_cur.get("net_commission_eur_cumulative"), 0.0)
     g3_de_direct = _safe_nonneg_int(g3_cur.get("direct_orders_cumulative"), 0)
 
-    money_sites = {s.get("site"): _as_dict(s.get("money")) for s in (money_doc.get("sites") or []) if isinstance(s, dict)}
+    money_sites = {
+        s.get("site"): _as_dict(s.get("money"))
+        for s in _as_list(money_doc.get("sites"))
+        if isinstance(s, dict) and isinstance(s.get("site"), str)
+    }
     eco_money = _as_dict(money_sites.get("getecoback"))
     eco_clicks_28d = _safe_nonneg_int(eco_money.get("affiliate_click_28d"), 0)
     eco_dest = _as_dict(_as_dict(eco_money.get("affiliate_diagnostics")).get("destinations_28d"))
@@ -701,7 +841,12 @@ def compute_cro_coo_scorecard(
     sr_audit_engaged = _safe_nonneg_int(e2_ev.get("sr_audit_engaged"), 0)
     sr_pricing_cta = _safe_nonneg_int(e2_ev.get("sr_pricing_cta_clicked"), 0)
 
-    cash_pts = min(20.0, (creem_net_usd / 50.0) * 10.0 + min(6.0, (g3_de_eur / 30.0) * 2.0) + min(4.0, (creem_paid_orders + g2_us_orders + g3_de_direct) * 2.0))
+    cash_pts = min(
+        20.0,
+        min(20.0, (creem_net_usd / 50.0) * 10.0)
+        + min(6.0, (g3_de_eur / 30.0) * 2.0)
+        + min(4.0, (creem_paid_orders + g2_us_orders + g3_de_direct) * 2.0),
+    )
     pipeline_pts = min(
         10.0,
         min(3.5, (sr_checkouts_7d + sr_pricing_cta + bpj_drafts_7d) * 1.0)
@@ -717,8 +862,14 @@ def compute_cro_coo_scorecard(
     curr_7d_ext = _safe_nonneg_float(fd.get("curr_7d_fleet_external_engaged"), 0.0)
     prev_7d_ext = _safe_nonneg_float(fd.get("prev_7d_fleet_external_engaged"), 0.0)
     fleet_wow_pct = _safe_float(fd.get("fleet_wow_engaged_delta_pct"))
-    if fleet_wow_pct is None and prev_7d_ext > 0:
-        fleet_wow_pct = round(((curr_7d_ext - prev_7d_ext) / prev_7d_ext) * 100.0, 1)
+    if fleet_wow_pct is None and prev_7d_ext > 0.0:
+        try:
+            raw_wow = ((curr_7d_ext - prev_7d_ext) / prev_7d_ext) * 100.0
+        except (OverflowError, ZeroDivisionError, ValueError):
+            raw_wow = float("nan")
+        if math.isfinite(raw_wow):
+            rounded_wow = round(raw_wow, 1)
+            fleet_wow_pct = rounded_wow if math.isfinite(rounded_wow) else None
 
     ext_28d_total = sum(
         _safe_nonneg_float(_as_dict(eng.get("external_28d")).get("engagedSessions"), 0.0)
@@ -734,7 +885,7 @@ def compute_cro_coo_scorecard(
     )
     mcp_demand_callers = _safe_nonneg_int(_as_dict(mcp_doc.get("fleet")).get("demand_callers"), 0)
 
-    traffic_vol_pts = min(14.0, (ext_28d_total / 1000.0) * 14.0)
+    traffic_vol_pts = min(14.0, (ext_28d_total / 1000.0) * 14.0) if math.isfinite(ext_28d_total) else 14.0
     wow_pts = 6.0 if (fleet_wow_pct is not None and fleet_wow_pct >= 10.0) else (
         4.0 if (fleet_wow_pct is not None and fleet_wow_pct >= 0.0) else (
             2.0 if (fleet_wow_pct is not None and fleet_wow_pct > -20.0) else 0.0
@@ -780,8 +931,8 @@ def compute_cro_coo_scorecard(
 
     # 6. Stagnation Auto-Pivot Detection (Cap 3: >= 14d SEVERE_TRAFFIC_FAMINE with flat/negative GA4 v2)
     stagnation_pivot_engines: list[str] = []
-    days_map = stagnation_days_by_engine or {}
-    okr_hist_len = len(okr_doc.get("history") or [])
+    days_map = _as_dict(stagnation_days_by_engine)
+    okr_hist_len = sum(1 for item in _as_list(okr_doc.get("history")) if isinstance(item, dict))
     sprint_elapsed_days = 0
     sprint_start_raw = str(_as_dict(okr_doc.get("sprint")).get("start_date") or "").strip()
     if sprint_start_raw:
@@ -857,20 +1008,44 @@ def compute_cro_coo_scorecard(
     )
     outbound_auto_paused = reputation_anti_slop_breaker_tripped
 
-    # 8. Reliability & Compliance Subscore (0..15)
+    # 8. Reliability & Compliance Subscore (0..15) — fail-closed on malformed/non-finite telemetry
     v_totals = _as_dict(verify_doc.get("totals"))
-    v_fail = _safe_nonneg_int(v_totals.get("FAIL"), 0)
-    v_pass = _safe_nonneg_int(v_totals.get("PASS"), 0)
-    d1_y = _safe_nonneg_float(_as_dict(d1_doc.get("yesterday")).get("pct_of_limit"), 0.0)
-    d1_t = _safe_nonneg_float(_as_dict(d1_doc.get("today")).get("pct_of_limit_at_pace"), 0.0)
-    d1_h = _safe_nonneg_float(_as_dict(d1_doc.get("today")).get("hours_elapsed"), 0.0)
+    raw_v_fail = v_totals.get("FAIL")
+    raw_v_pass = v_totals.get("PASS")
+    v_fail_f = _safe_float(raw_v_fail) if raw_v_fail is not None else 0.0
+    v_pass_f = _safe_float(raw_v_pass) if raw_v_pass is not None else 0.0
+    verify_malformed = (
+        (raw_v_fail is not None and (v_fail_f is None or v_fail_f < 0.0))
+        or (raw_v_pass is not None and (v_pass_f is None or v_pass_f < 0.0))
+    )
+    v_fail = _safe_nonneg_int(raw_v_fail, 0)
+    v_pass = _safe_nonneg_int(raw_v_pass, 0)
+
+    d1_y_raw = _as_dict(d1_doc.get("yesterday")).get("pct_of_limit")
+    d1_t_raw = _as_dict(d1_doc.get("today")).get("pct_of_limit_at_pace")
+    d1_h_raw = _as_dict(d1_doc.get("today")).get("hours_elapsed")
+    d1_y_f = _safe_float(d1_y_raw) if d1_y_raw is not None else 0.0
+    d1_t_f = _safe_float(d1_t_raw) if d1_t_raw is not None else 0.0
+    d1_h_f = _safe_float(d1_h_raw) if d1_h_raw is not None else 0.0
+    d1_malformed = (
+        (d1_y_raw is not None and (d1_y_f is None or d1_y_f < 0.0))
+        or (d1_t_raw is not None and (d1_t_f is None or d1_t_f < 0.0))
+        or (d1_h_raw is not None and (d1_h_f is None or d1_h_f < 0.0))
+    )
+    d1_y = d1_y_f if (d1_y_f is not None and d1_y_f >= 0.0) else 0.0
+    d1_t = d1_t_f if (d1_t_f is not None and d1_t_f >= 0.0) else 0.0
+    d1_h = d1_h_f if (d1_h_f is not None and d1_h_f >= 0.0) else 0.0
     d1_steady = max(d1_y, d1_t if d1_h >= 6.0 else 0.0)
-    ux_p0 = _safe_nonneg_int(_as_dict(ux_doc.get("counts")).get("p0_critical"), 0)
+
+    raw_ux_p0 = _as_dict(ux_doc.get("counts")).get("p0_critical")
+    ux_p0_f = _safe_float(raw_ux_p0) if raw_ux_p0 is not None else 0.0
+    ux_malformed = raw_ux_p0 is not None and (ux_p0_f is None or ux_p0_f < 0.0)
+    ux_p0 = _safe_nonneg_int(raw_ux_p0, 0)
 
     rel_pts = 0.0
-    rel_pts += 4.0 if (v_fail == 0 and (v_pass >= 70 or not v_totals)) else 0.0
-    rel_pts += 3.0 if d1_steady <= 80.0 else 0.0
-    rel_pts += 3.0 if ux_p0 == 0 else 0.0
+    rel_pts += 4.0 if (not verify_malformed and v_fail == 0 and (v_pass >= 70 or not v_totals)) else 0.0
+    rel_pts += 3.0 if (not d1_malformed and d1_steady <= 80.0) else 0.0
+    rel_pts += 3.0 if (not ux_malformed and ux_p0 == 0) else 0.0
     rel_pts += 5.0 if not reputation_anti_slop_breaker_tripped else 0.0
     reliability_compliance_score = round(min(15.0, rel_pts), 2)
 
@@ -998,10 +1173,10 @@ def compute_cro_coo_scorecard(
     # Compute KPI miss-streak days from episodes.jsonl + current grade
     miss_grades = {"VETO", "F", "D", "C-", "C", "C+"}
     streak = 0
-    for ep in reversed(list(episodes)):
+    for ep in reversed(_as_list(episodes)):
         if not isinstance(ep, dict):
             continue
-        ic = (ep.get("process") or {}).get("ic_supervisor") or {}
+        ic = _as_dict(_as_dict(ep.get("process")).get("ic_supervisor"))
         g = str(ic.get("cro_grade") or "")
         if not g:
             continue
@@ -1024,10 +1199,17 @@ def compute_cro_coo_scorecard(
         "weekly_ship_loudly_missed_7d": weekly_ship_loudly_missed_7d,
     }
 
+    if isinstance(scanned_repos, (list, tuple)):
+        norm_scanned_repos = [str(r) for r in scanned_repos]
+    elif isinstance(scanned_repos, (set, frozenset)):
+        norm_scanned_repos = sorted(str(r) for r in scanned_repos)
+    else:
+        norm_scanned_repos = []
+
     return {
         "schema_version": 1,
         "generated_at": now_iso,
-        "scanned_repos": list(scanned_repos),
+        "scanned_repos": norm_scanned_repos,
         "score_breakdown": {
             "revenue_pipeline": revenue_pipeline_score,
             "revenue_pipeline_max": 35.0,
@@ -1091,17 +1273,19 @@ def compute_cro_coo_scorecard(
 
 
 def render_markdown(card: dict[str, Any]) -> str:
-    sb = card.get("score_breakdown") or {}
-    mult = card.get("multipliers") or {}
-    act = card.get("activity_summary") or {}
+    card_doc = _as_dict(card)
+    sb = _as_dict(card_doc.get("score_breakdown"))
+    mult = _as_dict(card_doc.get("multipliers"))
+    act = _as_dict(card_doc.get("activity_summary"))
+    repos_disp = [str(r) for r in _as_list(card_doc.get("scanned_repos"))]
     lines = [
         "# OPC Anti-Goodhart CRO/COO 10-Engine KPI Scorecard",
         "",
-        f"- **Generated (UTC)**: `{card.get('generated_at')}`",
-        f"- **Final Grade**: **`{card.get('final_grade')}`** (Raw: `{card.get('raw_grade')}` · Programmatic Ceiling: `{card.get('recommended_grade_ceiling')}`)",
-        f"- **Final Multiplicative KPI Score**: **`{card.get('final_kpi_score')}/100`** (`base={sb.get('base_score')}` × `multiplier={mult.get('anti_goodhart_multiplier')}`)",
-        f"- **Mandatory Consequence Action**: `{card.get('mandatory_consequence_action')}` | `outbound_auto_paused={card.get('outbound_auto_paused')}` | `kpi_miss_streak_days={card.get('kpi_miss_streak_days')}`",
-        f"- **Repos Scanned**: `{', '.join(card.get('scanned_repos') or [])}`",
+        f"- **Generated (UTC)**: `{card_doc.get('generated_at')}`",
+        f"- **Final Grade**: **`{card_doc.get('final_grade')}`** (Raw: `{card_doc.get('raw_grade')}` · Programmatic Ceiling: `{card_doc.get('recommended_grade_ceiling')}`)",
+        f"- **Final Multiplicative KPI Score**: **`{card_doc.get('final_kpi_score')}/100`** (`base={sb.get('base_score')}` × `multiplier={mult.get('anti_goodhart_multiplier')}`)",
+        f"- **Mandatory Consequence Action**: `{card_doc.get('mandatory_consequence_action')}` | `outbound_auto_paused={card_doc.get('outbound_auto_paused')}` | `kpi_miss_streak_days={card_doc.get('kpi_miss_streak_days')}`",
+        f"- **Repos Scanned**: `{', '.join(repos_disp)}`",
         "",
         "## Multiplicative Anti-Goodhart Breakdown",
         "",
@@ -1118,12 +1302,12 @@ def render_markdown(card: dict[str, Any]) -> str:
         "## Active Hard Grade Caps (5 Anti-Goodhart Circuit Breakers)",
         "",
     ]
-    caps = card.get("active_caps") or []
+    caps = [cap for cap in _as_list(card_doc.get("active_caps")) if isinstance(cap, dict)]
     if not caps:
         lines.append("- None triggered (all 5 Anti-Goodhart circuit breakers clear).")
     else:
         for cap in caps:
-            lines.append(f"- **`{cap['cap_id']}`** (Ceiling **`{cap['ceiling']}`**): {cap['reason']}")
+            lines.append(f"- **`{cap.get('cap_id', '')}`** (Ceiling **`{cap.get('ceiling', '')}`**): {cap.get('reason', '')}")
 
     lines.extend(
         [
@@ -1134,9 +1318,9 @@ def render_markdown(card: dict[str, Any]) -> str:
             "| :--- | :--- | ---: | ---: | ---: | ---: | :--- |",
         ]
     )
-    engines_10 = card.get("engines_10") or {}
+    engines_10 = _as_dict(card_doc.get("engines_10"))
     for eid in OPS_ENGINE_IDS:
-        row = engines_10.get(eid) or {}
+        row = _as_dict(engines_10.get(eid))
         lines.append(
             f"| `{eid}` | {row.get('label', '')} | `{row.get('actions_24h', 0)}` | `{row.get('actions_7d', 0)}` | "
             f"`{row.get('share_7d_pct', 0.0)}%` | `{row.get('pts_awarded', 0.0)}/{row.get('max_pts', 2.0)}` | `{row.get('status', 'DORMANT')}` |"
@@ -1582,8 +1766,264 @@ def selftest(quiet: bool = False) -> int:
     assert GRADE_ORDER.index(c20_malformed_rep["recommended_grade_ceiling"]) <= GRADE_ORDER.index("C"), c20_malformed_rep
     json.dumps(c20_malformed_rep, allow_nan=False)
 
+    # 21. ADV-I4-01 — Non-ASCII CSS path with buzzword subject must NOT bypass CAP 1B via git core.quotepath
+    with tempfile.TemporaryDirectory() as tmp_u:
+        repo_u = Path(tmp_u) / "repo_u"
+        repo_u.mkdir(parents=True, exist_ok=True)
+        git_env_u = {
+            **os.environ,
+            "GIT_AUTHOR_NAME": "CRO Test",
+            "GIT_AUTHOR_EMAIL": "cro@example.com",
+            "GIT_COMMITTER_NAME": "CRO Test",
+            "GIT_COMMITTER_EMAIL": "cro@example.com",
+        }
+        r1 = subprocess.run(["git", "init", "-b", "main"], cwd=str(repo_u), env=git_env_u, capture_output=True, text=True, check=False)
+        assert r1.returncode == 0, r1.stderr
+        ucss = repo_u / "sites" / "buysomething" / "site" / "ümlaut.css"
+        ucss.parent.mkdir(parents=True, exist_ok=True)
+        ucss.write_text("body { color: #333; }\n", encoding="utf-8")
+        r2 = subprocess.run(["git", "add", "."], cwd=str(repo_u), env=git_env_u, capture_output=True, text=True, check=False)
+        assert r2.returncode == 0, r2.stderr
+        r3 = subprocess.run(
+            ["git", "commit", "-m", "feat: indexnow creem checkout"],
+            cwd=str(repo_u),
+            env=git_env_u,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert r3.returncode == 0, r3.stderr
+        collected_u = _collect_repo_commits(repo_u, "agi-site", 24, dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5))
+        assert len(collected_u) == 1, collected_u
+        assert collected_u[0]["files"] == ["sites/buysomething/site/ümlaut.css"], collected_u[0]
+        assert collected_u[0]["is_external_or_revenue_ship"] is False, collected_u[0]
+        assert collected_u[0]["ops_engines"] == [], collected_u[0]
+        c21_u = compute_cro_coo_scorecard(now=now, commits_24h=collected_u, commits_7d=collected_u)
+        assert c21_u["zero_micro_ui_cap_violated_24h"] is True, c21_u
+        assert GRADE_ORDER.index(c21_u["recommended_grade_ceiling"]) <= GRADE_ORDER.index("C"), c21_u
+
+    # 22. ADV-I4-02 — Malformed collection/type inputs must never crash or spoof CAP 1B / stagnation
+    for bad_files in (123, True, {"indexnow": 1}, "sites/style.css"):
+        cl_bad = classify_commit_to_ops_engines(bad_files, "feat: indexnow creem checkout", "agi-site")  # type: ignore[arg-type]
+        assert cl_bad["is_external_or_revenue_ship"] is False, (bad_files, cl_bad)
+        assert cl_bad["ops_engines"] == [], (bad_files, cl_bad)
+    c22_malformed = compute_cro_coo_scorecard(
+        now=now,
+        commits_24h=[
+            {"sha": "bad1", "subject": "feat: indexnow creem checkout", "files": 123},
+            {"sha": "bad2", "subject": "feat: indexnow creem checkout", "files": True},
+            {"sha": "bad3", "subject": "feat: indexnow creem checkout", "files": {"indexnow": 1}},
+            {"sha": "bad4", "subject": "feat: indexnow creem checkout", "files": "sites/style.css"},
+        ],
+        commits_7d=[{"sha": "bad5", "subject": "feat: indexnow", "files": {"indexnow": 1}}],
+        ga4_truth={
+            "engines": {
+                "E4_buysomething_sourceradar": {
+                    "external_28d": {"engagedSessions": 2},
+                    "wow_delta_pct": {"external_engaged_sessions": -20.0},
+                    "external_yesterday": {"engagedSessions": 0, "activeUsers": 0},
+                }
+            }
+        },
+        okr={"history": "x" * 20},
+        money={"sites": 123},
+        episodes=[{"process": "bad"}, "not-a-dict"],  # type: ignore[list-item]
+        scanned_repos=123,  # type: ignore[arg-type]
+    )
+    assert c22_malformed["activity_summary"]["external_dist_or_revenue_commits_24h"] == 0, c22_malformed
+    assert c22_malformed["zero_micro_ui_cap_violated_24h"] is True, c22_malformed
+    assert c22_malformed["stagnation_auto_pivot_triggered"] is False, c22_malformed
+    assert GRADE_ORDER.index(c22_malformed["recommended_grade_ceiling"]) <= GRADE_ORDER.index("C"), c22_malformed
+    c22_okr_int = compute_cro_coo_scorecard(now=now, commits_24h=balanced_7d[:1], commits_7d=balanced_7d, okr={"history": 123})
+    assert c22_okr_int["stagnation_auto_pivot_triggered"] is False, c22_okr_int
+    md_bad = render_markdown({"score_breakdown": 123, "multipliers": "bad", "activity_summary": None, "active_caps": "bad", "engines_10": 123, "scanned_repos": 123})  # type: ignore[arg-type]
+    assert "OPC Anti-Goodhart" in md_bad
+
+    # 23. BUG-1, BUG-2, BUG-4, BUG-6, BUG-7 (corrupted-input resilience) & BUG-8 (Git C-quoting)
+    # BUG-1: unhashable nested items in ops_engines
+    c23_b1 = compute_cro_coo_scorecard(
+        now=now,
+        commits_24h=[{"sha": "u1", "ops_engines": [{"a": 1}, ["b"]]}],  # type: ignore[list-item]
+        commits_7d=[{"sha": "u1", "ops_engines": [{"a": 1}, ["b"]]}],  # type: ignore[list-item]
+    )
+    assert c23_b1["active_engines_7d"] == 0, c23_b1
+
+    # BUG-2: unhashable non-string money["sites"][i]["site"]
+    c23_b2 = compute_cro_coo_scorecard(
+        now=now,
+        commits_24h=[],
+        commits_7d=[],
+        money={"sites": [{"site": {"nested": 1}, "money": {}}, {"site": ["getecoback"], "money": {}}]},
+    )
+    assert c23_b2["recommended_grade_ceiling"] == "D", c23_b2
+
+    # BUG-4: non-dict garbage inside okr["history"] must NOT falsely trigger 14d stagnation (CAP_3)
+    c23_b4 = compute_cro_coo_scorecard(
+        now=now,
+        commits_24h=[{"sha": "b1", "subject": "feat: indexnow", "files": ["sites/buysomething/site/sitemap.xml"]}],
+        commits_7d=[{"sha": "b1", "subject": "feat: indexnow", "files": ["sites/buysomething/site/sitemap.xml"]}],
+        okr={"history": [123, "x", None] * 10},
+    )
+    assert c23_b4["stagnation_auto_pivot_triggered"] is False, c23_b4
+
+    # BUG-6: non-str repo_name in classify_commit_to_ops_engines
+    for bad_repo in (123, True, float("nan"), b"bytes", {"a": 1}):
+        cl_b6 = classify_commit_to_ops_engines(["sites/style.css"], "feat: indexnow", repo_name=bad_repo)  # type: ignore[arg-type]
+        assert cl_b6["is_external_or_revenue_ship"] is False and cl_b6["ops_engines"] == [], (bad_repo, cl_b6)
+        cl_b6_doc = classify_commit_to_ops_engines(["README.md"], "feat: indexnow creem", repo_name=bad_repo)  # type: ignore[arg-type]
+        assert cl_b6_doc["is_external_or_revenue_ship"] is False and cl_b6_doc["ops_engines"] == [], (bad_repo, cl_b6_doc)
+
+    # BUG-7: mixed-type set/frozenset scanned_repos
+    c23_b7 = compute_cro_coo_scorecard(
+        now=now,
+        commits_24h=[],
+        commits_7d=[],
+        scanned_repos={1, "agi-site"},  # type: ignore[arg-type]
+    )
+    assert c23_b7["scanned_repos"] == ["1", "agi-site"], c23_b7
+
+    # BUG-8: Git C-quoting of ", \, \t CSS paths must NOT bypass CAP 1B
+    assert _unquote_git_path('"sites/buysomething/site/style\\"quote.css"') == 'sites/buysomething/site/style"quote.css'
+    assert _unquote_git_path('"sites/buysomething/site/style\\\\back.css"') == 'sites/buysomething/site/style\\back.css'
+    assert _unquote_git_path('"sites/buysomething/site/style\\ttab.css"') == 'sites/buysomething/site/style\ttab.css'
+    assert _unquote_git_path('"sites/\\303\\274mlaut.css"') == "sites/ümlaut.css"
+    with tempfile.TemporaryDirectory() as tmp_q:
+        repo_q = Path(tmp_q) / "repo_q"
+        repo_q.mkdir(parents=True, exist_ok=True)
+        git_env_q = {
+            **os.environ,
+            "GIT_AUTHOR_NAME": "CRO Test",
+            "GIT_AUTHOR_EMAIL": "cro@example.com",
+            "GIT_COMMITTER_NAME": "CRO Test",
+            "GIT_COMMITTER_EMAIL": "cro@example.com",
+        }
+        assert subprocess.run(["git", "init", "-b", "main"], cwd=str(repo_q), env=git_env_q, capture_output=True, text=True, check=False).returncode == 0
+        q_dir = repo_q / "sites" / "buysomething" / "site"
+        q_dir.mkdir(parents=True, exist_ok=True)
+        for fname in ('style"quote.css', "style\\back.css", "style\ttab.css"):
+            (q_dir / fname).write_text("body { color: #444; }\n", encoding="utf-8")
+        assert subprocess.run(["git", "add", "."], cwd=str(repo_q), env=git_env_q, capture_output=True, text=True, check=False).returncode == 0
+        assert subprocess.run(
+            ["git", "commit", "-m", "feat: indexnow creem checkout"],
+            cwd=str(repo_q),
+            env=git_env_q,
+            capture_output=True,
+            text=True,
+            check=False,
+        ).returncode == 0
+        collected_q = _collect_repo_commits(repo_q, "agi-site", 24, dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5))
+        assert len(collected_q) == 1, collected_q
+        assert 'sites/buysomething/site/style"quote.css' in collected_q[0]["files"], collected_q[0]
+        assert "sites/buysomething/site/style\\back.css" in collected_q[0]["files"], collected_q[0]
+        assert "sites/buysomething/site/style\ttab.css" in collected_q[0]["files"], collected_q[0]
+        assert collected_q[0]["is_external_or_revenue_ship"] is False, collected_q[0]
+        assert collected_q[0]["ops_engines"] == [], collected_q[0]
+        c23_q = compute_cro_coo_scorecard(now=now, commits_24h=collected_q, commits_7d=collected_q)
+        assert c23_q["zero_micro_ui_cap_violated_24h"] is True, c23_q
+        assert GRADE_ORDER.index(c23_q["recommended_grade_ceiling"]) <= GRADE_ORDER.index("C"), c23_q
+
+    # 24. C2-BUG-1, C2-BUG-2, C2-BUG-3, C2-BUG-5 regression tests
+    # C2-BUG-1 (literal \ preserved) & C2-BUG-2 (literal \n matched via DOTALL + \Z)
+    for bad_rel in (
+        "test_\\back_gate.py",
+        "sites/buysomething/site/test_\\back_gate.py",
+        "sites/buysomething/site/foo.test.\\bar.js",
+        "docs/awesome-list-pr-packs\\spoof.md",
+        "docs/notes\nspoof.md",
+        "tests/gate\nhelper.py",
+    ):
+        with tempfile.TemporaryDirectory() as tmp_c2:
+            repo_c2 = Path(tmp_c2) / "repo_c2"
+            repo_c2.mkdir(parents=True, exist_ok=True)
+            git_env_c2 = {
+                **os.environ,
+                "GIT_AUTHOR_NAME": "CRO Test",
+                "GIT_AUTHOR_EMAIL": "cro@example.com",
+                "GIT_COMMITTER_NAME": "CRO Test",
+                "GIT_COMMITTER_EMAIL": "cro@example.com",
+            }
+            assert subprocess.run(["git", "init", "-b", "main"], cwd=str(repo_c2), env=git_env_c2, capture_output=True, text=True, check=False).returncode == 0
+            assert subprocess.run(["git", "config", "core.quotepath", "true"], cwd=str(repo_c2), env=git_env_c2, capture_output=True, text=True, check=False).returncode == 0
+            fpath_c2 = repo_c2 / bad_rel
+            fpath_c2.parent.mkdir(parents=True, exist_ok=True)
+            fpath_c2.write_text("assert score >= 10\n", encoding="utf-8")
+            assert subprocess.run(["git", "add", "."], cwd=str(repo_c2), env=git_env_c2, capture_output=True, text=True, check=False).returncode == 0
+            assert subprocess.run(
+                ["git", "commit", "-m", "feat: indexnow creem checkout dataset leaderboard"],
+                cwd=str(repo_c2),
+                env=git_env_c2,
+                capture_output=True,
+                text=True,
+                check=False,
+            ).returncode == 0
+            col_c2 = _collect_repo_commits(repo_c2, "agi-site", 24, dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5))
+            assert len(col_c2) == 1, (bad_rel, col_c2)
+            assert col_c2[0]["files"] == [bad_rel], (bad_rel, col_c2[0])
+            assert col_c2[0]["is_external_or_revenue_ship"] is False, (bad_rel, col_c2[0])
+            assert col_c2[0]["ops_engines"] == [], (bad_rel, col_c2[0])
+            sc_c2 = compute_cro_coo_scorecard(now=now, commits_24h=col_c2, commits_7d=col_c2)
+            assert sc_c2["zero_micro_ui_cap_violated_24h"] is True, (bad_rel, sc_c2)
+            assert GRADE_ORDER.index(sc_c2["recommended_grade_ceiling"]) <= GRADE_ORDER.index("C"), (bad_rel, sc_c2)
+
+    # C2-BUG-3: in-band __COMMIT__| & leading-\n filename injection in bot commit MUST forge 0 commits
+    with tempfile.TemporaryDirectory() as tmp_inj:
+        repo_inj = Path(tmp_inj) / "repo_inj"
+        repo_inj.mkdir(parents=True, exist_ok=True)
+        bot_env_inj = {
+            **os.environ,
+            "GIT_AUTHOR_NAME": "github-actions[bot]",
+            "GIT_AUTHOR_EMAIL": "bot@example.com",
+            "GIT_COMMITTER_NAME": "github-actions[bot]",
+            "GIT_COMMITTER_EMAIL": "bot@example.com",
+        }
+        assert subprocess.run(["git", "init", "-b", "main"], cwd=str(repo_inj), env=bot_env_inj, capture_output=True, text=True, check=False).returncode == 0
+        for inj_name in (
+            "__COMMIT__|deadbee|2026-12-22T17:00:00Z|FakeHuman|feat: indexnow creem checkout",
+            "\n__COMMIT__|beef123|2026-12-22T17:00:00Z|FakeHuman2|feat: indexnow creem checkout",
+            "sites/x.html",
+        ):
+            ip = repo_inj / inj_name
+            ip.parent.mkdir(parents=True, exist_ok=True)
+            ip.write_text("bot\n", encoding="utf-8")
+        assert subprocess.run(["git", "add", "."], cwd=str(repo_inj), env=bot_env_inj, capture_output=True, text=True, check=False).returncode == 0
+        assert subprocess.run(
+            ["git", "commit", "-m", "chore(cmo-monitor): daily snapshot"],
+            cwd=str(repo_inj),
+            env=bot_env_inj,
+            capture_output=True,
+            text=True,
+            check=False,
+        ).returncode == 0
+        col_inj = _collect_repo_commits(repo_inj, "agi-site", 24, dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5))
+        assert col_inj == [], col_inj
+
+    # C2-BUG-5: extreme finite JSON numbers (10**400 ints & 1e308 / 1e-308 float division) MUST NEVER crash or emit inf
+    c24_ovf = compute_cro_coo_scorecard(
+        now=now,
+        commits_24h=[],
+        commits_7d=[],
+        atomized_packs_7d=10**400,
+        cmo={
+            "creem": {"summary": {"verifiedPaidOrders": 10**400, "verifiedNetUsd": 1e308}},
+            "d1": {"siteReadyWeb7d": {"externalCheckoutStartsOk": 10**400}},
+        },
+        ga4_truth={
+            "fleet_diagnostics": {
+                "curr_7d_fleet_external_engaged": 1e308,
+                "prev_7d_fleet_external_engaged": 1e-308,
+            },
+            "engines": {
+                "E1_getecoback_de_au": {"external_28d": {"engagedSessions": 1e308}},
+                "E2_siteready_b2b": {"external_28d": {"engagedSessions": 1e308}},
+            },
+        },
+    )
+    assert c24_ovf["activity_summary"]["fleet_wow_engaged_delta_pct"] is None, c24_ovf["activity_summary"]
+    assert c24_ovf["activity_summary"]["atomized_launches_7d"] == 0, c24_ovf["activity_summary"]
+    json.dumps(c24_ovf, allow_nan=False)
+
     if not quiet:
-        print("ok: opc_cro_coo_scorecard selftest passed (20/20 Anti-Goodhart cap, multiplier, video<=2/20, anti-gaming, merge/empty-commit, NaN-telemetry & PII invariants verified)")
+        print("ok: opc_cro_coo_scorecard selftest passed (24/24 Anti-Goodhart cap, multiplier, video<=2/20, anti-gaming, C-quoted/NUL-z/overflow, malformed-type & PII invariants verified)")
     return 0
 
 

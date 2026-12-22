@@ -50,13 +50,14 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.scrub_video_id != '' }}
         env:
           PYTHONPATH: .
+          SCRUB_VIDEO_ID: ${{ inputs.scrub_video_id }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: |
           python3 -m unittest ecoback_shorts/test_topic_footer_gating.py
           python3 ecoback_shorts/scrub_youtube_short_description.py --selftest
-          python3 ecoback_shorts/scrub_youtube_short_description.py --video-id "${{ inputs.scrub_video_id }}"
+          python3 ecoback_shorts/scrub_youtube_short_description.py --video-id "$SCRUB_VIDEO_ID"
 
       - name: Authenticate to Google Cloud
         if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true') }}
@@ -91,7 +92,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r ecoback_shorts/requirements.txt
-          PYTHONPATH=. python -m unittest ecoback_shorts/test_video_pipeline.py ecoback_shorts/test_tiktok_exporter.py ecoback_shorts/test_tiktok_api_publisher.py ecoback_shorts/test_creative_packs.py ecoback_shorts/test_topic_diversity.py ecoback_shorts/test_topic_footer_gating.py
+          PYTHONPATH=. python -m unittest ecoback_shorts/test_video_pipeline.py ecoback_shorts/test_tiktok_exporter.py ecoback_shorts/test_tiktok_api_publisher.py ecoback_shorts/test_f16_video_spoke.py ecoback_shorts/test_creative_packs.py ecoback_shorts/test_topic_diversity.py ecoback_shorts/test_topic_footer_gating.py
           PYTHONPATH=. python ecoback_shorts/scrub_youtube_short_description.py --selftest
           PYTHONPATH=. python ecoback_shorts/youtube_public_metrics.py --selftest
           PYTHONPATH=. python ecoback_shorts/youtube_public_metrics.py --write || echo "Non-fatal: keeping last-good data/ecoback-shorts-metrics.json"
@@ -111,6 +112,11 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_REFRESH_TOKEN_SYNC_PAT: ${{ secrets.TIKTOK_REFRESH_TOKEN_SYNC_PAT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_TIKTOK_KV_NAMESPACE_ID: ${{ secrets.CLOUDFLARE_TIKTOK_KV_NAMESPACE_ID }}
+          TIKTOK_KV_NAMESPACE_ID: ${{ secrets.TIKTOK_KV_NAMESPACE_ID }}
           TIKTOK_R2_BUCKET: ${{ secrets.TIKTOK_R2_BUCKET }}
           CLOUDFLARE_R2_ENDPOINT: ${{ secrets.CLOUDFLARE_R2_ENDPOINT }}
           CLOUDFLARE_R2_ACCESS_KEY_ID: ${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}

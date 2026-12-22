@@ -68,6 +68,109 @@ AUTO_REGENERABLE_CONFLICT_PATHS = frozenset(
     }
 )
 
+APPEND_ONLY_JSONL_UNION_PATHS = frozenset(
+    {
+        "data/opc-experiment-ledger.jsonl",
+    }
+)
+
+_VERDICT_RANK = {"PENDING": 0, "FLAT": 1, "KILL": 2, "WIN": 3}
+
+
+def _experiment_record_rank(rec: dict[str, object], *, prefer_local: bool) -> tuple[int, int, str, int]:
+    verdict = str(rec.get("verdict") or "PENDING").upper()
+    v_rank = _VERDICT_RANK.get(verdict, 0)
+    chk = rec.get("checkpoints")
+    chk_count = 0
+    latest_chk = ""
+    if isinstance(chk, dict):
+        for k in ("t1", "t3", "t7"):
+            val = chk.get(k)
+            if isinstance(val, dict) and val:
+                chk_count += 1
+                ts = str(val.get("checked_utc") or "")
+                if ts > latest_chk:
+                    latest_chk = ts
+    return (v_rank, chk_count, latest_chk, 1 if prefer_local else 0)
+
+
+def _parse_jsonl_records(raw: str, *, strict: bool = True) -> list[dict[str, object]]:
+    out: list[dict[str, object]] = []
+    for lineno, ln in enumerate((raw or "").splitlines(), start=1):
+        s = ln.strip()
+        if not s:
+            continue
+        try:
+            obj = json.loads(s)
+        except Exception as exc:
+            if strict:
+                raise RuntimeError(f"Corrupt JSONL line {lineno} in append-only ledger (fail-closed): {exc}") from exc
+            continue
+        if not isinstance(obj, dict):
+            if strict:
+                raise RuntimeError(f"Non-object JSONL line {lineno} in append-only ledger (fail-closed)")
+            continue
+        out.append(obj)
+    return out
+
+
+def _merge_checkpoints(remote_chk: object, local_chk: object) -> dict[str, object]:
+    r_map = remote_chk if isinstance(remote_chk, dict) else {}
+    l_map = local_chk if isinstance(local_chk, dict) else {}
+    merged_chk: dict[str, object] = {}
+    keys = list(dict.fromkeys(("t1", "t3", "t7", *r_map.keys(), *l_map.keys())))
+    for k in keys:
+        rv = r_map.get(k)
+        lv = l_map.get(k)
+        r_present = isinstance(rv, dict) and bool(rv)
+        l_present = isinstance(lv, dict) and bool(lv)
+        if r_present and l_present:
+            r_ts = str(rv.get("checked_utc") or "")
+            l_ts = str(lv.get("checked_utc") or "")
+            merged_chk[k] = dict(lv) if l_ts >= r_ts else dict(rv)
+        elif l_present:
+            merged_chk[k] = dict(lv)
+        elif r_present:
+            merged_chk[k] = dict(rv)
+        else:
+            merged_chk[k] = lv if lv is not None else rv
+    return merged_chk
+
+
+def _union_merge_experiment_ledger_jsonl(ours_raw: str, theirs_raw: str) -> tuple[str, list[dict[str, object]]]:
+    """Union-merge append-only experiment ledger JSONL by campaign_id, merging t1/t3/t7 checkpoints and failing closed on corrupt JSONL."""
+    by_id: dict[str, tuple[tuple[int, int, str, int], dict[str, object]]] = {}
+    passthrough: list[dict[str, object]] = []
+    seen_passthrough: set[str] = set()
+
+    for is_local, raw in ((False, ours_raw), (True, theirs_raw)):
+        for rec in _parse_jsonl_records(raw, strict=True):
+            cid = str(rec.get("campaign_id") or "").strip()
+            if not cid:
+                key = json.dumps(rec, sort_keys=True, ensure_ascii=False)
+                if key not in seen_passthrough:
+                    seen_passthrough.add(key)
+                    passthrough.append(rec)
+                continue
+            rank = _experiment_record_rank(rec, prefer_local=is_local)
+            prev = by_id.get(cid)
+            if prev is None:
+                by_id[cid] = (rank, dict(rec))
+            else:
+                prev_rank, prev_rec = prev
+                winner = dict(rec) if rank >= prev_rank else dict(prev_rec)
+                if is_local:
+                    merged_chk = _merge_checkpoints(prev_rec.get("checkpoints"), rec.get("checkpoints"))
+                else:
+                    merged_chk = _merge_checkpoints(rec.get("checkpoints"), prev_rec.get("checkpoints"))
+                winner["checkpoints"] = merged_chk
+                by_id[cid] = (_experiment_record_rank(winner, prefer_local=is_local), winner)
+
+    merged = [entry[1] for entry in by_id.values()] + passthrough
+    merged.sort(key=lambda r: (str(r.get("shipped_utc") or ""), str(r.get("campaign_id") or "")))
+    text = "".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in merged)
+    return text, merged
+
 FORBIDDEN_SECRET_PATH_PAT = re.compile(
     r"(^|/)\.env($|\.)|(^|/)credentials\.json$|(^|/)token\.json$|_secret|id_rsa",
     re.IGNORECASE,
@@ -154,11 +257,15 @@ def stage_and_commit(
         if add_res.returncode != 0:
             raise RuntimeError(f"git add failed: {add_res.stderr.strip() or add_res.stdout.strip()}")
 
-    staged_res = _run(["git", "diff", "--cached", "--name-only"], cwd=repo)
-    staged_files = [ln.strip() for ln in staged_res.stdout.splitlines() if ln.strip()]
-    for f in staged_files:
-        if FORBIDDEN_SECRET_PATH_PAT.search(f):
-            raise RuntimeError(f"Refusing to commit staged secret-like file: {f}")
+    staged_res = _run(["git", "-c", "core.quotepath=false", "diff", "--cached", "--name-only", "-z"], cwd=repo)
+    staged_files = [p for p in staged_res.stdout.split("\x00") if p]
+    forbidden_staged = [f for f in staged_files if FORBIDDEN_SECRET_PATH_PAT.search(f)]
+    if forbidden_staged:
+        to_unstage = staged_files if staged_files else forbidden_staged
+        unstage = _run(["git", "-c", "core.quotepath=false", "reset", "-q", "HEAD", "--", *to_unstage], cwd=repo)
+        if unstage.returncode != 0:
+            _run(["git", "-c", "core.quotepath=false", "rm", "--cached", "-q", "--", *to_unstage], cwd=repo)
+        raise RuntimeError(f"Refusing to commit staged secret-like file: {forbidden_staged[0]}")
 
     committed = False
     if staged_files:
@@ -197,13 +304,69 @@ def _rebase_onto_remote(
     if rb.returncode == 0:
         return
 
-    # Check whether conflicts are strictly in machine-regenerable telemetry/ledger JSONs
-    conf_res = _run(["git", "diff", "--name-only", "--diff-filter=U"], cwd=repo)
-    conflicts = [ln.strip() for ln in conf_res.stdout.splitlines() if ln.strip()]
-    if conflicts and all(c in AUTO_REGENERABLE_CONFLICT_PATHS for c in conflicts):
+    # Resolve rebase conflicts (multi-commit loop) strictly for allowed ledger/telemetry paths
+    all_resolved_conflicts: set[str] = set()
+    last_err = (rb.stderr or rb.stdout).strip()
+    for _step in range(20):
+        conf_res = _run(["git", "-c", "core.quotepath=false", "diff", "--name-only", "--diff-filter=U", "-z"], cwd=repo)
+        conflicts = [p for p in conf_res.stdout.split("\x00") if p]
+        if not conflicts or not all(c in AUTO_REGENERABLE_CONFLICT_PATHS for c in conflicts):
+            _run(["git", "rebase", "--abort"], cwd=repo)
+            raise RuntimeError(
+                f"git rebase onto {remote_ref} conflicted on {conflicts or 'unknown files'}: {last_err}"
+            )
+
+        merged_ledger_records: list[dict[str, object]] | None = None
         for c in conflicts:
-            _run(["git", "checkout", "--theirs", "--", c], cwd=repo)
-            _run(["git", "add", "--", c], cwd=repo)
+            if c in APPEND_ONLY_JSONL_UNION_PATHS:
+                ours_res = _run(["git", "show", f":2:{c}"], cwd=repo)
+                theirs_res = _run(["git", "show", f":3:{c}"], cwd=repo)
+                ours_txt = ours_res.stdout if ours_res.returncode == 0 else ""
+                theirs_txt = theirs_res.stdout if theirs_res.returncode == 0 else ""
+                try:
+                    merged_txt, merged_ledger_records = _union_merge_experiment_ledger_jsonl(ours_txt, theirs_txt)
+                except Exception:
+                    _run(["git", "rebase", "--abort"], cwd=repo)
+                    raise
+                target_abs = os.path.join(repo, c)
+                os.makedirs(os.path.dirname(target_abs), exist_ok=True)
+                with open(target_abs, "w", encoding="utf-8") as fh:
+                    fh.write(merged_txt)
+                _run(["git", "add", "--", c], cwd=repo)
+            elif c == "docs/opc-experiment-ledger.md":
+                # Defer rendering until after jsonl merge if both conflict in same commit
+                continue
+            else:
+                _run(["git", "checkout", "--theirs", "--", c], cwd=repo)
+                _run(["git", "add", "--", c], cwd=repo)
+
+        if "docs/opc-experiment-ledger.md" in conflicts:
+            rendered = False
+            try:
+                ledger_abs = os.path.join(repo, "data", "opc-experiment-ledger.jsonl")
+                if merged_ledger_records is None and os.path.isfile(ledger_abs):
+                    with open(ledger_abs, encoding="utf-8") as fh:
+                        merged_ledger_records = _parse_jsonl_records(fh.read())
+                if merged_ledger_records is not None:
+                    script_dir = os.path.dirname(os.path.abspath(__file__))
+                    if script_dir not in sys.path:
+                        sys.path.insert(0, script_dir)
+                    import opc_experiment_ledger  # noqa: WPS433
+
+                    summary = opc_experiment_ledger.summarize_experiment_ledger(merged_ledger_records)
+                    md_text = opc_experiment_ledger.render_markdown(merged_ledger_records, summary)
+                    md_abs = os.path.join(repo, "docs", "opc-experiment-ledger.md")
+                    os.makedirs(os.path.dirname(md_abs), exist_ok=True)
+                    with open(md_abs, "w", encoding="utf-8") as fh:
+                        fh.write(md_text)
+                    rendered = True
+            except Exception:
+                rendered = False
+            if not rendered:
+                _run(["git", "checkout", "--theirs", "--", "docs/opc-experiment-ledger.md"], cwd=repo)
+            _run(["git", "add", "--", "docs/opc-experiment-ledger.md"], cwd=repo)
+
+        all_resolved_conflicts.update(conflicts)
         cont = _run(["git", "rebase", "--continue"], cwd=repo, env={"GIT_EDITOR": "true"})
         if cont.returncode == 0:
             if post_rebase_cmd:
@@ -218,17 +381,16 @@ def _rebase_onto_remote(
                 )
                 if regen.returncode != 0:
                     raise RuntimeError(f"post_rebase_cmd failed: {regen.stderr.strip()}")
-                dirty = _run(["git", "status", "--porcelain", "--", *conflicts], cwd=repo)
+                resolved_list = sorted(all_resolved_conflicts)
+                dirty = _run(["git", "-c", "core.quotepath=false", "status", "--porcelain", "--", *resolved_list], cwd=repo)
                 if dirty.stdout.strip():
-                    _run(["git", "add", "--", *conflicts], cwd=repo)
+                    _run(["git", "add", "--", *resolved_list], cwd=repo)
                     _run(["git", "commit", "--amend", "--no-edit"], cwd=repo)
             return
+        last_err = (cont.stderr or cont.stdout).strip()
 
     _run(["git", "rebase", "--abort"], cwd=repo)
-    raise RuntimeError(
-        f"git rebase onto {remote_ref} conflicted on {conflicts or 'unknown files'}: "
-        f"{(rb.stderr or rb.stdout).strip()}"
-    )
+    raise RuntimeError(f"git rebase onto {remote_ref} exceeded conflict resolution limit: {last_err}")
 
 
 def _ship_via_feature_branch_pr(

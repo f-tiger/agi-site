@@ -19,9 +19,10 @@ import hmac
 import json
 import os
 from pathlib import Path
+import posixpath
 import re
 import subprocess
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse, urlsplit
 
 try:
     import numpy as np
@@ -91,20 +92,52 @@ DOMAIN_TIKTOK_HASHTAGS: dict[str, tuple[str, str, str]] = {
 }
 
 
+_ASCII_CTRL_RE = re.compile(r"[\x00-\x1f\x7f]")
+
+
 def assert_pure_german_ecoback_source(target_url: str, meta: dict) -> None:
     """Hard isolation gate: reject any non-getecoback domain, cross-fleet brand, or non-German route/text."""
-    raw_url = str(target_url or "").strip()
+    raw_in = str(target_url or "")
+    if _ASCII_CTRL_RE.search(raw_in):
+        raise ValueError(f"TikTok isolation gate blocked ASCII control characters in {raw_in!r}")
+    raw_url = raw_in.strip()
     if not raw_url:
         raise ValueError("TikTok isolation gate: empty target_url")
     if FORBIDDEN_CROSS_FLEET_RE.search(raw_url):
         raise ValueError(f"TikTok isolation gate blocked cross-fleet URL: {raw_url}")
 
-    parsed = urlparse(raw_url)
-    host = (parsed.hostname or "").lower()
+    parsed = urlsplit(raw_url)
+    if parsed.scheme.lower() != "https" or parsed.username or parsed.password or "@" in parsed.netloc:
+        raise ValueError(f"TikTok isolation gate requires https:// without credentials: {raw_url}")
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise ValueError(f"TikTok isolation gate blocked invalid port in {raw_url}") from exc
+    if port not in (None, 443):
+        raise ValueError(f"TikTok isolation gate requires default HTTPS port 443: {raw_url}")
+    host = (parsed.hostname or "").rstrip(".").lower()
     if host not in {"getecoback.com", "www.getecoback.com"}:
         raise ValueError(f"TikTok isolation gate blocked non-EcoBack host '{host}' in {raw_url}")
 
-    parts = [p.lower() for p in (parsed.path or "").split("/") if p]
+    decoded_path = str(parsed.path or "/")
+    if _ASCII_CTRL_RE.search(decoded_path):
+        raise ValueError(f"TikTok isolation gate blocked ASCII control characters in path: {raw_url!r}")
+    if ";" in decoded_path:
+        raise ValueError(f"TikTok isolation gate blocked semicolon path params in {raw_url}")
+    for _ in range(10):
+        nxt = unquote(decoded_path)
+        if nxt == decoded_path:
+            break
+        decoded_path = nxt
+    else:
+        if unquote(decoded_path) != decoded_path:
+            raise ValueError(f"TikTok isolation gate blocked excessive nested percent-encoding in {raw_url}")
+    if _ASCII_CTRL_RE.search(decoded_path):
+        raise ValueError(f"TikTok isolation gate blocked percent-encoded control characters in {raw_url!r}")
+    if ";" in decoded_path or "%" in decoded_path:
+        raise ValueError(f"TikTok isolation gate blocked malformed percent-encoding or semicolon in {raw_url}")
+    norm_path = posixpath.normpath(re.sub(r"/+", "/", decoded_path.replace("\\", "/")))
+    parts = [p.lower() for p in norm_path.split("/") if p]
     if parts and parts[0] in FORBIDDEN_LOCALE_SEGMENTS:
         raise ValueError(f"TikTok isolation gate blocked non-German/internal path '/{parts[0]}/' in {raw_url}")
 

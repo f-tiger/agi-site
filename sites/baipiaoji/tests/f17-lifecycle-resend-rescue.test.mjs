@@ -162,8 +162,10 @@ test('F17 Part 1: dispatch-changes sends opt-in Resend alerts to subs with RFC 8
     return Response.json({ id: `re_msg_${sentMails.length}` }, { status: 200 });
   };
 
+  const dispatchSecret = 'unit_test_dispatch_watch_secret_0123456789abcdef';
   const env = {
     HITS: db,
+    ADS_WATCH_SECRET: dispatchSecret,
     RESEND_API_KEY: 're_test_unit_key_f17',
     ACCOUNT_MAIL_FROM: 'BaiPiaoJi <verify@baipiaoji.com>',
     ASSETS: {
@@ -176,7 +178,10 @@ test('F17 Part 1: dispatch-changes sends opt-in Resend alerts to subs with RFC 8
   };
 
   const res1 = await handleDispatchChanges({
-    request: new Request('https://baipiaoji.com/api/dispatch-changes', { method: 'POST' }),
+    request: new Request('https://baipiaoji.com/api/dispatch-changes', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${dispatchSecret}` },
+    }),
     env,
     fetchImpl: mockFetch,
   });
@@ -201,7 +206,10 @@ test('F17 Part 1: dispatch-changes sends opt-in Resend alerts to subs with RFC 8
 
   // Second run must be idempotent (0 new emails)
   const res2 = await handleDispatchChanges({
-    request: new Request('https://baipiaoji.com/api/dispatch-changes', { method: 'POST' }),
+    request: new Request('https://baipiaoji.com/api/dispatch-changes', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${dispatchSecret}` },
+    }),
     env,
     fetchImpl: mockFetch,
   });

@@ -1,16 +1,24 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-22T06:56:56Z",
+  "generated_at": "2026-12-22T19:54:21Z",
   "severity": "YELLOW",
-  "moss_wakeup_recommended": false,
+  "moss_wakeup_recommended": true,
   "emergency_takeover_authorized": false,
   "summary_reasons": [
-    "FAILED_WORKFLOWS:1"
+    "CHAMBER_STALE_28H:['ic_supervisor_2200']",
+    "CRO_OPS_P0_LEAK:1",
+    "CRO_KPI_MISS_STREAK:streak=2,ceiling=A+",
+    "FLEET_WOW_CONTRACTION_LE_25PCT:-35.0%"
+  ],
+  "wakeup_reasons": [
+    "CRO_KPI_MISS_STREAK:streak=2,ceiling=A+",
+    "FLEET_WOW_CONTRACTION_LE_25PCT:-35.0%",
+    "CRO_OPS_P0_LEAK:1"
   ],
   "constitution_check": {
     "valid": true,
     "constitution_version": "V31_MOSS_FULL_AUTONOMY_CONSTITUTION_1",
-    "charter_id": "moss-2026-12-21-traffic-famine-external-breakout",
+    "charter_id": "moss-2026-12-22-dual-cadence-10engine-anti-goodhart",
     "mode": "FULL_AUTONOMOUS_EXECUTION",
     "weight_sum": 100,
     "errors": [],
@@ -22,21 +30,23 @@
     "chambers": {
       "rainmaker_2100": {
         "last_seen_utc": "2026-12-21T23:34:33Z",
-        "age_hours": 7.37,
+        "age_hours": 20.33,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-21T14:14:54Z",
-        "age_hours": 16.7,
-        "status": "HEALTHY"
+        "age_hours": 29.66,
+        "status": "STALE_28H"
       },
       "morning_cro_0700": {
         "last_seen_utc": "2026-12-21T23:35:34Z",
-        "age_hours": 7.36,
+        "age_hours": 20.31,
         "status": "HEALTHY"
       }
     },
-    "stale_chambers_28h": [],
+    "stale_chambers_28h": [
+      "ic_supervisor_2200"
+    ],
     "stalled_chambers_48h": [],
     "any_stalled_48h": false
   },
@@ -96,10 +106,10 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 19.73,
+    "combat_desk_age_hours": 9.1,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
-    "charter_regression_detail": "accumulating_sample (0.6d / 7d min)"
+    "charter_regression_detail": "accumulating_sample (1.2d / 7d min)"
   },
   "infra_and_workflows": {
     "rails_total": 7,
@@ -109,70 +119,67 @@
     "live_verify_fail": 0,
     "live_verify_min_required": 77,
     "live_verify_ok": true,
-    "d1_steady_pct": 70.1,
+    "d1_steady_pct": 47.5,
+    "d1_telemetry_malformed": false,
     "d1_hard_quota_p0": false,
     "workflows": {
-      "checked": true,
-      "agi_site": {
-        "checked": true,
-        "workflows_checked": 8,
-        "failed_workflows": [
-          {
-            "repo": "f-tiger/agi-site",
-            "workflow": "fleet-heartbeat.yml",
-            "created_at": "2026-12-21T17:25:42Z",
-            "url": "https://github.com/f-tiger/agi-site/actions/runs/50857627660"
-          }
-        ]
-      },
-      "siteready_ai": {
-        "checked": true,
-        "workflows_checked": 2,
-        "cloud_private": {
-          "checked": false,
-          "workflows_checked": 0,
-          "failed_workflows": []
-        },
-        "oss": {
-          "checked": true,
-          "workflows_checked": 2,
-          "failed_workflows": []
-        },
-        "failed_workflows": []
-      },
-      "failed_workflows": [
-        {
-          "repo": "f-tiger/agi-site",
-          "workflow": "fleet-heartbeat.yml",
-          "created_at": "2026-12-21T17:25:42Z",
-          "url": "https://github.com/f-tiger/agi-site/actions/runs/50857627660"
-        }
-      ]
+      "checked": false,
+      "failed_workflows": []
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-22T06:56:51Z",
-    "overall_status": "ACTION_NEEDED",
-    "p0_critical": 0,
-    "p1_high": 5,
-    "top_autonomous_action_id": "CRO_ECO_LOW_DP_CLICK_SHARE"
+    "generated_at": "2026-12-22T19:54:19Z",
+    "overall_status": "CRITICAL_LEAK",
+    "p0_critical": 1,
+    "p1_high": 9,
+    "top_autonomous_action_id": "CRO_FLEET_WOW_SEVERE_CONTRACTION"
+  },
+  "cro_coo_scorecard": {
+    "checked": true,
+    "generated_at": "2026-12-22T19:54:18Z",
+    "final_kpi_score": 55.4,
+    "final_grade": "C-",
+    "recommended_grade_ceiling": "A+",
+    "kpi_miss_streak_days": 2,
+    "active_engines_7d": 10,
+    "mandatory_consequence_action": "COMPOUND_WINNERS_AND_SCALE",
+    "hard_caps": {
+      "zero_ops_output_24h": false,
+      "zero_micro_ui_cap_violated_24h": false,
+      "single_channel_concentration_violated_7d": false,
+      "video_tunnel_vision_violated_24h": false,
+      "stagnation_auto_pivot_triggered": false,
+      "stagnation_repeating_without_pivot": false,
+      "reputation_anti_slop_breaker_tripped": false,
+      "redline_breach": false,
+      "weekly_ship_loudly_missed_7d": false
+    },
+    "fleet_wow_engaged_delta_pct": -35.0
+  },
+  "experiment_ledger": {
+    "checked": true,
+    "total_campaigns": 5,
+    "due_t7_count": 0,
+    "graded_due_t7_count": 0,
+    "closure_rate_pct": 100.0,
+    "atomized_launches_7d": 1
   },
   "rsi_company_os": {
     "ratchet_ok": true,
-    "ratchet_checked_rules": 52,
+    "ratchet_checked_rules": 62,
     "ratchet_failures": [],
     "furnace_runtime": {
       "framework_repo": "f-tiger/evolutionary-furnace",
-      "source_mode": "embedded_v4_fallback",
-      "version": "0.3.0-embedded-v4",
-      "commit_sha": null
+      "source_mode": "live_sibling_git:b3a009c96317",
+      "version": "0.3.0",
+      "commit_sha": "b3a009c96317ed07aa808e9353bceb0aa0e850f3"
     },
     "early_stop_futility_bets": [
       "tds-aggregate-cache-d1-1223"
     ],
     "early_abort_zero_arrival_bets": [],
     "top_1_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
-    "resolved_in_code_count": 7,
-    "deferred_cooldown_count": 2
+    "resolved_in_code_count": 8,
+    "deferred_cooldown_count": 1
   }
 }

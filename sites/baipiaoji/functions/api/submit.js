@@ -11,6 +11,7 @@ import {trafficClass} from '../../lib/traffic-controls.mjs';
 
 export const MIN_SUBMIT_DWELL_MS = 2500;
 const TURNSTILE_ACTION = 'tool_submit';
+const CANONICAL_ORIGIN = 'https://baipiaoji.com';
 
 function safeHttpsCheckoutUrl(raw) {
   const s = String(raw || '').trim();
@@ -322,7 +323,7 @@ export async function onRequestPost(ctx) {
     // NEVER emails unauthenticated /submit rows or arbitrary form-supplied b.email addresses.
     const resendKey = String(env?.RESEND_API_KEY || '').trim();
     const reqUrl = new URL(request.url);
-    const isQaReq = ['qa', '__qa', 'ci', '__ci', '__probe'].some((k) => reqUrl.searchParams.has(k));
+    const isQaReq = ['qa', '__qa', 'ci', '__ci', '__probe', 'ci_audit'].some((k) => reqUrl.searchParams.has(k));
     const verifiedAccountEmail =
       user && user.email && user.id && Number(user.email_verified) === 1 && !user.qa && !isQaReq
         ? normalizeEmail(user.email)
@@ -331,7 +332,7 @@ export async function onRequestPost(ctx) {
     if (verifiedAccountEmail && resendKey) {
       const task = sendOAuthSubmitReceipt({
         env,
-        origin: reqUrl.origin,
+        origin: CANONICAL_ORIGIN,
         recipient: verifiedAccountEmail,
         accountId: user.id,
         toolName: name,

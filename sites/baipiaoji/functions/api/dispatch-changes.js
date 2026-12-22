@@ -6,9 +6,23 @@
 // 通知的每一条都是已核实的变更记录，带官方核实日期与工具页链接——
 // 机器不写事实，机器只搬运人核实过的事实。
 
+import { digest } from '../../lib/ad-commerce.js';
+
+const CANONICAL_ORIGIN = 'https://baipiaoji.com';
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const DEFAULT_MAIL_FROM = 'BaiPiaoJi <verify@baipiaoji.com>';
 const MAX_SUBS_EMAILS_PER_RUN = 20;
+
+function timingSafeEqualHex(a, b) {
+  const sa = String(a || '');
+  const sb = String(b || '');
+  if (sa.length !== sb.length || sa.length === 0) return false;
+  let diff = 0;
+  for (let i = 0; i < sa.length; i++) {
+    diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+  }
+  return diff === 0;
+}
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), {
   status,
@@ -87,8 +101,19 @@ export async function handleDispatchChanges({ request, env, fetchImpl = fetch })
   if (request.method !== 'POST') return json({ ok: false, reason: 'method' }, 405);
   if (!env?.HITS) return json({ ok: false, reason: 'no_db' }, 500);
 
-  const origin = new URL(request.url).origin;
-  const changesRes = await env.ASSETS.fetch(new URL('/changes.json', origin));
+  const secret = String(env?.DISPATCH_SECRET || env?.ADS_WATCH_SECRET || '').trim();
+  if (secret.length < 16) {
+    return json({ ok: false, reason: 'not_configured' }, 503);
+  }
+  const auth = String(request.headers.get('Authorization') || '');
+  const bearer = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+  if (!bearer || !timingSafeEqualHex(await digest(secret), await digest(bearer))) {
+    return json({ ok: false, reason: 'unauthorized' }, 401);
+  }
+
+  const assetOrigin = new URL(request.url).origin;
+  const origin = CANONICAL_ORIGIN;
+  const changesRes = await env.ASSETS.fetch(new URL('/changes.json', assetOrigin));
   const changes = (await changesRes.json().catch(() => ({}))).changes || [];
   if (!changes.length) {
     return json({
@@ -134,6 +159,7 @@ export async function handleDispatchChanges({ request, env, fetchImpl = fetch })
     try {
       const res = await fetchImpl(w.hook, {
         method: 'POST',
+        redirect: 'manual',
         headers: { 'content-type': 'application/json', 'user-agent': 'baipiaoji-watch/1.0' },
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(6000),
@@ -196,7 +222,7 @@ export async function handleDispatchChanges({ request, env, fetchImpl = fetch })
         if (isEn) {
           if (enChanges === null) {
             try {
-              const enRes = await env.ASSETS.fetch(new URL('/en/changes.json', origin));
+              const enRes = await env.ASSETS.fetch(new URL('/en/changes.json', assetOrigin));
               if (enRes && enRes.ok) {
                 const parsed = await enRes.json().catch(() => ({}));
                 enChanges = Array.isArray(parsed.changes) && parsed.changes.length ? parsed.changes : changes;
