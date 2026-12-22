@@ -3,6 +3,17 @@
   {
    "heat": null,
    "kind": "value",
+   "match": 0.65,
+   "page": "guide/akku-heizluefter.html",
+   "q": "heizlüfter 12v auto",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-21",
+   "v": 66800
+  },
+  {
+   "heat": null,
+   "kind": "value",
    "match": 1.0,
    "page": "guide/schimmel-am-fenstergummi-entfernen.html",
    "q": "schimmel am fenstergummi entfernen",
@@ -25,46 +36,24 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.65,
+   "match": 0.875,
    "page": "guide/akku-heizluefter.html",
-   "q": "heizlüfter auto 12v",
+   "q": "heizlüfter 12 volt",
    "seed": "heizlüfter",
    "source": "related-queries",
-   "stand": "2026-12-13",
-   "v": 59550
+   "stand": "2026-12-21",
+   "v": 51750
   },
   {
    "heat": null,
    "kind": "value",
-   "match": 0.667,
-   "page": "guide/akku-heizluefter.html",
-   "q": "akku heizlüfter makita",
+   "match": 0.9,
+   "page": "guide/infrarotheizung-garage.html",
+   "q": "heizlüfter garage",
    "seed": "heizlüfter",
    "source": "related-queries",
-   "stand": "2026-12-13",
-   "v": 59450
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.667,
-   "page": "guide/akku-heizluefter.html",
-   "q": "makita akku heizlüfter",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-12-13",
-   "v": 57800
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 1.0,
-   "page": "guide/akku-heizluefter.html",
-   "q": "9 kw heizlüfter",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-12-13",
-   "v": 52850
+   "stand": "2026-12-21",
+   "v": 51050
   },
   {
    "heat": null,
@@ -78,10 +67,7 @@
    "v": 47050
   },
   {
-   "heat": {
-    "n7": 3,
-    "p7": 0
-   },
+   "heat": null,
    "kind": "value",
    "match": 0.667,
    "page": "guide/infrarotheizung-gegen-schimmel.html",
@@ -105,35 +91,13 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.933,
-   "page": "guide/infrarotheizung-badezimmer.html",
-   "q": "heizlüfter für badezimmer",
+   "match": 0.883,
+   "page": "guide/heizung-15-qm.html",
+   "q": "heizlüfter fürs bad",
    "seed": "heizlüfter",
    "source": "related-queries",
-   "stand": "2026-12-13",
-   "v": 42200
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.8,
-   "page": "guide/stromkosten-rechner.html",
-   "q": "heizlüfter werkstatt",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-12-13",
-   "v": 40500
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.65,
-   "page": "guide/akku-heizluefter.html",
-   "q": "heizlüfter fürs auto",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-12-13",
-   "v": 39900
+   "stand": "2026-12-21",
+   "v": 41150
   },
   {
    "heat": null,
@@ -194,7 +158,7 @@
    "heat": null,
    "kind": "value",
    "match": 0.667,
-   "page": "guide/infrarotheizung-watt-rechner.html",
+   "page": "guide/infrarotheizung-badezimmer.html",
    "q": "infrarotheizung auf rollen",
    "seed": "infrarotheizung",
    "source": "related-queries",
@@ -218,8 +182,8 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.7,
-   "page": "guide/schimmel-am-fenster.html",
+   "match": 0.712,
+   "page": "guide/schimmel-am-fenstergummi-entfernen.html",
    "q": "schimmel aus textilien entfernen",
    "seed": "schimmel entfernen",
    "source": "related-queries",
@@ -268,17 +232,6 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.625,
-   "page": "guide/mobile-klimaanlage-ueberwintern.html",
-   "q": "daikin klimaanlage bedienungsanleitung deutsch",
-   "seed": "klimaanlage",
-   "source": "related-queries",
-   "stand": "2026-12-14",
-   "v": 750
-  },
-  {
-   "heat": null,
-   "kind": "value",
    "match": 0.917,
    "page": "guide/klimaanlage-mit-heizfunktion.html",
    "q": "klimaanlage zum heizen",
@@ -312,7 +265,7 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.887,
+   "match": 0.9,
    "page": "guide/split-klimaanlage-ohne-kernbohrung.html",
    "q": "split-klimaanlage zum heizen",
    "seed": "klimaanlage",
@@ -329,11 +282,31 @@
    "kind": "value",
    "match": 0.5,
    "page": "guide/akku-heizluefter.html",
+   "q": "9kw heizlüfter",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-21",
+   "v": 56450
+  },
+  {
+   "kind": "value",
+   "match": 0.5,
+   "page": "guide/akku-heizluefter.html",
    "q": "parkside heizlüfter",
    "seed": "heizlüfter",
    "source": "related-queries",
-   "stand": "2026-12-13",
-   "v": 44050
+   "stand": "2026-12-21",
+   "v": 48550
+  },
+  {
+   "kind": "value",
+   "match": 0.5,
+   "page": "guide/akku-heizluefter.html",
+   "q": "expert heizlüfter",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-21",
+   "v": 37850
   },
   {
    "kind": "value",
@@ -342,8 +315,18 @@
    "q": "heizlüfter baustelle",
    "seed": "heizlüfter",
    "source": "related-queries",
-   "stand": "2026-12-13",
-   "v": 41500
+   "stand": "2026-12-21",
+   "v": 36850
+  },
+  {
+   "kind": "value",
+   "match": 0.5,
+   "page": "guide/akku-heizluefter.html",
+   "q": "dahtec heizlüfter",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-21",
+   "v": 36300
   },
   {
    "kind": "value",
@@ -358,7 +341,7 @@
   {
    "kind": "value",
    "match": 0.583,
-   "page": "guide/infrarotheizung-watt-rechner.html",
+   "page": "guide/infrarotheizung-ratgeber.html",
    "q": "heizung entlüften wie",
    "seed": "schimmel entfernen",
    "source": "related-queries",
@@ -424,6 +407,16 @@
    "source": "related-queries",
    "stand": "2026-12-18",
    "v": 850
+  },
+  {
+   "kind": "value",
+   "match": 0.438,
+   "page": "guide/klimaanlage-50-qm.html",
+   "q": "daikin klimaanlage bedienungsanleitung deutsch",
+   "seed": "klimaanlage",
+   "source": "related-queries",
+   "stand": "2026-12-14",
+   "v": 750
   },
   {
    "kind": "value",
@@ -507,7 +500,7 @@
   },
   {
    "kind": "value",
-   "match": 0.467,
+   "match": 0.475,
    "page": "guide/delonghi-pac-n90-test.html",
    "q": "bett 120x200 mit matratze und lattenrost",
    "seed": "matratze",
@@ -526,9 +519,9 @@
    "v": 60
   }
  ],
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "geo": "DE",
- "heat_source": "measured 2026-12-21 (22 pages); no notes",
+ "heat_source": "measured 2026-12-22 (20 pages); no notes",
  "hot_pages": [
   {
    "n7": 26,
@@ -536,8 +529,8 @@
    "page": "/go.html"
   },
   {
-   "n7": 17,
-   "p7": 13,
+   "n7": 13,
+   "p7": 16,
    "page": "/"
   },
   {
@@ -563,7 +556,12 @@
   {
    "n7": 3,
    "p7": 0,
-   "page": "/guide/infrarotheizung-gegen-schimmel.html"
+   "page": "/feuchte-entfeuchtung.html"
+  },
+  {
+   "n7": 3,
+   "p7": 0,
+   "page": "/guide/lichterkette-stromkosten.html"
   },
   {
    "n7": 3,
@@ -574,11 +572,6 @@
    "n7": 3,
    "p7": 3,
    "page": "/kategorie/klimaanlagen.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/feuchte-entfeuchtung.html"
   },
   {
    "n7": 2,
@@ -597,13 +590,13 @@
   },
   {
    "n7": 2,
-   "p7": 0,
-   "page": "/guide/klimaanlage-vs-luftkuehler.html"
+   "p7": 1,
+   "page": "/guide/klimaanlage-wann-kaufen.html"
   },
   {
    "n7": 2,
-   "p7": 1,
-   "page": "/guide/klimaanlage-wann-kaufen.html"
+   "p7": 0,
+   "page": "/guide/luftentfeuchter-10-qm.html"
   }
  ],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",
