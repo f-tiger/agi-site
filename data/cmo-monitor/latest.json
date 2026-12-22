@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T14:59:15.791Z",
+  "generatedAt": "2026-12-22T00:27:17.930Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -38,24 +38,24 @@
     "configured": true,
     "source": "bpj_edge_runtime_aggregates",
     "error": null,
-    "windowStart7d": "2026-12-14",
+    "windowStart7d": "2026-12-15",
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 969,
+      "totalReal": 970,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 175,
+      "submitPostViews": 157,
       "statusLookupViews": 0,
-      "vendorCardViews": 175,
+      "vendorCardViews": 157,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
       "sponsorCtaClicks": 0,
-      "vendorWaitDismissals": 36,
-      "adPageViews": 4,
+      "vendorWaitDismissals": 30,
+      "adPageViews": 3,
       "postSubmitActionCtrPct": 0
     },
     "checkoutIntentAndOrders": {
@@ -65,26 +65,26 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 2099,
-      "handshakeAndListCalls": 1913,
-      "actualAuditToolCalls": 46,
-      "unsupportedMethodCalls": 140,
-      "ciProbeCallsExcluded": 3087,
+      "externalUnverifiedCalls": 1864,
+      "handshakeAndListCalls": 1704,
+      "actualAuditToolCalls": 42,
+      "unsupportedMethodCalls": 118,
+      "ciProbeCallsExcluded": 2717,
       "byTool": {
-        "initialize": 943,
-        "tools/list": 970,
-        "unsupported_method": 140,
-        "get_fix_pack_options": 17,
+        "initialize": 849,
+        "tools/list": 855,
+        "unsupported_method": 118,
+        "get_fix_pack_options": 16,
         "verify_eu_battery_gs1_dpp": 1,
-        "query_agentic_hardware_catalog": 7,
-        "preview_llms_txt": 6,
+        "query_agentic_hardware_catalog": 6,
+        "preview_llms_txt": 5,
         "generate_german_bfsg_accessibility_statement": 2,
-        "audit_site_readiness": 13
+        "audit_site_readiness": 12
       },
       "byClientSignal": {
-        "unknown": 1919,
-        "user_agent:python_runtime": 125,
-        "user_agent:node_runtime": 50,
+        "unknown": 1711,
+        "user_agent:python_runtime": 96,
+        "user_agent:node_runtime": 52,
         "user_agent:browser_runtime": 3,
         "user_agent:mcp_sdk": 1,
         "client_info:mcp_sdk": 1
@@ -113,9 +113,7 @@
     "auxRails": {
       "bpjWeb3WatchHealthy": true
     },
-    "actionsTaken": [
-      "auto_healed_bpj_web3_watch_heartbeat"
-    ],
+    "actionsTaken": [],
     "alerts": [],
     "warnings": []
   },
@@ -135,8 +133,6 @@
     "alreadySentTotal": 105,
     "remainingSTier": 10
   },
-  "actionsExecuted": [
-    "auto_healed_bpj_web3_watch_heartbeat"
-  ],
+  "actionsExecuted": [],
   "cmoDiagnosis": "OUTREACH CIRCUIT BREAKER TRIPPED (pilot_990_v2_fasttrack reached 30 sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming."
 }
