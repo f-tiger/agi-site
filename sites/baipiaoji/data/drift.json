@@ -1,10 +1,104 @@
 {
-  "generated": "2026-12-21",
+  "generated": "2026-12-22",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 107,
-  "fetched_fail": 20,
-  "pending": 16,
+  "fetched_ok": 105,
+  "fetched_fail": 22,
+  "pending": 6,
   "items": [
+    {
+      "slug": "deepl",
+      "url": "https://www.deepl.com/pricing",
+      "confirmed": "2026-12-22",
+      "first_seen": "2026-12-21",
+      "added": [
+        "86b"
+      ],
+      "removed": [
+        "2m"
+      ],
+      "checked_then": "2026-09-21"
+    },
+    {
+      "slug": "exa",
+      "url": "https://exa.ai/pricing",
+      "confirmed": "2026-12-22",
+      "first_seen": "2026-12-21",
+      "added": [],
+      "removed": [
+        "$500"
+      ],
+      "checked_then": "2026-08-13"
+    },
+    {
+      "slug": "n8n",
+      "url": "https://docs.n8n.io",
+      "confirmed": "2026-12-22",
+      "first_seen": "2026-12-21",
+      "added": [
+        "6days"
+      ],
+      "removed": [
+        "3days"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "replit",
+      "url": "https://docs.replit.com",
+      "confirmed": "2026-12-22",
+      "first_seen": "2026-12-21",
+      "added": [],
+      "removed": [
+        "5m"
+      ],
+      "checked_then": "2026-08-03"
+    },
+    {
+      "slug": "continue",
+      "url": "https://github.com/continuedev/continue",
+      "confirmed": "2026-12-22",
+      "first_seen": "2026-12-21",
+      "added": [
+        "5.7k"
+      ],
+      "removed": [
+        "5.6k"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "zhipu-glm",
+      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
+      "confirmed": "2026-12-22",
+      "first_seen": "2026-12-21",
+      "added": [],
+      "removed": [
+        "5m"
+      ],
+      "checked_then": "2026-08-01"
+    },
+    {
+      "slug": "tongyi",
+      "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+      "confirmed": "2026-12-22",
+      "first_seen": "2026-12-21",
+      "added": [],
+      "removed": [
+        "0.6b",
+        "1.7b",
+        "10b",
+        "110b",
+        "122b",
+        "14b",
+        "17b",
+        "1image",
+        "1m",
+        "22b",
+        "235b",
+        "27b"
+      ],
+      "checked_then": "2026-08-13"
+    },
     {
       "slug": "deepinfra",
       "url": "https://deepinfra.com",
@@ -15,41 +109,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "deepl",
-      "url": "https://www.deepl.com/pricing",
-      "confirmed": "2026-12-20",
-      "first_seen": "2026-12-19",
-      "added": [
-        "$24",
-        "$29",
-        "$34",
-        "$36",
-        "$42",
-        "$43",
-        "$44",
-        "$77",
-        "$79",
-        "$84",
-        "$86",
-        "$89"
-      ],
-      "removed": [
-        "$39",
-        "$70",
-        "$71",
-        "$72",
-        "$74",
-        "$81",
-        "$83",
-        "$85",
-        "$88",
-        "$90",
-        "$93",
-        "$96"
-      ],
-      "checked_then": "2026-09-21"
     },
     {
       "slug": "ollama",
@@ -65,19 +124,6 @@
         "2.4k"
       ],
       "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "replit",
-      "url": "https://docs.replit.com",
-      "confirmed": "2026-12-20",
-      "first_seen": "2026-12-19",
-      "added": [
-        "5m"
-      ],
-      "removed": [
-        "37m"
-      ],
-      "checked_then": "2026-08-03"
     },
     {
       "slug": "krea",
@@ -112,19 +158,6 @@
       "checked_then": "2026-08-06"
     },
     {
-      "slug": "zhipu-glm",
-      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
-      "confirmed": "2026-12-20",
-      "first_seen": "2026-12-19",
-      "added": [
-        "5m"
-      ],
-      "removed": [
-        "37m"
-      ],
-      "checked_then": "2026-08-01"
-    },
-    {
       "slug": "framer",
       "url": "https://framer.com/pricing",
       "confirmed": "2026-12-19",
@@ -135,19 +168,6 @@
         "22m"
       ],
       "checked_then": "2026-08-06"
-    },
-    {
-      "slug": "n8n",
-      "url": "https://docs.n8n.io",
-      "confirmed": "2026-12-19",
-      "first_seen": "2026-12-18",
-      "added": [
-        "3days"
-      ],
-      "removed": [
-        "1day"
-      ],
-      "checked_then": "2026-08-04"
     },
     {
       "slug": "ragflow",
@@ -364,30 +384,6 @@
         "67k"
       ],
       "checked_then": "2026-09-21"
-    },
-    {
-      "slug": "exa",
-      "url": "https://exa.ai/pricing",
-      "confirmed": "2026-12-11",
-      "first_seen": "2026-12-10",
-      "added": [
-        "$500"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-13"
-    },
-    {
-      "slug": "continue",
-      "url": "https://github.com/continuedev/continue",
-      "confirmed": "2026-12-11",
-      "first_seen": "2026-12-10",
-      "added": [
-        "36.7k"
-      ],
-      "removed": [
-        "36.6k"
-      ],
-      "checked_then": "2026-08-04"
     },
     {
       "slug": "grok",
@@ -720,28 +716,6 @@
         "12个"
       ],
       "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "tongyi",
-      "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-      "confirmed": "2026-10-31",
-      "first_seen": "2026-10-30",
-      "added": [
-        "0.6b",
-        "1.7b",
-        "10b",
-        "110b",
-        "122b",
-        "14b",
-        "17b",
-        "1image",
-        "1m",
-        "22b",
-        "235b",
-        "27b"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-13"
     },
     {
       "slug": "huggingface",

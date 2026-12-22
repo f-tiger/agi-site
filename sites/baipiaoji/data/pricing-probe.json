@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "phind",
-  "pika",
-  "pixlr",
-  "playground-ai",
-  "poe",
-  "processon",
-  "qingying",
-  "quillbot"
+  "ragflow",
+  "recraft",
+  "removebg",
+  "suno",
+  "tongyi-lingma",
+  "trae",
+  "ttsmaker",
+  "udio"
  ],
- "cursor": "quillbot",
+ "cursor": "udio",
  "summary": {
   "ready": 47,
   "empty": 30,
@@ -503,7 +503,7 @@
    "name": "TTSMaker",
    "cat": "audio",
    "reach": 0,
-   "probed": "2026-12-17",
+   "probed": "2026-12-22",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -731,7 +731,7 @@
    "name": "通义灵码",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-12-17",
+   "probed": "2026-12-22",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -2442,7 +2442,7 @@
    "name": "RAGFlow",
    "cat": "agent",
    "reach": 0,
-   "probed": "2026-12-16",
+   "probed": "2026-12-22",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2472,20 +2472,20 @@
    "name": "Recraft",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-12-16",
+   "probed": "2026-12-22",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://recraft.ai/pricing",
      "status": 200,
-     "bytes": 96055,
+     "bytes": 96556,
      "tokens": 1
     },
     {
      "url": "https://www.recraft.ai/pricing",
      "status": 200,
-     "bytes": 96055,
+     "bytes": 96556,
      "tokens": 1
     },
     {
@@ -2506,7 +2506,7 @@
    "name": "remove.bg",
    "cat": "image",
    "reach": 0,
-   "probed": "2026-12-16",
+   "probed": "2026-12-22",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2570,14 +2570,14 @@
    "name": "Suno",
    "cat": "audio",
    "reach": 0,
-   "probed": "2026-12-17",
+   "probed": "2026-12-22",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://suno.com/pricing",
      "status": 200,
-     "bytes": 433258,
+     "bytes": 437004,
      "tokens": 20
     }
    ],
@@ -2592,14 +2592,14 @@
    "name": "Trae（字节跳动）",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-12-17",
+   "probed": "2026-12-22",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://www.trae.cn/pricing",
      "status": 200,
-     "bytes": 131234,
+     "bytes": 131384,
      "tokens": 11
     }
    ],
@@ -2644,7 +2644,7 @@
    "name": "Udio",
    "cat": "audio",
    "reach": 0,
-   "probed": "2026-12-17",
+   "probed": "2026-12-22",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -2657,7 +2657,7 @@
     {
      "url": "https://www.udio.com/price",
      "status": 200,
-     "bytes": 70075,
+     "bytes": 70076,
      "tokens": 0
     },
     {
