@@ -25,9 +25,9 @@ argument sets. Under the previous threshold that was a win; it is a replayer. Ti
 anything qualifies is allowed and is the only honest moment to do it.
 
 Sites differ in what they can answer, and the output says so per site rather than printing a zero that
-looks like a measurement: SR records argument *names* only (privacy choice) so its variety is
-shape-only; eco records argument values so its variety is stronger; bpj records neither and exposes no
-aggregate at all, so it reports `exposed: false` instead of 0.
+looks like a measurement: SR and bpj record argument *names* only (privacy choice) so their variety is
+shape-only; eco records shape-only MCP observability via /api/trend. If an endpoint omits its mcp block,
+it reports `exposed: false` instead of a fake 0.
 
 Usage: python3 tools/fleet/mcp_usage.py [--selftest]   (runs in fleet-heartbeat.yml; no token, no cron)
 """
@@ -49,9 +49,8 @@ SITES = [
      "endpoint": "/api/mcp"},
     {"site": "getecoback", "url": "https://getecoback.com/api/trend", "shape": "trend_mcp",
      "endpoint": "/mcp/v1"},
-    {"site": "baipiaoji", "url": "https://baipiaoji.com/api/reach?days=28", "shape": "none",
-     "endpoint": "/api/mcp",
-     "note": "no machine-face aggregate exposed yet; D1 has the rows (hits.ev='api', path /api/mcp*) but no arguments and no CI exclusion"},
+    {"site": "baipiaoji", "url": "https://baipiaoji.com/api/mcp-usage?days=28", "shape": "pulse_mcp",
+     "endpoint": "/api/mcp"},
 ]
 
 
@@ -137,13 +136,21 @@ def selftest():
                               "best": {"calls": 10, "days": 5, "shapes": 4}},
     })
     assert eco_obs["demand_callers"] == 1 and eco_obs["missing"] == [] and eco_obs["with_args"] == 10, eco_obs
-    bpj = normalise(SITES[2], {"ok": True})
-    assert bpj["exposed"] is False and bpj["missing"], bpj
-    s = summarise([sr, eco, bpj])
+    bpj_missing = normalise(SITES[2], {"ok": True})
+    assert bpj_missing["exposed"] is False and bpj_missing["missing"], bpj_missing
+    bpj = normalise(SITES[2], {
+        "ok": True,
+        "exposed": True,
+        "mcp": {"days": 28, "variety": "shape_only", "calls": 25, "ci": 5, "operator": 4, "indexer": 2,
+                "other": 14, "with_args": 14, "callers": 1, "demand_callers": 1,
+                "best": {"calls": 14, "days": 6, "shapes": 6}},
+    })
+    assert bpj["exposed"] is True and bpj["demand_callers"] == 1 and bpj["calls"] == 25 and bpj["variety"] == "shape_only", bpj
+    s = summarise([sr, eco, bpj_missing])
     assert s["calls_28d"] == 263 and s["demand_callers"] == 1, s
     assert s["demand_unmeasurable_on"] == ["getecoback", "baipiaoji"], s
     s_meas = summarise([sr, eco_obs, bpj])
-    assert s_meas["demand_measurable_on"] == ["buysomething", "getecoback"] and s_meas["demand_callers"] == 2, s_meas
+    assert s_meas["demand_measurable_on"] == ["buysomething", "getecoback", "baipiaoji"] and s_meas["demand_callers"] == 3, s_meas
     s0 = summarise([normalise(SITES[0], {"mcp": {"calls": 5, "ci": 5, "operator": 0, "indexer": 0, "other": 0,
                                                  "with_args": 0, "callers": 0, "demand_callers": 0}})])
     assert s0["demand_callers"] == 0 and "no demand caller" in s0["verdict"], s0

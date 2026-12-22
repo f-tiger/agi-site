@@ -1,0 +1,97 @@
+{
+  "authentication": {
+    "credentials": null,
+    "schemes": [
+      "none"
+    ]
+  },
+  "capabilities": {
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown"
+  ],
+  "description": "Source-verified directory of genuine AI free-tier quotas, commercial-use license verdicts, daily quota shrinkflation logs, and a stateless 16-tool Streamable HTTP MCP server (io.github.f-tiger/verified-ai-free-tiers).",
+  "disclaimers": {
+    "commercial": "Zero affiliate links on machine-readable agent surfaces.",
+    "privacy": "Zero tracking cookies on public discovery endpoints. Bounded MCP usage aggregates exclude DNT/GPC/QA/probe requests and store zero raw UAs or argument values.",
+    "scope": "Vendor quota figures are sourced directly from official pricing pages with check dates; unverified figures are intentionally omitted."
+  },
+  "documentationUrl": "https://baipiaoji.com/en/developers",
+  "endpoints": {
+    "changesJson": "https://baipiaoji.com/changes.json",
+    "feedXml": "https://baipiaoji.com/feed.xml",
+    "feedXmlEn": "https://baipiaoji.com/en/feed.xml",
+    "leaderboard": "https://baipiaoji.com/leaderboard/shrinkflation",
+    "leaderboardEn": "https://baipiaoji.com/en/leaderboard/shrinkflation",
+    "limitsJson": "https://baipiaoji.com/en/limits.json",
+    "llmsFullTxt": "https://baipiaoji.com/llms-full.txt",
+    "llmsTxt": "https://baipiaoji.com/llms.txt",
+    "mcpDiscovery": "https://baipiaoji.com/.well-known/mcp.json",
+    "mcpStreamableHttp": "https://baipiaoji.com/api/mcp",
+    "mcpUsage": "https://baipiaoji.com/api/mcp-usage?days=28",
+    "openApi": "https://baipiaoji.com/openapi.json"
+  },
+  "name": "BaiPiaoJi Verified AI Free Tiers & Shrinkflation Agent",
+  "protocolVersion": "1.0.0",
+  "provider": {
+    "organization": "AGI Scorecard",
+    "url": "https://agiscorecard.com"
+  },
+  "skills": [
+    {
+      "description": "Query officially verified AI free-tier allowances, rate limits, reset cycles, commercial-use license verdicts, and side-by-side category comparisons without folklore or unsourced estimates.",
+      "examples": [
+        "Compare verified free-tier quotas for AI coding or video generation tools",
+        "Check whether a circulating AI free-tier quota claim is officially sourced"
+      ],
+      "id": "verified-ai-free-tier-lookup",
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "name": "Verified AI Free-Tier Quota & License Lookup",
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ],
+      "tags": [
+        "ai-free-tiers",
+        "quotas",
+        "commercial-license",
+        "mcp"
+      ]
+    },
+    {
+      "description": "Track verified free-tier quota changes, cuts, and official pricing-page drift signals over time via /changes.json and the public Shrinkflation Index.",
+      "examples": [
+        "List verified AI free-tier quota changes since 2026-10-01"
+      ],
+      "id": "ai-free-tier-shrinkflation-tracker",
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "name": "AI Free-Tier Shrinkflation & Change Monitor",
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ],
+      "tags": [
+        "shrinkflation",
+        "pricing-drift",
+        "changelog",
+        "webhooks"
+      ]
+    }
+  ],
+  "url": "https://baipiaoji.com/api/mcp",
+  "version": "1.13.0"
+}

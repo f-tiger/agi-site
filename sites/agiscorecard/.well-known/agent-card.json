@@ -1,0 +1,97 @@
+{
+  "authentication": {
+    "credentials": null,
+    "schemes": [
+      "none"
+    ]
+  },
+  "capabilities": {
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown"
+  ],
+  "description": "Public evidence ledger grading Situational Awareness AGI predictions, 0-100 Thesis Progress Index history, cross-venue AGI forecasting consensus, SkillShield agent-skill static supply-chain auditor, and keyless Streamable HTTP MCP server (CC-BY-4.0).",
+  "disclaimers": {
+    "commercial": "Zero affiliate links on machine-readable agent surfaces.",
+    "privacy": "Zero tracking cookies on public discovery endpoints.",
+    "scope": "Informational prediction tracking and static skill security checks only; not financial, betting, or legal advice."
+  },
+  "documentationUrl": "https://agiscorecard.com/for-agents",
+  "endpoints": {
+    "agiConsensus": "https://agiscorecard.com/agi-consensus.json",
+    "dataJson": "https://agiscorecard.com/data.json",
+    "feedXml": "https://agiscorecard.com/feed.xml",
+    "forAgentsMd": "https://agiscorecard.com/for-agents.md",
+    "indexHistory": "https://agiscorecard.com/index-history.json",
+    "llmsFullTxt": "https://agiscorecard.com/llms-full.txt",
+    "llmsTxt": "https://agiscorecard.com/llms.txt",
+    "mcpStreamableHttp": "https://agiscorecard.com/mcp",
+    "mcpUsage": "https://agiscorecard.com/api/mcp-usage",
+    "skillMd": "https://agiscorecard.com/SKILL.md",
+    "skillshieldMcp": "https://agiscorecard.com/api/skillshield/mcp"
+  },
+  "name": "AGI Scorecard Evidence Ledger & SkillShield Agent",
+  "protocolVersion": "1.0.0",
+  "provider": {
+    "organization": "AGI Scorecard",
+    "url": "https://agiscorecard.com"
+  },
+  "skills": [
+    {
+      "description": "Retrieve dated Situational Awareness prediction verdicts, flip conditions, 0-100 Thesis Progress Index time series, and cross-venue AGI forecasting market medians/spreads.",
+      "examples": [
+        "What is the latest AGI Scorecard 0-100 Thesis Tracker score and which predictions are On track vs Pending?",
+        "What is the cross-venue forecasting median for AGI before 2030?"
+      ],
+      "id": "agi-verdicts-and-consensus",
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "name": "AGI Verdict Ledger & Forecasting Consensus",
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ],
+      "tags": [
+        "agi",
+        "situational-awareness",
+        "forecasting",
+        "verdicts",
+        "cc-by-4.0"
+      ]
+    },
+    {
+      "description": "Run read-only 6-gate supply-chain, Trojan-Unicode, secret-hygiene, network-bind, and commercial-license audits on public GitHub AI agent skill or MCP repositories via SkillShield MCP.",
+      "examples": [
+        "Audit a public GitHub MCP repository for Trojan Unicode, pipe-to-shell commands, and license compatibility"
+      ],
+      "id": "skillshield-static-audit",
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "name": "SkillShield Static Agent-Skill & MCP Audit",
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ],
+      "tags": [
+        "security",
+        "mcp-audit",
+        "skillshield",
+        "supply-chain"
+      ]
+    }
+  ],
+  "url": "https://agiscorecard.com/mcp",
+  "version": "1.0.1"
+}

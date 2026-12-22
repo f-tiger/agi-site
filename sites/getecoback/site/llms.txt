@@ -47,7 +47,8 @@ Volltext der für die Suche freigegebenen Ratgeber: https://getecoback.com/llms-
   Beispiel: curl -H 'Accept: text/markdown' https://getecoback.com/guide/btu-rechner.html
 - Offene Aggregat-APIs (JSON, keine personenbezogenen Daten): https://getecoback.com/api/heat (Live-Hitze- und Frostvorschau DE: 3-Tage-Maximum und 7-Tage-Minimum, beides mit Warnstufen), https://getecoback.com/api/feuchte (aktueller Taupunkt DE, ungünstigster von drei Orten, stündlich, mit Lüftungsurteil gegen kalte Wand ~15 °C und Kellerwand ~13 °C; ok:false = keine Messung, nie geraten), https://getecoback.com/api/strom (heutige Börsen-Stundenpreise DE, EPEX über aWATTar/SMARD), https://getecoback.com/api/top (meistgelesene Ratgeber), https://getecoback.com/api/trend (Wochentrends), https://getecoback.com/search-index.json (Titel + Beschreibung + Sprache aller Seiten, ein Array).
 - Original-Datensatz (CC BY 4.0): https://getecoback.com/sizing-data.json — BTU-/Watt-Faustregeln mit Annahmen und dateModified. Keine Entfeuchter-Literzahl aus Fläche allein; wiederholt über 60 % RH ist ein Prüfsignal, keine Schimmelsicherheitsgrenze.
-- Überblick aller Maschinen-Schnittstellen: https://getecoback.com/for-agents.html · Agent-Katalog: https://getecoback.com/.well-known/ai-catalog.json · Skill-Datei: https://getecoback.com/SKILL.md
+- 3-Jahres-Stromkosten-Matrix (12 verifizierte Luftentfeuchter, BDEW 0,37 EUR/kWh, 10-°C-Prüfpunkt-Transparenz): https://getecoback.com/leaderboard/tco-entfeuchter-2026.html
+- Überblick aller Maschinen-Schnittstellen: https://getecoback.com/for-agents.html · A2A Agent Card: https://getecoback.com/.well-known/agent-card.json (Alias: https://getecoback.com/.well-known/agent.json) · Agent-Katalog: https://getecoback.com/.well-known/ai-catalog.json · Skill-Datei: https://getecoback.com/SKILL.md
 
 ## Ratgeber (Deutsch)
 

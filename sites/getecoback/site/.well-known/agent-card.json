@@ -1,0 +1,96 @@
+{
+  "authentication": {
+    "credentials": null,
+    "schemes": [
+      "none"
+    ]
+  },
+  "capabilities": {
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown"
+  ],
+  "description": "Deterministic German-language HVAC, dehumidifier TCO, DIN 4108-2 dew-point/mold physics, and BTU room sizing calculators for DACH households and AI agents. Zero affiliate links on machine-readable endpoints.",
+  "disclaimers": {
+    "commercial": "Zero affiliate links on machine-readable agent surfaces.",
+    "privacy": "Zero tracking cookies on public discovery endpoints.",
+    "scope": "Engineering sizing and electricity operating-cost estimates only; not a certified building energy audit."
+  },
+  "documentationUrl": "https://getecoback.com/for-agents.html",
+  "endpoints": {
+    "calculateApi": "https://getecoback.com/api/v1/calculate",
+    "leaderboard": "https://getecoback.com/leaderboard/tco-entfeuchter-2026.html",
+    "llmsFullTxt": "https://getecoback.com/llms-full.txt",
+    "llmsTxt": "https://getecoback.com/llms.txt",
+    "mcpDiscovery": "https://getecoback.com/.well-known/mcp.json",
+    "mcpStreamableHttp": "https://getecoback.com/mcp/curated",
+    "openApi": "https://getecoback.com/.well-known/openapi.json",
+    "sizingData": "https://getecoback.com/sizing-data.json",
+    "skillMd": "https://getecoback.com/SKILL.md"
+  },
+  "name": "EcoBack Home Climate & DACH HVAC Calculator Agent",
+  "protocolVersion": "1.0.0",
+  "provider": {
+    "organization": "AGI Scorecard",
+    "url": "https://agiscorecard.com"
+  },
+  "skills": [
+    {
+      "description": "Compute DIN 4108-2 dew point, surface mold condensation risk (80% RH threshold), and compressor vs. adsorption dehumidifier suitability across room temperatures (including cold <15 C basements).",
+      "examples": [
+        "Calculate dew point and mold risk for a 22 m2 basement at 12 C and 72% relative humidity",
+        "Compare compressor vs adsorption dehumidifier 3-year electricity cost at 0.37 EUR/kWh"
+      ],
+      "id": "dach-dewpoint-and-dehum-tco",
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "name": "DACH Dew-Point & 3-Year Dehumidifier TCO",
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ],
+      "tags": [
+        "hvac",
+        "din-4108-2",
+        "dew-point",
+        "dehumidifier-tco",
+        "dach"
+      ]
+    },
+    {
+      "description": "Calculate cooling BTU/W load and heating wattage for DACH rooms by floor area, ceiling height, roof exposure, and insulation class.",
+      "examples": [
+        "How many BTU are needed for a 35 m2 south-facing attic apartment in Germany?"
+      ],
+      "id": "dach-btu-and-heating-load",
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "name": "DACH Room BTU & Heating Load Sizing",
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ],
+      "tags": [
+        "btu",
+        "cooling",
+        "heating",
+        "sizing",
+        "germany"
+      ]
+    }
+  ],
+  "url": "https://getecoback.com/mcp/curated",
+  "version": "1.0.0"
+}

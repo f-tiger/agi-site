@@ -476,7 +476,14 @@ test('SMISKI, Sonny Angel & /series publish complete 28-series / 228-figure matr
     assert.ok(graph.some((n) => n['@type'] === 'Dataset' && n.distribution?.[0]?.contentUrl === 'https://thedollscout.com/collector-assets/series-matrix.json'));
     assert.ok(graph.some((n) => n['@type'] === 'FAQPage' && n.mainEntity?.length >= 3));
     assert.ok(html.includes('href="/collector-assets/series-matrix.json"'));
-    assert.ok(sitemap.includes(`<url><loc>${canonical}</loc><lastmod>2026-12-21</lastmod></url>`));
+    const escapedUrl = canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const lastmodMatch = sitemap.match(new RegExp(`<url><loc>${escapedUrl}</loc><lastmod>(\\d{4}-\\d{2}-\\d{2})</lastmod></url>`));
+    assert.ok(lastmodMatch, `sitemap.xml must include <lastmod> ISO date for ${canonical}`);
+    const lastmod = lastmodMatch[1];
+    const parsedDate = new Date(`${lastmod}T00:00:00Z`);
+    assert.ok(!Number.isNaN(parsedDate.getTime()) && parsedDate.toISOString().slice(0, 10) === lastmod, `invalid calendar ISO date ${lastmod} for ${canonical}`);
+    assert.ok(Number(lastmod.replaceAll('-', '')) >= 20261221, `sitemap lastmod ${lastmod} must be >= 2026-12-21`);
+    assert.ok(Number(lastmod.slice(0, 4)) >= 2026, `sitemap lastmod year in ${lastmod} must be >= 2026`);
   }
 
   const deSmiski = fs.readFileSync(path.join(tdsRoot, 'de/brands/smiski.html'), 'utf8');

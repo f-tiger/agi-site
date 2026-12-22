@@ -10,6 +10,24 @@ import {
   auditWorkspace,
 } from '../../skillshield-assets/core.mjs';
 
+import { aggregateCache } from '../analytics-worker/aggregate-cache.js';
+
+export const SKILLSHIELD_FUNNEL_EVENTS = Object.freeze([
+  'skillshield_scan_repo_own',
+  'skillshield_scan_local_own',
+  'skillshield_scan_demo',
+  'skillshield_export_own',
+  'skillshield_export_demo',
+  'skillshield_badge_copy',
+  'skillshield_share_copy',
+  'skillshield_batch_free_own',
+  'skillshield_batch_paid_own',
+  'skillshield_checkout_open',
+  'skillshield_checkout_quote',
+  'skillshield_checkout_verified',
+  'skillshield_fiat_demand',
+]);
+
 export const SKILLSHIELD_MCP_NAME = 'io.github.f-tiger/agent-skill-audit';
 export const SKILLSHIELD_MCP_VERSION = '1.0.0';
 export const SKILLSHIELD_MCP_INFO = Object.freeze({
@@ -1033,54 +1051,59 @@ export async function skillshieldRoute(request, env, ctx, options = {}) {
     );
   }
 
-  // 6. Sanitized Commercial & Funnel Summary (28-day closed UTC window)
+  // 6. Sanitized Commercial & Funnel Summary (28-day closed UTC window, edge-cached 3600s)
   if (path === '/api/skillshield/summary' && request.method === 'GET') {
-    if (!env.EVENTS) return jsonNoStore({ ok: false, error: 'db_unavailable' }, 503, corsHeaders);
-    try {
-      await ensureSkillshieldTables(env.EVENTS);
-      const orderStats = await env.EVENTS.prepare(
-        `SELECT
-           SUM(CASE WHEN paid_ts > 0 AND refunded = 0 THEN 1 ELSE 0 END) AS paid,
-           SUM(CASE WHEN refunded = 1 THEN 1 ELSE 0 END) AS refunded,
-           SUM(CASE WHEN paid_ts = 0 THEN 1 ELSE 0 END) AS quotes_unpaid
-         FROM skillshield_orders`
-      ).first();
-      const now = new Date();
-      const endExcl = now.toISOString().slice(0, 10);
-      const startDate = new Date(endExcl + 'T00:00:00.000Z');
-      startDate.setUTCDate(startDate.getUTCDate() - 28);
-      const startStr = startDate.toISOString().slice(0, 10);
-      const funnelRows = await env.EVENTS.prepare(
-        `SELECT name, COUNT(*) AS n
-         FROM events
-         WHERE name LIKE 'skillshield_%' AND day >= ? AND day < ? AND ua_class != 'bot'
-         GROUP BY name`
-      ).bind(startStr, endExcl).all();
-      const funnel = {};
-      for (const r of funnelRows?.results || []) funnel[r.name] = r.n;
-      return jsonNoStore(
-        {
-          ok: true,
-          window: { start: startStr, end_exclusive: endExcl, days: 28, timezone: 'UTC' },
-          orders_by_state: {
-            paid: Number(orderStats?.paid || 0),
-            refunded: Number(orderStats?.refunded || 0),
-            quotes_unpaid: Number(orderStats?.quotes_unpaid || 0),
+    return aggregateCache(request, ctx, 'skillshield-summary', 3600, async () => {
+      if (!env.EVENTS) return jsonNoStore({ ok: false, error: 'db_unavailable' }, 503, corsHeaders);
+      try {
+        await ensureSkillshieldTables(env.EVENTS);
+        const orderStats = await env.EVENTS.prepare(
+          `SELECT
+             SUM(CASE WHEN paid_ts > 0 AND refunded = 0 THEN 1 ELSE 0 END) AS paid,
+             SUM(CASE WHEN refunded = 1 THEN 1 ELSE 0 END) AS refunded,
+             SUM(CASE WHEN paid_ts = 0 THEN 1 ELSE 0 END) AS quotes_unpaid
+           FROM skillshield_orders`
+        ).first();
+        const now = new Date();
+        const generated = now.toISOString();
+        const endExcl = generated.slice(0, 10);
+        const startDate = new Date(endExcl + 'T00:00:00.000Z');
+        startDate.setUTCDate(startDate.getUTCDate() - 28);
+        const startStr = startDate.toISOString().slice(0, 10);
+        const placeholders = SKILLSHIELD_FUNNEL_EVENTS.map(() => '?').join(', ');
+        const funnelRows = await env.EVENTS.prepare(
+          `SELECT name, COUNT(*) AS n
+           FROM events
+           WHERE name IN (${placeholders}) AND day >= ? AND day < ? AND ua_class != 'bot'
+           GROUP BY name`
+        ).bind(...SKILLSHIELD_FUNNEL_EVENTS, startStr, endExcl).all();
+        const funnel = {};
+        for (const r of funnelRows?.results || []) funnel[r.name] = r.n;
+        return jsonNoStore(
+          {
+            ok: true,
+            generated,
+            window: { start: startStr, end_exclusive: endExcl, days: 28, timezone: 'UTC' },
+            orders_by_state: {
+              paid: Number(orderStats?.paid || 0),
+              refunded: Number(orderStats?.refunded || 0),
+              quotes_unpaid: Number(orderStats?.quotes_unpaid || 0),
+            },
+            browser_events_28d: funnel,
+            note: 'Browser events are actions (not unique people or revenue). Settled revenue is strictly orders_by_state.paid.',
           },
-          browser_events_28d: funnel,
-          note: 'Browser events are actions (not unique people or revenue). Settled revenue is strictly orders_by_state.paid.',
-        },
-        200,
-        corsHeaders
-      );
-    } catch {
-      return jsonNoStore({ ok: false, error: 'query_failed' }, 500, corsHeaders);
-    }
+          200,
+          corsHeaders
+        );
+      } catch {
+        return jsonNoStore({ ok: false, error: 'query_failed' }, 500, corsHeaders);
+      }
+    });
   }
 
-  // 7. Bounded 28-Day MCP Observability Endpoint (AGENTS.md 2026-11-27 requirement)
+  // 7. Bounded 28-Day MCP Observability Endpoint (AGENTS.md 2026-11-27 requirement, edge-cached 3600s)
   if (path === '/api/skillshield/mcp-usage' && request.method === 'GET') {
-    return skillshieldMcpUsageResponse(env.EVENTS);
+    return aggregateCache(request, ctx, 'skillshield-mcp-usage', 3600, () => skillshieldMcpUsageResponse(env.EVENTS));
   }
 
   // 8. Official Keyless Streamable-HTTP + REST MCP Endpoint

@@ -174,6 +174,20 @@ SITE_BRAND_DOMAIN = "getecoback.com"
 SITE_BRAND_TILE_RGB = (10, 77, 122)  # #0a4d7a — same tile colour as getecoback.com/favicon.svg
 
 
+def format_first3s_cta_badge(meta: dict | None) -> str:
+    """Build compact first-3s visible CTA pill text ('getecoback.com/19 · #19' or '/go' fallback)."""
+    m = meta if isinstance(meta, dict) else {}
+    raw_code = str(m.get("short_code") or m.get("go_code") or m.get("video_code") or "").strip().lstrip("#/")
+    if raw_code.isdigit():
+        num = int(raw_code)
+        if num > 0:
+            return f"RECHNER: getecoback.com/{num} · #{num:02d}"
+        return "RECHNER: getecoback.com/go"
+    if raw_code and raw_code.replace("-", "").replace("_", "").isalnum():
+        return f"RECHNER: getecoback.com/go · #{raw_code[:12]}"
+    return "RECHNER: getecoback.com/go"
+
+
 def _draw_snowflake(d: ImageDraw.ImageDraw, cx: float, cy: float, r: float, fill, width: int = 3) -> None:
     """Vector re-draw of the favicon's ❄ glyph (no font dependency)."""
     import math
@@ -298,6 +312,21 @@ def render_hook_variant(meta: dict, skin: dict, pack: dict, out_png: Path) -> No
         tape = Image.new("RGBA", (190, 48), (255, 255, 255, 170))
         tape = tape.rotate(-6, resample=Image.Resampling.BICUBIC, expand=True)
         im.alpha_composite(tape, (380, 186))
+
+    # First-3s high-contrast short-code CTA pill (strictly inside Shorts/TikTok safe zone: x<=900, y=1232..1276 < 1290 < 1300)
+    cta_label = format_first3s_cta_badge(meta)
+    hr._draw_pill_badge(
+        d,
+        58,
+        1232,
+        cta_label,
+        hr._font(hr.BOLD_FONT, 22),
+        (10, 77, 122, 238),
+        (255, 255, 255, 255),
+        max_right=900,
+        height=44,
+        radius=22,
+    )
 
     im.save(out_png)
 

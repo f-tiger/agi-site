@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 免费额度缩水与变动排行榜 - 白嫖计</title>
+<meta name="description" content="基于 2026-08-06 起的每日官方价格页复核：已记录 47 次已核实额度变动（涉及 40 款产品），另有 53 条官方价格页连续两日令牌漂移信号等待人工复核。已核实变更与待核信号严格分列，零猜测。">
+<link rel="canonical" href="https://baipiaoji.com/leaderboard/shrinkflation">
+<meta property="og:title" content="AI 免费额度缩水与变动排行榜 - 白嫖计">
+<meta property="og:description" content="基于 2026-08-06 起的每日官方价格页复核：已记录 47 次已核实额度变动（涉及 40 款产品），另有 53 条官方价格页连续两日令牌漂移信号等待人工复核。已核实变更与待核信号严格分列，零猜测。">
+<meta property="og:url" content="https://baipiaoji.com/leaderboard/shrinkflation">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 免费额度缩水与变动排行榜 - 白嫖计">
+<meta name="twitter:description" content="基于 2026-08-06 起的每日官方价格页复核：已记录 47 次已核实额度变动（涉及 40 款产品），另有 53 条官方价格页连续两日令牌漂移信号等待人工复核。已核实变更与待核信号严格分列，零猜测。">
+<meta name="theme-color" content="#2453d4">
+<meta property="og:locale" content="zh_CN">
+<link rel="alternate" type="application/rss+xml" title="白嫖计" href="https://baipiaoji.com/feed.xml">
+<link rel="alternate" type="application/json" title="Verified free-tier snapshot" href="https://baipiaoji.com/limits.json">
+<link rel="alternate" type="application/json" title="Verified free-tier changes (incremental: ?since=YYYY-MM-DD)" href="https://baipiaoji.com/api/changes">
+<link rel="alternate" hreflang="zh-CN" href="https://baipiaoji.com/leaderboard/shrinkflation">
+<link rel="alternate" hreflang="en" href="https://baipiaoji.com/en/leaderboard/shrinkflation">
+<link rel="alternate" hreflang="x-default" href="https://baipiaoji.com/leaderboard/shrinkflation">
+<link rel="stylesheet" href="https://baipiaoji.com/style.css">
+<link rel="stylesheet" href="https://baipiaoji.com/site-shell.css?v=15713f1f15ff"><link rel="stylesheet" href="https://baipiaoji.com/account.css?v=15713f1f15ff"><script defer src="https://baipiaoji.com/account.js?v=15713f1f15ff"></script><script defer src="https://baipiaoji.com/site-shell.js?v=15713f1f15ff"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"AI 免费额度缩水与变动排行榜","description":"基于 2026-08-06 起的每日官方价格页复核：已记录 47 次已核实额度变动（涉及 40 款产品），另有 53 条官方价格页连续两日令牌漂移信号等待人工复核。已核实变更与待核信号严格分列，零猜测。","url":"https://baipiaoji.com/leaderboard/shrinkflation","license":"https://creativecommons.org/licenses/by/4.0/","dateModified":"2026-12-22","creator":{"@type":"Organization","name":"白嫖计","url":"https://baipiaoji.com"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://baipiaoji.com/changes.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://baipiaoji.com/limits.json"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"白嫖计","item":"https://baipiaoji.com/"},{"@type":"ListItem","position":2,"name":"变更记录","item":"https://baipiaoji.com/changes"},{"@type":"ListItem","position":3,"name":"AI 免费额度缩水与变动排行榜","item":"https://baipiaoji.com/leaderboard/shrinkflation"}]}</script>
+<script>
+window.SITE_EDITION = 'zh';
+var bpjOptOut = '';
+try { bpjOptOut = localStorage.getItem('analytics_opt_out') || ''; } catch (e) {}
+var bpjBotUa = /HeadlessChrome|Playwright|Puppeteer|PhantomJS|Selenium|WebDriver|Chrome-Lighthouse|bot|crawler|spider/i.test(String(navigator.userAgent || '').replace(/\bCubot\b/gi, ''));
+var bpjQaVisit = /^\/__(?:ci|probe)/.test(location.pathname) || /(?:[?&])(?:__(?:ci|probe|qa)|qa|ci|ci_audit)(?:=|&|$)/.test(location.search) || navigator.webdriver === true || bpjBotUa || bpjOptOut === '1' || /\.(?:pages|workers)\.dev$/i.test(location.hostname);
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+// 只在正式域名上报。实测：42% 的会话落在回退域名 aiyangmao.pages.dev 上，
+// 且行为特征与正式域完全不同——两个域名混在一份报表里，任何结论都是假的。
+// 非正式域名或无头自动化环境时，事件绝不发往生产统计。
+if (["baipiaoji.com","www.baipiaoji.com"].indexOf(location.hostname) !== -1 && !bpjQaVisit) {
+  // Google is loaded only by the final fleet consent installer.
+  // 第一方打点（并行于 GA4，同一域名门槛）：无 Cookie 无指纹，只报 路径/语言/来源域。
+  // GA4 读取通道断了也能自证流量——数据落在自家 D1 里。
+  try {
+    var bpjRefOrigin = '';
+    try { if (document.referrer) bpjRefOrigin = new URL(document.referrer).origin; } catch (e) {}
+    navigator.sendBeacon('/api/hit', JSON.stringify({
+      p: location.pathname, l: window.SITE_EDITION, r: bpjRefOrigin
+    }));
+  } catch (e) {}
+}
+// 第一方事件打点。挂在 window 上，供 subJs 与下面的出站点击共用。
+// 定义在域名门槛之外：非正式域名下也要能安全调用（内部自判，不会抛），
+// 否则回退域名上的脚本会因为 bpjEv 未定义而中断后面的逻辑。
+window.bpjEv = function (name, path) {
+  if (["baipiaoji.com","www.baipiaoji.com"].indexOf(location.hostname) === -1 || bpjQaVisit) return;
+  try {
+    navigator.sendBeacon('/api/hit', JSON.stringify({
+      p: path || location.pathname, l: window.SITE_EDITION, e: name
+    }));
+  } catch (e) {}
+};
+// 出站点击 = 离营收最近的动作，全站统一用事件委托上报。
+// 同时报给 GA4 与自家 D1：GA4 的读取通道尚未打通，只报 GA4 等于报了也读不到。
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[data-tool]') : null;
+  if (!a) return;
+  gtag('event', 'click_tool', {
+    tool_name: a.dataset.tool,
+    tool_category: a.dataset.cat || '',
+    is_affiliate: a.dataset.aff === '1',
+    placement: a.dataset.place || '',
+    site_edition: window.SITE_EDITION
+  });
+  window.bpjEv('go', '/go/' + (a.dataset.tool || '?'));
+});
+// 厂商认领入口点击(2026-09-26):工具页 → /claim 的漏斗顶端;认领真值在 claims 表,这里只量从哪来。
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[data-claim]') : null;
+  if (a) window.bpjEv('claim', ('/claim/from-tool/' + a.dataset.claim).slice(0, 200));
+});
+</script>
+
+</head>
+<body class="bpj-shell has-rail">
+<a class="bpj-skip" href="#bpj-main">跳到正文</a><header class="bpj-site-header" data-bpj-shell><div class="bpj-header-inner"><a class="bpj-logo" href="/" aria-label="白嫖计"><span class="bpj-symbol" aria-hidden="true">b.</span><span><b>白嫖计</b><small>AI 工具与免费额度核验</small></span></a><nav class="bpj-primary" aria-label="导航菜单"><a href="/#directory">工具目录</a><a href="/vs/">额度对比</a><a data-studio-nav href="/studio/">自研工具</a><a data-video-nav href="/video/">视频工坊</a><a href="/discover/">全部功能</a><a class="bpj-nav-submit" data-submit-nav data-bpj-submit-drawer="header" rel="nofollow" href="/submit">+ 提交工具</a></nav><div class="bpj-header-end"><a class="bpj-account" href="/account">免费注册</a><a class="bpj-login" href="/account?mode=login">登录</a><nav class="bpj-languages" aria-label="Language"><a data-bpj-language lang="zh" href="https://baipiaoji.com/leaderboard/shrinkflation" aria-current="page">中文</a><a data-bpj-language lang="en" href="https://baipiaoji.com/en/leaderboard/shrinkflation" >EN</a></nav><details class="bpj-mobile-menu"><summary><span class="bpj-menu-long">导航菜单</span><span class="bpj-menu-short">菜单</span></summary><nav aria-label="导航菜单"><a href="/#directory">工具目录</a><a href="/vs/">额度对比</a><a data-studio-nav href="/studio/">自研工具</a><a data-video-nav href="/video/">视频工坊</a><a href="/discover/">全部功能</a><a class="bpj-nav-submit" data-submit-nav data-bpj-submit-drawer="header" rel="nofollow" href="/submit">+ 提交工具</a><a data-free-account-nav href="/account">免费注册 / 登录</a><a href="/members">付费云项目</a></nav></details></div></div></header>
+<div id="bpj-main" tabindex="-1"></div>
+
+<main class="stage">
+  <nav class="crumb"><a href="https://baipiaoji.com/">白嫖计</a><i>/</i><a href="https://baipiaoji.com/changes">变更记录</a><i>/</i><span>AI 免费额度缩水与变动排行榜</span></nav>
+  <header class="hero"><div class="hero-inner">
+    <h1>AI 免费额度缩水与变动排行榜</h1>
+    <p class="answer">基于 2026-08-06 起的每日官方价格页复核：已记录 47 次已核实额度变动（涉及 40 款产品），另有 53 条官方价格页连续两日令牌漂移信号等待人工复核。已核实变更与待核信号严格分列，零猜测。</p>
+    <p class="coverage">数据更新于 2026-12-22 · 全站共收录 700 款工具（131 款带官方核实额度） · 价格页探测就绪 47 / 探测总数 108 · <a href="https://baipiaoji.com/feed.xml">RSS 订阅</a> · <a href="https://baipiaoji.com/changes">完整变更流水</a> · <a href="https://github.com/f-tiger/verified-ai-free-tiers" rel="noopener">CC BY 4.0 GitHub 数据集</a></p>
+  </div></header>
+
+  <section class="limits-table">
+    <h2 class="group-title">一、已核实免费额度变动排行（按变动次数与最近日期）<span>40</span></h2>
+    <p class="money-lede">以下每一行均来自 data/limits-history.json 的已核实条目变更记录（每条变动均对应官方定价或文档页面与核实日期）。</p>
+    <div class="lt-scroll"><table>
+      <thead><tr><th>#</th><th>产品</th><th>已核实变动次数</th><th>最近变动日</th><th>变动字段</th><th>当前官方口径</th></tr></thead>
+      <tbody><tr>
+        <td class="num" data-label="#">1</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/cursor"><b>Cursor</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>4</b></td>
+        <td class="num" data-label="最近变动日">2026-11-01</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、核实日期、付费档位/价格</i></td>
+        <td data-label="当前官方口径">先看你是哪类账户。<strong>当前新用户进入 The X Subscription</strong>：Free $0/月，官方只写有限 AI 用量、有限 Agent 请求和有限 Chat 请求，仍不公布具体次数；Plus $8/月仅支持 Grok 模型。<strong>旧 Cursor 订阅不会自动失效</strong>：Hobby、Start、Pro、Pro+、Ultra 及旧 Teams 继续按原价格和功能运行，除非用户主动更改或取消；切换到 X Subscription 是可选且不可逆。2026-09-25/09-28 旧定价页曾把 Hobby 写成无需绑卡、有限 Agent 请求、可用 Composer，也没有具体数字；旧传言“2,000 补全 + 50 次请求”不再适用于当前方案。</td>
+      </tr><tr>
+        <td class="num" data-label="#">2</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/grok"><b>Grok（xAI）</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>2</b></td>
+        <td class="num" data-label="最近变动日">2026-09-11</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、付费档位/价格</i></td>
+        <td data-label="当前官方口径">免费档可用，但<strong>官方不公布具体条数</strong>——x.ai 定价页与 Grok 官方 FAQ 都只说「Grok 免费起步」，没有给出免费档每天/每周多少条。任何第三方流传的「免费版每 X 小时 Y 条」都没有官方出处，本站不转述。真正写明的是<strong>额度的结构</strong>：付费 SuperGrok 各档共用<strong>一个按周结算的用量池</strong>（跨产品共享，不是每个功能各给一份）。另有一个常见的张冠李戴要避开：<strong>xAI 文档里能查到的速率限制（RPS/TPM）是 API 团队配额，不是网页版与 App 的免费额度</strong>，两者不能互相代入——按 API 的 RPS 去推网页版每天能聊多少，得出的数字没有意义。</td>
+      </tr><tr>
+        <td class="num" data-label="#">3</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/claude"><b>Claude</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>2</b></td>
+        <td class="num" data-label="最近变动日">2026-08-15</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、官方出处、核实日期、付费档位/价格</i></td>
+        <td data-label="当前官方口径">免费档按「滚动 5 小时会话窗口」计量：额度用尽后到窗口重置为止。官方明说<strong>可发条数随需求量浮动</strong>，且受对话长度与复杂度、所用功能、所选模型、推理强度等因素影响——因此官方不公布固定条数。2026-08-12 复核：机制与官方措辞均未变化，第三方广为流传的「每 5 小时 40 条」仍然只有第三方出处、官方从未公布，本站继续不采信。</td>
+      </tr><tr>
+        <td class="num" data-label="#">4</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/deepseek"><b>DeepSeek</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>2</b></td>
+        <td class="num" data-label="最近变动日">2026-08-15</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、核实日期、付费档位/价格</i></td>
+        <td data-label="当前官方口径">网页与 App 端对话免费使用，支持文件上传与长文本对话；官方页面未公布具体条数上限，也未见任何会员/订阅档位（注：chat.deepseek.com 当前已有 Expert Mode / Instant Mode 的模式分档，各模式是否另有额度，官方页面未公布）。官方协议里明确的另一件事更重要：<strong>输入与输出可用于个人使用、学术研究、衍生产品开发乃至训练其他模型（原文点名「模型蒸馏」）</strong>——这个使用权范围在免费对话产品里相当宽松。同一份用户协议也写明输入与对应输出可能被用于模型训练与服务优化，用户可在产品内通过关闭「数据用于优化体验」选择退出。</td>
+      </tr><tr>
+        <td class="num" data-label="#">5</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/doubao"><b>豆包（字节跳动）</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>2</b></td>
+        <td class="num" data-label="最近变动日">2026-08-15</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、核实日期、付费档位/价格</i></td>
+        <td data-label="当前官方口径">官方未公布具体数字。登录后可免费使用对话、写作、翻译、编程等功能，官网未标注条数或频次上限；Seedance 2.0 视频生成模型已接入豆包，厂商研究站称登录即可免费使用，但未公布免费生成条数；云盘对普通账号提供「一定额度」的免费云存储空间，官方未明示容量。《豆包付费服务协议》将会员分为标准/加强/高级三档，声明开通会员可「解锁 AI 功能的更多使用额度」，并把具体权益推给「产品页面及服务权益实际展示为准」——即数字只在登录后的会员订阅页/产品界面动态展示，站外无法核验。</td>
+      </tr><tr>
+        <td class="num" data-label="#">6</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/gemini-cli"><b>Gemini CLI</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-11-06</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、核实日期</i></td>
+        <td data-label="当前官方口径">用个人 Google 账号登录 Gemini Code Assist 免费档：每人每天最多 1,000 次模型请求。Gemini CLI 使用的各模型版本/系列合计扣额，且与 Code Assist agent mode 共用请求额度；一次提问可能产生多次模型请求，因此不是 1,000 轮对话，也不是 1,000 次 Pro 请求。具体模型由 CLI 决定。当前配额文档说明另有每分钟限制及高峰可用性限制，但未在此列出统一分钟数；不再把旧的 60 次/分钟或默认 Flash 当作现行保证。</td>
+      </tr><tr>
+        <td class="num" data-label="#">7</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/google-ai-studio"><b>Google AI Studio</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-29</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、核实日期</i></td>
+        <td data-label="当前官方口径">免费档只覆盖部分模型与功能；先查官方 pricing 页对应项目。RPM（每分钟请求）、TPM（每分钟输入 token）与 RPD（每日请求）分别计限，任一触顶均可能报错。限额按项目计算，同项目增加 API Key 不会提高额度。具体可用额度以 AI Studio 当前项目和模型为准，随使用层级与账号状态变化；仅每日请求额度在太平洋时间零点重置。旧攻略中的固定日额度不代表当前项目额度。</td>
+      </tr><tr>
+        <td class="num" data-label="#">8</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/anythingllm"><b>AnythingLLM</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-21</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、官方出处、核实日期、付费档位/价格</i></td>
+        <td data-label="当前官方口径">桌面版 MIT 开源、完全免费，官方口径是「<strong>无需账号、无需 API Key、无 token 限制</strong>」，在本机运行（macOS / Windows / Linux 均有）；官方定价页另明写 Docker 自部署免费。云端版由官方团队托管在隔离的 AWS 实例上，供试用或规模化使用；<strong>云端价格 2026-09-21 已在官方 /pricing 页直接抓到（Basic $50/月、Pro $99/月，见付费档位），但云端用量上限官方仍未在可核实页面明示</strong>，因此额度侧不写数字。</td>
+      </tr><tr>
+        <td class="num" data-label="#">9</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/bolt"><b>Bolt.new</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-21</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、官方出处、核实日期、付费档位/价格</i></td>
+        <td data-label="当前官方口径">免费档双重上限（官方支持文档明码）：每天最多 300,000 tokens、每月总量 1,000,000 tokens——注意网上流传的「每天 150K」是旧口径。2026-09-21 官方定价页复核一致：Free $0 仍写 300K tokens 日上限、1M tokens 月上限；免费档另有网站带 Bolt 品牌标识、单文件上传 10MB、托管站点最多 333k web requests、数据库个数不限。</td>
+      </tr><tr>
+        <td class="num" data-label="#">10</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/deepl"><b>DeepL</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-21</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、官方出处、核实日期、付费档位/价格</i></td>
+        <td data-label="当前官方口径">开发者 API Free 档每月 500,000 字符，无每日限制、用完当月即停（官方文档明示）。网页免费版单次翻译有字符上限，但官方未公布具体数字，超长文本需分段。2026-09-21 官方定价页的档位对比表补上了网页/应用免费版的月度口径：文本翻译 50,000 字符/用户/月、文件翻译 1 份/月、保存 1 次翻译（单次粘贴的字符上限官方仍未给数字）。</td>
+      </tr><tr>
+        <td class="num" data-label="#">11</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/fastgpt"><b>FastGPT</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-21</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、官方出处、核实日期、付费档位/价格</i></td>
+        <td data-label="当前官方口径">开源社区版自部署免费，含 Agent 构建、工作流、知识库全部核心功能。云端免费版有 AI 积分与知识库索引额度（官方文档确认这两种计量存在，但免费档具体数值未在可核实引文中给出，不猜测）——2026-09-21 官方定价页（fastgpt.cn/price）已直接抓到免费版数字：¥0/月，100 AI 积分、600 组知识库索引、1 个团队成员、10 个 Agent、3 个知识库、对话记录保留 30 天、30 QPM（此前 08-04 只能确认两种计量存在、数值未在引文中给出，现已补齐）。</td>
+      </tr><tr>
+        <td class="num" data-label="#">12</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/replit"><b>Replit</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-21</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">Starter 免费档：Agent 用量为每日发放 credits、月度封顶（官方文档明示机制，数额未公布不采信第三方）；另有月度发布 credits，可免费发布 1 个应用。</td>
+      </tr><tr>
+        <td class="num" data-label="#">13</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/runway"><b>Runway</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-21</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、官方出处、核实日期、付费档位/价格</i></td>
+        <td data-label="当前官方口径">免费计划为一次性发放 125 积分：不过期、但用完永不续发（官方帮助中心专页明码，注意不是「每月 125」）；可用模型范围也少于付费档。2026-09-21 官方定价页复核一致：Free $0/月，125 积分一次性发放、不过期，含 5GB 素材存储。</td>
+      </tr><tr>
+        <td class="num" data-label="#">14</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/windsurf"><b>Windsurf</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-21</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、付费档位/价格</i></td>
+        <td data-label="当前官方口径">免费档每月 25 个 prompt credits（官方文档明码）；Tab 补全免费使用。注意：Windsurf 已并入 Cognition（Devin）体系，官方定价与文档页现以 Devin 品牌展示。⚠ 2026-09-20 runner 直接抓取的官方定价页已不再列 credits 数字：Free 档写的是「Light quota to code with agents」、模型可用性受限、行内编辑与 Tab 补全不限量——25 credits 是 08-03 的官方文档口径，两者出现在不同日期的不同官方页面，本站两条都保留、不替你选，下次文档复核再定。</td>
+      </tr><tr>
+        <td class="num" data-label="#">15</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/civitai"><b>Civitai</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-16</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">免费白嫖 Buzz 的三条官方路径：每日登录打开生成器即送；浏览带广告页面被动攒蓝 Buzz（0.25/条广告，上限 100/小时、400/天）；每日任务最多再赚 225/天。消耗侧：SD1.5 一张约 1–2 Buzz、SDXL 约 4–6，草稿模式半价（均为官方文章口径）。</td>
+      </tr><tr>
+        <td class="num" data-label="#">16</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/cline"><b>Cline</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-16</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">扩展本身开源免费、对个人开发者完全免费，无订阅、无速率限制、对推理不加价；代码在本机运行、用你自己的 Key，不经过官方服务器。新用户另有一份免费额度（官方称无需绑卡，具体数额未在可核实引文中给出）。</td>
+      </tr><tr>
+        <td class="num" data-label="#">17</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/cloudflare-workers-ai"><b>Cloudflare Workers AI</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-16</td>
+        <td data-label="变动字段"><i class="pc-scope">官方出处、核实日期、付费档位/价格</i></td>
+        <td data-label="当前官方口径">每天 10,000 Neurons 免费（Neurons 是 Cloudflare 统一的推理计量单位，token/图块/音频分钟都折算进去），Workers Free 与 Paid 计划都含这份额度，每天 00:00 UTC（北京时间 08:00）重置。</td>
+      </tr><tr>
+        <td class="num" data-label="#">18</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/deepinfra"><b>DeepInfra</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-16</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">通过 Hugging Face Inference Provider 接入时，免费用户享有一份每月小额配额（官方博客口径，未给具体数值）；DeepStart 创业计划可申请最高 10 亿 tokens 的免费推理额度，需申请审核。</td>
+      </tr><tr>
+        <td class="num" data-label="#">19</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/lm-studio"><b>LM Studio</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-16</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">客户端本身免费、无额度概念：个人一直免费，且官方已<strong>取消商用需单独申请许可的要求</strong>——公司/团队直接用即可，不必填表或联系官方。团队可免费建公开 Hub 组织配合使用。</td>
+      </tr><tr>
+        <td class="num" data-label="#">20</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/fireworks"><b>Fireworks AI</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-09-12</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、核实日期、付费档位/价格</i></td>
+        <td data-label="当前官方口径">新用户注册自动获得 $1 免费额度（约合 70B 级模型 100 万 token），无需绑卡即可开始调用。 2026-09-12 复核：官方文档仍写新账户自动获得 $1 免费额度；另据官方博客，2026-07-01 起自助账户已改为预付费（按余额扣减），$1 启动额度不变、用完即按余额计费，它是一次性启动金，不是持续免费层。</td>
+      </tr><tr>
+        <td class="num" data-label="#">21</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/bailian"><b>阿里云百炼</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-15</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">新用户每款模型各赠 100 万免费 Tokens（不同模型、乃至同一模型不同版本的额度相互独立，不互通不共享），覆盖平台 70+ 款模型；官方帮助中心明示有效期为开通日起 90 天。官方文章对「总额度」口径不一（超 5,000 万与超 7,000 万并存），故不取总数。</td>
+      </tr><tr>
+        <td class="num" data-label="#">22</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/github-copilot"><b>GitHub Copilot Free</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-15</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">Copilot Free 档每月 2,000 次代码补全 + 50 次对话请求（对话含 Edits、按高级请求计），官方文档与官方博客双确认；无需订阅、VS Code 内直接开通。</td>
+      </tr><tr>
+        <td class="num" data-label="#">23</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/google-flow"><b>Google Flow</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-15</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径"><strong>没有订阅的账号每天 50 个 Google Flow 积分</strong>，官方帮助中心明码，用于试用；合格的 Workspace 套餐（Business Starter/Standard/Plus、Enterprise Starter/Standard/Plus、G Suite Legacy 免费版、Education Standard/Plus、Google AI Pro for Education）同样是 <strong>50 积分/天</strong>，不额外收费。免费积分<strong>只能用于 Veo 3.1 的 Lite、Fast、Quality 三档生成</strong>。各档消耗的积分数不同，但官方帮助页在可核实引文中没有列出每档具体数字，第三方文章流传的数字不予采信。</td>
+      </tr><tr>
+        <td class="num" data-label="#">24</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/hailuo"><b>海螺 AI（MiniMax）</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-15</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">官方口径：新模型上线期可能提供<strong>每日免费试用积分</strong>（当日刷新、不累积）；2025-06-18 起注册的新用户另有一次性欢迎积分包，<strong>授予后 3 天到期</strong>、每人限一份。官方同时给出积分消耗参考：768p 6 秒 25 积分、768p 10 秒 50 积分、1080p 6 秒 50 积分。</td>
+      </tr><tr>
+        <td class="num" data-label="#">25</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/jimeng"><b>即梦 AI</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-15</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">官方站内多处功能页给出同一口径：每天最多可获得 150 个免费积分；按官方举例，图像类操作约 3 积分一次（约 50 次生成/天），图像扩展每天最多 50 张。</td>
+      </tr><tr>
+        <td class="num" data-label="#">26</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/kling"><b>可灵 AI（快手）</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-15</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">非会员每日登录赠送 66 灵感值，约够生成 6 个标准模式视频（每个 5 秒）；当日不用不结转。</td>
+      </tr><tr>
+        <td class="num" data-label="#">27</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/openrouter"><b>OpenRouter</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-15</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">免费账户可用 20+ 个 $0 模型（ID 带 :free）：每天 50 次请求、每分钟 20 次。一次性充值 $10 后，免费模型上限提升至每天 1,000 次（每分钟仍为 20 次），且该笔存款不过期、可用于付费模型。</td>
+      </tr><tr>
+        <td class="num" data-label="#">28</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/pixverse"><b>PixVerse（爱诗科技）</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-15</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">免费档每日赠送积分，官方博客口径为每天 30–60 积分、具体数额以应用内为准；生成结果带水印。</td>
+      </tr><tr>
+        <td class="num" data-label="#">29</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/siliconflow"><b>硅基流动 SiliconFlow</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-15</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">新用户注册即送 14 元平台额度（官方口径约合 2,000 万 Qwen1.5-14B tokens）；完成实名认证再得 16 元通用代金券（官方「推荐官」计划页，可用于 API 调用、批量推理、微调乃至 Pro 模型）。另有部分小模型长期免费调用（见官方价格页）。</td>
+      </tr><tr>
+        <td class="num" data-label="#">30</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/vidu"><b>Vidu（生数科技）</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-15</td>
+        <td data-label="变动字段"><i class="pc-scope">付费档位/价格</i></td>
+        <td data-label="当前官方口径">免费档每月发放免费积分（官方页面同时出现 40 与 80 两种口径，具体以站内到账为准），另有错峰模式（Off-Peak）不消耗积分即可生成。</td>
+      </tr><tr>
+        <td class="num" data-label="#">31</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/gemini"><b>Google Gemini</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-14</td>
+        <td data-label="变动字段"><i class="pc-scope">核实日期</i></td>
+        <td data-label="当前官方口径">免费档按「算力用量」计量而非固定条数：官方明示用量取决于提示词的长度与复杂度、上传文件的数量与大小、对话长度、所用模型与功能。限额每 5 小时刷新一次，另有周度上限。</td>
+      </tr><tr>
+        <td class="num" data-label="#">32</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/poe"><b>Poe</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-14</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、核实日期</i></td>
+        <td data-label="当前官方口径">官方未公布免费档的具体额度。Poe 帮助中心（help.poe.com）只说明机制：非付费用户每天获得一批计算积分（compute points），积分在每 24 小时周期结束时重置、不结转，订阅用户获得的积分数高于免费用户。在可检索到的官方页面文本（帮助中心 FAQ、poe.com/subscription_plans）中，均未出现免费档「每日 N 积分」的固定数字，实际余额只在产品界面内显示。不同模型每条消息扣的积分差异很大，因此官方也没有给出免费档能发多少条消息。（第三方口径从 300 到 3000 互相打架，一概不采信。）
+
+配套 wall 建议改为：积分耗尽后无法继续向消耗积分的模型发消息；帮助中心的处理口径是「不结转，需要更多就等次日续发，或现在付费购买」，官方博客与购买 FAQ 另给出加购积分约 $30/100 万积分的换算。订阅档位价格与各档积分数不写入本条——官方定价页当前同时呈现「starting at $4.99/month」与年付折算「$4.17/mo」两种起价口径，且无法核实旧的 $9.99 档是否仍在售；原记录中的「每日 10,000 积分」只见于第三方，直接删除，不用新价替换。</td>
+      </tr><tr>
+        <td class="num" data-label="#">33</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/tongyi"><b>通义千问</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-14</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、核实日期</i></td>
+        <td data-label="当前官方口径">开发者侧（阿里云百炼）官方明码：首次开通的新用户，平台主流模型<strong>每款赠送 100 万免费 tokens</strong>（输入+输出合计）；各模型、乃至同一模型的不同快照版本，免费额度相互独立，不合并、不转移、不共享。自 2025 年 9 月 8 日 11 点起首次开通百炼的用户，新人免费额度<strong>有效期 90 天</strong>（该时点前已开通的用户有效期不变，可能不足 90 天）；额度用尽或过期后自动失效，官方明示不支持补发、延期或重置。对话端（通义千问网页/App）免费使用，但对话轮次、文件大小、绘图张数等<strong>免费档具体限制，官方文档仍未明示</strong>；网络流传的排队、文件大小、绘图张数等数字出自阿里云开发者社区文章及第三方测评，非官方口径，本站不采信。另注：官方权益页面自称可调整权益形式、数量与价值，以当期页面展示为准。</td>
+      </tr><tr>
+        <td class="num" data-label="#">34</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/consensus"><b>Consensus</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-13</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、核实日期</i></td>
+        <td data-label="当前官方口径">免费档每月 15 条 Pro message（AI 综述，单次最多汇总 20 篇论文）+ 每月最多 3 次 Deep review（文献级综述，单次最多 50 篇论文）；官方特别说明：免费用户每跑一次 Deep，也会同时扣掉一条 Pro message 额度。</td>
+      </tr><tr>
+        <td class="num" data-label="#">35</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/felo"><b>Felo Search</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-13</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、核实日期</i></td>
+        <td data-label="当前官方口径">官方现行免费额度未能确认，本站暂不给出具体数字。此前记录的「高速搜索（Quick Search）不限次数 + 专业搜索（Pro Search）每天 5 次」只见于 felo.ai 上的博客文章，与另一篇宣布个人订阅改为统一积分制、所有功能共用同一积分池的官方博客直接冲突——「不限次」与「共用积分池」不可能同时成立，说明旧表述至少已有官方未说明的边界。厂商既未下线旧页面，也未说明旧口径是否废止。同时，积分制公告中「Standard accounts 每天获得 200 积分」的 Standard 是否就是免费档，官方措辞未作界定，不能直接当作免费额度写入。本次复核无法访问 felo.ai 当期定价页（felo.ai/pricing、felo.ai/en/pricing），故按「官方现行数字未确认」处理：免费档的专业搜索次数与每日积分数均记为未确认，待能实读官方定价页当期免费档那一栏后再补。</td>
+      </tr><tr>
+        <td class="num" data-label="#">36</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/notebooklm"><b>NotebookLM（Google）</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-13</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、核实日期</i></td>
+        <td data-label="当前官方口径">免费档官方明码四组数字，2026-08 复核仍是现行口径：最多 100 个笔记本、每本最多 50 个来源（单源上限 50 万词，本地上传单文件最大 200MB）、每天 50 次对话提问、每天 3 次音频概览（AI 播客）生成。注意：产品已官方更名为 Gemini Notebook，帮助中心迁到 support.google.com/gemininotebook（旧 /notebooklm/ 路径同 answer ID 仍可达），但这四个数字随更名未发生变化。官方未在自有页面公布免费档的视频概览 / 报告 / Deep Research 的具体次数——流传的「每天 3 次视频概览、每天 10 份报告、每月 10 次 Deep Research」只见于第三方博客，本站不采信。</td>
+      </tr><tr>
+        <td class="num" data-label="#">37</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/perplexity"><b>Perplexity</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-13</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、核实日期</i></td>
+        <td data-label="当前官方口径">官方未公布可用的整体免费额度数字，且官方页面之间互相矛盾。现行帮助中心只写「免费档可使用顶级 AI 模型，但每周用量有限」，以及「免费档可以用 Best 和有限次数的 Pro Search，但不能手动选择高级搜索模型」——两处都明确承认「有限」却都不给数字，计量单位为「每周」。另有一篇旧版帮助文仍写着「每天 5 次 Pro Search、3 次文件上传」，与现行页面在两个维度上直接冲突（给数字 vs 不给数字、按天 vs 按周），且该文仍使用 Pro Search / sessions / Discover 这套旧产品词汇，判为未同步的过期页面，不予采信。官方博客另写过「免费用户每月 3 次」用于体验高级数据源集成的检索，但该数字只覆盖这一个子功能、不等于整体额度，且同属旧版结构期的发布公告，是否适用于现行套餐同样未获现行页面确认，因此本站不将其作为免费额度发布。关于「基础搜索不限次数」：官方自有页面上未见此说法，流传的 unlimited quick / basic searches 均出自第三方站，本站不予断言。</td>
+      </tr><tr>
+        <td class="num" data-label="#">38</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/kimi"><b>Kimi（月之暗面）</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-11</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、核实日期</i></td>
+        <td data-label="当前官方口径">官方帮助中心明确：会话入口的主力模型（现为 K2.6）对所有用户免费、<strong>不消耗会员额度</strong>；单轮上下文约 128K tokens（官方口径约 5–6 万汉字）。免费档在官方会员体系里有正式名称——<strong>Adagio（慢板）</strong>，往上是 Andante（行板，49 元）与 Moderato（中速，99 元）。会员额度池是另一套：<strong>所有高级功能共享同一个池</strong>（Agent 系列、深度研究、PPT、文档、表格、Kimi Code、Kimi Work、Kimi Claw 等），按实际 token 消耗扣除，不是每个功能各给一份。</td>
+      </tr><tr>
+        <td class="num" data-label="#">39</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/ms-copilot"><b>微软 Copilot</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-08</td>
+        <td data-label="变动字段"><i class="pc-scope">用完之后、官方出处、核实日期</i></td>
+        <td data-label="当前官方口径">免费档每天 15 个 boosts（加速额度）用于生成图片，每 24 小时刷新；官方同时说明免费用户在非高峰时段可使用最新 AI 模型。boosts 用尽后仍可继续生成图片，只是速度变慢——官方未对免费出图给出每日总量上限。</td>
+      </tr><tr>
+        <td class="num" data-label="#">40</td>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/chatgpt"><b>ChatGPT</b></a></td>
+        <td class="num" data-label="已核实变动次数"><b>1</b></td>
+        <td class="num" data-label="最近变动日">2026-08-07</td>
+        <td data-label="变动字段"><i class="pc-scope">免费额度、用完之后、官方出处、核实日期</i></td>
+        <td data-label="当前官方口径"><strong>2026-08-06 官方公告：免费档默认模型改为 GPT-5.6 Luna，并获得「无限日常文本对话」（unlimited text chats），另加一个用于难题的 Think 按钮。</strong>时序要看清——官方原文说 Luna 成为免费档与 Go 档默认模型是「本周」，无限文本对话与 Think 按钮则是「下周起」，所以看到这条时未必已经全量到你账号。而且「无限」有两处明确的边界：一是<strong>仅限文本</strong>，文件上传、图片与其他工具的额度限制照旧；二是官方写明受<strong>滥用防护（abuse guardrails）</strong>约束。此前的口径仍然成立并继续适用于非文本部分：官方帮助中心明确「免费档的模型用量有限制」且不公布具体条数——官方口径是「达到上限时会在界面提示上限与重置时间」。未登录用户无法使用最新旗舰模型。任何第三方流传的「免费版每 X 小时 Y 条」都没有官方出处。</td>
+      </tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="limits-table">
+    <h2 class="group-title">二、官方价格页漂移待复核队列（仅信号，尚未核实为缩水事实）<span>53</span></h2>
+    <p class="money-lede">方法论诚实边界：官方价格页关键数字令牌连续两日与基线不同时记为漂移确认（生成于 2026-12-22，成功抓取 105 页）。这只是「优先去核」的队列信号，不直接等同于缩水事实；核实推进 checked 日期后自动撤下。</p>
+    <div class="lt-scroll"><table>
+      <thead><tr><th>产品</th><th>漂移确认日</th><th>上次核实日</th><th>移除令牌</th><th>新增令牌</th></tr></thead>
+      <tbody><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/deepl"><b>DeepL</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-22</td>
+        <td class="num" data-label="上次核实日">2026-09-21</td>
+        <td data-label="移除令牌"><code>2m</code></td>
+        <td data-label="新增令牌"><code>86b</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/exa"><b>Exa</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-22</td>
+        <td class="num" data-label="上次核实日">2026-08-13</td>
+        <td data-label="移除令牌"><code>$500</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/n8n"><b>n8n</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-22</td>
+        <td class="num" data-label="上次核实日">2026-08-04</td>
+        <td data-label="移除令牌"><code>3days</code></td>
+        <td data-label="新增令牌"><code>6days</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/replit"><b>Replit</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-22</td>
+        <td class="num" data-label="上次核实日">2026-08-03</td>
+        <td data-label="移除令牌"><code>5m</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/continue"><b>Continue</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-22</td>
+        <td class="num" data-label="上次核实日">2026-08-04</td>
+        <td data-label="移除令牌"><code>5.6k</code></td>
+        <td data-label="新增令牌"><code>5.7k</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/zhipu-glm"><b>智谱开放平台</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-22</td>
+        <td class="num" data-label="上次核实日">2026-08-01</td>
+        <td data-label="移除令牌"><code>5m</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/tongyi"><b>通义千问</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-22</td>
+        <td class="num" data-label="上次核实日">2026-08-13</td>
+        <td data-label="移除令牌"><code>0.6b</code> <code>1.7b</code> <code>10b</code> <code>110b</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/deepinfra"><b>DeepInfra</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-21</td>
+        <td class="num" data-label="上次核实日">2026-08-04</td>
+        <td data-label="移除令牌">（无纯符号变化）</td>
+        <td data-label="新增令牌"><code>30b</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/ollama"><b>Ollama</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-20</td>
+        <td class="num" data-label="上次核实日">2026-08-04</td>
+        <td data-label="移除令牌"><code>190.7k</code> <code>2.4k</code></td>
+        <td data-label="新增令牌"><code>190.8k</code> <code>2.5k</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/krea"><b>Krea AI</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-20</td>
+        <td class="num" data-label="上次核实日">2026-08-06</td>
+        <td data-label="移除令牌"><code>$105</code> <code>$160/mo</code> <code>$336</code> <code>$35</code></td>
+        <td data-label="新增令牌"><code>$140</code> <code>$28/mo</code> <code>$42</code> <code>$756</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/framer"><b>Framer</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-19</td>
+        <td class="num" data-label="上次核实日">2026-08-06</td>
+        <td data-label="移除令牌"><code>$20/mo</code> <code>22m</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/ragflow"><b>RAGFlow</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-19</td>
+        <td class="num" data-label="上次核实日">2026-08-04</td>
+        <td data-label="移除令牌">（无纯符号变化）</td>
+        <td data-label="新增令牌"><code>120s</code> <code>2m</code> <code>60seconds</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/elevenlabs"><b>ElevenLabs</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-19</td>
+        <td class="num" data-label="上次核实日">2026-08-02</td>
+        <td data-label="移除令牌"><code>$990,</code></td>
+        <td data-label="新增令牌"><code>10minutes</code> <code>250seconds</code> <code>5minutes</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/cerebras"><b>Cerebras</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-19</td>
+        <td class="num" data-label="上次核实日">2026-08-05</td>
+        <td data-label="移除令牌"><code>2,000tokens</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/pixverse"><b>PixVerse（爱诗科技）</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-19</td>
+        <td class="num" data-label="上次核实日">2026-08-02</td>
+        <td data-label="移除令牌"><code>10月</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/recraft"><b>Recraft</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-19</td>
+        <td class="num" data-label="上次核实日">2026-08-06</td>
+        <td data-label="移除令牌"><code>45seconds</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/windsurf"><b>Windsurf</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-19</td>
+        <td class="num" data-label="上次核实日">2026-08-03</td>
+        <td data-label="移除令牌"><code>0m</code> <code>7m</code></td>
+        <td data-label="新增令牌"><code>$43</code> <code>50%</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/lovable"><b>Lovable</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-17</td>
+        <td class="num" data-label="上次核实日">2026-08-03</td>
+        <td data-label="移除令牌"><code>21b</code> <code>5b</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/bolt"><b>Bolt.new</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-17</td>
+        <td class="num" data-label="上次核实日">2026-09-21</td>
+        <td data-label="移除令牌">（无纯符号变化）</td>
+        <td data-label="新增令牌"><code>044b</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/cline"><b>Cline</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-17</td>
+        <td class="num" data-label="上次核实日">2026-08-04</td>
+        <td data-label="移除令牌"><code>11m</code></td>
+        <td data-label="新增令牌"><code>1month</code> <code>30days</code> <code>60day</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/fireworks"><b>Fireworks AI</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-16</td>
+        <td class="num" data-label="上次核实日">2026-09-12</td>
+        <td data-label="移除令牌"><code>90b</code></td>
+        <td data-label="新增令牌"><code>30b</code> <code>457b</code> <code>65b</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/devv"><b>Devv AI</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-16</td>
+        <td class="num" data-label="上次核实日">2026-08-04</td>
+        <td data-label="移除令牌">（无纯符号变化）</td>
+        <td data-label="新增令牌"><code>$15</code> <code>$30</code> <code>14days</code> <code>20%</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/civitai"><b>Civitai</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-16</td>
+        <td class="num" data-label="上次核实日">2026-08-06</td>
+        <td data-label="移除令牌"><code>3min</code></td>
+        <td data-label="新增令牌"><code>4min</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/elicit"><b>Elicit</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-15</td>
+        <td class="num" data-label="上次核实日">2026-08-04</td>
+        <td data-label="移除令牌"><code>0mo</code> <code>24.793m</code></td>
+        <td data-label="新增令牌"><code>30000%</code> <code>5m</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/dify"><b>Dify</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-15</td>
+        <td class="num" data-label="上次核实日">2026-08-04</td>
+        <td data-label="移除令牌"><code>162k</code></td>
+        <td data-label="新增令牌"><code>163k</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/groq"><b>Groq</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-15</td>
+        <td class="num" data-label="上次核实日">2026-08-02</td>
+        <td data-label="移除令牌"><code>14.4k</code> <code>1k</code> <code>28.8k</code></td>
+        <td data-label="新增令牌"><code>1.8k</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/anythingllm"><b>AnythingLLM</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-12</td>
+        <td class="num" data-label="上次核实日">2026-09-21</td>
+        <td data-label="移除令牌"><code>18months</code> <code>38months</code> <code>67k</code></td>
+        <td data-label="新增令牌"><code>19months</code> <code>39months</code> <code>69k</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/grok"><b>Grok（xAI）</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-11</td>
+        <td class="num" data-label="上次核实日">2026-08-08</td>
+        <td data-label="移除令牌">（无纯符号变化）</td>
+        <td data-label="新增令牌"><code>$8</code> <code>10%</code> <code>2%</code> <code>3%</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/notion-ai"><b>Notion AI</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-11</td>
+        <td class="num" data-label="上次核实日">2026-08-04</td>
+        <td data-label="移除令牌"><code>23,802messages</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/cloudflare-workers-ai"><b>Cloudflare Workers AI</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-11</td>
+        <td class="num" data-label="上次核实日">2026-09-16</td>
+        <td data-label="移除令牌"><code>58%</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/google-flow"><b>Google Flow</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-10</td>
+        <td class="num" data-label="上次核实日">2026-08-06</td>
+        <td data-label="移除令牌"><code>2videos</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/vidu"><b>Vidu（生数科技）</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-10</td>
+        <td class="num" data-label="上次核实日">2026-08-06</td>
+        <td data-label="移除令牌">（无纯符号变化）</td>
+        <td data-label="新增令牌"><code>3image</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/bailian"><b>阿里云百炼</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-09</td>
+        <td class="num" data-label="上次核实日">2026-08-03</td>
+        <td data-label="移除令牌"><code>30秒</code> <code>3美元</code></td>
+        <td data-label="新增令牌"><code>$3</code> <code>45秒</code> <code>70个</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/google-ai-studio"><b>Google AI Studio</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-09</td>
+        <td class="num" data-label="上次核实日">2026-09-29</td>
+        <td data-label="移除令牌">（无纯符号变化）</td>
+        <td data-label="新增令牌"><code>$5</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/codex"><b>OpenAI Codex</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-05</td>
+        <td class="num" data-label="上次核实日">2026-09-25</td>
+        <td data-label="移除令牌"><code>100credits</code> <code>500credits</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/gptzero"><b>GPTZero</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-04</td>
+        <td class="num" data-label="上次核实日">2026-08-17</td>
+        <td data-label="移除令牌">（无纯符号变化）</td>
+        <td data-label="新增令牌"><code>1200words</code> <code>75%</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/fish-audio"><b>Fish Audio</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-04</td>
+        <td class="num" data-label="上次核实日">2026-08-03</td>
+        <td data-label="移除令牌"><code>1year</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/metaso"><b>秘塔 AI 搜索</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-02</td>
+        <td class="num" data-label="上次核实日">2026-08-13</td>
+        <td data-label="移除令牌">（无纯符号变化）</td>
+        <td data-label="新增令牌"><code>18周</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/notebooklm"><b>NotebookLM（Google）</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-02</td>
+        <td class="num" data-label="上次核实日">2026-08-13</td>
+        <td data-label="移除令牌"><code>32,b</code> <code>50%</code></td>
+        <td data-label="新增令牌"><code>0,k</code></td>
+      </tr><tr>
+        <td data-label="产品"><a href="https://baipiaoji.com/tools/suno"><b>Suno</b></a></td>
+        <td class="num" data-label="漂移确认日">2026-12-02</td>
+        <td class="num" data-label="上次核实日">2026-08-04</td>
+        <td data-label="移除令牌"><code>30%</code></td>
+        <td data-label="新增令牌">（无纯符号变化）</td>
+      </tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="limits-table">
+    <h2 class="group-title">三、机器接入与自动化监控</h2>
+    <p class="money-lede">AI Agent 与自动化工作流可直接调用无鉴权 <a href="https://baipiaoji.com/mcp">MCP 服务 (/api/mcp)</a>、查看 <a href="https://baipiaoji.com/api/mcp-usage?days=28">/api/mcp-usage</a> 聚合观测、读取 <a href="https://baipiaoji.com/.well-known/agent-card.json">A2A Agent Card</a>，或在 <a href="https://baipiaoji.com/watch">额度监控页</a> 免费订阅最多 3 款工具的 Webhook 变动推送。</p>
+  </section>
+  <section class="sub bpj-account-cta" id="sub"><div class="sub-in"><div class="sub-copy"><h2>把关注清单存进免费账户</h2><p>注册后可跨设备同步关注工具，在个人中心查看已记录的额度变更，并下载带出处的清单。没有邮件通知或营销订阅。</p><p class="sub-count"></p></div><div class="sub-actions"><a data-account-entry href="https://baipiaoji.com/account?next=%2Fleaderboard%2Fshrinkflation">免费注册 / 登录 →</a><a class="sub-secondary" href="https://baipiaoji.com/changes">先看公开变更记录</a></div></div></section>
+</main>
+<aside class="bpj-next"><h2>继续探索</h2><a href="/discover/">按任务查找 BPJ 全部功能</a></aside>
+<section class="bpj-share" data-share-url="https://baipiaoji.com/leaderboard/shrinkflation" data-share-title="AI 免费额度缩水与变动排行榜 - 白嫖计"><div class="bpj-share-bar"><h2>分享或引用本页</h2><div class="bpj-share-actions"><button type="button" data-bpj-share="native">分享</button><button type="button" data-bpj-share="copy">复制链接</button><button type="button" data-bpj-share="cite">复制引用</button><a href="https://www.reddit.com/submit?url=https%3A%2F%2Fbaipiaoji.com%2Fleaderboard%2Fshrinkflation&title=AI%20%E5%85%8D%E8%B4%B9%E9%A2%9D%E5%BA%A6%E7%BC%A9%E6%B0%B4%E4%B8%8E%E5%8F%98%E5%8A%A8%E6%8E%92%E8%A1%8C%E6%A6%9C%20-%20%E7%99%BD%E5%AB%96%E8%AE%A1" target="_blank" rel="noopener noreferrer nofollow">Reddit</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fbaipiaoji.com%2Fleaderboard%2Fshrinkflation&text=AI%20%E5%85%8D%E8%B4%B9%E9%A2%9D%E5%BA%A6%E7%BC%A9%E6%B0%B4%E4%B8%8E%E5%8F%98%E5%8A%A8%E6%8E%92%E8%A1%8C%E6%A6%9C%20-%20%E7%99%BD%E5%AB%96%E8%AE%A1" target="_blank" rel="noopener noreferrer nofollow">X</a></div></div><p class="bpj-share-status" role="status"></p></section>
+<footer class="bpj-footer" data-bpj-shell><div class="bpj-footer-inner"><div class="bpj-footer-top"><div class="bpj-footer-brand"><span class="bpj-symbol bpj-symbol-sm" aria-hidden="true">b.</span><div><strong>白嫖计</strong><p>查清免费额度，也把眼前的工作做完。</p></div></div><div class="bpj-footer-actions"><a class="bpj-footer-cta" href="/submit" rel="nofollow" data-submit-footer data-bpj-submit-drawer="footer">+ 提交工具 / 额度勘误</a><a class="bpj-footer-cta-ghost" href="/advertise?source=footer&amp;fasttrack=1&amp;tier=fasttrack29#adForm" data-fast-track-checkout="footer" data-slot-position="footer">⚡ $29 极速核实与上架</a></div></div><div class="bpj-footer-grid"><section><h2>工具与目录</h2><a href="/#directory">按用途找 AI 工具</a><a href="/studio/" data-studio-footer>BPJ 自研工具</a><a href="/video/">视频工作室</a><a href="/github-tools/">GitHub 精品项目</a><a href="/studio/ai/">AI 工作工具</a><a href="/discover/">全部功能地图</a></section><section><h2>额度与决策</h2><a href="/vs/">工具两两对比</a><a href="/upgrade/">付费档对比</a><a href="/coding-quota-board">编程额度对比</a><a href="/video-quota-planner">视频额度规划</a><a href="/work-plan">岗位 AI 规划</a><a href="/ai-solo/" data-ai-solo-footer>AI Solo 商业化</a></section><section><h2>开放数据与账户</h2><a href="/agents/">Agents & MCP</a><a href="/developers">API 与开放数据</a><a href="/mcp">连接 MCP</a><a href="/changes">额度变更日志</a><a href="/account">免费账户</a><a href="/pricing">云项目与会员</a></section><section><h2>提交与商业合作</h2><a href="/submit" rel="nofollow" data-submit-footer data-bpj-submit-drawer="footer">提交工具（免费 / $29 极速核实）</a><a href="/advertise">独立赞助与置顶位</a><a href="/for-vendors">厂商服务与认领</a><a href="/method">核实方法</a><a href="/report">数据报告</a><a href="/unsubscribe">退订提醒</a></section></div><p class="bpj-footer-note">自研工具、第三方目录与赞助展示分别标识。信息以所列官方来源和核实日期为准。</p></div></footer>
+
+<script defer src="https://baipiaoji.com/bpj.js?v=930099ef98f9"></script>
+<footer class="site-footer">
+  
+  <p>白嫖计 · 不花冤枉钱，用上最好的 AI · 共收录 700 个 AI 工具；免费额度以单独核实记录为准</p>
+  <p class="disclosure">目录当前未启用联盟返佣链接。外部工具由各自厂商提供，价格与福利以其实时条款为准。本站使用 Google Analytics 统计访问数据，用于改进内容。 免费账户保存邮箱、显示名、密码校验数据、会话、关注清单及主动保存的帧选作品编号，用于登录与跨设备保存和恢复；注册不会自动订阅邮件。旧订阅可在退订页管理。</p>
+  <p><a href="https://baipiaoji.com/">首页</a> · <a data-studio-footer href="https://baipiaoji.com/studio/">自研工具</a> · <a href="https://baipiaoji.com/myths">AI 免费额度流言核查</a> · <a href="https://baipiaoji.com/free-for-you">你能白嫖什么</a> · <a href="https://baipiaoji.com/publish-check">能不能发</a> · <a href="https://baipiaoji.com/no-official-source">查无官方来源</a> · <a href="https://baipiaoji.com/changes">额度变更记录</a> · <a href="https://baipiaoji.com/upgrade/">该买哪档</a> · <a href="https://baipiaoji.com/solutions/coding">解决方案</a> · <a href="https://baipiaoji.com/earn/">AI 赚钱作业包</a> · <a href="https://baipiaoji.com/why-did-my-ai-free-tier-stop-working">额度突然不能用了</a> · <a href="https://baipiaoji.com/report">真相报告</a> · <a href="https://baipiaoji.com/watch">额度监控</a> · <a href="https://baipiaoji.com/agents/">Agent 与 MCP 目录</a> · <a href="https://baipiaoji.com/submit" rel="nofollow" data-bpj-submit-drawer="footer">提交工具</a> · <a href="https://baipiaoji.com/for-vendors">厂商自荐</a> · <a href="https://baipiaoji.com/developers">开发者 API</a> · <a href="https://baipiaoji.com/travel/">旅行白嫖</a> · <a href="https://baipiaoji.com/feed.xml">RSS 订阅</a> · <a href="https://baipiaoji.com/unsubscribe">退订提醒</a></p>
+</footer>
+</body>
+</html>

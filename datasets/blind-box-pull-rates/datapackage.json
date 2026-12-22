@@ -1,0 +1,90 @@
+{
+  "profile": "data-package",
+  "name": "blind-box-pull-rates",
+  "title": "Blind-Box Pull-Odds, Fake-Risk Signals & Series Checklist Open Dataset",
+  "description": "CC-BY-4.0 machine-readable blind-box secret pull-rate mathematics (1:72 to 1:720), 8-point Labubu/Lafufu counterfeit verification signals, and 28 verified SMISKI & Sonny Angel series checklists.",
+  "version": "1.0.0",
+  "homepage": "https://thedollscout.com/leaderboard/pull-odds",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Doll Scout Pull-Odds Leaderboard",
+      "path": "https://thedollscout.com/leaderboard/pull-odds"
+    },
+    {
+      "title": "The Doll Scout MCP Endpoint",
+      "path": "https://thedollscout.com/mcp"
+    }
+  ],
+  "resources": [
+    {
+      "name": "pull-odds-matrix",
+      "path": "datasets/pull-odds-matrix.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "description": "Flattened 5-format x 5-purchase-size blind-box secret pull-odds table with 50%/90% thresholds.",
+      "bytes": 2182,
+      "hash": "sha256:605d6ab5a521ee2444ccb412943f6a9b1154819b3676278c556c34bd83c75157"
+    },
+    {
+      "name": "fake-risk-signals",
+      "path": "datasets/fake-risk-signals.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "description": "8 ordered physical and anti-counterfeit Labubu/Lafufu verification checks with primary sources.",
+      "bytes": 2795,
+      "hash": "sha256:27a3ae276e4f9efd24cd5e06361c4886d448ca95b82f093cca0e7f98f99807e8"
+    },
+    {
+      "name": "series-checklist-matrix",
+      "path": "datasets/series-checklist-matrix.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "description": "28 verified SMISKI and Sonny Angel series (228 regular figures), affiliate-free.",
+      "bytes": 6381,
+      "hash": "sha256:dc4e84a13a6efb97509ad837e1ba4bacd5408c55910239e1bab003dc65077c22"
+    },
+    {
+      "name": "pull-math",
+      "path": "datasets/pull-math.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "description": "Canonical pull-rate probability JSON from thedollscout.com/data/pull-math.json.",
+      "bytes": 5495,
+      "hash": "sha256:ace2686f8af8d0bf6b2473d7356da3068b1294fa7da78a23c76232b54b82adce"
+    },
+    {
+      "name": "rarity-odds",
+      "path": "datasets/rarity-odds.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "description": "Sourced manufacturer/collector reported blind-box odds from thedollscout.com/data/rarity-odds.json.",
+      "bytes": 2048,
+      "hash": "sha256:f57fd9efc97cb84fbfc484181fa58795d71da26f0b8c90bcc4bd37ac2563cf11"
+    },
+    {
+      "name": "labubu-fake-signals",
+      "path": "datasets/labubu-fake-signals.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "description": "Canonical 8-point Labubu authenticity JSON from thedollscout.com/data/labubu-fake-signals.json.",
+      "bytes": 4727,
+      "hash": "sha256:e18a49288b16206f9c681cbb3c5d901fb4940fb64fa3a3cb4d97b5d3894ba264"
+    },
+    {
+      "name": "series-matrix",
+      "path": "datasets/series-matrix.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "description": "Canonical affiliate-free SMISKI and Sonny Angel series matrix JSON.",
+      "bytes": 22774,
+      "hash": "sha256:5fc1c9c62a708d5fd45037c3c60adf8382f936af1069b8bae1d33bc2b8e36224"
+    }
+  ]
+}

@@ -7,21 +7,23 @@
 #   实测卡在链接巡检那一步就超过 10 分钟。为了推一次 IndexNow 付这个代价，
 #   与「不为确定无效的步骤付费」是同一类浪费。
 #
-# 算账：本工作流只 checkout + setup-node + 跑一个脚本，**无构建、无部署、无巡检**，
-#   预计 <30 秒/次；且**只有 workflow_dispatch，没有 schedule**，不触发即零成本。
+# 算账：本工作流只 checkout + setup-node + build sitemap + indexnow，**无部署、无巡检、零 D1 读取**，
+#   预计 <30 秒/次；每周二/五 05:42 UTC 定时跑（错开 :00 拥堵与 00:30 deploy），同时保留 workflow_dispatch。
 #   对比：走 daily-update 回填一次 ≈ 10 分钟。省约 20 倍。
 #
 # 2026-08-17 更正：初版注释写「sitemap 取自线上、不需要构建」——那是我没核实的
 # 假设，实际 indexnow.mjs 读的是本地 dist/sitemap.xml，首跑直接 ENOENT。
 # 已补构建步骤：构建本身约 1 秒，daily-update 慢的是逐个巡检 218 个工具链接，
 # 不是构建——所以拆出来省钱这件事仍然成立，只是不能省掉 build。
-name: IndexNow backfill (manual)
+name: bpj IndexNow backfill (scheduled + manual)
 # ── 迁入公开 monorepo f-tiger/agi-site(2026-08-19,owner 决定)──
 # 原仓 .github 为历史档案。公开仓 Actions 分钟免费。
 # 本 workflow 的 run 步骤默认 working-directory: sites/baipiaoji/。
 
 
 on:
+  schedule:
+    - cron: '42 5 * * 2,5'
   workflow_dispatch:
 
 permissions:

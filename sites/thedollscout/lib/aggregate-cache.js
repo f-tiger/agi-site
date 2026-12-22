@@ -1,5 +1,5 @@
 // Cache only successful aggregates. Never cache orders, credentials, partial failures or writes.
-export const DEFAULT_TTL_SECONDS = 1800;
+export const DEFAULT_TTL_SECONDS = 3600;
 
 const pending = new Map();
 

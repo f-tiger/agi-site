@@ -1,0 +1,99 @@
+{
+  "authentication": {
+    "credentials": null,
+    "schemes": [
+      "none"
+    ]
+  },
+  "capabilities": {
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown"
+  ],
+  "description": "2026 post-IEEPA US-China landed-cost duty stack (77 Chapter 99 Section 301 headings, USITC HTS candidates, CBP CROSS rulings, Federal Register rule changes, 365-day CPSC recalls) and TradeTwin B2B exporter AI-readiness MCP server (12 keyless tools).",
+  "disclaimers": {
+    "commercial": "Zero affiliate links on machine-readable agent surfaces.",
+    "privacy": "Zero tracking cookies on public discovery endpoints.",
+    "scope": "Informational sourcing and tariff estimates only; final HTS classification requires a licensed US customs broker or CBP binding ruling."
+  },
+  "documentationUrl": "https://source.agiscorecard.com/for-agents.md",
+  "endpoints": {
+    "dutyStack": "https://source.agiscorecard.com/duty-stack.json",
+    "feedXml": "https://source.agiscorecard.com/feed.xml",
+    "forAgentsMd": "https://source.agiscorecard.com/for-agents.md",
+    "importRuleChanges": "https://source.agiscorecard.com/import-rule-changes.json",
+    "leaderboard": "https://source.agiscorecard.com/tariff-shock-index",
+    "llmsFullTxt": "https://source.agiscorecard.com/llms-full.txt",
+    "llmsTxt": "https://source.agiscorecard.com/llms.txt",
+    "mcpStreamableHttp": "https://source.agiscorecard.com/api/mcp",
+    "recalls": "https://source.agiscorecard.com/recalls.json",
+    "s301Ladder": "https://source.agiscorecard.com/s301-ladder.json",
+    "sampleCsv": "https://source.agiscorecard.com/packs/sample-2026-W52.csv",
+    "skillMd": "https://source.agiscorecard.com/SKILL.md"
+  },
+  "name": "SourceRadar & TradeTwin US-China Tariff Intelligence Agent",
+  "protocolVersion": "1.0.0",
+  "provider": {
+    "organization": "AGI Scorecard",
+    "url": "https://agiscorecard.com"
+  },
+  "skills": [
+    {
+      "description": "Compute 2026 post-IEEPA China-to-US landed unit cost combining HTS base, Section 301 Chapter 99 additions (7.5%-100%), Section 232, MPF (0.3464%), HMF, and ocean/air carton freight without guessing missing duty rates.",
+      "examples": [
+        "Calculate China-to-US landed unit cost for 500 units at $6.50 FOB under HTS 8509.80.50",
+        "Check whether the $800 de minimis exemption still applies to China-origin parcels in 2026"
+      ],
+      "id": "us-china-landed-cost-and-s301",
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "name": "2026 US-China Landed Cost & Section 301 Lookup",
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ],
+      "tags": [
+        "tariffs",
+        "section-301",
+        "hts",
+        "landed-cost",
+        "cbp-cross",
+        "cpsc-recalls"
+      ]
+    },
+    {
+      "description": "Audit B2B exporter product pages and compile deterministic /llms.txt + Product/AggregateOffer JSON-LD spec catalogs for AI procurement agents.",
+      "examples": [
+        "Run the 6-gate TradeTwin AI-sourcing readiness audit on a B2B CNC enclosure supplier page"
+      ],
+      "id": "tradetwin-b2b-exporter-audit",
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "name": "TradeTwin B2B Exporter AI-Readiness & Spec Compiler",
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ],
+      "tags": [
+        "b2b-sourcing",
+        "llms-txt",
+        "json-ld",
+        "tradetwin"
+      ]
+    }
+  ],
+  "url": "https://source.agiscorecard.com/api/mcp",
+  "version": "1.4.0"
+}

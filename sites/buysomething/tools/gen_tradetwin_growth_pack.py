@@ -309,7 +309,7 @@ AD_GROUPS = [
             "3-Sec US/EU Landed-Cost Widget",
             "2026 Section 301 & 232 Ready",
             "Compile 1-3 SKUs 100% Free",
-            "50-SKU Pass 39 USDT Instant",
+            "50-SKU Pass $39 Card/USDT",
         ],
         "descriptions": [
             "Audit OAI-SearchBot access, Product JSON-LD, and HTML specs. Auto-extract site SKUs.",
@@ -401,7 +401,7 @@ AD_GROUPS = [
         ],
         "descriptions": [
             "Publish AMCA 210 P-Q curves, EN 10204 3.1 MTRs, and 2026 US landed-cost widgets.",
-            "Includes keyless 12-tool v1.4.0 MCP and 39 USDT 50-SKU batch pass. Zero lock-in.",
+            "Includes keyless 12-tool v1.4.0 MCP and $39 Card/Apple Pay (or 39 USDT) pass.",
         ],
     },
 ]
@@ -674,7 +674,7 @@ def build_social_drafts(
         f"（HTS 基础税率 + {s301_count} 个第 99 章 301 加征项 + 232 钢铝铜规则 + {mpf_pct}% MPF，且 $800 小包免税自 2026-06-24 起全面暂停）的到岸单价。\n\n"
         f"TradeTwin 智采双擎现已覆盖 {built_count}+ 大高客单制造赛道{zh_ready_note}："
         f"支持 ?url= 诊断链接预填与改造前后 AI 抓取对比，每次 1-3 款主打 SKU 永久免费生成 /llms.txt 与不漏底价的 3 秒核价插件"
-        f"（4-50 款可用 39 USDT BEP-20 一次性买断通行证，附纯浏览器内存可打印商业收据 / 技术服务凭证，服务端零留存底价与抬头）。\n"
+        f"（4-50 款支持 Creem $39 信用卡 / Apple Pay 一次性买断，另保留 39 USDT BEP-20 备选通道，附纯浏览器内存可打印商业收据 / 技术服务凭证，服务端零留存底价与抬头；进口商亦可 $29 一次性买断 31 款选品与关税包 /packs）。\n"
         f"Claude Code 一行接入 12 工具关税、整站体检与目录编译 MCP (v1.4.0，含 audit_supplier_sitemap & compile_b2b_llms_pack)：{MCP_INSTALL_CMD}\n"
         f"免费实测入口：{zh_url}\n"
         f"联邦公报原文：{doc_url}"
@@ -692,8 +692,8 @@ def build_social_drafts(
         f"TradeTwin AI now ships with {built_count}+ OEM vertical playbooks"
         + (f" (+{len(ready_slugs)} verified_ready {ready_noun} queued for daily rollout)" if ready_slugs else "")
         + ", shareable ?url= 6-gate audit links, 1-3 SKU free /llms.txt + ItemList JSON-LD compilation "
-        f"(and a one-time 39 USDT BEP-20 50-SKU pass with a browser-memory printable Commercial Receipt / Technical Service Voucher), "
-        f"plus an 12-tool keyless HTTP MCP v1.4.0 including audit_supplier_sitemap & compile_b2b_llms_pack ({MCP_INSTALL_CMD}).\n"
+        f"(50-SKU batch pass at $39 one-time via Card / Apple Pay on Creem, or optional 39 USDT BEP-20 with a browser-memory printable Commercial Receipt / Technical Service Voucher; plus the $29 31-SKU Importer Opportunity Pack at /packs), "
+        f"and a 12-tool keyless HTTP MCP v1.4.0 including audit_supplier_sitemap & compile_b2b_llms_pack ({MCP_INSTALL_CMD}).\n"
         f"Workbench: {li_url}\n"
         f"Official filing: {doc_url}"
     )
@@ -777,7 +777,7 @@ def build_social_drafts(
             "jtbd_four_forces": (
                 "破除惯性（Habit）：支持 ?url= 参数安全预填专属体检链接（仅限公开 http/https 域名、绝不自动发包且自动从地址栏剥离不入库）、一键复制诊断链接、网址自动抓品及 1-3 款免费编译；"
                 "消除焦虑（Anxiety）：三档参考 FOB 价格护栏保护工厂底价不外泄，明确标注非约束性参考税目（由进口商在 hts.usitc.gov 核准），"
-                "且 39 USDT 结账弹窗提供凭证样本预览、验真后在纯浏览器内存生成可打印商业收据 / 技术服务凭证（含 txHash 与公司抬头，零服务端留存，如实定位为商业技术服务凭证而非国内税务发票）。"
+                "且 Creem $39 信用卡 / Apple Pay 一次性买断与 39 USDT 备选结账弹窗均提供凭证样本预览，验真后在纯浏览器内存生成可打印商业收据 / 技术服务凭证（含订单或 txHash 与公司抬头，零服务端留存，如实定位为商业技术服务凭证而非国内税务发票；进口商另可选 $29 31-SKU 选品关税包 /packs）。"
             ),
             "landing_url": zh_url,
             "copy": (
@@ -787,7 +787,7 @@ def build_social_drafts(
                 f"当公差、UL/ISO 标准号与外箱材积锁在图片或 PDF 画册时，OAI-SearchBot 与 PerplexityBot 会直接跳过页面。\n"
                 f"您可在 TradeTwin 智采双擎打开 ?url= 预填体检链接或免费粘贴 1-3 款主打产品网址（无需注册、零留存底价），5 秒查看改造前后 AI 提取对比并一键复制专属诊断链接，"
                 f"免费导出 Product JSON-LD、/llms.txt 与阶梯 FOB 护栏 3 秒美欧到岸核价组件（开发者亦可调用 v1.4.0 12 工具免密钥 MCP 的 compile_b2b_llms_pack；"
-                f"若需整站 50 款批量编译，支持 39 USDT BEP-20 一次性买断通行证，链上验真即享纯浏览器内存可打印商业收据 / 技术服务凭证）：\n"
+                f"若需整站 50 款批量编译，支持 Creem $39 信用卡 / Apple Pay 一次性买断，另保留 39 USDT BEP-20 备选通道，即享纯浏览器内存可打印商业收据 / 技术服务凭证；进口商选品包 $29 见 /packs）：\n"
                 f"{zh_url}"
             ),
         },
@@ -810,7 +810,7 @@ def build_social_drafts(
             ),
             "jtbd_four_forces": (
                 "Crushes Habit friction via 1-line CLI install (`claude mcp add`) and direct in-agent `compile_b2b_llms_pack` compilation (1-3 SKUs free, 4-50 SKUs previews 3 and links to /tradetwin#batch); "
-                "neutralizes compliance and finance Anxiety by refusing to guess missing HTS rates (confirm on hts.usitc.gov), exposing bounded /api/mcp-usage telemetry, and providing a browser-memory printable Commercial Receipt / Technical Service Voucher on 39 USDT passes."
+                "neutralizes compliance and finance Anxiety by refusing to guess missing HTS rates (confirm on hts.usitc.gov), exposing bounded /api/mcp-usage telemetry, and offering $39 Card / Apple Pay (Creem) or optional 39 USDT passes with a browser-memory printable Commercial Receipt / Technical Service Voucher (plus $29 31-SKU Importer Packs at /packs)."
             ),
             "landing_url": mcp_gh_url,
             "copy": (
@@ -848,7 +848,7 @@ def build_social_drafts(
             ),
             "jtbd_four_forces": (
                 "Maximizes 5-second Pull via shareable ?url= 6-gate audit prefill links, Before/After AI extraction proof, and interactive Section 232 % / Section 301 % Shadow-DOM calculator; "
-                "reduces B2B Anxiety via 3-Tier Indicative FOB Guardrails and a browser-memory printable Commercial Receipt / Technical Service Voucher (txHash + company title, zero server PII) for the 39 USDT 50-SKU pass."
+                "reduces B2B Anxiety via 3-Tier Indicative FOB Guardrails and a browser-memory printable Commercial Receipt / Technical Service Voucher (order or txHash + company title, zero server PII) for the $39 Card / Apple Pay (Creem) or optional 39 USDT 50-SKU pass (plus $29 31-SKU Importer Opportunity Packs at /packs)."
             ),
             "landing_url": li_url,
             "copy": (
@@ -856,7 +856,7 @@ def build_social_drafts(
                 f"Why do 90% of OEM supplier pages get skipped when hardware engineers prompt ChatGPT or Claude for UL 508A cabinets, SAE J3400 HV cables, "
                 f"ISO 3408 C3 ball screws, UL 1995 cold plates, or CMIS 5.2 400G/800G transceivers?\n\n"
                 f"Specs sit inside raster PDFs, and nobody wants to wait 48 hours on WhatsApp just to check post-2026-06-24 Ocean LCL + Section 301/232 landed cost.\n"
-                f"Open a shareable ?url= 6-gate diagnostic link, compile 1-3 SKUs free via web or our 12-tool MCP v1.4.0 (or unlock 50 SKUs one-time for 39 USDT BEP-20 with an instant printable Commercial Receipt / Technical Service Voucher), and preview {built_count}+ vertical playbooks:\n"
+                f"Open a shareable ?url= 6-gate diagnostic link, compile 1-3 SKUs free via web or our 12-tool MCP v1.4.0 (unlock 50 SKUs one-time for $39 Card / Apple Pay via Creem or optional 39 USDT BEP-20 with a printable Commercial Receipt / Technical Service Voucher, or grab the $29 31-SKU Importer Pack at /packs), and preview {built_count}+ vertical playbooks:\n"
                 f"{li_url}"
             ),
         },
@@ -887,6 +887,7 @@ def build_social_drafts(
             "mcp_non_indexer_caller_shapes": 11,
             "calc_use_28d": 11,
             "pick_open_28d": 23,
+            "creem_card_checkout": "live ($29 pack / $39 tradetwin)",
             "web3_bep20_39usdt_checkout": "live",
         },
         "tier2_verified_external_discovery_28d": {
@@ -946,7 +947,7 @@ def build_social_drafts(
             f"`demand_callers: {t1['mcp_demand_callers']}` (`{t1['mcp_calls_28d']}` non-CI MCP calls: "
             f"`{t1['mcp_indexer_calls_28d']}` indexers, `{t1['mcp_non_indexer_with_args_calls']}` `with_args` calls "
             f"across `{t1['mcp_non_indexer_caller_shapes']}` non-indexer callers; `calc_use_28d: {t1['calc_use_28d']}`, "
-            f"`pick_open_28d: {t1['pick_open_28d']}`; `39 USDT` BEP-20 `{t1['web3_bep20_39usdt_checkout']}`) · "
+            f"`pick_open_28d: {t1['pick_open_28d']}`; Creem Card/Apple Pay `{t1['creem_card_checkout']}` + optional `39 USDT` BEP-20 `{t1['web3_bep20_39usdt_checkout']}`) · "
             f"Tier-2 `{t2['sourceradar_google_organic']}` Google + `{t2['sourceradar_ai_referrals']}` ChatGPT on SourceRadar, "
             f"`{t2['agiscorecard_organic_search']}` search + `{t2['agiscorecard_ai_referrals']}` AI on AGI Scorecard "
             f"(raw edge hits excluded per Anti-Vanity Rule)"
@@ -1054,6 +1055,9 @@ def selftest() -> None:
         assert stale not in json_text.lower() and stale not in md_text.lower(), f"Stale token '{stale}' found"
     assert "?url=" in json_text and "Commercial Receipt" in json_text and "商业收据" in json_text
     assert "增值税专用发票" not in json_text and "增值税专用发票" not in md_text
+    assert "$29" in json_text and "$39" in json_text and "Creem" in json_text and "Card / Apple Pay" in json_text
+    assert "50-SKU Pass $39 Card/USDT" in csv_text and "50-SKU Pass 39 USDT Instant" not in csv_text
+    assert "$39 Card/Apple Pay" in csv_text and "39 USDT 50-SKU batch pass" not in csv_text
     tb = drafts_obj["sanitized_telemetry_baseline"]
     assert tb["as_of_date"] == "2026-12-02"
     assert tb["tier1_commercial_28d"]["mcp_calls_28d"] == 167

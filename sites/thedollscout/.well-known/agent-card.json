@@ -1,0 +1,96 @@
+{
+  "authentication": {
+    "credentials": null,
+    "schemes": [
+      "none"
+    ]
+  },
+  "capabilities": {
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown"
+  ],
+  "description": "Verified blind-box secret pull-rate mathematics, 8-point Labubu/Lafufu counterfeit authenticity signals, and a 28-series / 228-figure SMISKI and Sonny Angel collector checklist dataset (CC-BY-4.0).",
+  "disclaimers": {
+    "commercial": "Zero affiliate links on machine-readable agent surfaces.",
+    "privacy": "Zero tracking cookies on public discovery endpoints.",
+    "scope": "Independent probability math and collector checklists; not affiliated with POP MART, Dreams Inc., or blind-box brands."
+  },
+  "documentationUrl": "https://thedollscout.com/for-agents",
+  "endpoints": {
+    "fakeSignals": "https://thedollscout.com/data/labubu-fake-signals.json",
+    "feedXml": "https://thedollscout.com/feed.xml",
+    "leaderboard": "https://thedollscout.com/leaderboard/pull-odds",
+    "llmsFullTxt": "https://thedollscout.com/llms-full.txt",
+    "llmsTxt": "https://thedollscout.com/llms.txt",
+    "mcpDiscovery": "https://thedollscout.com/.well-known/mcp.json",
+    "mcpStreamableHttp": "https://thedollscout.com/mcp",
+    "pullMath": "https://thedollscout.com/data/pull-math.json",
+    "seriesMatrix": "https://thedollscout.com/collector-assets/series-matrix.json",
+    "skillMd": "https://thedollscout.com/SKILL.md"
+  },
+  "name": "The Doll Scout Blind-Box Odds & Authenticity Agent",
+  "protocolVersion": "1.0.0",
+  "provider": {
+    "organization": "AGI Scorecard",
+    "url": "https://agiscorecard.com"
+  },
+  "skills": [
+    {
+      "description": "Compute exact blind-box secret pull probabilities (1:72, 1:120, 1:144, 1:168, 1:720), expected secret counts, and 50%/90% box thresholds across single boxes and full cases.",
+      "examples": [
+        "What is the probability of pulling a 1:144 secret figure in a 12-box case?",
+        "How many blind boxes are needed for a 90% chance at a 1:72 secret?"
+      ],
+      "id": "blind-box-pull-odds-math",
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "name": "Blind-Box Pull-Odds & Threshold Calculator",
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ],
+      "tags": [
+        "blind-box",
+        "pull-odds",
+        "smiski",
+        "sonny-angel",
+        "probability"
+      ]
+    },
+    {
+      "description": "Evaluate 8 documented physical and anti-counterfeit inspection checkpoints (teeth count, UV foot stamp, official verification seal, box print, price floor) to separate authentic Labubu figures from Lafufu counterfeits.",
+      "examples": [
+        "List the 8 physical checks to verify whether a Labubu pendant is authentic or a Lafufu fake"
+      ],
+      "id": "labubu-counterfeit-signals",
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "name": "Labubu 8-Point Authenticity Verification",
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ],
+      "tags": [
+        "authenticity",
+        "counterfeit-check",
+        "labubu",
+        "collectibles"
+      ]
+    }
+  ],
+  "url": "https://thedollscout.com/mcp",
+  "version": "2.8.0"
+}

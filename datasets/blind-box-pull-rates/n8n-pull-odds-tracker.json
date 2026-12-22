@@ -1,0 +1,223 @@
+{
+  "name": "The Doll Scout — Weekly Blind-Box Pull-Odds & Series Digest",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## The Doll Scout Pull-Odds & Series Monitor\n\nPolls keyless CC-BY-4.0 JSON endpoints on `thedollscout.com`:\n- `https://thedollscout.com/data/pull-math.json`\n- `https://thedollscout.com/collector-assets/series-matrix.json`\n\n### Setup (Zero Hardcoded Secrets)\n1. Set `ALERT_WEBHOOK_URL` (or `SLACK_WEBHOOK_URL`) in n8n environment variables.\n2. Optional overrides: `BOX_COUNT` (default `12`) and `ODDS_N` (default `144`).\n3. Live Leaderboard: https://thedollscout.com/leaderboard/pull-odds",
+        "height": 260,
+        "width": 440
+      },
+      "id": "sticky-tds-01",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "trigger-weekly-01",
+      "name": "Weekly Collector Check (09:00 UTC)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://thedollscout.com/data/pull-math.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "http-odds-02",
+      "name": "Fetch Pull-Math JSON",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://thedollscout.com/collector-assets/series-matrix.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "http-series-03",
+      "name": "Fetch Series Matrix JSON",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const pullMath = $('Fetch Pull-Math JSON').first().json || {};\nconst seriesMatrix = $input.first().json || {};\nconst boxes = Math.max(1, parseInt(($env && $env.BOX_COUNT) || '12', 10) || 12);\nconst oddsN = Math.max(2, parseInt(($env && $env.ODDS_N) || '144', 10) || 144);\n\nconst probAtLeastOne = 1 - Math.pow(1 - 1 / oddsN, boxes);\nconst pct = Number((probAtLeastOne * 100).toFixed(2));\nconst th = (pullMath.thresholds && pullMath.thresholds[String(oddsN)]) || {\n  boxesFor50pct: Math.ceil(Math.log(0.5) / Math.log(1 - 1 / oddsN)),\n  boxesFor90pct: Math.ceil(Math.log(0.1) / Math.log(1 - 1 / oddsN)),\n};\n\nconst seriesCount = Array.isArray(seriesMatrix.series) ? seriesMatrix.series.length : 0;\nconst regularFigures = Number(seriesMatrix.totals?.namedRegularFigures ?? seriesMatrix.totals?.regularFigures ?? (Array.isArray(seriesMatrix.series) ? seriesMatrix.series.reduce((sum, s) => sum + Number(s?.regularStyleCount || 0), 0) : 0));\nconst ok = Number.isFinite(pct) && pct > 0 && seriesCount > 0;\n\nconst text = [\n  `The Doll Scout Blind-Box Odds Digest (1:${oddsN} across ${boxes} boxes)`,\n  `Chance of >=1 secret: ${pct}% | 50% threshold: ${th.boxesFor50pct} boxes | 90% threshold: ${th.boxesFor90pct} boxes`,\n  `Verified checklists: ${seriesCount} series (${regularFigures} named regular figures, updated ${seriesMatrix.updated || 'n/a'})`,\n  'Leaderboard: https://thedollscout.com/leaderboard/pull-odds | Fake Check: https://thedollscout.com/fake-check',\n].join('\\n');\n\nreturn [{\n  json: {\n    ok,\n    boxes,\n    oddsN,\n    atLeastOneSecretPct: pct,\n    boxesFor50pct: th.boxesFor50pct,\n    boxesFor90pct: th.boxesFor90pct,\n    seriesCount,\n    regularFigures,\n    text,\n  },\n}];"
+      },
+      "id": "code-calc-04",
+      "name": "Compute Target Pull Odds",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-ok-01",
+              "leftValue": "={{$json.ok}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "if-ok-05",
+      "name": "Valid Digest Ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1180,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.ALERT_WEBHOOK_URL || $env.SLACK_WEBHOOK_URL}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "http-notify-06",
+      "name": "Send Collector Digest Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1420,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly Collector Check (09:00 UTC)": {
+      "main": [
+        [
+          {
+            "node": "Fetch Pull-Math JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Pull-Math JSON": {
+      "main": [
+        [
+          {
+            "node": "Fetch Series Matrix JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Series Matrix JSON": {
+      "main": [
+        [
+          {
+            "node": "Compute Target Pull Odds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Target Pull Odds": {
+      "main": [
+        [
+          {
+            "node": "Valid Digest Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Digest Ready?": {
+      "main": [
+        [
+          {
+            "node": "Send Collector Digest Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "https://github.com/f-tiger/agi-site",
+    "license": "CC-BY-4.0"
+  }
+}

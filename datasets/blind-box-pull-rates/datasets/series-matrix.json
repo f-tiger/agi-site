@@ -1,0 +1,753 @@
+{
+  "schema": 1,
+  "name": "SMISKI & Sonny Angel Verified Official Series Checklist Matrix",
+  "description": "Complete source-verified checklist matrix of official SMISKI and Sonny Angel regular series names compiled from brand product galleries, paired with pure independent-draw arithmetic formula references. Contains zero fabricated pull odds, weights, prices, release dates, or Amazon ASINs.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher": "https://thedollscout.com/",
+  "documentation": "https://thedollscout.com/series#series-master-matrix",
+  "isBasedOn": "https://thedollscout.com/collector-assets/series-catalog.json",
+  "updated": "2026-12-21",
+  "limitations": [
+    "Official gallery pages list regular figure names, not universal secret pull odds, box weights, or sealed-case ratios.",
+    "Source-check dates reflect when DollScout last verified the official gallery URL, not product release dates.",
+    "Independent-draw formula examples in oddsFormulaReference model loose boxes only at user-supplied package-printed N."
+  ],
+  "totals": {
+    "seriesCount": 28,
+    "namedRegularFigures": 228,
+    "byBrand": {
+      "smiski": {
+        "seriesCount": 18,
+        "namedRegularFigures": 108,
+        "stylesPerSeries": [
+          6
+        ],
+        "latestChecked": "2026-12-21"
+      },
+      "sonny-angel": {
+        "seriesCount": 10,
+        "namedRegularFigures": 120,
+        "stylesPerSeries": [
+          12
+        ],
+        "latestChecked": "2026-12-21"
+      }
+    }
+  },
+  "oddsFormulaReference": {
+    "model": "1 - (1 - 1/N)^boxes",
+    "note": "Pure arithmetic examples for common box-printed secret denominators N. NOT official SMISKI or Sonny Angel pull rates.",
+    "rows": [
+      {
+        "oddsN": 72,
+        "oneBox": 0.013889,
+        "sixBoxes": 0.080493,
+        "twelveBoxes": 0.154507,
+        "boxes50": 50,
+        "boxes90": 165
+      },
+      {
+        "oddsN": 120,
+        "oneBox": 0.008333,
+        "sixBoxes": 0.04897,
+        "twelveBoxes": 0.095542,
+        "boxes50": 83,
+        "boxes90": 276
+      },
+      {
+        "oddsN": 144,
+        "oneBox": 0.006944,
+        "sixBoxes": 0.04095,
+        "twelveBoxes": 0.080223,
+        "boxes50": 100,
+        "boxes90": 331
+      },
+      {
+        "oddsN": 168,
+        "oneBox": 0.005952,
+        "sixBoxes": 0.035187,
+        "twelveBoxes": 0.069136,
+        "boxes50": 117,
+        "boxes90": 386
+      }
+    ]
+  },
+  "series": [
+    {
+      "id": "smiski-work",
+      "brand": "smiski",
+      "title": "SMISKI @Work",
+      "regularStyleCount": 6,
+      "names": [
+        "SMISKI Approving",
+        "SMISKI Researching",
+        "SMISKI Presenting",
+        "SMISKI Good Idea",
+        "SMISKI On the Rord",
+        "Little SMISKI Group Think"
+      ],
+      "source": "https://smiski.com/e/products/work-series/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-04",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-work",
+        "de": "https://thedollscout.com/de/series/smiski-work",
+        "zh": "https://thedollscout.com/zh/series/smiski-work"
+      }
+    },
+    {
+      "id": "smiski-bath-series",
+      "brand": "smiski",
+      "title": "SMISKI Bath Series",
+      "regularStyleCount": 6,
+      "names": [
+        "Smiski Shampooing",
+        "Smiski Not Looking",
+        "Smiski Scrubbing",
+        "Smiski With Duck",
+        "Smiski Dazed",
+        "Smiski Looking"
+      ],
+      "source": "https://smiski.com/e/products/bath-series/",
+      "checked": "2026-12-19",
+      "modified": "2026-10-11",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-bath-series",
+        "de": "https://thedollscout.com/de/series/smiski-bath-series",
+        "zh": "https://thedollscout.com/zh/series/smiski-bath-series"
+      }
+    },
+    {
+      "id": "smiski-bed-series",
+      "brand": "smiski",
+      "title": "SMISKI Bed Series",
+      "regularStyleCount": 6,
+      "names": [
+        "SMISKI before rest",
+        "SMISKI Sleepy",
+        "SMISKI co-sleeping",
+        "SMISKI reading",
+        "SMISKI at sleep",
+        "SMISKI fussing"
+      ],
+      "source": "https://smiski.com/e/products/bed-series/",
+      "checked": "2026-12-19",
+      "modified": "2026-10-14",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-bed-series",
+        "de": "https://thedollscout.com/de/series/smiski-bed-series",
+        "zh": "https://thedollscout.com/zh/series/smiski-bed-series"
+      }
+    },
+    {
+      "id": "smiski-birthday",
+      "brand": "smiski",
+      "title": "SMISKI Birthday",
+      "regularStyleCount": 6,
+      "names": [
+        "SMISKI Giving a Bouquet",
+        "SMISKI Wrapped Up",
+        "SMISKI Popping Confetti",
+        "SMISKI Birthday Message",
+        "Little SMISKI Decorating",
+        "SMISKI Tasting"
+      ],
+      "source": "https://smiski.com/e/products/birthday-series/",
+      "checked": "2026-12-20",
+      "modified": "2026-10-12",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-birthday",
+        "de": "https://thedollscout.com/de/series/smiski-birthday",
+        "zh": "https://thedollscout.com/zh/series/smiski-birthday"
+      }
+    },
+    {
+      "id": "smiski-cheer",
+      "brand": "smiski",
+      "title": "SMISKI Cheer",
+      "regularStyleCount": 6,
+      "names": [
+        "Smiski Marching",
+        "Smiski on Drums",
+        "Smiski on your side",
+        "Smiski Dancing",
+        "Little Smiski Cheerieding",
+        "Smiski Cheering"
+      ],
+      "source": "https://smiski.com/e/products/cheerseries/",
+      "checked": "2026-12-18",
+      "modified": "2026-10-20",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-cheer",
+        "de": "https://thedollscout.com/de/series/smiski-cheer",
+        "zh": "https://thedollscout.com/zh/series/smiski-cheer"
+      }
+    },
+    {
+      "id": "smiski-construction",
+      "brand": "smiski",
+      "title": "SMISKI Construction",
+      "regularStyleCount": 6,
+      "names": [
+        "SMISKI Digging a Hole",
+        "SMISKI Crushing Rock",
+        "SMISKI Tightening Bolt",
+        "SMISKI Measuring",
+        "SMISKI Directing Traffic",
+        "SMISKI Loosening Bolt"
+      ],
+      "source": "https://smiski.com/e/products/construction-series/",
+      "checked": "2026-12-20",
+      "modified": "2026-10-03",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-construction",
+        "de": "https://thedollscout.com/de/series/smiski-construction",
+        "zh": "https://thedollscout.com/zh/series/smiski-construction"
+      }
+    },
+    {
+      "id": "smiski-dressing",
+      "brand": "smiski",
+      "title": "SMISKI Dressing",
+      "regularStyleCount": 6,
+      "names": [
+        "SMISKI Underpants",
+        "SMISKI Struggling",
+        "SMISKI Loose Pants",
+        "SMISKI Putting On Socks",
+        "SMISKI Sweater",
+        "SMISKI Tight Pants"
+      ],
+      "source": "https://smiski.com/e/products/dressing-series/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-13",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-dressing",
+        "de": "https://thedollscout.com/de/series/smiski-dressing",
+        "zh": "https://thedollscout.com/zh/series/smiski-dressing"
+      }
+    },
+    {
+      "id": "smiski-exercising",
+      "brand": "smiski",
+      "title": "SMISKI Exercising",
+      "regularStyleCount": 6,
+      "names": [
+        "SMISKI Doing Crunches",
+        "SMISKI Aerobics",
+        "Little SMISKI Balance",
+        "SMISKI Dumbbell",
+        "SMISKI Hoop",
+        "SMISKI Stretch"
+      ],
+      "source": "https://smiski.com/e/products/exercising-series/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-13",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-exercising",
+        "de": "https://thedollscout.com/de/series/smiski-exercising",
+        "zh": "https://thedollscout.com/zh/series/smiski-exercising"
+      }
+    },
+    {
+      "id": "smiski-living-series",
+      "brand": "smiski",
+      "title": "SMISKI Living Series",
+      "regularStyleCount": 6,
+      "names": [
+        "Smiski Daydreaming",
+        "Smiski Playing",
+        "Smiski Hiding",
+        "Smiski Nap Time",
+        "Smiski Thinking",
+        "Smiski Lifting"
+      ],
+      "source": "https://smiski.com/e/products/living/",
+      "checked": "2026-12-19",
+      "modified": "2026-10-11",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-living-series",
+        "de": "https://thedollscout.com/de/series/smiski-living-series",
+        "zh": "https://thedollscout.com/zh/series/smiski-living-series"
+      }
+    },
+    {
+      "id": "smiski-moving",
+      "brand": "smiski",
+      "title": "SMISKI Moving",
+      "regularStyleCount": 6,
+      "names": [
+        "SMISKI Carrying Ladder",
+        "SMISKI Balancing Boxes",
+        "SMISKI Decorating",
+        "Little SMISKI Teamwork",
+        "Green Thumb SMISKI",
+        "SMISKI Falling Down"
+      ],
+      "source": "https://smiski.com/e/products/moving-series/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-16",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-moving",
+        "de": "https://thedollscout.com/de/series/smiski-moving",
+        "zh": "https://thedollscout.com/zh/series/smiski-moving"
+      }
+    },
+    {
+      "id": "smiski-museum",
+      "brand": "smiski",
+      "title": "SMISKI Museum",
+      "regularStyleCount": 6,
+      "names": [
+        "Smiski The Source",
+        "Smiski Fuzin&Raijin",
+        "Smiski Bacchus",
+        "Smiski Vela’zquez",
+        "Smiski Dali",
+        "Smiski Pearl Earring"
+      ],
+      "source": "https://smiski.com/e/products/museumseries/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-04",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-museum",
+        "de": "https://thedollscout.com/de/series/smiski-museum",
+        "zh": "https://thedollscout.com/zh/series/smiski-museum"
+      }
+    },
+    {
+      "id": "smiski-series1",
+      "brand": "smiski",
+      "title": "SMISKI Series1",
+      "regularStyleCount": 6,
+      "names": [
+        "SMISKI Hugging Knees",
+        "SMISKI Sitting",
+        "SMISKI Looking Back",
+        "SMISKI Lounging",
+        "SMISKI Hiding",
+        "SMISKI Peeking"
+      ],
+      "source": "https://smiski.com/e/products/series-1/",
+      "checked": "2026-12-20",
+      "modified": "2026-12-17",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-series1",
+        "de": "https://thedollscout.com/de/series/smiski-series1",
+        "zh": "https://thedollscout.com/zh/series/smiski-series1"
+      }
+    },
+    {
+      "id": "smiski-series2",
+      "brand": "smiski",
+      "title": "SMISKI Series2",
+      "regularStyleCount": 6,
+      "names": [
+        "SMISKI Kneeling",
+        "SMISKI Climbing",
+        "SMISKI Daydreaming",
+        "SMISKI Pushing",
+        "SMISKI Peeking",
+        "SMISKI Listening"
+      ],
+      "source": "https://smiski.com/e/products/series-2/",
+      "checked": "2026-12-20",
+      "modified": "2026-12-17",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-series2",
+        "de": "https://thedollscout.com/de/series/smiski-series2",
+        "zh": "https://thedollscout.com/zh/series/smiski-series2"
+      }
+    },
+    {
+      "id": "smiski-series3",
+      "brand": "smiski",
+      "title": "SMISKI Series3",
+      "regularStyleCount": 6,
+      "names": [
+        "Smiski Bridge",
+        "Smiski Peeking",
+        "Smiski Climbing",
+        "Smiski Little",
+        "Smiski Hiding",
+        "Smiski Handstand"
+      ],
+      "source": "https://smiski.com/e/products/series-3/",
+      "checked": "2026-12-20",
+      "modified": "2026-10-18",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-series3",
+        "de": "https://thedollscout.com/de/series/smiski-series3",
+        "zh": "https://thedollscout.com/zh/series/smiski-series3"
+      }
+    },
+    {
+      "id": "smiski-series4",
+      "brand": "smiski",
+      "title": "SMISKI Series4",
+      "regularStyleCount": 6,
+      "names": [
+        "Smiski Sneaking",
+        "Smiski Scared",
+        "Smiski Relaxing",
+        "Smiski Lazy",
+        "Smiski Stuck",
+        "Smiski Defeated"
+      ],
+      "source": "https://smiski.com/e/products/series-4/",
+      "checked": "2026-12-19",
+      "modified": "2026-10-21",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-series4",
+        "de": "https://thedollscout.com/de/series/smiski-series4",
+        "zh": "https://thedollscout.com/zh/series/smiski-series4"
+      }
+    },
+    {
+      "id": "smiski-sunday",
+      "brand": "smiski",
+      "title": "SMISKI Sunday",
+      "regularStyleCount": 6,
+      "names": [
+        "SMISKI Blowing Bubbles",
+        "SMISKI Paper Airplane",
+        "SMISKI Sunbathing",
+        "SMISKI Sing-Along",
+        "SMISKI Skateboarding",
+        "SMISKI Gardening"
+      ],
+      "source": "https://smiski.com/e/products/sunday-series/",
+      "checked": "2026-12-20",
+      "modified": "2026-10-03",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-sunday",
+        "de": "https://thedollscout.com/de/series/smiski-sunday",
+        "zh": "https://thedollscout.com/zh/series/smiski-sunday"
+      }
+    },
+    {
+      "id": "smiski-toilet-series",
+      "brand": "smiski",
+      "title": "SMISKI Toilet Series",
+      "regularStyleCount": 6,
+      "names": [
+        "Smiski Peek-A-Boo",
+        "Smiski Little (Smelly)",
+        "Smiski Squatting",
+        "Smiski Helping Out",
+        "Smiski Resting",
+        "Smiski Holding In"
+      ],
+      "source": "https://smiski.com/e/products/toilet-series/",
+      "checked": "2026-12-19",
+      "modified": "2026-10-17",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-toilet-series",
+        "de": "https://thedollscout.com/de/series/smiski-toilet-series",
+        "zh": "https://thedollscout.com/zh/series/smiski-toilet-series"
+      }
+    },
+    {
+      "id": "smiski-yoga-series",
+      "brand": "smiski",
+      "title": "SMISKI Yoga Series",
+      "regularStyleCount": 6,
+      "names": [
+        "SMISKI Lotus Pose",
+        "SMISKI Twist Pose",
+        "SMISKI Shouldstand Pose",
+        "SMISKI Triangle Pose",
+        "SMISKI Tree Pose",
+        "SMISKI Ship Pose"
+      ],
+      "source": "https://smiski.com/e/products/yoga-series/",
+      "checked": "2026-12-19",
+      "modified": "2026-10-17",
+      "urls": {
+        "en": "https://thedollscout.com/series/smiski-yoga-series",
+        "de": "https://thedollscout.com/de/series/smiski-yoga-series",
+        "zh": "https://thedollscout.com/zh/series/smiski-yoga-series"
+      }
+    },
+    {
+      "id": "sonny-angel-animal-series-1",
+      "brand": "sonny-angel",
+      "title": "Sonny Angel Animal Series 1",
+      "regularStyleCount": 12,
+      "names": [
+        "Rabbit",
+        "Elephant",
+        "Panda",
+        "Sloth",
+        "Tiger",
+        "White Bear",
+        "Cockerel",
+        "Dalmatian",
+        "Frog",
+        "Koala",
+        "Monkey",
+        "Owl"
+      ],
+      "source": "https://www.sonnyangel.com/en/products/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-18",
+      "urls": {
+        "en": "https://thedollscout.com/series/sonny-angel-animal-series-1",
+        "de": "https://thedollscout.com/de/series/sonny-angel-animal-series-1",
+        "zh": "https://thedollscout.com/zh/series/sonny-angel-animal-series-1"
+      }
+    },
+    {
+      "id": "sonny-angel-animal-series-2",
+      "brand": "sonny-angel",
+      "title": "Sonny Angel Animal Series 2",
+      "regularStyleCount": 12,
+      "names": [
+        "Mouse",
+        "Lesser Panda",
+        "Hedgehog",
+        "Fawn",
+        "Duck",
+        "Cow",
+        "Chameleon",
+        "Uribou",
+        "Skunk",
+        "Sheep",
+        "Reindeer",
+        "Pig"
+      ],
+      "source": "https://www.sonnyangel.com/en/products/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-19",
+      "urls": {
+        "en": "https://thedollscout.com/series/sonny-angel-animal-series-2",
+        "de": "https://thedollscout.com/de/series/sonny-angel-animal-series-2",
+        "zh": "https://thedollscout.com/zh/series/sonny-angel-animal-series-2"
+      }
+    },
+    {
+      "id": "sonny-angel-animal-series-3",
+      "brand": "sonny-angel",
+      "title": "Sonny Angel Animal Series 3",
+      "regularStyleCount": 12,
+      "names": [
+        "Parrot",
+        "Rhinoceros",
+        "Snake",
+        "Toy Poodle",
+        "Zebra",
+        "American Short Hair",
+        "Chihuahua",
+        "Crocodile",
+        "French Bulldog",
+        "Giraffe",
+        "Lop Ear Rabbit",
+        "Macaw"
+      ],
+      "source": "https://www.sonnyangel.com/en/products/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-19",
+      "urls": {
+        "en": "https://thedollscout.com/series/sonny-angel-animal-series-3",
+        "de": "https://thedollscout.com/de/series/sonny-angel-animal-series-3",
+        "zh": "https://thedollscout.com/zh/series/sonny-angel-animal-series-3"
+      }
+    },
+    {
+      "id": "sonny-angel-animal-series-4",
+      "brand": "sonny-angel",
+      "title": "Sonny Angel Animal Series 4",
+      "regularStyleCount": 12,
+      "names": [
+        "Hippopotamus",
+        "Horse",
+        "Lion",
+        "Peacock",
+        "Shiba Inu",
+        "Alpaca",
+        "Anteater",
+        "Buffalo",
+        "Calico Cat",
+        "Cheetah",
+        "Goat",
+        "Gorilla"
+      ],
+      "source": "https://www.sonnyangel.com/en/products/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-20",
+      "urls": {
+        "en": "https://thedollscout.com/series/sonny-angel-animal-series-4",
+        "de": "https://thedollscout.com/de/series/sonny-angel-animal-series-4",
+        "zh": "https://thedollscout.com/zh/series/sonny-angel-animal-series-4"
+      }
+    },
+    {
+      "id": "sonny-angel-flower-series",
+      "brand": "sonny-angel",
+      "title": "Sonny Angel Flower Series",
+      "regularStyleCount": 12,
+      "names": [
+        "Rose",
+        "CherryBlossom",
+        "Poppy",
+        "Sunflower",
+        "Cactus",
+        "MorningGlory",
+        "LilyBell",
+        "Hydrangea",
+        "Pansy",
+        "Carnation",
+        "Acorn",
+        "Tulip"
+      ],
+      "source": "https://www.sonnyangel.com/en/products/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-14",
+      "urls": {
+        "en": "https://thedollscout.com/series/sonny-angel-flower-series",
+        "de": "https://thedollscout.com/de/series/sonny-angel-flower-series",
+        "zh": "https://thedollscout.com/zh/series/sonny-angel-flower-series"
+      }
+    },
+    {
+      "id": "sonny-angel-fruit-series",
+      "brand": "sonny-angel",
+      "title": "Sonny Angel Fruit Series",
+      "regularStyleCount": 12,
+      "names": [
+        "Raspberry",
+        "Peach",
+        "Orange",
+        "Pear",
+        "Strawberry",
+        "Grape",
+        "Watermelon",
+        "Melon",
+        "Durian",
+        "DragonFruit",
+        "Pineapple",
+        "Apple"
+      ],
+      "source": "https://www.sonnyangel.com/en/products/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-16",
+      "urls": {
+        "en": "https://thedollscout.com/series/sonny-angel-fruit-series",
+        "de": "https://thedollscout.com/de/series/sonny-angel-fruit-series",
+        "zh": "https://thedollscout.com/zh/series/sonny-angel-fruit-series"
+      }
+    },
+    {
+      "id": "sonny-angel-marine-series",
+      "brand": "sonny-angel",
+      "title": "Sonny Angel Marine Series",
+      "regularStyleCount": 12,
+      "names": [
+        "Shark",
+        "Jellyfish",
+        "Dolphin",
+        "Seal",
+        "Seahorse",
+        "Whale",
+        "Clownfish",
+        "Shell",
+        "Penguin",
+        "Manta",
+        "Blowfish",
+        "Starfish"
+      ],
+      "source": "https://www.sonnyangel.com/en/products/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-15",
+      "urls": {
+        "en": "https://thedollscout.com/series/sonny-angel-marine-series",
+        "de": "https://thedollscout.com/de/series/sonny-angel-marine-series",
+        "zh": "https://thedollscout.com/zh/series/sonny-angel-marine-series"
+      }
+    },
+    {
+      "id": "sonny-angel-snack-series",
+      "brand": "sonny-angel",
+      "title": "Sonny Angel Snack Series",
+      "regularStyleCount": 12,
+      "names": [
+        "Hamburger",
+        "Sandwich",
+        "French Fries",
+        "Ketchup",
+        "Mustard",
+        "Milkshake",
+        "Coffee",
+        "Sugar",
+        "Donut",
+        "Hot Dog",
+        "Fried Chicken",
+        "Fried Chicken Sandwich"
+      ],
+      "source": "https://www.sonnyangel.com/en/products/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-02",
+      "urls": {
+        "en": "https://thedollscout.com/series/sonny-angel-snack-series",
+        "de": "https://thedollscout.com/de/series/sonny-angel-snack-series",
+        "zh": "https://thedollscout.com/zh/series/sonny-angel-snack-series"
+      }
+    },
+    {
+      "id": "sonny-angel-sweets-series",
+      "brand": "sonny-angel",
+      "title": "Sonny Angel Sweets Series",
+      "regularStyleCount": 12,
+      "names": [
+        "Cream Puff",
+        "Cupcake",
+        "Fruit Tart",
+        "Ice Creams",
+        "Jelly Beans",
+        "Konpeito",
+        "Pancake",
+        "Popcorn",
+        "Pudding",
+        "Candy",
+        "Cookie",
+        "Strawberry Shortcake"
+      ],
+      "source": "https://www.sonnyangel.com/en/products/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-21",
+      "urls": {
+        "en": "https://thedollscout.com/series/sonny-angel-sweets-series",
+        "de": "https://thedollscout.com/de/series/sonny-angel-sweets-series",
+        "zh": "https://thedollscout.com/zh/series/sonny-angel-sweets-series"
+      }
+    },
+    {
+      "id": "sonny-angel-vegetable-series",
+      "brand": "sonny-angel",
+      "title": "Sonny Angel Vegetable Series",
+      "regularStyleCount": 12,
+      "names": [
+        "Carrot",
+        "Tomato",
+        "Garlic",
+        "Zucchini",
+        "Onion",
+        "Radish",
+        "GreenPepper",
+        "Eggplant",
+        "BokChoy",
+        "Corn",
+        "Cauliflower",
+        "Cabbage"
+      ],
+      "source": "https://www.sonnyangel.com/en/products/",
+      "checked": "2026-12-21",
+      "modified": "2026-10-02",
+      "urls": {
+        "en": "https://thedollscout.com/series/sonny-angel-vegetable-series",
+        "de": "https://thedollscout.com/de/series/sonny-angel-vegetable-series",
+        "zh": "https://thedollscout.com/zh/series/sonny-angel-vegetable-series"
+      }
+    }
+  ]
+}

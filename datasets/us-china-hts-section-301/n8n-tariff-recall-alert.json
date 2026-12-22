@@ -1,0 +1,223 @@
+{
+  "name": "SourceRadar — Weekly US-China Tariff & CPSC Recall Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## SourceRadar US-China Tariff & CPSC Recall Monitor\n\nPolls keyless public JSON endpoints on `source.agiscorecard.com`:\n- `https://source.agiscorecard.com/import-rule-changes.json`\n- `https://source.agiscorecard.com/recalls.json`\n\n### Setup (Zero Hardcoded Secrets)\n1. Set environment variable `SLACK_WEBHOOK_URL` (or `ALERT_WEBHOOK_URL`) in n8n.\n2. Optionally set `LOOKBACK_DAYS` (default `7`) and `MIN_RECALL_COUNT` (default `1`).\n3. Activate the workflow. Live leaderboard: https://source.agiscorecard.com/tariff-shock-index",
+        "height": 260,
+        "width": 440
+      },
+      "id": "sticky-setup-01",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 6,
+              "triggerAtMinute": 15
+            }
+          ]
+        }
+      },
+      "id": "trigger-daily-01",
+      "name": "Daily Tariff Check (06:15 UTC)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://source.agiscorecard.com/import-rule-changes.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "http-fr-02",
+      "name": "Fetch Federal Register Changes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://source.agiscorecard.com/recalls.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "http-recalls-03",
+      "name": "Fetch CPSC Category Recalls",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const frData = $('Fetch Federal Register Changes').first().json || {};\nconst recallData = $input.first().json || {};\nconst lookbackDays = Math.max(1, parseInt(($env && $env.LOOKBACK_DAYS) || '7', 10) || 7);\nconst minRecallCount = Math.max(1, parseInt(($env && $env.MIN_RECALL_COUNT) || '1', 10) || 1);\n\nconst generatedDay = String(frData.generated || recallData.generated || '2026-12-22').slice(0, 10);\nconst refMs = Date.parse(generatedDay + 'T00:00:00Z');\nconst cutoffMs = refMs - lookbackDays * 86400000;\n\nconst recentFilings = (Array.isArray(frData.changes) ? frData.changes : []).filter((c) => {\n  if (!c || typeof c !== 'object') return false;\n  const ts = Date.parse(String(c.date || '') + 'T00:00:00Z');\n  return Number.isFinite(ts) && ts >= cutoffMs;\n});\n\nconst flaggedCategories = Object.entries(recallData.picks || {})\n  .map(([slug, info]) => ({ slug, count: Number(info?.n || 0), latest: info?.latest || null }))\n  .filter((row) => row.count >= minRecallCount)\n  .sort((a, b) => b.count - a.count || a.slug.localeCompare(b.slug))\n  .slice(0, 10);\n\nconst shouldAlert = recentFilings.length > 0 || flaggedCategories.length > 0;\nconst lines = [\n  `SourceRadar US-China Tariff & Recall Digest (${generatedDay})`,\n  `Recent Federal Register filings (${lookbackDays}d): ${recentFilings.length}`,\n  ...recentFilings.slice(0, 5).map((f) => `- [${f.date}] ${f.document_number}: ${f.title} (${f.url})`),\n  `Top CPSC recall-flagged categories (365d): ${flaggedCategories.length}`,\n  ...flaggedCategories.slice(0, 5).map((c) => `- ${c.slug}: ${c.count} recalls (latest ${c.latest || 'n/a'})`),\n  'Full Leaderboard: https://source.agiscorecard.com/tariff-shock-index',\n  'Landed Cost Calculator: https://source.agiscorecard.com/landed-cost | 31-SKU Pack: https://source.agiscorecard.com/packs',\n];\n\nreturn [{\n  json: {\n    shouldAlert,\n    generatedDay,\n    recentFilingCount: recentFilings.length,\n    flaggedCategoryCount: flaggedCategories.length,\n    recentFilings: recentFilings.slice(0, 5),\n    flaggedCategories,\n    text: lines.join('\\n'),\n  },\n}];"
+      },
+      "id": "code-join-04",
+      "name": "Build Tariff & Recall Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-alert-01",
+              "leftValue": "={{$json.shouldAlert}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "if-alert-05",
+      "name": "Has New Filing or Recall?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1180,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.SLACK_WEBHOOK_URL || $env.ALERT_WEBHOOK_URL}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "http-notify-06",
+      "name": "Send Webhook Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1420,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Tariff Check (06:15 UTC)": {
+      "main": [
+        [
+          {
+            "node": "Fetch Federal Register Changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Federal Register Changes": {
+      "main": [
+        [
+          {
+            "node": "Fetch CPSC Category Recalls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch CPSC Category Recalls": {
+      "main": [
+        [
+          {
+            "node": "Build Tariff & Recall Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Tariff & Recall Alert": {
+      "main": [
+        [
+          {
+            "node": "Has New Filing or Recall?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has New Filing or Recall?": {
+      "main": [
+        [
+          {
+            "node": "Send Webhook Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "https://github.com/f-tiger/agi-site",
+    "license": "CC-BY-4.0"
+  }
+}

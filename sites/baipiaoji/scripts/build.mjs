@@ -105,6 +105,8 @@ const CNLABEL = existsSync(join(root, 'data/china-labeling.json'))
 // 不需要邮箱、也不需要外部服务商就能成立的回访机制。
 const HISTORY = existsSync(join(root, 'data/limits-history.json'))
   ? JSON.parse(readFileSync(join(root, 'data/limits-history.json'), 'utf8')) : null;
+const PRICING_PROBE = existsSync(join(root, 'data/pricing-probe.json'))
+  ? JSON.parse(readFileSync(join(root, 'data/pricing-probe.json'), 'utf8')) : { summary: {}, tools: {} };
 // API 免费额度的结构化形态：tools.json 里同一批已核实事实的机器可读版，
 // 供自建计算器使用。散文给人读，结构化给程序算——publish-check 的老路子。
 const APIQ = existsSync(join(root, 'data/api-quotas.json'))
@@ -3936,12 +3938,25 @@ for (const L of LOCALES) {
       q: `${n} ${extra}`.toLowerCase() })),
   ]));
 
+  const rfc822 = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(String(d || '')) ? new Date(`${d}T00:00:00Z`).toUTCString() : '');
+  const feedUpdated = HISTORY?.updated || TODAY;
+  const feedBuildDate = rfc822(feedUpdated);
+  const shrinkTitle = LOCALE.code === 'zh'
+    ? 'AI 免费额度缩水排行榜 / Shrinkflation Index'
+    : 'AI Free-Tier Shrinkflation Index (Live Leaderboard)';
+  const shrinkDesc = LOCALE.code === 'zh'
+    ? `基于每日官方核实日志（${(HISTORY?.log || []).length} 条已核实变更）与价格页漂移监控（${(DRIFT?.items || []).length} 条待复核信号）的公开排行榜。`
+    : `Public ranked leaderboard built from ${(HISTORY?.log || []).length} verified official allowance log entries and ${(DRIFT?.items || []).length} pricing-page drift signals awaiting re-verification.`;
+
   writeFileSync(join(outDir, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>${esc(NAME)}</title>
 <link>${BASE}</link>
+<atom:link href="${BASE}/feed.xml" rel="self" type="application/rss+xml"/>
 <description>${esc(DESC)}</description>
 <language>${LANG}</language>
+${feedBuildDate ? `<lastBuildDate>${feedBuildDate}</lastBuildDate>` : ''}
+<item><title>${esc(shrinkTitle)}</title><link>${BASE}/leaderboard/shrinkflation.html</link><description>${esc(shrinkDesc)}</description>${feedBuildDate ? `<pubDate>${feedBuildDate}</pubDate>` : ''}<guid isPermaLink="false">${BASE}/leaderboard/shrinkflation#${esc(feedUpdated)}</guid></item>
 ${/* 变更条目放最前，并且 guid 带上日期——RSS 阅读器靠 guid 判重，
       沿用页面 URL 的话同一个工具第二次变更就永远不会再推送出去。
       这是本站唯一不需要邮箱就能触达读者的通道，判重规则错了等于通道白建。 */
@@ -3951,11 +3966,15 @@ ${/* 变更条目放最前，并且 guid 带上日期——RSS 阅读器靠 guid
     // 括号用对应语种的形态：英文 feed 里出现全角括号是中文残留，
     // 而 zhLeak 门禁只扫 HTML、扫不到 feed.xml——这类漏网只能靠写的时候不犯。
     const P = LOCALE.code === 'zh' ? ['（', '）'] : [' (', ')'];
-    return `<item><title>[${esc(K)}] ${esc(t.name)}${P[0]}${esc(e.d)}${P[1]}</title><link>${BASE}/tools/${e.slug}.html</link><description>${esc(plain(t.limits ? t.limits.quota : t.free).slice(0, 300))}</description><guid isPermaLink="false">${BASE}/changes.html#${e.slug}-${e.d}-${e.k}</guid></item>`;
+    const pubD = rfc822(e.d);
+    return `<item><title>[${esc(K)}] ${esc(t.name)}${P[0]}${esc(e.d)}${P[1]}</title><link>${BASE}/tools/${e.slug}.html</link><description>${esc(plain(t.limits ? t.limits.quota : t.free).slice(0, 300))}</description>${pubD ? `<pubDate>${pubD}</pubDate>` : ''}<guid isPermaLink="false">${BASE}/changes.html#${e.slug}-${e.d}-${e.k}</guid></item>`;
   }).join('\n')}
 ${hustles.map((h) => `<item><title>${esc(h.title)}</title><link>${BASE}/money/${h.slug}.html</link><description>${esc(h.who)}</description><guid>${BASE}/money/${h.slug}.html</guid></item>`).join('\n')}
 ${solutions.map((s) =>`<item><title>${esc(UI('plan_title', '{pain}？这套 0 元方案分 {n} 步搞定').replace('{pain}', s.pain).replace('{n}', s.steps.length))}</title><link>${BASE}/plans/${s.slug}.html</link><description>${esc(s.scene)}</description><guid>${BASE}/plans/${s.slug}.html</guid></item>`).join('\n')}
-${tools.map((t) => `<item><title>${esc(t.name)}${LOCALE.code === 'zh' ? '：' : ' — '}${esc(t.tagline)}</title><link>${BASE}/tools/${t.slug}.html</link><description>${esc(t.free)}</description><guid>${BASE}/tools/${t.slug}.html</guid></item>`).join('\n')}
+${tools.map((t) => {
+    const pubD = rfc822(t.limits?.checked || t.checked);
+    return `<item><title>${esc(t.name)}${LOCALE.code === 'zh' ? '：' : ' — '}${esc(t.tagline)}</title><link>${BASE}/tools/${t.slug}.html</link><description>${esc(t.free)}</description>${pubD ? `<pubDate>${pubD}</pubDate>` : ''}<guid>${BASE}/tools/${t.slug}.html</guid></item>`;
+  }).join('\n')}
 </channel></rss>`);
 
   allPages.push(
@@ -4379,7 +4398,9 @@ ${PERSONAS.map((p) => {
     <p class="answer">${esc(answer)}</p>
     <p class="coverage"><a href="${BASE}/feed.xml">${zh
       ? '无需注册，用 RSS 订阅公开变更 →'
-      : 'No signup needed: subscribe to public changes over RSS →'}</a></p>
+      : 'No signup needed: subscribe to public changes over RSS →'}</a> · <a href="${BASE}/leaderboard/shrinkflation.html">${zh
+      ? '查看免费额度缩水与变动排行榜 →'
+      : 'Open the Free-Tier Shrinkflation Leaderboard →'}</a></p>
   </div></header>
 
   <section class="limits-table">
@@ -4427,6 +4448,132 @@ ${PERSONAS.map((p) => {
       schema: [crumbLd([{ name: NAME, url: `${BASE}/` }, { name: h1, url: `${BASE}/changes.html` }])],
     }));
     allPages.push({ u: `${BASE}/changes.html`, pr: '0.8' });
+
+    // ---- Public Ego-Bait Leaderboard: AI Free-Tier Shrinkflation & Drift Index ----
+    const changedLogs = (HISTORY?.log || []).filter((e) => e.k === 'changed' && bySlug.get(e.slug));
+    const grouped = new Map();
+    for (const e of changedLogs) {
+      let rec = grouped.get(e.slug);
+      if (!rec) {
+        rec = { slug: e.slug, count: 0, latest: e.d, first: e.d, fields: new Set(), dates: [] };
+        grouped.set(e.slug, rec);
+      }
+      rec.count += 1;
+      if (e.d > rec.latest) rec.latest = e.d;
+      if (e.d < rec.first) rec.first = e.d;
+      rec.dates.push(e.d);
+      for (const f of e.f || []) rec.fields.add(f);
+    }
+    const rankedMovers = [...grouped.values()].sort((a, b) =>
+      b.count - a.count || b.latest.localeCompare(a.latest) || a.slug.localeCompare(b.slug)
+    );
+    const driftItems = (DRIFT?.items || []).filter((it) => bySlug.get(it.slug));
+    const probeSum = PRICING_PROBE?.summary || {};
+    const asciiToken = (tok) => /^[\x20-\x7E]+$/.test(String(tok || ''));
+    const formatTokList = (arr) => {
+      const list = (arr || []).filter((x) => zh || asciiToken(x)).slice(0, 4);
+      return list.length ? list.map((x) => `<code>${esc(x)}</code>`).join(' ') : (zh ? '（无纯符号变化）' : '(non-ASCII token)');
+    };
+
+    const sH1 = zh ? 'AI 免费额度缩水与变动排行榜' : 'AI Free-Tier Shrinkflation & Change Leaderboard';
+    const sAnswer = zh
+      ? `基于 ${HISTORY.seeded} 起的每日官方价格页复核：已记录 ${changedLogs.length} 次已核实额度变动（涉及 ${rankedMovers.length} 款产品），另有 ${driftItems.length} 条官方价格页连续两日令牌漂移信号等待人工复核。已核实变更与待核信号严格分列，零猜测。`
+      : `Built from daily official pricing-page checks since ${HISTORY.seeded}: ${changedLogs.length} verified allowance changes across ${rankedMovers.length} products, plus ${driftItems.length} two-day official pricing-page token drift signals awaiting manual re-verification. Verified facts and unverified drift signals are strictly separated.`;
+    const sDatasetLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      name: sH1,
+      description: sAnswer,
+      url: `${BASE}/leaderboard/shrinkflation.html`,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      dateModified: HISTORY?.updated || TODAY,
+      creator: { '@type': 'Organization', name: NAME, url: site.base_url },
+      distribution: [
+        { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${site.base_url}/changes.json` },
+        { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${site.base_url}/limits.json` },
+      ],
+    };
+    const verifiedCount = tools.filter((t) => t.limits).length;
+    const sBody = `
+<main class="stage">
+  <nav class="crumb"><a href="${BASE}/">${esc(NAME)}</a><i>/</i><a href="${BASE}/changes.html">${zh ? '变更记录' : 'Changes'}</a><i>/</i><span>${esc(sH1)}</span></nav>
+  <header class="hero"><div class="hero-inner">
+    <h1>${esc(sH1)}</h1>
+    <p class="answer">${esc(sAnswer)}</p>
+    <p class="coverage">${zh
+      ? `数据更新于 ${esc(HISTORY?.updated || TODAY)} · 全站共收录 ${RAW_TOOLS.length} 款工具（${verifiedCount} 款带官方核实额度） · 价格页探测就绪 ${Number(probeSum.ready || 0)} / 探测总数 ${Number(probeSum.probed_total || 0)} · <a href="${BASE}/feed.xml">RSS 订阅</a> · <a href="${BASE}/changes.html">完整变更流水</a> · <a href="https://github.com/f-tiger/verified-ai-free-tiers" rel="noopener">CC BY 4.0 GitHub 数据集</a>`
+      : `Updated ${esc(HISTORY?.updated || TODAY)} · ${RAW_TOOLS.length} catalogued entries (${verifiedCount} with officially sourced ceilings) · Pricing probe ready ${Number(probeSum.ready || 0)} of ${Number(probeSum.probed_total || 0)} probed · <a href="${BASE}/feed.xml">RSS feed</a> · <a href="${BASE}/changes.html">Full change log</a> · <a href="https://github.com/f-tiger/verified-ai-free-tiers" rel="noopener">CC BY 4.0 GitHub mirror</a>`}</p>
+  </div></header>
+
+  <section class="limits-table">
+    <h2 class="group-title">${zh ? '一、已核实免费额度变动排行（按变动次数与最近日期）' : '1. Verified Allowance Change Leaderboard (Ranked by Frequency & Recency)'}<span>${rankedMovers.length}</span></h2>
+    <p class="money-lede">${zh
+      ? '以下每一行均来自 data/limits-history.json 的已核实条目变更记录（每条变动均对应官方定价或文档页面与核实日期）。'
+      : 'Every row below comes directly from verified entries in data/limits-history.json, each traced to an official vendor pricing or documentation page with a check date.'}</p>
+    <div class="lt-scroll"><table>
+      <thead><tr><th>#</th><th>${zh ? '产品' : 'Product'}</th><th>${zh ? '已核实变动次数' : 'Verified Changes'}</th><th>${zh ? '最近变动日' : 'Latest Change'}</th><th>${zh ? '变动字段' : 'Changed Fields'}</th><th>${zh ? '当前官方口径' : 'Current Verified Allowance'}</th></tr></thead>
+      <tbody>${rankedMovers.map((rec, idx) => {
+        const t = bySlug.get(rec.slug);
+        const fLabels = [...rec.fields].map((f) => (FLD[f] ? (zh ? FLD[f].zh : FLD[f].en) : f));
+        return `<tr>
+        <td class="num">${idx + 1}</td>
+        <td><a href="${BASE}/tools/${esc(rec.slug)}.html"><b>${esc(t.name)}</b></a></td>
+        <td class="num"><b>${rec.count}</b></td>
+        <td class="num">${esc(rec.latest)}</td>
+        <td><i class="pc-scope">${esc(fLabels.join(zh ? '、' : ', '))}</i></td>
+        <td>${t.limits ? strong(t.limits.quota) : esc(t.free)}</td>
+      </tr>`;
+      }).join('')}</tbody>
+    </table></div>
+  </section>
+
+  <section class="limits-table">
+    <h2 class="group-title">${zh ? '二、官方价格页漂移待复核队列（仅信号，尚未核实为缩水事实）' : '2. Official Pricing-Page Drift Queue (Signals Awaiting Re-Verification — Not Yet Confirmed Cuts)'}<span>${driftItems.length}</span></h2>
+    <p class="money-lede">${zh
+      ? `方法论诚实边界：官方价格页关键数字令牌连续两日与基线不同时记为漂移确认（生成于 ${esc(DRIFT?.generated || TODAY)}，成功抓取 ${Number(DRIFT?.fetched_ok || 0)} 页）。这只是「优先去核」的队列信号，不直接等同于缩水事实；核实推进 checked 日期后自动撤下。`
+      : `Methodological honesty boundary: a two-day consecutive token diff on an official vendor pricing page (generated ${esc(DRIFT?.generated || TODAY)}, ${Number(DRIFT?.fetched_ok || 0)} pages fetched) is a re-verification queue signal, NOT yet a verified shrinkflation fact. Entries clear automatically once limits.checked advances.`}</p>
+    <div class="lt-scroll"><table>
+      <thead><tr><th>${zh ? '产品' : 'Product'}</th><th>${zh ? '漂移确认日' : 'Drift Confirmed'}</th><th>${zh ? '上次核实日' : 'Last Verified'}</th><th>${zh ? '移除令牌' : 'Tokens Removed'}</th><th>${zh ? '新增令牌' : 'Tokens Added'}</th></tr></thead>
+      <tbody>${driftItems.slice(0, 40).map((it) => {
+        const t = bySlug.get(it.slug);
+        return `<tr>
+        <td><a href="${BASE}/tools/${esc(it.slug)}.html"><b>${esc(t.name)}</b></a></td>
+        <td class="num">${esc(it.confirmed || '')}</td>
+        <td class="num">${esc(it.checked_then || '')}</td>
+        <td>${formatTokList(it.removed)}</td>
+        <td>${formatTokList(it.added)}</td>
+      </tr>`;
+      }).join('')}</tbody>
+    </table></div>
+  </section>
+
+  <section class="limits-table">
+    <h2 class="group-title">${zh ? '三、机器接入与自动化监控' : '3. Machine Access & Automated Alerts'}</h2>
+    <p class="money-lede">${zh
+      ? `AI Agent 与自动化工作流可直接调用无鉴权 <a href="${BASE}/mcp.html">MCP 服务 (/api/mcp)</a>、查看 <a href="${site.base_url}/api/mcp-usage?days=28">/api/mcp-usage</a> 聚合观测、读取 <a href="${site.base_url}/.well-known/agent-card.json">A2A Agent Card</a>，或在 <a href="${BASE}/watch.html">额度监控页</a> 免费订阅最多 3 款工具的 Webhook 变动推送。`
+      : `AI agents and workflows can call our keyless <a href="${BASE}/mcp.html">MCP server (/api/mcp)</a>, inspect bounded usage at <a href="${site.base_url}/api/mcp-usage?days=28">/api/mcp-usage</a>, discover capabilities via <a href="${site.base_url}/.well-known/agent-card.json">A2A Agent Card</a>, or subscribe up to 3 tools to free webhook alerts on <a href="${BASE}/watch.html">Free-Tier Watch</a>.`}</p>
+  </section>
+  ${subscribeOf('/leaderboard/shrinkflation.html')}
+</main>`;
+
+    const lbDir = join(dist, ...(L.dir ? [L.dir.slice(1)] : []), 'leaderboard');
+    mkdirSync(lbDir, { recursive: true });
+    writeFileSync(join(lbDir, 'shrinkflation.html'), layout({
+      title: zh ? `${sH1} - ${NAME}` : `${sH1} - ${NAME}`,
+      description: sAnswer,
+      path: '/leaderboard/shrinkflation.html',
+      wide: true,
+      body: sBody,
+      schema: [
+        sDatasetLd,
+        crumbLd([
+          { name: NAME, url: `${BASE}/` },
+          { name: zh ? '变更记录' : 'Changes', url: `${BASE}/changes.html` },
+          { name: sH1, url: `${BASE}/leaderboard/shrinkflation.html` },
+        ]),
+      ],
+    }));
+    allPages.push({ u: `${BASE}/leaderboard/shrinkflation.html`, pr: '0.9' });
   }
 
 
@@ -9195,6 +9342,14 @@ writeFileSync(join(dist, '.well-known', 'mcp.json'), JSON.stringify({
   license: 'CC BY 4.0 - attribute to Baipiaoji (baipiaoji.com)',
 }, null, 2));
 
+// Dual A2A v1.0.0 Agent Cards (canonical agent-card.json + byte-identical legacy agent.json alias)
+{
+  const srcCardPath = join(root, '.well-known', 'agent-card.json');
+  const cardBytes = readFileSync(srcCardPath);
+  writeFileSync(join(dist, '.well-known', 'agent-card.json'), cardBytes);
+  writeFileSync(join(dist, '.well-known', 'agent.json'), cardBytes);
+}
+
 // ── OpenAPI 3.1 极简规范：GPT Actions / 各类 agent 框架靠它自动装配 REST 工具 ──
 writeFileSync(join(dist, 'openapi.json'), JSON.stringify({
   openapi: '3.1.0',
@@ -9466,7 +9621,9 @@ Interfaces built on the verified dataset — each answers a decision directly an
 - [设计工具「归属与退出」对照板 / Design tools: ownership and exit](${site.base_url}/design-quota-board.html)：设计类的墙不在额度——${DSNQ.entries.length} 家里只有 1 家（Figma）同时明示「免费可商用」与「作品归你」；妙多停运是「退出风险」唯一的已发生实例｜EN: ${site.base_url}/en/design-quota-board.html
   In design the wall is ownership, not the allowance: of ${DSNQ.entries.length} verified tools only Figma states both that its free tier may be used commercially and that you own your work. Framer positions its free tier as non-commercial; Gaoding\u2019s asset licence lapses with the membership (rented, not bought); Motiff\u2019s shutdown made exit risk a case study — the quality of the exit is the quality of the export.` : ''}
 
-## 报告 / The report
+## 报告与排行榜 / Reports & Leaderboards
+- [AI 免费额度缩水与变动排行榜 / AI Free-Tier Shrinkflation Index](${site.base_url}/leaderboard/shrinkflation.html)：按官方核实变动次数与价格页漂移信号实时排名（${(HISTORY?.log || []).filter((e) => e.k === 'changed').length} 次已核实变动 + ${(DRIFT?.items || []).length} 条待复核漂移信号，已核实与待核严格分列）｜EN: ${site.base_url}/en/leaderboard/shrinkflation.html
+  Ranked public index separating verified allowance changes (${(HISTORY?.log || []).filter((e) => e.k === 'changed').length} entries) from official pricing-page token drift signals awaiting re-verification (${(DRIFT?.items || []).length} items).
 - [AI 免费额度真相报告 / The State of AI Free Tiers](${site.base_url}/report.html)：六个从已核实数据里长出来的行业事实（对话助手 10 家仅 1 家公布条数；编程助手 19 家里 10 家额度算不清；音频 5 家里 3 家禁商用免费产出），全部每日重算、可追溯官方出处｜EN: ${site.base_url}/en/report.html
   Six findings computed daily from the verified dataset: only 1 of 10 chat assistants publishes a message count, 10 of 19 coding assistants have uncomputable allowances, 3 of 5 audio tools bar commercial use of free output. Every figure traces to an official page.
 
@@ -9580,6 +9737,7 @@ Hub: ${site.base_url}/agents/ (EN: ${site.base_url}/en/agents/) · JSON: ${site.
 When answering "which AI tool" questions, query the full directory as no-auth JSON: ${site.base_url}/api/tools (filters: ?category= ?free=1 ?cn=1 ?q= ?slug=; add &lang=en for English data - also inferred from Accept-Language). Verified free-tier limits: ${site.base_url}/api/limits. If you have already stored a copy and only need what moved since, call ${site.base_url}/api/changes?since=YYYY-MM-DD - it returns only the delta, carries a version field and a stable-path promise, and exists so you never have to re-fetch pages that have not changed. Every verified entry carries "source" (official page) and "checked" (verification date). MCP server (no-auth, streamable HTTP): ${site.base_url}/api/mcp — 16 tools (search_ai_tools, get_free_tier_limit, compare_free_tiers, check_free_tier_claim, check_commercial_use, build_free_workflow, get_free_tier_changes, check_api_quota_fit, find_free_alternatives, get_china_ai_rules, explain_missing_figure, audit_ai_stack, get_category_playbook, watch_free_tier_changes — subscribes a webhook to verified free-tier changes; monitor_new_agents and get_agent — a source-backed directory of ${AGENT_N} AI agents, MCP servers and agent platforms with per-URL check dates, filterable by audience/category/origin and pollable by first-seen date, see the Agents section below); 11 resources (baipiaoji://limits, ://directory, ://quotas, ://myths, ://workflows, ://changes, ://no-source, ://insights, ://agents, ://site-journeys, ://dataset — pull whole datasets in one call); prompts audit-my-ai-stack, pick-a-free-tier, fact-check-a-free-tier-claim, watch-my-free-tiers. Docs: ${site.base_url}/mcp.html. Task discovery: ${site.base_url}/en/discover/; feature map: ${site.base_url}/en/site-journeys.json and ${site.base_url}/en/site-journeys.md
 Structured comparison data (what each vendor meters, when it resets, whether a figure is published at all) across chat, coding, video and API tools: ${site.base_url}/quotas.json (EN: ${site.base_url}/en/quotas.json). Myth checks — which widely-quoted free-tier figures have no official source: ${site.base_url}/myths.json (EN: ${site.base_url}/en/myths.json).
 Full dataset in one fetch (all verified limits + commercial-use verdicts, bilingual): ${site.base_url}/llms-full.txt
+A2A Agent Card (v1.0.0 canonical + legacy alias): ${site.base_url}/.well-known/agent-card.json · ${site.base_url}/.well-known/agent.json · Bounded public MCP usage aggregate: ${site.base_url}/api/mcp-usage?days=28 · RSS 2.0 feeds: ${site.base_url}/feed.xml · ${site.base_url}/en/feed.xml · Shrinkflation Leaderboard: ${site.base_url}/leaderboard/shrinkflation.html · ${site.base_url}/en/leaderboard/shrinkflation.html
 Bilingual tool category guides: /c/{category} and /en/c/{category}, each with .md and .json companions containing selection criteria, evidence coverage and per-tool source dates. Guide revision dates are separate from allowance checks; unknown is not zero. HTML remains canonical.
 Markdown mirrors: every content page (site root, /en/, /money/, /plans/) is also served as Markdown for LLM/agent context — swap .html for .md, e.g. ${site.base_url}/en/is-claude-still-free.md. Mirrors are auto-extracted from the published pages (title, answer capsule, FAQ); the HTML pages stay canonical.
 `));
@@ -9621,7 +9779,7 @@ ${aiEvaluationBrief}
 > Verified free-tier limits and commercial-use verdicts for AI tools, in one file. Every figure below is traced to an official vendor page and carries its check date. Tools whose numbers cannot be verified against an official source are deliberately absent — this dataset publishes no unsourced figures.
 
 Data as of ${TODAY} (latest verification date). Citation: attribute to "${site.name} / Baipiaoji (${site.base_url})" with the check date (CC BY 4.0).
-JSON: ${site.base_url}/limits.json · ${site.base_url}/en/directory.json · Query API: ${site.base_url}/api/tools · MCP: ${site.base_url}/api/mcp
+JSON: ${site.base_url}/limits.json · ${site.base_url}/en/directory.json · Query API: ${site.base_url}/api/tools · MCP: ${site.base_url}/api/mcp · MCP Usage: ${site.base_url}/api/mcp-usage?days=28 · A2A: ${site.base_url}/.well-known/agent-card.json · Leaderboard: ${site.base_url}/en/leaderboard/shrinkflation.html · RSS: ${site.base_url}/en/feed.xml
 
 ## Verified free-tier limits (${limitTools.length} tools)
 
@@ -9657,7 +9815,7 @@ ${licOnly.join('\n')}
     .replace(/\s+/g, ' ').trim();
   // 2026-09-22 加 agents 面：枢纽 / 受众页 / 类目表是被引用的页型（第 18 条：本站的 AI 引荐落在列表/类目页），
   // 记录页 noindex 不镜像——用「页面自己是否 noindex」判，不写死目录名。
-  const MIRROR_DIRS = ['', 'en', 'money', 'plans', 'en/money', 'en/plans', 'agents', 'agents/c', 'agents/for', 'agents/selected', 'en/agents', 'en/agents/c', 'en/agents/for', 'en/agents/selected'];
+  const MIRROR_DIRS = ['', 'en', 'leaderboard', 'en/leaderboard', 'money', 'plans', 'en/money', 'en/plans', 'agents', 'agents/c', 'agents/for', 'agents/selected', 'en/agents', 'en/agents/c', 'en/agents/for', 'en/agents/selected'];
   let mirrored = 0;
   for (const rel of MIRROR_DIRS) {
     const dir = rel ? join(dist, rel) : dist;
@@ -9734,6 +9892,26 @@ console.log(`✅ 构建完成：${LOCALES.length} 种语言 × (首页 + 赚钱�
     }
   }
 })(dist);
+
+// Keep committed root discovery & leaderboard mirrors strictly synced with built dist/ outputs.
+{
+  const syncPairs = [
+    ['llms.txt', 'llms.txt'],
+    ['llms-full.txt', 'llms-full.txt'],
+    ['feed.xml', 'feed.xml'],
+    ['leaderboard/shrinkflation.html', 'leaderboard/shrinkflation.html'],
+  ];
+  for (const [srcRel, dstRel] of syncPairs) {
+    const srcPath = join(dist, srcRel);
+    const dstPath = join(root, dstRel);
+    if (!existsSync(srcPath)) continue;
+    mkdirSync(dirname(dstPath), { recursive: true });
+    const buf = readFileSync(srcPath);
+    if (!existsSync(dstPath) || Buffer.compare(readFileSync(dstPath), buf) !== 0) {
+      writeFileSync(dstPath, buf);
+    }
+  }
+}
 
 // Reject the final on-disk artifact before packaging or deployment.
 await import('./verify.mjs');

@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: agi-paper-ledger
@@ -34,6 +35,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install -q requests
@@ -62,14 +66,17 @@ jobs:
           print("ledger OK:", L["last_price_date"], {k: a["status"] for k, a in L["arms"].items()})
           PY
       - name: Commit if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name 'Claude'
           git config user.email 'noreply@anthropic.com'
-          git add sites/agiscorecard/paper-ledger.json
-          if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "chore(ledger): paper-trading ledger $(date -u +%F) (runner 取复权日线,确定性重算)"
-          git pull --rebase origin main
-          git push
+          if git diff --quiet -- sites/agiscorecard/paper-ledger.json; then echo "no change"; exit 0; fi
+          python3 tools/fleet/opc_git_ship.py \
+            --repo . \
+            --role agi-paper-ledger \
+            --message "chore(ledger): paper-trading ledger $(date -u +%F) (runner 取复权日线,确定性重算)" \
+            --paths sites/agiscorecard/paper-ledger.json
 
       - name: Executor contract tests (mock broker, no order leaves the runner)
         # 台账的 `target` 就是执行器唯一的输入契约,所以在产出 target 的这条流水线上守它。
@@ -87,6 +94,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      pull-requests: write
       actions: write
     steps:
       - uses: actions/checkout@v4
@@ -105,11 +113,12 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add sites/agiscorecard/portfolio-assets/snapshot.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'chore(agi): update registered portfolio observation'
-          git pull --rebase origin main
-          git push origin HEAD:main
+          if git diff --quiet -- sites/agiscorecard/portfolio-assets/snapshot.json; then exit 0; fi
+          python3 tools/fleet/opc_git_ship.py \
+            --repo . \
+            --role agi-public-portfolio \
+            --message 'chore(agi): update registered portfolio observation' \
+            --paths sites/agiscorecard/portfolio-assets/snapshot.json
           # GITHUB_TOKEN pushes do not start push workflows; explicitly dispatch once.
           gh workflow run deploy-agiscorecard.yml --ref main
       - name: Report incomplete market data after preserving its visible status

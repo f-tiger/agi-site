@@ -19,6 +19,26 @@
   Access-Control-Allow-Origin: *
   Content-Type: application/json; charset=utf-8
 
+/.well-known/agent-card.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/.well-known/agent.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/SKILL.md
+  Access-Control-Allow-Origin: *
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/feed.xml
+  Access-Control-Allow-Origin: *
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
 # Static assets: Pages defaults unmatched files to max-age=0, so every
 # navigation revalidated 5-6 subresources. No fingerprinting on this site, so
 # keep the TTL short and let stale-while-revalidate hide the round trip.

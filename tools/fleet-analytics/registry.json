@@ -149,7 +149,7 @@
       "siteready.agiscorecard.com"
     ],
     "id": "G-PJXS6PG6EG",
-    "root": "../siteready-ai/apps/web",
+    "root": "../siteready-cloud-private/apps/web",
     "external": true,
     "runtime": "opennext-cloudflare-ssr",
     "publicRoutes": [
@@ -171,6 +171,8 @@
       "/eu-battery/tools/gs1-battery-qr-checker",
       "/report",
       "/unlock",
+      "/woocommerce-ai-shopping-rescue",
+      "/vs/profound",
       "/check/[domain]",
       "/scorecard/eu-audit/[domain]",
       "/eu-battery/guides/[locale]/[slug]"

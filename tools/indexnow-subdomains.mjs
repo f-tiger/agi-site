@@ -1,13 +1,11 @@
 #!/usr/bin/env node
-// 新子域 sitemap → IndexNow(play. / source.)。与 sites/agiscorecard/tools/indexnow.mjs
-// 同协议;每个 host 必须自己服务密钥文件(两站 site/ 目录已放同名 key.txt)。
-// 只在 runner 上跑(会话沙箱出网被挡);只挂 schedule(舰队 CI 纪律第 3 条)。
+// Active subdomain sitemap → IndexNow (source.agiscorecard.com / Engine E4 only).
+// Frozen subsites were removed per MOSS constitution (0 compute on 25 frozen subsites).
+// Runs on GitHub Actions schedule only.
 import { probeHeaders } from './fleet-analytics/shield.mjs';
 const KEY = '16507d8e1997c4be371f5fbaf7ac1985';
 const HEADERS = probeHeaders('fleet subdomains indexnow verification');
-const HOSTS = ['play.agiscorecard.com', 'source.agiscorecard.com', 'goldrush.agiscorecard.com', '35.agiscorecard.com', 'learn.agiscorecard.com', 'fanzha.agiscorecard.com', 'firstjob.agiscorecard.com',
-  'codeword.agiscorecard.com', 'powerbill.agiscorecard.com',
-  'verify.agiscorecard.com']; // 2026-09-21: Agent Delivery Lab (venture/localebatch submit at deploy; web3 has its own step)
+const HOSTS = ['source.agiscorecard.com'];
 
 let failures = 0;
 for (const HOST of HOSTS) {

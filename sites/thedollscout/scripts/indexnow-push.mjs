@@ -19,56 +19,98 @@
    No secrets involved: the IndexNow key is public by design (it is served
    as a plain file on the site root).                                    */
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const KEY = readFileSync("scripts/indexnow-key.txt", "utf8").trim();
+if (!/^[a-f0-9]{32,}$/i.test(KEY)) {
+  console.error("::error::indexnow: malformed public key in scripts/indexnow-key.txt");
+  process.exit(1);
+}
+
 const HOST = "thedollscout.com";
+const ORIGIN = `https://${HOST}`;
 const MODE = (process.env.MODE || "delta").toLowerCase();
-const WINDOW_DAYS = parseInt(process.env.WINDOW_DAYS || "8", 10);
+const WINDOW_DAYS = Math.max(1, parseInt(process.env.WINDOW_DAYS || "8", 10) || 8);
+
+const MACHINE_SURFACES = [
+  { file: "llms.txt", url: `${ORIGIN}/llms.txt` },
+  { file: "llms-full.txt", url: `${ORIGIN}/llms-full.txt` },
+  { file: "feed.xml", url: `${ORIGIN}/feed.xml` },
+  { file: ".well-known/agent-card.json", url: `${ORIGIN}/.well-known/agent-card.json` },
+  { file: "SKILL.md", url: `${ORIGIN}/SKILL.md` },
+  { file: "leaderboard/pull-odds.html", url: `${ORIGIN}/leaderboard/pull-odds` },
+];
 
 const xml = readFileSync("sitemap.xml", "utf8");
 const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?/g)]
   .map((m) => ({ loc: m[1].trim(), lastmod: (m[2] || "").trim() }));
 
-let urls;
-if (MODE === "all") {
-  urls = entries.map((e) => e.loc);
-} else {
-  const cutoff = new Date(Date.now() - WINDOW_DAYS * 864e5);
-  urls = entries.filter((e) => e.lastmod && new Date(e.lastmod) >= cutoff).map((e) => e.loc);
+if (!entries.length) {
+  console.error("::error::indexnow: sitemap.xml contains 0 <url> entries");
+  process.exit(1);
 }
 
+let rawUrls;
+if (MODE === "all") {
+  rawUrls = [
+    ...entries.map((e) => e.loc),
+    ...MACHINE_SURFACES.filter((s) => existsSync(s.file)).map((s) => s.url),
+  ];
+} else {
+  const cutoff = new Date(Date.now() - WINDOW_DAYS * 864e5);
+  rawUrls = entries.filter((e) => e.lastmod && new Date(e.lastmod) >= cutoff).map((e) => e.loc);
+  if (rawUrls.length) {
+    for (const s of MACHINE_SURFACES) {
+      if (existsSync(s.file)) rawUrls.push(s.url);
+    }
+  }
+}
+
+const urls = [...new Set(rawUrls.filter((u) => {
+  try {
+    return new URL(u).origin === ORIGIN;
+  } catch {
+    return false;
+  }
+}))];
+
 if (!urls.length) {
-  /* 2026-08-30: this used to print "that is the normal quiet outcome" and exit,
-     which made a PERMANENT no-op indistinguishable from a quiet week — the
-     sitemap's lastmod values are static, so delta silently returns zero forever
-     once the window passes them. Delta is no longer the scheduled default
-     (the weekly job runs MODE=all); if delta is chosen explicitly and finds
-     nothing, say plainly that it may be the static-lastmod trap. */
+  if (MODE === "all") {
+    console.error("::error::indexnow: MODE=all resolved 0 valid URLs for " + ORIGIN);
+    process.exit(1);
+  }
   console.log(`indexnow: delta found no URL with a lastmod inside ${WINDOW_DAYS} days.`);
-  console.log("::warning::indexnow: delta submitted 0 URLs. If sitemap lastmod values are static, delta is a permanent no-op — use MODE=all.");
+  console.log("::warning::indexnow: delta submitted 0 URLs. Check sitemap.xml <lastmod> dates or run MODE=all.");
   process.exit(0);
 }
 
-const body = {
-  host: HOST,
-  key: KEY,
-  keyLocation: `https://${HOST}/${KEY}.txt`,
-  urlList: urls.slice(0, 10000),
-};
-
-const r = await fetch("https://api.indexnow.org/indexnow", {
-  method: "POST",
-  headers: { "Content-Type": "application/json; charset=utf-8" },
-  body: JSON.stringify(body),
-  signal: AbortSignal.timeout(30000),
+const keyLocation = `${ORIGIN}/${KEY}.txt`;
+const keyRes = await fetch(keyLocation, {
+  headers: { "x-probe": "indexnow-check" },
+  signal: AbortSignal.timeout(20000),
 });
-
-/* 200 = accepted; 202 = accepted, key validation pending. Anything else is
-   a real failure and must fail the run loudly — a silently dead submission
-   channel is one you keep believing in. */
-console.log(`indexnow: submitted ${urls.length} URL(s) (${MODE}) → HTTP ${r.status}`);
-if (r.status !== 200 && r.status !== 202) {
-  console.error(await r.text().catch(() => ""));
+if (keyRes.status !== 200 || (await keyRes.text()).trim() !== KEY) {
+  console.error(`::error::indexnow: live key file verification failed at ${keyLocation} (HTTP ${keyRes.status})`);
   process.exit(1);
+}
+
+for (let i = 0; i < urls.length; i += 10000) {
+  const batch = urls.slice(i, i + 10000);
+  const body = {
+    host: HOST,
+    key: KEY,
+    keyLocation,
+    urlList: batch,
+  };
+  const r = await fetch("https://api.indexnow.org/indexnow", {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(30000),
+  });
+  console.log(`indexnow: submitted ${batch.length} URL(s) (${MODE}) → HTTP ${r.status}`);
+  if (r.status !== 200 && r.status !== 202) {
+    console.error(await r.text().catch(() => ""));
+    process.exit(1);
+  }
 }

@@ -50,10 +50,6 @@ jobs:
           name: agi-indexnow-receipt
           path: indexnow-agi-receipt.json
           retention-days: 30
-      - name: Submit new subdomains (play. / source.) — added 2026-08-22
+      - name: Submit active subdomain (source.agiscorecard.com)
         if: always()
         run: node tools/indexnow-subdomains.mjs
-      - name: Submit Web3 Workbench sitemaps after per-host validation
-        if: always()
-        run: node sites/web3-studio/scripts/indexnow.mjs
-

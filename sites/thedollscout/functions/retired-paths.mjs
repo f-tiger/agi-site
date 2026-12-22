@@ -3,7 +3,7 @@
 export const RETIRED_PREFIXES = Object.freeze([
   '/scam-check', '/picks', '/quiz', '/guides', '/importing', '/weight', '/vendors',
   '/after-you-order', '/payment-protection', '/cost-calculator', '/price-check',
-  '/checklist', '/faq', '/for-creators', '/trust', '/ga-check', '/feed.xml',
+  '/checklist', '/faq', '/for-creators', '/trust', '/ga-check',
   '/search-index.json', '/server.json', '/document-sitemap.xml',
   // Legacy WordPress / e-commerce / retired adult-era crawl drains causing 404 spikes:
   '/wp-admin', '/wp-login.php', '/wp-content', '/wp-includes', '/wp-json', '/xmlrpc.php',

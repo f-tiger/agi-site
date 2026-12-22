@@ -19,13 +19,22 @@ Security rule: NEVER hardcode `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, or to
 from __future__ import annotations
 
 import argparse
+from collections.abc import Mapping, Sequence
 import json
 import os
 from pathlib import Path
+import re
+import subprocess
 import time
 from typing import Any
+import urllib.error
+from urllib.parse import quote, urlparse
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-import requests
+try:
+    import requests
+except ImportError:  # pragma: no cover - injected session used in offline tests
+    requests = None
 
 from ecoback_shorts.tiktok_exporter import (
     assert_pure_german_ecoback_source,
@@ -41,6 +50,18 @@ PUBLISH_STATUS_URL = f"{TIKTOK_API_BASE}/v2/post/publish/status/fetch/"
 
 SINGLE_CHUNK_MAX_BYTES = 64 * 1024 * 1024   # 64 MiB: TikTok requires single whole-file upload <= 64 MiB
 MULTI_CHUNK_SIZE_BYTES = 10 * 1024 * 1024   # 10 MiB (>= 5 MiB min, <= 64 MiB max; final chunk merges remainder)
+TIKTOK_MAX_CAPTION_LEN = 2200               # Official TikTok Content Posting API v2 post_info.title limit
+
+CLOUDFLARE_API_BASE = "https://api.cloudflare.com/client/v4"
+CLOUDFLARE_API_HOST = "api.cloudflare.com"
+DEFAULT_CLOUDFLARE_KV_KEY = "tiktok_refresh_token"
+CLOUDFLARE_KV_MAX_RESPONSE_BYTES = 64 * 1024
+_CF_ID_RE = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
+_CF_KEY_RE = re.compile(r"^[A-Za-z0-9_.:-]{1,128}$")
+
+ECOBACK_SHORTCODE_DOMAIN = "getecoback.com"
+ECOBACK_GO_FALLBACK_URL = "https://getecoback.com/go"
+ECOBACK_SHORTCODE_BRIDGE_EXAMPLE = "getecoback.com/19"
 
 DEFAULT_LOCAL_ENV_PATH = Path(__file__).resolve().parent / ".env.tiktok.local"
 
@@ -101,13 +122,317 @@ def save_local_tiktok_env(updates: dict[str, str], env_path: Path = DEFAULT_LOCA
         pass
 
 
-def resolve_tiktok_credentials(env_path: Path = DEFAULT_LOCAL_ENV_PATH) -> dict[str, str]:
-    """Read `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, and `TIKTOK_REFRESH_TOKEN` from env or local file."""
+def _redact_secrets(text: str, values: Sequence[str] = ()) -> str:
+    """Scrub secret tokens from error messages so credentials never reach logs or exceptions."""
+    out = str(text or "")
+    for val in values:
+        clean = str(val or "").strip()
+        if len(clean) >= 4 and clean in out:
+            out = out.replace(clean, "[REDACTED]")
+    return out
+
+
+class _CloudflareSameHostRedirectHandler(HTTPRedirectHandler):
+    """Reject any redirect leaving https://api.cloudflare.com (port 443) to prevent Bearer token leakage."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urlparse(newurl)
+        if (
+            parsed.scheme.lower() != "https"
+            or (parsed.hostname or "").lower() != CLOUDFLARE_API_HOST
+            or parsed.port not in (None, 443)
+            or parsed.username
+            or parsed.password
+        ):
+            raise urllib.error.HTTPError(req.full_url, 403, "Blocked cross-host redirect", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def resolve_cloudflare_kv_config(env: Mapping[str, str] | None = None) -> dict[str, str] | None:
+    """Resolve Cloudflare Workers KV credentials from environment (returns None for graceful no-op)."""
+    src = env if env is not None else os.environ
+    account_id = str(src.get("CLOUDFLARE_ACCOUNT_ID") or "").strip()
+    api_token = str(src.get("CLOUDFLARE_API_TOKEN") or "").strip()
+    namespace_id = str(
+        src.get("CLOUDFLARE_TIKTOK_KV_NAMESPACE_ID") or src.get("TIKTOK_KV_NAMESPACE_ID") or ""
+    ).strip()
+    kv_key = str(
+        src.get("CLOUDFLARE_TIKTOK_KV_KEY") or src.get("TIKTOK_KV_KEY") or DEFAULT_CLOUDFLARE_KV_KEY
+    ).strip()
+    if not (account_id and api_token and namespace_id):
+        return None
+    return {
+        "account_id": account_id,
+        "api_token": api_token,
+        "namespace_id": namespace_id,
+        "key": kv_key or DEFAULT_CLOUDFLARE_KV_KEY,
+    }
+
+
+def build_cloudflare_kv_value_url(
+    account_id: str,
+    namespace_id: str,
+    key: str = DEFAULT_CLOUDFLARE_KV_KEY,
+) -> str:
+    """Build and strictly validate the Cloudflare KV REST v4 value URL on https://api.cloudflare.com."""
+    acc = str(account_id or "").strip()
+    ns = str(namespace_id or "").strip()
+    k = str(key or "").strip()
+    if not _CF_ID_RE.fullmatch(acc):
+        raise ValueError("Invalid Cloudflare account_id format")
+    if not _CF_ID_RE.fullmatch(ns):
+        raise ValueError("Invalid Cloudflare KV namespace_id format")
+    if not _CF_KEY_RE.fullmatch(k) or ".." in k:
+        raise ValueError("Invalid Cloudflare KV key format")
+    url = f"{CLOUDFLARE_API_BASE}/accounts/{acc}/storage/kv/namespaces/{ns}/values/{quote(k, safe='')}"
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or (parsed.hostname or "").lower() != CLOUDFLARE_API_HOST:
+        raise ValueError("Refused non-Cloudflare KV endpoint")
+    return url
+
+
+def _cf_kv_http_request(
+    method: str,
+    url: str,
+    *,
+    api_token: str,
+    body: bytes | None = None,
+    content_type: str | None = None,
+    session: Any = None,
+    opener: Any = None,
+    timeout_sec: int = 15,
+) -> tuple[int, bytes]:
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or (parsed.hostname or "").lower() != CLOUDFLARE_API_HOST:
+        raise ValueError("Refused non-Cloudflare KV host")
+    headers = {
+        "Authorization": f"Bearer {api_token}",
+        "Accept": "text/plain, application/json",
+    }
+    if content_type:
+        headers["Content-Type"] = content_type
+
+    if session is not None:
+        if method == "GET":
+            resp = session.get(url, headers=headers, timeout=timeout_sec)
+        elif method == "PUT":
+            resp = session.put(url, headers=headers, data=body, timeout=timeout_sec)
+        else:
+            raise ValueError(f"Unsupported KV HTTP method: {method}")
+        status = int(getattr(resp, "status_code", 0))
+        raw_content = getattr(resp, "content", None)
+        if raw_content is None:
+            raw_content = str(getattr(resp, "text", "") or "").encode("utf-8")
+        if len(raw_content) > CLOUDFLARE_KV_MAX_RESPONSE_BYTES:
+            raise ValueError("kv_response_too_large")
+        return status, bytes(raw_content)
+
+    req = Request(url, data=body, headers=headers, method=method)
+    active_opener = opener if opener is not None else build_opener(_CloudflareSameHostRedirectHandler())
+    try:
+        with active_opener.open(req, timeout=timeout_sec) as resp:
+            status = int(getattr(resp, "status", 200))
+            raw = resp.read(CLOUDFLARE_KV_MAX_RESPONSE_BYTES + 1)
+            if len(raw) > CLOUDFLARE_KV_MAX_RESPONSE_BYTES:
+                raise ValueError("kv_response_too_large")
+            return status, raw
+    except urllib.error.HTTPError as exc:
+        err_raw = b""
+        try:
+            err_raw = exc.read(CLOUDFLARE_KV_MAX_RESPONSE_BYTES)
+        except Exception:
+            pass
+        return int(exc.code), err_raw
+
+
+def read_refresh_token_from_cloudflare_kv(
+    *,
+    kv_config: Mapping[str, str] | None = None,
+    session: Any = None,
+    opener: Any = None,
+    timeout_sec: int = 15,
+) -> dict[str, Any]:
+    """Read the latest rotated TikTok refresh_token from Cloudflare Workers KV (fail-soft when unset)."""
+    cfg = dict(kv_config) if kv_config is not None else resolve_cloudflare_kv_config()
+    if not cfg:
+        return {"ok": False, "configured": False, "token": "", "reason": "kv_not_configured"}
+    try:
+        url = build_cloudflare_kv_value_url(
+            cfg.get("account_id", ""),
+            cfg.get("namespace_id", ""),
+            cfg.get("key", DEFAULT_CLOUDFLARE_KV_KEY),
+        )
+        status, raw = _cf_kv_http_request(
+            "GET",
+            url,
+            api_token=str(cfg.get("api_token") or ""),
+            session=session,
+            opener=opener,
+            timeout_sec=timeout_sec,
+        )
+        if status == 404:
+            return {"ok": False, "configured": True, "token": "", "reason": "kv_key_not_found"}
+        if status != 200:
+            return {"ok": False, "configured": True, "token": "", "reason": f"kv_http_{status}"}
+        text = raw.decode("utf-8", errors="replace").strip()
+        if not text or text.startswith("<"):
+            return {"ok": False, "configured": True, "token": "", "reason": "kv_invalid_value"}
+        tok = text
+        if text.startswith("{"):
+            try:
+                parsed = json.loads(text)
+                if isinstance(parsed, dict):
+                    tok = str(parsed.get("refresh_token") or parsed.get("value") or "").strip()
+            except Exception:
+                return {"ok": False, "configured": True, "token": "", "reason": "kv_invalid_json"}
+        if not tok or tok.startswith("<"):
+            return {"ok": False, "configured": True, "token": "", "reason": "kv_empty_token"}
+        return {"ok": True, "configured": True, "token": tok, "reason": "ok"}
+    except Exception as exc:
+        return {"ok": False, "configured": True, "token": "", "reason": type(exc).__name__}
+
+
+def write_refresh_token_to_cloudflare_kv(
+    new_refresh_token: str,
+    *,
+    kv_config: Mapping[str, str] | None = None,
+    session: Any = None,
+    opener: Any = None,
+    timeout_sec: int = 15,
+) -> dict[str, Any]:
+    """Persist rotated TikTok refresh_token into Cloudflare Workers KV via stdlib HTTPS PUT (never logs secrets)."""
+    token_val = str(new_refresh_token or "").strip()
+    if not token_val:
+        return {"synced": False, "configured": False, "reason": "empty_refresh_token"}
+    cfg = dict(kv_config) if kv_config is not None else resolve_cloudflare_kv_config()
+    if not cfg:
+        return {"synced": False, "configured": False, "reason": "kv_not_configured"}
+    try:
+        url = build_cloudflare_kv_value_url(
+            cfg.get("account_id", ""),
+            cfg.get("namespace_id", ""),
+            cfg.get("key", DEFAULT_CLOUDFLARE_KV_KEY),
+        )
+        status, raw = _cf_kv_http_request(
+            "PUT",
+            url,
+            api_token=str(cfg.get("api_token") or ""),
+            body=token_val.encode("utf-8"),
+            content_type="text/plain; charset=utf-8",
+            session=session,
+            opener=opener,
+            timeout_sec=timeout_sec,
+        )
+        if status not in (200, 201, 204):
+            return {"synced": False, "configured": True, "reason": f"kv_http_{status}"}
+        if raw:
+            try:
+                parsed = json.loads(raw.decode("utf-8", errors="replace"))
+                if isinstance(parsed, dict) and parsed.get("success") is False:
+                    return {"synced": False, "configured": True, "reason": "kv_api_success_false"}
+            except Exception:
+                pass
+        return {"synced": True, "configured": True, "reason": "ok"}
+    except Exception as exc:
+        return {"synced": False, "configured": True, "reason": type(exc).__name__}
+
+
+def format_tiktok_shortcode_cta_bridge(
+    short_code: str | int | None = None,
+    *,
+    meta: Mapping[str, Any] | None = None,
+) -> dict[str, str]:
+    """Build canonical German EcoBack `/19` (or `/go` fallback) first-3s CTA bridge strings for TikTok & Shorts."""
+    m = meta if isinstance(meta, Mapping) else {}
+    raw_in = short_code if short_code is not None else (m.get("short_code") or m.get("go_code") or m.get("video_code") or "")
+    raw = str(raw_in).strip().lstrip("#/")
+    if raw.isdigit():
+        num = int(raw)
+        if num > 0:
+            padded = f"{num:02d}"
+            return {
+                "short_code": padded,
+                "path": f"/{num}",
+                "short_url": f"{ECOBACK_SHORTCODE_DOMAIN}/{num}",
+                "full_url": f"https://{ECOBACK_SHORTCODE_DOMAIN}/{num}",
+                "first3s_badge": f"RECHNER: {ECOBACK_SHORTCODE_DOMAIN}/{num} · #{padded}",
+                "bridge_label": f"{ECOBACK_SHORTCODE_DOMAIN}/go · Rechner #{padded}",
+            }
+        raw = ""
+    if raw and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,11}", raw):
+        clean_code = raw[:12]
+        return {
+            "short_code": clean_code,
+            "path": "/go",
+            "short_url": f"{ECOBACK_SHORTCODE_DOMAIN}/go",
+            "full_url": ECOBACK_GO_FALLBACK_URL,
+            "first3s_badge": f"RECHNER: {ECOBACK_SHORTCODE_DOMAIN}/go · #{clean_code}",
+            "bridge_label": f"{ECOBACK_SHORTCODE_DOMAIN}/go · Rechner #{clean_code}",
+        }
+    return {
+        "short_code": "",
+        "path": "/go",
+        "short_url": f"{ECOBACK_SHORTCODE_DOMAIN}/go",
+        "full_url": ECOBACK_GO_FALLBACK_URL,
+        "first3s_badge": f"RECHNER: {ECOBACK_SHORTCODE_DOMAIN}/go",
+        "bridge_label": f"{ECOBACK_SHORTCODE_DOMAIN}/go · Kostenloser Rechner",
+    }
+
+
+def validate_tiktok_shortcode_cta_bridge(url_or_path: str) -> str:
+    """Validate a German EcoBack short-code CTA bridge (`/19` or `/go`) and return its canonical HTTPS URL."""
+    raw = str(url_or_path or "").strip()
+    if not raw or ".." in raw or "\\" in raw:
+        raise ValueError(f"Invalid EcoBack short-code CTA bridge: {url_or_path!r}")
+    if raw.startswith("/"):
+        candidate = f"https://{ECOBACK_SHORTCODE_DOMAIN}{raw}"
+    elif raw.lower().startswith(f"{ECOBACK_SHORTCODE_DOMAIN}/"):
+        candidate = f"https://{raw}"
+    elif raw.lower().startswith("https://"):
+        candidate = raw
+    else:
+        raise ValueError(f"EcoBack CTA bridge must use https:// or relative path: {url_or_path!r}")
+
+    parsed = urlparse(candidate)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or host != ECOBACK_SHORTCODE_DOMAIN:
+        raise ValueError(f"Cross-host CTA bridge rejected for @ecobackde: {url_or_path!r}")
+    path = parsed.path or ""
+    if path.startswith("/en/") or path.startswith("/au/") or path in ("/en", "/au"):
+        raise ValueError(f"Non-German CTA bridge rejected for @ecobackde: {url_or_path!r}")
+    if path == "/go":
+        return ECOBACK_GO_FALLBACK_URL
+    m = re.fullmatch(r"/([1-9][0-9]{0,3})", path)
+    if not m:
+        raise ValueError(f"Unsupported EcoBack short-code CTA path (expected /<positive-int> or /go): {url_or_path!r}")
+    return f"https://{ECOBACK_SHORTCODE_DOMAIN}/{int(m.group(1))}"
+
+
+def resolve_tiktok_credentials(
+    env_path: Path = DEFAULT_LOCAL_ENV_PATH,
+    *,
+    prefer_kv: bool = True,
+    kv_config: Mapping[str, str] | None = None,
+    kv_session: Any = None,
+    kv_opener: Any = None,
+) -> dict[str, str]:
+    """Read `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, and `TIKTOK_REFRESH_TOKEN` (KV-first when configured)."""
     local_vals = load_local_tiktok_env(env_path)
+    refresh_token = ""
+    if prefer_kv:
+        kv_res = read_refresh_token_from_cloudflare_kv(
+            kv_config=kv_config,
+            session=kv_session,
+            opener=kv_opener,
+        )
+        if kv_res.get("ok") and kv_res.get("token"):
+            refresh_token = str(kv_res["token"]).strip()
+    if not refresh_token:
+        refresh_token = (os.environ.get("TIKTOK_REFRESH_TOKEN") or local_vals.get("TIKTOK_REFRESH_TOKEN") or "").strip()
     return {
         "client_key": (os.environ.get("TIKTOK_CLIENT_KEY") or local_vals.get("TIKTOK_CLIENT_KEY") or "").strip(),
         "client_secret": (os.environ.get("TIKTOK_CLIENT_SECRET") or local_vals.get("TIKTOK_CLIENT_SECRET") or "").strip(),
-        "refresh_token": (os.environ.get("TIKTOK_REFRESH_TOKEN") or local_vals.get("TIKTOK_REFRESH_TOKEN") or "").strip(),
+        "refresh_token": refresh_token,
         "access_token": (os.environ.get("TIKTOK_ACCESS_TOKEN") or local_vals.get("TIKTOK_ACCESS_TOKEN") or "").strip(),
     }
 
@@ -155,19 +480,58 @@ def build_source_info(video_size: int) -> tuple[dict[str, Any], list[tuple[int, 
     )
 
 
-def refresh_tiktok_access_token(
+def sync_rotated_refresh_token_to_github_secret(
+    new_refresh_token: str,
+    *,
+    repo: str | None = None,
+    pat: str | None = None,
+    run_fn=subprocess.run,
+) -> dict[str, Any]:
+    """Fail-soft sync of a rotated TikTok refresh_token into GitHub Actions secret TIKTOK_REFRESH_TOKEN.
+
+    Passes token strictly via stdin (never argv/stdout/stderr) and requires explicit PAT + repo.
+    """
+    token_val = str(new_refresh_token or "").strip()
+    target_repo = (repo if repo is not None else os.environ.get("GITHUB_REPOSITORY", "")).strip()
+    gh_pat = (
+        pat
+        if pat is not None
+        else (os.environ.get("TIKTOK_REFRESH_TOKEN_SYNC_PAT") or os.environ.get("GH_PAT") or "")
+    ).strip()
+    if not token_val:
+        return {"synced": False, "reason": "empty_refresh_token"}
+    if not target_repo or not gh_pat:
+        return {"synced": False, "reason": "sync_env_not_configured"}
+    env = {**os.environ, "GH_TOKEN": gh_pat}
+    try:
+        proc = run_fn(
+            ["gh", "secret", "set", "TIKTOK_REFRESH_TOKEN", "--repo", target_repo],
+            input=token_val,
+            text=True,
+            capture_output=True,
+            timeout=20,
+            env=env,
+            check=False,
+        )
+        if getattr(proc, "returncode", 1) == 0:
+            return {"synced": True, "reason": "ok"}
+        return {"synced": False, "reason": f"gh_exit_{getattr(proc, 'returncode', 1)}"}
+    except Exception as exc:
+        return {"synced": False, "reason": type(exc).__name__}
+
+
+def _post_oauth_refresh(
     client_key: str,
     client_secret: str,
     refresh_token: str,
     *,
-    session: requests.Session | Any = requests,
-    local_env_path: Path | None = DEFAULT_LOCAL_ENV_PATH,
+    session: Any,
+    redact_values: Sequence[str] = (),
 ) -> dict[str, Any]:
-    """Refresh 24h TikTok `access_token` using 365d `refresh_token` (`POST /v2/oauth/token/`)."""
-    if not (client_key and client_secret and refresh_token):
-        raise ValueError("Missing TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, or TIKTOK_REFRESH_TOKEN")
-
-    resp = session.post(
+    http_session = session if session is not None else requests
+    if http_session is None:
+        raise RuntimeError("Missing 'requests' dependency; pass an HTTP session or install requests")
+    resp = http_session.post(
         OAUTH_TOKEN_URL,
         headers={
             "Content-Type": "application/x-www-form-urlencoded",
@@ -184,16 +548,75 @@ def refresh_tiktok_access_token(
     payload = _safe_json(resp)
     if resp.status_code >= 400 or payload.get("error") or not payload.get("access_token"):
         err_code = str(payload.get("error") or f"http_{resp.status_code}")
-        err_desc = str(payload.get("error_description") or payload.get("message") or resp.text[:240])
+        raw_desc = str(payload.get("error_description") or payload.get("message") or resp.text[:240])
+        safe_desc = _redact_secrets(raw_desc, [client_secret, refresh_token, *redact_values])
         raise TikTokApiError(
-            f"TikTok token refresh failed ({err_code}): {err_desc}",
+            f"TikTok token refresh failed ({err_code}): {safe_desc}",
             error_code=err_code,
             http_status=resp.status_code,
             log_id=str(payload.get("log_id") or ""),
         )
+    return payload
 
-    new_refresh = str(payload.get("refresh_token") or refresh_token).strip()
-    rotated = bool(new_refresh and new_refresh != refresh_token)
+
+def refresh_tiktok_access_token(
+    client_key: str,
+    client_secret: str,
+    refresh_token: str,
+    *,
+    session: requests.Session | Any = requests,
+    local_env_path: Path | None = DEFAULT_LOCAL_ENV_PATH,
+    sync_github_secret: bool = True,
+    sync_cloudflare_kv: bool = True,
+    kv_config: Mapping[str, str] | None = None,
+    kv_session: Any = None,
+    kv_opener: Any = None,
+) -> dict[str, Any]:
+    """Refresh 24h TikTok `access_token` using 365d `refresh_token`, with Cloudflare KV retry & rotation persistence."""
+    if not (client_key and client_secret and refresh_token):
+        raise ValueError("Missing TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, or TIKTOK_REFRESH_TOKEN")
+
+    active_kv_cfg = dict(kv_config) if kv_config is not None else resolve_cloudflare_kv_config()
+    redact_pool = [client_secret, refresh_token]
+    if active_kv_cfg and active_kv_cfg.get("api_token"):
+        redact_pool.append(str(active_kv_cfg["api_token"]))
+
+    active_refresh_token = str(refresh_token).strip()
+    retried_from_kv = False
+    try:
+        payload = _post_oauth_refresh(
+            client_key,
+            client_secret,
+            active_refresh_token,
+            session=session,
+            redact_values=redact_pool,
+        )
+    except TikTokApiError as exc:
+        if exc.error_code.lower() == "invalid_grant" and sync_cloudflare_kv and active_kv_cfg:
+            kv_read = read_refresh_token_from_cloudflare_kv(
+                kv_config=active_kv_cfg,
+                session=kv_session,
+                opener=kv_opener,
+            )
+            kv_tok = str(kv_read.get("token") or "").strip()
+            if kv_read.get("ok") and kv_tok and kv_tok != active_refresh_token:
+                redact_pool.append(kv_tok)
+                active_refresh_token = kv_tok
+                retried_from_kv = True
+                payload = _post_oauth_refresh(
+                    client_key,
+                    client_secret,
+                    active_refresh_token,
+                    session=session,
+                    redact_values=redact_pool,
+                )
+            else:
+                raise
+        else:
+            raise
+
+    new_refresh = str(payload.get("refresh_token") or active_refresh_token).strip()
+    rotated = bool(new_refresh and new_refresh != active_refresh_token)
     if local_env_path is not None and local_env_path.exists():
         save_local_tiktok_env(
             {
@@ -205,10 +628,28 @@ def refresh_tiktok_access_token(
             env_path=local_env_path,
         )
 
+    kv_sync: dict[str, Any] = {"synced": False, "configured": bool(active_kv_cfg), "reason": "not_rotated"}
+    if rotated and sync_cloudflare_kv:
+        kv_sync = write_refresh_token_to_cloudflare_kv(
+            new_refresh,
+            kv_config=active_kv_cfg,
+            session=kv_session,
+            opener=kv_opener,
+        )
+
+    gh_sync = {"synced": False, "reason": "not_rotated"}
+    if rotated and sync_github_secret:
+        gh_sync = sync_rotated_refresh_token_to_github_secret(new_refresh)
+
     return {
         "access_token": str(payload["access_token"]),
         "refresh_token": new_refresh,
         "refresh_token_rotated": rotated,
+        "cloudflare_kv_synced": bool(kv_sync.get("synced")),
+        "cloudflare_kv_sync_reason": str(kv_sync.get("reason") or ""),
+        "retried_from_cloudflare_kv": bool(retried_from_kv),
+        "github_secret_synced": bool(gh_sync.get("synced")),
+        "github_secret_sync_reason": str(gh_sync.get("reason") or ""),
         "open_id": str(payload.get("open_id") or ""),
         "scope": str(payload.get("scope") or ""),
         "expires_in": int(payload.get("expires_in") or 86400),
@@ -266,12 +707,14 @@ def init_direct_post(
     privacy_level: str = "PUBLIC_TO_EVERYONE",
     cover_timestamp_ms: int = 150,
     is_aigc: bool = True,
+    max_title_len: int = TIKTOK_MAX_CAPTION_LEN,
     session: requests.Session | Any = requests,
 ) -> dict[str, Any]:
     """Initialize Mode A Direct Post (`POST /v2/post/publish/video/init/`)."""
     clean_title = str(caption or "").strip()
-    if len(clean_title) > 150:
-        clean_title = clean_title[:150].rstrip()
+    cap_limit = max(1, min(TIKTOK_MAX_CAPTION_LEN, int(max_title_len)))
+    if len(clean_title) > cap_limit:
+        clean_title = clean_title[:cap_limit].rstrip()
 
     body = {
         "post_info": {
@@ -407,6 +850,9 @@ def publish_tiktok_video(
     local_env_path: Path = DEFAULT_LOCAL_ENV_PATH,
     session: requests.Session | Any = requests,
     sleep_fn=time.sleep,
+    kv_config: Mapping[str, str] | None = None,
+    kv_session: Any = None,
+    kv_opener: Any = None,
 ) -> dict[str, Any]:
     """End-to-end TikTok Content Posting API v2 publisher with Direct Post -> Inbox Draft fallback.
 
@@ -419,6 +865,7 @@ def publish_tiktok_video(
     """
     # 1. Hard @ecobackde pure-German isolation gate
     assert_pure_german_ecoback_source(target_url, meta or {"title": caption})
+    cta_bridge = format_tiktok_shortcode_cta_bridge(meta=meta)
 
     video_path = Path(video_path)
     if not video_path.exists():
@@ -426,10 +873,17 @@ def publish_tiktok_video(
     video_size = video_path.stat().st_size
     source_info, chunks = build_source_info(video_size)
 
-    # 2. Refresh OAuth v2 access_token automatically (or use explicit token if no refresh_token)
-    creds = resolve_tiktok_credentials(local_env_path)
+    # 2. Refresh OAuth v2 access_token automatically (KV-first when configured)
+    creds = resolve_tiktok_credentials(
+        local_env_path,
+        kv_config=kv_config,
+        kv_session=kv_session,
+        kv_opener=kv_opener,
+    )
     granted_scopes: set[str] = set()
     token_rotated = False
+    cloudflare_kv_synced = False
+    retried_from_kv = False
     if creds["refresh_token"] and creds["client_key"] and creds["client_secret"]:
         refreshed = refresh_tiktok_access_token(
             creds["client_key"],
@@ -437,9 +891,14 @@ def publish_tiktok_video(
             creds["refresh_token"],
             session=session,
             local_env_path=local_env_path,
+            kv_config=kv_config,
+            kv_session=kv_session,
+            kv_opener=kv_opener,
         )
         access_token = refreshed["access_token"]
         token_rotated = bool(refreshed.get("refresh_token_rotated"))
+        cloudflare_kv_synced = bool(refreshed.get("cloudflare_kv_synced"))
+        retried_from_kv = bool(refreshed.get("retried_from_cloudflare_kv"))
         granted_scopes = {s.strip() for s in str(refreshed.get("scope") or "").split(",") if s.strip()}
     elif creds["access_token"]:
         access_token = creds["access_token"]
@@ -569,6 +1028,10 @@ def publish_tiktok_video(
         "video_size": video_size,
         "chunk_count": len(chunks),
         "refresh_token_rotated": token_rotated,
+        "cloudflare_kv_synced": cloudflare_kv_synced,
+        "retried_from_cloudflare_kv": retried_from_kv,
+        "cta_bridge_url": cta_bridge["short_url"],
+        "cta_first3s_badge": cta_bridge["first3s_badge"],
         "caption_used": caption[:150],
     }
 
@@ -593,11 +1056,16 @@ def publish_tiktok_pack_dir(
     else:
         caption = build_tiktok_caption(manifest, str(manifest.get("topic_domain") or "power_tariff_water"))
 
+    pack_meta: dict[str, Any] = {"title": caption}
+    short_code = manifest.get("short_code") or manifest.get("go_code") or manifest.get("video_code")
+    if short_code is not None:
+        pack_meta["short_code"] = str(short_code)
+
     return publish_tiktok_video(
         video_path=mp4_path,
         caption=caption,
         target_url=target_url,
-        meta={"title": caption},
+        meta=pack_meta,
         mode=mode,
         allow_self_only_fallback=allow_self_only_fallback,
         local_env_path=local_env_path,

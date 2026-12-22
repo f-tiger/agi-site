@@ -23,9 +23,15 @@ import re
 import subprocess
 from urllib.parse import urlparse
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # pragma: no cover
+    np = None
 from PIL import Image, ImageDraw
-import requests
+try:
+    import requests
+except ImportError:  # pragma: no cover
+    requests = None
 
 from ecoback_shorts.creative_packs import (
     TIKTOK_SAFE_ENTRANCES,
@@ -119,15 +125,14 @@ def assert_pure_german_ecoback_source(target_url: str, meta: dict) -> None:
 def verify_tiktok_safe_zone_png(png_path: Path, *, y_offset: int = 0) -> dict:
     """Inspect RGBA alpha bounding box and assert 100% compliance with TikTok safe-zone margins."""
     im = Image.open(png_path).convert("RGBA")
-    alpha = np.asarray(im)[:, :, 3]
-    ys, xs = np.where(alpha > 0)
-    if len(xs) == 0:
+    bbox = im.getchannel("A").getbbox()
+    if bbox is None:
         return {"ok": True, "empty": True}
 
-    min_x = int(xs.min())
-    max_x = int(xs.max())
-    min_y = int(ys.min()) + y_offset
-    max_y = int(ys.max()) + y_offset
+    min_x = int(bbox[0])
+    min_y = int(bbox[1]) + y_offset
+    max_x = int(bbox[2]) - 1
+    max_y = int(bbox[3]) - 1 + y_offset
 
     violations: list[str] = []
     if min_y < TIKTOK_SAFE_TOP_MIN_Y:
@@ -331,12 +336,11 @@ def _render_tiktok_cover_jpg(
 
 
 def verify_tiktok_safe_zone_png_image(im: Image.Image, *, y_offset: int = 0, label: str = "overlay") -> dict:
-    alpha = np.asarray(im.convert("RGBA"))[:, :, 3]
-    ys, xs = np.where(alpha > 0)
-    if len(xs) == 0:
+    bbox = im.convert("RGBA").getchannel("A").getbbox()
+    if bbox is None:
         return {"ok": True, "empty": True}
-    min_x, max_x = int(xs.min()), int(xs.max())
-    min_y, max_y = int(ys.min()) + y_offset, int(ys.max()) + y_offset
+    min_x, max_x = int(bbox[0]), int(bbox[2]) - 1
+    min_y, max_y = int(bbox[1]) + y_offset, int(bbox[3]) - 1 + y_offset
     if min_y < TIKTOK_SAFE_TOP_MIN_Y or max_x >= TIKTOK_SAFE_MAX_X or max_y >= TIKTOK_SAFE_MAX_Y:
         raise ValueError(
             f"TikTok safe-zone violation in {label}: bbox=({min_x},{min_y},{max_x},{max_y})"
@@ -351,23 +355,37 @@ def verify_tiktok_safe_zone_png_image(im: Image.Image, *, y_offset: int = 0, lab
 
 
 def _render_tk_s1a_overlay(meta: dict, angle_index: int, out_png: Path) -> None:
-    """TikTok Safe-Zone Scene 1A Cold-Open Hook (zero pixels above y=138 or right of x=916)."""
+    """TikTok Safe-Zone Scene 1A Cold-Open Hook with visible first-3s getecoback.com/19 or /go short-code CTA pill."""
+    from ecoback_shorts.creative_packs import format_first3s_cta_badge
+
     im = Image.new("RGBA", (CANVAS_W, CANVAS_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
 
-    # Compact translucent backing pill behind top hook so 0 pixels touch y < 138
-    d.rounded_rectangle((TK_LEFT_X, TK_TOP_Y, TK_RIGHT_X, 336), radius=24, fill=(10, 16, 28, 152))
+    # Compact translucent backing pill behind top hook + first-3s CTA (0 pixels touch y < 138 or x >= 940)
+    d.rounded_rectangle((TK_LEFT_X, TK_TOP_Y, TK_RIGHT_X, 388), radius=24, fill=(10, 16, 28, 162))
     _draw_pill_badge(
         d, 78, 154, f"ECOBACK · {skin['badge']}", _font(BOLD_FONT, 21),
         skin["pill_bg"], skin["pill_fg"], max_right=896, height=44, radius=22,
     )
     f_hook = _font(BOLD_FONT, 39)
     hook_headline = str(meta.get("hook_headline") or meta.get("title") or "").replace("#Shorts", "").strip()
-    y = 214
+    y = 212
     for ln in _wrap_lines(d, hook_headline, f_hook, max_width=804, max_lines=2):
         _draw_stroked_text(d, (78, y), ln, f_hook, fill=(255, 255, 255, 255), stroke_width=4)
-        y += 50
+        y += 48
+    _draw_pill_badge(
+        d,
+        78,
+        326,
+        format_first3s_cta_badge(meta),
+        _font(BOLD_FONT, 20),
+        (10, 77, 122, 242),
+        (255, 255, 255, 255),
+        max_right=896,
+        height=42,
+        radius=21,
+    )
     im.save(out_png)
 
 

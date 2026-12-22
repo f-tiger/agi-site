@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128225;</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <title>2026 US-China Tariff Shock &amp; Recall Index (2026-12-21) — SourceRadar</title>
+  <meta name="description" content="Live ranked leaderboard of 77 USITC Chapter 99 Section 301 tariff headings (7.5%-100%), 26 Federal Register import rule actions, and 365-day CPSC product recall counts with CC-BY-4.0 CSV &amp; n8n template.">
+  <link rel="canonical" href="https://source.agiscorecard.com/tariff-shock-index">
+  <link rel="alternate" type="application/rss+xml" title="SourceRadar — 2026 US Tariff &amp; Sourcing Feed" href="/feed.xml">
+  <meta property="og:title" content="2026 US-China Tariff Shock &amp; Recall Index — SourceRadar">
+  <meta property="og:description" content="Ranked Chapter 99 Section 301 tariff ladder, Federal Register import rule changes, and 365-day CPSC recall risk across 31 sourcing categories.">
+  <meta property="og:url" content="https://source.agiscorecard.com/tariff-shock-index">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "2026 US-China Tariff Shock & CPSC Recall Index", "description": "Live public leaderboard ranking 77 USITC Chapter 99 Section 301 tariff headings, 26 Federal Register general US import-rule filings, and 365-day CPSC product-category recall signals.", "url": "https://source.agiscorecard.com/tariff-shock-index", "license": "https://creativecommons.org/licenses/by/4.0/", "datePublished": "2026-12-22", "dateModified": "2026-12-21", "creator": {"@type": "Organization", "name": "SourceRadar (AGI Scorecard)", "url": "https://source.agiscorecard.com/"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://source.agiscorecard.com/s301-ladder.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://source.agiscorecard.com/recalls.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://source.agiscorecard.com/import-rule-changes.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://source.agiscorecard.com/packs/sample-2026-W52.csv"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the 2026 US-China Tariff Shock & Recall Index calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Every figure on this page is compiled directly from official public datasets: 77 Chapter 99 Section 301 headings from USITC HTS (), 26 Federal Register general import-rule filings over the past 120 days, and 365-day CPSC recall keyword counts across 31 curated consumer-goods categories."}}, {"@type": "Question", "name": "Does the $800 de minimis exemption apply to China-origin parcels in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "No. CBP suspended the Section 321 de minimis exemption indefinitely across modes on 2026-06-24, and the U.S. Supreme Court struck down the 2025 IEEPA tariff orders on 2026-02-20. Active US import entries stack HTS Column 1 base rates, applicable Section 301 Chapter 99 additions, Section 232 where applicable, and Merchandise Processing Fee (MPF) / Harbor Maintenance Fee (HMF)."}}, {"@type": "Question", "name": "Can AI agents or n8n workflows monitor this dataset automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every underlying dataset is served keyless as static JSON (/s301-ladder.json, /recalls.json, /import-rule-changes.json, /duty-stack.json), over our 12-tool Streamable HTTP MCP server (/api/mcp), in our CC-BY-4.0 GitHub Frictionless Data Package, and via a ready-to-import n8n Slack/webhook alert template."}}]}</script>
+  <style>
+    main a, section a, footer a { color: #7cc0ff; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; margin: 1.25rem 0; }
+    .kpi-card { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 0.9rem 1rem; }
+    .kpi-num { font-size: 1.5rem; font-weight: 700; color: #f5b942; display: block; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.1rem 0 0; }
+    .cta-primary { background: #f5b942; color: #0b0f17 !important; padding: 0.65rem 1.15rem; border-radius: 10px; font-weight: 700; text-decoration: none; }
+    .cta-secondary { border: 1px solid rgba(255,255,255,.26); background: var(--card); color: #f3f4f6 !important; padding: 0.65rem 1.15rem; border-radius: 10px; font-weight: 600; text-decoration: none; }
+    .tbl-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">&#128225;</span>
+        <span class="brand-text">Source<em>Radar</em></span>
+      </a>
+      <nav class="main-nav">
+        <a href="/#picks">Radar Picks</a>
+        <a href="/hts">HTS &amp; &sect;301</a>
+        <a href="/tariff-shock-index">Tariff Index</a>
+        <a href="/landed-cost">Landed Cost</a>
+        <a href="/packs">$29 Packs</a>
+        <a href="/tradetwin">$39 TradeTwin</a>
+        <a href="/mcp">For Agents</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <p class="hero-kicker">Updated 2026-12-21 &middot; USITC HTS () &middot; Federal Register &middot; CPSC API &middot; CC BY 4.0</p>
+      <h1>2026 US-China <span class="accent">Tariff Shock &amp; Recall Index</span></h1>
+      <p class="hero-sub">
+        Public ranked benchmark built strictly from official U.S. trade records: 77 Chapter 99 Section 301
+        tariff headings (post-IEEPA stack with MPF 0.3464% and $800 de minimis suspended since 2026-06-24),
+        26 Federal Register rule filings, and 365-day CPSC recall
+        counts across 31 sourcing categories.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-card"><span class="kpi-num">77</span><span>Chapter 99 &sect;301 Headings</span></div>
+        <div class="kpi-card"><span class="kpi-num">26</span><span>Federal Register Filings (120d)</span></div>
+        <div class="kpi-card"><span class="kpi-num">11/31</span><span>Categories w/ CPSC Recalls (365d)</span></div>
+        <div class="kpi-card"><span class="kpi-num">21</span><span>Total Matched Recall Hits</span></div>
+      </div>
+      <div class="cta-row">
+        <a class="cta-primary" href="/packs">Get Full 31-SKU Dossier Pack ($29 Card / Apple Pay)</a>
+        <a class="cta-secondary" href="/tradetwin">TradeTwin 50-SKU Exporter Pass ($39 Creem / 39 USDT)</a>
+        <a class="cta-secondary" href="/packs/sample-2026-W52.csv">Download Free 10-SKU CSV (2026-W52)</a>
+        <a class="cta-secondary" href="https://github.com/f-tiger/agi-site/tree/main/datasets/us-china-hts-section-301" rel="noopener">Open CC-BY-4.0 GitHub Dataset + n8n Template</a>
+      </div>
+    </section>
+
+    <section class="container" style="padding:0 0 1.5rem">
+      <h2>1. Section 301 Chapter 99 Rate Tier Distribution (77 Headings)</h2>
+      <p class="calc-note">Source: <code>/s301-ladder.json</code> (generated 2026-12-05). Every Chapter 99 heading stacks on top of the product's Column 1 General MFN HTS base rate; confirm exact classification with a licensed customs broker or CBP CROSS.</p>
+      <div class="tbl-wrap"><table class="s301">
+        <thead><tr><th>Additional Section 301 Rate Tier</th><th>Chapter 99 Heading Count</th></tr></thead>
+        <tbody>
+<tr><td><strong>100%</strong></td><td>3</td></tr>
+<tr><td><strong>50%</strong></td><td>3</td></tr>
+<tr><td><strong>25%</strong></td><td>8</td></tr>
+<tr><td><strong>15%</strong></td><td>1</td></tr>
+<tr><td><strong>10%</strong></td><td>1</td></tr>
+<tr><td><strong>7.5%</strong></td><td>1</td></tr>
+<tr><td><strong>0% (Exclusion / Note)</strong></td><td>60</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 style="margin-top:1.5rem">Highest-Impact Section 301 Chapter 99 Headings (Top 20 Ranked by Additional Rate)</h3>
+      <div class="tbl-wrap"><table class="s301">
+        <thead><tr><th>Chapter 99 Heading</th><th>Additional Rate</th><th>U.S. Notes</th><th>Official HTS Description</th></tr></thead>
+        <tbody>
+<tr><td><code>9903.91.03</code></td><td><strong>100%</strong></td><td>31(d)</td><td>Except as provided in heading 9903.91.10, effective with respect to entries on or after September 27, 2024, articles the product of China, as provided for in su</td></tr>
+<tr><td><code>9903.91.08</code></td><td><strong>100%</strong></td><td>31(i)</td><td>Effective with respect to entries on or after January 1, 2026, articles the product of China, as provided for in subdivision (i) of U.S. note 31 to this subchap</td></tr>
+<tr><td><code>9903.91.12</code></td><td><strong>100%</strong></td><td>31</td><td>Effective with respect to entries, on or after January 10, 2027, of intermodal chassis, subassemblies thereof, and parts thereof (provided for in statistical re</td></tr>
+<tr><td><code>9903.91.02</code></td><td><strong>50%</strong></td><td>31(c)</td><td>Effective with respect to entries on or after September 27, 2024, articles the product of China, as provided for in subdivision (c) of U.S. note 31 to this subc</td></tr>
+<tr><td><code>9903.91.05</code></td><td><strong>50%</strong></td><td>31(f)</td><td>Effective with respect to entries on or after January 1, 2025, articles the product of China, as provided for in subdivision (f) of U.S. note 31 to this subchap</td></tr>
+<tr><td><code>9903.91.07</code></td><td><strong>50%</strong></td><td>31(h)</td><td>Effective with respect to entries on or after January 1, 2026, articles the product of China, as provided for in subdivision (h) of U.S. note 31 to this subchap</td></tr>
+<tr><td><code>9903.88.01</code></td><td><strong>25%</strong></td><td>20(a), 20(b)</td><td>Except as provided in headings 9903.88.05, 9903.88.06, 9903.88.07, 9903.88.08, 9903.88.10, 9903.88.11, 9903.88.14, 9903.88.19, 9903.88.50, 9903.88.52, 9903.88.5</td></tr>
+<tr><td><code>9903.88.02</code></td><td><strong>25%</strong></td><td>20(c), 20(d)</td><td>Except as provided in headings 9903.88.12, 9903.88.17, 9903.88.20, 9903.88.54, 9903.88.59, 9903.88.61, 9903.88.63, 9903.88.66, 9903.88.67, 9903.88.68, 9903.88.6</td></tr>
+<tr><td><code>9903.88.03</code></td><td><strong>25%</strong></td><td>20(e), 20(f)</td><td>Except as provided in headings 9903.88.13, 9903.88.18, 9903.88.33, 9903.88.34, 9903.88.35, 9903.88.36, 9903.88.37, 9903.88.38, 9903.88.40, 9903.88.41, 9903.88.4</td></tr>
+<tr><td><code>9903.88.04</code></td><td><strong>25%</strong></td><td>20(g)</td><td>Except as provided in headings 9903.88.33, 9903.88.34, 9903.88.36, 9903.88.37, 9903.88.38, 9903.88.40, 9903.88.46, 9903.88.48, 9903.88.56, 9903.88.64, 9903.88.6</td></tr>
+<tr><td><code>9903.91.01</code></td><td><strong>25%</strong></td><td>31(b)</td><td>Effective with respect to entries on or after September 27, 2024, articles the product of China, as provided for in subdivision (b) of U.S. note 31 to this subc</td></tr>
+<tr><td><code>9903.91.04</code></td><td><strong>25%</strong></td><td>31(e)</td><td>Effective with respect to entries on or after January 1, 2025, and before January 1, 2026, articles the product of China, as provided for in subdivision (e) of </td></tr>
+<tr><td><code>9903.91.06</code></td><td><strong>25%</strong></td><td>31(g)</td><td>Effective with respect to entries on or after January 1, 2026, articles the product of China, as provided for in subdivision (g) of U.S. note 31 to this subchap</td></tr>
+<tr><td><code>9903.91.11</code></td><td><strong>25%</strong></td><td>31(j)</td><td>Effective with respect to entries on or after January 1, 2025, articles the product of China, as provided for in subdivision (j) of U.S. note 31 to this subchap</td></tr>
+<tr><td><code>9903.88.16</code></td><td><strong>15%</strong></td><td>20(t), 20(u)</td><td>Articles the product of China, as provided for in U.S. note 20(t) to this subchapter and as provided for in the subheadings enumerated in U.S. note 20(u) [Compi</td></tr>
+<tr><td><code>9903.88.09</code></td><td><strong>10%</strong></td><td>20(l)</td><td>Articles the product of China, as provided for in U.S. note 20(l) to this subchapter and as provided for in the subheadings enumerated in U.S. notes 20(f) or 20</td></tr>
+<tr><td><code>9903.88.15</code></td><td><strong>7.5%</strong></td><td>20(r), 20(s)</td><td>Except as provided in headings 9903.88.39, 9903.88.42, 9903.88.44, 9903.88.47, 9903.88.49, 9903.88.51, 9903.88.53, 9903.88.55, 9903.88.57, 9903.88.65, 9903.88.6</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="container" style="padding:0 0 1.5rem">
+      <h2>2. 365-Day CPSC Category Recall Risk Ranking (31 Categories)</h2>
+      <p class="calc-note">Source: <code>/recalls.json</code> (window since 2025-12-21, generated 2026-12-21). Honesty note: counts reflect CPSC keyword-matched recalls in each product category — a risk screening signal, not a product-specific defect audit.</p>
+      <div class="tbl-wrap"><table class="s301">
+        <thead><tr><th>Rank</th><th>Category Slug</th><th>365d Recall Matches</th><th>Latest Recall</th><th>Query Keywords</th></tr></thead>
+        <tbody>
+<tr><td>1</td><td><code>cable-powerbank</code></td><td><strong>6</strong></td><td>2026-12-10</td><td><small>power bank, portable charger</small></td></tr>
+<tr><td>2</td><td><code>hair-dryer</code></td><td><strong>3</strong></td><td>2026-12-03</td><td><small>hair dryer</small></td></tr>
+<tr><td>3</td><td><code>robot-pet</code></td><td><strong>3</strong></td><td>2026-11-19</td><td><small>robot toy, plush toy, companion robot</small></td></tr>
+<tr><td>4</td><td><code>smart-plug</code></td><td><strong>2</strong></td><td>2026-03-26</td><td><small>smart plug, power strip</small></td></tr>
+<tr><td>5</td><td><code>blender-bottle</code></td><td><strong>1</strong></td><td>2026-12-10</td><td><small>portable blender, blender</small></td></tr>
+<tr><td>6</td><td><code>bottle-warmer</code></td><td><strong>1</strong></td><td>2026-06-04</td><td><small>bottle warmer, baby bottle</small></td></tr>
+<tr><td>7</td><td><code>flip-straw-bottle</code></td><td><strong>1</strong></td><td>2026-05-07</td><td><small>water bottle, tumbler lid</small></td></tr>
+<tr><td>8</td><td><code>leg-boots</code></td><td><strong>1</strong></td><td>2026-12-10</td><td><small>compression, leg massager</small></td></tr>
+<tr><td>9</td><td><code>solar-camp-lights</code></td><td><strong>1</strong></td><td>2026-01-15</td><td><small>solar light, string light, lantern</small></td></tr>
+<tr><td>10</td><td><code>vac-consumables</code></td><td><strong>1</strong></td><td>2026-07-02</td><td><small>vacuum filter, vacuum cleaner</small></td></tr>
+<tr><td>11</td><td><code>walking-pad</code></td><td><strong>1</strong></td><td>2026-01-22</td><td><small>treadmill, walking pad</small></td></tr>
+<tr><td>12</td><td><code>aroma-diffuser</code></td><td><strong>0</strong></td><td>—</td><td><small>diffuser, aroma</small></td></tr>
+<tr><td>13</td><td><code>car-fridge</code></td><td><strong>0</strong></td><td>—</td><td><small>portable refrigerator, car fridge, electric cooler</small></td></tr>
+<tr><td>14</td><td><code>carpet-cleaner</code></td><td><strong>0</strong></td><td>—</td><td><small>carpet cleaner, spot cleaner</small></td></tr>
+<tr><td>15</td><td><code>cosmetic-organizer</code></td><td><strong>0</strong></td><td>—</td><td><small>makeup organizer, cosmetic organizer</small></td></tr>
+<tr><td>16</td><td><code>heatless-curler</code></td><td><strong>0</strong></td><td>—</td><td><small>hair curler, curling</small></td></tr>
+<tr><td>17</td><td><code>led-mask</code></td><td><strong>0</strong></td><td>—</td><td><small>light therapy, LED mask</small></td></tr>
+<tr><td>18</td><td><code>litter-box</code></td><td><strong>0</strong></td><td>—</td><td><small>litter box</small></td></tr>
+<tr><td>19</td><td><code>mamian-skirt</code></td><td><strong>0</strong></td><td>—</td><td><small>skirt, children&#x27;s clothing</small></td></tr>
+<tr><td>20</td><td><code>massage-gun</code></td><td><strong>0</strong></td><td>—</td><td><small>massage gun, massager</small></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="container" style="padding:0 0 1.5rem">
+      <h2>3. Newest Federal Register Import-Rule Filings (120-Day Radar)</h2>
+      <p class="calc-note">Source: <code>/import-rule-changes.json</code> (generated 2026-12-21). General U.S. tariff, CBP, and USTR actions only; case-specific antidumping and FTZ paperwork excluded by design. <a href="/import-rule-changes">View all 26 filings &rarr;</a></p>
+      <div class="tbl-wrap"><table class="s301">
+        <thead><tr><th>Date</th><th>Type</th><th>Official Document</th><th>Matched Terms</th></tr></thead>
+        <tbody>
+<tr><td>2026-12-16</td><td>Notice</td><td><a href="https://www.federalregister.gov/documents/2026/12/16/2026-25558/notice-of-determination-in-the-section-301-investigation-of-acts-policies-and-practices-of-mexico" rel="noopener">Notice of Determination in the Section 301 Investigation of Acts, Policies, and Practices of Mexico Relating to Structural Excess Capacity and Production in Manufacturing Sectors</a><br><small>FR Doc. 2026-25558 &middot; Trade Representative, Office of United States</small></td><td><small>section 301</small></td></tr>
+<tr><td>2026-12-15</td><td>Presidential Document</td><td><a href="https://www.federalregister.gov/documents/2026/12/15/2026-25588/protecting-americans-from-foreign-extremism" rel="noopener">Protecting Americans From Foreign Extremism</a><br><small>FR Doc. 2026-25588 &middot; Executive Office of the President</small></td><td><small>section 301</small></td></tr>
+<tr><td>2026-12-15</td><td>Notice</td><td><a href="https://www.federalregister.gov/documents/2026/12/15/2026-25497/determination-of-trade-surplus-in-certain-sugar-and-syrup-goods-and-sugar-containing-products-of" rel="noopener">Determination of Trade Surplus in Certain Sugar and Syrup Goods and Sugar-Containing Products of Chile, Morocco, Costa Rica, the Dominican Republic, El Salvador, Guatemala, Honduras, Nicaragua, Peru, Colombia, and Panama</a><br><small>FR Doc. 2026-25497 &middot; Trade Representative, Office of United States</small></td><td><small>harmonized tariff schedule</small></td></tr>
+<tr><td>2026-12-04</td><td>Notice</td><td><a href="https://www.federalregister.gov/documents/2026/12/04/2026-24600/technical-corrections-to-the-harmonized-tariff-schedule-of-the-united-states" rel="noopener">Technical Corrections to the Harmonized Tariff Schedule of the United States</a><br><small>FR Doc. 2026-24600 &middot; Trade Representative, Office of United States</small></td><td><small>harmonized tariff schedule</small></td></tr>
+<tr><td>2026-12-03</td><td>Notice</td><td><a href="https://www.federalregister.gov/documents/2026/12/03/2026-24559/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301" rel="noopener">Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Cambodia Relating to Structural Excess Capacity and Production in Manufacturing Sectors</a><br><small>FR Doc. 2026-24559 &middot; Trade Representative, Office of United States</small></td><td><small>harmonized tariff schedule, section 232, section 301</small></td></tr>
+<tr><td>2026-12-03</td><td>Notice</td><td><a href="https://www.federalregister.gov/documents/2026/12/03/2026-24558/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301" rel="noopener">Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Taiwan Relating to Structural Excess Capacity and Production in Manufacturing Sectors</a><br><small>FR Doc. 2026-24558 &middot; Trade Representative, Office of United States</small></td><td><small>harmonized tariff schedule, section 232, section 301</small></td></tr>
+<tr><td>2026-12-03</td><td>Notice</td><td><a href="https://www.federalregister.gov/documents/2026/12/03/2026-24555/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301" rel="noopener">Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Korea Relating to Structural Excess Capacity and Production in Manufacturing Sectors</a><br><small>FR Doc. 2026-24555 &middot; Trade Representative, Office of United States</small></td><td><small>section 232, section 301</small></td></tr>
+<tr><td>2026-12-03</td><td>Notice</td><td><a href="https://www.federalregister.gov/documents/2026/12/03/2026-24554/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301" rel="noopener">Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Thailand Relating to Structural Excess Capacity and Production in Manufacturing Sectors</a><br><small>FR Doc. 2026-24554 &middot; Trade Representative, Office of United States</small></td><td><small>harmonized tariff schedule, section 232, section 301</small></td></tr>
+<tr><td>2026-12-03</td><td>Notice</td><td><a href="https://www.federalregister.gov/documents/2026/12/03/2026-24551/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301" rel="noopener">Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Japan Relating to Structural Excess Capacity and Production in Manufacturing Sectors</a><br><small>FR Doc. 2026-24551 &middot; Trade Representative, Office of United States</small></td><td><small>harmonized tariff schedule, section 232, section 301</small></td></tr>
+<tr><td>2026-12-03</td><td>Notice</td><td><a href="https://www.federalregister.gov/documents/2026/12/03/2026-24550/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301" rel="noopener">Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of India Relating to Structural Excess Capacity and Production in Manufacturing Sectors</a><br><small>FR Doc. 2026-24550 &middot; Trade Representative, Office of United States</small></td><td><small>harmonized tariff schedule, section 232, section 301</small></td></tr>
+<tr><td>2026-12-03</td><td>Notice</td><td><a href="https://www.federalregister.gov/documents/2026/12/03/2026-24549/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301" rel="noopener">Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of China Relating to Structural Excess Capacity and Production in Manufacturing Sectors</a><br><small>FR Doc. 2026-24549 &middot; Trade Representative, Office of United States</small></td><td><small>section 301</small></td></tr>
+<tr><td>2026-12-03</td><td>Notice</td><td><a href="https://www.federalregister.gov/documents/2026/12/03/2026-24548/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301" rel="noopener">Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Bangladesh Relating to Structural Excess Capacity and Production in Manufacturing Sectors</a><br><small>FR Doc. 2026-24548 &middot; Trade Representative, Office of United States</small></td><td><small>harmonized tariff schedule, section 232, section 301</small></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="container" style="padding:0 0 1.5rem">
+      <h2>4. Automate Alerts &amp; Agent Access (Zero Auth)</h2>
+      <ul>
+        <li><strong>n8n Automated Alert Template</strong>: <a href="https://github.com/f-tiger/agi-site/blob/main/datasets/us-china-hts-section-301/n8n-tariff-recall-alert.json" rel="noopener">n8n-tariff-recall-alert.json</a> — polls <code>/import-rule-changes.json</code> and <code>/recalls.json</code> and posts Slack/webhook alerts when new filings or recall spikes appear.</li>
+        <li><strong>Keyless 12-Tool MCP Server</strong>: <code>POST /api/mcp</code> (<a href="/mcp">MCP docs</a> &middot; <a href="/for-agents.md">for-agents.md</a> &middot; <a href="/SKILL.md">SKILL.md</a> &middot; <a href="/.well-known/agent-card.json">A2A Agent Card</a>).</li>
+        <li><strong>Syndication</strong>: <a href="/feed.xml">RSS 2.0 Feed (/feed.xml)</a> &middot; <a href="/llms-full.txt">llms-full.txt</a> &middot; <a href="/landed-cost">Interactive Landed-Cost Calculator</a>.</li>
+      </ul>
+    </section>
+
+    <section class="container" style="padding:0 0 2rem">
+      <h2>FAQ</h2>
+      <h3>How is the 2026 US-China Tariff Shock &amp; Recall Index calculated?</h3>
+      <p>Every figure on this page is compiled directly from official public datasets: 77 Chapter 99 Section 301 headings from USITC HTS (), 26 Federal Register general import-rule filings over the past 120 days, and 365-day CPSC recall keyword counts across 31 curated consumer-goods categories.</p>
+      <h3>Does the $800 de minimis exemption apply to China-origin parcels in 2026?</h3>
+      <p>No. CBP suspended the Section 321 de minimis exemption indefinitely across modes on 2026-06-24, and the U.S. Supreme Court struck down the 2025 IEEPA tariff orders on 2026-02-20. Active US import entries stack HTS Column 1 base rates, applicable Section 301 Chapter 99 additions, Section 232 where applicable, and Merchandise Processing Fee (MPF) / Harbor Maintenance Fee (HMF).</p>
+      <h3>Can AI agents or n8n workflows monitor this dataset automatically?</h3>
+      <p>Yes. Every underlying dataset is served keyless as static JSON (/s301-ladder.json, /recalls.json, /import-rule-changes.json, /duty-stack.json), over our 12-tool Streamable HTTP MCP server (/api/mcp), in our CC-BY-4.0 GitHub Frictionless Data Package, and via a ready-to-import n8n Slack/webhook alert template.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>SourceRadar &middot; part of the <a href="https://agiscorecard.com/">AGI Scorecard</a> network &middot; regenerated from official records on 2026-12-21.</p>
+      <p class="muted">Informational sourcing and tariff dataset only; not legal, financial, or customs-brokerage advice.</p>
+    </div>
+  </footer>
+</body>
+</html>

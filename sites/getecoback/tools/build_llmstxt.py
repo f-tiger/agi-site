@@ -230,7 +230,8 @@ def main():
         f"{BASE}/search-index.json (Titel + Beschreibung + Sprache aller Seiten, ein Array).",
         f"- Original-Datensatz (CC BY 4.0): {BASE}/sizing-data.json — BTU-/Watt-Faustregeln"
         " mit Annahmen und dateModified. Keine Entfeuchter-Literzahl aus Fläche allein; wiederholt über 60 % RH ist ein Prüfsignal, keine Schimmelsicherheitsgrenze.",
-        f"- Überblick aller Maschinen-Schnittstellen: {BASE}/for-agents.html · Agent-Katalog: {BASE}/.well-known/ai-catalog.json · Skill-Datei: {BASE}/SKILL.md",
+        f"- 3-Jahres-Stromkosten-Matrix (12 verifizierte Luftentfeuchter, BDEW 0,37 EUR/kWh, 10-°C-Prüfpunkt-Transparenz): {BASE}/leaderboard/tco-entfeuchter-2026.html",
+        f"- Überblick aller Maschinen-Schnittstellen: {BASE}/for-agents.html · A2A Agent Card: {BASE}/.well-known/agent-card.json (Alias: {BASE}/.well-known/agent.json) · Agent-Katalog: {BASE}/.well-known/ai-catalog.json · Skill-Datei: {BASE}/SKILL.md",
         "",
     ]
     de = pages("guide")

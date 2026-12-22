@@ -35,6 +35,14 @@
 /.well-known/mcp.json
   Access-Control-Allow-Origin: *
   Content-Type: application/json; charset=utf-8
+/.well-known/agent-card.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600
+/.well-known/agent.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600
 /style.css
   Cache-Control: public, max-age=600, stale-while-revalidate=86400
 /bpj.js

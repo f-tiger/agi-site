@@ -2,6 +2,11 @@ import { registerWatch } from './watch.js';
 import { filterAgents, findAgent, verificationOf, paginate, audiencesOf } from './_agents.js';
 import { isMcpValueProbe, recordMcpValue } from '../../lib/mcp-value-events.mjs';
 import { MCP_REQUEST_HEADERS, mcpDiscovery, mcpRequestProtocol, mcpResult } from '../../lib/mcp-protocol.mjs';
+import {
+  classifyClientSignal,
+  isExcludedFromMcpObs,
+  recordDirectoryMcpObservability,
+} from './_mcp-observability.js';
 // MCP server：把本站三个数据工具直接挂进 agent 的工具箱——被引用的最短路径
 // 不是等 AI 检索来抓页面，而是让 Claude/Cursor/任意 MCP 客户端把
 // 「查免费额度」「搜 AI 工具」「查商用判定」当成自己的工具来调。
@@ -338,14 +343,16 @@ function response(obj, status, request) {
 const rpcResult = (id, result) => ({ jsonrpc: '2.0', id, result });
 const rpcError = (id, code, message) => ({ jsonrpc: '2.0', id, error: { code, message } });
 
-// agentic 访问度量：ev='api'，ref 存 UA 片段用于识别是谁的 agent 在调。
-// 度量是数据授权门槛（PRD 三级变现之三）的唯一证据来源——没有它，门槛永远无法判定。
+// agentic 访问度量：ev='api'，ref 仅存白名单 client_signal 桶（绝不存原始 UA/邮箱/令牌），并遵守全部隐私/探针排除。
 function logHit(ctx, path, lang) {
   try {
-    const req = ctx.request;
-    const p = ctx.env.HITS.prepare('INSERT INTO hits (d, path, lang, country, ref, ev) VALUES (?,?,?,?,?,?)')
+    const req = ctx?.request;
+    const db = ctx?.env?.HITS;
+    if (!db || !req || isExcludedFromMcpObs(req)) return;
+    const safeRef = classifyClientSignal(req, null);
+    const p = db.prepare('INSERT INTO hits (d, path, lang, country, ref, ev) VALUES (?,?,?,?,?,?)')
       .bind(new Date().toISOString().slice(0, 10), path.slice(0, 200), lang,
-        (req.cf && req.cf.country) || '', (req.headers.get('user-agent') || '').slice(0, 100), 'api')
+        (req.cf && req.cf.country) || '', safeRef, 'api')
       .run().catch(() => {});
     if (ctx.waitUntil) ctx.waitUntil(p);
   } catch (e) { /* 度量失败不影响服务 */ }
@@ -362,7 +369,7 @@ function directoryValueRecorder(ctx, msg, tool) {
   const request = ctx.request;
   if (!VALUE_TOOLS.has(tool) || !ctx.waitUntil || jsonrpc !== '2.0' ||
       (typeof id !== 'string' && !Number.isSafeInteger(id)) || isMcpValueProbe(request) ||
-      request.headers.get('dnt') === '1' || request.headers.get('sec-gpc') === '1' ||
+      isExcludedFromMcpObs(request) ||
       request.cf?.botManagement?.verifiedBot === true || KNOWN_MONITOR.test(request.headers.get('user-agent') || '')) return null;
   return outcome => {
     try { ctx.waitUntil(recordMcpValue(ctx.env.HITS, { tool, outcome })); }
@@ -706,9 +713,13 @@ async function callTool(ctx, name, args = {}, reportValue) {
   throw new Error(`unknown tool: ${name}`);
 }
 
+const TOOLS_BY_NAME = new Map(TOOLS.map((t) => [t.name, t]));
+
 async function handle(ctx, msg, modern = false) {
   const { id, method, params } = msg || {};
   const result = value => rpcResult(id, mcpResult(value, modern, method, SERVER_INFO));
+  const obs = (tool, outcome = 'ok', args = null) =>
+    recordDirectoryMcpObservability(ctx, { msg, tool, outcome, args, toolsByName: TOOLS_BY_NAME });
   if (method === 'server/discover' || (!modern && method === 'initialize')) {
     const metadata = {
       capabilities: { tools: { listChanged: false }, resources: { listChanged: false }, prompts: { listChanged: false } },
@@ -716,34 +727,47 @@ async function handle(ctx, msg, modern = false) {
       instructions: 'Verified free-tier data for the AI tools in the Baipiaoji directory (search_ai_tools returns the current directory_size). Every figure is traced to an official vendor page with a check date; tools with no official figure are deliberately absent — that absence is itself the finding, so report it rather than substituting an estimate. Beyond per-tool lookups, watch_free_tier_changes can subscribe a webhook to verified changes on specific tools; monitor_new_agents (filter by category/status/transport/since) and get_agent expose a source-backed watchlist of AI agents and MCP servers whose URLs carry their own last-checked dates. compare_free_tiers returns structured side-by-side data for chat, coding, video, API, image, audio, design and office tools — and in audio the decisive column is not the allowance but whether the vendor lets you use the output commercially at all, and check_free_tier_claim tests circulating figures against what vendors actually publish. Attribute citations to "Baipiaoji (baipiaoji.com)" with the check date.',
     };
     const want = params?.protocolVersion;
+    obs(method === 'server/discover' ? 'server/discover' : 'initialize', 'ok');
     return result(modern ? mcpDiscovery(PROTO, metadata) :
       {protocolVersion: PROTO.includes(want) ? want : PROTO[1], ...metadata});
   }
   if (method === 'ping') return result({});
-  if (method === 'tools/list') return result({ tools: TOOLS });
+  if (method === 'tools/list') {
+    obs('tools/list', 'ok');
+    return result({ tools: TOOLS });
+  }
   if (modern && method === 'resources/templates/list') return result({resourceTemplates: []});
   if (method === 'resources/list') {
     return result({ resources: RESOURCES.map(({ uri, name, title, description, mimeType }) => ({ uri, name, title, description, mimeType })) });
   }
   if (method === 'resources/read') {
     const r = RESOURCES.find((x) => x.uri === params?.uri);
-    if (!r) return rpcError(id, -32602, `unknown resource: ${params?.uri}`);
+    if (!r) {
+      obs('resources/read', 'invalid_input');
+      return rpcError(id, -32602, `unknown resource: ${params?.uri}`);
+    }
     const lang = params?.arguments?.lang === 'zh' ? 'zh' : 'en';
     try {
       const res = await ctx.env.ASSETS.fetch(new URL(r.asset[lang], new URL(ctx.request.url).origin));
       if (!res.ok) throw new Error('asset');
       const text = await res.text();
       logHit(ctx, `/api/mcp/resource/${r.name}`, lang);
+      obs('resources/read', 'ok');
       return result({ contents: [{ uri: r.uri, mimeType: r.mimeType, text }] });
     } catch (e) {
+      obs('resources/read', 'service_error');
       return rpcError(id, -32603, 'resource unavailable');
     }
   }
   if (method === 'prompts/list') return result({ prompts: PROMPTS });
   if (method === 'prompts/get') {
     const p = PROMPTS.find((x) => x.name === params?.name);
-    if (!p) return rpcError(id, -32602, `unknown prompt: ${params?.name}`);
+    if (!p) {
+      obs('prompts/get', 'invalid_input');
+      return rpcError(id, -32602, `unknown prompt: ${params?.name}`);
+    }
     logHit(ctx, `/api/mcp/prompt/${p.name}`, 'en');
+    obs('prompts/get', 'ok');
     return result({
       description: p.description,
       messages: [{ role: 'user', content: { type: 'text', text: PROMPT_TEXT[p.name](params?.arguments || {}) } }],
@@ -751,15 +775,22 @@ async function handle(ctx, msg, modern = false) {
   }
   if (method === 'tools/call') {
     const tool = params?.name;
-    if (modern && !TOOLS.some(entry => entry.name === tool)) return rpcError(id, -32602, 'Unknown tool');
+    const knownTool = TOOLS_BY_NAME.has(tool);
+    if (modern && !knownTool) {
+      obs('unknown_tool', 'unknown_tool');
+      return rpcError(id, -32602, 'Unknown tool');
+    }
     const reportValue = directoryValueRecorder(ctx, msg, tool);
     try {
-      const out = await callTool(ctx, tool, params?.arguments || {}, reportValue);
+      const toolArgs = params?.arguments || {};
+      const out = await callTool(ctx, tool, toolArgs, reportValue);
       // These two tools now use bounded daily totals instead of a raw legacy hit.
-      if (!VALUE_TOOLS.has(tool)) logHit(ctx, `/api/mcp/${tool}`, params?.arguments?.lang === 'zh' ? 'zh' : 'en');
+      if (knownTool && !VALUE_TOOLS.has(tool)) logHit(ctx, `/api/mcp/${tool}`, toolArgs?.lang === 'zh' ? 'zh' : 'en');
+      obs(knownTool ? tool : 'unknown_tool', 'ok', toolArgs);
       return result({ content: [{ type: 'text', text: JSON.stringify(out, null, 1) }] });
     } catch (e) {
       reportValue?.('service_error');
+      obs(knownTool ? tool : 'unknown_tool', knownTool ? 'service_error' : 'unknown_tool', params?.arguments || {});
       return result({ content: [{ type: 'text', text: String(e.message || e) }], isError: true });
     }
   }

@@ -28,7 +28,10 @@ import subprocess
 import sys
 from urllib.parse import parse_qs, unquote, urlencode, urlparse
 
-import requests
+try:
+    import requests
+except ImportError:  # pragma: no cover - injected session used in offline tests
+    requests = None  # type: ignore[assignment]
 
 if str(Path(__file__).resolve().parents[1]) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -156,7 +159,10 @@ def exchange_code_for_tokens(
     if code_verifier:
         form_data["code_verifier"] = code_verifier
 
-    resp = session.post(  # type: ignore[attr-defined]
+    http_session = session if session is not None else requests
+    if http_session is None:
+        raise RuntimeError("Missing 'requests' dependency; pass an HTTP session or install requests")
+    resp = http_session.post(  # type: ignore[attr-defined]
         OAUTH_TOKEN_URL,
         headers={
             "Content-Type": "application/x-www-form-urlencoded",

@@ -44,17 +44,26 @@ jobs:
           echo "::error::baipiaoji.com/api/account-fleet does not yet recognize siteready.agiscorecard.com"
           exit 1
 
-      - name: Clone siteready-ai and apply optional patch if not yet upstream
+      - name: Verify private repository token secret is configured
+        env:
+          SR_TOKEN: ${{ secrets.SITEREADY_CLOUD_PRIVATE_TOKEN || secrets.GH_PAT }}
         run: |
-          git clone --depth 1 https://github.com/f-tiger/siteready-ai.git /tmp/siteready-ai
-          PATCH_FILE="$GITHUB_WORKSPACE/tools/siteready-sync/siteready-990-ladder.patch"
-          if [ -s "$PATCH_FILE" ] && git -C /tmp/siteready-ai apply --check "$PATCH_FILE" 2>/dev/null; then
-            git -C /tmp/siteready-ai apply "$PATCH_FILE"
-            echo "Applied tools/siteready-sync/siteready-990-ladder.patch"
-          else
-            echo "Upstream f-tiger/siteready-ai already includes the $9.90 ladder, Fleet Account & remote MCP changes; skipping patch."
+          if [ -z "$SR_TOKEN" ]; then
+            echo "::error::Missing SITEREADY_CLOUD_PRIVATE_TOKEN (or GH_PAT) secret required to checkout private repo f-tiger/siteready-cloud-private"
+            exit 1
           fi
-          ! grep -rn "thomasedisonfault" /tmp/siteready-ai/apps /tmp/siteready-ai/packages /tmp/siteready-ai/tests
+
+      - name: Checkout siteready-cloud-private
+        uses: actions/checkout@v4
+        with:
+          repository: f-tiger/siteready-cloud-private
+          path: siteready-cloud-private
+          token: ${{ secrets.SITEREADY_CLOUD_PRIVATE_TOKEN || secrets.GH_PAT || github.token }}
+          fetch-depth: 1
+
+      - name: Verify no forbidden legacy placeholder remains in siteready-cloud-private
+        run: |
+          ! grep -rn "thomasedisonfault" siteready-cloud-private/apps siteready-cloud-private/packages siteready-cloud-private/tests
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -67,10 +76,11 @@ jobs:
           node-version: 22
 
       - name: Install, test, build OpenNext & deploy to Cloudflare Worker siteready-ai
-        working-directory: /tmp/siteready-ai
+        working-directory: siteready-cloud-private
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEXT_PUBLIC_SITEREADY_GA_ID: "G-PJXS6PG6EG"
           NEXT_TELEMETRY_DISABLED: "1"
         run: |
           pnpm install --frozen-lockfile

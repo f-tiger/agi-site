@@ -17,16 +17,26 @@ import re
 import subprocess
 from urllib.parse import urlparse
 
-import edge_tts
-import numpy as np
+try:
+    import edge_tts
+except ImportError:  # pragma: no cover - optional when only rendering Pillow overlays
+    edge_tts = None
+try:
+    import numpy as np
+except ImportError:  # pragma: no cover
+    np = None
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
-import soundfile as sf
+try:
+    import soundfile as sf
+except ImportError:  # pragma: no cover
+    sf = None
 
 from ecoback_shorts.creative_packs import (
     cta_line_for,
     draw_site_brand_badge,
     draw_phone_frame,
     entrance_overlay,
+    format_first3s_cta_badge,
     get_creative_pack,
     render_caption_variant,
     render_hook_variant,
@@ -432,6 +442,19 @@ def render_hook_top_overlay(meta: dict, angle_index: int, out_png: Path) -> None
     for ln in lines:
         _draw_stroked_text(d, (60, y), ln, f_hook, fill=(255, 255, 255, 255), stroke_fill=(12, 18, 30, 240), stroke_width=5)
         y += 54
+
+    _draw_pill_badge(
+        d,
+        58,
+        1232,
+        format_first3s_cta_badge(meta),
+        _font(BOLD_FONT, 22),
+        (10, 77, 122, 238),
+        (255, 255, 255, 255),
+        max_right=900,
+        height=44,
+        radius=22,
+    )
 
     im.save(out_png)
 

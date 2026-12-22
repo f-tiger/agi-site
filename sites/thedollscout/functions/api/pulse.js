@@ -6,8 +6,11 @@ import { cachedAggregate } from '../../lib/aggregate-cache.js';
 // tokens lack D1 read). Rows before 2026-08-30 belong to the retired site and are excluded.
 // Same host list as tools/fleet/ai_referrals.py; cached an hour at the edge.
 const HOSTS = ['chatgpt', 'chat.openai', 'perplexity', 'claude.ai', 'copilot', 'gemini.google', 'you.com', 'kagi', 'poe.com', 'mistral', 'deepseek', 'kimi', 'doubao', 'yiyan', 'metaso'];
-const AI = '(' + HOSTS.map((h) => `ref LIKE '%${h}%'`).join(' OR ') + ')';
-const HUMAN = "ev = '' AND d >= date('now','-28 days') AND d >= '2026-08-30' AND path NOT LIKE '/__ci%'";
+const isAiHost = (raw) => {
+  if (!raw) return false;
+  const lower = String(raw).toLowerCase();
+  return HOSTS.some((h) => lower.includes(h));
+};
 
 // 2026-09-25: 失败绝不带 max-age。这个 helper 原先把 `public, max-age=3600` 贴在每个状态码上,
 // 于是一次 D1 报错会被任何中间缓存冻住一小时,把瞬时故障放大成一小时的仪器停摆。
@@ -59,25 +62,32 @@ const srcBucket = (host, self) => {
 async function readPulse({ request, env }) {
   if (!env.HITS) return json({ ok: false, error: 'no_db' }, 503);
   try {
+    // Single 28d hits scan consolidating total human PV, AI referrer hosts, channel
+    // buckets, and affiliate_click_28d (-75% D1 reads vs 4 separate table scans).
     const q = await env.HITS.prepare(
-      `SELECT '_total' AS host, COUNT(*) AS n FROM hits WHERE ${HUMAN} ` +
-      `UNION ALL SELECT ref AS host, COUNT(*) AS n FROM hits WHERE ${HUMAN} AND ${AI} GROUP BY ref ORDER BY n DESC`
+      `SELECT ev, ref AS host, COUNT(*) AS n FROM hits ` +
+      `WHERE ev IN ('', 'affiliate_click') AND d >= date('now','-28 days') AND d >= '2026-08-30' AND path NOT LIKE '/__ci%' ` +
+      `GROUP BY ev, ref ORDER BY n DESC`
     ).all();
-    let human_pv = 0; const by_host = {};
-    for (const r of (q.results || [])) {
-      if (r.host === '_total') human_pv = r.n | 0; else if (r.host) by_host[r.host] = r.n | 0;
-    }
-    const ai_ref = Object.values(by_host).reduce((a, b) => a + b, 0);
-    // 渠道构成(2026-09-15):同一个 HUMAN 谓词再 group 一次 ref,按 ref_sources.txt 分桶。
-    // sum(by_source) 应等于 human_pv —— 对不上就是 ref 存成了整条 URL 或分类器漂了。
-    const q2 = await env.HITS.prepare(
-      `SELECT ref AS host, COUNT(*) AS n FROM hits WHERE ${HUMAN} GROUP BY ref ORDER BY n DESC LIMIT 1000`
-    ).all();
+    let human_pv = 0;
+    let affiliate_click_28d = 0;
+    const by_host = {};
     const self_host = srcHost(new URL(request.url).hostname);
     const by_source = { search: 0, ai: 0, fleet: 0, social: 0, self: 0, direct: 0, other: 0 };
     const by_search = {}; const by_fleet = {}; const by_other = {};
-    for (const r of (q2.results || [])) {
-      const h = srcHost(r.host); const n = r.n | 0; const b = srcBucket(h, self_host);
+    for (const r of (q.results || [])) {
+      const ev = String(r.ev == null ? '' : r.ev);
+      const n = r.n | 0;
+      if (ev === 'affiliate_click') {
+        affiliate_click_28d += n;
+        continue;
+      }
+      if (ev !== '') continue;
+      const rawHost = r.host || '';
+      human_pv += n;
+      if (rawHost && isAiHost(rawHost)) by_host[rawHost] = (by_host[rawHost] || 0) + n;
+      const h = srcHost(rawHost);
+      const b = srcBucket(h, self_host);
       by_source[b] += n;
       if (b === 'search') by_search[h] = (by_search[h] || 0) + n;
       else if (b === 'fleet') by_fleet[h] = (by_fleet[h] || 0) + n;
@@ -85,16 +95,13 @@ async function readPulse({ request, env }) {
       // 这是舰队第一方的外链监测:嵌入件、目录页、awesome-list 里的链接,送来过真人就出现在这里。
       else if (b === 'other') by_other[h] = (by_other[h] || 0) + n;
     }
+    const ai_ref = Object.values(by_host).reduce((a, b) => a + b, 0);
     // 钱线(2026-09-21 舰队钱线仪表盘,读侧 tools/fleet/money_line.py):只出聚合计数,08-30 前的旧站行不计。
-    let money = null;
+    const money = { days: 28, affiliate_click_28d };
     try {
-      const m = await env.HITS.prepare("SELECT COUNT(*) AS n FROM hits WHERE ev='affiliate_click' AND d >= date('now','-28 days') AND d >= '2026-08-30' AND path NOT LIKE '/__ci%'").all();
-      money = { days: 28, affiliate_click_28d: (((m.results || [])[0] || {}).n | 0) };
-      try {
-        const o = await env.HITS.prepare('SELECT state, COUNT(*) AS n FROM wb_orders GROUP BY state').all();
-        money.member_orders_by_state = Object.fromEntries((o.results || []).map((r) => [String(r.state), r.n | 0]));
-      } catch (e) { money.member_orders_by_state = null; }
-    } catch (e) { money = null; }
+      const o = await env.HITS.prepare('SELECT state, COUNT(*) AS n FROM wb_orders GROUP BY state').all();
+      money.member_orders_by_state = Object.fromEntries((o.results || []).map((r) => [String(r.state), r.n | 0]));
+    } catch (e) { money.member_orders_by_state = null; }
     return json({ ok: true, days: 28, human_pv, ai_ref, by_host, by_source, by_search, by_fleet, by_other, money, generated: new Date().toISOString() });
   } catch (e) {
     return json({ ok: false, error: 'query_failed' }, 500);

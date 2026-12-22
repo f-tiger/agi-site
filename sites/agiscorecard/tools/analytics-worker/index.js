@@ -320,7 +320,10 @@ const agiEventsIndexed = new WeakSet();
 function ensureAgiEventIndexes(db, ctx) {
   if (!db || typeof db.exec !== 'function' || agiEventsIndexed.has(db)) return;
   agiEventsIndexed.add(db);
-  const p = Promise.resolve().then(() => db.exec('CREATE INDEX IF NOT EXISTS idx_events_name_day ON events(name, day)')).catch(function () {});
+  const p = Promise.resolve().then(async () => {
+    await db.exec('CREATE INDEX IF NOT EXISTS idx_events_name_day ON events(name, day)');
+    await db.exec('CREATE INDEX IF NOT EXISTS idx_events_name_loc_day ON events(name, location, day)');
+  }).catch(function () {});
   if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(p);
 }
 
@@ -565,25 +568,25 @@ const fleetWrappedWorker = {
     // binding, so the fleet heartbeat needs no token (the repo's tokens lack D1 read).
     // Same host list as tools/fleet/ai_referrals.py; cached an hour at the edge.
     if (url.pathname === '/api/pulse' && request.method === 'GET') {
-      return aggregateCache(request, ctx, 'pulse', 3600, () => { ensureAgiEventIndexes(env.EVENTS, ctx); return pulseResponse(env, url); });
+      return aggregateCache(request, ctx, 'pulse', 7200, () => { ensureAgiEventIndexes(env.EVENTS, ctx); return pulseResponse(env, url); });
     }
     if (url.pathname === '/api/video-growth' && request.method === 'GET') {
-      return aggregateCache(request, ctx, 'video-growth', 3600, () => videoGrowth(env));
+      return aggregateCache(request, ctx, 'video-growth', 7200, () => videoGrowth(env));
     }
     if (url.pathname === '/api/mcp-usage' && request.method === 'GET') {
-      return aggregateCache(request, ctx, 'mcp-usage', 3600, () => mcpUsageResponse(env.EVENTS, mcpToolNames));
+      return aggregateCache(request, ctx, 'mcp-usage', 7200, () => { ensureAgiEventIndexes(env.EVENTS, ctx); return mcpUsageResponse(env.EVENTS, mcpToolNames); });
     }
     if (url.pathname === '/api/thesis-growth' && request.method === 'GET') {
-      return aggregateCache(request, ctx, 'thesis-growth', 3600, () => thesisGrowth(env));
+      return aggregateCache(request, ctx, 'thesis-growth', 7200, () => thesisGrowth(env));
     }
 
     // /api/crowd (2026-09-27): how readers answered the one question the site asks —
     // "when does AGI arrive?" — as five bucket counts. Shown only AFTER a reader answers
     // (showing the crowd first makes answers copy the crowd: Salganik/Dodds/Watts 2006).
-    // Counts only, all-time, human rows; cached an hour like /api/pulse, so a page view
+    // Counts only, all-time, human rows; cached at the edge, so a page view
     // never touches D1 (idx_events_name keeps a miss at ~120 rows).
     if (url.pathname === '/api/crowd' && request.method === 'GET') {
-      return aggregateCache(request, ctx, 'crowd', 3600, () => crowdResponse(env));
+      return aggregateCache(request, ctx, 'crowd', 7200, () => crowdResponse(env));
     }
 
     // /api/trends 同样有服务端缓存:SunWatch、autopilot、部署自检与外部调用方(09-26 一天 53 次)共用一份结果。
@@ -1412,7 +1415,7 @@ export async function crowdResponse(env) {
 }
 
 export async function pulseResponse(env, url) {
-  const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' };
+  const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=7200', 'access-control-allow-origin': '*' };
   // 失败绝不带 max-age(2026-09-25 舰队规矩,check_pulse_cache.py 断言):aggregate-cache 确实不收非 ok 的
   // 响应,但这个 header 仍然在告诉浏览器与任何中间代理「这个 500 可以替我重放一小时」——那正是当天把一次
   // D1 报错读成 200 带真数字的那条路径。
@@ -1519,9 +1522,9 @@ export const FOCUS_SQL = `SELECT name AS event, location, label, COUNT(*) AS n F
   AND location IN ('home_focus_en','home_focus_zh','evidence_context_en','evidence_context_zh','grade_game_en','grade_game_zh')
   GROUP BY name, location, label ORDER BY name, location, label`;
 
-// /skill.md is an installable skill, not a mirror of /skill.
+// /skill.md and /SKILL.md are installable skills, not mirrors of /skill or /SKILL.
 export function markdownCanonical(pathname) {
-  if (pathname === '/skill.md' || !pathname.endsWith('.md')) return null;
+  if (pathname === '/skill.md' || pathname === '/SKILL.md' || !pathname.endsWith('.md')) return null;
   return pathname === '/index.md' ? '/' : pathname.slice(0,-3);
 }
 

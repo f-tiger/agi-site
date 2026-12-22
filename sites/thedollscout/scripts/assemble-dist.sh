@@ -36,6 +36,7 @@ rsync -a \
   --exclude '/functions' \
   --exclude '/lib' \
   --exclude '/migrations' \
+  --include '/SKILL.md' \
   --exclude '*.md' \
   --exclude '.gitignore' \
   --exclude 'wrangler.toml' \

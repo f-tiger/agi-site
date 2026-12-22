@@ -79,6 +79,10 @@ jobs:
           python3 tools/gen_tradetwin_playbooks.py || echo "::warning::tradetwin playbooks render failed"
           # TradeTwin deterministic Google Ads Editor CSV + daily Federal Register tariff social drafts (published=false)
           python3 tools/gen_tradetwin_growth_pack.py || echo "::warning::tradetwin growth pack render failed"
+          # Live 2026 US-China Tariff Shock & Recall Index leaderboard + RSS 2.0 feed + CC-BY-4.0 DR96 dataset mirror
+          python3 tools/gen_tariff_shock_index.py || echo "::warning::tariff shock index render failed"
+          python3 tools/gen_feed.py || echo "::warning::feed render failed"
+          python3 tools/export_dr96_dataset.py --out ../../datasets/us-china-hts-section-301 || echo "::warning::DR96 dataset export failed"
       - name: Commit refreshed data (schedule/dispatch only)
         if: github.event_name != 'push'
         # Best effort: a rebase conflict on the write-back must not block publishing.
@@ -94,10 +98,12 @@ jobs:
                    sites/buysomething/site/passports.json sites/buysomething/site/recalls.json \
                    sites/buysomething/site/s301-ladder.json sites/buysomething/site/landed-cost.html \
                    sites/buysomething/site/import-rule-changes.json sites/buysomething/site/import-rule-changes.html \
+                   sites/buysomething/site/tariff-shock-index.html sites/buysomething/site/feed.xml \
                    sites/buysomething/data/expansion-queue.json sites/buysomething/site/tradetwin.html sites/buysomething/site/zh/tradetwin.html sites/buysomething/site/sitemap.xml sites/buysomething/site/llms.txt \
                    sites/buysomething/data/growth-pack/google-ads-editor-import.csv sites/buysomething/data/growth-pack/tariff-social-drafts.json sites/buysomething/data/growth-pack/tariff-social-drafts.md; do
             git add "$f" 2>/dev/null || true
           done
+          git add datasets/us-china-hts-section-301 2>/dev/null || true
           git add sites/buysomething/site/tradetwin/*.html 2>/dev/null || true
           git add sites/buysomething/site/zh/tradetwin/*.html 2>/dev/null || true
           git add sites/buysomething/site/hts/*.html 2>/dev/null || true
@@ -128,6 +134,9 @@ jobs:
                    data/growth-pack/google-ads-editor-import.csv data/growth-pack/tariff-social-drafts.json data/growth-pack/tariff-social-drafts.md \
                    data/expansion-queue.json \
                    site/embed/tradetwin-widget.js tradetwin-audit.js \
+                   site/tariff-shock-index.html site/feed.xml \
+                   site/.well-known/agent-card.json site/.well-known/agent.json \
+                   site/SKILL.md site/llms-full.txt site/for-agents.md \
                    site/robots.txt site/sitemap.xml site/llms.txt \
                    site/16507d8e1997c4be371f5fbaf7ac1985.txt; do
             [ -f "$f" ] || { echo "::error::missing $f"; exit 1; }
@@ -162,6 +171,9 @@ jobs:
           python3 tools/gen_tradetwin_growth_pack.py --check
           python3 tools/gen_hts_teardowns.py --selftest
           python3 tools/gen_hts_teardowns.py --check
+          python3 tools/gen_tariff_shock_index.py --selftest --check
+          python3 tools/gen_feed.py --selftest --check
+          python3 tools/export_dr96_dataset.py --selftest
           node tools/activate_tradetwin_checkout.mjs --selftest
           node tools/sync_tradetwin_web3.mjs --selftest
           node tools/test_mcp.mjs

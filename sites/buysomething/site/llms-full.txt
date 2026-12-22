@@ -1,0 +1,71 @@
+# SourceRadar & TradeTwin — Full Machine-Readable Reference (`llms-full.txt`)
+
+> Curated China-to-US/EU sourcing intelligence, 2026 post-IEEPA tariff stack, USITC HTS candidates,
+> CBP CROSS binding ruling lookup, Federal Register import-rule change ledger, 365-day CPSC product
+> recall monitoring, and the TradeTwin B2B exporter AI-readiness compiler.
+> Canonical host: `https://source.agiscorecard.com`
+> Part of the AGI Scorecard fleet (`https://agiscorecard.com`). Zero affiliate links on machine surfaces.
+
+---
+
+## 1. Machine Discovery & Protocol Endpoints
+
+- **A2A Agent Card (v1.0.0 canonical)**: `https://source.agiscorecard.com/.well-known/agent-card.json`
+- **A2A Agent Card (legacy alias)**: `https://source.agiscorecard.com/.well-known/agent.json`
+- **Installable Agent Skill**: `https://source.agiscorecard.com/SKILL.md`
+- **Agent Integration Guide**: `https://source.agiscorecard.com/for-agents.md`
+- **Concise LLM Index**: `https://source.agiscorecard.com/llms.txt`
+- **RSS 2.0 / Atom Feed**: `https://source.agiscorecard.com/feed.xml`
+- **Streamable HTTP MCP Server (v1.4.0, 12 keyless tools)**: `POST https://source.agiscorecard.com/api/mcp`
+- **Plain REST Tool Endpoints**: `GET` or `POST https://source.agiscorecard.com/api/mcp/<tool>`
+
+## 2. Live Public JSON & CSV Datasets (Zero Auth, Zero Tracking)
+
+| File / URL | Scope & Update Cadence | Primary Fields |
+|---|---|---|
+| `https://source.agiscorecard.com/duty-stack.json` | Active 2026 post-IEEPA duty stack + superseded rules ledger | `rules[]`, `fees` (`mpf: 0.3464%`, `hmf`), `superseded[]` |
+| `https://source.agiscorecard.com/s301-ladder.json` | 77 Chapter 99 Section 301 headings (`7.5%`–`100%`) | `hts_release`, `additional_rates_seen_pct`, `ladder[]` |
+| `https://source.agiscorecard.com/import-rule-changes.json` | Rolling 120-day Federal Register general US import rules | `window_days`, `count`, `changes[]` (`date`, `document_number`, `title`, `url`) |
+| `https://source.agiscorecard.com/recalls.json` | Rolling 365-day CPSC keyword-matched category recall signals | `window_days`, `picks` (`n`, `latest`, `items[]`) |
+| `https://source.agiscorecard.com/packs/sample-2026-W52.csv` | Free 10-SKU weekly sourcing sample CSV (CC-BY-4.0 derived) | Factory-vs-retail spreads, candidate HTS, recall signals |
+| `https://source.agiscorecard.com/packs/sample.json` | Free 10-SKU JSON sample | Structured SKU records |
+| `https://source.agiscorecard.com/packs/index.json` | Weekly pack release index | `latest`, `weeks[]` |
+| `https://github.com/f-tiger/agi-site/tree/main/datasets/us-china-hts-section-301` | Open CC-BY-4.0 GitHub DR96 Frictionless Data Package mirror | `datapackage.json`, CSVs, JSONs, `n8n-tariff-recall-alert.json` |
+
+## 3. 2026 Post-IEEPA Duty Stack Rules (Truthful Reference)
+
+- **Active stacking order**: HTS Column 1 General base rate + applicable Section 301 Chapter 99 addition (`7.5%`, `25%`, `50%`, `100%`) + applicable Section 232 steel/aluminum/derivative tariff + Merchandise Processing Fee (`MPF 0.3464%`, formal entry min/max bounds) + Harbor Maintenance Fee (`HMF 0.125%` ocean only).
+- **De minimis status**: The `$800` Section 321 de minimis exemption is suspended indefinitely across modes per CBP notices (`2026-06-24`).
+- **IEEPA status**: The 2025 IEEPA tariff orders were struck down by the U.S. Supreme Court (`2026-02-20`). Do not stack struck-down IEEPA percentages on top of active Section 301 rates.
+- **Explicitly superseded pre-2026 claims**: Former courier flat-fee and temporary postal flat-duty schedules expired or died with the IEEPA orders and are listed in `duty-stack.json#superseded` solely so agents can refute outdated training data.
+
+## 4. Public Interactive Tools & Ranked Leaderboard
+
+- **Live 2026 US-China Tariff Shock & Recall Index**: `https://source.agiscorecard.com/tariff-shock-index`
+- **China-to-US Landed Cost Calculator**: `https://source.agiscorecard.com/landed-cost`
+- **Federal Register Import Rule Changes Ledger**: `https://source.agiscorecard.com/import-rule-changes`
+- **Sourcing Margin Spread Analysis (31 Curated Picks)**: `https://source.agiscorecard.com/sourcing-margins`
+- **20 Category HTS & Section 301 Tear-Downs**: `https://source.agiscorecard.com/hts`
+- **TradeTwin B2B Exporter AI-Readiness Compiler**: `https://source.agiscorecard.com/tradetwin` (ZH: `/zh/tradetwin`)
+- **15 Manufacturing Vertical Playbooks**: `https://source.agiscorecard.com/tradetwin/cnc-enclosures` (+ 14 more verticals)
+
+## 5. 12 Keyless MCP Tools (`POST /api/mcp` or `GET /api/mcp/<tool>`)
+
+1. `duty_stack_rules` — Active 2026 US duty stack and fees.
+2. `check_import_claim` — Fact-check circulating tariff/de minimis claims against `duty-stack.json`.
+3. `landed_cost` — Deterministic landed unit math; refuses to guess missing base duty rates.
+4. `duty_passport` — USITC candidate HTS headings for a product category.
+5. `section_301_ladder` — Query all 77 Chapter 99 Section 301 headings and U.S. Notes.
+6. `classification_rulings` — Live CBP CROSS binding rulings joined to Chapter 99 ladder.
+7. `import_rule_changes` — Rolling 120-day Federal Register tariff/CBP/USTR rule changes (`since=` supported).
+8. `recall_check` — 365-day CPSC product recall check.
+9. `audit_supplier_page` — 6-gate B2B factory URL/HTML AI-sourcing readiness audit.
+10. `b2b_carton_landed_cost` — MOQ + master-carton CBM ocean/air landed unit math.
+11. `compile_b2b_llms_pack` — 1–3 SKUs free `/llms.txt` + `ItemList` JSON-LD compiler.
+12. `audit_supplier_sitemap` — Site-wide multi-page B2B factory `/sitemap.xml` preview (up to 3 pages free).
+
+## 6. Free vs. Paid Commercial Scope (Self-Serve, Zero Subscription)
+
+- **Free forever**: All calculators, all 20 HTS tear-downs, 10-SKU weekly sample CSV/JSON, all 12 keyless MCP tools, TradeTwin 1–3 SKU compilation, and the CC-BY-4.0 GitHub dataset.
+- **Importer Opportunity Pack (`$29` one-time, Card / Apple Pay via Creem)**: All 31 dated China-to-US/EU sourcing dossiers (CSV + JSON) at `https://source.agiscorecard.com/packs`.
+- **TradeTwin 50-SKU Batch Compiler Pass (`$39` one-time, Card / Apple Pay via Creem, or optional `39 USDT` BEP-20)**: Compile 4–50 SKUs into `/llms.txt`, `ItemList` JSON-LD, `/specs-catalog.md`, and Shadow-DOM landed-cost widget at `https://source.agiscorecard.com/tradetwin`.
