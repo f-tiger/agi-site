@@ -1,10 +1,10 @@
 # MOSS (Evolutionary Furnace V4 · Evergreen) RSI CEO 每日商业胜率复盘与基因进化报告
 
-- **复盘时间 (UTC)**：`2026-12-22T22:28:41Z` | **演化炉实时热加载源**：`live_sibling_git:b3a009c96317` (`v0.3.0`)
-- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **两层单调棘轮门禁**：`65/65 PASS` (`hard=42`, `soft=23`, `ossification_risk=False`)
+- **复盘时间 (UTC)**：`2026-12-22T22:42:26Z` | **演化炉实时热加载源**：`embedded_v4_fallback` (`v0.3.0-embedded-v4`)
+- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **两层单调棘轮门禁**：`63/65 PASS` (`hard=42`, `soft=23`, `ossification_risk=False`)
 - **真金白银基线（Vending-Bench 2 口径）**：Creem 实付 **`$0.00`** | Amazon.de 累计净佣 **`€30.83`**（28d `/dp/` 点击占比 `25.0%`）
 - **在途赌注 PPoS 序贯早停监控**：扫描 `38` 笔开放赌注 | 无望早停止损 `['tds-aggregate-cache-d1-1223']` | 零到达断桥告警 `[]` | 优效提前锁定 `[]`
-- **本轮已解决痛点数 / 观察冷却赌注数**：`8` 已代码闭环 / `1` 在途观察冷却 -> **下一主攻痛点**：`PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001`
+- **本轮已解决痛点数 / 观察冷却赌注数**：`7` 已代码闭环 / `2` 在途观察冷却 -> **下一主攻痛点**：`PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001`
 - **IDS 现金流速动态建议配权**：`{'E1_getecoback_de_au': 21, 'E2_siteready_b2b': 37, 'E3_thedollscout_us': 16, 'E4_buysomething_sourceradar': 16, 'E5_baipiaoji': 10}`
 
 ## 一、曝光时钟（Exposure-Clock）9 臂全动态胜率排行榜
@@ -23,7 +23,7 @@
 
 ## 二、V4 演化炉硬门禁（多传感器融合 `B_eff` + `L3→L2→L1` 断裂诊断 + 现金流速 `$/day` + 飞轮 $b_c$）
 
-- **实时热加载母框架**：`f-tiger/evolutionary-furnace` (`live_sibling_git:b3a009c96317`)
+- **实时热加载母框架**：`f-tiger/evolutionary-furnace` (`embedded_v4_fallback`)
 - **已锁死为纯分发/存量模式 (`DISTRIBUTION_AND_STOCK_ONLY`)**：`['E2_siteready_b2b', 'E3_thedollscout_us', 'E4_buysomething_sourceradar']`（禁止微调按钮/文案/UI）
 
 | 引擎 | 14d 多传感器 `B_eff / B_min` | 允许变异模式 | 主断裂级 (`L3→L2→L1`) | 期望现金流速 (`$/day`) | `b_c_per_100` |

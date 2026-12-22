@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T21:38:13.854Z",
+  "generated_at": "2026-12-22T22:41:21.636Z",
   "mode": "live",
   "probe_status": "ok",
   "viewports_tested": [
@@ -11,7 +11,7 @@
   "total_checks": 27,
   "counts": {
     "p0_critical": 0,
-    "p1_high": 2,
+    "p1_high": 0,
     "p2_medium": 0
   },
   "issues": [
@@ -32,38 +32,6 @@
       "viewport": "all",
       "summary": "scanned-url-store.ts unreadable (siteready-cloud-private unmounted/unavailable); URL store check unverified",
       "detail": null
-    },
-    {
-      "severity": "P1",
-      "code": "IOS_AUTO_ZOOM_INPUT",
-      "site": "agiscorecard.com",
-      "pageId": "home_cn",
-      "viewport": "mobile_web",
-      "summary": "1 visible input(s) have font-size < 16px on mobile_web",
-      "detail": [
-        {
-          "tag": "input",
-          "id": "agi-bofu-url",
-          "name": "url",
-          "fontSize": 14
-        }
-      ]
-    },
-    {
-      "severity": "P1",
-      "code": "IOS_AUTO_ZOOM_INPUT",
-      "site": "agiscorecard.com",
-      "pageId": "home_cn",
-      "viewport": "app_webview_360",
-      "summary": "1 visible input(s) have font-size < 16px on app_webview_360",
-      "detail": [
-        {
-          "tag": "input",
-          "id": "agi-bofu-url",
-          "name": "url",
-          "fontSize": 14
-        }
-      ]
     }
   ],
   "results": [
@@ -744,7 +712,7 @@
         },
         "overflowPx": 0,
         "overflowCulprits": [],
-        "pageHeightPx": 2355,
+        "pageHeightPx": 2381,
         "firstScreenHeightRatio": 2.6,
         "headerHeightPx": 69,
         "headerLinkCount": 11,
@@ -1013,14 +981,7 @@
         "headerHeightPx": 73,
         "headerLinkCount": 9,
         "headerExternalLeaks": [],
-        "iosZoomInputs": [
-          {
-            "tag": "input",
-            "id": "agi-bofu-url",
-            "name": "url",
-            "fontSize": 14
-          }
-        ],
+        "iosZoomInputs": [],
         "undersizedTargetsCount": 0,
         "undersizedTargetsSample": [],
         "monetizedSolidButtons": 2,
@@ -1064,14 +1025,7 @@
         "headerHeightPx": 95,
         "headerLinkCount": 7,
         "headerExternalLeaks": [],
-        "iosZoomInputs": [
-          {
-            "tag": "input",
-            "id": "agi-bofu-url",
-            "name": "url",
-            "fontSize": 14
-          }
-        ],
+        "iosZoomInputs": [],
         "undersizedTargetsCount": 0,
         "undersizedTargetsSample": [],
         "monetizedSolidButtons": 2,
@@ -1091,24 +1045,7 @@
         "brokenImages": 0
       },
       "screenshotPath": null,
-      "issues": [
-        {
-          "severity": "P1",
-          "code": "IOS_AUTO_ZOOM_INPUT",
-          "site": "agiscorecard.com",
-          "pageId": "home_cn",
-          "viewport": "mobile_web",
-          "summary": "1 visible input(s) have font-size < 16px on mobile_web",
-          "detail": [
-            {
-              "tag": "input",
-              "id": "agi-bofu-url",
-              "name": "url",
-              "fontSize": 14
-            }
-          ]
-        }
-      ]
+      "issues": []
     },
     {
       "site": "agiscorecard.com",
@@ -1132,14 +1069,7 @@
         "headerHeightPx": 95,
         "headerLinkCount": 7,
         "headerExternalLeaks": [],
-        "iosZoomInputs": [
-          {
-            "tag": "input",
-            "id": "agi-bofu-url",
-            "name": "url",
-            "fontSize": 14
-          }
-        ],
+        "iosZoomInputs": [],
         "undersizedTargetsCount": 0,
         "undersizedTargetsSample": [],
         "monetizedSolidButtons": 2,
@@ -1159,24 +1089,7 @@
         "brokenImages": 0
       },
       "screenshotPath": null,
-      "issues": [
-        {
-          "severity": "P1",
-          "code": "IOS_AUTO_ZOOM_INPUT",
-          "site": "agiscorecard.com",
-          "pageId": "home_cn",
-          "viewport": "app_webview_360",
-          "summary": "1 visible input(s) have font-size < 16px on app_webview_360",
-          "detail": [
-            {
-              "tag": "input",
-              "id": "agi-bofu-url",
-              "name": "url",
-              "fontSize": 14
-            }
-          ]
-        }
-      ]
+      "issues": []
     },
     {
       "site": "siteready.agiscorecard.com",

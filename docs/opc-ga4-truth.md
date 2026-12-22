@@ -1,6 +1,6 @@
 # OPC GA4-First Daily Page-Level Operator Report (4-House Mandatory Deep-Dive)
 
-- **Generated (UTC)**: `2026-12-22T21:39:17Z` | **Schema**: `v2` | **Status**: `success`
+- **Generated (UTC)**: `2026-12-22T22:42:20Z` | **Schema**: `v2` | **Status**: `success`
 - **Fleet Daily Pulse (Closed UTC)**: Yesterday (D-1) = **`11`** ext users (`7` engaged) | 7d Engaged = **`39`** (WoW `-29.1%` vs prev 7d `55`)
 - **Residual Bot Filter**: `Direct + Windows + 1920x1080` cluster = `564` users/28d (stripped from primary external decisions).
 

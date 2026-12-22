@@ -1,16 +1,14 @@
 # OPC Multi-Viewport Customer UX & Config-Drift Audit
 
-- **Generated (UTC)**: `2026-12-22T21:38:13.854Z`
+- **Generated (UTC)**: `2026-12-22T22:41:21.636Z`
 - **Mode**: `live` | **Browser Probe**: `ok`
 - **Viewports**: desktop_web (1440x900), mobile_web (375x812), app_webview_360 (360x740)
-- **Summary**: `P0=0`, `P1=2`, `P2=0` across `27` rendered viewport checks
+- **Summary**: `P0=0`, `P1=0`, `P2=0` across `27` rendered viewport checks
 
 ## Detected Defects (Prioritized)
 
 1. **[INFO] `SITEREADY_CLOUD_CHROME_UNVERIFIED`** (`siteready.agiscorecard.com` · `static_hygiene` · `all`): SiteChrome.tsx unreadable (siteready-cloud-private unmounted/unavailable); CHECKOUT_HEADER_LEAK unverified
 2. **[INFO] `SITEREADY_CLOUD_STORE_UNVERIFIED`** (`siteready.agiscorecard.com` · `static_hygiene` · `all`): scanned-url-store.ts unreadable (siteready-cloud-private unmounted/unavailable); URL store check unverified
-3. **[P1] `IOS_AUTO_ZOOM_INPUT`** (`agiscorecard.com` · `home_cn` · `mobile_web`): 1 visible input(s) have font-size < 16px on mobile_web
-4. **[P1] `IOS_AUTO_ZOOM_INPUT`** (`agiscorecard.com` · `home_cn` · `app_webview_360`): 1 visible input(s) have font-size < 16px on app_webview_360
 
 ## Viewport Telemetry Matrix
 
@@ -37,9 +35,9 @@
 | `agiscorecard.com` | `home_en` | `desktop_web` | 0px | 73px | 0 | 0 | 0 | 3/5 | PASS |
 | `agiscorecard.com` | `home_en` | `mobile_web` | 0px | 95px | 0 | 0 | 0 | 3/5 | PASS |
 | `agiscorecard.com` | `home_en` | `app_webview_360` | 0px | 95px | 0 | 0 | 0 | 3/5 | PASS |
-| `agiscorecard.com` | `home_cn` | `desktop_web` | 0px | 73px | 1 | 0 | 0 | 2/3 | PASS |
-| `agiscorecard.com` | `home_cn` | `mobile_web` | 0px | 95px | 1 | 0 | 0 | 2/3 | P1:IOS_AUTO_ZOOM_INPUT |
-| `agiscorecard.com` | `home_cn` | `app_webview_360` | 0px | 95px | 1 | 0 | 0 | 2/3 | P1:IOS_AUTO_ZOOM_INPUT |
+| `agiscorecard.com` | `home_cn` | `desktop_web` | 0px | 73px | 0 | 0 | 0 | 2/3 | PASS |
+| `agiscorecard.com` | `home_cn` | `mobile_web` | 0px | 95px | 0 | 0 | 0 | 2/3 | PASS |
+| `agiscorecard.com` | `home_cn` | `app_webview_360` | 0px | 95px | 0 | 0 | 0 | 2/3 | PASS |
 | `siteready.agiscorecard.com` | `home_marketing` | `desktop_web` | 0px | 65px | 0 | 0 | 0 | 0/0 | PASS |
 | `siteready.agiscorecard.com` | `home_marketing` | `mobile_web` | 0px | 65px | 0 | 0 | 0 | 0/0 | PASS |
 | `siteready.agiscorecard.com` | `home_marketing` | `app_webview_360` | 0px | 65px | 0 | 0 | 0 | 0/0 | PASS |
