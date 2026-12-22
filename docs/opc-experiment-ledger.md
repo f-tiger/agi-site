@@ -1,10 +1,10 @@
 # OPC Closed-Loop Experiment Attribution Ledger (`T+1 / T+3 / T+7`)
 
-- **Generated (UTC)**: `2026-12-22T22:42:22Z`
+- **Generated (UTC)**: `2026-12-22T23:24:00Z`
 - **Isolation Contract**: Stored strictly in `data/opc-experiment-ledger.jsonl` (zero coupling to `data/opc-eval/results/bet-outcomes.jsonl`).
-- **Total Campaigns**: `7` | **Due T+7**: `0` | **Graded Due T+7**: `0` (`100.0%` closure)
-- **Verdicts**: `WIN=0` · `FLAT=0` · `KILL=0` · `PENDING=7`
-- **7d Velocity**: `campaigns_shipped_7d=7` · `atomized_launches_7d=1`
+- **Total Campaigns**: `11` | **Due T+7**: `0` | **Graded Due T+7**: `0` (`100.0%` closure)
+- **Verdicts**: `WIN=0` · `FLAT=0` · `KILL=0` · `PENDING=11`
+- **7d Velocity**: `campaigns_shipped_7d=11` · `atomized_launches_7d=1`
 
 ## Auto-Grading Rubric
 - **`T+1` (24h)**: Live sanity & initial exposure snapshot.
@@ -25,3 +25,7 @@
 | `launch-2026-12-22-siteready-profound-rescue-n273` | `E2_siteready_b2b` | `ENG_06_ATOMIZER_SHIP_LOUDLY` | `2026-12-22T17:00:00Z` | YES | `PENDING` | `OBSERVE` | `https://siteready.agiscorecard.com/vs/profound` |
 | `exp-2026-12-22-e5-badge-telemetry-consensus` | `E5_baipiaoji` | `ENG_05_VIRAL_ARTIFACTS_BC` | `2026-12-22T22:27:05Z` | YES | `PENDING` | `OBSERVE` | `https://baipiaoji.com/submit` |
 | `exp-2026-12-22-e2-siteready-ai-v130-release` | `E2_siteready_b2b` | `ENG_04_OSS_LEADERBOARDS` | `2026-12-22T22:27:19Z` | YES | `PENDING` | `OBSERVE` | `https://github.com/f-tiger/siteready-ai/releases/tag/v1.3.0` |
+| `exp-2026-12-22-cro-e1-dedup-healed-dp-f0-narrow-ai` | `E1_getecoback_de_au` | `ENG_08_COMPETITOR_VACUUM` | `2026-12-22T23:24:00Z` | no | `PENDING` | `OBSERVE` | `https://getecoback.com/guide/schmidbauer-infrarotheizung-test.html` |
+| `exp-2026-12-22-cro-e2-check-domain-telemetry-mcp-rotate` | `E2_siteready_b2b` | `ENG_02_PROTOCOL_AGENT_DIST` | `2026-12-22T23:24:00Z` | YES | `PENDING` | `OBSERVE` | `https://siteready.agiscorecard.com/check/example.com` |
+| `exp-2026-12-22-cro-e3-blank-beacon-28series-seo` | `E3_thedollscout_us` | `ENG_01_SEARCH_GEO_DIET` | `2026-12-22T23:24:00Z` | YES | `PENDING` | `OBSERVE` | `https://thedollscout.com/brands/smiski` |
+| `exp-2026-12-22-cro-e5-mobile-fold-gflow-drawer` | `E5_baipiaoji` | `ENG_09_MONETIZATION_LIFECYCLE` | `2026-12-22T23:24:00Z` | no | `PENDING` | `OBSERVE` | `https://baipiaoji.com/tools/google-flow` |

@@ -230,6 +230,9 @@ body.bpj-drawer-open{overflow:hidden}
 .bpj-drawer-badge-tab[aria-selected="true"]{border-color:#059669;background:#059669;color:#fff}
 .bpj-drawer-code{display:block;width:100%;min-height:58px;padding:8px 10px;border-radius:7px;background:var(--card);border:1.5px solid rgba(5,150,105,.45);color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.45;resize:none;max-width:100%;box-sizing:border-box;cursor:text}
 .bpj-drawer-verify-preview{padding:8px 10px;border-radius:7px;background:var(--card);border:1px solid rgba(16,185,129,.35);font-size:11.8px;line-height:1.48;color:var(--ink-2)}
+.bpj-drawer-fmt-note{margin:0;padding:8px 10px;border-radius:7px;border:1px solid #fcd34d;background:#fffbeb;color:#92400e;font-size:12px;line-height:1.45}
+.bpj-drawer-url-label{display:grid;gap:4px;font-size:12px;font-weight:650;color:var(--ink-2)}
+.bpj-drawer-url-input{width:100%;min-height:44px;padding:8px 10px;border-radius:7px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:16px;line-height:1.4;box-sizing:border-box}
 .bpj-drawer-gate-actions{display:flex;flex-wrap:wrap;gap:8px}
 .bpj-drawer-btn-copy,.bpj-drawer-btn-verify{display:inline-flex;align-items:center;justify-content:center;flex:1 1 138px;min-height:44px;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;box-sizing:border-box;text-align:center}
 .bpj-drawer-btn-copy{border:1px solid #059669;background:var(--card);color:#047857}
@@ -246,6 +249,25 @@ body.bpj-drawer-open{overflow:hidden}
   .bpj-mobile-menu summary,.bpj-mobile-menu nav a,.bpj-languages a,.bpj-share button,.bpj-share a,.bpj-footer-cta,.bpj-footer-cta-ghost,.bpj-footer-grid a,.cat-switcher a,.cat-filter-btn,.cat-board-cta,.cat-ghost-cta,.maker-preflight-cta,#upfrontHome79,.bpj-shell main button{min-height:44px!important}
   .bpj-mobile-menu summary,.bpj-languages a,.bpj-footer-grid a,.maker-preflight-cta,#upfrontHome79{display:inline-flex;align-items:center}
   .bpj-footer-grid a{display:flex;margin:0}
+  .cat-switcher{margin-bottom:10px;padding-bottom:8px;scrollbar-width:none}
+  .cat-switcher::-webkit-scrollbar{display:none}
+  .cat-hero-grid{gap:12px;margin-bottom:12px}
+  body.bpj-shell .cat-hero-main h1{font-size:clamp(24px,6.4vw,30px);margin-bottom:6px}
+  body.bpj-shell .cat-hero-main .answer{font-size:13.5px;line-height:1.48;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .cat-stat-pills,.cat-hero-actions,.cat-filter-pills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%;padding-bottom:2px}
+  .cat-stat-pills::-webkit-scrollbar,.cat-hero-actions::-webkit-scrollbar,.cat-filter-pills::-webkit-scrollbar{display:none}
+  .cat-stat-pills{gap:6px;margin-bottom:10px}
+  .cat-stat-pill{flex:0 0 auto;white-space:nowrap;padding:5px 9px;font-size:12px}
+  .cat-hero-actions{gap:8px;margin-bottom:8px}
+  .cat-hero-actions a,.cat-filter-btn{flex:0 0 auto;white-space:nowrap}
+  .cat-guide-card{padding:12px 14px}
+  .cat-guide-card h2{font-size:15.5px;margin-bottom:4px}
+  .cat-guide-card .answer{font-size:12.5px;line-height:1.45;margin-bottom:8px}
+  .cat-guide-evidence{padding-top:8px;font-size:12px}
+  .cat-guide-evidence p{margin-bottom:4px}
+  .cat-tools-bar{padding:10px 0 8px;gap:8px;margin-bottom:10px}
+  .bpj-shell .go-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 10px}
+  .bpj-shell .go-top a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--tool);border-radius:9px;background:color-mix(in srgb,var(--tool) 8%,var(--card));text-decoration:none;max-width:100%;box-sizing:border-box}
   .bpj-shell main:not(.bpj-pricing) .lt-scroll,.bpj-shell .aw-tablewrap{overflow:visible;margin-inline:0}
   .bpj-shell main:not(.bpj-pricing) .lt-scroll table,.bpj-shell .aw-tablewrap table{display:block;width:100%;min-width:0!important;border-collapse:separate;border:0}
   .bpj-shell main:not(.bpj-pricing) .lt-scroll thead,.bpj-shell .aw-tablewrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

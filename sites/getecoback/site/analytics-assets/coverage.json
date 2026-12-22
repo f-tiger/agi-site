@@ -4,7 +4,7 @@
     "getecoback.com"
   ],
   "measurementId": "G-E2V0Q9SJ9V",
-  "version": "9fff07b5cc70",
+  "version": "8f23635de1cb",
   "assets": [
     "consent.mjs",
     "collector.mjs",
@@ -120,6 +120,11 @@
     },
     {
       "file": "2/index.html",
+      "mode": "excluded",
+      "reason": "redirect"
+    },
+    {
+      "file": "20/index.html",
       "mode": "excluded",
       "reason": "redirect"
     },

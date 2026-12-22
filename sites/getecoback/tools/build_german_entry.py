@@ -140,7 +140,7 @@ def render(path, html):
     if not summary:
         intro = re.search(r'<(?:div|p) class="tldr"[^>]*>(.*?)</(?:div|p)>', html, re.S)
         if intro:
-            clean = re.sub(r'^(?:TL;DR|Kurz(?:fassung|antwort)?|Auf einen Blick)\s*[:·–—]?\s*', '', text(intro[1]), flags=re.I)
+            clean = re.sub(r'^(?:TL;DR|Kurz(?:\s+gesagt|fassung|antwort)?|Auf einen Blick)\s*[:·–—]?\s*', '', text(intro[1]), flags=re.I)
             sentence = re.split(r'(?<=[.!?])\s+(?=[A-ZÄÖÜ])', clean)[0]
             if 15 <= len(sentence) <= 200:
                 summary = sentence

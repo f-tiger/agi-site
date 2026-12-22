@@ -73,7 +73,7 @@ function official(lang){const labels={en:['POP MART · US','Jellycat · countrie
 export function merchantURL(lang,query){const de=lang==='de';return `https://www.amazon.${de?'de':'com'}/s?k=${encodeURIComponent(query)}&tag=${de?'getecoback-21':'ecoback0d-20'}`;}
 function cards({lang,route,esc}){const c=shoppingCopy[lang];return `<div class="shop-categories">${guides.map((g,i)=>`<a class="shop-category" href="${route(lang,'shop/'+g.slug)}"><span class="shop-category-icon" aria-hidden="true">${['▤','▦','◒','✳'][i]}</span><h3>${esc(g[lang].title)}</h3><p>${esc(g[lang].summary)}</p><span class="shop-link-label">${c.guide}</span></a>`).join('')}</div>`;}
 function disclosure(c){return `<p class="shop-disclosure">${c.disclosure}</p>`;}
-function exits({lang,g,route,esc}){const c=shoppingCopy[lang],q=g.queries[lang==='de'?'de':'en'],aff=lang==='de'?'rel="sponsored nofollow noopener"':'rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="guide_exit"';return `<section class="shop-exits" aria-label="${c.shop}"><h2>${c.shop}</h2><p class="shop-market">${c.market}</p><p>${c.searchNote}</p>${disclosure(c)}<div class="shop-merchant-links">${q.map(([label,term])=>`<a class="button" href="${esc(merchantURL(lang,term))}" ${aff} data-shopping-merchant>${esc(label)} · ${c.search}</a>`).join('')}</div><p class="shop-other-market"><a href="${route(c.otherLang,'shop/'+g.slug)}">${c.other}</a></p></section>`;}
+function exits({lang,g,route,esc}){const c=shoppingCopy[lang],q=g.queries[lang==='de'?'de':'en'],aff=lang==='de'?'rel="sponsored nofollow noopener"':'target="_blank" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="guide_exit"';return `<section class="shop-exits" aria-label="${c.shop}"><h2>${c.shop}</h2><p class="shop-market">${c.market}</p><p>${c.searchNote}</p>${disclosure(c)}<div class="shop-merchant-links">${q.map(([label,term])=>`<a class="button" href="${esc(merchantURL(lang,term))}" ${aff} data-shopping-merchant>${esc(label)} · ${c.search}</a>`).join('')}</div><p class="shop-other-market"><a href="${route(c.otherLang,'shop/'+g.slug)}">${c.other}</a></p></section>`;}
 function references({lang,esc}){const c=shoppingCopy[lang];return `<section class="shop-references"><h2>${c.sources}</h2><p>${c.sourceNote}</p><div class="shop-brand-links">${official(lang).map(([name,url])=>`<a href="${url}" rel="noopener">${esc(name)}</a>`).join('')}</div></section>`;}
 const entryCopy={
  en:{tasks:'Start with your task',market:'Shopping destination',us:'United States · English',de:'Germany · Deutsch',uk:'UK · official buying routes',title:'Choose Amazon accessories by task',intro:'Compare verified US models and clearly labelled product-type searches for your collection.',more:'More buying guides'},
@@ -168,7 +168,7 @@ function heroQuickFinderHTML({lang,esc,route}){
  const bundleHref=isDE?merchantURL('de','Museum Gel Haftknete Sammelfiguren'):US_VERIFIED_BY_ID['clear-museum-mounting-gel'].dpUrl;
  const bundleAttrs=isDE
   ?'rel="sponsored nofollow noopener" data-amz-slot="bundle-tip"'
-  :'rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-amz-slot="bundle-tip" data-shopping-item="clear-museum-mounting-gel" data-shopping-placement="card" data-shopping-destination';
+  :'target="_blank" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-amz-slot="bundle-tip" data-shopping-item="clear-museum-mounting-gel" data-shopping-placement="card" data-shopping-destination';
  const bundleTipText=isDE
   ?'Warenkorb-Tipp: Klares Museums-Gel / Staubpflege-Set (ca. 8–14 € Richtwert) gleich mitbestellen, damit Figuren sicher stehen'
   :isZH
@@ -248,7 +248,7 @@ function heroQuickFinderHTML({lang,esc,route}){
    :(isDE?'Bei Amazon.de suchen ↗ *':isZH?'前往 Amazon.com 查看 ↗ *':'Check on Amazon ↗ *');
   const linkAttrs=isDE
    ?'rel="sponsored nofollow noopener" data-amz-slot="hero-finder" data-shopping-merchant'
-   :`rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-amz-slot="hero-finder" data-shopping-item="${esc(p.itemId)}" data-shopping-placement="card" data-shopping-destination`;
+   :`target="_blank" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-amz-slot="hero-finder" data-shopping-item="${esc(p.itemId)}" data-shopping-placement="card" data-shopping-destination`;
   return `<div class="tds-finder-panel" data-finder-panel="${p.id}"${i===0?'':' hidden'}><div class="tds-finder-panel-head"><span class="tds-finder-fit">${esc(p.fitTag)}</span><a class="tds-finder-inline-guide" href="${esc(p.guideHref)}">${esc(p.guideLabel)} →</a></div><h3>${esc(p.title)}</h3><p class="tds-finder-reason">${esc(p.reason)}</p><a class="button amz-cta" href="${esc(href)}" ${linkAttrs}>${esc(ctaText)}</a><p class="tds-ftc-micro">${esc(amzDisclosure)}</p></div>`;
  }).join('');
 

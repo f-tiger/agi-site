@@ -1214,7 +1214,53 @@ function toolPage(tool) {
     ${LOCALE.code==='zh'&&tool.slug==='kimi'?kimiTaskPanel():''}
     ${taskLink ? '' : saveToolEntry(tool)}
     <p class="coverage">${tool.limits ? `<a href="#free-tier-limits">${LOCALE.code === 'zh' ? '查看完整额度与限制' : 'Read the full allowance and conditions'}</a> · ` : ''}<a href="${BASE}/c/${esc(tool.category)}">${LOCALE.code === 'zh' ? '对比同类工具的额度与限制' : 'Compare limits across this category'} →</a>${QUOTA_BOARD_OF[tool.category] ? ` · <a href="${BASE}${QUOTA_BOARD_OF[tool.category][0]}">${esc(QUOTA_BOARD_OF[tool.category][LOCALE.code === 'zh' ? 1 : 2])} →</a>` : ''} · <a href="#sources">${LOCALE.code === 'zh' ? '查看来源与内容日期' : 'Check sources and content dates'}</a></p>
-    <div class="tags">${(tool.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>${tool.category==='video'?'\n    '+videoEntry(BASE,LOCALE.code==='zh','tool-'+tool.slug):''}${tool.category==='search'&&tool.limits&&SRCQ&&Array.isArray(SRCQ.entries)?(() => {
+    <div class="tags">${(tool.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>${tool.category==='video'&&tool.limits&&VIDQ&&Array.isArray(VIDQ.entries)?(() => {
+      const zh = LOCALE.code === 'zh';
+      const preferred = ['kling', 'hailuo', 'vidu', 'pixverse', 'runway'];
+      const peerRows = preferred
+        .filter((slug) => slug !== tool.slug)
+        .map((slug) => ({ t: bySlug.get(slug), vq: VIDQ.entries.find((e) => e.slug === slug) }))
+        .filter(({ t, vq }) => t && vq);
+      if (!peerRows.length) return '';
+      const shortVideoQuota = (vq) => {
+        if (vq.kind === 'daily' && Number.isFinite(vq.per_day)) {
+          return zh ? `每日 ${vq.per_day} 积分（${vq.carryover ? '可结转' : '不结转'}）` : `${vq.per_day} credits/day (${vq.carryover ? 'rollover' : 'no carryover'})`;
+        }
+        if (vq.kind === 'daily' && Array.isArray(vq.per_day_range)) {
+          return zh ? `每日 ${vq.per_day_range[0]}–${vq.per_day_range[1]} 积分` : `${vq.per_day_range[0]}–${vq.per_day_range[1]} credits/day`;
+        }
+        if (vq.kind === 'monthly' && Array.isArray(vq.per_month_contradiction)) {
+          return zh ? `每月 ${vq.per_month_contradiction[0]} 或 ${vq.per_month_contradiction[1]} 积分（官方两口径）` : `${vq.per_month_contradiction[0]} or ${vq.per_month_contradiction[1]} credits/mo (two official figures)`;
+        }
+        if (vq.kind === 'one_time' && Number.isFinite(vq.total)) {
+          return zh ? `一次性 ${vq.total} 积分（${vq.expires ? '有时效' : '不过期'}）` : `One-time ${vq.total} credits (${vq.expires ? 'expires' : 'no expiry'})`;
+        }
+        return zh ? '官方未固定公布数额' : 'Not fixed officially';
+      };
+      const kindLabels = zh
+        ? { daily: '按日刷新', monthly: '按月刷新', one_time: '一次性', unlimited_queued: '不限量排队', unstated: '未公布数额' }
+        : { daily: 'Daily reset', monthly: 'Monthly reset', one_time: 'One-time', unlimited_queued: 'Unlimited queued', unstated: 'Unstated' };
+      return `\n    <section class="panel video-peer-bridge" data-video-peer-bridge="1">
+      <h2>${zh ? '同赛道已核实 AI 视频免费额度速查（含国内直连）' : 'Verified AI video free-tier alternatives at a glance'}</h2>
+      <p style="font-size:13px;color:var(--ink-2);margin:0 0 10px">${zh
+        ? `对比 ${esc(tool.name)}（${(tool._tags || []).includes('需科学上网') ? '需海外网络' : '见上方说明'}）与同赛道已核实官方口径的免费视频工具：`
+        : `Need a different reset model or backup alongside ${esc(tool.name)}? Compare verified peers from our video quota dataset:`}</p>
+      <div class="lt-scroll"><table>
+        <thead><tr><th>${zh ? '工具' : 'Tool'}</th><th>${zh ? '访问 / 周期' : 'Access / cycle'}</th><th>${zh ? '已核实免费额度' : 'Verified free tier'}</th><th>${zh ? '直达' : 'Go'}</th></tr></thead>
+        <tbody>${peerRows.map(({ t, vq }) => {
+          const cnOk = (t._tags || []).includes('国内直连');
+          const access = zh ? (cnOk ? '国内直连' : '海外网络') : (cnOk ? 'CN direct' : 'Global web');
+          return `<tr>
+            <td data-label="${zh ? '工具' : 'Tool'}"><a href="${BASE}/tools/${esc(t.slug)}.html"><b>${esc(t.name)}</b></a></td>
+            <td data-label="${zh ? '访问 / 周期' : 'Access / cycle'}">${esc(access)} · ${esc(kindLabels[vq.kind] || vq.kind)}</td>
+            <td data-label="${zh ? '已核实免费额度' : 'Verified free tier'}">${esc(shortVideoQuota(vq))}</td>
+            <td data-label="${zh ? '直达' : 'Go'}"><a class="up-cell" href="${esc(outLink(t))}" target="_blank" rel="${toolRel(t)}" data-tool="${esc(t.slug)}" data-target-domain="${esc(outDomain(t))}" data-cat="${esc(t.category)}" data-aff="${t.affiliate ? 1 : 0}" data-slot="quota_board"${t.affiliate ? ' data-affiliate-event="affiliate_outbound_click"' : ''} data-place="tool_peer_bridge">${zh ? '官网 ↗' : 'Official ↗'}</a></td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table></div>
+      <p style="font-size:12.5px;margin:8px 0 0"><a href="${BASE}/video-quota-planner.html">${zh ? `查看全部 ${VIDQ.entries.length} 家 AI 视频免费额度与商用对照板 →` : `See all ${VIDQ.entries.length} AI video free-tier & commercial-rights entries →`}</a></p>
+    </section>`;
+    })():''}${tool.category==='video'?'\n    '+videoEntry(BASE,LOCALE.code==='zh','tool-'+tool.slug):''}${tool.category==='search'&&tool.limits&&SRCQ&&Array.isArray(SRCQ.entries)?(() => {
       const zh = LOCALE.code === 'zh';
       const preferred = tool.slug === 'consensus' || (tool._tags || []).includes('论文检索')
         ? ['metaso', 'notebooklm', 'perplexity', 'exa']
@@ -2395,6 +2441,10 @@ function categoryPage(key, label) {
     }
     if (key === 'coding' && CODQ) {
       items.push(`<a class="cat-ghost-cta" href="${BASE}/subscription-audit.html">${zh ? 'AI 编程订阅账单体检 →' : 'Audit your coding subscriptions →'}</a>`);
+    }
+    if (key === 'api') {
+      items.push(`<a class="cat-ghost-cta" href="${BASE}/tokenizer.html">${zh ? '本地 Token 计数器 →' : 'Local token counter →'}</a>`);
+      items.push(`<a class="cat-ghost-cta" href="${BASE}/dev-buying/">${zh ? 'API 预算防超支路由 →' : 'API budget-guard routing →'}</a>`);
     }
     return items.join('');
   })();

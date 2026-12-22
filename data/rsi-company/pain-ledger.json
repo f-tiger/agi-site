@@ -3,11 +3,11 @@
   "engine_version": "EVERGREEN_FURNACE_V4_TRAFFIC_FAMINE_PAIN_MINER",
   "furnace_runtime": {
     "framework_repo": "f-tiger/evolutionary-furnace",
-    "source_mode": "embedded_v4_fallback",
-    "version": "0.3.0-embedded-v4",
-    "commit_sha": null
+    "source_mode": "live_sibling_git:b3a009c96317",
+    "version": "0.3.0",
+    "commit_sha": "b3a009c96317ed07aa808e9353bceb0aa0e850f3"
   },
-  "generated_at": "2026-12-22T22:42:25Z",
+  "generated_at": "2026-12-22T23:24:07Z",
   "fleet_traffic_famine_emergency": true,
   "fleet_external_engaged_sessions_28d": 274.0,
   "fleet_traffic_famine_exit_target_28d": 1000.0,
@@ -26,7 +26,7 @@
         "reciprocal_backlink_bc_flywheel",
         "trafficked_hub_l2_to_l1_closing"
       ],
-      "reason": "Arrival rate 1.93/day < target 3.50/day: prioritize external arrival expansion."
+      "reason": "Arrival rate 1.93/day < target 3.50/day (famine_idx=0.45): prioritize external arrival expansion + active hub closing."
     },
     "E2_siteready_b2b": {
       "entity_id": "E2_siteready_b2b",
@@ -96,8 +96,8 @@
   },
   "min_expected_14d_human_exposures_gate": 15,
   "accepted_count": 7,
-  "resolved_in_code_count": 7,
-  "deferred_cooldown_count": 2,
+  "resolved_in_code_count": 8,
+  "deferred_cooldown_count": 1,
   "rejected_count": 0,
   "top_1_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
   "ranked_pains": [
@@ -164,7 +164,7 @@
         "poisson_power_ge_b_min": 0.6472,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Powered (expected=16.2, power=64.72%)."
+        "reason": "Observable & statistically powered (expected 16.2 exposures, power=64.72%)."
       },
       "ids_velocity": {
         "action_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
@@ -242,7 +242,7 @@
         "poisson_power_ge_b_min": 1.0,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Powered (expected=43.0, power=100.00%)."
+        "reason": "Observable & statistically powered (expected 43.0 exposures, power=100.00%)."
       },
       "ids_velocity": {
         "action_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
@@ -312,7 +312,7 @@
           "reciprocal_backlink_bc_flywheel",
           "trafficked_hub_l2_to_l1_closing"
         ],
-        "reason": "Arrival rate 1.93/day < target 3.50/day: prioritize external arrival expansion."
+        "reason": "Arrival rate 1.93/day < target 3.50/day (famine_idx=0.45): prioritize external arrival expansion + active hub closing."
       },
       "ex_ante_feasibility": {
         "bet_or_pain_id": "PAIN-FAMINE-E1-BING-QUERY-CLONE-AND-GOOGLE-DIET-001",
@@ -325,7 +325,7 @@
         "poisson_power_ge_b_min": 0.9887,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Powered (expected=25.2, power=98.87%)."
+        "reason": "Observable & statistically powered (expected 25.2 exposures, power=98.87%)."
       },
       "ids_velocity": {
         "action_id": "PAIN-FAMINE-E1-BING-QUERY-CLONE-AND-GOOGLE-DIET-001",
@@ -404,7 +404,7 @@
         "poisson_power_ge_b_min": 0.0032,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Powered (expected=6.6, power=0.32%)."
+        "reason": "Allowed for distribution_or_stock under low-sample regime (expected 6.6 < B_min=15.0, Poisson power=0.32% — not powered for conversion A/B)."
       },
       "ids_velocity": {
         "action_id": "PAIN-FAMINE-E4-DR96-TARIFF-DATASET-AND-INDEXNOW-001",
@@ -484,7 +484,7 @@
         "poisson_power_ge_b_min": 0.1185,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Powered (expected=10.6, power=11.85%)."
+        "reason": "Allowed for distribution_or_stock under low-sample regime (expected 10.6 < B_min=15.0, Poisson power=11.85% — not powered for conversion A/B)."
       },
       "ids_velocity": {
         "action_id": "PAIN-FAMINE-E3-GOOGLE-ORGANIC-SERIES-EXPANSION-001",
@@ -562,7 +562,7 @@
         "poisson_power_ge_b_min": 0.0032,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Powered (expected=6.6, power=0.32%)."
+        "reason": "Allowed for distribution_or_stock under low-sample regime (expected 6.6 < B_min=15.0, Poisson power=0.32% — not powered for conversion A/B)."
       },
       "ids_velocity": {
         "action_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
@@ -633,7 +633,7 @@
           "reciprocal_backlink_bc_flywheel",
           "trafficked_hub_l2_to_l1_closing"
         ],
-        "reason": "Arrival rate 1.93/day < target 3.50/day: prioritize external arrival expansion."
+        "reason": "Arrival rate 1.93/day < target 3.50/day (famine_idx=0.45): prioritize external arrival expansion + active hub closing."
       },
       "ex_ante_feasibility": {
         "bet_or_pain_id": "PAIN-GA4-E1-LIVE-HIGH-DWELL-LEAK-URLS-001",
@@ -646,7 +646,7 @@
         "poisson_power_ge_b_min": 0.9887,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Powered (expected=25.2, power=98.87%)."
+        "reason": "Observable & statistically powered (expected 25.2 exposures, power=98.87%)."
       },
       "ids_velocity": {
         "action_id": "PAIN-GA4-E1-LIVE-HIGH-DWELL-LEAK-URLS-001",
@@ -679,6 +679,11 @@
       "proof": "build.mjs data-rsi-bpj-proof=1 + rsiPrefillSiteReady(?url=) + search-results.mjs 2026 agent/MCP synonyms present"
     },
     {
+      "pain_id": "PAIN-E2-GTM-14D-STATIC-LASTMOD-TRIPWIRE-001",
+      "engine_id": "E2_siteready_b2b",
+      "proof": "siteready-cloud-private: autonomy-controller.ts 14d rolling complaint self-heal + 1-Touch outbound + sitemap.ts STATIC_ROUTE_LASTMOD + $9.90 sample Tripwire present"
+    },
+    {
       "pain_id": "PAIN-E3-SERIES-CLICK-BEACON-001",
       "engine_id": "E3_thedollscout_us",
       "proof": "shopping-contract.mjs includes /series/ and /collection-tracker in SHOPPING_PATHS"
@@ -704,19 +709,13 @@
       "pain_id": "PAIN-E1-CLICKED-GUIDE-DP-001",
       "engine_id": "E1_getecoback_de_au",
       "active_bet_id": "v33-rsi-e1-priority-dp-and-hub-bridge-0102",
-      "reason": "Surgery live (priority_dp_ratio=91.6%, EB_INDEX_CRAWL_BRIDGE=True); awaiting 7d/14d human click window."
-    },
-    {
-      "pain_id": "PAIN-E2-GTM-14D-STATIC-LASTMOD-TRIPWIRE-001",
-      "engine_id": "E2_siteready_b2b",
-      "active_bet_id": "v34-growth-cro-5engine-autonomous-loops-0102",
-      "reason": "siteready-cloud-private unreadable in this environment (unverified; neither assumed pass nor false fail)."
+      "reason": "Surgery live (priority_dp_ratio=83.3%, EB_INDEX_CRAWL_BRIDGE=True); awaiting 7d/14d human click window."
     }
   ],
   "rejected_pains": [],
   "telemetry_snapshot": {
     "ecoback_dp_share_pct_28d": 25.0,
-    "ecoback_priority_dp_ratio_pct": 91.6,
+    "ecoback_priority_dp_ratio_pct": 83.3,
     "buysomething_direct_creem_in_modal": true,
     "agiscorecard_sr_bofu_bridge": true,
     "baipiaoji_submit_proof_and_synonyms": true,
@@ -728,10 +727,10 @@
       "e5_badge_and_diet_ok": true,
       "e4_hts_teardowns_ok": true,
       "e4_hts_page_count": 21,
-      "e2_gtm_14d_ok": null,
-      "e2_static_lastmod_ok": null,
-      "e2_tripwire_990_ok": null,
-      "e2_all_ok": null
+      "e2_gtm_14d_ok": true,
+      "e2_static_lastmod_ok": true,
+      "e2_tripwire_990_ok": true,
+      "e2_all_ok": true
     },
     "creem_verified_net_usd": 0.0,
     "fleet_money_generated": "2026-12-22T15:28:10+00:00"

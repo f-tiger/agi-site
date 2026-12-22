@@ -491,3 +491,27 @@ test('SMISKI, Sonny Angel & /series publish complete 28-series / 228-figure matr
   assert.ok(deSmiski.includes('id="smiski-series-matrix"'));
 });
 
+test('US outbound Amazon links carry target=_blank to prevent same-tab unload beacon abort, and /series/* pages expose figure matrix + Dataset + FAQPage', () => {
+  for (const rel of [
+    'brands/smiski.html',
+    'series.html',
+    'how-blind-boxes-work.html',
+    'series/smiski-series1.html',
+    'fake-check.html',
+    'start.html',
+    'where-to-buy.html',
+  ]) {
+    const html = fs.readFileSync(path.join(tdsRoot, rel), 'utf8');
+    const unblank = html.match(/(?<!target="_blank" )rel="sponsored noopener"/g) || [];
+    assert.equal(unblank.length, 0, `${rel} must include target="_blank" on every US rel="sponsored noopener" affiliate link`);
+  }
+
+  const s1Html = fs.readFileSync(path.join(tdsRoot, 'series/smiski-series1.html'), 'utf8');
+  assert.ok(s1Html.includes('id="series-figure-table"'), 'series/smiski-series1.html must render #series-figure-table');
+  assert.ok(s1Html.includes('href="/smiski-secret-odds-guide"'), 'series/smiski-series1.html must link /smiski-secret-odds-guide');
+  const s1Ld = JSON.parse(s1Html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  assert.ok(s1Ld.some((n) => n['@type'] === 'Dataset' && n.url.endsWith('#series-figure-table')), 'series/smiski-series1.html must emit Dataset schema');
+  assert.ok(s1Ld.some((n) => n['@type'] === 'FAQPage' && n.mainEntity?.length === 3), 'series/smiski-series1.html must emit 3-item FAQPage schema');
+});
+
+
