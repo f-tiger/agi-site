@@ -5,7 +5,7 @@
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
  "playbook_id": "rainmaker-v30-2026-12-22",
- "generated_at": "2026-12-22T22:28:47Z",
+ "generated_at": "2026-12-22T23:24:10Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "moss_ceo_charter": {
   "charter_id": "moss-2026-12-22-dual-cadence-10engine-anti-goodhart",
@@ -1112,7 +1112,7 @@
     "pain_id": "PAIN-E1-CLICKED-GUIDE-DP-001",
     "engine_id": "E1_getecoback_de_au",
     "active_bet_id": "v33-rsi-e1-priority-dp-and-hub-bridge-0102",
-    "reason": "Surgery live (priority_dp_ratio=91.6%, EB_INDEX_CRAWL_BRIDGE=True); awaiting 7d/14d human click window."
+    "reason": "Surgery live (priority_dp_ratio=83.3%, EB_INDEX_CRAWL_BRIDGE=True); awaiting 7d/14d human click window."
    }
   ],
   "active_cycle_roster": [
@@ -1127,14 +1127,14 @@
   "anti_churn_rule": "Never prescribe resolved_in_code or deferred_open_bet_cooldown (7-day open-bet observation window) surgeries to 07:00 CRO; enforce expected_14d_human_exposures >= 15 and parent-hub attachment."
  },
  "cro_ops_review": {
-  "generated_at": "2026-12-22T22:28:43Z",
+  "generated_at": "2026-12-22T23:24:02Z",
   "overall_status": "CRITICAL_LEAK",
   "counts": {
    "p0_critical": 1,
-   "p1_high": 10,
+   "p1_high": 9,
    "p2_medium": 2,
    "info_optional_human_token": 0,
-   "autonomous_actionable_total": 13
+   "autonomous_actionable_total": 12
   },
   "top_autonomous_action": {
    "id": "CRO_FLEET_WOW_SEVERE_CONTRACTION",
