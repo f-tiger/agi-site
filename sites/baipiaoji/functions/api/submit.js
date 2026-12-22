@@ -77,7 +77,96 @@ export async function onRequestGet({ env }) {
   );
 }
 
-export async function onRequestPost({ request, env }) {
+const RESEND_ENDPOINT = 'https://api.resend.com/emails';
+const DEFAULT_MAIL_FROM = 'BaiPiaoJi <verify@baipiaoji.com>';
+
+function resolveReceiptFrom(env) {
+  const from = String(env?.ACCOUNT_MAIL_FROM || DEFAULT_MAIL_FROM).trim();
+  if (!from || /[\r\n]/.test(from)) return '';
+  const addr = from.match(/<([^<>]+)>\s*$/)?.[1] || from;
+  return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(addr.trim().toLowerCase()) ? from : '';
+}
+
+function safeOriginForLinks(rawUrl) {
+  try {
+    const u = new URL(String(rawUrl || ''));
+    if (u.protocol !== 'https:' || u.username || u.password || u.port) return '';
+    return u.origin;
+  } catch {
+    return '';
+  }
+}
+
+async function sendOAuthSubmitReceipt({
+  env,
+  origin,
+  recipient,
+  accountId,
+  toolName,
+  toolUrl,
+  referer,
+  fetchImpl = fetch,
+}) {
+  const resendKey = String(env?.RESEND_API_KEY || '').trim();
+  const mailFrom = resolveReceiptFrom(env);
+  if (!resendKey || !mailFrom || !recipient) return false;
+
+  const isEn = /\/en(?:\/|$)/.test(String(referer || ''));
+  const prefix = isEn ? '/en' : '';
+  const cleanOrigin = safeOriginForLinks(toolUrl);
+  const consoleUrl = `${origin}${prefix}/account#account-maker-panel`;
+  const badgeTrackUrl = cleanOrigin
+    ? `${origin}${prefix}/submit?check=${encodeURIComponent(cleanOrigin)}#vendorBadgeTrack`
+    : `${origin}${prefix}/submit#vendorBadgeTrack`;
+  const fastTrackUrl = `${origin}${prefix}/advertise?source=submit_receipt&fasttrack=1&tier=fasttrack29#adForm`;
+  const siteReadyUrl = cleanOrigin
+    ? `https://siteready.agiscorecard.com/?url=${encodeURIComponent(cleanOrigin)}&utm_source=baipiaoji&utm_medium=submit_receipt`
+    : 'https://siteready.agiscorecard.com/?utm_source=baipiaoji&utm_medium=submit_receipt';
+
+  const safeTool = String(toolName || '').replace(/[\r\n]+/g, ' ').slice(0, 80);
+  const subject = isEn
+    ? `BaiPiaoJi receipt: "${safeTool}" is in the review queue`
+    : `白嫖计提交回执：「${safeTool}」已进入免费收录核实队列`;
+  const text = [
+    `[中文] 您登录的白嫖计厂商账户刚刚提交了「${safeTool}」(${toolUrl})，已进入免费人工核实队列（常规排期约 30 天）。`,
+    `• 查看进度 / 厂商控制台：${consoleUrl}`,
+    `• $0 社区徽章提速（粘贴自托管 SVG 徽章实时核验，进入 7 天优先队列）：${badgeTrackUrl}`,
+    `• $29 / $79 Creem 优先核实与标注赞助位（24–48h 核实，未通过安全校验 100% 退款）：${fastTrackUrl}`,
+    `• 免费 WCAG 2.2 AA & llms.txt 官网预检：${siteReadyUrl}`,
+    '',
+    `[EN] Your verified BaiPiaoJi founder account submitted "${safeTool}" (${toolUrl}). It is now in our free editorial review queue (~30d standard queue).`,
+    `• Founder Console & status: ${consoleUrl}`,
+    `• $0 Self-Hosted SVG Badge Fast-Track (verify live for 7-day priority review): ${badgeTrackUrl}`,
+    `• $29 / $79 Creem Priority Review + Labeled Sponsored Slot (24–48h; 100% refund if ineligible): ${fastTrackUrl}`,
+    `• Free WCAG 2.2 AA & llms.txt preflight scan: ${siteReadyUrl}`,
+    '',
+    '这是一封账户提交事务回执，仅发送给已验证登录账户，不会订阅营销推广。',
+    'This transactional receipt is sent only to your signed-in verified account and does not subscribe you to marketing.',
+  ].join('\n');
+
+  const keyHash = `${accountId}:${safeTool}:${toolUrl}`.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 80);
+  const res = await fetchImpl(RESEND_ENDPOINT, {
+    method: 'POST',
+    redirect: 'manual',
+    signal: AbortSignal.timeout(8000),
+    headers: {
+      Authorization: `Bearer ${resendKey}`,
+      'Content-Type': 'application/json',
+      'Idempotency-Key': `bpj-submit-receipt-${keyHash}`,
+    },
+    body: JSON.stringify({
+      from: mailFrom,
+      to: [recipient],
+      reply_to: 'hello@baipiaoji.com',
+      subject,
+      text,
+    }),
+  });
+  return Boolean(res && res.ok);
+}
+
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
   const json = (obj, status = 200) =>
     new Response(JSON.stringify(obj), {
       status,
@@ -188,6 +277,7 @@ export async function onRequestPost({ request, env }) {
         verified: true,
         turnstile_verified: turnstileVerified,
         bound_account: boundAccount,
+        receipt_queued: false,
       });
     }
 
@@ -224,7 +314,37 @@ export async function onRequestPost({ request, env }) {
         verified: true,
         turnstile_verified: turnstileVerified,
         bound_account: !!user,
+        receipt_queued: false,
       });
+    }
+
+    // 0-second transactional receipt: strictly gated on authenticated & email-verified OAuth/founder user.
+    // NEVER emails unauthenticated /submit rows or arbitrary form-supplied b.email addresses.
+    const resendKey = String(env?.RESEND_API_KEY || '').trim();
+    const reqUrl = new URL(request.url);
+    const isQaReq = ['qa', '__qa', 'ci', '__ci', '__probe'].some((k) => reqUrl.searchParams.has(k));
+    const verifiedAccountEmail =
+      user && user.email && user.id && Number(user.email_verified) === 1 && !user.qa && !isQaReq
+        ? normalizeEmail(user.email)
+        : '';
+    let receiptQueued = false;
+    if (verifiedAccountEmail && resendKey) {
+      const task = sendOAuthSubmitReceipt({
+        env,
+        origin: reqUrl.origin,
+        recipient: verifiedAccountEmail,
+        accountId: user.id,
+        toolName: name,
+        toolUrl: url,
+        referer: request.headers.get('Referer') || '',
+        fetchImpl: env?.__SUBMIT_RECEIPT_FETCH || fetch,
+      }).catch(() => false);
+      if (typeof ctx.waitUntil === 'function') {
+        ctx.waitUntil(task);
+        receiptQueued = true;
+      } else if (String(env?.__SUBMIT_RECEIPT_SYNC || '') === '1') {
+        receiptQueued = await task;
+      }
     }
 
     return json({
@@ -234,6 +354,7 @@ export async function onRequestPost({ request, env }) {
       turnstile_verified: turnstileVerified,
       bound_account: !!user,
       submitter_class: submitterClass,
+      receipt_queued: receiptQueued,
     });
   } catch (e) {
     return json({ ok: false, code: 'error' }, 500);

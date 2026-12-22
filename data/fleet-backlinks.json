@@ -1,29 +1,95 @@
 {
- "generated": "2026-09-16T14:48:31Z",
- "note": "earned = 各站 by_other(真的送来过人的站外来源域);targets = 清单核对,只读不提交",
- "errors": [
-  "agiscorecard: no by_other yet (worker 未部署 2026-09-16 的外链读数)",
-  "getecoback: no by_other yet (worker 未部署 2026-09-16 的外链读数)",
-  "thedollscout: no by_other yet (worker 未部署 2026-09-16 的外链读数)",
-  "goldrush: no by_other yet (worker 未部署 2026-09-16 的外链读数)",
-  "gridlings: no by_other yet (worker 未部署 2026-09-16 的外链读数)",
-  "buysomething: no by_other yet (worker 未部署 2026-09-16 的外链读数)",
-  "gamesledger: no by_other yet (worker 未部署 2026-09-16 的外链读数)",
-  "after35: no by_other yet (worker 未部署 2026-09-16 的外链读数)",
-  "learn: no by_other yet (worker 未部署 2026-09-16 的外链读数)",
-  "fanzha: no by_other yet (worker 未部署 2026-09-16 的外链读数)",
-  "firstjob: no by_other yet (worker 未部署 2026-09-16 的外链读数)",
-  "codeword: no by_other yet (worker 未部署 2026-09-16 的外链读数)",
-  "powerbill: no by_other yet (worker 未部署 2026-09-16 的外链读数)"
+ "generated": "2026-12-22T16:30:51Z",
+ "note": "earned = active 6-host by_other public referrers (zero frozen subsites; siteready cookieless D1 edge); targets = read-only awesome-list PR pack inventory (machine never auto-submits PRs)",
+ "active_hosts": [
+  "agiscorecard.com",
+  "getecoback.com",
+  "siteready.agiscorecard.com",
+  "thedollscout.com",
+  "source.agiscorecard.com",
+  "baipiaoji.com"
  ],
+ "errors": [],
  "earned": [
   {
-   "site": "baipiaoji",
+   "site": "agiscorecard",
+   "host": "agiscorecard.com",
    "referrers": {
-    "com.twitter.android": 1
+    "agenticprint.org": 21,
+    "ai-powered.com": 6,
+    "brick.blue": 6,
+    "apis.io": 3,
+    "glama.ai": 3,
+    "forum.effectivealtruism.org": 2,
+    "grokipedia.com": 2,
+    "mcpserversatlas.com": 2,
+    "protocolprobe.com": 2,
+    "rankshark.pro": 2,
+    "lesswrong.com": 1,
+    "workbuddy.cn": 1
    },
-   "domains": 1,
-   "visits": 1
+   "domains": 12,
+   "visits": 51,
+   "source": "local_fleet_traffic_sources"
+  },
+  {
+   "site": "baipiaoji",
+   "host": "baipiaoji.com",
+   "referrers": {
+    "aigate.icic.us.ci": 4,
+    "github.com": 3,
+    "l.meta.ai": 2,
+    "app.vizcom.com": 1,
+    "com.yandex.aliceapp": 1,
+    "docs.qq.com": 1,
+    "dvl3vy0y7r.feishu.cn": 1,
+    "exhentai.org": 1,
+    "free.overme.cn": 1,
+    "so.qq.com": 1
+   },
+   "domains": 10,
+   "visits": 16,
+   "source": "local_fleet_traffic_sources"
+  },
+  {
+   "site": "buysomething",
+   "host": "source.agiscorecard.com",
+   "referrers": {
+    "ai-powered.com": 1,
+    "mcpserversatlas.com": 1,
+    "pulsegate.ai": 1,
+    "rankshark.pro": 1
+   },
+   "domains": 4,
+   "visits": 4,
+   "source": "local_fleet_traffic_sources"
+  },
+  {
+   "site": "thedollscout",
+   "host": "thedollscout.com",
+   "referrers": {
+    "aocr.org": 1,
+    "scriblihelp.com": 1
+   },
+   "domains": 2,
+   "visits": 2,
+   "source": "local_fleet_traffic_sources"
+  },
+  {
+   "site": "getecoback",
+   "host": "getecoback.com",
+   "referrers": {},
+   "domains": 0,
+   "visits": 0,
+   "source": "local_fleet_traffic_sources"
+  },
+  {
+   "site": "siteready",
+   "host": "siteready.agiscorecard.com",
+   "referrers": {},
+   "domains": 0,
+   "visits": 0,
+   "source": "cookieless_d1_edge_no_pulse_endpoint"
   }
  ],
  "targets": [
@@ -33,19 +99,23 @@
    "site": "agiscorecard",
    "fit": "/data.json 是 CC BY 4.0 的开放数据集,这是本舰队最诚实的数据集类契合点",
    "status": "queued",
-   "http": 200,
+   "pr_pack": "docs/awesome-list-pr-packs/awesomedata-awesome-public-datasets.md",
+   "http": null,
    "present": false,
-   "bytes": 243384
+   "bytes": 0,
+   "checked_via": "offline_pr_pack_inventory"
   },
   {
    "repo": "punkpeye/awesome-mcp-servers",
    "section": "MCP servers",
    "site": "baipiaoji",
    "fit": "verified-ai-free-tiers MCP server 已在官方 registry;四个 PR 已提(#12240/#12245/#12513/#12084),等维护者合并",
-   "status": "pr_open",
-   "http": 200,
+   "status": "pr_conflicted",
+   "pr_pack": "docs/awesome-list-pr-packs/punkpeye-awesome-mcp-servers.md",
+   "http": null,
    "present": false,
-   "bytes": 1708563
+   "bytes": 0,
+   "checked_via": "offline_pr_pack_inventory"
   },
   {
    "repo": "wong2/awesome-mcp-servers",
@@ -53,9 +123,11 @@
    "site": "baipiaoji",
    "fit": "同上,另一份主流 MCP 列表",
    "status": "queued",
-   "http": 200,
+   "pr_pack": "docs/awesome-list-pr-packs/wong2-awesome-mcp-servers.md",
+   "http": null,
    "present": false,
-   "bytes": 98998
+   "bytes": 0,
+   "checked_via": "offline_pr_pack_inventory"
   },
   {
    "repo": "Hannibal046/Awesome-LLM",
@@ -63,9 +135,11 @@
    "site": "agiscorecard",
    "fit": "AGI 判定台账 + 0-100 Thesis Tracker,属 LLM 评测/资源面",
    "status": "queued",
-   "http": 200,
+   "pr_pack": "docs/awesome-list-pr-packs/hannibal046-awesome-llm.md",
+   "http": null,
    "present": false,
-   "bytes": 62048
+   "bytes": 0,
+   "checked_via": "offline_pr_pack_inventory"
   },
   {
    "repo": "steven2358/awesome-generative-ai",
@@ -73,9 +147,11 @@
    "site": "agiscorecard",
    "fit": "同上,通用生成式 AI 资源列表",
    "status": "queued",
-   "http": 200,
+   "pr_pack": "docs/awesome-list-pr-packs/steven2358-awesome-generative-ai.md",
+   "http": null,
    "present": false,
-   "bytes": 52392
+   "bytes": 0,
+   "checked_via": "offline_pr_pack_inventory"
   },
   {
    "repo": "mahseema/awesome-ai-tools",
@@ -83,9 +159,11 @@
    "site": "baipiaoji",
    "fit": "白嫖计是「确有免费额度的 AI 工具」目录,契合免费工具分区",
    "status": "queued",
-   "http": 200,
+   "pr_pack": "docs/awesome-list-pr-packs/mahseema-awesome-ai-tools.md",
+   "http": null,
    "present": false,
-   "bytes": 60869
+   "bytes": 0,
+   "checked_via": "offline_pr_pack_inventory"
   }
  ],
  "unverified": [
@@ -93,5 +171,32 @@
    "repo": "ComposioHQ/awesome-claude-skills",
    "why": "2026-09-16 实测 raw README 404(路径或分支已变);backlink-kit 里记的 67k star 无法在本会话核实,先不当成现存目标"
   }
- ]
+ ],
+ "viral_artifacts": {
+  "f0_badges": {
+   "present": 4,
+   "expected": 4,
+   "complete": true
+  },
+  "e5_badge_verifier": {
+   "present": 2,
+   "expected": 2,
+   "complete": true
+  },
+  "e4_tradetwin_widget": {
+   "present": 1,
+   "expected": 1,
+   "complete": true
+  },
+  "e1_embed_widgets": {
+   "present": 7,
+   "expected": 7,
+   "complete": true
+  },
+  "awesome_list_pr_packs": {
+   "present": 6,
+   "expected": 6,
+   "complete": true
+  }
+ }
 }

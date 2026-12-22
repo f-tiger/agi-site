@@ -18,23 +18,67 @@ ROOT = Path(__file__).resolve().parents[1]
 ARTICLE_CLUSTERS: dict[str, str] = {
     "aschenbrenner-q3-2026-letter": "compute_tariff",
     "situational-awareness-predictions": "compute_tariff",
+    "situational-awareness-summary": "compute_tariff",
+    "who-is-leopold-aschenbrenner": "compute_tariff",
     "ai-infrastructure": "compute_tariff",
     "how-fast-is-ai-improving": "ai_readiness",
+    "how-close-is-agi": "ai_readiness",
     "dario-amodei-agi-prediction": "ai_readiness",
     "what-is-agi": "ai_readiness",
     "when-will-agi-arrive": "ai_readiness",
     "is-chatgpt-agi": "ai_readiness",
 }
 
+EXTRA_TARGETS: tuple[tuple[str, str, str], ...] = (
+    ("ja/who-is-leopold-aschenbrenner.html", "compute_tariff", "ja"),
+    ("cn.html", "ai_readiness", "zh"),
+)
+
 MARKER_RE = re.compile(
     r"\n<!-- agi-bofu-bridge:start -->.*?<!-- agi-bofu-bridge:end -->\n",
     re.S,
 )
 
+DISCOVERY_CITATION_END = "<!-- discovery-citation:end -->"
 
-def render_bridge(cluster: str, zh: bool) -> str:
+
+def render_bridge(cluster: str, lang: str = "en") -> str:
+    if isinstance(lang, bool):
+        lang = "zh" if lang else "en"
+    lang = lang if lang in ("en", "zh", "ja") else "en"
+
+    pill_primary_style = (
+        "display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:8px;"
+        "background:rgba(124,106,245,.16);border:1px solid rgba(124,106,245,.45);color:var(--text,#f8fafc);"
+        "font-size:13px;font-weight:600;text-decoration:none;box-sizing:border-box;"
+    )
+    pill_secondary_style = (
+        "display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:8px;"
+        "background:transparent;border:1px solid var(--border,rgba(148,163,184,.35));color:var(--text,#f8fafc);"
+        "font-size:13px;font-weight:600;text-decoration:none;box-sizing:border-box;"
+    )
+
+    if lang == "zh":
+        badge_pill_label = "嵌入实时 AGI 徽章与倒计时组件 →"
+        nav_aria = "相关自检工具与可嵌入徽章"
+        label_text = "输入要检测的公开网址"
+    elif lang == "ja":
+        badge_pill_label = "ライブAGIバッジ＆カウントダウンを埋め込む →"
+        nav_aria = "関連チェックツールと埋め込みバッジ"
+        label_text = "診断したい公開サイトのURLを入力"
+    else:
+        badge_pill_label = "Embed Live AGI Badges &amp; Widget →"
+        nav_aria = "Related verification tools and embeddable badges"
+        label_text = "Public website URL to audit"
+
+    badge_pill = (
+        f'<a href="/badge" style="{pill_secondary_style}">{badge_pill_label}</a>'
+        f'<a href="/widget.html" style="{pill_secondary_style}">'
+        f'{"AGI 2027 倒计时 Widget →" if lang == "zh" else ("AGI 2027 カウントダウン Widget →" if lang == "ja" else "AGI 2027 Countdown Widget →")}</a>'
+    )
+
     if cluster == "compute_tariff":
-        if zh:
+        if lang == "zh":
             kicker = "供应链与 AI 基础设施实战工具 · 零注册免登录"
             headline = "算力硬件关税与独立站 AI 抓取就绪度秒级自检"
             sub = "基于本文算力与硬件供应链推演：一键核算美欧 2026 关税着陆成本（TradeTwin），或检测你的官网能否被 ChatGPT / Perplexity 准确引用。"
@@ -44,6 +88,16 @@ def render_bridge(cluster: str, zh: bool) -> str:
             tt_label = "TradeTwin 关税与硬件 TCO 审计 ↗"
             sr_dpp_label = "欧盟 2027-02-18 电池法 GS1 DPP 检查器 ↗"
             disc = "注：自动化 DOM 检测覆盖约 35% 机器可测 WCAG 2.2 AA DOM 规则，非法律意见；不记录输入域名隐私。"
+        elif lang == "ja":
+            kicker = "AIインフラ・関税＆AI検索対応チェック · 登録不要"
+            headline = "2026年ハードウェア関税と自社サイトのAI検索引用 readiness を10秒診断"
+            sub = "AI計算資源・サプライチェーンの議論を実務へ：ChatGPT・Claude・Perplexityが自社サイトを正しく取得できるか（llms.txt v2.1 + WCAG 2.2 DOM）または2026年対米関税着地コストを無料チェック。"
+            placeholder = "https://your-company.jp"
+            btn_scan = "無料でSiteReady診断を実行 ↗"
+            tt_href = "https://source.agiscorecard.com/tradetwin"
+            tt_label = "TradeTwin 2026年関税・着地コスト試算 ↗"
+            sr_dpp_label = "EU 2027年バッテリーパスポート GS1 DPP チェッカー ↗"
+            disc = "注：機械検出可能なWCAG 2.2 AA DOM項目（約35%）の技術プリチェックであり、法的助言ではありません。"
         else:
             kicker = "Actionable AI & Hardware Ops Tools · Zero Login"
             headline = "Audit AI-Search Readiness & Hardware Tariff Exposure in 10 Seconds"
@@ -57,19 +111,13 @@ def render_bridge(cluster: str, zh: bool) -> str:
 
         pills = (
             f'<a href="{tt_href}" target="_blank" rel="noopener" data-matrix-bridge="tradetwin" '
-            'style="display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border-radius:8px;'
-            'background:rgba(124,106,245,.16);border:1px solid rgba(124,106,245,.42);color:var(--text,#f8fafc);'
-            'font-size:13px;font-weight:600;text-decoration:none;">'
-            f"{tt_label}</a>"
+            f'style="{pill_primary_style}">{tt_label}</a>'
             '<a href="https://siteready.agiscorecard.com/eu-battery" target="_blank" rel="noopener" '
-            'data-siteready-cta="inline" '
-            'style="display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border-radius:8px;'
-            'background:transparent;border:1px solid var(--border,rgba(148,163,184,.3));color:var(--text,#f8fafc);'
-            'font-size:13px;font-weight:600;text-decoration:none;">'
-            f"{sr_dpp_label}</a>"
+            f'data-siteready-cta="inline" style="{pill_secondary_style}">{sr_dpp_label}</a>'
+            + badge_pill
         )
     else:
-        if zh:
+        if lang == "zh":
             kicker = "AI 搜索时代生存自检 · 零注册免登录"
             headline = "AI 能力加速迭代：ChatGPT 与 Claude 能抓取并推荐你的网站吗？"
             sub = "实测 273 个站点中 0% 通过最新 Nov 2026 `llms.txt` v2.1 规范。输入网址秒级检测 AI 代理可读性与无障碍 DOM 合规度："
@@ -78,7 +126,19 @@ def render_bridge(cluster: str, zh: bool) -> str:
             sr_woo_label = "独立站 AI 导购（UCP/ACP）体检 ↗"
             bpj_href = "https://baipiaoji.com/"
             bpj_label = "白嫖机：实测免费 AI 视频与 API 额度看板 ↗"
+            ds_label = "273 站 AI 搜索实测基准 ↗"
             disc = "注：自动化 DOM 检测覆盖约 35% 机器可测 WCAG 2.2 AA DOM 规则，非法律意见。"
+        elif lang == "ja":
+            kicker = "AI検索時代のサイト診断 · 登録不要"
+            headline = "AIが加速する今、ChatGPTやClaudeはあなたのサイトを引用できますか？"
+            sub = "実測273サイト中、Nov 2026 `llms.txt` v2.1準拠は0%。URLを入力してAIエージェント可読性とWCAG 2.2 AA DOM適合性を無料診断："
+            placeholder = "https://your-domain.jp"
+            btn_scan = "無料でURLを診断 ↗"
+            sr_woo_label = "WooCommerce / 自社EC AIショッピング対策 ↗"
+            bpj_href = "https://baipiaoji.com/en/video-quota-planner"
+            bpj_label = "検証済み無料AI動画＆APIクォータ比較 ↗"
+            ds_label = "273サイトAI検索実測データセット ↗"
+            disc = "注：機械検出可能なWCAG 2.2 AA DOM項目（約35%）の技術プリチェックであり、法的助言ではありません。"
         else:
             kicker = "AI-Era Website Survival Check · Zero Login"
             headline = "As AI Accelerates, Can ChatGPT, Perplexity & Claude Cite Your Site?"
@@ -88,36 +148,26 @@ def render_bridge(cluster: str, zh: bool) -> str:
             sr_woo_label = "WooCommerce / Non-Shopify AI Shopping Rescue ↗"
             bpj_href = "https://baipiaoji.com/en/video-quota-planner"
             bpj_label = "Verified Free AI Video & API Quota Planner ↗"
+            ds_label = "273-Site AI-Search Dataset ↗"
             disc = "Note: ~35% automated WCAG 2.2 AA DOM checks; technical pre-check only, not legal advice."
 
         pills = (
             '<a href="https://siteready.agiscorecard.com/woocommerce-ai-shopping-rescue" target="_blank" '
-            'rel="noopener" data-siteready-cta="inline" '
-            'style="display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border-radius:8px;'
-            'background:rgba(124,106,245,.16);border:1px solid rgba(124,106,245,.42);color:var(--text,#f8fafc);'
-            'font-size:13px;font-weight:600;text-decoration:none;">'
-            f"{sr_woo_label}</a>"
+            f'rel="noopener" data-siteready-cta="inline" style="{pill_primary_style}">{sr_woo_label}</a>'
             '<a href="https://siteready.agiscorecard.com/benchmarks" target="_blank" '
-            'rel="noopener" data-siteready-cta="inline" '
-            'style="display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border-radius:8px;'
-            'background:transparent;border:1px solid var(--border,rgba(148,163,184,.3));color:var(--text,#f8fafc);'
-            'font-size:13px;font-weight:600;text-decoration:none;">'
-            f"{'273 站 AI 搜索实测基准 ↗' if zh else '273-Site AI-Search Dataset ↗'}</a>"
+            f'rel="noopener" data-siteready-cta="inline" style="{pill_secondary_style}">{ds_label}</a>'
             f'<a href="{bpj_href}" target="_blank" rel="noopener" '
-            'style="display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border-radius:8px;'
-            'background:transparent;border:1px solid var(--border,rgba(148,163,184,.3));color:var(--text,#f8fafc);'
-            'font-size:13px;font-weight:600;text-decoration:none;">'
-            f"{bpj_label}</a>"
+            f'style="{pill_secondary_style}">{bpj_label}</a>'
+            + badge_pill
         )
 
-    label_text = "输入要检测的公开网址" if zh else "Public website URL to audit"
     return (
         "\n<!-- agi-bofu-bridge:start -->"
         '<aside class="agi-article-bofu-bridge" data-agi-bofu-bridge="1" data-rsi-sr-bofu-bridge="1" '
         f'aria-label="{kicker}" '
-        'style="margin:1.35rem 0 1.75rem;padding:1.1rem 1.25rem;border-radius:12px;'
-        'background:var(--bg2,rgba(15,23,42,.65));border:1px solid rgba(124,106,245,.38);'
-        'line-height:1.5;">'
+        'style="margin:1.35rem auto 1.75rem;max-width:960px;padding:1.1rem 1.25rem;border-radius:12px;'
+        'background:var(--bg2,rgba(15,23,42,.65));border:1px solid var(--border,rgba(124,106,245,.38));'
+        'color:var(--text,#f8fafc);line-height:1.5;box-sizing:border-box;">'
         '<div style="font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;'
         f'color:var(--accent,#8b5cf6);margin-bottom:4px;">{kicker}</div>'
         f'<div style="font-size:16px;font-weight:700;color:var(--text,#f8fafc);margin-bottom:6px;">{headline}</div>'
@@ -127,17 +177,17 @@ def render_bridge(cluster: str, zh: bool) -> str:
         'style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;">'
         f'<label for="agi-bofu-url" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">{label_text}</label>'
         f'<input id="agi-bofu-url" name="url" type="url" required placeholder="{placeholder}" '
-        'style="flex:1 1 210px;min-height:42px;padding:8px 12px;border-radius:8px;'
+        'style="flex:1 1 210px;min-height:44px;padding:8px 12px;border-radius:8px;'
         'border:1px solid var(--border,rgba(148,163,184,.35));background:var(--bg,#0b0f19);'
-        'color:var(--text,#f8fafc);font-size:14px;">'
+        'color:var(--text,#f8fafc);font-size:14px;box-sizing:border-box;">'
         '<input type="hidden" name="utm_source" value="agiscorecard">'
         '<input type="hidden" name="utm_medium" value="article_bofu">'
         '<button type="submit" '
-        'style="min-height:42px;padding:8px 16px;border-radius:8px;border:none;'
+        'style="min-height:44px;padding:8px 16px;border-radius:8px;border:none;'
         'background:var(--accent,#7c6af5);color:#ffffff;font-weight:700;font-size:13.5px;cursor:pointer;">'
         f"{btn_scan}</button>"
         "</form>"
-        f'<nav aria-label="Related verification tools" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">{pills}</nav>'
+        f'<nav aria-label="{nav_aria}" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">{pills}</nav>'
         f'<p style="margin:0;font-size:11.5px;color:var(--muted,#94a3b8);">{disc}</p>'
         "</aside>"
         "<!-- agi-bofu-bridge:end -->\n"
@@ -166,9 +216,20 @@ LEGACY_COMPANION_RE = re.compile(
 )
 
 
-def transform_page(html: str, cluster: str, zh: bool) -> str:
+def transform_page(html: str, cluster: str, lang: str = "en") -> str:
+    if isinstance(lang, bool):
+        lang = "zh" if lang else "en"
     cleaned = MARKER_RE.sub("", html)
     cleaned = LEGACY_COMPANION_RE.sub("", cleaned)
+
+    # Critical cn.html / focus-home anchor: inject strictly AFTER <!-- discovery-citation:end -->
+    # (outside home-focus, discovery-citation, and home-grade managed regions).
+    disc_idx = cleaned.find(DISCOVERY_CITATION_END)
+    if disc_idx != -1:
+        ins_at = disc_idx + len(DISCOVERY_CITATION_END)
+        injected = cleaned[:ins_at] + render_bridge(cluster, lang) + cleaned[ins_at:]
+        return backfill_footer_cta_attrs(injected)
+
     h1_end = cleaned.find("</h1>")
     if h1_end == -1:
         raise ValueError("Missing </h1> anchor")
@@ -176,22 +237,26 @@ def transform_page(html: str, cluster: str, zh: bool) -> str:
     if not m_h2:
         raise ValueError("Missing body <h2> anchor after </h1>")
     ins_at = h1_end + m_h2.start()
-    injected = cleaned[:ins_at] + render_bridge(cluster, zh) + cleaned[ins_at:]
+    injected = cleaned[:ins_at] + render_bridge(cluster, lang) + cleaned[ins_at:]
     return backfill_footer_cta_attrs(injected)
 
 
 def compute_changeset() -> dict[Path, str]:
     updates: dict[Path, str] = {}
+    targets: list[tuple[str, str, str]] = []
     for slug, cluster in ARTICLE_CLUSTERS.items():
-        for zh in (False, True):
-            rel = f"zh/{slug}.html" if zh else f"{slug}.html"
-            path = ROOT / rel
-            if not path.is_file():
-                continue
-            orig = path.read_text(encoding="utf-8")
-            updated = transform_page(orig, cluster, zh)
-            if updated != orig:
-                updates[path] = updated
+        targets.append((f"{slug}.html", cluster, "en"))
+        targets.append((f"zh/{slug}.html", cluster, "zh"))
+    targets.extend(EXTRA_TARGETS)
+
+    for rel, cluster, lang in targets:
+        path = ROOT / rel
+        if not path.is_file():
+            continue
+        orig = path.read_text(encoding="utf-8")
+        updated = transform_page(orig, cluster, lang)
+        if updated != orig:
+            updates[path] = updated
     return updates
 
 

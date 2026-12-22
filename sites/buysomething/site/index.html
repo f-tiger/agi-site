@@ -52,9 +52,17 @@
         cost under 2026 tariffs, and the certification list</strong> — before you wire a deposit.
       </p>
       <p class="hero-sub">Running an OEM factory website? Audit AI-sourcing readiness and embed a 3-second landed-cost closer with <a href="/tradetwin">TradeTwin AI</a> (<a href="/zh/tradetwin" lang="zh-CN">中文版</a>). After the purchase order: check the supplier invoice against it with <a href="https://rfqdesk.agiscorecard.com/agent">TradeCheck</a>.</p>
-      <p style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 6px">
-        <a class="btn" href="/packs">Importers: 31-SKU Sourcing &amp; Duty Pack ($29 · Card / Apple Pay) &rarr;</a>
-        <a class="btn" href="/tradetwin#pricing">B2B Exporters: 50-SKU AI Spec Pass ($39 One-Time) &rarr;</a>
+      <div class="hero-cta-row">
+        <a class="btn btn-primary" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack">Buy 31-SKU Opportunity Pack ($29 · Card / Apple Pay) &rarr;</a>
+        <a class="btn btn-gold" href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin">Buy 50-SKU TradeTwin Pass ($39 · Card / Apple Pay) &rarr;</a>
+        <a class="btn btn-secondary" href="/packs/sample-2026-W52.csv" download>Free 10-SKU Sample CSV (Compare vs. Full) &darr;</a>
+      </div>
+      <p class="hero-sub-links">
+        <a href="/landed-cost?val=400&amp;ship=60&amp;base=2.5&amp;s301=25&amp;s232=0&amp;ocean=1">Open Shareable 2026 Landed-Cost Calculator &rarr;</a>
+        &middot;
+        <a href="#embed-tradetwin">Embed 3-Second TradeTwin Widget (Free) &darr;</a>
+        &middot;
+        <a href="/packs">See all 31-SKU Pack contents</a>
       </p>
       <div class="hero-stats">
         <div class="stat"><span class="stat-num" id="statCount">24</span><span class="stat-label">curated picks</span></div>
@@ -172,7 +180,7 @@
             <li>Official CPSC 12-month recall counts &amp; compliance checklist</li>
             <li>Conservative vs. optimistic landed-cost &amp; MOQ cash math</li>
           </ul>
-          <p style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack">Buy $29 Pack (Card / Apple Pay) &rarr;</a><a class="btn" href="/packs/sample-2026-W52.csv" download style="background:transparent;border:1px solid var(--line);color:var(--text)">Free 10-SKU CSV &darr;</a><a class="btn" href="/packs" style="background:transparent;border:1px solid var(--line);color:var(--text-dim)">Overview</a></p>
+          <p style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn btn-primary" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack">Buy $29 Pack (Card / Apple Pay) &rarr;</a><a class="btn btn-secondary" href="/packs/sample-2026-W52.csv" download>Free 10-SKU CSV &darr;</a><a class="btn btn-secondary" href="/packs">Overview</a></p>
           <p class="price-note">Card / Apple Pay via Creem · instant browser unlock.</p>
         </div>
         <div class="price-card">
@@ -185,11 +193,51 @@
             <li>Floor-price safe 3-tier MOQ FOB guardrails</li>
             <li>Instant Card / Apple Pay (Creem) or 39 USDT BEP-20</li>
           </ul>
-          <p style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin">Buy $39 TradeTwin Pass (Card / Apple Pay) &rarr;</a><a class="btn" href="/tradetwin#pricing" style="background:transparent;border:1px solid var(--line);color:var(--text-dim)">Free 3-SKU Audit</a></p>
+          <p style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn btn-gold" href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin">Buy $39 TradeTwin Pass (Card / Apple Pay) &rarr;</a><a class="btn btn-secondary" href="/tradetwin#pricing">Free 3-SKU Audit</a></p>
           <p class="price-note">Zero recurring fee · zero customer CSVs stored on server.</p>
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="embed-drawer-section" id="embed-tradetwin" data-sr-citation-hook="1">
+    <div class="container">
+      <div class="embed-drawer-card">
+        <div class="embed-drawer-head">
+          <div>
+            <p class="hero-kicker" style="margin-bottom:6px">Free B2B Embed · Shadow DOM · Zero Cookies</p>
+            <h2 class="section-title" style="margin-bottom:8px">Embed the 3-Second TradeTwin Landed-Cost Widget</h2>
+            <p class="embed-drawer-desc">Let US &amp; EU buyers calculate your 2026 HTS + Section 301 + ocean freight landed cost directly on your OEM product page — isolated Shadow DOM, zero cookies, zero tracking beacons, and automatic citation backlink.</p>
+          </div>
+        </div>
+        <textarea id="tradetwinEmbedSnippet" class="embed-code" readonly rows="4" aria-label="TradeTwin Shadow-DOM embed snippet">&lt;!-- TradeTwin 3-Second Guardrailed Landed-Cost &amp; Sample Widget --&gt;
+&lt;div class="tradetwin-landed-widget" data-tradetwin-config='{"brand":"Precision OEM","sku":"CNC-6061-IP67","productName":"CNC 6061 Aluminum Enclosure","htsHint":"8538.90","htsBasePct":2.5,"s301Pct":25,"s232Pct":0,"euDutyPct":3.7,"pcsPerCarton":24,"cartonLcm":48,"cartonWcm":36,"cartonHcm":32,"cartonGwKg":13.6,"sampleUsd":45,"sampleDays":"5–7d","tiers":[{"minQty":100,"fobLow":6.2,"fobHigh":6.9},{"minQty":500,"fobLow":5.35,"fobHigh":5.85}]}'&gt;&lt;/div&gt;
+&lt;script src="https://source.agiscorecard.com/embed/tradetwin-widget.js" async&gt;&lt;/script&gt;</textarea>
+        <div class="hero-cta-row" style="margin-top:12px">
+          <button type="button" class="btn btn-primary" id="copyTradetwinEmbedBtn">Copy Widget Embed Snippet</button>
+          <a class="btn btn-secondary" href="/tradetwin#builder">Customize SKUs in TradeTwin Builder &rarr;</a>
+          <a class="btn btn-secondary" href="/landed-cost?val=400&amp;ship=60&amp;base=2.5&amp;s301=25&amp;s232=0&amp;ocean=1">Shareable Landed-Cost Breakdown URL &rarr;</a>
+        </div>
+        <p id="tradetwinEmbedStatus" class="embed-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <script>
+    (function () {
+      var btn = document.getElementById("copyTradetwinEmbedBtn");
+      var ta = document.getElementById("tradetwinEmbedSnippet");
+      var st = document.getElementById("tradetwinEmbedStatus");
+      if (!btn || !ta) return;
+      btn.addEventListener("click", function () {
+        var txt = ta.value;
+        function ok() { if (st) st.textContent = "Embed snippet copied (https://source.agiscorecard.com/embed/tradetwin-widget.js)."; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(ok).catch(function () { ta.select(); if (st) st.textContent = "Snippet selected — press Ctrl+C / Cmd+C to copy."; });
+        } else {
+          try { ta.select(); document.execCommand("copy"); ok(); } catch (e) { if (st) st.textContent = "Snippet selected — press Ctrl+C / Cmd+C to copy."; }
+        }
+      });
+    })();
+    </script>
   </section>
 
   <section class="playbook" id="playbook">

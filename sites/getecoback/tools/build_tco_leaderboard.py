@@ -180,6 +180,11 @@ def render_html() -> str:
   .tco-card {{ background: #fff; border: 1px solid #d9e4ec; border-radius: 12px; padding: 16px 18px; }}
   .tco-card h3 {{ font-size: 16px; color: #0a4d7a; margin-bottom: 6px; }}
   .tco-card p {{ font-size: 13.5px; color: #364754; margin-bottom: 8px; }}
+  .tco-share-bar {{ grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 10px; border-top: 1px solid #e7eff4; }}
+  .tco-share-btn {{ display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 14px; border-radius: 8px; border: 0; background: #0f6ba8; color: #fff; font-weight: 800; font-size: 13.5px; cursor: pointer; }}
+  .tco-share-btn:hover {{ background: #0a4d7a; }}
+  .tco-share-link {{ display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; border: 1.5px solid #0f6ba8; color: #0a4d7a; font-weight: 700; font-size: 13.5px; text-decoration: none; }}
+  .tco-share-status {{ font-size: 12.5px; color: #0a4d7a; font-weight: 700; }}
   h2 {{ font-size: 21px; color: #0a4d7a; margin: 26px 0 10px; }}
   a {{ color: #0f6ba8; }}
   .eb-footer {{ background: #0a2a40; color: #cdd9e3; padding: 32px 20px 26px; margin-top: 32px; }}
@@ -225,6 +230,11 @@ def render_html() -> str:
       </select>
       <div class="hint">Kompressoren vereisen unter 15 &deg;C haeufiger; Adsorption bleibt kaeltestabil.</div>
     </div>
+    <div class="tco-share-bar">
+      <button type="button" id="tco-share-btn" class="tco-share-btn">TCO-Ergebnis-Link kopieren</button>
+      <a class="tco-share-link" href="/widgets.html">7 einbettbare Rechner-Widgets (iframe) &rarr;</a>
+      <span id="tco-share-status" class="tco-share-status" role="status" aria-live="polite"></span>
+    </div>
   </section>
 
   <h2>1. Rangliste nach 3-Jahres-Strombedarf ({len(ranked)} verifizierte Modelle)</h2>
@@ -258,7 +268,7 @@ def render_html() -> str:
 
   <h2>3. Weiterf&uuml;hrende Rechner &amp; offene Schnittstellen</h2>
   <div class="tco-note">
-    <p>Vertiefung: <a href="/guide/luftentfeuchter-keller.html">Luftentfeuchter f&uuml;r den kalten Keller</a> &middot; <a href="/guide/luftentfeuchter-ratgeber.html">Entfeuchter-Auswahlhilfe</a> &middot; <a href="/guide/luftentfeuchter-gegen-schimmel.html">Luftentfeuchter gegen Schimmel</a> &middot; <a href="/tools.html">Alle interaktiven Rechner</a> &middot; <a href="/for-agents.html">MCP &amp; Agent-Schnittstellen</a> &middot; <a href="/.well-known/agent-card.json">A2A Agent Card</a> &middot; <a href="/SKILL.md">SKILL.md</a>.</p>
+    <p>Vertiefung: <a href="/guide/luftentfeuchter-keller.html">Luftentfeuchter f&uuml;r den kalten Keller</a> &middot; <a href="/guide/luftentfeuchter-ratgeber.html">Entfeuchter-Auswahlhilfe</a> &middot; <a href="/guide/luftentfeuchter-gegen-schimmel.html">Luftentfeuchter gegen Schimmel</a> &middot; <a href="/widgets.html">7 einbettbare Rechner-Widgets (iframe)</a> &middot; <a href="/tools.html">Alle interaktiven Rechner</a> &middot; <a href="/for-agents.html">MCP &amp; Agent-Schnittstellen</a> &middot; <a href="/.well-known/agent-card.json">A2A Agent Card</a> &middot; <a href="/SKILL.md">SKILL.md</a>.</p>
   </div>
 </main>
 
@@ -280,7 +290,21 @@ def render_html() -> str:
   var hrsVal = document.getElementById('tco-h-val');
   var totH = document.getElementById('tco-total-h');
   var filt = document.getElementById('tco-filter');
+  var shareBtn = document.getElementById('tco-share-btn');
+  var shareStatus = document.getElementById('tco-share-status');
   var rows = Array.prototype.slice.call(document.querySelectorAll('#tco-table tbody tr'));
+  function clampInt(raw, lo, hi, fallback) {{
+    var n = parseInt(String(raw || ''), 10);
+    if (!isFinite(n)) return fallback;
+    return Math.max(lo, Math.min(hi, n));
+  }}
+  function shareUrl() {{
+    var q = new URLSearchParams();
+    q.set('ct', String(ct ? ct.value : '37'));
+    q.set('h', String(hrs ? hrs.value : '6'));
+    q.set('tech', String(filt ? filt.value : 'all'));
+    return '{CANONICAL}?' + q.toString();
+  }}
   function recalc() {{
     var eurPerKwh = Number(ct.value) / 100;
     var totalHours = Number(hrs.value) * {DEFAULT_DAYS_PER_YEAR} * {DEFAULT_YEARS};
@@ -302,9 +326,35 @@ def render_html() -> str:
     }});
   }}
   if (ct && hrs && filt) {{
+    try {{
+      var sp = new URLSearchParams(window.location.search);
+      if (sp.has('ct')) ct.value = String(clampInt(sp.get('ct'), 20, 55, 37));
+      if (sp.has('h')) hrs.value = String(clampInt(sp.get('h'), 1, 16, 6));
+      var t = sp.get('tech');
+      if (t === 'all' || t === 'compressor' || t === 'adsorption') filt.value = t;
+    }} catch (e) {{}}
+    recalc();
     ct.addEventListener('input', recalc);
     hrs.addEventListener('input', recalc);
     filt.addEventListener('change', recalc);
+  }}
+  if (shareBtn) {{
+    shareBtn.addEventListener('click', function () {{
+      var u = shareUrl();
+      function done() {{
+        if (shareStatus) shareStatus.textContent = 'Kopiert: ' + u;
+        if (typeof gtag === 'function') {{
+          try {{ gtag('event', 'share', {{ method: 'copy', src: 'tco_leaderboard' }}); }} catch (e) {{}}
+        }}
+      }}
+      if (navigator.clipboard && navigator.clipboard.writeText) {{
+        navigator.clipboard.writeText(u).then(done).catch(function () {{
+          if (shareStatus) shareStatus.textContent = u;
+        }});
+      }} else if (shareStatus) {{
+        shareStatus.textContent = u;
+      }}
+    }});
   }}
 }})();
 </script>

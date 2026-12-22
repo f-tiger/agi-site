@@ -2675,32 +2675,191 @@ TOOL_PAGES = {"btu-rechner", "stromkosten-rechner", "infrarotheizung-watt-rechne
               "heizkosten-vergleich-rechner", "stromvergleich-check", "hitze-check",
               "keller-lueften-sommer"}
 
-# Only these calculators actually exist as an embeddable widget, so only their
-# pages may promise "this calculator". The rest link to what is really on offer.
-WIDGET_OF = {"btu-rechner": "BTU-Rechner", "keller-lueften-sommer": "Taupunkt-Rechner",
-             "stromkosten-rechner": "Stromkosten-Rechner"}
+# All 7 standalone static iframe widgets under site/widgets/ (cookie-free, zero-Amazon,
+# crawlable attribution link to EcoBack).
+EMBED_WIDGETS = {
+    "btu": {
+        "path": "widgets/btu.html",
+        "height": 330,
+        "title": "BTU-Rechner",
+        "source": "https://getecoback.com/guide/btu-rechner.html",
+    },
+    "fenster-kondenswasser": {
+        "path": "widgets/fenster-kondenswasser.html",
+        "height": 340,
+        "title": "Fenster-Kondenswasser & DIN-4108-2-Schimmelcheck",
+        "source": "https://getecoback.com/feuchte-entfeuchtung.html",
+    },
+    "keller-entfeuchter": {
+        "path": "widgets/keller-entfeuchter.html",
+        "height": 360,
+        "title": "Keller-Entfeuchter Bauart-Check",
+        "source": "https://getecoback.com/guide/luftentfeuchter-keller.html",
+    },
+    "stromkosten": {
+        "path": "widgets/stromkosten.html",
+        "height": 430,
+        "title": "Stromkosten-Rechner",
+        "source": "https://getecoback.com/guide/stromkosten-rechner.html",
+    },
+    "taupunkt": {
+        "path": "widgets/taupunkt.html",
+        "height": 330,
+        "title": "Taupunkt-Rechner",
+        "source": "https://getecoback.com/guide/keller-lueften-sommer.html",
+    },
+    "ventil-adapter": {
+        "path": "widgets/ventil-adapter.html",
+        "height": 300,
+        "title": "Heizkörper-Ventil & Danfoss-Adapter Check",
+        "source": "https://getecoback.com/guide/danfoss-ventil-adapter-erkennen.html",
+    },
+    "waesche-kosten": {
+        "path": "widgets/waesche-kosten.html",
+        "height": 350,
+        "title": "Winter-Wäschetrocknung Kosten-Rechner",
+        "source": "https://getecoback.com/waeschetrockner-oder-luftentfeuchter.html",
+    },
+}
+
+WIDGET_OF = {
+    "btu-rechner": "BTU-Rechner",
+    "keller-lueften-sommer": "Taupunkt-Rechner",
+    "stromkosten-rechner": "Stromkosten-Rechner",
+}
+
+EMBED_SKIP = {
+    "fenster-beschlagen-aussen",
+    "klimaanlage-mit-heizfunktion",
+    "mobile-klimaanlage-ueberwintern",
+}
+
+EMBED_GUIDE_WIDGET = {
+    # All 7 calculator pages
+    "btu-rechner": "btu",
+    "stromkosten-rechner": "stromkosten",
+    "infrarotheizung-watt-rechner": "stromkosten",
+    "heizkosten-vergleich-rechner": "stromkosten",
+    "stromvergleich-check": "stromkosten",
+    "hitze-check": "btu",
+    "keller-lueften-sommer": "taupunkt",
+    # High-dwell & widget-matched editorial guides
+    "was-bedeutet-btu": "btu",
+    "dachgeschoss-kuehlen": "btu",
+    "wie-viel-btu-brauche-ich": "btu",
+    "schmidbauer-infrarotheizung-test": "stromkosten",
+    "heizluefter-stromverbrauch": "stromkosten",
+    "akku-heizluefter": "stromkosten",
+    "heizung-20-qm": "stromkosten",
+    "luftentfeuchter-keller": "keller-entfeuchter",
+    "luftentfeuchter-ratgeber": "keller-entfeuchter",
+    "luftentfeuchter-gegen-schimmel": "keller-entfeuchter",
+    "danfoss-ventil-adapter-erkennen": "ventil-adapter",
+    "smarte-heizkoerperthermostate-lohnen-sich": "ventil-adapter",
+    "fenster-beschlagen-innen": "fenster-kondenswasser",
+    "schimmel-am-fenster": "fenster-kondenswasser",
+    "waesche-trocknen-wohnung": "waesche-kosten",
+    "beheizter-waeschestaender": "waesche-kosten",
+    "richtig-lueften-im-winter": "taupunkt",
+}
+
+EMBED_PAGES = set(EMBED_GUIDE_WIDGET.keys()) - EMBED_SKIP
+
+
+def _embed_iframe_snippet(widget_key):
+    w = EMBED_WIDGETS[widget_key]
+    return (
+        f'<iframe src="https://getecoback.com/{w["path"]}" width="100%" height="{w["height"]}" '
+        f'style="border:1px solid #e4ebf0;border-radius:10px;" loading="lazy" title="{w["title"]}"></iframe>\n'
+        '<p style="font-size:12px;color:#5b6b78;margin-top:6px;">Rechner und Daten von '
+        '<a href="https://getecoback.com/daten.html">EcoBack</a> · '
+        '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>'
+    )
 
 
 def embed_box(slug):
-    if slug in WIDGET_OF:
-        head = "Diesen Rechner auf der eigenen Website?"
-        body = ("Kostenlos einbinden — in deiner Farbe, ohne Registrierung. Betriebe setzen den "
-                "Ergebnis-Button auf ihr eigenes Kontaktformular: Wer rechnet, landet dann bei ihnen.")
-    else:
-        head = "Einen Rechner auf der eigenen Website?"
-        body = ("Stromkosten-, Taupunkt- und BTU-Rechner gibt es als fertigen Einbau-Code — "
-                "kostenlos, in deiner Farbe, ohne Registrierung. Betriebe setzen den Ergebnis-Button "
-                "auf ihr eigenes Kontaktformular: Wer rechnet, landet dann bei ihnen.")
+    default_key = EMBED_GUIDE_WIDGET.get(slug, "btu")
+    default_w = EMBED_WIDGETS[default_key]
+    initial_code = htmllib.escape(_embed_iframe_snippet(default_key))
+    options_html = "".join(
+        f'<option value="{k}"{" selected" if k == default_key else ""}>'
+        f'{htmllib.escape(w["title"])}</option>'
+        for k, w in EMBED_WIDGETS.items()
+    )
+    catalog_json = json.dumps(
+        {k: {"p": w["path"], "h": w["height"], "t": w["title"]} for k, w in EMBED_WIDGETS.items()},
+        ensure_ascii=False,
+    ).replace("</", "<\\/")
+    safe_slug = htmllib.escape(slug, quote=True)
     return (
-        '<!--EB_EMBED--><section style="max-width:1000px;margin:22px auto 0;padding:0 20px;">'
-        '<div style="background:#f4f8fb;border:1px solid #d8e6f0;border-radius:12px;padding:15px 18px;'
-        'display:flex;gap:14px;align-items:center;flex-wrap:wrap;">'
-        '<div style="font-size:26px;line-height:1;">🧩</div>'
-        f'<div style="flex:1 1 280px;"><strong style="font-size:14.5px;display:block;">{head}</strong>'
-        f'<span style="font-size:13px;color:#4a5a67;">{body}</span></div>'
-        '<a href="/widgets.html" style="background:#0f6ba8;color:#fff;font-weight:800;padding:9px 14px;'
-        'border-radius:8px;text-decoration:none;font-size:13.5px;white-space:nowrap;">Widget-Code holen →</a>'
-        '</div></section><!--/EB_EMBED-->\n')
+        '<!--EB_EMBED-->'
+        '<section class="eb-embed-wrap" data-eb-embed="1">'
+        '<style>'
+        '.eb-embed-wrap{max-width:1000px;margin:22px auto 0;padding:0 20px;box-sizing:border-box}'
+        '.eb-embed-drawer{background:#f4f8fb;border:1px solid #d8e6f0;border-radius:12px;padding:14px 18px;overflow:hidden;box-sizing:border-box}'
+        '.eb-embed-drawer summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:44px;font-weight:800;font-size:15px;color:#0a4d7a}'
+        '.eb-embed-drawer summary::-webkit-details-marker{display:none}'
+        '.eb-embed-badge{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;border-radius:999px;background:#0f6ba8;color:#fff;font-size:12px;font-weight:700}'
+        '.eb-embed-body{margin-top:12px;padding-top:12px;border-top:1px solid #d8e6f0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}'
+        '.eb-embed-desc{margin:0;font-size:13.5px;color:#3d505e;line-height:1.55}'
+        '.eb-embed-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-width:0;max-width:100%}'
+        '.eb-embed-select{flex:1 1 200px;width:100%;max-width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid #b9cfde;border-radius:8px;background:#fff;color:#1a2733;font-size:14px;box-sizing:border-box}'
+        '.eb-embed-code{width:100%;max-width:100%;min-width:0;min-height:84px;padding:10px 12px;border:1px solid #b9cfde;border-radius:8px;background:#fff;color:#1a2733;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.45;box-sizing:border-box}'
+        '.eb-embed-btn{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;padding:9px 14px;border-radius:8px;border:0;background:#0f6ba8;color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;text-decoration:none;box-sizing:border-box}'
+        '.eb-embed-btn-sec{background:#fff;color:#0a4d7a;border:1.5px solid #0f6ba8}'
+        '.eb-embed-links{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:#3d505e;align-items:center;max-width:100%;box-sizing:border-box}'
+        '.eb-embed-links a{color:#0f6ba8;font-weight:700;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center;max-width:100%}'
+        '.eb-embed-status{margin:0;font-size:12.5px;color:#0f6ba8;font-weight:700;min-height:18px;overflow-wrap:anywhere}'
+        '</style>'
+        '<details class="eb-embed-drawer">'
+        '<summary><span>🧩 Rechner einbetten (iframe) &amp; TCO-Ergebnis teilen</span>'
+        '<span class="eb-embed-badge">7 kostenlose Widgets · CC BY 4.0</span></summary>'
+        '<div class="eb-embed-body">'
+        f'<p class="eb-embed-desc">Passend zu dieser Seite ist <strong>{htmllib.escape(default_w["title"])}</strong> vorausgewählt — '
+        'alle 7 EcoBack-Rechner sind cookie-frei, ohne Registrierung als iframe einbettbar und verlinken transparent auf die offene Datenbasis (CC BY 4.0).</p>'
+        '<div class="eb-embed-row">'
+        '<label for="eb-embed-sel" style="font-size:13px;font-weight:700;color:#0a4d7a;">Rechner wählen:</label>'
+        f'<select id="eb-embed-sel" class="eb-embed-select" data-eb-embed-select>{options_html}</select>'
+        '</div>'
+        f'<textarea class="eb-embed-code" readonly aria-label="iframe Einbettungscode" data-eb-embed-code>{initial_code}</textarea>'
+        '<div class="eb-embed-row">'
+        '<button type="button" class="eb-embed-btn" data-eb-embed-copy>iframe-Code kopieren</button>'
+        f'<button type="button" class="eb-embed-btn eb-embed-btn-sec" data-eb-tco-share data-eb-slug="{safe_slug}">TCO-Link kopieren / teilen</button>'
+        '</div>'
+        '<p class="eb-embed-status" role="status" aria-live="polite" data-eb-embed-status></p>'
+        '<div class="eb-embed-links">'
+        '<a href="/widgets.html">Alle 7 Widgets mit Farb- &amp; CTA-Konfigurator →</a>'
+        '<a href="/leaderboard/tco-entfeuchter-2026.html">3-Jahres-Stromkosten-Matrix (TCO) →</a>'
+        '</div>'
+        '</div>'
+        '</details>'
+        '<script>'
+        '(function(){'
+        f'var CAT={catalog_json};'
+        'var box=document.querySelector("[data-eb-embed]");if(!box)return;'
+        'var sel=box.querySelector("[data-eb-embed-select]");'
+        'var ta=box.querySelector("[data-eb-embed-code]");'
+        'var cp=box.querySelector("[data-eb-embed-copy]");'
+        'var sh=box.querySelector("[data-eb-tco-share]");'
+        'var st=box.querySelector("[data-eb-embed-status]");'
+        'function snippet(k){var w=CAT[k]||CAT.btu;'
+        'return \'<iframe src="https://getecoback.com/\'+w.p+\'" width="100%" height="\'+w.h+\'" style="border:1px solid #e4ebf0;border-radius:10px;" loading="lazy" title="\'+w.t+\'"></iframe>\\n\''
+        '+\'<p style="font-size:12px;color:#5b6b78;margin-top:6px;">Rechner und Daten von <a href="https://getecoback.com/daten.html">EcoBack</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>\';}'
+        'function copyText(txt,msg,evName,evParams){'
+        'function ok(){if(st)st.textContent=msg;if(typeof gtag==="function"){try{gtag("event",evName,evParams);}catch(e){}}}'
+        'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok).catch(function(){if(ta){ta.select();}if(st)st.textContent=txt;});}'
+        'else{try{if(ta){ta.select();document.execCommand("copy");}ok();}catch(e){if(st)st.textContent=txt;}}}'
+        'if(sel&&ta){sel.addEventListener("change",function(){ta.value=snippet(sel.value);if(st)st.textContent="";});}'
+        'if(cp&&ta){cp.addEventListener("click",function(){var k=sel?sel.value:"btu";copyText(ta.value,"iframe-Code kopiert (CC BY 4.0).","embed_copy",{widget:k});});}'
+        'if(sh){sh.addEventListener("click",function(){'
+        'var q=new URLSearchParams({ct:"37",h:"6",tech:"all",src:sh.getAttribute("data-eb-slug")||"guide"});'
+        'var url="https://getecoback.com/leaderboard/tco-entfeuchter-2026.html?"+q.toString();'
+        'copyText(url,"TCO-Vergleichslink kopiert: "+url,"share",{method:"copy",src:"eb_embed_tco"});'
+        '});}'
+        '})();'
+        '</script>'
+        '</section><!--/EB_EMBED-->\n'
+    )
 
 
 # Cooling and energy are two clusters on this site that the reader experiences as
@@ -4126,12 +4285,14 @@ def inject_heatenergy(html, slug):
 
 
 def inject_embed(html, slug):
-    """Idempotently offer the embed code at the foot of calculator pages."""
-    if slug not in TOOL_PAGES:
+    """Idempotently offer the 7-widget iframe embed drawer & TCO share link on target pages."""
+    if slug not in EMBED_PAGES or slug in EMBED_SKIP:
         return re.sub(r'<!--EB_EMBED-->.*?<!--/EB_EMBED-->\n?', '', html, flags=re.S)
     box = embed_box(slug)
     if "<!--EB_EMBED-->" in html:
         return re.sub(r'<!--EB_EMBED-->.*?<!--/EB_EMBED-->\n?', lambda m: box, html, flags=re.S)
+    if "<!--EB_PLAN_C_BANNER-->" in html:
+        return html.replace("<!--EB_PLAN_C_BANNER-->", box + "<!--EB_PLAN_C_BANNER-->", 1)
     if "<!--EB_FOOTER-->" in html:
         return html.replace("<!--EB_FOOTER-->", box + "<!--EB_FOOTER-->", 1)
     return html
@@ -5010,5 +5171,26 @@ def main():
             with open(path, 'w', encoding='utf-8') as f:
                 f.write(new)
 
+def apply_embed_only():
+    """Surgically update only the <!--EB_EMBED--> block on EMBED_PAGES guides (0 churn elsewhere)."""
+    updated = 0
+    for path in sorted(glob.glob(os.path.join(GUIDE, "*.html"))):
+        slug = os.path.basename(path)[:-5]
+        if slug not in EMBED_PAGES or slug in EMBED_SKIP:
+            continue
+        html = open(path, encoding="utf-8").read()
+        if "<!--EB_AUTO_CONTENT-->" in html:
+            continue
+        new = inject_embed(html, slug)
+        if new != html:
+            open(path, "w", encoding="utf-8").write(new)
+            updated += 1
+    print(f"embed drawer injected/updated on {updated} German guide pages")
+
+
 if __name__ == "__main__":
-    main()
+    import sys as _sys
+    if "--only-embed" in _sys.argv[1:]:
+        apply_embed_only()
+    else:
+        main()

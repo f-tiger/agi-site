@@ -225,7 +225,7 @@ body.bpj-drawer-open{overflow:hidden}
 .bpj-drawer-badge-swatch{display:inline-flex;padding:5px 8px;border-radius:7px;border:1px solid var(--line);background:#fff}
 .bpj-drawer-badge-swatch.is-dark{background:#0f172a;border-color:#334155}
 .bpj-drawer-badge-tabs{display:flex;flex-wrap:wrap;gap:6px}
-.bpj-drawer-badge-tab{min-height:36px;padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;cursor:pointer}
+.bpj-drawer-badge-tab{min-height:44px;padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;cursor:pointer}
 @media(max-width:768px){.bpj-drawer-badge-tab{min-height:44px;padding:6px 12px}}
 .bpj-drawer-badge-tab[aria-selected="true"]{border-color:#059669;background:#059669;color:#fff}
 .bpj-drawer-code{display:block;width:100%;min-height:58px;padding:8px 10px;border-radius:7px;background:var(--card);border:1.5px solid rgba(5,150,105,.45);color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.45;resize:none;max-width:100%;box-sizing:border-box;cursor:text}

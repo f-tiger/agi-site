@@ -19,19 +19,107 @@ capsule = ('<span class="verdict">Yes — drop a live AGI verdict into any READM
            '<em>Situational Awareness</em> scorecard tally. They are static files on a CDN, updated whenever a '
            'verdict changes — so your README always shows the live state of the AGI bet, never a stale copy.')
 
+HTML_1 = ('<a href="https://agiscorecard.com/will-agi-arrive-2027?utm_source=badge">'
+          '<img src="https://agiscorecard.com/badge/agi-2027.svg" alt="AGI by 2027 verdict badge" height="20"></a>')
+HTML_2 = ('<a href="https://agiscorecard.com/?utm_source=badge">'
+          '<img src="https://agiscorecard.com/badge/scorecard.svg" alt="Situational Awareness scorecard badge" height="20"></a>')
+HTML_3 = ('<a href="https://agiscorecard.com/progress-index?utm_source=badge">'
+          '<img src="https://agiscorecard.com/badge/thesis-tracker.svg" alt="AGI-2027 Thesis Tracker badge" height="20"></a>')
+WIDGET_IFRAME = ('<iframe src="https://agiscorecard.com/widget" width="360" height="200" '
+                 'style="border:0;border-radius:12px" title="AGI 2027 countdown" loading="lazy"></iframe>')
+
+def _esc_code(s: str) -> str:
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+_BTN_STYLE = (
+    "display:inline-flex;align-items:center;justify-content:center;min-height:44px;"
+    "padding:8px 13px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);"
+    "color:var(--text);font-size:13px;font-weight:700;cursor:pointer;"
+)
+_BTN_PRIMARY = (
+    "display:inline-flex;align-items:center;justify-content:center;min-height:44px;"
+    "padding:8px 15px;border-radius:8px;border:0;background:var(--accent,#7c6af5);"
+    "color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;"
+)
+
 body = f"""<h2>The badges</h2>
 <table><thead><tr><th>Badge</th><th>Preview</th><th>Shows</th></tr></thead><tbody>
 <tr><td class="nowrap">AGI by 2027</td><td><img src="/badge/agi-2027.svg" alt="AGI by 2027 verdict badge" height="20"></td><td>The verdict on the headline prediction — resolves by Jan 1, 2028</td></tr>
 <tr><td class="nowrap">Scorecard tally</td><td><img src="/badge/scorecard.svg" alt="Situational Awareness scorecard badge" height="20"></td><td>The live count across all graded predictions</td></tr>
 <tr><td class="nowrap">Thesis Tracker</td><td><img src="/badge/thesis-tracker.svg" alt="AGI-2027 Thesis Tracker badge" height="20"></td><td>The single 0–100 score of how the whole 2027 bet is holding up</td></tr>
 </tbody></table>
-<h2>Embed (markdown)</h2>
-<table><tbody>
-<tr><td style="font-family:var(--mono);font-size:12px;line-height:1.6;word-break:break-all;" id="badge-md-1">{MD_1.replace('&', '&amp;').replace('<', '&lt;')}</td></tr>
-<tr><td style="font-family:var(--mono);font-size:12px;line-height:1.6;word-break:break-all;" id="badge-md-2">{MD_2.replace('&', '&amp;').replace('<', '&lt;')}</td></tr>
-<tr><td style="font-family:var(--mono);font-size:12px;line-height:1.6;word-break:break-all;" id="badge-md-3">{MD_3.replace('&', '&amp;').replace('<', '&lt;')}</td></tr>
+<h2>Embed (1-click Markdown &amp; HTML)</h2>
+<table class="badge-embed-table"><tbody>
+<tr>
+  <td class="badge-md-cell" style="font-family:var(--mono);font-size:12px;line-height:1.6;overflow-wrap:anywhere;word-break:break-word;" id="badge-md-1">{_esc_code(MD_1)}</td>
+  <td class="badge-act-cell">
+    <div class="badge-btn-row">
+      <button type="button" style="{_BTN_STYLE}" data-copy-target="badge-md-1" data-copy-label="badge_md_1">Copy Markdown</button>
+      <button type="button" style="{_BTN_STYLE}" data-copy-target="badge-html-1" data-copy-label="badge_html_1">Copy HTML</button>
+    </div>
+    <code id="badge-html-1" hidden>{_esc_code(HTML_1)}</code>
+  </td>
+</tr>
+<tr>
+  <td class="badge-md-cell" style="font-family:var(--mono);font-size:12px;line-height:1.6;overflow-wrap:anywhere;word-break:break-word;" id="badge-md-2">{_esc_code(MD_2)}</td>
+  <td class="badge-act-cell">
+    <div class="badge-btn-row">
+      <button type="button" style="{_BTN_STYLE}" data-copy-target="badge-md-2" data-copy-label="badge_md_2">Copy Markdown</button>
+      <button type="button" style="{_BTN_STYLE}" data-copy-target="badge-html-2" data-copy-label="badge_html_2">Copy HTML</button>
+    </div>
+    <code id="badge-html-2" hidden>{_esc_code(HTML_2)}</code>
+  </td>
+</tr>
+<tr>
+  <td class="badge-md-cell" style="font-family:var(--mono);font-size:12px;line-height:1.6;overflow-wrap:anywhere;word-break:break-word;" id="badge-md-3">{_esc_code(MD_3)}</td>
+  <td class="badge-act-cell">
+    <div class="badge-btn-row">
+      <button type="button" style="{_BTN_STYLE}" data-copy-target="badge-md-3" data-copy-label="badge_md_3">Copy Markdown</button>
+      <button type="button" style="{_BTN_STYLE}" data-copy-target="badge-html-3" data-copy-label="badge_html_3">Copy HTML</button>
+    </div>
+    <code id="badge-html-3" hidden>{_esc_code(HTML_3)}</code>
+  </td>
+</tr>
 </tbody></table>
-<p><a href="#" onclick="navigator.clipboard.writeText(document.getElementById('badge-md-1').textContent+'\\n'+document.getElementById('badge-md-2').textContent+'\\n'+document.getElementById('badge-md-3').textContent);gtag('event','badge_copy',{{location:'badge_page'}});this.textContent='Copied ✓';return false;">Copy all snippets</a> — works in any GitHub/GitLab README, docs site, or blog that renders markdown. Plain HTML: use an <code>&lt;img&gt;</code> tag pointing at the same SVG URLs.</p>
+<p style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;"><button type="button" id="copy-all-badges" style="{_BTN_PRIMARY}">Copy all 3 Markdown snippets</button><span id="badge-copy-status" role="status" aria-live="polite" style="font-size:13px;color:var(--muted);"></span></p>
+<h2>Embed the live countdown widget (iframe)</h2>
+<p>Need the full live AGI 2027 countdown + Thesis Tracker card on a docs page, newsletter site, or dashboard? Preview <a href="/widget.html">/widget.html</a> and drop in this cookie-free iframe:</p>
+<pre style="padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg2);overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.55;"><code id="widget-iframe-code">{_esc_code(WIDGET_IFRAME)}</code></pre>
+<p style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;"><button type="button" style="{_BTN_PRIMARY}" data-copy-target="widget-iframe-code" data-copy-label="widget_iframe">Copy Countdown Widget &lt;iframe&gt;</button><a href="/widget.html" style="{_BTN_STYLE}text-decoration:none;">Preview /widget.html &rarr;</a></p>
+<script>
+(function () {{
+  var st = document.getElementById('badge-copy-status');
+  function copyText(txt, btn, label) {{
+    var orig = btn.textContent;
+    function done() {{
+      btn.textContent = 'Copied \u2713';
+      if (st) st.textContent = 'Copied snippet to clipboard.';
+      if (typeof gtag === 'function') {{ try {{ gtag('event', 'badge_copy', {{ location: 'badge_page', item: label }}); }} catch (e) {{}} }}
+      setTimeout(function () {{ btn.textContent = orig; }}, 2000);
+    }}
+    if (navigator.clipboard && navigator.clipboard.writeText) {{
+      navigator.clipboard.writeText(txt).then(done).catch(function () {{ if (st) st.textContent = txt; }});
+    }} else if (st) {{
+      st.textContent = txt;
+    }}
+  }}
+  document.querySelectorAll('[data-copy-target]').forEach(function (btn) {{
+    btn.addEventListener('click', function () {{
+      var el = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (el) copyText(el.textContent, btn, btn.getAttribute('data-copy-label') || 'snippet');
+    }});
+  }});
+  var allBtn = document.getElementById('copy-all-badges');
+  if (allBtn) {{
+    allBtn.addEventListener('click', function () {{
+      var all = ['badge-md-1', 'badge-md-2', 'badge-md-3'].map(function (id) {{
+        var el = document.getElementById(id); return el ? el.textContent : '';
+      }}).join('\\n');
+      copyText(all, allBtn, 'all_markdown');
+    }});
+  }}
+}})();
+</script>
 <h2>Why embed one?</h2>
 <p>If your project, paper, or reading list touches AGI timelines, the badge answers the first question every reader has — <em>where does the 2027 bet actually stand?</em> — without them leaving your page. When a verdict flips (the pre-registered conditions are public), the badge updates everywhere at once. No script, no iframe, no tracking beyond a standard image request.</p>
 <h2>Rules</h2>
@@ -88,6 +176,24 @@ html = html.replace(
     'Not affiliated with any lab · <a href="/about" style="color:var(--muted);">About</a> · '
     '<a href="/privacy" style="color:var(--muted);">Privacy</a> · '
     '<a href="/advertise" style="color:var(--muted);">Advertise</a></footer>')
+responsive_css = (
+    '  .badge-btn-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}\n'
+    '  @media(min-width:641px){table.badge-embed-table .badge-btn-row{flex-wrap:nowrap;}}\n'
+    '  @media(max-width:640px){'
+    'table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}'
+    'table td,table th{white-space:normal;min-width:92px}'
+    'table.badge-embed-table{display:block;overflow-x:visible;white-space:normal;}'
+    'table.badge-embed-table thead{display:none;}'
+    'table.badge-embed-table tbody,table.badge-embed-table tr,table.badge-embed-table td{display:block;width:100%;min-width:0;box-sizing:border-box;}'
+    'table.badge-embed-table tr{border-bottom:1px solid var(--border);}'
+    'table.badge-embed-table tr:last-child{border-bottom:none;}'
+    'table.badge-embed-table td{border-bottom:none;}'
+    'table.badge-embed-table td.badge-md-cell{padding-bottom:6px;overflow-wrap:anywhere;word-break:break-word;}'
+    'table.badge-embed-table td.badge-act-cell{padding-top:4px;}'
+    '}\n'
+)
+assert "</style>" in html, "Expected </style> in generated badge.html"
+html = html.replace("</style>", responsive_css + "</style>", 1)
 
 open(f"{g.OUT}/badge.html", "w").write(html)
 print("badge.html written")

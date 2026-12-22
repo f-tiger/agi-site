@@ -59,6 +59,11 @@
         <div class="calc-result"><strong>Fees</strong> (MPF 0.3464%, CBP min/max applies; HMF if ocean): <span id="lcFees">—</span></div>
         <div class="calc-result"><strong>Landed total</strong>: <span id="lcTotal">—</span> · <strong>effective rate on goods</strong>: <span id="lcEff">—</span></div>
       </div>
+      <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <button type="button" id="lcShareBtn" class="btn btn-gold">Copy Shareable Breakdown URL</button>
+        <input id="lcShareUrl" type="url" readonly hidden aria-label="Shareable landed-cost breakdown URL" style="flex:1 1 260px;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.82rem">
+        <span id="lcShareStatus" role="status" aria-live="polite" style="font-size:0.85rem;color:var(--green);font-weight:600"></span>
+      </div>
       <p class="calc-note">Rates are inputs you confirm against the official schedule; this page does not classify your product. MPF minimum/maximum are set by CBP each fiscal year — the calculator applies a $33 floor as a placeholder; check the current figure. Not customs, legal or tax advice.</p>
     </div>
     <div style="margin-top:1rem;padding:0.95rem 1.15rem;border-radius:10px;border:1px solid rgba(245,185,66,0.35);background:rgba(245,185,66,0.07);font-size:0.92rem;line-height:1.55">
@@ -133,6 +138,44 @@
       $("lcTotal").textContent = fmt(total);
       $("lcEff").textContent = v ? Math.round(((total - v) / v) * 1000) / 10 + "%" : "—";
       if (!fired) { fired = true; srv("calc_use", "landed_cost"); try { window.dispatchEvent(new CustomEvent("fleet:business", { detail: { name: "sourceradar_calc_use" } })); } catch (e) {} }
+    }
+    function clampNum(raw, lo, hi, fallback) {
+      var n = Number(raw);
+      if (!isFinite(n)) return fallback;
+      return Math.max(lo, Math.min(hi, n));
+    }
+    function buildShareLink() {
+      var q = new URLSearchParams();
+      q.set("val", String(clampNum($("lcVal").value, 1, 10000000, 400)));
+      q.set("ship", String(clampNum($("lcShip").value, 0, 1000000, 60)));
+      q.set("base", String(clampNum($("lcBase").value, 0, 100, 2.5)));
+      q.set("s301", String(clampNum($("lc301").value, 0, 100, 25)));
+      q.set("s232", String(clampNum($("lc232").value, 0, 100, 0)));
+      q.set("ocean", $("lcOcean").value === "0" ? "0" : "1");
+      return "https://source.agiscorecard.com/landed-cost?" + q.toString();
+    }
+    try {
+      var sp = new URLSearchParams(window.location.search || "");
+      if (sp.has("val")) $("lcVal").value = String(clampNum(sp.get("val"), 1, 10000000, 400));
+      if (sp.has("ship")) $("lcShip").value = String(clampNum(sp.get("ship"), 0, 1000000, 60));
+      if (sp.has("base")) $("lcBase").value = String(clampNum(sp.get("base"), 0, 100, 2.5));
+      if (sp.has("s301")) $("lc301").value = String(clampNum(sp.get("s301"), 0, 100, 25));
+      if (sp.has("s232")) $("lc232").value = String(clampNum(sp.get("s232"), 0, 100, 0));
+      if (sp.get("ocean") === "0" || sp.get("ocean") === "1") $("lcOcean").value = sp.get("ocean");
+    } catch (e) {}
+    var shareBtn = $("lcShareBtn"), shareOut = $("lcShareUrl"), shareSt = $("lcShareStatus");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        var u = buildShareLink();
+        if (shareOut) { shareOut.value = u; shareOut.hidden = false; }
+        function done() { if (shareSt) shareSt.textContent = "Shareable URL copied."; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(done).catch(function () { if (shareOut) shareOut.select(); if (shareSt) shareSt.textContent = u; });
+        } else {
+          if (shareOut) shareOut.select();
+          if (shareSt) shareSt.textContent = u;
+        }
+      });
     }
     ["lcVal", "lcShip", "lcBase", "lc301", "lc232", "lcOcean"].forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
     calc(); fired = false;

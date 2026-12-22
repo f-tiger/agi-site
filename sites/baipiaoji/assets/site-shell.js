@@ -178,7 +178,7 @@ function ensureSubmitDrawer(){
             <textarea id="bpjDrawerBadgeCode" class="bpj-drawer-code" readonly rows="2" aria-label="${zh?'预选徽章代码':'Pre-selected badge snippet'}"></textarea>
             <div class="bpj-drawer-gate-actions">
               <button type="button" id="bpjDrawerCopyBadge" class="bpj-drawer-btn-copy">${zh?'📋 复制 HTML 徽章':'📋 Copy HTML Snippet'}</button>
-              <button type="button" id="bpjDrawerVerifyBadge" class="bpj-drawer-btn-verify">${zh?'✅ 实时核验徽章':'✅ Verify Live Badge'}</button>
+              <button type="button" id="bpjDrawerVerifyBadge" class="bpj-drawer-btn-verify">${zh?'✅ 立即测试并实时核验徽章':'✅ Test & Verify My Badge Live'}</button>
             </div>
             <div id="bpjDrawerVerifyPreview" class="bpj-drawer-verify-preview" data-verify-badge-preview="1">${zh?'将核验：HTTP 200 可抓取 <a>（无 rel="nofollow"）指向 https://baipiaoji.com，可选保留 featured-badge.svg。':'Checks: HTTP 200 crawlable <a href="https://baipiaoji.com"> (no rel="nofollow"), plus optional featured-badge.svg.'}</div>
             <div id="bpjDrawerVerifyMsg" class="bpj-drawer-msg" role="status" aria-live="polite"></div>
@@ -342,7 +342,7 @@ function ensureSubmitDrawer(){
       }
       const cleanOrig=safeOrigin(payload.url);
       lastSubmittedUrl=cleanOrig||payload.url;
-      if(verifyBadgeBtn){verifyBadgeBtn.disabled=false;verifyBadgeBtn.textContent=zh?'✅ 实时核验反链':'✅ Verify Live Backlink';}
+      if(verifyBadgeBtn){verifyBadgeBtn.disabled=false;verifyBadgeBtn.textContent=zh?'✅ 立即测试并实时核验徽章':'✅ Test & Verify My Badge Live';}
       if(verifyMsgEl){verifyMsgEl.className='bpj-drawer-msg';verifyMsgEl.textContent='';}
       if(srLink){
         srLink.href=cleanOrig
@@ -350,9 +350,10 @@ function ensureSubmitDrawer(){
           :'https://siteready.agiscorecard.com/?utm_source=bpj&utm_medium=prescan';
       }
       msg.className='bpj-drawer-msg is-ok';
-      msg.textContent=d.code==='already'
+      const baseOk=d.code==='already'
         ?(zh?'✅ 该工具已在核实队列中，感谢补充官方出处。':'✅ This URL is already in our review queue. Thanks for sharing the official source.')
         :(zh?'✅ 已通过核验并进入免费社区核实队列！':'✅ Verified and added to the free community review queue!');
+      msg.textContent=baseOk+(d.receipt_queued===true?(zh?' · 已向你的认证账户发送即时回执。':' · Instant receipt emailed to your verified account.'):'');
       if(verifyPreviewEl){
         verifyPreviewEl.textContent=zh
           ?(`将核验 ${lastSubmittedUrl}（及首页 /）：需 HTTP 200 可抓取 <a href="https://baipiaoji.com">（无 rel="nofollow"），可选保留 featured-badge.svg。`)
