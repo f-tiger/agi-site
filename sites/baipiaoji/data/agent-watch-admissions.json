@@ -7191,321 +7191,81 @@
    "source_http": 503,
    "repo_http": null,
    "reason": "source HTTP 503"
+  },
+  "usanaru-schools": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T22:46:52.211Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "useanyfile-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T22:46:52.211Z",
+   "source_http": 402,
+   "repo_http": null,
+   "reason": "source HTTP 402"
+  },
+  "usepancake-pancake-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T22:46:52.211Z",
+   "source_http": 404,
+   "repo_http": null,
+   "reason": "source HTTP 404"
+  },
+  "usepopup-organizer": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T22:46:52.211Z",
+   "source_http": 503,
+   "repo_http": 404,
+   "reason": "source HTTP 503"
+  },
+  "vaadin-docs-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T22:46:52.211Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "valksor-hub": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T22:46:52.211Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "valverideflow-flow": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T22:46:52.211Z",
+   "source_http": 429,
+   "repo_http": null,
+   "reason": "source HTTP 429"
+  },
+  "vamosalicante-mcp-server": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T22:46:52.211Z",
+   "source_http": 403,
+   "repo_http": null,
+   "reason": "source HTTP 403"
   }
  },
  "admitted": [
-  {
-   "slug": "dadrasai-iranian-law",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "daedalusdevelopmentgroup-ddg-agent-services-mcp",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dailylogdesk-site",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "daisycon-mcp-daisycon",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dajsve-mcp",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "damagerestorehq-site",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "danielsdesignstudio-mirror-ai-citability",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dannykeane-mcp",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "danubeai-danube",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dapdip-youtube-growth",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dartai-dart",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dashboardbase-mcp",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dataclawe-mcp",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "datacommenter-the-data-commenter",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "datadoe-amazon-seller-mcp",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "datahyena-signals",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "datailo-datailo",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "datakoot-cve-vulnerability-lookup",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "datakoot-fx-currency-exchange-rates",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "datakoot-npm-pypi-crates-packages",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "datakoot-sec-edgar-filings",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "datalastic-vessel-tracking",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "datanem-datanem",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "dataplex-consulting-healthcare-data",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dataroia-data-trust",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dataroompicker-site",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "datasignalslab-datasignals-lab-events-mcp",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "datasignalslab-datasignals-lab-mcp",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "datavrn-schedule-iii",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "datpaq-datpaq",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "datronis-mcp",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "davisvillelabs-filedproof-filedproof",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "davisvillelabs-exitproof",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "davisvillelabs-facilityproof",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "daxoom-daxoom",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dayonelead-dayonelead",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dbconvert-streams",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dbtrail-dbtrail",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dcamethod-dca-tools",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dcisionai-dcisionai",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dealerific-dealerific",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dealerslip-invoice",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "deberli-audience",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "debitura-mcp-server",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "debyko-mcp",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "decision-anchor-da",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "deckextract-deckextract",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dedale-bi-remnant-remnant",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "deepmapai-earth-grounding",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "deeppane-focus-space",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "deepseoanalysis-seo-audit",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "deepskyai-aviation-regulations",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
   {
    "slug": "defaultrank-mcp",
    "date": "2026-11-15",
@@ -25190,6 +24950,318 @@
   },
   {
    "slug": "uptybots-monitoring",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "upwork-mcp-upwork-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "useallowance-allowance-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "useauditoria-pilot-auditor-ia",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "usebleep-bleep",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "usebondery-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "usebrayer-brayer",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "usecarscout-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "useclientproof-clientproof",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "usecroma-croma",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "usedailyai-cron-self-heal",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "usefreebox-freebox",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "usegeon-geon",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "usegrowo-growo-growth",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "useholon-holon",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "useinvent-invent",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "uselawless-priorbit",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "usemuro-paint-colors",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "usenysa-nysa",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "usepostify-postify",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "useproductify-productify",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "useretainer-tools",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "usernameinspector-username-inspector",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "uservane-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "usesideways-sideways",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "useslop-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "usevetai-vetai",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "usewait-waitlist",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "useweckr-weckr",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "usmortgagecalc-mortgage",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ustaxrecords-tax-sales",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "utensildesk-sec-filings",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "uxcontinuum-ai-recommendation-check",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "uxcontinuum-ship-check",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "uxfront-open-components",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "vaiz-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "validoria-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "valksor-latgalian",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "valksor-latin",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "valksor-livonian",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "valksor-norse",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "valksor-scythian",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "valksor-slavonic",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "valossa-video-assistant-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vandorla-workspace-tools",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "vatfind-company-identity",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vaybel-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "vectelos-duty",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vectorpanda-database",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vectorpanda-docs",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vegasnearme-las-vegas",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "velocapture-velocapture",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "velrim-extract",
    "date": "2026-12-22",
    "source_http": 200,
    "repo_http": null

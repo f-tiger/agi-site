@@ -489,8 +489,8 @@
     {
       "slug": "perplexity",
       "url": "https://www.perplexity.ai",
-      "ok": false,
-      "status": 403,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-22"
     },
     {
@@ -538,8 +538,8 @@
     {
       "slug": "poe",
       "url": "https://poe.com",
-      "ok": false,
-      "status": 403,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-22"
     },
     {
@@ -903,8 +903,9 @@
     {
       "slug": "qianfan",
       "url": "https://qianfan.cloud.baidu.com",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "UND_ERR_SOCKET",
       "checked_at": "2026-12-22"
     },
     {
@@ -2729,8 +2730,8 @@
     {
       "slug": "logomakerr-ai",
       "url": "https://logomakerr.ai/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 502,
       "checked_at": "2026-12-22"
     },
     {
@@ -3719,8 +3720,8 @@
     {
       "slug": "flatkey-ai",
       "url": "https://flatkey.ai/",
-      "ok": false,
-      "status": 403,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-22"
     },
     {
@@ -4042,9 +4043,8 @@
     {
       "slug": "priceshape",
       "url": "https://priceshape.com/",
-      "ok": false,
-      "status": 0,
-      "error": "UND_ERR_CONNECT_TIMEOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-22"
     },
     {

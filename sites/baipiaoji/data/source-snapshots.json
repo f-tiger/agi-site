@@ -1277,6 +1277,16 @@
      "$990,"
     ],
     "checked_then": "2026-08-02"
+   },
+   "pending": {
+    "seen": "2026-12-22",
+    "hash": "206eb1e6d2645616",
+    "added": [],
+    "removed": [
+     "10minutes",
+     "250seconds",
+     "5minutes"
+    ]
    }
   },
   "fish-audio": {
@@ -1334,11 +1344,10 @@
   "perplexity": {
    "url": "https://perplexity.ai",
    "fetched": "2026-12-22",
-   "status": 403,
+   "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-10-13",
-   "note": "HTTP 403"
+   "baseline": "2026-10-13"
   },
   "grok": {
    "url": "https://docs.x.ai/grok/faq",
@@ -1812,13 +1821,13 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-22",
-    "hash": "64a6da8410e9fab6",
+    "hash": "627fb1d00dc69666",
     "added": [
-     "1.0天",
      "1.4k",
-     "132k",
      "1千",
-     "5.5k"
+     "4.1k",
+     "4k",
+     "8.3k"
     ],
     "removed": [
      "1.1k",
