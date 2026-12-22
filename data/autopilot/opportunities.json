@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21",
- "radar_fetched": "2026-12-21",
+ "generated": "2026-12-22",
+ "radar_fetched": "2026-12-22",
  "reddit_sources_ok": {
   "reddit_requests": false,
   "reddit_wish": false,
@@ -13,10 +13,10 @@
  },
  "note": "Derived facts only: no Reddit post text, bodies or permalinks are stored here or published. Themes are normalised request titles used as matching keys; demand = Google Trends rising; supply = PH/HN public feeds.",
  "counts": {
-  "candidates": 8,
+  "candidates": 10,
   "demand_confirmed": 1,
   "recurring": 0,
-  "scout": 7,
+  "scout": 9,
   "supplied": 1
  },
  "opportunities": [
@@ -80,9 +80,28 @@
    ],
    "supply": [
     {
-     "title": "Show HN: Open Skill.md for Hermes, Claude Code and Cursor (Verified AI Data)",
-     "url": "https://aiunderstanding.org/agents",
+     "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
+     "url": "https://github.com/day50-dev/unrefuse",
      "src": "hn_show",
+     "shared": [
+      "claude",
+      "code"
+     ]
+    },
+    {
+     "title": "Show HN: Noyce; local first app to switch from Claude Code to Codex in same chat",
+     "url": "https://github.com/NoyceDev/noyce",
+     "src": "hn_show",
+     "shared": [
+      "claude",
+      "code",
+      "codex"
+     ]
+    },
+    {
+     "title": "Ask HN: Where did you move to from Claude Code",
+     "url": "https://news.ycombinator.com/item?id=51002896",
+     "src": "hn_top_ai",
      "shared": [
       "claude",
       "code"
@@ -102,6 +121,36 @@
    "state": "scout",
    "supplied": false,
    "score": 2.49,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
+  {
+   "theme": "has anyone found a decent way of immortalising chats alongside code",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-12-22"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 2.43,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
+  {
+   "theme": "where do hackers manage source code today",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-12-21"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 2.24,
    "demand": [],
    "supply": [],
    "fleet_pages": []
@@ -131,7 +180,7 @@
    ],
    "state": "scout",
    "supplied": false,
-   "score": 2.09,
+   "score": 2.11,
    "demand": [],
    "supply": [],
    "fleet_pages": []

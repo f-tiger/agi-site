@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-21T11:13:22Z",
+  "generated_at": "2026-12-22T10:48:04Z",
   "mode": "read_only_human_review",
   "live_fetch_enabled": true,
   "live_fetch_errors": [],
-  "total_scanned": 93,
+  "total_scanned": 97,
   "qualified_cards": 6,
   "golden_6h_count": 0,
   "active_48h_count": 0,
@@ -18,7 +18,7 @@
       "cash_line": "SiteReady AI ($29/$99 BFSG)",
       "score": 65,
       "window": "WEEKLY",
-      "age_hours": 64.9,
+      "age_hours": 88.5,
       "reply_hint": "Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.",
       "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
     },
@@ -32,7 +32,7 @@
       "cash_line": "SiteReady AI ($29/$99 BFSG)",
       "score": 65,
       "window": "WEEKLY",
-      "age_hours": 88.4,
+      "age_hours": 111.9,
       "reply_hint": "Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.",
       "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
     },
@@ -46,7 +46,7 @@
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 62,
       "window": "WEEKLY",
-      "age_hours": 81.0,
+      "age_hours": 104.6,
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
@@ -60,7 +60,7 @@
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 50,
       "window": "ARCHIVE",
-      "age_hours": 230.4,
+      "age_hours": 254.0,
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
@@ -74,7 +74,7 @@
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 50,
       "window": "ARCHIVE",
-      "age_hours": 234.2,
+      "age_hours": 257.8,
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
@@ -88,7 +88,7 @@
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 50,
       "window": "ARCHIVE",
-      "age_hours": 309.9,
+      "age_hours": 333.5,
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     }
@@ -102,10 +102,10 @@
         "r/ecommerce",
         "r/ebikes"
       ],
-      "headline": "59 days to the Feb 18, 2027 EU Battery Passport cutoff — engineering checklist for small e-bike & >2kWh brands (LMT has zero 2 kWh exemption)",
+      "headline": "58 days to the Feb 18, 2027 EU Battery Passport cutoff — engineering checklist for small e-bike & >2kWh brands (LMT has zero 2 kWh exemption)",
       "evidence_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker",
       "live_facts": [
-        "T-59 days to Regulation (EU) 2023/1542 Art. 77 effective date (2027-02-18).",
+        "T-58 days to Regulation (EU) 2023/1542 Art. 77 effective date (2027-02-18).",
         "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules (not legal advice).",
         "Zero-cookie statutory GS1 Digital Link sample live at /01/04260000000011/21/RV2027001; CMYK K100 pure-black EPS prevents 4-plate blur."
       ]
@@ -118,10 +118,10 @@
           "r/ecommerce",
           "r/ebikes"
         ],
-        "headline": "59 days to the Feb 18, 2027 EU Battery Passport cutoff — engineering checklist for small e-bike & >2kWh brands (LMT has zero 2 kWh exemption)",
+        "headline": "58 days to the Feb 18, 2027 EU Battery Passport cutoff — engineering checklist for small e-bike & >2kWh brands (LMT has zero 2 kWh exemption)",
         "evidence_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker",
         "live_facts": [
-          "T-59 days to Regulation (EU) 2023/1542 Art. 77 effective date (2027-02-18).",
+          "T-58 days to Regulation (EU) 2023/1542 Art. 77 effective date (2027-02-18).",
           "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules (not legal advice).",
           "Zero-cookie statutory GS1 Digital Link sample live at /01/04260000000011/21/RV2027001; CMYK K100 pure-black EPS prevents 4-plate blur."
         ]
@@ -245,5 +245,5 @@
     ],
     "anti_ban_cadence": "Max 1 original Trojan-Horse post per subreddit per 14 days; stagger cross-posts by >=48h; human manual publish only (ZERO bots/fake accounts)."
   },
-  "telegram_preview": "OPC Community Combat Desk (Read-Only Human Review — Zero Auto-Post)\nTop 3 golden-window threads ready for 30s manual reply:\n\n1. [WEEKLY | 65pt | SiteReady AI ($29/$99 BFSG)] (hn/wcag-overlay, 64.9h ago)\n   Title: Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised\n   Discuss: https://news.ycombinator.com/item?id=50955175\n   Peer Hint: Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML \n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker\n\n2. [WEEKLY | 65pt | SiteReady AI ($29/$99 BFSG)] (hn/wcag-overlay, 88.4h ago)\n   Title: Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised\n   Discuss: https://news.ycombinator.com/item?id=50940584\n   Peer Hint: Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML \n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker\n\n3. [WEEKLY | 62pt | SiteReady AI ($9.90-$99 GEO/llms)] (hn/ai-shopping-llms, 81.0h ago)\n   Title: We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks\n   Discuss: https://news.ycombinator.com/item?id=50946037\n   Peer Hint: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/benchmarks"
+  "telegram_preview": "OPC Community Combat Desk (Read-Only Human Review — Zero Auto-Post)\nTop 3 golden-window threads ready for 30s manual reply:\n\n1. [WEEKLY | 65pt | SiteReady AI ($29/$99 BFSG)] (hn/wcag-overlay, 88.5h ago)\n   Title: Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised\n   Discuss: https://news.ycombinator.com/item?id=50955175\n   Peer Hint: Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML \n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker\n\n2. [WEEKLY | 65pt | SiteReady AI ($29/$99 BFSG)] (hn/wcag-overlay, 111.9h ago)\n   Title: Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised\n   Discuss: https://news.ycombinator.com/item?id=50940584\n   Peer Hint: Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML \n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker\n\n3. [WEEKLY | 62pt | SiteReady AI ($9.90-$99 GEO/llms)] (hn/ai-shopping-llms, 104.6h ago)\n   Title: We audited 30 major websites for /llms.txt, robots.txt, and AI bot WAF blocks\n   Discuss: https://news.ycombinator.com/item?id=50946037\n   Peer Hint: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/benchmarks"
 }
