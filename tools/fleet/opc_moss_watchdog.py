@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import re
 import shutil
@@ -84,6 +85,26 @@ def _read_text(path: str) -> str:
             return f.read()
     except Exception:
         return ""
+
+
+def _safe_float(val: Any, default: float | None = None) -> float | None:
+    if val is None or isinstance(val, bool):
+        return default
+    try:
+        out = float(val)
+    except (TypeError, ValueError, OverflowError):
+        return default
+    return out if math.isfinite(out) else default
+
+
+def _safe_int(val: Any, default: int = 0) -> int:
+    if val is None or isinstance(val, bool):
+        return default
+    try:
+        return int(val)
+    except (TypeError, ValueError, OverflowError):
+        f = _safe_float(val, None)
+        return int(f) if f is not None else default
 
 
 def _parse_iso(ts: str | None) -> dt.datetime | None:
@@ -498,10 +519,20 @@ def audit_portfolio_and_regression(
     }
 
 
-def _check_gh_workflow_runs(repo_slug: str, workflows: Sequence[str]) -> dict[str, Any]:
+def _check_gh_workflow_runs(
+    repo_slug: str,
+    workflows: Sequence[str],
+    *,
+    private_repo: bool = False,
+) -> dict[str, Any]:
     gh_exe = shutil.which("gh")
     if not gh_exe:
         return {"checked": False, "reason": "gh_not_installed", "failed_workflows": []}
+    run_env = os.environ.copy()
+    if private_repo:
+        priv_tok = os.environ.get("SITEREADY_CLOUD_GH_TOKEN") or os.environ.get("FURNACE_READ_TOKEN")
+        if priv_tok:
+            run_env["GH_TOKEN"] = priv_tok
     failed: list[dict[str, Any]] = []
     checked_count = 0
     for wf in workflows:
@@ -509,6 +540,7 @@ def _check_gh_workflow_runs(repo_slug: str, workflows: Sequence[str]) -> dict[st
             [gh_exe, "run", "list", "-R", repo_slug, "--workflow", wf, "--limit", "2", "--json", "status,conclusion,createdAt,url"],
             text=True,
             capture_output=True,
+            env=run_env,
             timeout=20,
             check=False,
         )
@@ -530,11 +562,14 @@ def _check_gh_workflow_runs(repo_slug: str, workflows: Sequence[str]) -> dict[st
                         "url": latest.get("url"),
                     }
                 )
-    return {
+    out: dict[str, Any] = {
         "checked": checked_count > 0,
         "workflows_checked": checked_count,
         "failed_workflows": failed,
     }
+    if checked_count == 0:
+        out["reason"] = "private_repo_token_missing_or_unauthorized" if private_repo else "gh_query_failed_or_unauthorized"
+    return out
 
 
 def audit_infra_and_workflows(
@@ -565,7 +600,7 @@ def audit_infra_and_workflows(
     wf_status: dict[str, Any] = {"checked": False, "failed_workflows": []}
     if check_gh_runs:
         agi_wf = _check_gh_workflow_runs("f-tiger/agi-site", CORE_WORKFLOWS_AGI)
-        sr_cloud_wf = _check_gh_workflow_runs("f-tiger/siteready-cloud-private", CORE_WORKFLOWS_SR_CLOUD)
+        sr_cloud_wf = _check_gh_workflow_runs("f-tiger/siteready-cloud-private", CORE_WORKFLOWS_SR_CLOUD, private_repo=True)
         sr_oss_wf = _check_gh_workflow_runs("f-tiger/siteready-ai", CORE_WORKFLOWS_SR_OSS)
         sr_wf = {
             "checked": bool(sr_cloud_wf["checked"] or sr_oss_wf["checked"]),
@@ -618,6 +653,9 @@ def evaluate_watchdog(
     cro_ops_audit: dict[str, Any] | None = None,
     rsi_ratchet_check: dict[str, Any] | None = None,
     rsi_pain_ledger: dict[str, Any] | None = None,
+    cro_coo_scorecard: dict[str, Any] | None = None,
+    ga4_truth: dict[str, Any] | None = None,
+    experiment_ledger: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     now_iso = now.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     today_utc = now.astimezone(dt.timezone.utc).date().isoformat()
@@ -665,8 +703,8 @@ def evaluate_watchdog(
 
     cro_ops_doc = cro_ops_audit or {}
     cro_ops_counts = cro_ops_doc.get("counts") if isinstance(cro_ops_doc.get("counts"), dict) else {}
-    cro_p0_count = int(cro_ops_counts.get("p0_critical") or 0)
-    cro_p1_count = int(cro_ops_counts.get("p1_high") or 0)
+    cro_p0_count = _safe_int(cro_ops_counts.get("p0_critical"), 0)
+    cro_p1_count = _safe_int(cro_ops_counts.get("p1_high"), 0)
     cro_ops_summary = {
         "generated_at": cro_ops_doc.get("generated_at"),
         "overall_status": cro_ops_doc.get("overall_status") or "UNAVAILABLE",
@@ -675,6 +713,50 @@ def evaluate_watchdog(
         "top_autonomous_action_id": (cro_ops_doc.get("top_autonomous_action") or {}).get("id")
         if isinstance(cro_ops_doc.get("top_autonomous_action"), dict)
         else None,
+    }
+
+    # Anti-Goodhart CRO/COO Scorecard, GA4 WoW & Experiment Ledger evaluation
+    sc_doc = cro_coo_scorecard if isinstance(cro_coo_scorecard, dict) else {}
+    sc_caps = sc_doc.get("hard_caps") if isinstance(sc_doc.get("hard_caps"), dict) else {}
+    kpi_miss_streak = _safe_int(sc_doc.get("kpi_miss_streak_days"), 0)
+    sc_ceiling = str(sc_doc.get("recommended_grade_ceiling") or "")
+    kpi_miss_trigger = bool(sc_doc) and (kpi_miss_streak >= 2 or sc_ceiling in ("VETO", "F", "D", "C-", "C"))
+    single_channel_trigger = bool(
+        sc_caps.get("single_channel_concentration_violated_7d", sc_doc.get("single_channel_concentration_violated_7d", False))
+        or sc_caps.get("video_tunnel_vision_violated_24h", sc_doc.get("video_tunnel_vision_violated_24h", False))
+    )
+    stagnation_trigger = bool(
+        sc_caps.get("stagnation_auto_pivot_triggered", sc_doc.get("stagnation_auto_pivot_triggered", False))
+        or bool(sc_doc.get("stagnation_pivot_engines"))
+    )
+
+    ga4_doc = ga4_truth if isinstance(ga4_truth, dict) else {}
+    ga4_fd = ga4_doc.get("fleet_diagnostics") if isinstance(ga4_doc.get("fleet_diagnostics"), dict) else {}
+    fleet_wow_pct = _safe_float(ga4_fd.get("fleet_wow_engaged_delta_pct"), None)
+    if fleet_wow_pct is None and isinstance(cro_ops_doc.get("ten_engine_ops_health"), dict):
+        fleet_wow_pct = _safe_float(cro_ops_doc["ten_engine_ops_health"].get("fleet_wow_engaged_delta_pct"), None)
+    wow_contraction_trigger = bool(fleet_wow_pct is not None and fleet_wow_pct <= -25.0)
+
+    cro_coo_summary = {
+        "checked": bool(sc_doc),
+        "generated_at": sc_doc.get("generated_at"),
+        "final_kpi_score": sc_doc.get("final_kpi_score"),
+        "final_grade": sc_doc.get("final_grade"),
+        "recommended_grade_ceiling": sc_doc.get("recommended_grade_ceiling"),
+        "kpi_miss_streak_days": kpi_miss_streak,
+        "active_engines_7d": sc_doc.get("active_engines_7d"),
+        "mandatory_consequence_action": sc_doc.get("mandatory_consequence_action"),
+        "hard_caps": sc_caps,
+        "fleet_wow_engaged_delta_pct": fleet_wow_pct,
+    }
+    exp_doc = experiment_ledger if isinstance(experiment_ledger, dict) else {}
+    exp_summary = {
+        "checked": bool(exp_doc),
+        "total_campaigns": _safe_int(exp_doc.get("total_campaigns"), 0),
+        "due_t7_count": _safe_int(exp_doc.get("due_t7_count"), 0),
+        "graded_due_t7_count": _safe_int(exp_doc.get("graded_due_t7_count"), 0),
+        "closure_rate_pct": exp_doc.get("closure_rate_pct"),
+        "atomized_launches_7d": _safe_int(exp_doc.get("atomized_launches_7d"), 0),
     }
 
     ratchet_doc = rsi_ratchet_check or {"ok": True, "checked_rules": 0, "failures": []}
@@ -686,7 +768,9 @@ def evaluate_watchdog(
     seq_chk = (v3_gates.get("sequential_bet_checkpoints") or {}) if isinstance(v3_gates, dict) else {}
     rsi_summary = {
         "ratchet_ok": ratchet_ok,
-        "ratchet_checked_rules": int(ratchet_doc.get("total") or ratchet_doc.get("checked_rules") or 0),
+        "ratchet_checked_rules": _safe_int(
+            ratchet_doc.get("total") if ratchet_doc.get("total") is not None else ratchet_doc.get("checked_rules"), 0
+        ),
         "ratchet_failures": ratchet_doc.get("failures") or [],
         "furnace_runtime": v3_gates.get("runtime_loader") or {},
         "early_stop_futility_bets": seq_chk.get("futility_stop_bet_ids") or [],
@@ -707,6 +791,7 @@ def evaluate_watchdog(
     )
 
     reasons: list[str] = []
+    wakeup_reasons: list[str] = []
     severity = "GREEN"
 
     if not constitution_res["valid"]:
@@ -727,33 +812,65 @@ def evaluate_watchdog(
         severity = "RED"
         reasons.append("IC_OVER_FREEZE_VIOLATION")
 
-    if severity != "RED":
-        yellow_hits: list[str] = []
-        if sla["stale_chambers_28h"]:
-            yellow_hits.append(f"CHAMBER_STALE_28H:{sla['stale_chambers_28h']}")
-        if drift["drift_count"] > 0:
-            yellow_hits.append(f"SCHEMA_DRIFT:{drift['drift_count']}")
-        if goodhart["cro_sre_creep"]:
-            yellow_hits.append("CRO_SRE_CREEP")
-        if goodhart["ic_rubber_stamp"]:
-            yellow_hits.append("IC_RUBBER_STAMP_WARNING")
-        if goodhart["engines_due_for_pivot_review"]:
-            yellow_hits.append(f"ENGINE_PIVOT_REVIEW_DUE:{goodhart['engines_due_for_pivot_review']}")
-        if portfolio["charter_regression_rollback_recommended"]:
-            yellow_hits.append("CHARTER_REGRESSION_ROLLBACK_RECOMMENDED")
-        if portfolio["overdue_open_bets"]:
-            yellow_hits.append(f"OVERDUE_BETS:{len(portfolio['overdue_open_bets'])}")
-        if portfolio["combat_desk_stale"]:
-            yellow_hits.append("COMBAT_DESK_STALE")
-        if infra["degraded_rails"]:
-            yellow_hits.append(f"DEGRADED_RAILS:{infra['degraded_rails']}")
-        if (infra.get("workflows") or {}).get("failed_workflows"):
-            yellow_hits.append(f"FAILED_WORKFLOWS:{len(infra['workflows']['failed_workflows'])}")
-        if cro_p0_count > 0:
-            yellow_hits.append(f"CRO_OPS_P0_LEAK:{cro_p0_count}")
-        if yellow_hits:
-            severity = "YELLOW"
-            reasons.extend(yellow_hits)
+    if severity == "RED":
+        wakeup_reasons.extend(reasons)
+
+    yellow_hits: list[str] = []
+    if sla["stale_chambers_28h"]:
+        yellow_hits.append(f"CHAMBER_STALE_28H:{sla['stale_chambers_28h']}")
+    if drift["drift_count"] > 0:
+        yellow_hits.append(f"SCHEMA_DRIFT:{drift['drift_count']}")
+    if goodhart["cro_sre_creep"]:
+        yellow_hits.append("CRO_SRE_CREEP")
+    if goodhart["ic_rubber_stamp"]:
+        yellow_hits.append("IC_RUBBER_STAMP_WARNING")
+    if goodhart["engines_due_for_pivot_review"]:
+        yellow_hits.append(f"ENGINE_PIVOT_REVIEW_DUE:{goodhart['engines_due_for_pivot_review']}")
+    if portfolio["charter_regression_rollback_recommended"]:
+        yellow_hits.append("CHARTER_REGRESSION_ROLLBACK_RECOMMENDED")
+    if portfolio["overdue_open_bets"]:
+        yellow_hits.append(f"OVERDUE_BETS:{len(portfolio['overdue_open_bets'])}")
+    if portfolio["combat_desk_stale"]:
+        yellow_hits.append("COMBAT_DESK_STALE")
+    if infra["degraded_rails"]:
+        yellow_hits.append(f"DEGRADED_RAILS:{infra['degraded_rails']}")
+    if (infra.get("workflows") or {}).get("failed_workflows"):
+        yellow_hits.append(f"FAILED_WORKFLOWS:{len(infra['workflows']['failed_workflows'])}")
+    if cro_p0_count > 0:
+        yellow_hits.append(f"CRO_OPS_P0_LEAK:{cro_p0_count}")
+    if kpi_miss_trigger:
+        tag = f"CRO_KPI_MISS_STREAK:streak={kpi_miss_streak},ceiling={sc_ceiling or 'N/A'}"
+        yellow_hits.append(tag)
+        wakeup_reasons.append(tag)
+    if single_channel_trigger:
+        tag = "SINGLE_CHANNEL_CONCENTRATION"
+        yellow_hits.append(tag)
+        wakeup_reasons.append(tag)
+    if stagnation_trigger:
+        tag = f"STAGNATION_14D_AUTO_PIVOT:{sc_doc.get('stagnation_pivot_engines') or []}"
+        yellow_hits.append(tag)
+        wakeup_reasons.append(tag)
+    if wow_contraction_trigger:
+        tag = f"FLEET_WOW_CONTRACTION_LE_25PCT:{fleet_wow_pct:+.1f}%"
+        yellow_hits.append(tag)
+        wakeup_reasons.append(tag)
+
+    if severity != "RED" and yellow_hits:
+        severity = "YELLOW"
+        reasons.extend(yellow_hits)
+
+    if cro_p0_count > 0:
+        wakeup_reasons.append(f"CRO_OPS_P0_LEAK:{cro_p0_count}")
+    if drift["drift_count"] >= 2:
+        wakeup_reasons.append(f"SCHEMA_DRIFT:{drift['drift_count']}")
+    if goodhart["ic_rubber_stamp"]:
+        wakeup_reasons.append("IC_RUBBER_STAMP_WARNING")
+    if goodhart["cro_sre_creep"]:
+        wakeup_reasons.append("CRO_SRE_CREEP")
+    if goodhart["engines_due_for_pivot_review"]:
+        wakeup_reasons.append(f"ENGINE_PIVOT_REVIEW_DUE:{goodhart['engines_due_for_pivot_review']}")
+    if portfolio["charter_regression_rollback_recommended"]:
+        wakeup_reasons.append("CHARTER_REGRESSION_ROLLBACK_RECOMMENDED")
 
     moss_wakeup_recommended = bool(
         severity == "RED"
@@ -763,6 +880,10 @@ def evaluate_watchdog(
         or goodhart["cro_sre_creep"]
         or bool(goodhart["engines_due_for_pivot_review"])
         or portfolio["charter_regression_rollback_recommended"]
+        or kpi_miss_trigger
+        or single_channel_trigger
+        or stagnation_trigger
+        or wow_contraction_trigger
     )
 
     return {
@@ -772,6 +893,7 @@ def evaluate_watchdog(
         "moss_wakeup_recommended": moss_wakeup_recommended,
         "emergency_takeover_authorized": emergency_takeover_authorized,
         "summary_reasons": reasons,
+        "wakeup_reasons": wakeup_reasons,
         "constitution_check": constitution_res,
         "tri_cameral_sla": sla,
         "schema_and_prompt_drift": drift,
@@ -779,6 +901,8 @@ def evaluate_watchdog(
         "portfolio_and_regression": portfolio,
         "infra_and_workflows": infra,
         "cro_ops_audit": cro_ops_summary,
+        "cro_coo_scorecard": cro_coo_summary,
+        "experiment_ledger": exp_summary,
         "rsi_company_os": rsi_summary,
     }
 
@@ -1005,7 +1129,150 @@ def selftest() -> int:
     assert r8["severity"] == "RED" and r8["moss_wakeup_recommended"] is True and r8["emergency_takeover_authorized"] is True, r8
     assert any("RSI_MONOTONIC_RATCHET_BROKEN" in x for x in r8["summary_reasons"]), r8
 
-    print("ok: opc_moss_watchdog selftest passed (8/8 scenarios)")
+    # Case 9: KPI miss-streak / Grade <= C cap -> immediate MOSS wakeup
+    r9 = evaluate_watchdog(
+        now=now,
+        charter=base_charter,
+        history=base_history,
+        okr=base_okr,
+        cmo=base_cmo,
+        d1=base_d1,
+        verify=base_verify,
+        money={},
+        bets_doc={"bets": []},
+        combat_digest=base_combat,
+        directive=base_directive,
+        playbook=base_playbook,
+        ic_audit=base_ic_audit,
+        master_run=base_master,
+        cro_coo_scorecard={"kpi_miss_streak_days": 2, "recommended_grade_ceiling": "C", "final_grade": "C", "hard_caps": {}},
+    )
+    assert r9["severity"] == "YELLOW" and r9["moss_wakeup_recommended"] is True, r9
+    assert any("CRO_KPI_MISS_STREAK" in x for x in r9["wakeup_reasons"]), r9
+
+    # Case 10: Single-channel concentration / video tunnel vision -> immediate MOSS wakeup
+    r10 = evaluate_watchdog(
+        now=now,
+        charter=base_charter,
+        history=base_history,
+        okr=base_okr,
+        cmo=base_cmo,
+        d1=base_d1,
+        verify=base_verify,
+        money={},
+        bets_doc={"bets": []},
+        combat_digest=base_combat,
+        directive=base_directive,
+        playbook=base_playbook,
+        ic_audit=base_ic_audit,
+        master_run=base_master,
+        cro_coo_scorecard={"hard_caps": {"single_channel_concentration_violated_7d": True}},
+    )
+    assert r10["severity"] == "YELLOW" and r10["moss_wakeup_recommended"] is True, r10
+    assert "SINGLE_CHANNEL_CONCENTRATION" in r10["wakeup_reasons"], r10
+
+    # Case 11: 14d stagnation auto-pivot -> immediate MOSS wakeup
+    r11 = evaluate_watchdog(
+        now=now,
+        charter=base_charter,
+        history=base_history,
+        okr=base_okr,
+        cmo=base_cmo,
+        d1=base_d1,
+        verify=base_verify,
+        money={},
+        bets_doc={"bets": []},
+        combat_digest=base_combat,
+        directive=base_directive,
+        playbook=base_playbook,
+        ic_audit=base_ic_audit,
+        master_run=base_master,
+        cro_coo_scorecard={"hard_caps": {"stagnation_auto_pivot_triggered": True}, "stagnation_pivot_engines": ["E4_buysomething_sourceradar"]},
+    )
+    assert r11["severity"] == "YELLOW" and r11["moss_wakeup_recommended"] is True, r11
+    assert any("STAGNATION_14D_AUTO_PIVOT" in x for x in r11["wakeup_reasons"]), r11
+
+    # Case 12: Fleet WoW contraction <= -25% -> immediate MOSS wakeup
+    r12 = evaluate_watchdog(
+        now=now,
+        charter=base_charter,
+        history=base_history,
+        okr=base_okr,
+        cmo=base_cmo,
+        d1=base_d1,
+        verify=base_verify,
+        money={},
+        bets_doc={"bets": []},
+        combat_digest=base_combat,
+        directive=base_directive,
+        playbook=base_playbook,
+        ic_audit=base_ic_audit,
+        master_run=base_master,
+        ga4_truth={"fleet_diagnostics": {"fleet_wow_engaged_delta_pct": -36.7}},
+    )
+    assert r12["severity"] == "YELLOW" and r12["moss_wakeup_recommended"] is True, r12
+    assert any("FLEET_WOW_CONTRACTION_LE_25PCT" in x for x in r12["wakeup_reasons"]), r12
+
+    # Case 13: Malformed non-numeric WoW / NaN / malformed scorecard fields must NOT crash + uncapped "A+" stays GREEN
+    r13 = evaluate_watchdog(
+        now=now,
+        charter=base_charter,
+        history=base_history,
+        okr=base_okr,
+        cmo=base_cmo,
+        d1=base_d1,
+        verify=base_verify,
+        money={},
+        bets_doc={"bets": []},
+        combat_digest=base_combat,
+        directive=base_directive,
+        playbook=base_playbook,
+        ic_audit=base_ic_audit,
+        master_run=base_master,
+        cro_coo_scorecard={
+            "kpi_miss_streak_days": "not-an-int",
+            "recommended_grade_ceiling": "A+",
+            "final_grade": "A+",
+            "hard_caps": {},
+        },
+        ga4_truth={"fleet_diagnostics": {"fleet_wow_engaged_delta_pct": "not-a-float"}},
+        experiment_ledger={"total_campaigns": "bad", "due_t7_count": None, "graded_due_t7_count": [], "atomized_launches_7d": "x"},
+    )
+    assert r13["severity"] == "GREEN" and r13["moss_wakeup_recommended"] is False, r13
+    assert r13["cro_coo_scorecard"]["fleet_wow_engaged_delta_pct"] is None, r13
+    assert r13["cro_coo_scorecard"]["kpi_miss_streak_days"] == 0, r13
+
+    # Malformed GA4 WoW falls back cleanly to valid ten_engine_ops_health WoW
+    r13_fb = evaluate_watchdog(
+        now=now,
+        charter=base_charter,
+        history=base_history,
+        okr=base_okr,
+        cmo=base_cmo,
+        d1=base_d1,
+        verify=base_verify,
+        money={},
+        bets_doc={"bets": []},
+        combat_digest=base_combat,
+        directive=base_directive,
+        playbook=base_playbook,
+        ic_audit=base_ic_audit,
+        master_run=base_master,
+        ga4_truth={"fleet_diagnostics": {"fleet_wow_engaged_delta_pct": "NaN"}},
+        cro_ops_audit={"counts": {"p0_critical": "bad", "p1_high": 0}, "ten_engine_ops_health": {"fleet_wow_engaged_delta_pct": -30.0}},
+    )
+    assert r13_fb["cro_coo_scorecard"]["fleet_wow_engaged_delta_pct"] == -30.0 and r13_fb["moss_wakeup_recommended"] is True, r13_fb
+
+    # Chain F01/F02/F03 selftests so check-moss-constitution.yml enforces all 3 new M1 modules automatically!
+    import opc_content_atomizer
+    import opc_cro_coo_scorecard
+    import opc_experiment_ledger
+
+    assert opc_cro_coo_scorecard.selftest() == 0
+    assert opc_experiment_ledger.selftest() == 0
+    assert opc_content_atomizer.selftest() == 0
+
+    print("ok: opc_moss_watchdog selftest passed (13/13 scenarios + F01/F02/F03 chained)")
     return 0
 
 
@@ -1033,6 +1300,16 @@ def main(argv: Sequence[str]) -> int:
     except Exception as exc:  # noqa: BLE001
         live_ratchet = {"ok": False, "checked_rules": 0, "failures": [str(exc)]}
 
+    exp_ledger_summary: dict[str, Any] | None = None
+    try:
+        from pathlib import Path
+        import opc_experiment_ledger  # noqa: WPS433
+
+        exp_recs = opc_experiment_ledger.load_ledger(Path(ROOT) / "data" / "opc-experiment-ledger.jsonl")
+        exp_ledger_summary = opc_experiment_ledger.summarize_experiment_ledger(exp_recs, now_utc=now)
+    except Exception:
+        exp_ledger_summary = None
+
     report = evaluate_watchdog(
         now=now,
         charter=_read_json(os.path.join(ROOT, "data", "opc-moss-charter.json")),
@@ -1055,6 +1332,9 @@ def main(argv: Sequence[str]) -> int:
         cro_ops_audit=_read_json(os.path.join(ROOT, "data", "opc-cro-ops-audit.json")),
         rsi_ratchet_check=live_ratchet,
         rsi_pain_ledger=_read_json(os.path.join(ROOT, "data", "rsi-company", "pain-ledger.json")),
+        cro_coo_scorecard=_read_json(os.path.join(ROOT, "data", "opc-cro-coo-scorecard.json")) or None,
+        ga4_truth=_read_json(os.path.join(ROOT, "data", "opc-ga4-truth.json")) or None,
+        experiment_ledger=exp_ledger_summary,
     )
 
     if args.write:

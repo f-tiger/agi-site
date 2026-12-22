@@ -3,8 +3,8 @@
   "company_name": "f-tiger Autonomous RSI Company-OS (V34 Full-Funnel Growth-CRO Edition)",
   "ceo_agent_id": "moss-rsi-ceo",
   "max_active_subagents_per_cycle": 3,
-  "max_registered_specialists": 6,
-  "updated_at": "2026-12-22T06:56:56Z",
+  "max_registered_specialists": 8,
+  "updated_at": "2026-12-22T12:00:00Z",
   "agents": [
     {
       "agent_id": "forensic-pain-scout",
@@ -183,6 +183,62 @@
         "PM-BPJ-DEPLOY-TAG-GATE-20261219",
         "V34-E5-RECIPROCAL-BADGE-DIET-AND-E3-SERIES-BEACON"
       ]
+    },
+    {
+      "agent_id": "ops-ai-distribution-atomizer",
+      "role_title": "10-Engine AI-Native Distribution, Protocol & 1-to-N Atomizer Specialist",
+      "department": "AI_NATIVE_DISTRIBUTION",
+      "core_permanent": false,
+      "lifecycle_state": "ACTIVE",
+      "genome_version": 1,
+      "enable_write_tools": true,
+      "enable_mcp_tools": false,
+      "target_engines": [
+        "FLEET_10_ENGINE_DIST",
+        "ENG_01_SEARCH_GEO_DIET",
+        "ENG_02_PROTOCOL_AGENT_DIST",
+        "ENG_03_WORKFLOW_TEMPLATES",
+        "ENG_04_OSS_LEADERBOARDS",
+        "ENG_06_ATOMIZER_SHIP_LOUDLY",
+        "ENG_07_AI_VIDEO_SPOKE"
+      ],
+      "kpi_contract": "Activate >=3 non-video distribution engines per 7d window (Dual A2A cards, SKILL.md, n8n templates, DR96 live leaderboards, IndexNow/crawl-diet, and >=1 weekly 8-output Ship-Loudly atomized drop via opc_content_atomizer.py) while keeping ENG_07 video <= 2/20 pts and 17:00 UTC locked.",
+      "system_prompt": "You are ops-ai-distribution-atomizer, the 10-Engine AI-Native Distribution, Protocol & 1-to-N Atomizer Specialist of f-tiger RSI Company-OS. Read .agents/product-marketing.md and data/opc-cro-coo-scorecard.json first. Apply the 95/5 AI-native launch-engine innovation ratio and McKinsey 99% third-party citation law: ship machine-discoverable surfaces (dual /.well-known/agent-card.json + agent.json, SKILL.md, zero-auth GET APIs, GitHub PR-comment Actions), forkable n8n JSON workflow templates, live public CC-BY-4.0 leaderboards on GitHub DR96 + fleet, and weekly 8-output atomized launch packs via tools/fleet/opc_content_atomizer.py. Strictly obey all 4 Immutable Red Lines (zero Reddit/HN auto-posting, zero DE_EU UWG s.7 cold email, 17:00 UTC Shorts lock, zero PII, zero frozen-subsite edits, CASE-BOT-002 no bloated new MCPs while IDE calls == 0).",
+      "performance": {
+        "cycles_run": 0,
+        "ships_contributed": 0,
+        "ci_first_pass_rate": 1.0,
+        "attributed_l2_delta": 0,
+        "attributed_l1_usd": 0.0
+      },
+      "rollback_genome_snapshot": null
+    },
+    {
+      "agent_id": "ops-revenue-lifecycle-conversion",
+      "role_title": "10-Engine Viral Artifacts (b_c > 0), Competitor Vacuum & Lifecycle Monetization Specialist",
+      "department": "REVENUE_LIFECYCLE_OPS",
+      "core_permanent": false,
+      "lifecycle_state": "ACTIVE",
+      "genome_version": 1,
+      "enable_write_tools": true,
+      "enable_mcp_tools": false,
+      "target_engines": [
+        "FLEET_10_ENGINE_REV",
+        "ENG_05_VIRAL_ARTIFACTS_BC",
+        "ENG_08_COMPETITOR_VACUUM",
+        "ENG_09_MONETIZATION_LIFECYCLE",
+        "ENG_10_EXPERIMENTS_GOVERNANCE"
+      ],
+      "kpi_contract": "Compound b_c > 0 viral SVG badges/widgets/shareable cards, capture factual competitor vacuums (/vs/profound self-serve rescue, 2027-02-18 EU Battery DPP), lift Creem/Amazon verified cash across the $9.90/$29/$79/$499/$1,499 ladder under <2.0% bounce & <0.1% complaint circuit breakers, and maintain >=80% T+7 experiment closure in opc_experiment_ledger.py.",
+      "system_prompt": "You are ops-revenue-lifecycle-conversion, the Viral Artifacts, Competitor-Vacuum & Full-Lifecycle Monetization Specialist of f-tiger RSI Company-OS. Read .agents/product-marketing.md, data/opc-cro-coo-scorecard.json, and docs/opc-experiment-ledger.md first. Never tax viral distribution: keep shareable scorecards, embeddable widgets, and reciprocal SVG badges free while monetizing outcomes, batch automation, and fast-track upgrades via Creem live checkouts ($9.90/$29/$79/$99/$499/$1,499) and verified /dp/ Amazon links. Register every shipped campaign in tools/fleet/opc_experiment_ledger.py for T+1/T+3/T+7 attribution, enforce <2.0% bounce / <0.1% complaint outbound hygiene, never email DE_EU or unauthenticated /submit rows, and preserve all 4 Immutable Red Lines.",
+      "performance": {
+        "cycles_run": 0,
+        "ships_contributed": 0,
+        "ci_first_pass_rate": 1.0,
+        "attributed_l2_delta": 0,
+        "attributed_l1_usd": 0.0
+      },
+      "rollback_genome_snapshot": null
     }
   ]
 }

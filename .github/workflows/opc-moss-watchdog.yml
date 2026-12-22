@@ -64,6 +64,9 @@ jobs:
           python3 tools/fleet/opc_rsi_evolution.py --selftest
           python3 tools/fleet/opc_rsi_org_factory.py --selftest
           python3 ecoback_shorts/youtube_public_metrics.py --selftest
+          python3 tools/fleet/opc_cro_coo_scorecard.py --selftest
+          python3 tools/fleet/opc_experiment_ledger.py --selftest
+          python3 tools/fleet/opc_content_atomizer.py --selftest
           python3 tools/fleet/opc_cro_ops_audit.py --selftest
           python3 tools/fleet/opc_moss_watchdog.py --selftest
           python3 tools/fleet/opc_moss_notify.py --selftest
@@ -87,6 +90,8 @@ jobs:
         run: |
           if [ -n "$GA4_SERVICE_ACCOUNT_JSON" ]; then python3 tools/fleet/opc_ga4_truth.py --write || echo "Non-fatal: keeping last-good data/opc-ga4-truth.json"; fi
           python3 ecoback_shorts/youtube_public_metrics.py --write || echo "Non-fatal: keeping last-good data/ecoback-shorts-metrics.json"
+          python3 tools/fleet/opc_experiment_ledger.py --grade-due --write > /tmp/experiment_ledger.json
+          python3 tools/fleet/opc_cro_coo_scorecard.py --write > /tmp/cro_coo_scorecard.json
           python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs > /tmp/cro_ops_audit.json
           python3 tools/fleet/opc_rsi_pain_miner.py --write > /tmp/rsi_pain_miner.json
           python3 tools/fleet/opc_rsi_evolution.py --evolve --write > /tmp/rsi_evolution.json
@@ -138,7 +143,7 @@ jobs:
       - name: Commit refreshed MOSS watchdog, live verify, Chromium UX, Shorts metrics, CRO ops & RSI Company-OS snapshots [skip ci]
         if: ${{ inputs.dry_run != true }}
         run: |
-          TRACKED="data/opc-ga4-truth.json docs/opc-ga4-truth.md data/fleet-live-verify-report.json data/opc-customer-ux-audit.json docs/opc-customer-ux-review.md data/opc-moss-watchdog.json data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md data/ecoback-shorts-metrics.json data/rsi-company/ docs/opc-rsi-ceo-retrospective.md docs/opc-rsi-active-surgery.md"
+          TRACKED="data/opc-ga4-truth.json docs/opc-ga4-truth.md data/fleet-live-verify-report.json data/opc-customer-ux-audit.json docs/opc-customer-ux-review.md data/opc-cro-coo-scorecard.json docs/opc-cro-coo-scorecard.md data/opc-experiment-ledger.jsonl docs/opc-experiment-ledger.md data/opc-moss-watchdog.json data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md data/ecoback-shorts-metrics.json data/rsi-company/ docs/opc-rsi-ceo-retrospective.md docs/opc-rsi-active-surgery.md"
           if [ -z "$(git status --porcelain -- $TRACKED)" ]; then
             echo "No MOSS watchdog, live verify, UX, CRO ops, or RSI Company-OS diff to commit."
             exit 0

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T05:00:00Z",
+  "updated_at": "2026-12-22T12:00:00Z",
   "review_cadence_days": 90,
-  "next_review_due": "2027-03-18",
+  "next_review_due": "2027-03-22",
   "methodology_note": "Verified 2025-2026 external industry commercialization & AI agent evaluation benchmarks used as Ceiling Pull Anchors (60% weight) alongside internal anti-regression floors (40%). Every metric links to a published source; zero fabricated figures.",
   "agent_operating_benchmarks": {
     "vending_bench_2": {
@@ -27,6 +27,52 @@
       "source_url": "https://arxiv.org/abs/2412.14161",
       "verified_date": "2026-05-18",
       "core_rule": "Dual-metric requirement: Task Success (business outcome achieved) AND Policy/Guardrail Compliance (SOPs & legal boundaries obeyed). Both are mandatory."
+    }
+  },
+  "ai_era_asymmetric_benchmarks": {
+    "methodology_disclaimer": "Private startup ARR and valuation figures reflect published founder disclosures or Sacra/analyst estimates (verified Dec 2026), not audited GAAP statements.",
+    "elena_verna_lovable_95_5_innovation": {
+      "name": "Lovable / Elena Verna 95/5 Launch-Innovation & Viral Artifact Benchmark (2026)",
+      "source_url": "https://www.lennysnewsletter.com/p/the-new-ai-growth-playbook-for-2026-elena-verna",
+      "verified_date": "2026-12-22",
+      "core_rule": "Invert effort from 95% micro-UI optimization to 95% new-value & launch-engine innovation; keep viral shareable artifacts free ('give your product away like candy') and monetize outcomes, batch automation, and branding removal.",
+      "p50_reference": ">=3 distinct non-video engines active per 7d window and >=1 atomized flagship launch/week",
+      "p90_reference": "Sustained self-propagating artifact embeds (b_c > 0) + multi-engine external reach with $0 paid ads"
+    },
+    "mckinsey_tenet_third_party_citation_law": {
+      "name": "McKinsey (Jun 2026) & Tenet (143K Answers) Third-Party AI Citation Law",
+      "source_url": "https://www.wearetenet.com/blog/ai-seo-statistics",
+      "secondary_url": "https://ronntorossian.com/mckinsey-consumer-report-pr",
+      "verified_date": "2026-12-22",
+      "core_rule": "Only 1%-11.1% of AI answer citations come from brand-owned websites; 75%-99% come from third-party ecosystems (GitHub DR 96 datasets, open leaderboards, registries, workflow marketplaces). Host reproducible CC-BY-4.0 datasets and live public leaderboards outside static brand HTML.",
+      "p50_reference": "5 live public leaderboards + DR96 GitHub CC-BY-4.0 dataset mirrors refreshed weekly",
+      "p90_reference": "External third-party citations & earned referring domains growing every closed 7d window"
+    },
+    "protocol_and_workflow_distribution_2026": {
+      "name": "A2A v1.0.0, Agent Skills (SKILL.md) & n8n Template Ecosystem Benchmark (2026)",
+      "source_url": "https://a2a-protocol.org/latest/specification/",
+      "secondary_url": "https://n8n.io/workflows/",
+      "verified_date": "2026-12-22",
+      "core_rule": "Publish machine-discoverable surfaces (dual /.well-known/agent-card.json + agent.json, SKILL.md, zero-auth GET grounding endpoints, PR-comment GitHub Actions, and forkable n8n JSON templates) while obeying CASE-BOT-002 (no bloated new MCP servers while IDE calls == 0).",
+      "p50_reference": "Dual A2A cards on 6/6 active hosts + >=6 validated importable n8n templates",
+      "p90_reference": "Verified human IDE/agent calls & workflow template imports converting into paid tiers"
+    },
+    "profound_self_serve_vacuum_2026": {
+      "name": "Profound Sept 2026 Starter/Growth Self-Serve Exit Vacuum",
+      "source_url": "https://www.tryprofound.com/pricing",
+      "verified_date": "2026-12-22",
+      "core_rule": "Capture SMB/Agency refugees left behind by Profound's Sept 2026 retirement of $399 Starter & $499 Growth self-serve plans with factual, cited /vs/profound rescue pages and 30s zero-signup magic into $9.90-$1,499 self-serve Creem tiers.",
+      "p50_reference": "Live cited /vs/profound rescue page + 30s instant scan + transparent self-serve pricing",
+      "p90_reference": "First verified Creem B2B self-serve conversions from comparison/audit funnel"
+    },
+    "doomers_ship_loudly_anti_goodhart": {
+      "name": "Doomers AI 1,066-Launch Study & Anti-Goodhart Multiplicative CRO/COO Governance (2026)",
+      "source_url": "https://doomers.ai/startups/fastest-growing-ai-companies",
+      "secondary_url": "https://rcmisk.com/",
+      "verified_date": "2026-12-22",
+      "core_rule": "Atomize every weekly flagship drop 1-to-N into 8 native assets (102x median X views/followers benchmark) while guarding against the Curiosity Trap (1.8M views -> $35) via multiplicative Anti-Goodhart multipliers, ENG_07 video <= 2.0/20 cap, 5 Hard Grade Caps, and T+1/T+3/T+7 WIN/FLAT/KILL attribution.",
+      "p50_reference": "0 active Anti-Goodhart hard caps, >=80% T+7 experiment closure, <2.0% bounce & <0.1% complaints",
+      "p90_reference": "Multiplicative KPI score >= 84 (A-/A) with >=3 engines active and verified net cash growth"
     }
   },
   "engines": {

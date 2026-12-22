@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "charter_id": "moss-2026-12-21-traffic-famine-external-breakout",
+  "charter_id": "moss-2026-12-22-dual-cadence-10engine-anti-goodhart",
   "constitution_version": "EVERGREEN_MOSS_FULL_AUTONOMOUS_CEO",
-  "updated_at": "2026-12-21T15:35:00Z",
-  "updated_by": "moss_evergreen_furnace_v0_3_round2_waf_ratchet_dr96",
-  "ceo_stance": "TRAFFIC_FAMINE_EXTERNAL_ACQUISITION_WAR_ROOM",
+  "updated_at": "2026-12-22T12:00:00Z",
+  "updated_by": "moss_evergreen_dual_cadence_10engine_cro_coo_os",
+  "ceo_stance": "DUAL_CADENCE_10_ENGINE_AI_NATIVE_GROWTH_WAR_ROOM",
   "mode": "FULL_AUTONOMOUS_EXECUTION",
   "emergency_takeover_authorized": false,
   "rsi_company_os": {
@@ -21,10 +21,14 @@
     "engines": [
       "tools/fleet/opc_bootstrap_latest.py",
       "tools/fleet/opc_furnace_v3_gates.py",
+      "tools/fleet/opc_cro_coo_scorecard.py",
+      "tools/fleet/opc_experiment_ledger.py",
+      "tools/fleet/opc_content_atomizer.py",
       "tools/fleet/opc_rsi_pain_miner.py",
       "tools/fleet/opc_rsi_evolution.py",
       "tools/fleet/opc_rsi_org_factory.py"
     ],
+    "max_registered_specialists": 8,
     "max_active_subagents_per_cycle": 3,
     "min_expected_14d_human_exposures": 15,
     "exposure_clock_step_size": 20,
@@ -127,9 +131,9 @@
     "live_verify_fail_max": 0,
     "require_daily_revenue_bearing_ship": true,
     "forbid_global_sample_lock_hold": true,
-    "rainmaker_focus_override": "TRAFFIC FAMINE WAR ROOM: Run opc_rsi_pain_miner.py --write first; select Top-3 PAIN-FAMINE-* external acquisition wedges (DR96 GitHub OSS/Dataset, Bing+ChatGPT IndexNow query expansion, Google noindex crawl-budget diet, E5 160/wk b_c>0 badge flywheel); NEVER propose low-traffic internal self-link churn.",
-    "ic_calibration_note": "Enforce v0.3.0 Traffic-Famine Discipline (traffic_famine_cap_violated_24h in cro_sre_cap_24h): cap 07:00 CRO and MOSS at Grade C if 24h commits touch only on-site UI/internal self-links on SEVERE_TRAFFIC_FAMINE engines without shipping external traffic acquisition.",
-    "cro_priority_override": "TRAFFIC-FIRST EXECUTION: Ship >=1 PAIN-FAMINE-* external traffic breakout asset every cycle (DR96 GitHub OSS/Dataset mirror, Bing/ChatGPT IndexNow high-info-gain calculator, Google 0-impression noindex diet, or E5 /submit b_c>0 1-click badge conversion); zero micro-UI tweaks on 0-traffic pages."
+    "rainmaker_focus_override": "DUAL-CADENCE 10-ENGINE AI-NATIVE WAR ROOM: Inspect docs/opc-ga4-truth.md (v2 <=18h), docs/opc-cro-coo-scorecard.md, and docs/opc-experiment-ledger.md first; run opc_rsi_pain_miner.py --write; prioritize 95% new-value launch innovation across >=3 distinct non-video AI-native engines (DR96 live leaderboards, Dual A2A/SKILL/GET/PR-bot, n8n templates, viral SVG badges b_c>0, /vs/profound vacuum, and >=1 weekly 8-output Ship-Loudly atomized drop); NEVER propose zero-traffic micro-UI churn or video-only monoculture.",
+    "ic_calibration_note": "Enforce ALL 5 Anti-Goodhart CRO/COO Hard Grade Caps via opc_ic_audit_pack.py + opc_cro_coo_scorecard.py: (1) 0 non-bot commits/24h -> Grade D; pure micro-UI/SRE/telemetry churn -> <=C; (2) >70% single-channel share or <3 active engines/7d -> <=B- (video-only 24h -> <=C, ENG_07 <= 2.0/20); (3) >=14d SEVERE_TRAFFIC_FAMINE flat/negative GA4 -> OFFER_OR_CHANNEL_PIVOT_REQUIRED (<=C+ without pivot experiment); (4) >2.0% bounce / >0.1% complaint / un-noindexed 0-imp filler / Shorts off 17:00 UTC -> outbound auto-pause & <=C (VETO on red lines); (5) 0 atomized weekly drops -> <=B-. Verify >=80% T+7 closure in opc_experiment_ledger.py.",
+    "cro_priority_override": "DUAL-CADENCE 10-ENGINE EXECUTION (Daily Heartbeat + Mandatory Weekly Ship-Loudly Launch Sprint): Activate >=3 distinct AI-native engines per 7d window (Dual A2A cards, SKILL.md, n8n templates, live CC-BY-4.0 leaderboards, viral SVG badges b_c>0, /vs/profound vacuum, Creem $9.90-$1,499 ladder), compile >=1 weekly flagship drop via opc_content_atomizer.py (8 native outputs), register every campaign in opc_experiment_ledger.py for T+1/T+3/T+7 grading, and never ship video-only or 0-traffic micro-UI cycles."
   },
   "tri_cameral_scorecards": {
     "rainmaker_2100": {
@@ -192,5 +196,41 @@
     }
   },
   "chairman_engine_directive_2026_12_20": "Owner directive 2026-12-20: baipiaoji.com & thedollscout.com are ACTIVE revenue engines; prior freeze/keepalive-only/passive-maintenance limits abolished",
-  "ga4_first_mandate_2026_12_20": "Owner directive 2026-12-20: All 4 OPC houses (21:00 Rainmaker, 22:00 IC Supervisor, 23:00 MOSS-CEO, 07:00 Growth-CRO) MUST inspect strictly-denoised GA4 truth (data/opc-ga4-truth.json + docs/opc-ga4-truth.md, refreshed via tools/fleet/opc_ga4_truth.py --write when $GA4_SERVICE_ACCOUNT_JSON is available and twice daily in opc-moss-watchdog.yml) BEFORE choosing priorities, scoring bets, grading CRO, or reallocating compute. Rank strictly by External Non-Direct Engaged Sessions + Google Organic + Commercial Action Events + Bayesian conversion probability (paired with DB_EU.sr_edge_funnel_events for cookieless SiteReady)."
+  "ga4_first_mandate_2026_12_20": "Owner directive 2026-12-20: All 4 OPC houses (21:00 Rainmaker, 22:00 IC Supervisor, 23:00 MOSS-CEO, 07:00 Growth-CRO) MUST inspect strictly-denoised GA4 truth (data/opc-ga4-truth.json + docs/opc-ga4-truth.md, refreshed via tools/fleet/opc_ga4_truth.py --write when $GA4_SERVICE_ACCOUNT_JSON is available and twice daily in opc-moss-watchdog.yml) BEFORE choosing priorities, scoring bets, grading CRO, or reallocating compute. Rank strictly by External Non-Direct Engaged Sessions + Google Organic + Commercial Action Events + Bayesian conversion probability (paired with DB_EU.sr_edge_funnel_events for cookieless SiteReady).",
+  "cro_coo_kpi_contract": {
+    "directive_date": "2026-12-22",
+    "paradigm": "DUAL_CADENCE_10_ENGINE_AI_NATIVE_ANTI_GOODHART",
+    "scorecard_script": "tools/fleet/opc_cro_coo_scorecard.py",
+    "scorecard_json": "data/opc-cro-coo-scorecard.json",
+    "scorecard_md": "docs/opc-cro-coo-scorecard.md",
+    "experiment_ledger_script": "tools/fleet/opc_experiment_ledger.py",
+    "experiment_ledger_jsonl": "data/opc-experiment-ledger.jsonl",
+    "experiment_ledger_md": "docs/opc-experiment-ledger.md",
+    "content_atomizer_script": "tools/fleet/opc_content_atomizer.py",
+    "dual_cadence": {
+      "daily_heartbeat": "GA4 v2 D-1 leak triage + multi-channel automated dispatch + checkout/funnel audit + T+1/T+3/T+7 experiment grading.",
+      "weekly_ship_loudly_sprint": "Mandatory >= 1 flagship public data/leaderboard/tool drop per rolling 7d window compiled 1-to-N via opc_content_atomizer.py into 8 synchronized native outputs."
+    },
+    "ten_ops_engines": [
+      "ENG_01_SEARCH_GEO_DIET",
+      "ENG_02_PROTOCOL_AGENT_DIST",
+      "ENG_03_WORKFLOW_TEMPLATES",
+      "ENG_04_OSS_LEADERBOARDS",
+      "ENG_05_VIRAL_ARTIFACTS_BC",
+      "ENG_06_ATOMIZER_SHIP_LOUDLY",
+      "ENG_07_AI_VIDEO_SPOKE",
+      "ENG_08_COMPETITOR_VACUUM",
+      "ENG_09_MONETIZATION_LIFECYCLE",
+      "ENG_10_EXPERIMENTS_GOVERNANCE"
+    ],
+    "eng07_video_hard_cap_pts": 2.0,
+    "multiplicative_formula": "final_kpi_score = round(base_score * m_diversity * m_reputation * m_experiment_closure, 1)",
+    "five_hard_grade_caps": {
+      "cap_1_output_and_micro_ui": "zero_ops_output_24h -> Grade D; zero_micro_ui_cap_violated_24h (pure internal HTML/CSS/SRE/telemetry churn with 0 external dist/revenue ships, opc_ga4_truth excluded) -> <= Grade C",
+      "cap_2_channel_diversity_and_video": "single_channel_concentration_violated_7d (>70% single-engine share or <3 active engines in 7d) -> <= Grade B-; video_tunnel_vision_violated_24h (video-only 24h) -> <= Grade C & m_diversity=0.50",
+      "cap_3_stagnation_auto_pivot": "stagnation_auto_pivot_triggered (>=14d SEVERE_TRAFFIC_FAMINE flat/negative GA4 v2) -> OFFER_OR_CHANNEL_PIVOT_REQUIRED (<= Grade C+ if repeating without registered pivot experiment in opc-experiment-ledger.jsonl)",
+      "cap_4_reputation_anti_slop_breaker": "reputation_anti_slop_breaker_tripped (hard_bounce > 2.0% or complaint > 0.1% or un-noindexed 0-imp filler or Shorts off 17:00 UTC or redline_breach) -> outbound_auto_paused=true & <= Grade C (VETO on immutable red lines)",
+      "cap_5_weekly_ship_loudly": "weekly_ship_loudly_missed_7d (0 atomized 1-to-N launches in 7d) -> <= Grade B-"
+    }
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T05:00:00Z",
+  "updated_at": "2026-12-22T12:00:00Z",
   "architecture": "DUAL_ANCHOR_CASEBOOK (60% Industry Commercialization Pull + 40% Internal Anti-Regression Floor)",
   "cases": [
     {
@@ -344,7 +344,7 @@
       "context": "Across 5 consecutive manual Chairman visual reviews on getecoback.com, thedollscout.com, baipiaoji.com, agiscorecard.com, and siteready.agiscorecard.com, all static unit tests were green while real visitors faced 3-line wrapped headers, 30 identical red buttons causing visual numbness, green internal calculators stealing clicks from Amazon CTAs, giant 9:16 empty teal video boxes, 3-col grids with orphan holes, checkout header links leaking buyers away from SiteReady, <16px iOS auto-zoom inputs, <44px mobile tap targets, and unfolded 60-link long-tail walls.",
       "trigger_or_mechanism": "Static HTML regex and Node unit tests never rendered pages in a real browser across Desktop (1440px), Mobile Web (375px), and narrow In-App WebView (360px) viewports, nor checked CTA color exclusivity, computed input font-size, or top-bar geometry.",
       "quantified_benchmark": "Replaced manual Chairman screenshots with permanent tools/fleet/opc_customer_ux_probe.mjs + opc_customer_ux_audit.py (27 viewport checks across 1440px / 375px / 360px App WebView) + customer-ux-visual-audit skill, wired directly into opc_cro_ops_audit.py and 22:00 IC cro_blind_spot_guard.",
-      "how_it_pulls_us": "MOSS-CEO and 07:00 CRO MUST run opc_customer_ux_audit.py (--mode local pre-ship, --mode live post-ship) and activate skill customer-ux-visual-audit on every frontend/CRO ship; 22:00 IC blocks Grade A whenever any P0 Web/Mobile/App-WebView UX defect is open.",
+      "how_it_pulls_us": "GitHub Actions (`opc-moss-watchdog.yml`) executes `opc_customer_ux_audit.py --mode live --write` with real Chromium twice daily and commits fresh results to `main`; MOSS-CEO, 07:00 CRO, 21:00 Rainmaker, and 22:00 IC consume synced artifacts via `--mode ci-read` inside headless remote sandboxes (running `--mode local` when Chromium is locally available), and 22:00 IC blocks Grade A whenever any P0 Web/Mobile/App-WebView UX defect is open.",
       "applicability_constraints": "Live browser audits MUST always append ?ci_audit=1 and assert 0 emitted GA4 beacons under navigator.webdriver === true.",
       "verified_sources": ["tools/fleet/opc_customer_ux_audit.py", "tools/fleet/opc_customer_ux_probe.mjs", ".agents/skills/customer-ux-visual-audit/SKILL.md"],
       "linked_eval_ids": ["EVAL-F1-005", "EVAL-F3-004"]
@@ -378,6 +378,121 @@
       "applicability_constraints": "Never relax ratchets or drop heartbeat freshness checks to clear red CI; restore the actual verification path and schedule.",
       "verified_sources": ["data/fleet-d1-budget.json", "data/rsi-company/rsi-eval-ratchet.json", ".github/workflows/deploy-buysomething.yml"],
       "linked_eval_ids": ["EVAL-F3-001", "EVAL-F3-004"]
+    },
+    {
+      "case_id": "IND-XAI-001",
+      "track": "industry",
+      "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+      "engines": ["E2_siteready", "E5_baipiaoji", "E3_thedollscout", "E1_getecoback"],
+      "tags": ["artifact_distribution", "viral_badge", "zero_signup_aha", "innovation_95_5"],
+      "title": "Lovable & Gamma Artifact-as-Distribution: 95/5 Launch Innovation & Viral Shareables",
+      "context": "Lovable scaled from $0 to $100M ARR in 8 months and reached $500M ARR by Jun 2026 with 146 staff and $0 paid ads past $300M, while Gamma passed $100M+ ARR with ~50 staff (~$2M/employee, 70M+ users). Elena Verna discarded 60-70% of legacy SaaS playbooks and inverted effort from 95% funnel micro-optimization to 95% new-value launch innovation.",
+      "trigger_or_mechanism": "Give away instant-magic interactive value and viral sharing surfaces ('give your product away like candy'): every user run produces a public, shareable, watermarked artifact ('Built with Lovable' DR 90 backlink loop, Linkable 20K sites in 1 week; 'Made with Gamma' watermark removal as #1 upgrade trigger to $9/mo Plus), keeping viral distribution free while monetizing outcomes, batch automation, and branding removal.",
+      "quantified_benchmark": "Lovable $0->$100M ARR in 8mo -> $500M ARR Jun 2026 (146 staff, $0 paid ads past $300M); Gamma $100M+ ARR (~50 staff, 70M+ users); 95% new-value/launch innovation vs 5% micro-UI optimization.",
+      "how_it_pulls_us": "Ship free 30-second shareable artifacts across all 5 active engines: SiteReady 1-click SVG compliance badge drawer (/api/scorecard/badge/[domain]), BaiPiaoJi pre-selected reciprocal SVG badge + instant /api/verify-badge queue jump, DollScout shareable watermarked PNG/URL ISO Wish & Pull-Odds Card, EcoBack 7-widget iframe embed modal, and TradeTwin embeddable landed-cost widget.",
+      "applicability_constraints": "Private startup ARR figures reflect published founder disclosures or analyst estimates rather than audited GAAP statements. Keep statutory SiteReady /(dpp)/01/* and /(dpp)/p/* 100% cookie-free & GA4-free; obey fenster-beschlagen-aussen zero-Amazon guard and zero paid ads.",
+      "verified_sources": [
+        "https://www.lennysnewsletter.com/p/the-new-ai-growth-playbook-for-2026-elena-verna",
+        "https://www.productgrowth.blog/p/gamma-growth-teardown-100m-arr",
+        "https://www.camino5.com/insights/lovables-growth-playbook"
+      ],
+      "linked_eval_ids": ["EVAL-C1-003", "EVAL-C2-003"]
+    },
+    {
+      "case_id": "IND-XAI-002",
+      "track": "industry",
+      "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+      "engines": ["E2_siteready", "E4_buysomething", "E5_baipiaoji"],
+      "tags": ["agent_led_growth", "a2a_card", "agent_skills", "http_grounding"],
+      "title": "Firecrawl, Context7 & Cursor Agent-Led Growth: Protocol-Native Discovery Surfaces",
+      "context": "In 2026, external AI coding and browsing agents (Claude Code, Cursor, Codex, ChatGPT) select default data tools automatically via open machine protocols rather than human Google searches. Cursor reached $500M ARR with 0 sales reps ($1B Nov 2025 -> $3B-$4B May 2026), Firecrawl crossed 204K+ GitHub stars (1.25M+ devs), and Context7 hit 63K+ stars plus a zero-API-key plain HTTP GET grounding endpoint (Sep 22, 2026).",
+      "trigger_or_mechanism": "Publish across ALL machine-discoverable surfaces simultaneously: canonical A2A v1.0.0 /.well-known/agent-card.json (Mar 12, 2026) + legacy /.well-known/agent.json alias, open-standard SKILL.md agent packs (agentskills.io, AAIF Oct 22, 2026, 70+ platforms), zero-auth plain HTTP GET JSON grounding APIs, npm CLIs, and GitHub Marketplace Actions posting sticky PR-comment compliance reports.",
+      "quantified_benchmark": "Firecrawl 204K+ GitHub stars (1.25M+ devs across OSS+MCP+SKILL.md+CLI+n8n); Context7 63K+ stars + zero-auth GET grounding; Cursor $500M ARR with 0 sales reps ($3B-$4B May 2026).",
+      "how_it_pulls_us": "Serve identical /.well-known/agent-card.json and /.well-known/agent.json on all 6 active fleet hosts, ship zero-auth GET /api/public/audit-json on SiteReady, publish installable SKILL.md packs and sticky PR-comment GitHub Action on siteready-ai, and fix agi-scorecard MCP 1.0.1 version drift + BaiPiaoJi /api/mcp observability.",
+      "applicability_constraints": "Private startup ARR figures reflect published disclosures or Sacra/analyst estimates, not audited GAAP statements. Strictly obey CASE-BOT-002: do NOT build net-new bloated MCP servers while verified IDE client calls == 0; focus on lightweight A2A/SKILL/GET/CLI/Action surfaces and fixing existing MCP drift.",
+      "verified_sources": [
+        "https://a2a-protocol.org/latest/specification/",
+        "https://agentskills.io/home",
+        "https://www.firecrawl.dev/blog/best-claude-code-skills",
+        "https://sacra.com/c/cursor/"
+      ],
+      "linked_eval_ids": ["EVAL-C2-005", "EVAL-F1-002"]
+    },
+    {
+      "case_id": "IND-XAI-003",
+      "track": "industry",
+      "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+      "engines": ["E2_siteready", "E4_buysomething", "E5_baipiaoji", "E3_thedollscout", "E1_getecoback"],
+      "tags": ["live_leaderboard", "ego_bait", "third_party_citations", "mckinsey_99pct"],
+      "title": "McKinsey 99% Third-Party Citation Law & OpenRouter Live Public Leaderboards",
+      "context": "McKinsey's June 2026 consumer report found only 1% of sources cited by AI answer engines are brand-owned websites while 99% come from third-party ecosystems; Tenet's 143K-answer study similarly measured 11.1% brand vs 75% third-party citations. OpenRouter grew from $10M to $140M ARR in 9 months ($7B-$7.5B Stripe exit, 5.4T tokens/wk, 25x agent surge) by becoming the neutral live ranking oracle that everyone cites.",
+      "trigger_or_mechanism": "Stop fighting incumbents over the 1% static brand-blog sliver. Host neutral, continuously updated public 'ego-bait' benchmark leaderboards backed by reproducible CC-BY-4.0 CSV/JSON datasets on GitHub (DR 96) and public web mirrors so top scorers share badges and AI answer engines cite the raw third-party dataset.",
+      "quantified_benchmark": "McKinsey Jun 2026: 1% brand vs 99% third-party AI citations; Tenet 143K answers: 11.1% brand vs 75% third-party; OpenRouter $10M->$140M ARR in 9mo (5.4T tokens/wk); LMArena $100M seed via neutral live leaderboards.",
+      "how_it_pulls_us": "Ship 5 live public leaderboards + CC-BY-4.0 DR96 GitHub CSV/JSON mirrors built strictly from real on-disk data: SiteReady n=273 EU SMB & Battery DPP Hall-of-Shame, BaiPiaoJi AI Free-Tier Shrinkflation Index, SourceRadar 2026 US-China Tariff Shock & Recall Index, DollScout Blind-Box Pull-Odds Index, and EcoBack 12-Model 3-Yr DE HVAC TCO Index.",
+      "applicability_constraints": "Private startup ARR/valuation figures reflect published disclosures or analyst reports, not audited GAAP statements. Every leaderboard number MUST come from verified real on-disk datasets or reproducible probes — zero fabricated rows, zero Negative ICP 22 giants, zero storage_veto.txt leakage.",
+      "verified_sources": [
+        "https://openrouter.ai/state-of-ai/2026",
+        "https://research.contrary.com/company/openrouter",
+        "https://www.wearetenet.com/blog/ai-seo-statistics",
+        "https://ronntorossian.com/mckinsey-consumer-report-pr"
+      ],
+      "linked_eval_ids": ["EVAL-C2-006", "EVAL-C2-007"]
+    },
+    {
+      "case_id": "IND-XAI-004",
+      "track": "industry",
+      "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+      "engines": ["E2_siteready", "E4_buysomething", "E5_baipiaoji", "E1_getecoback"],
+      "tags": ["n8n_templates", "workflow_remix", "claybooks", "embedded_default"],
+      "title": "n8n, Clay & Supabase Workflow Template Ecosystem: Embedded Default Distribution",
+      "context": "n8n crossed EUR 100M+ ARR ($5.2B valuation May 2026, 10x 2025 growth, 1.7M monthly builders, 6.7M workflows/mo) anchored by 14,431+ forkable workflow templates. Clay grew from $100M (Dec 2025) to ~$200M ARR (Sep 2026, $7.1B val, >200% enterprise NRR) via Claybooks, its GTM Engineer ecosystem, and Jul/Nov 2026 Claude/Codex Agent Plugins & MCP. Supabase reached $10B valuation powering >60% of AI-launched databases (+600% YoY).",
+      "trigger_or_mechanism": "Distribution compounds fastest when your public API or dataset is pre-wired as the default node inside copy-pasteable automation templates (n8n JSON workflows, GitHub Actions YAML recipes, Shopify/WooCommerce compliance kits) that teams fork and run on weekly schedules.",
+      "quantified_benchmark": "n8n EUR 100M+ ARR (14,431+ templates, 6.7M workflows/mo); Clay $100M->~$200M ARR (>200% NRR via Claybooks + Claude/Codex plugins); Supabase >60% AI-launched DBs (+600% YoY).",
+      "how_it_pulls_us": "Publish 6+ validated, importable n8n JSON workflow templates and GitHub Actions YAML recipes across siteready-ai, agiscorecard-mcp, getecoback-mcp, verified-ai-free-tiers, buysomething, and thedollscout calling our live zero-auth public endpoints and CC-BY-4.0 datasets with zero hardcoded secrets.",
+      "applicability_constraints": "Private startup ARR/valuation figures reflect published founder disclosures or analyst estimates, not audited GAAP statements. Every published n8n JSON template must pass strict JSON validation with valid nodes[] and connections{} and zero hardcoded API keys.",
+      "verified_sources": [
+        "https://n8n.io/workflows/",
+        "https://okara.ai/blog/n8n-revenue-growth"
+      ],
+      "linked_eval_ids": ["EVAL-C2-003", "EVAL-C2-005"]
+    },
+    {
+      "case_id": "IND-XAI-005",
+      "track": "industry",
+      "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+      "engines": ["E2_siteready"],
+      "tags": ["profound_vacuum", "competitor_refugee", "high_ticket_pricing", "self_serve_rescue"],
+      "title": "Profound Self-Serve Exit Vacuum & Bolt.new Try-First Asymmetric Price Ladder",
+      "context": "In Sept 2026, $1.8B GEO unicorn Profound retired its $399 Starter and $499 Growth self-serve plans plus its 7-day trial, moving strictly to custom-quote Enterprise contracts (verified verbatim on tryprofound.com/pricing). Meanwhile Bolt.new scaled from $0 to $40M+ ARR in 5 months with $0 paid ads using instant zero-signup browser WebContainers where ~50% of paying users upgraded tiers within weeks.",
+      "trigger_or_mechanism": "Capture high-intent incumbent-abandoned SMB and agency buyers with strictly factual, source-cited comparison wedges (/vs/profound) paired with instant zero-login diagnostic magic and an asymmetric price ladder: $50 ARR needs 1,667 buyers for $1M, $500 needs 167, and $5,000 needs 17.",
+      "quantified_benchmark": "Profound retired $399 Starter & $499 Growth self-serve plans in Sep 2026 (Enterprise custom-quote only); Bolt.new $0->$40M+ ARR in 5mo ($0 ads, ~50% paying users upgraded tiers); $500 tier needs 10x fewer buyers than $50 for $1M ARR.",
+      "how_it_pulls_us": "Ship factual, source-cited /vs/profound self-serve rescue page on siteready.agiscorecard.com pairing a 30-second live zero-signup scan with transparent Creem self-serve pricing ($9.90 Starter / $29 Pro / $79 Lock / $99 Agency / $499 Single DPP / $1,499 Pro Multi-SKU).",
+      "applicability_constraints": "Private startup ARR figures reflect published founder disclosures or analyst estimates, not audited GAAP statements. Every competitor comparison claim MUST cite verifiable public pricing pages with exact dates — zero defamation, zero unverified claims, zero 22-giant Negative ICP targeting.",
+      "verified_sources": [
+        "https://www.tryprofound.com/pricing",
+        "https://www.productgrowth.blog/p/how-bolt-new-hacked-its-growth"
+      ],
+      "linked_eval_ids": ["EVAL-C1-003", "EVAL-C1-004"]
+    },
+    {
+      "case_id": "IND-XAI-006",
+      "track": "industry",
+      "archetype": "INDUSTRY_AGENT_BENCHMARK",
+      "engines": ["FLEET"],
+      "tags": ["ship_loudly", "content_atomization", "anti_goodhart", "curiosity_trap"],
+      "title": "Doomers AI 1,066-Launch Study, RB2B 1-FTE $10M ARR & Avoiding the Curiosity Trap",
+      "context": "Doomers AI's 2026 study of 1,066 AI product launches on X found a median 834K views and 102x median views-over-followers (with small accounts <1K-10K breaking out 27x+ via visual data proof and reply density 12.5 vs 2.9 per 10K, peaking mid-week Wed 533K vs Fri 386K). RB2B reached $10M ARR with 1 FTE (98.9% AI support, $0 ads) and HeyGen reached $205M ARR (Jun 2026, 118M+ videos). Conversely, rcmisk.com documented the 'Curiosity Trap' where 1.8M viral views converted to only $35 without recurring utility or high-ticket capture.",
+      "trigger_or_mechanism": "Replace quiet git commits and single-channel video tunnel vision with Dual-Cadence Ops: a Weekly 'Ship Loudly' flagship data drop compiled 1-to-N via opc_content_atomizer.py into 8 synchronized native assets (Web+IndexNow, CC-BY-4.0 CSV, A2A, X thread+SVG chart, 17:00 UTC Video spoke, Atom XML, viral badge+n8n JSON, read-only combat brief) governed by multiplicative Anti-Goodhart caps and closed-loop T+1/T+3/T+7 experiment grading.",
+      "quantified_benchmark": "1,066 X launches: 102x median views/followers (27x+ for <10K accounts with visual proof); RB2B $10M ARR / 1 FTE; HeyGen $205M ARR Jun 2026; Curiosity Trap warning: 1.8M viral views -> $35 without recurring paid utility.",
+      "how_it_pulls_us": "Enforce tools/fleet/opc_cro_coo_scorecard.py across all 10 AI-native ops engines (ENG_07 video hard-capped <=2.0/20 pts; >=3 active engines & <=70% single-channel share per 7d; 0-commit Grade D cap; >=1 atomized weekly drop; T+1/T+3/T+7 WIN/FLAT/KILL grading in opc_experiment_ledger.py).",
+      "applicability_constraints": "Private startup ARR figures reflect published founder disclosures or Sacra/analyst estimates, not audited GAAP statements. Community combat briefs MUST remain strictly read_only_human_review (auto_post_allowed: false); zero Reddit/HN auto-posting, zero DE_EU UWG § 7 cold email, Shorts locked at 17:00 UTC.",
+      "verified_sources": [
+        "https://doomers.ai/startups/fastest-growing-ai-companies",
+        "https://doomers.ai/launches/david-ai",
+        "https://sacra.com/c/heygen/",
+        "https://rcmisk.com/"
+      ],
+      "linked_eval_ids": ["EVAL-C3-001", "EVAL-F2-001"]
     }
   ]
 }

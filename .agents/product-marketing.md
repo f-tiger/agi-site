@@ -31,6 +31,14 @@ Every daily cycle (`MOSS-CEO` + `07:00 Growth-CRO`) classifies each of the 5 Act
 
 ---
 
+## 2.5 Dual-Cadence 10-Engine AI-Native Growth Architecture & Anti-Goodhart Ops Matrix (2026-12-22)
+
+- **Strategic Paradigm**: Invert legacy SaaS/SEO/drip-email checklists to **95% new-value launch-engine innovation / 5% micro-optimization** and obey the **McKinsey 99% third-party AI citation law** (`IND-XAI-001`..`IND-XAI-006`). Video (`ENG_07_AI_VIDEO_SPOKE`) is strictly **1 of 10 engines** (hard-capped `<= 2.0/20` ops pts; `17:00 UTC` locked).
+- **Expanded 10-Engine AI-Native Ops Matrix**: `ENG_01_SEARCH_GEO_DIET` (6-host IndexNow, `llms.txt` v2.1, `noindex` diet) · `ENG_02_PROTOCOL_AGENT_DIST` (Dual `/.well-known/agent-card.json` + `agent.json`, `SKILL.md`, zero-auth GET, PR-comment GitHub Action, MCP 1.0.1) · `ENG_03_WORKFLOW_TEMPLATES` (importable `n8n` JSON + GH Actions YAML) · `ENG_04_OSS_LEADERBOARDS` (5 live public CC-BY-4.0 "Ego-Bait" leaderboards on DR96 GitHub + fleet) · `ENG_05_VIRAL_ARTIFACTS_BC` (1-click SVG badges, iframe widgets, shareable cards) · `ENG_06_ATOMIZER_SHIP_LOUDLY` (`tools/fleet/opc_content_atomizer.py` compiling 1 weekly flagship drop into 8 synchronized native outputs) · `ENG_07_AI_VIDEO_SPOKE` (`17:00 UTC` Shorts/TikTok/demo spoke) · `ENG_08_COMPETITOR_VACUUM` (`/vs/profound` self-serve exit rescue, `2027-02-18` EU Battery DPP, exact-model comparisons) · `ENG_09_MONETIZATION_LIFECYCLE` (`$9.90/$29 -> $79/$99/$499/$1,499` ladder, Creem checkout rescue, compliant non-DE `<2.0%` bounce / `<0.1%` complaint outbound) · `ENG_10_EXPERIMENTS_GOVERNANCE` (`tools/fleet/opc_cro_coo_scorecard.py` + 5 Hard Grade Caps + `tools/fleet/opc_experiment_ledger.py` `T+1/T+3/T+7` `WIN`/`FLAT`/`KILL` closure).
+- **Dual-Cadence Execution**: Daily Autonomous Heartbeat (`D-1` GA4 leak triage + multi-channel dispatch + experiment grading) + Mandatory Weekly **"Ship Loudly"** Flagship Launch Sprint (`>= 1` atomized 8-output launch/7d across `>= 3` active engines).
+
+---
+
 ## 3. Five Active Engines + One Authority Feeder: ICP, Offer Ladder & Open-Source Growth Stack
 
 ### E1 · `getecoback.com` (DE/AT/CH Winter Heating Cost & AU Summer Cooling)
@@ -50,24 +58,24 @@ Every daily cycle (`MOSS-CEO` + `07:00 Growth-CRO`) classifies each of the 5 Act
   - **`$9.90` Impulse Tripwire (`starter`) / `$29` Pro (5 domains) / `$99` Agency (25 domains)**: Instant `<8KB` no-code WooCommerce AI Shopping Rescue plugin (`siteready-ai-shopping-rescue.zip` publishing `/.well-known/ucp` & `?siteready_ai_feed=1` + SSR `Product`/`Offer` JSON-LD + zero-cookie AI referral hook) + Cloudflare WAF AI-search allowlist + 1-command Bing/ChatGPT IndexNow push kit + DE/EN BFSG § 14 DOM Fix Pack (Track 2 `$9.90` 100% credited toward `$79` / `$499` upgrade).
   - **`$79` Early-Bird Lock (`CREEM_SKU_LOCK_79`)** -> **`$499` Single-Line Passport (`CREEM_SKU_SINGLE_499` / `$420` upgrade)** -> **`$1,499` Pro Multi-SKU + BYOC Escape Hatch (`CREEM_SKU_PRO_1499` / `$1,420` upgrade)**.
 - **Self-Built / Open-Source Growth Loop**:
-  1. **Deterministic `<lastmod>` GSC Unfreeze**: Truthful static content timestamps in `sitemap.ts` (including `/woocommerce-ai-shopping-rescue`) + authority crawl bridges (`data-rsi-sr-bofu-bridge="1"`) from `agiscorecard.com`.
-  2. **Silent Community Domain Harvester + 1-Touch UWG-Safe Outbound**: 6h HN/public feed harvester pre-warms `/check/<domain>`, submits IndexNow, filters out 22 giants & `DE_EU`, sends at most `1` neutral engineering report via Resend + D1 14d rolling self-healing governor.
+  1. **Deterministic `<lastmod>` GSC Unfreeze & Competitor-Vacuum Capture (`/vs/profound`)**: Truthful static content timestamps in `sitemap.ts` + factual, source-cited `/vs/profound` self-serve rescue page capturing SMB/Agency refugees after Profound retired `$399` Starter & `$499` Growth self-serve plans in Sept 2026 + `n=273` live EU SMB & Battery DPP Leaderboard (`ENG_04`) + 1-click `/api/scorecard/badge/[domain]` SVG badge drawer (`ENG_05`) + Dual A2A cards, zero-auth `GET /api/public/audit-json`, `SKILL.md`, `n8n` templates, and sticky PR-comment Action (`ENG_02`/`ENG_03`).
+  2. **Silent Community Domain Harvester + 1-Touch UWG-Safe Outbound**: 6h HN/public feed harvester pre-warms `/check/<domain>`, submits IndexNow, filters out 22 giants & `DE_EU`, sends at most `1` neutral engineering report via Resend under a strict **`< 2.0%` bounce / `< 0.1%` complaint** automatic circuit breaker + D1 14d rolling self-healing governor.
 
 ### E3 · `thedollscout.com` (US Blind-Box Collector Amazon Associates — ACTIVE Revenue Engine)
 - **Status**: Owner directive 2026-12-20 — freeze/keepalive-only limit abolished. `>=3` qualifying US orders per 180d is the PA-API survival floor, not a growth ceiling; new collector content, tools and acquisition loops are authorized.
 - **Intended Buyer (ICP)**: US Sonny Angel / Smiski / Pop Mart collectors searching Google US for series checklists, pull odds, rarity, and authentic US Amazon boxes (`tag=ecoback0d-20`).
-- **Self-Built Growth & Attribution Loop**: Full `affiliate_click` beacon coverage across `/series/*`, `/where-to-buy*`, and `/collection-tracker*`; verified US `/dp/` cards above the fold on top Google US entry pages; `noindex, nofollow` on 15 legacy off-topic AI/PDF utility pages to purify collector topical authority.
+- **Self-Built Growth & Attribution Loop**: Full `affiliate_click` beacon coverage across `/series/*`, `/where-to-buy*`, and `/collection-tracker*`; live public Blind-Box Pull-Odds Leaderboard + CC-BY-4.0 DR96 dataset (`ENG_04`), Dual A2A cards + `SKILL.md` + `n8n` pull-odds alert template (`ENG_02`/`ENG_03`), 1-click shareable watermarked PNG/URL ISO Wish & Pull-Odds Card (`ENG_05`, `b_c > 0`), and verified US `/dp/` cards above the fold; `noindex, nofollow` on 15 legacy off-topic AI/PDF utility pages.
 
 ### E4 · `source.agiscorecard.com` (`BuySomething` / `TradeTwin` US Landed-Cost & Section 301 Radar)
 - **Intended Buyer (ICP)**: Cross-border e-commerce importers & Amazon FBA/TikTok Shop sourcers arriving from ChatGPT / Perplexity / Bing (`269s` verified average engagement) verifying US CBP HTS + Section 301 tariff stacks and CPSC recall risk.
 - **Value & Pricing Ladder (Creem Live)**:
-  - **Free**: Weekly `sample-2026-W*.csv` + deterministic High-Information-Gain `/hts/<code-slug>.html` tariff & recall tear-down calculators (`Dataset` JSON-LD).
-  - **Paid**: 0-hop inline `$29` Verified Margin Pack (`/api/creem/checkout?sku=pack`) & `$39` TradeTwin Supplier Pack (`/api/creem/checkout?sku=tradetwin`).
+  - **Free**: Weekly `sample-2026-W*.csv` + live 2026 US-China Tariff Shock & Recall Leaderboard (`ENG_04`) + deterministic `/hts/<code-slug>.html` calculators + Dual A2A cards, `SKILL.md`, `llms-full.txt`, `n8n` tariff/recall template, and 1-click TradeTwin embed widget (`ENG_02`/`ENG_03`/`ENG_05`).
+  - **Paid**: Above-fold 0-hop inline `$29` Verified Margin Pack (`/api/creem/checkout?sku=pack`) & `$39` TradeTwin Supplier Pack (`/api/creem/checkout?sku=tradetwin`).
 
 ### E5 · `baipiaoji.com` (Bilingual Verified AI Free-Tier & Quota Directory)
 - **Intended Buyer (ICP)**:
   1. **B2B SaaS Founders (`166/wk` active `/submit` traffic)**: Want fast directory listing, `dofollow` SEO authority, and developer clicks.
   2. **Developers / Builders (`454` organic search/AI visits)**: Compare free LLM/video API quotas (`/en/video-quota-planner`, `/go/*`).
 - **Self-Built / Open-Source Growth & DR Flywheel**:
-  1. **Post-Submit Dual Gate (Reciprocal SVG Badge OR Instant Creem Checkout)**: Commercial SaaS submitters choose either **(a) Free Verified Reciprocal Backlink Fast-Track** (embed self-hosted `baipiaoji.com/badge/<slug>.svg` backlink + live SSRF-safe `/api/verify-badge` verification, automatically compounding BaiPiaoJi's Domain Rating with zero human outreach) or **(b) Paid No-Backlink Instant Fast-Track / Permanent Dofollow** (`$29` `fasttrack29` / `$79` Sponsor via Creem) + pre-filled `?url=` SiteReady compliance check.
-  2. **Crawl-Budget Diet**: Apply `noindex, follow` (and exclude from `sitemap.xml`) to zero-impression combinatoric filler pages so Google concentrates crawl equity on high-converting core tool/comparison hubs.
+  1. **Post-Submit Dual Gate (Reciprocal SVG Badge OR Instant Creem Checkout)**: Commercial SaaS submitters choose either **(a) Free Verified Reciprocal Backlink Fast-Track** (pre-selected 1-click self-hosted `baipiaoji.com/badge/<slug>.svg` backlink + live SSRF-safe `/api/verify-badge` verification, automatically compounding BaiPiaoJi's Domain Rating with zero human outreach) or **(b) Paid No-Backlink Instant Fast-Track / Permanent Dofollow** (`$29` `fasttrack29` / `$79` Sponsor via Creem) + pre-filled `?url=` SiteReady compliance check + live opt-in D1 `subs` quota alerts (`0` cold `/submit` email!).
+  2. **Live Shrinkflation Leaderboard, Protocol Surfaces & Crawl-Budget Diet**: Publish live AI Free-Tier Shrinkflation Leaderboard + DR96 `verified-ai-free-tiers` CSV/badge mirror (`ENG_04`), root `llms.txt`/`llms-full.txt` + Dual A2A cards + `/api/mcp` observability + `n8n` shrinkflation alert template (`ENG_01`/`ENG_02`/`ENG_03`), and `noindex, follow` on zero-impression combinatoric filler pages.

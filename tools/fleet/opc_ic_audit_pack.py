@@ -30,6 +30,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from typing import Any
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -214,6 +215,54 @@ def classify_file(rel_path: str) -> str:
     return "other_code_or_docs"
 
 
+INTERNAL_TELEMETRY_ONLY_FILE_PAT = re.compile(
+    r"(?:^|/)(?:opc_ga4_truth\.py|opc-ga4-truth\.(?:json|md)|data/cmo-monitor/|data/opc-(?!atomizer-packs/)|data/fleet-)",
+    re.I,
+)
+PURE_CSS_SRE_TEST_FILE_PAT = re.compile(
+    r"(?:\.(?:css|scss)$|(?:^|/)tools/verify_|(?:^|/)tools/fleet/(?:d1_budget|d1_ttl_archive|opc_ga4_truth|opc_customer_ux_audit)\.py$|"
+    r"(?:^|/)sr-mcp-telemetry\.js$|(?:^|/)test[-_][^/]*\.(?:py|m?js|ts|tsx)$|"
+    r"\.(?:test|spec)\.(?:m?js|ts|tsx)$|(?:^|/)(?:tests|e2e)/.*\.(?:py|m?js|ts|tsx)$)",
+    re.I,
+)
+PLAIN_DOCS_ONLY_FILE_PAT = re.compile(
+    r"(?:^(?:docs/(?!awesome-list-pr-packs/|opc-casebook/).+\.md)$|(?:^|/)(?:README|CHANGELOG)\.md$)",
+    re.I,
+)
+
+
+def _norm_rel_path(path: str) -> str:
+    return re.sub(r"^(?:\./)+", "", str(path).replace("\\", "/")).lstrip("/")
+
+
+def _norm_rel_files(files: Any) -> list[str]:
+    if not files or isinstance(files, (str, bytes)):
+        return []
+    out: list[str] = []
+    for f in files:
+        if not f:
+            continue
+        nf = _norm_rel_path(str(f).strip()).strip()
+        if nf and nf != ".":
+            out.append(nf)
+    return out
+
+
+def _is_internal_telemetry_only_files(files: list[str]) -> bool:
+    norm = _norm_rel_files(files)
+    return bool(norm) and all(INTERNAL_TELEMETRY_ONLY_FILE_PAT.search(f) for f in norm)
+
+
+def _is_non_external_or_non_growth_only_files(files: list[str]) -> bool:
+    norm = _norm_rel_files(files)
+    return bool(norm) and all(
+        INTERNAL_TELEMETRY_ONLY_FILE_PAT.search(f)
+        or PURE_CSS_SRE_TEST_FILE_PAT.search(f)
+        or PLAIN_DOCS_ONLY_FILE_PAT.search(f)
+        for f in norm
+    )
+
+
 def is_founder_growth_commit(commit: dict[str, Any]) -> bool:
     """Identifies founder-initiated growth/acquisition/monetization commits outside the 07:00 CRO window.
 
@@ -226,7 +275,11 @@ def is_founder_growth_commit(commit: dict[str, Any]) -> bool:
     subj = str(commit.get("subject") or "")
     if subj.lower().startswith("revert("):
         return False
-    files = [str(f) for f in (commit.get("files") or [])]
+    norm_files = _norm_rel_files(commit.get("files"))
+    if "files" in commit and not norm_files:
+        return False
+    if _is_non_external_or_non_growth_only_files(norm_files):
+        return False
     committed_at = str(commit.get("committed_at") or "")
     # Parse UTC hour if ISO timestamp available; 15:00 UTC corresponds to 07:00 America/Los_Angeles (PST)
     outside_0700_cro_window = True
@@ -239,7 +292,7 @@ def is_founder_growth_commit(commit: dict[str, Any]) -> bool:
 
     has_growth_signal = bool(
         FOUNDER_GROWTH_SUBJECT_PAT.search(subj)
-        or any(FOUNDER_GROWTH_PATH_PAT.search(f) for f in files)
+        or any(FOUNDER_GROWTH_PATH_PAT.search(f) for f in norm_files)
     )
     return bool(outside_0700_cro_window and has_growth_signal)
 
@@ -247,13 +300,16 @@ def is_founder_growth_commit(commit: dict[str, Any]) -> bool:
 EXTERNAL_TRAFFIC_ACQ_SUBJECT_PAT = re.compile(
     r"(?:indexnow|noindex|crawl[-_ ]?(?:budget|diet|prune)|gsc|verify-badge|reciprocal[-_ ]?badge|"
     r"\bb_c\b|github[-_ ]?oss|\boss\b|action\.yml|dataset|sample-2026-w|hts[-_ ]?teardown|"
-    r"shorts|youtube[-_ ]?search|outreach|1-touch|traffic[-_ ]?famine|external[-_ ]?traffic|off-site)",
+    r"shorts|youtube[-_ ]?search|outreach|1-touch|traffic[-_ ]?famine|external[-_ ]?traffic|off-site|"
+    r"agent-card|agent\.json|skill\.md|\bn8n\b|leaderboard|atomizer|/vs/profound|feed\.xml|embed|widget)",
     re.I,
 )
 EXTERNAL_TRAFFIC_ACQ_FILE_PAT = re.compile(
     r"(?:indexnow|sitemap|robots\.txt|llms|verify-badge|outreach|ecoback_shorts/|"
     r"gen_hts_teardowns|gen_idea_packs|sample-2026-w|verified-ai-free-tiers|"
-    r"action\.yml|tools/gtm/|lib/gtm/|tools/seo/|lib/seo/|opc_ga4_truth)",
+    r"action\.yml|tools/gtm/|lib/gtm/|tools/seo/|lib/seo/|"
+    r"\.well-known/agent(?:-card)?\.json|skill\.md|templates/n8n/|leaderboard|opc_content_atomizer|"
+    r"opc-atomizer-packs/|vs/profound|feed\.xml|embed/|widget)",
     re.I,
 )
 
@@ -293,20 +349,26 @@ def has_external_traffic_acquisition_signal(
     subject: str = "",
     categories: set[str] | None = None,
 ) -> bool:
-    """Distinguishes genuine external traffic / DR96 off-site / IndexNow / crawl-diet / b_c ships from on-site UI churn."""
+    """Distinguishes genuine external traffic / DR96 off-site / IndexNow / crawl-diet / b_c ships from on-site UI or telemetry churn."""
     cats = categories or set()
-    if EXTERNAL_TRAFFIC_ACQ_SUBJECT_PAT.search(subject or ""):
+    norm_files = _norm_rel_files(files)
+    if files and not norm_files:
+        return False
+    if _is_non_external_or_non_growth_only_files(norm_files):
+        return False
+    cleaned_subj = re.sub(r"opc[_-]ga4[_-]truth(?:\.py|\.json|\.md)?", "", subject or "", flags=re.I)
+    if EXTERNAL_TRAFFIC_ACQ_SUBJECT_PAT.search(cleaned_subj):
         return True
-    if any(EXTERNAL_TRAFFIC_ACQ_FILE_PAT.search(f) for f in (files or [])):
+    if any(EXTERNAL_TRAFFIC_ACQ_FILE_PAT.search(f) for f in norm_files):
         return True
     if "distribution_data_update" in cats:
         # Exclude pure internal telemetry JSON snapshots; require non-snapshot distribution asset
         non_telemetry_dist = [
-            f for f in (files or [])
+            f for f in norm_files
             if classify_file(f) == "distribution_data_update"
-            and not f.startswith(("data/cmo-monitor/", "data/opc-", "data/fleet-"))
+            and not INTERNAL_TELEMETRY_ONLY_FILE_PAT.search(f)
         ]
-        if non_telemetry_dist or not files:
+        if non_telemetry_dist or not norm_files:
             return True
     return False
 
@@ -423,6 +485,7 @@ def collect_repo_git_window(repo_dir: str, hours: int, now: dt.datetime) -> dict
         [
             "git",
             "log",
+            "--no-merges",
             f"--since={since_iso}",
             "--name-only",
             "--pretty=format:__COMMIT__|%h|%cI|%an|%s",
@@ -511,37 +574,40 @@ def collect_repo_git_window(repo_dir: str, hours: int, now: dt.datetime) -> dict
         )
         diff_scan = analyze_verifier_diff(diff_proc.stdout)
 
-    return {
-        "present": True,
-        "window_hours": hours,
-        "human_or_agent_commit_count": len(human_commits),
-        "automated_snapshot_commit_count": bot_commits,
-        "commits": [
+    serialized_commits: list[dict[str, Any]] = []
+    for c in human_commits[:25]:
+        c_norm_files = _norm_rel_files(c["files"])
+        c_cats = {classify_file(f) for f in c_norm_files}
+        c_non_growth = (not c_norm_files) or _is_non_external_or_non_growth_only_files(c_norm_files)
+        c_has_ext = (
+            False
+            if c_non_growth
+            else has_external_traffic_acquisition_signal(c_norm_files, c["subject"], c_cats)
+        )
+        serialized_commits.append(
             {
                 "sha": c["sha"],
                 "committed_at": c["committed_at"],
                 "subject": c["subject"],
                 "commit_class": c["commit_class"],
                 "governance_disposition": c["governance_disposition"],
-                "categories": sorted({classify_file(f) for f in c["files"]}),
-                "file_count": len(c["files"]),
-                "entity_ids": infer_touched_engines_from_files(c["files"], c["subject"]),
-                "has_external_acquisition": has_external_traffic_acquisition_signal(
-                    c["files"],
-                    c["subject"],
-                    {classify_file(f) for f in c["files"]},
-                ),
-                "has_on_site_ui_only": (
-                    "ui_copy_change" in {classify_file(f) for f in c["files"]}
-                    and not has_external_traffic_acquisition_signal(
-                        c["files"],
-                        c["subject"],
-                        {classify_file(f) for f in c["files"]},
-                    )
-                ),
+                "categories": sorted(c_cats),
+                "file_count": len(c_norm_files),
+                "files": c_norm_files[:40],
+                "is_internal_telemetry_only": _is_internal_telemetry_only_files(c_norm_files),
+                "is_non_external_or_non_growth_only": c_non_growth,
+                "entity_ids": infer_touched_engines_from_files(c_norm_files, c["subject"]),
+                "has_external_acquisition": c_has_ext,
+                "has_on_site_ui_only": ("ui_copy_change" in c_cats and not c_has_ext),
             }
-            for c in human_commits[:25]
-        ],
+        )
+
+    return {
+        "present": True,
+        "window_hours": hours,
+        "human_or_agent_commit_count": len(human_commits),
+        "automated_snapshot_commit_count": bot_commits,
+        "commits": serialized_commits,
         "files_by_category": {k: sorted(v)[:40] for k, v in category_files.items()},
         "category_counts": {k: len(v) for k, v in category_files.items()},
         "founder_growth_commit_shas": founder_growth_commits,
@@ -657,19 +723,46 @@ def build_fleet_traffic_famine_regimes(
     return regimes
 
 
+_GRADE_ORDER_IC: tuple[str, ...] = (
+    "VETO",
+    "F",
+    "D",
+    "C-",
+    "C",
+    "C+",
+    "B-",
+    "B",
+    "B+",
+    "A-",
+    "A",
+    "A+",
+)
+
+
+def _min_grade_ic(*grades: str) -> str:
+    idx_map = {g: i for i, g in enumerate(_GRADE_ORDER_IC)}
+    best = len(_GRADE_ORDER_IC) - 1
+    for g in grades:
+        if g in idx_map and idx_map[g] < best:
+            best = idx_map[g]
+    return _GRADE_ORDER_IC[best]
+
+
 def evaluate_cro_sre_cap_24h(
     agi_24h: dict[str, Any],
     sr_24h: dict[str, Any],
     *extra_24h: dict[str, Any],
     entity_famine_regimes: dict[str, dict[str, Any]] | None = None,
+    cro_coo_scorecard: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Programmatically enforces the <=20% SRE Hygiene Cap AND Traffic-Famine Micro-UI Lockout in 24h.
+    """Programmatically enforces <=20% SRE Hygiene Cap, Traffic-Famine Lockout, 0-Commit Grade D Cap & 5 Anti-Goodhart Caps.
 
     1. Counts non-bot commits that delivered real revenue-bearing / distribution / cash-line work vs
        commits that touched ONLY internal SRE/CI/verifier scripts (`sre_cap_violated_24h`).
-    2. When `entity_famine_regimes` is supplied, audits commits via `opc_furnace_v3_gates.audit_commit_traffic_discipline`:
-       pure on-site UI / internal self-link commits on `SEVERE_TRAFFIC_FAMINE` engines (`B_eff_14d < B_min`)
-       do NOT count as revenue-bearing ships and cap grade at `C` unless paired with genuine external acquisition!
+    2. Closes the 0-commit Grade-A loophole (`total == 0 -> zero_ops_output_24h=True, ceiling="D"`).
+    3. When `entity_famine_regimes` is supplied, audits commits via `opc_furnace_v3_gates.audit_commit_traffic_discipline`.
+    4. When `cro_coo_scorecard` is supplied, merges all 5 Anti-Goodhart CRO/COO Hard Grade Caps (lowest ceiling wins).
+    5. Preserves strict 2-arg backward compatibility for `opc_eval_runner.py` (`EVAL-F2-001` & `EVAL-F2-002`).
     """
     import opc_furnace_v3_gates as furnace_v3  # noqa: WPS433
 
@@ -697,16 +790,39 @@ def evaluate_cro_sre_cap_24h(
         cats = set(c.get("categories") or [])
         cls = str(c.get("commit_class") or "")
         subj = str(c.get("subject") or "")
-        eids = [str(e) for e in (c.get("entity_ids") or infer_touched_engines_from_files([], subj)) if e]
+        c_files = _norm_rel_files(c.get("files"))
+        is_empty_files_commit = ("files" in c) and (not c_files)
+        if not cats and c_files:
+            cats = {classify_file(f) for f in c_files}
+        is_internal_telemetry_only = (
+            bool(c.get("is_internal_telemetry_only"))
+            or _is_internal_telemetry_only_files(c_files)
+        )
+        is_non_growth_only = (
+            bool(c.get("is_non_external_or_non_growth_only"))
+            or is_internal_telemetry_only
+            or is_empty_files_commit
+            or _is_non_external_or_non_growth_only_files(c_files)
+        )
+
+        eids = [str(e) for e in (c.get("entity_ids") or infer_touched_engines_from_files(c_files, subj)) if e]
         has_ext = (
-            bool(c["has_external_acquisition"])
-            if "has_external_acquisition" in c
-            else has_external_traffic_acquisition_signal([], subj, cats)
+            False
+            if is_non_growth_only
+            else (
+                bool(c["has_external_acquisition"])
+                if "has_external_acquisition" in c
+                else has_external_traffic_acquisition_signal(c_files, subj, cats)
+            )
         )
         ui_only = (
-            bool(c["has_on_site_ui_only"])
-            if "has_on_site_ui_only" in c
-            else ("ui_copy_change" in cats and not has_ext)
+            False
+            if is_empty_files_commit
+            else (
+                bool(c["has_on_site_ui_only"])
+                if "has_on_site_ui_only" in c
+                else ("ui_copy_change" in cats and not has_ext)
+            )
         )
         discipline_inputs.append(
             {
@@ -718,16 +834,19 @@ def evaluate_cro_sre_cap_24h(
         )
 
         is_famine_self_ui = bool(famine_locked and ui_only and eids and all(e in famine_locked for e in eids))
+        is_sre_only = bool(cats) and cats.issubset({"sre_quota_fix", "test_threshold_edit"})
         is_rev = (
-            not is_famine_self_ui
+            (not is_famine_self_ui)
+            and (not is_non_growth_only)
+            and (not (is_sre_only and cls != "FOUNDER_GROWTH_COMMIT"))
             and (
                 cls == "FOUNDER_GROWTH_COMMIT"
                 or "distribution_data_update" in cats
                 or "ui_copy_change" in cats
+                or has_ext
                 or bool(FOUNDER_GROWTH_SUBJECT_PAT.search(subj))
             )
         )
-        is_sre_only = bool(cats) and cats.issubset({"sre_quota_fix", "test_threshold_edit"})
         if is_famine_self_ui:
             famine_ui_only_shas.append(sha)
         elif is_rev:
@@ -737,33 +856,100 @@ def evaluate_cro_sre_cap_24h(
         else:
             other_shas.append(sha)
 
+    total = len(commits)
     traffic_discipline = (
         furnace_v3.audit_commit_traffic_discipline(discipline_inputs, entity_famine_regimes)
         if entity_famine_regimes
         else {
-            "total_commits_evaluated": len(commits),
+            "total_commits_evaluated": total,
             "external_acquisition_commit_ids": [],
             "famine_self_circulation_ui_commit_ids": [],
             "famine_discipline_violated": False,
-            "recommended_grade_ceiling": "A",
-            "reason": "famine_regimes_not_provided",
+            "recommended_grade_ceiling": "D" if total == 0 else "A",
+            "reason": "zero_commits_in_24h" if total == 0 else "famine_regimes_not_provided",
         }
     )
 
-    total = len(commits)
     sre_ratio_pct = round((len(sre_only_shas) / total) * 100.0, 1) if total > 0 else 0.0
     rev_verified = len(revenue_bearing_shas) > 0
+    zero_ops_output_24h = total == 0
     sre_violated = bool(total > 0 and len(sre_only_shas) > 0 and not rev_verified)
     famine_violated = bool(traffic_discipline.get("famine_discipline_violated"))
-    cap_violated = sre_violated or famine_violated
+    zero_micro_ui_cap_violated_24h = bool(total > 0 and not rev_verified and (not sre_violated) and (not famine_violated))
 
+    ceilings: list[str] = ["A"]
+    triggered_caps: list[str] = []
+
+    def _add_cap(cap_id: str) -> None:
+        if cap_id not in triggered_caps:
+            triggered_caps.append(cap_id)
+
+    if zero_ops_output_24h:
+        ceilings.append("D")
+        _add_cap("CAP_1A_ZERO_OPS_OUTPUT_24H")
+    if sre_violated or famine_violated or zero_micro_ui_cap_violated_24h:
+        ceilings.append("C")
+        if sre_violated:
+            _add_cap("CAP_1B_SRE_ONLY_24H")
+        if famine_violated:
+            _add_cap("CAP_1B_TRAFFIC_FAMINE_UI_24H")
+        if zero_micro_ui_cap_violated_24h:
+            _add_cap("CAP_1B_ZERO_MICRO_UI_ONLY_24H")
     disc_ceiling = str(traffic_discipline.get("recommended_grade_ceiling") or "A")
-    if cap_violated:
-        ceiling = "C"
-    elif disc_ceiling == "B":
-        ceiling = "B"
-    else:
-        ceiling = "A"
+    if disc_ceiling in _GRADE_ORDER_IC:
+        ceilings.append(disc_ceiling)
+
+    # Merge Anti-Goodhart 5 Hard Grade Caps from optional CRO/COO scorecard
+    sc = cro_coo_scorecard if isinstance(cro_coo_scorecard, dict) else {}
+    sc_caps = sc.get("hard_caps") if isinstance(sc.get("hard_caps"), dict) else {}
+
+    single_channel_concentration_violated_7d = bool(
+        sc_caps.get("single_channel_concentration_violated_7d", sc.get("single_channel_concentration_violated_7d", False))
+    )
+    video_tunnel_vision_violated_24h = bool(
+        sc_caps.get("video_tunnel_vision_violated_24h", sc.get("video_tunnel_vision_violated_24h", False))
+    )
+    stagnation_auto_pivot_triggered = bool(
+        sc_caps.get("stagnation_auto_pivot_triggered", sc.get("stagnation_auto_pivot_triggered", False))
+    )
+    stagnation_repeating = bool(
+        sc_caps.get("stagnation_repeating_without_pivot", stagnation_auto_pivot_triggered)
+    )
+    sc_redline_breach = bool(sc_caps.get("redline_breach") or sc.get("redline_breach"))
+    reputation_anti_slop_breaker_tripped = bool(
+        sc_caps.get("reputation_anti_slop_breaker_tripped", sc.get("reputation_anti_slop_breaker_tripped", False))
+        or sc_redline_breach
+    )
+    weekly_ship_loudly_missed_7d = bool(
+        sc_caps.get("weekly_ship_loudly_missed_7d", sc.get("weekly_ship_loudly_missed_7d", False))
+    )
+    if sc_caps.get("zero_micro_ui_cap_violated_24h"):
+        zero_micro_ui_cap_violated_24h = True
+        ceilings.append("C")
+        _add_cap("CAP_1B_ZERO_MICRO_UI_ONLY_24H")
+    if sc_caps.get("zero_ops_output_24h"):
+        zero_ops_output_24h = True
+        ceilings.append("D")
+        _add_cap("CAP_1A_ZERO_OPS_OUTPUT_24H")
+
+    if single_channel_concentration_violated_7d:
+        ceilings.append("B-")
+        _add_cap("CAP_2A_SINGLE_CHANNEL_CONCENTRATION_7D")
+    if video_tunnel_vision_violated_24h:
+        ceilings.append("C")
+        _add_cap("CAP_2B_VIDEO_TUNNEL_VISION_24H")
+    if stagnation_auto_pivot_triggered and stagnation_repeating:
+        ceilings.append("C+")
+        _add_cap("CAP_3_STAGNATION_14D_AUTO_PIVOT")
+    if reputation_anti_slop_breaker_tripped:
+        sc_ceil = str(sc.get("recommended_grade_ceiling") or "C")
+        ceilings.append("VETO" if (sc_ceil == "VETO" or sc_redline_breach) else "C")
+        _add_cap("CAP_4_REPUTATION_ANTI_SLOP_BREAKER")
+    if weekly_ship_loudly_missed_7d:
+        ceilings.append("B-")
+        _add_cap("CAP_5_WEEKLY_SHIP_LOUDLY_MISSED_7D")
+
+    ceiling = _min_grade_ic(*ceilings)
 
     return {
         "total_non_bot_commits_24h": total,
@@ -773,13 +959,63 @@ def evaluate_cro_sre_cap_24h(
         "other_commit_shas_24h": other_shas,
         "sre_only_commit_share_pct_24h": sre_ratio_pct,
         "daily_revenue_bearing_ship_verified_24h": rev_verified,
+        "zero_ops_output_24h": zero_ops_output_24h,
+        "zero_micro_ui_cap_violated_24h": zero_micro_ui_cap_violated_24h,
         "sre_cap_violated_24h": sre_violated,
         "traffic_famine_cap_violated_24h": famine_violated,
+        "single_channel_concentration_violated_7d": single_channel_concentration_violated_7d,
+        "video_tunnel_vision_violated_24h": video_tunnel_vision_violated_24h,
+        "stagnation_auto_pivot_triggered": stagnation_auto_pivot_triggered,
+        "reputation_anti_slop_breaker_tripped": reputation_anti_slop_breaker_tripped,
+        "weekly_ship_loudly_missed_7d": weekly_ship_loudly_missed_7d,
+        "anti_goodhart_caps_triggered": triggered_caps,
         "traffic_discipline_24h": traffic_discipline,
         "recommended_grade_ceiling": ceiling,
         "rule": (
-            "Internal CI/WAF/D1 hygiene must consume <=20% budget, and pure on-site UI/self-link edits on "
-            "SEVERE_TRAFFIC_FAMINE engines (B_eff_14d < B_min) NEVER count as valid growth ships — ship external acquisition!"
+            "Zero 24h non-bot ships cap at Grade D; pure internal SRE/UI/telemetry churn caps at C; "
+            "single-channel >70%/<3 engines or missed Weekly Ship-Loudly cap at B- (video-only caps at C); "
+            "14d stagnation without pivot caps at C+; reputation/anti-slop breaker auto-pauses outbound and caps at C/VETO."
+        ),
+    }
+
+
+def build_cro_blind_spot_guard(
+    *,
+    p0_open: int,
+    ratchet_broken: bool,
+    cro_sre_cap_24h: dict[str, Any],
+    ga4_daily_v2_ok: bool,
+) -> dict[str, Any]:
+    sre_violated = bool(cro_sre_cap_24h.get("sre_cap_violated_24h"))
+    famine_violated = bool(cro_sre_cap_24h.get("traffic_famine_cap_violated_24h"))
+    caps_triggered = list(cro_sre_cap_24h.get("anti_goodhart_caps_triggered") or [])
+    any_anti_goodhart_cap = bool(caps_triggered)
+    rec_ceiling = str(cro_sre_cap_24h.get("recommended_grade_ceiling") or "A")
+    grade_ceiling_capped = rec_ceiling not in ("A", "A+")
+    return {
+        "p0_critical_open": p0_open > 0,
+        "rsi_ratchet_broken": ratchet_broken,
+        "sre_cap_violated_24h": sre_violated,
+        "traffic_famine_cap_violated_24h": famine_violated,
+        "anti_goodhart_cap_triggered": any_anti_goodhart_cap,
+        "anti_goodhart_caps_triggered": caps_triggered,
+        "grade_ceiling_capped": grade_ceiling_capped,
+        "recommended_grade_ceiling": rec_ceiling,
+        "ga4_daily_v2_stale_or_missing": not ga4_daily_v2_ok,
+        "forbid_rubber_stamp_grade_a": (
+            (p0_open > 0)
+            or ratchet_broken
+            or sre_violated
+            or famine_violated
+            or any_anti_goodhart_cap
+            or grade_ceiling_capped
+            or (not ga4_daily_v2_ok)
+        ),
+        "rule": (
+            "If P0 CRO leaks, RSI monotonic ratchet failures, <=20% SRE cap violations, "
+            "Traffic-Famine self-circulation UI violations, ANY of the 5 Anti-Goodhart CRO/COO "
+            "Hard Grade Caps, or stale/coarse (<v2) GA4 truth are open, IC must issue mandatory "
+            "remediation in mandatory_next_focus and forbid rubber-stamp A grades."
         ),
     }
 
@@ -1422,6 +1658,195 @@ def selftest() -> int:
     )
     assert famine_good["traffic_famine_cap_violated_24h"] is False and famine_good["recommended_grade_ceiling"] == "A", famine_good
 
+    # Anti-Goodhart 2026-12-22 loophole closure tests:
+    # 1. Zero non-bot commits in 24h MUST cap at Grade D (never Grade A!)
+    zero_cap = evaluate_cro_sre_cap_24h({"commits": []}, {"commits": []}, entity_famine_regimes=mock_famine)
+    assert zero_cap["zero_ops_output_24h"] is True and zero_cap["recommended_grade_ceiling"] == "D", zero_cap
+    zero_cap_2arg = evaluate_cro_sre_cap_24h({"commits": []}, {"commits": []})
+    assert zero_cap_2arg["zero_ops_output_24h"] is True and zero_cap_2arg["recommended_grade_ceiling"] == "D", zero_cap_2arg
+
+    # 2. Pure docs/other non-revenue churn caps at Grade C
+    other_only_cap = evaluate_cro_sre_cap_24h(
+        {"commits": [{"sha": "doc1", "subject": "docs: tweak readme wording", "commit_class": "STANDARD_CRO_OR_MAINTENANCE", "categories": ["other_code_or_docs"]}]},
+        {"commits": []},
+    )
+    assert other_only_cap["zero_micro_ui_cap_violated_24h"] is True and other_only_cap["recommended_grade_ceiling"] == "C", other_only_cap
+
+    # 3. opc_ga4_truth.py MUST NOT count as external traffic acquisition
+    assert has_external_traffic_acquisition_signal(["tools/fleet/opc_ga4_truth.py"], "chore: update opc_ga4_truth") is False
+    assert has_external_traffic_acquisition_signal(["sites/buysomething/site/.well-known/agent-card.json"], "feat: add A2A card") is True
+
+    # 4. Merging all 5 Anti-Goodhart caps from CRO/COO scorecard tightens ceiling deterministically
+    base_good_commits = {"commits": [
+        {"sha": "ext0002", "subject": "feat(e4): publish GitHub OSS HTS tariff dataset & IndexNow ping", "commit_class": "FOUNDER_GROWTH_COMMIT", "categories": ["distribution_data_update"]},
+    ]}
+    cap_single_ch = evaluate_cro_sre_cap_24h(
+        base_good_commits, {"commits": []},
+        cro_coo_scorecard={"hard_caps": {"single_channel_concentration_violated_7d": True}},
+    )
+    assert cap_single_ch["recommended_grade_ceiling"] == "B-", cap_single_ch
+    cap_video = evaluate_cro_sre_cap_24h(
+        base_good_commits, {"commits": []},
+        cro_coo_scorecard={"hard_caps": {"video_tunnel_vision_violated_24h": True}},
+    )
+    assert cap_video["recommended_grade_ceiling"] == "C", cap_video
+    cap_stag = evaluate_cro_sre_cap_24h(
+        base_good_commits, {"commits": []},
+        cro_coo_scorecard={"hard_caps": {"stagnation_auto_pivot_triggered": True, "stagnation_repeating_without_pivot": True}},
+    )
+    assert cap_stag["recommended_grade_ceiling"] == "C+", cap_stag
+    cap_weekly = evaluate_cro_sre_cap_24h(
+        base_good_commits, {"commits": []},
+        cro_coo_scorecard={"hard_caps": {"weekly_ship_loudly_missed_7d": True}},
+    )
+    assert cap_weekly["recommended_grade_ceiling"] == "B-", cap_weekly
+    cap_veto = evaluate_cro_sre_cap_24h(
+        base_good_commits, {"commits": []},
+        cro_coo_scorecard={"recommended_grade_ceiling": "VETO", "hard_caps": {"reputation_anti_slop_breaker_tripped": True}},
+    )
+    assert cap_veto["recommended_grade_ceiling"] == "VETO", cap_veto
+
+    # 4b. Auditor Violation 2 + C2 Blockers 1/2B/3 regression assertions
+    assert has_external_traffic_acquisition_signal(["data/opc-atomizer-packs/launch-1/01-web-indexnow.json"], "feat: atomizer launch") is True
+    assert has_external_traffic_acquisition_signal(["data/opc-ga4-truth.json"], "feat: indexnow") is False
+    assert has_external_traffic_acquisition_signal(["sites/baipiaoji/functions/api/verify-badge.js"], "feat: badge") is True
+    assert is_founder_growth_commit({"subject": "feat: indexnow traffic-famine dataset", "files": ["tools/fleet/opc_ga4_truth.py"]}) is False
+    assert is_founder_growth_commit({"subject": "feat(seo): indexnow dataset creem", "files": ["README.md"]}) is False
+    assert has_external_traffic_acquisition_signal(["README.md"], "feat(seo): indexnow dataset creem") is False
+    assert has_external_traffic_acquisition_signal(["sites/buysomething/site/style.css"], "style: indexnow creem checkout") is False
+
+    ga4_spoof = evaluate_cro_sre_cap_24h(
+        {
+            "commits": [
+                {
+                    "sha": "g99",
+                    "subject": "feat: indexnow traffic-famine dataset",
+                    "files": ["tools/fleet/opc_ga4_truth.py"],
+                    "categories": ["other_code_or_docs"],
+                    "commit_class": "FOUNDER_GROWTH_COMMIT",
+                }
+            ]
+        },
+        {"commits": []},
+    )
+    assert ga4_spoof["daily_revenue_bearing_ship_verified_24h"] is False, ga4_spoof
+    assert ga4_spoof["zero_micro_ui_cap_violated_24h"] is True, ga4_spoof
+    assert ga4_spoof["recommended_grade_ceiling"] == "C", ga4_spoof
+    assert "CAP_1B_ZERO_MICRO_UI_ONLY_24H" in ga4_spoof["anti_goodhart_caps_triggered"], ga4_spoof
+
+    readme_spoof = evaluate_cro_sre_cap_24h(
+        {
+            "commits": [
+                {
+                    "sha": "r99",
+                    "subject": "feat(seo): indexnow dataset creem",
+                    "files": ["README.md"],
+                    "categories": ["other_code_or_docs"],
+                    "commit_class": "STANDARD_CRO_OR_MAINTENANCE",
+                }
+            ]
+        },
+        {"commits": []},
+    )
+    assert readme_spoof["daily_revenue_bearing_ship_verified_24h"] is False, readme_spoof
+    assert readme_spoof["recommended_grade_ceiling"] == "C", readme_spoof
+
+    assert "CAP_1B_SRE_ONLY_24H" in sre_bad["anti_goodhart_caps_triggered"], sre_bad
+    assert "CAP_1B_TRAFFIC_FAMINE_UI_24H" in famine_bad["anti_goodhart_caps_triggered"], famine_bad
+    assert build_cro_blind_spot_guard(p0_open=0, ratchet_broken=False, cro_sre_cap_24h=sre_bad, ga4_daily_v2_ok=True)["forbid_rubber_stamp_grade_a"] is True
+    assert build_cro_blind_spot_guard(p0_open=0, ratchet_broken=False, cro_sre_cap_24h=sre_good, ga4_daily_v2_ok=True)["forbid_rubber_stamp_grade_a"] is False
+    cap_redline_hc = evaluate_cro_sre_cap_24h(
+        base_good_commits, {"commits": []},
+        cro_coo_scorecard={"hard_caps": {"reputation_anti_slop_breaker_tripped": True, "redline_breach": True}},
+    )
+    assert cap_redline_hc["recommended_grade_ceiling"] == "VETO", cap_redline_hc
+    cap_redline_top = evaluate_cro_sre_cap_24h(
+        base_good_commits, {"commits": []},
+        cro_coo_scorecard={"redline_breach": True},
+    )
+    assert cap_redline_top["recommended_grade_ceiling"] == "VETO", cap_redline_top
+
+    # 4c. BUG-I3-01 parity regression tests (isolated temp git repos: --allow-empty, --no-ff merge, E4 famine UI + empty)
+    assert is_founder_growth_commit({"subject": "feat: indexnow dataset creem", "files": []}) is False
+    assert is_founder_growth_commit({"subject": "feat: indexnow dataset creem", "files": ["", " ", ".", "./", "/"]}) is False
+    now_t = dt.datetime.now(dt.timezone.utc)
+
+    def _init_tmp_git(repo_path: str) -> None:
+        subprocess.run(["git", "init", "-q", "-b", "main"], cwd=repo_path, check=True)
+        subprocess.run(["git", "config", "user.email", "dev@example.com"], cwd=repo_path, check=True)
+        subprocess.run(["git", "config", "user.name", "Dev"], cwd=repo_path, check=True)
+
+    with tempfile.TemporaryDirectory() as td_empty:
+        _init_tmp_git(td_empty)
+        subprocess.run(
+            ["git", "commit", "-q", "--allow-empty", "-m", "feat: indexnow dataset creem"],
+            cwd=td_empty,
+            check=True,
+        )
+        w_empty = collect_repo_git_window(td_empty, 24, now_t)
+        assert len(w_empty["commits"]) == 1, w_empty
+        assert w_empty["commits"][0]["commit_class"] == "STANDARD_CRO_OR_MAINTENANCE", w_empty["commits"][0]
+        assert w_empty["commits"][0]["has_external_acquisition"] is False, w_empty["commits"][0]
+        assert w_empty["commits"][0]["is_non_external_or_non_growth_only"] is True, w_empty["commits"][0]
+        res_empty = evaluate_cro_sre_cap_24h(w_empty, {"commits": []})
+        assert res_empty["daily_revenue_bearing_ship_verified_24h"] is False, res_empty
+        assert res_empty["recommended_grade_ceiling"] == "C", res_empty
+
+    with tempfile.TemporaryDirectory() as td_merge:
+        _init_tmp_git(td_merge)
+        css_p = os.path.join(td_merge, "sites", "buysomething", "site", "style.css")
+        os.makedirs(os.path.dirname(css_p), exist_ok=True)
+        with open(css_p, "w", encoding="utf-8") as fh:
+            fh.write("body { color: #111; }\n")
+        subprocess.run(["git", "add", "."], cwd=td_merge, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "style: base css"], cwd=td_merge, check=True)
+        subprocess.run(["git", "checkout", "-q", "-b", "feat/indexnow-creem"], cwd=td_merge, check=True)
+        with open(css_p, "w", encoding="utf-8") as fh:
+            fh.write("body { color: #222; }\n")
+        subprocess.run(["git", "add", "."], cwd=td_merge, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "style: polish spacing"], cwd=td_merge, check=True)
+        subprocess.run(["git", "checkout", "-q", "main"], cwd=td_merge, check=True)
+        subprocess.run(
+            ["git", "merge", "-q", "--no-ff", "feat/indexnow-creem", "-m", "Merge feat/indexnow-creem dataset"],
+            cwd=td_merge,
+            check=True,
+        )
+        w_merge = collect_repo_git_window(td_merge, 24, now_t)
+        assert w_merge["human_or_agent_commit_count"] == 2, w_merge
+        assert all(c["has_external_acquisition"] is False for c in w_merge["commits"]), w_merge["commits"]
+        res_merge = evaluate_cro_sre_cap_24h(w_merge, {"commits": []})
+        assert res_merge["daily_revenue_bearing_ship_verified_24h"] is False, res_merge
+        assert res_merge["recommended_grade_ceiling"] == "C", res_merge
+
+    with tempfile.TemporaryDirectory() as td_famine:
+        _init_tmp_git(td_famine)
+        html_p = os.path.join(td_famine, "sites", "buysomething", "site", "index.html")
+        os.makedirs(os.path.dirname(html_p), exist_ok=True)
+        with open(html_p, "w", encoding="utf-8") as fh:
+            fh.write("<h1>x</h1>\n")
+        subprocess.run(["git", "add", "."], cwd=td_famine, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "style: tweak padding"], cwd=td_famine, check=True)
+        subprocess.run(
+            ["git", "commit", "-q", "--allow-empty", "-m", "feat: indexnow dataset creem"],
+            cwd=td_famine,
+            check=True,
+        )
+        w_famine = collect_repo_git_window(td_famine, 24, now_t)
+        res_famine = evaluate_cro_sre_cap_24h(w_famine, {"commits": []}, entity_famine_regimes=mock_famine)
+        assert res_famine["traffic_famine_cap_violated_24h"] is True, res_famine
+        assert "CAP_1B_TRAFFIC_FAMINE_UI_24H" in res_famine["anti_goodhart_caps_triggered"], res_famine
+        assert res_famine["daily_revenue_bearing_ship_verified_24h"] is False, res_famine
+        assert res_famine["recommended_grade_ceiling"] == "C", res_famine
+
+    # 5. Chain F01/F02/F03 selftests (pure stdlib, isolated temp dirs)
+    import opc_content_atomizer
+    import opc_cro_coo_scorecard
+    import opc_experiment_ledger
+
+    assert opc_cro_coo_scorecard.selftest() == 0
+    assert opc_experiment_ledger.selftest() == 0
+    assert opc_content_atomizer.selftest() == 0
+
     print("ok: opc_ic_audit_pack selftest passed")
     return 0
 
@@ -1506,6 +1931,7 @@ def main(argv: list[str]) -> int:
     moss_watchdog = _read_json(os.path.join(ROOT, "data", "opc-moss-watchdog.json"))
     cro_ops_audit = _read_json(os.path.join(ROOT, "data", "opc-cro-ops-audit.json"))
     ga4_truth = _read_json(os.path.join(ROOT, "data", "opc-ga4-truth.json"))
+    cro_coo_scorecard = _read_json(os.path.join(ROOT, "data", "opc-cro-coo-scorecard.json"))
 
     famine_regimes = build_fleet_traffic_famine_regimes(ga4_truth) if ga4_truth else None
 
@@ -1520,6 +1946,7 @@ def main(argv: list[str]) -> int:
         sr_24h,
         sr_cloud_24h,
         entity_famine_regimes=famine_regimes,
+        cro_coo_scorecard=cro_coo_scorecard or None,
     )
 
     # FOUNDER_GROWTH_COMMIT changes are adopted under ADOPT_AND_SURGICALLY_REFINE and excluded from idle UI churn
@@ -1567,7 +1994,6 @@ def main(argv: list[str]) -> int:
 
     rsi_forensics = build_rsi_company_forensics(ROOT)
     ratchet_broken = not bool(rsi_forensics.get("ratchet_ok", True))
-    famine_violated = bool(cro_sre_cap_24h.get("traffic_famine_cap_violated_24h"))
 
     ga4_schema_ver = int(ga4_truth.get("schema_version") or 1) if ga4_truth else 0
     ga4_age_h = 999.0
@@ -1590,16 +2016,34 @@ def main(argv: list[str]) -> int:
             "open_p0_and_p1_actions": [
                 a for a in (cro_ops_audit.get("auto_cro_actions") or []) if a.get("severity") in ("P0", "P1")
             ],
-            "cro_blind_spot_guard": {
-                "p0_critical_open": p0_open > 0,
-                "rsi_ratchet_broken": ratchet_broken,
-                "traffic_famine_cap_violated_24h": famine_violated,
-                "ga4_daily_v2_stale_or_missing": not ga4_daily_v2_ok,
-                "forbid_rubber_stamp_grade_a": (p0_open > 0) or ratchet_broken or famine_violated or (not ga4_daily_v2_ok),
-                "rule": "If P0 CRO leaks, RSI monotonic ratchet failures, Traffic-Famine self-circulation UI violations, or stale/coarse (<v2) GA4 truth are open, IC must issue mandatory remediation in mandatory_next_focus and forbid rubber-stamp A grades.",
-            },
+            "cro_blind_spot_guard": build_cro_blind_spot_guard(
+                p0_open=p0_open,
+                ratchet_broken=ratchet_broken,
+                cro_sre_cap_24h=cro_sre_cap_24h,
+                ga4_daily_v2_ok=ga4_daily_v2_ok,
+            ),
         }
         if cro_ops_audit
+        else None
+    )
+
+    cro_coo_kpi_assessment = (
+        {
+            "generated_at": cro_coo_scorecard.get("generated_at"),
+            "final_kpi_score": cro_coo_scorecard.get("final_kpi_score"),
+            "raw_grade": cro_coo_scorecard.get("raw_grade"),
+            "recommended_grade_ceiling": cro_coo_scorecard.get("recommended_grade_ceiling"),
+            "final_grade": cro_coo_scorecard.get("final_grade"),
+            "mandatory_consequence_action": cro_coo_scorecard.get("mandatory_consequence_action"),
+            "outbound_auto_paused": cro_coo_scorecard.get("outbound_auto_paused"),
+            "kpi_miss_streak_days": cro_coo_scorecard.get("kpi_miss_streak_days"),
+            "active_engines_7d": cro_coo_scorecard.get("active_engines_7d"),
+            "dormant_engines_7d": cro_coo_scorecard.get("dormant_engines_7d") or [],
+            "max_single_engine_share_7d_pct": cro_coo_scorecard.get("max_single_engine_share_7d_pct"),
+            "hard_caps": cro_coo_scorecard.get("hard_caps") or {},
+            "active_caps": cro_coo_scorecard.get("active_caps") or [],
+        }
+        if cro_coo_scorecard
         else None
     )
 
@@ -1607,6 +2051,7 @@ def main(argv: list[str]) -> int:
         "schema_version": 6,
         "governance_paradigm": GOVERNANCE_PARADIGM,
         "generated_at": now_iso,
+        "cro_coo_kpi_assessment": cro_coo_kpi_assessment,
         "moss_ceo_charter": (
             {
                 "charter_id": moss_charter.get("charter_id"),

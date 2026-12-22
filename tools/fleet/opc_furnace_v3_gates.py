@@ -989,7 +989,10 @@ def audit_commit_traffic_discipline(
             famine_ui_ids.append(cid)
 
     violated = len(famine_ui_ids) > 0 and len(ext_ids) == 0
-    if violated:
+    if len(commits) == 0:
+        ceiling = "D"
+        rsn = "Zero non-bot commits in evaluation window: idle period capped at Grade D."
+    elif violated:
         ceiling = "C"
         rsn = (
             f"Traffic-Famine violation: {len(famine_ui_ids)} commit(s) ({famine_ui_ids[:3]}) touched only "
@@ -1180,6 +1183,8 @@ def selftest(*, force_offline: bool = False) -> int:
         {"E4": fam},
     )
     assert disc_bad["famine_discipline_violated"] is True and disc_bad["recommended_grade_ceiling"] == "C"
+    disc_zero = audit_commit_traffic_discipline([], {"E4": fam})
+    assert disc_zero["famine_discipline_violated"] is False and disc_zero["recommended_grade_ceiling"] == "D", disc_zero
 
     alloc = allocate_velocity_thompson(
         {

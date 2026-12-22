@@ -26,12 +26,15 @@ import argparse
 import base64
 import copy
 import datetime as dt
+import ipaddress
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 from typing import Any, Mapping, Sequence
+import urllib.parse
 
 THIS_DIR = Path(__file__).resolve().parent
 ROOT = THIS_DIR.parents[1]
@@ -489,6 +492,230 @@ def scan_open_bets_sequential_ppos(
     }
 
 
+_DOMAIN_LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
+_LOCAL_RESERVED_SUFFIXES = (".localhost", ".local", ".localdomain", ".internal", ".home.arpa")
+_VERIFIED_IDE_FAMILIES = ("cursor", "claude", "chatgpt", "vscode", "copilot", "windsurf", "cline", "codex", "gemini")
+
+
+def _normalize_referring_host(raw_host: Any) -> str | None:
+    """Normalizes a referrer host and returns None for any IPv4/IPv6 literal, localhost, or invalid host."""
+    s = str(raw_host or "").strip().lower()
+    if not s:
+        return None
+    if "://" in s:
+        try:
+            s = (urllib.parse.urlsplit(s).hostname or "").strip().lower()
+        except ValueError:
+            return None
+        if not s:
+            return None
+    else:
+        s = re.split(r"[/?#]", s, maxsplit=1)[0].strip()
+        if not s or "@" in s:
+            return None
+        if s.startswith("["):
+            end = s.find("]")
+            if end == -1:
+                return None
+            rest = s[end + 1 :]
+            if rest:
+                if not (rest.startswith(":") and rest[1:].isdigit() and 1 <= int(rest[1:]) <= 65535):
+                    return None
+            s = s[1:end]
+        else:
+            # Reject bare IPv4/IPv6 literals (including unbracketed IPv6 with optional %zone)
+            try:
+                ipaddress.ip_address(s.split("%", 1)[0])
+                return None
+            except ValueError:
+                pass
+            if ":" in s:
+                if s.count(":") != 1:
+                    return None
+                host_part, port_part = s.rsplit(":", 1)
+                if not (port_part.isdigit() and 1 <= int(port_part) <= 65535):
+                    return None
+                s = host_part
+
+    s_no_zone = s.split("%", 1)[0].rstrip(".")
+    if not s_no_zone:
+        return None
+    try:
+        ipaddress.ip_address(s_no_zone)
+        return None
+    except ValueError:
+        pass
+    if s_no_zone == "localhost" or any(s_no_zone.endswith(suf) for suf in _LOCAL_RESERVED_SUFFIXES):
+        return None
+    if "." not in s_no_zone:
+        return None
+    labels = s_no_zone.split(".")
+    if any(not _DOMAIN_LABEL_RE.match(lbl) for lbl in labels):
+        return None
+    if labels[-1].isdigit():  # Rejects numeric pseudo-IPs like 127.1, 0177.0.0.1, 999.999.999.999
+        return None
+    return s_no_zone
+
+
+def _count_real_referring_domains(by_other: Any) -> int:
+    """Counts genuine non-IP (IPv4/IPv6), non-localhost external referring domains."""
+    if not isinstance(by_other, dict):
+        return 0
+    seen: set[str] = set()
+    for host, cnt in by_other.items():
+        if isinstance(cnt, bool):
+            continue
+        try:
+            n = int(cnt or 0)
+        except (TypeError, ValueError, OverflowError):
+            n = 0
+        if n <= 0:
+            continue
+        norm = _normalize_referring_host(host)
+        if norm:
+            seen.add(norm)
+    return len(seen)
+
+
+def extract_creem_net_usd_by_engine(cmo: dict[str, Any]) -> dict[str, float]:
+    """Extracts verified Creem net USD by engine (fixing siteready_core partition key)."""
+    creem_by_part = (((cmo.get("creem") or {}).get("summary") or {}).get("byPartition")) or {}
+    sr_core_part = creem_by_part.get("siteready_core") or creem_by_part.get("siteready") or {}
+    sr_dpp_part = creem_by_part.get("siteready_eu_battery_dpp") or {}
+    sr_net_usd = float(sr_dpp_part.get("netUsd") or 0.0) + float(sr_core_part.get("netUsd") or 0.0)
+    bs_net_usd = float((creem_by_part.get("buysomething") or {}).get("netUsd") or 0.0)
+    bpj_net_usd = float((creem_by_part.get("baipiaoji") or {}).get("netUsd") or 0.0)
+    return {
+        "E2_siteready_b2b": round(sr_net_usd, 2),
+        "E4_buysomething_sourceradar": round(bs_net_usd, 2),
+        "E5_baipiaoji": round(bpj_net_usd, 2),
+    }
+
+
+def extract_l1_paid_orders_by_engine(
+    cmo: dict[str, Any],
+    okr: dict[str, Any],
+    money: dict[str, Any],
+    today_utc: dt.date,
+) -> dict[str, float]:
+    """Extracts real settled L1 paid orders across all 5 active engines (zero fabrication, zero $0 promo counts)."""
+    creem_by_part = (((cmo.get("creem") or {}).get("summary") or {}).get("byPartition")) or {}
+    d1_agg = (cmo.get("d1") or {}) if isinstance(cmo, dict) else {}
+    goals = (okr.get("goals") or {}) if isinstance(okr, dict) else {}
+
+    # E1: GetEcoBack DE (direct orders + fresh <=28d latest_7d_window ordered_items; never 5-month cumulative shipped_items)
+    g3_cur = ((goals.get("G3_de_winter_cashflow") or {}).get("current")) or {}
+    eco_direct = int(g3_cur.get("direct_orders_cumulative") or 0)
+    de_latest_7d = (((money.get("owner_reported") or {}).get("amazon_de_partnernet") or {}).get("latest_7d_window")) or {}
+    latest_7d_ord = 0
+    win_end_raw = str(de_latest_7d.get("window_end") or "").strip()
+    if win_end_raw:
+        try:
+            win_end = dt.date.fromisoformat(win_end_raw[:10])
+            if (today_utc - win_end).days <= 28:
+                latest_7d_ord = int(de_latest_7d.get("ordered_items") or 0)
+        except Exception:
+            latest_7d_ord = 0
+    e1_orders = float(max(eco_direct, latest_7d_ord))
+
+    # E2: SiteReady Core + EU Battery DPP Creem paid orders
+    sr_core_part = creem_by_part.get("siteready_core") or creem_by_part.get("siteready") or {}
+    sr_dpp_part = creem_by_part.get("siteready_eu_battery_dpp") or {}
+    e2_orders = float(int(sr_core_part.get("paidOrders") or 0) + int(sr_dpp_part.get("paidOrders") or 0))
+
+    # E3: TheDollScout US Amazon Associates ordered_items_180d
+    g2_cur = ((goals.get("G2_us_associates_keepalive") or {}).get("current")) or {}
+    e3_orders = float(int(g2_cur.get("ordered_items_180d") or 0))
+
+    # E4: BuySomething Creem paid orders vs D1 tradetwin/pack paid orders (max to prevent double-counting)
+    bs_creem_paid = int((creem_by_part.get("buysomething") or {}).get("paidOrders") or 0)
+    money_by_site = {s.get("site"): (s.get("money") or {}) for s in (money.get("sites") or []) if isinstance(s, dict)}
+    bs_money = money_by_site.get("buysomething") or {}
+    bs_d1_paid = int(((bs_money.get("tradetwin_orders_by_state") or {}).get("paid")) or 0) + int(
+        ((bs_money.get("pack_orders_by_state") or {}).get("paid")) or 0
+    )
+    e4_orders = float(max(bs_creem_paid, bs_d1_paid))
+
+    # E5: BaiPiaoJi Creem paid orders + verified Web3 paid orders
+    bpj_creem_paid = int((creem_by_part.get("baipiaoji") or {}).get("paidOrders") or 0)
+    bpj_web3_paid = int(((d1_agg.get("checkoutIntentAndOrders") or {}).get("bpjWeb3PaidOrders")) or 0)
+    e5_orders = float(bpj_creem_paid + bpj_web3_paid)
+
+    return {
+        "E1_getecoback_de_au": e1_orders,
+        "E2_siteready_b2b": e2_orders,
+        "E3_thedollscout_us": e3_orders,
+        "E4_buysomething_sourceradar": e4_orders,
+        "E5_baipiaoji": e5_orders,
+    }
+
+
+def extract_user_stock_signals_by_engine(
+    cmo: dict[str, Any],
+    ga4_engines: dict[str, Any],
+    traffic_src: dict[str, Any],
+    mcp_usage: dict[str, Any],
+    backlinks: dict[str, Any],
+) -> dict[str, tuple[float, float]]:
+    """Extracts non-fabricated permanent external distribution stock (curr_k, delta_28d) across all 5 engines.
+
+    Strictly enforces CASE-BOT-002 (only verified IDE MCP callers count; unknown/python_runtime/node_runtime stripped)
+    and strips IPv4 / localhost referrers from `by_other`.
+    """
+    d1_agg = (cmo.get("d1") or {}) if isinstance(cmo, dict) else {}
+    ts_by_site = {str(s.get("site")): s for s in (traffic_src.get("sites") or []) if isinstance(s, dict)}
+    mcp_by_site = {str(s.get("site")): s for s in (mcp_usage.get("sites") or []) if isinstance(s, dict)}
+    bl_by_site = {str(e.get("site")): e for e in (backlinks.get("earned") or []) if isinstance(e, dict)}
+
+    def _ev(eid: str, *names: str) -> float:
+        ev = ((ga4_engines.get(eid) or {}).get("commercial_events_28d")) or {}
+        return float(sum(int(ev.get(n) or 0) for n in names))
+
+    # E1: GetEcoBack — real referring domains + pre-registered MCP demand callers + embed/share GA4 events
+    e1_ref = float(_count_real_referring_domains((ts_by_site.get("getecoback") or {}).get("by_other")))
+    e1_mcp = float(int((mcp_by_site.get("getecoback") or {}).get("demand_callers") or 0))
+    e1_ev_stock = _ev("E1_getecoback_de_au", "embed_copy", "calc_share", "citation_copy")
+    e1_delta = e1_ref + e1_mcp + e1_ev_stock
+
+    # E2: SiteReady — strictly verified IDE client MCP signals (CASE-BOT-002!) + badge/report share events + earned backlinks
+    sr_sig = (((d1_agg.get("siteReadyMcp7d") or {}).get("byClientSignal")) or {})
+    e2_ide = float(
+        sum(
+            int(cnt or 0)
+            for sig, cnt in sr_sig.items()
+            if isinstance(sr_sig, dict) and any(fam in str(sig).lower() for fam in _VERIFIED_IDE_FAMILIES)
+        )
+    )
+    e2_ev_stock = _ev("E2_siteready_b2b", "badge_embed_copy", "report_share", "sr_badge_copied")
+    e2_bl = float(_count_real_referring_domains((bl_by_site.get("siteready") or {}).get("referrers")))
+    e2_delta = e2_ide + e2_ev_stock + e2_bl
+
+    # E3: TheDollScout — real referring domains + checklist saves / wish card shares
+    e3_ref = float(_count_real_referring_domains((ts_by_site.get("thedollscout") or {}).get("by_other")))
+    e3_ev_stock = _ev("E3_thedollscout_us", "collector_checklist_save", "wish_card_share", "embed_copy")
+    e3_delta = e3_ref + e3_ev_stock
+
+    # E4: BuySomething — real referring domains + MCP demand callers + citation/embed shares
+    e4_ref = float(_count_real_referring_domains((ts_by_site.get("buysomething") or {}).get("by_other")))
+    e4_mcp = float(int((mcp_by_site.get("buysomething") or {}).get("demand_callers") or 0))
+    e4_ev_stock = _ev("E4_buysomething_sourceradar", "citation_copy", "embed_copy")
+    e4_delta = e4_ref + e4_mcp + e4_ev_stock
+
+    # E5: BaiPiaoJi — verified reciprocal SVG badges + real referring domains + citation events
+    e5_badges = float(((d1_agg.get("submitFunnel7d") or {}).get("badgeVerifiedCount")) or 0.0)
+    e5_ref = float(_count_real_referring_domains((ts_by_site.get("baipiaoji") or {}).get("by_other")))
+    e5_ev_stock = _ev("E5_baipiaoji", "badge_verified", "citation_copy")
+    e5_delta = e5_badges + e5_ref + e5_ev_stock
+
+    return {
+        "E1_getecoback_de_au": (max(1.0, e1_delta), round(e1_delta, 2)),
+        "E2_siteready_b2b": (max(1.0, e2_delta), round(e2_delta, 2)),
+        "E3_thedollscout_us": (max(1.0, e3_delta), round(e3_delta, 2)),
+        "E4_buysomething_sourceradar": (max(1.0, e4_delta), round(e4_delta, 2)),
+        "E5_baipiaoji": (max(1.0, e5_delta), round(e5_delta, 2)),
+    }
+
+
 def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, Any], str]:
     now_dt = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     now_iso = now_dt.isoformat().replace("+00:00", "Z")
@@ -507,6 +734,10 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
     ga4_truth = _read_json(root / "data" / "opc-ga4-truth.json", default={})
     shorts_doc = _read_json(root / "data" / "ecoback-shorts-metrics.json", default={})
     bets_doc = _read_json(root / "data" / "fleet-bets.json", default={})
+    money = _read_json(root / "data" / "fleet-money.json", default={})
+    traffic_src = _read_json(root / "data" / "fleet-traffic-sources.json", default={})
+    mcp_usage = _read_json(root / "data" / "fleet-mcp-usage.json", default={})
+    backlinks = _read_json(root / "data" / "fleet-backlinks.json", default={})
 
     # 1. Verify Monotonic RSI Eval Ratchet first
     ratchet_res = verify_monotonic_rsi_ratchet(root)
@@ -574,11 +805,10 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
     e3_ext_eng = int((((ga4_engines.get("E3_thedollscout_us") or {}).get("external_28d") or {}).get("engagedSessions")) or 0)
     e3_l2 = int(e3_ev.get("affiliate_click") or 0) + int(e3_ev.get("affiliate_outbound_click") or 0)
 
-    bs_net_usd = float((creem_by_part.get("buysomething") or {}).get("netUsd") or 0.0)
-    sr_net_usd = float((creem_by_part.get("siteready_eu_battery_dpp") or {}).get("netUsd") or 0.0) + float(
-        (creem_by_part.get("siteready") or {}).get("netUsd") or 0.0
-    )
-    bpj_net_usd = float((creem_by_part.get("baipiaoji") or {}).get("netUsd") or 0.0)
+    creem_usd_by_eng = extract_creem_net_usd_by_engine(cmo)
+    bs_net_usd = creem_usd_by_eng["E4_buysomething_sourceradar"]
+    sr_net_usd = creem_usd_by_eng["E2_siteready_b2b"]
+    bpj_net_usd = creem_usd_by_eng["E5_baipiaoji"]
 
     live_observations: dict[str, tuple[int, int, float]] = {
         "E1_de_clicked_guide_direct_dp": (max(16, eco_clicks_28d), eco_dp_clicks_28d, round(eco_de_eur * 1.07, 2)),
@@ -671,6 +901,9 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
     daily_rate_by_engine: dict[str, float] = {}
     l2_14d_by_engine: dict[str, int] = {}
 
+    l1_paid_by_engine = extract_l1_paid_orders_by_engine(cmo, okr, money, today_utc)
+    stock_by_engine = extract_user_stock_signals_by_engine(cmo, ga4_engines, traffic_src, mcp_usage, backlinks)
+
     for eid in moss_const.ACTIVE_ENGINE_IDS:
         g_eng = ga4_engines.get(eid) if isinstance(ga4_engines.get(eid), dict) else {}
         c_eng = cro_engines.get(eid) if isinstance(cro_engines.get(eid), dict) else {}
@@ -711,12 +944,7 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
             b_min_14d=b_min_14d,
         )
 
-        if eid == "E5_baipiaoji":
-            user_stock_delta = float(((d1_agg.get("submitFunnel7d") or {}).get("badgeVerifiedCount")) or 0.0)
-            curr_k = max(1.0, user_stock_delta)
-        else:
-            user_stock_delta = 0.0
-            curr_k = 1.0
+        curr_k, user_stock_delta = stock_by_engine.get(eid, (1.0, 0.0))
         flywheel_by_engine[eid] = furnace_v3.evaluate_flywheel_bc(
             engine_id=eid,
             stock_unit=stock_units.get(eid, "verified_external_stock"),
@@ -725,17 +953,18 @@ def run_evolution_cycle(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
             exposures_28d=exp_28d_eff,
         )
 
-        # V4 L3 -> L2 -> L1 Causal Funnel Cascade
+        # V4 L3 -> L2 -> L1 Causal Funnel Cascade (real settled paid orders, zero hardcoded 0.0)
+        l1_28 = float(l1_paid_by_engine.get(eid, 0.0))
         if eid == "E1_getecoback_de_au":
-            l2_28, l1_28, wired = float(eco_clicks_28d), 0.0, True
+            l2_28, wired = float(eco_clicks_28d), True
         elif eid == "E2_siteready_b2b":
-            l2_28, l1_28, wired = float(max(sr_pricing_clicks, int(e2_ev.get("sr_audit_engaged") or 0))), 0.0, True
+            l2_28, wired = float(max(sr_pricing_clicks, int(e2_ev.get("sr_audit_engaged") or 0))), True
         elif eid == "E3_thedollscout_us":
-            l2_28, l1_28, wired = float(e3_l2), 0.0, True
+            l2_28, wired = float(e3_l2), True
         elif eid == "E4_buysomething_sourceradar":
-            l2_28, l1_28, wired = float(e4_l2), 0.0, True
+            l2_28, wired = float(e4_l2), True
         else:
-            l2_28, l1_28, wired = float(e5_l2_sponsor + e5_l2_tools), 0.0, True
+            l2_28, wired = float(e5_l2_sponsor + e5_l2_tools), True
         l2_14d_by_engine[eid] = max(0, int(round(l2_28 * 0.5)))
 
         cascade_by_engine[eid] = furnace_v3.evaluate_causal_funnel_cascade(
@@ -1058,8 +1287,137 @@ def selftest() -> int:
     ticked_win = update_arm_exposure_clock(base_arm, current_exposures=25, current_l2_conversions=2, current_l1_usd=29.0, step_size=20)
     assert ticked_win["posterior_win_prob"] > 0.625
 
+    # F04 Bug (a) fix test: siteready_core netUsd must NOT be dropped!
+    cmo_usd = extract_creem_net_usd_by_engine(
+        {
+            "creem": {
+                "summary": {
+                    "byPartition": {
+                        "siteready_core": {"netUsd": 99.0, "paidOrders": 2},
+                        "siteready_eu_battery_dpp": {"netUsd": 499.0, "paidOrders": 1},
+                        "buysomething": {"netUsd": 39.0, "paidOrders": 1},
+                        "baipiaoji": {"netUsd": 29.0, "paidOrders": 1},
+                    }
+                }
+            }
+        }
+    )
+    assert cmo_usd["E2_siteready_b2b"] == 598.0, cmo_usd
+    assert cmo_usd["E4_buysomething_sourceradar"] == 39.0
+    assert cmo_usd["E5_baipiaoji"] == 29.0
+
+    # F04 Bug (b) fix test: real settled L1 paid orders extracted across ALL 5 engines
+    l1_orders = extract_l1_paid_orders_by_engine(
+        cmo={
+            "creem": {
+                "summary": {
+                    "byPartition": {
+                        "siteready_core": {"paidOrders": 2},
+                        "siteready_eu_battery_dpp": {"paidOrders": 1},
+                        "buysomething": {"paidOrders": 1},
+                        "baipiaoji": {"paidOrders": 1},
+                    }
+                }
+            },
+            "d1": {"checkoutIntentAndOrders": {"bpjWeb3PaidOrders": 2}},
+        },
+        okr={
+            "goals": {
+                "G2_us_associates_keepalive": {"current": {"ordered_items_180d": 3}},
+                "G3_de_winter_cashflow": {"current": {"direct_orders_cumulative": 2}},
+            }
+        },
+        money={
+            "sites": [{"site": "buysomething", "money": {"tradetwin_orders_by_state": {"paid": 2}, "pack_orders_by_state": {"paid": 1}}}],
+            "owner_reported": {"amazon_de_partnernet": {"latest_7d_window": {"window_end": "2026-12-20", "ordered_items": 1}}},
+        },
+        today_utc=dt.date(2026, 12, 22),
+    )
+    assert l1_orders["E1_getecoback_de_au"] == 2.0, l1_orders
+    assert l1_orders["E2_siteready_b2b"] == 3.0, l1_orders
+    assert l1_orders["E3_thedollscout_us"] == 3.0, l1_orders
+    assert l1_orders["E4_buysomething_sourceradar"] == 3.0, l1_orders
+    assert l1_orders["E5_baipiaoji"] == 3.0, l1_orders
+
+    # F04 Bug (c) fix test: multi-engine user_stock_delta extracts real signals & strips IPv4/localhost/non-IDE crawlers
+    stock_clean = extract_user_stock_signals_by_engine(
+        cmo={
+            "d1": {
+                "submitFunnel7d": {"badgeVerifiedCount": 2},
+                "siteReadyMcp7d": {
+                    "byClientSignal": {
+                        "unknown": 500,
+                        "user_agent:python_runtime": 300,
+                        "user_agent:node_runtime": 200,
+                        "client_info:cursor": 3,
+                    }
+                },
+            }
+        },
+        ga4_engines={
+            "E1_getecoback_de_au": {"commercial_events_28d": {"embed_copy": 1}},
+            "E2_siteready_b2b": {"commercial_events_28d": {"badge_embed_copy": 1}},
+            "E3_thedollscout_us": {"commercial_events_28d": {"collector_checklist_save": 3}},
+            "E4_buysomething_sourceradar": {"commercial_events_28d": {}},
+            "E5_baipiaoji": {"commercial_events_28d": {}},
+        },
+        traffic_src={
+            "sites": [
+                {"site": "thedollscout", "by_other": {"aocr.org": 1, "127.0.0.1": 5, "localhost": 3}},
+                {"site": "buysomething", "by_other": {"ai-powered.com": 2, "114.114.114.114": 4}},
+                {"site": "baipiaoji", "by_other": {"github.com": 3, "127.0.0.1": 2}},
+            ]
+        },
+        mcp_usage={"sites": [{"site": "getecoback", "demand_callers": 2}]},
+        backlinks={"earned": []},
+    )
+    assert stock_clean["E1_getecoback_de_au"][1] == 3.0, stock_clean
+    assert stock_clean["E2_siteready_b2b"][1] == 4.0, stock_clean  # 3 cursor + 1 badge_embed_copy; 1000 crawlers stripped!
+    assert stock_clean["E3_thedollscout_us"][1] == 4.0, stock_clean  # 1 real domain + 3 checklist_saves; IP/localhost stripped!
+    assert stock_clean["E4_buysomething_sourceradar"][1] == 1.0, stock_clean  # 1 real domain; IPv4 stripped!
+    assert stock_clean["E5_baipiaoji"][1] == 3.0, stock_clean  # 2 verified badges + 1 real domain; IPv4 stripped!
+
+    stock_bots_only = extract_user_stock_signals_by_engine(
+        cmo={"d1": {"siteReadyMcp7d": {"byClientSignal": {"unknown": 999, "user_agent:python_runtime": 500, "user_agent:node_runtime": 100}}}},
+        ga4_engines={},
+        traffic_src={
+            "sites": [
+                {
+                    "site": "buysomething",
+                    "by_other": {
+                        "127.0.0.1": 10,
+                        "127.0.0.1:8080": 5,
+                        "192.168.1.1:80": 3,
+                        "0.0.0.0": 2,
+                        "0.0.0.0:8000": 2,
+                        "114.114.114.114:53": 5,
+                        "localhost": 2,
+                        "localhost:3000": 2,
+                        "foo.localhost": 4,
+                        "bar.foo.localhost:8080": 1,
+                        "printer.local": 3,
+                        "svc.internal": 2,
+                        "::1": 3,
+                        "[::1]:8080": 4,
+                        "fe80::1": 2,
+                        "fe80::1%eth0": 2,
+                        "[::ffff:127.0.0.1]:8080": 1,
+                        "999.999.999.999": 2,
+                        "127.1": 2,
+                        "http://127.0.0.1:8080/probe": 1,
+                    },
+                }
+            ]
+        },
+        mcp_usage={},
+        backlinks={},
+    )
+    assert stock_bots_only["E2_siteready_b2b"][1] == 0.0, stock_bots_only
+    assert stock_bots_only["E4_buysomething_sourceradar"][1] == 0.0, stock_bots_only
+    assert _count_real_referring_domains({"aocr.org": 1, "pulsegate.ai:443": 2, "aocr.org:443": 3, "127.0.0.1:8080": 9, "[::1]:8080": 4, "foo.localhost": 2, "bad_cnt.org": "not-int"}) == 2
+
     stress_test_rsi()
-    print("ok: opc_rsi_evolution v35 selftest passed (10/10 invariants incl. V3 Exposure-Clock gate, Flywheel b_c, Two-Tier Ratchet & rollback)")
+    print("ok: opc_rsi_evolution v35 selftest passed (13/13 invariants incl. siteready_core, real L1 orders, multi-engine b_c & rollback)")
     return 0
 
 

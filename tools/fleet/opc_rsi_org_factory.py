@@ -106,7 +106,7 @@ def ensure_specialist_for_pain(org: dict[str, Any], pain: dict[str, Any]) -> tup
             return updated, str(ag["agent_id"])
 
     # Dynamically create a new domain specialist if under max_registered_specialists cap
-    max_spec = int(updated.get("max_registered_specialists") or 6)
+    max_spec = int(updated.get("max_registered_specialists") or 8)
     active_specs = [a for a in agents if isinstance(a, dict) and not a.get("core_permanent") and a.get("lifecycle_state") == "ACTIVE"]
     if len(active_specs) >= max_spec and active_specs:
         return updated, str(active_specs[0]["agent_id"])
@@ -327,7 +327,17 @@ def selftest() -> int:
     assert all(VALID_AGENT_NAME_RE.match(d["name"]) for d in dag["subagent_definitions"]), dag
     assert PII_OR_SECRET_PAT.search(json.dumps(dag) + md) is None
 
-    print("ok: opc_rsi_org_factory selftest passed (4/4 invariants)")
+    # 5. Live org-registry.json invariant: cap == 8, concurrent <= 3, both 10-engine ops specialists registered & zero PII
+    live_org = _read_json(ORG_PATH, default={})
+    assert int(live_org.get("max_registered_specialists") or 0) == 8, live_org
+    assert int(live_org.get("max_active_subagents_per_cycle") or 0) <= 3, live_org
+    live_ids = {str(a.get("agent_id")) for a in (live_org.get("agents") or []) if isinstance(a, dict)}
+    assert "ops-ai-distribution-atomizer" in live_ids, live_ids
+    assert "ops-revenue-lifecycle-conversion" in live_ids, live_ids
+    assert all(VALID_AGENT_NAME_RE.match(aid) for aid in live_ids), live_ids
+    assert PII_OR_SECRET_PAT.search(json.dumps(live_org, ensure_ascii=False)) is None
+
+    print("ok: opc_rsi_org_factory selftest passed (5/5 invariants incl. 8-specialist 10-engine ops roster)")
     return 0
 
 

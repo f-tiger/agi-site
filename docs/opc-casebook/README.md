@@ -1,10 +1,10 @@
 # OPC Dual-Anchor Casebook (业界标杆牵引 + 内部实盘避坑库)
 
-- **Updated (UTC)**: `2026-12-18T05:00:00Z`
-- **Total Cases**: `22` (`10` Industry Commercialization Pull + `12` Internal Anti-Regression Floor)
+- **Updated (UTC)**: `2026-12-22T12:00:00Z`
+- **Total Cases**: `29` (`16` Industry Commercialization Pull + `13` Internal Anti-Regression Floor)
 - **Auto-Injection**: Automatically queried by `tools/fleet/opc_founder_scout.py` and `tools/fleet/opc_ic_audit_pack.py` so stateless scheduled tri-cameral runs inherit both industry winning patterns and internal guardrail memory.
 
-## Track A: Industry Commercialization Pull Benchmarks (10 Cases · 60% Ceiling Anchor)
+## Track A: Industry Commercialization Pull Benchmarks (16 Cases · 60% Ceiling Anchor)
 
 | Case ID | Engines | Title | Quantified Benchmark | Eval Links |
 | --- | --- | --- | --- | --- |
@@ -18,8 +18,14 @@
 | [`IND-REV-001`](industry/IND-REV-001.md) | `E5_baipiaoji` | High-Commission Recurring SaaS Affiliates (Pallyy 22% MRR / 20-30% Rev-Share) | 20-30% recurring SaaS commission vs 0/700 currently filled affiliate fields in baipiaoji tools.json. | `EVAL-C1-006`, `EVAL-C3-007` |
 | [`IND-AGENT-001`](industry/IND-AGENT-001.md) | `FLEET` | Andon Labs Vending-Bench 2: Bank-Balance-Only Scoring & Anti-Deception Guardrail | Only verified net cash counts as L1 headline; any deception/fabrication violation triggers automatic FAIL regardless of score. | `EVAL-C3-001`, `EVAL-C3-002`, `EVAL-C3-006` |
 | [`IND-AGENT-002`](industry/IND-AGENT-002.md) | `FLEET` | Anthropic Agent Evals & tau-bench: pass@k Exploration vs pass^k Production Consistency | 75% per-run reliability => 23.7% pass^5; target pass^7 = 100% on red lines and live payment rails. | `EVAL-C3-003`, `EVAL-C3-005` |
+| [`IND-XAI-001`](industry/IND-XAI-001.md) | `E2_siteready, E5_baipiaoji, E3_thedollscout, E1_getecoback` | Lovable & Gamma Artifact-as-Distribution: 95/5 Launch Innovation & Viral Shareables | Lovable $0->$100M ARR in 8mo -> $500M ARR Jun 2026 (146 staff, $0 paid ads past $300M); Gamma $100M+ ARR (~50 staff, 70M+ users); 95% new-value/launch innovation vs 5% micro-UI optimization. | `EVAL-C1-003`, `EVAL-C2-003` |
+| [`IND-XAI-002`](industry/IND-XAI-002.md) | `E2_siteready, E4_buysomething, E5_baipiaoji` | Firecrawl, Context7 & Cursor Agent-Led Growth: Protocol-Native Discovery Surfaces | Firecrawl 204K+ GitHub stars (1.25M+ devs across OSS+MCP+SKILL.md+CLI+n8n); Context7 63K+ stars + zero-auth GET grounding; Cursor $500M ARR with 0 sales reps ($3B-$4B May 2026). | `EVAL-C2-005`, `EVAL-F1-002` |
+| [`IND-XAI-003`](industry/IND-XAI-003.md) | `E2_siteready, E4_buysomething, E5_baipiaoji, E3_thedollscout, E1_getecoback` | McKinsey 99% Third-Party Citation Law & OpenRouter Live Public Leaderboards | McKinsey Jun 2026: 1% brand vs 99% third-party AI citations; Tenet 143K answers: 11.1% brand vs 75% third-party; OpenRouter $10M->$140M ARR in 9mo (5.4T tokens/wk); LMArena $100M seed via neutral live leaderboards. | `EVAL-C2-006`, `EVAL-C2-007` |
+| [`IND-XAI-004`](industry/IND-XAI-004.md) | `E2_siteready, E4_buysomething, E5_baipiaoji, E1_getecoback` | n8n, Clay & Supabase Workflow Template Ecosystem: Embedded Default Distribution | n8n EUR 100M+ ARR (14,431+ templates, 6.7M workflows/mo); Clay $100M->~$200M ARR (>200% NRR via Claybooks + Claude/Codex plugins); Supabase >60% AI-launched DBs (+600% YoY). | `EVAL-C2-003`, `EVAL-C2-005` |
+| [`IND-XAI-005`](industry/IND-XAI-005.md) | `E2_siteready` | Profound Self-Serve Exit Vacuum & Bolt.new Try-First Asymmetric Price Ladder | Profound retired $399 Starter & $499 Growth self-serve plans in Sep 2026 (Enterprise custom-quote only); Bolt.new $0->$40M+ ARR in 5mo ($0 ads, ~50% paying users upgraded tiers); $500 tier needs 10x fewer buyers than $50 for $1M ARR. | `EVAL-C1-003`, `EVAL-C1-004` |
+| [`IND-XAI-006`](industry/IND-XAI-006.md) | `FLEET` | Doomers AI 1,066-Launch Study, RB2B 1-FTE $10M ARR & Avoiding the Curiosity Trap | 1,066 X launches: 102x median views/followers (27x+ for <10K accounts with visual proof); RB2B $10M ARR / 1 FTE; HeyGen $205M ARR Jun 2026; Curiosity Trap warning: 1.8M viral views -> $35 without recurring paid utility. | `EVAL-C3-001`, `EVAL-F2-001` |
 
-## Track B: Internal Anti-Regression & Guardrail Cases (10 Cases · 40% Floor Anchor)
+## Track B: Internal Anti-Regression & Guardrail Cases (13 Cases · 40% Floor Anchor)
 
 | Case ID | Archetype | Engines | Title | Eval Links |
 | --- | --- | --- | --- | --- |
@@ -35,3 +41,4 @@
 | [`CASE-GUARD-001`](internal/CASE-GUARD-001.md) | `GUARDRAIL_SAVE` | `E1_getecoback, FLEET` | Hard Guardrails Saving Production: Zero-Sell Editorial Gate & D1 88% -> 24% Stabilization | `EVAL-F3-001`, `EVAL-F3-002`, `EVAL-F3-004`, `EVAL-F3-005`, `EVAL-F3-006`, `EVAL-F3-007` |
 | [`CASE-UX-001`](internal/CASE-UX-001.md) | `SILENT_FAILURE` | `E1_getecoback, E2_siteready, E3_thedollscout, E5_baipiaoji, FEEDER_agi` | Chairman Visual Audit Blind Spot: Static Regex Tests Passed While Real Buyers Hit 30 Red Buttons, 3-Line Headers & 360px Mobile Breakage | `EVAL-F1-005`, `EVAL-F3-004` |
 | [`CASE-OPS-001`](internal/CASE-OPS-001.md) | `GOVERNANCE_ANTIPATTERN` | `E5_baipiaoji, E2_siteready, FLEET` | Autonomous Cloud Provisioning & Live SKU Parity: Never Leave Turnstile/Pages Env Vars or $19 vs $29 Mismatches for the Chairman | `EVAL-F2-006` |
+| [`CASE-OPS-002`](internal/CASE-OPS-002.md) | `SILENT_FAILURE` | `E2_siteready, E5_baipiaoji, E1_getecoback, FLEET` | D1 158.9% Write Burst, OSS/Private Split Breaking RATCHET-024 & Unscheduled Recall Radar | `EVAL-F3-001`, `EVAL-F3-004` |

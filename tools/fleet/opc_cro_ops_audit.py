@@ -21,6 +21,7 @@ import argparse
 import datetime as dt
 import glob
 import json
+import math
 import os
 import re
 import shutil
@@ -81,6 +82,26 @@ def _parse_iso(ts: str | None) -> dt.datetime | None:
         return parsed.astimezone(dt.timezone.utc)
     except Exception:
         return None
+
+
+def _safe_float(val: Any, default: float | None = None) -> float | None:
+    if val is None or isinstance(val, bool):
+        return default
+    try:
+        out = float(val)
+    except (TypeError, ValueError, OverflowError):
+        return default
+    return out if math.isfinite(out) else default
+
+
+def _safe_int(val: Any, default: int = 0) -> int:
+    if val is None or isinstance(val, bool):
+        return default
+    try:
+        return int(val)
+    except (TypeError, ValueError, OverflowError):
+        f = _safe_float(val, None)
+        return int(f) if f is not None else default
 
 
 def _run_gh_json(args: list[str], timeout: int = 20) -> Any:
@@ -442,13 +463,14 @@ def audit_other_four_engines(
     okr: dict[str, Any],
     now: dt.datetime,
     buysomething_csv_paths: list[str],
+    ga4_truth: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     actions: list[dict[str, Any]] = []
     d1_cmo = cmo.get("d1") or {}
     rails = ((cmo.get("railHealth") or {}).get("rails")) or {}
     creem_parts = (((cmo.get("creem") or {}).get("summary")) or {}).get("byPartition") or {}
 
-    # Engine 2: SiteReady B2B
+    # Engine 2: SiteReady B2B (fuse D1 siteReadyWeb7d + cookieless GA4 Property 569305475)
     sr_web = d1_cmo.get("siteReadyWeb7d") or {}
     outreach = cmo.get("outreach") or {}
     sr_scans = int(sr_web.get("externalScansOk") or 0)
@@ -458,6 +480,17 @@ def audit_other_four_engines(
     sr_paid = int((creem_parts.get("siteready_core") or {}).get("paidOrders") or 0) + int(
         (creem_parts.get("siteready_eu_battery_dpp") or {}).get("paidOrders") or 0
     )
+
+    ga4_engines_map = ga4_truth.get("engines") if isinstance(ga4_truth, dict) and isinstance(ga4_truth.get("engines"), dict) else {}
+    e2_ga4 = ga4_engines_map.get("E2_siteready_b2b") if isinstance(ga4_engines_map.get("E2_siteready_b2b"), dict) else {}
+    e2_ev = e2_ga4.get("commercial_events_28d") if isinstance(e2_ga4.get("commercial_events_28d"), dict) else {}
+    e2_ext7d = e2_ga4.get("external_7d") if isinstance(e2_ga4.get("external_7d"), dict) else {}
+    sr_ga4_audit_viewed_28d = _safe_int(e2_ev.get("sr_audit_viewed"), 0)
+    sr_ga4_audit_engaged_28d = _safe_int(e2_ev.get("sr_audit_engaged"), 0)
+    sr_ga4_pricing_cta_28d = _safe_int(e2_ev.get("sr_pricing_cta_clicked"), 0)
+    sr_ga4_ext_users_7d = _safe_int(e2_ext7d.get("activeUsers"), 0)
+    sr_ga4_audits_7d_est = max(1, int(round(sr_ga4_audit_viewed_28d / 4.0))) if sr_ga4_audit_viewed_28d > 0 else 0
+    sr_scans_fused_7d = max(sr_scans, sr_ga4_audits_7d_est)
 
     if sr_errors > 0:
         actions.append(
@@ -498,6 +531,24 @@ def audit_other_four_engines(
                 evidence=f"SiteReady 7d externalCheckoutStartsOk={sr_starts} with 0 verified paid orders.",
                 concrete_fix="Audit pre-checkout proof strip, SKU rescue path ($79/$499), and mobile Creem handoff on siteready.agiscorecard.com.",
                 target_files=["../siteready-cloud-private/apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx"],
+                verification_cmd="gh run list -R f-tiger/siteready-cloud-private --workflow ci.yml -L 2",
+            )
+        )
+    elif sr_ga4_audit_engaged_28d >= 5 and sr_paid == 0:
+        actions.append(
+            _action(
+                action_id="CRO_SR_GA4_ENGAGED_NO_PAID",
+                severity="P1",
+                engine="E2_siteready_b2b",
+                leak_type="CHECKOUT_PRE_PAY_FRICTION",
+                auto_owner="morning_cro_0700",
+                evidence=(
+                    f"GA4 Property 569305475 recorded sr_audit_viewed={sr_ga4_audit_viewed_28d}, "
+                    f"sr_audit_engaged={sr_ga4_audit_engaged_28d}, sr_pricing_cta_clicked={sr_ga4_pricing_cta_28d} "
+                    f"(ext_users_7d={sr_ga4_ext_users_7d}) with 0 verified paid orders."
+                ),
+                concrete_fix="Surface /vs/profound self-serve rescue ($9.90/$29/$79/$499) and 1-click badge drawer next to live audit scorecards.",
+                target_files=["../siteready-cloud-private/apps/web/src/app/(marketing)/"],
                 verification_cmd="gh run list -R f-tiger/siteready-cloud-private --workflow ci.yml -L 2",
             )
         )
@@ -610,7 +661,13 @@ def audit_other_four_engines(
     return (
         {
             "E2_siteready_b2b": {
-                "scans_7d": sr_scans,
+                "scans_7d": sr_scans_fused_7d,
+                "scans_7d_d1": sr_scans,
+                "scans_7d_fused": sr_scans_fused_7d,
+                "ga4_569305475_audit_viewed_28d": sr_ga4_audit_viewed_28d,
+                "ga4_569305475_audit_engaged_28d": sr_ga4_audit_engaged_28d,
+                "ga4_569305475_pricing_cta_clicked_28d": sr_ga4_pricing_cta_28d,
+                "ga4_569305475_ext_users_7d": sr_ga4_ext_users_7d,
                 "checkout_starts_7d": sr_starts,
                 "checkout_errors_7d": sr_errors,
                 "hard_bounce_rate_pct": sr_bounce,
@@ -872,9 +929,9 @@ def audit_ga4_daily_page_diagnostics(
     actions: list[dict[str, Any]] = []
     gen_dt = _parse_iso(ga4_truth.get("generated_at"))
     age_h = round((now - gen_dt).total_seconds() / 3600.0, 1) if gen_dt else 999.0
-    schema_ver = int(ga4_truth.get("schema_version") or 1)
-    fd = ga4_truth.get("fleet_diagnostics") or {}
-    engines = ga4_truth.get("engines") or {}
+    schema_ver = _safe_int(ga4_truth.get("schema_version"), 1)
+    fd = ga4_truth.get("fleet_diagnostics") if isinstance(ga4_truth.get("fleet_diagnostics"), dict) else {}
+    engines = ga4_truth.get("engines") if isinstance(ga4_truth.get("engines"), dict) else {}
 
     if schema_ver < 2 or age_h > 18.0:
         actions.append(
@@ -896,9 +953,10 @@ def audit_ga4_daily_page_diagnostics(
 
     e1_leaks = [
         lk for lk in leaks
-        if lk.get("engine_id") == "E1_getecoback_de_au"
-        and float(lk.get("avg_dwell_sec") or 0.0) >= 45.0
-        and float(lk.get("attention_sec_28d") or 0.0) >= 120.0
+        if isinstance(lk, dict)
+        and lk.get("engine_id") == "E1_getecoback_de_au"
+        and (_safe_float(lk.get("avg_dwell_sec"), 0.0) or 0.0) >= 45.0
+        and (_safe_float(lk.get("attention_sec_28d"), 0.0) or 0.0) >= 120.0
     ]
     if e1_leaks:
         top_desc = ", ".join(f"{x['page_path']} ({x['ext_users_28d']}u, {x['avg_dwell_sec']}s)" for x in e1_leaks[:3])
@@ -918,9 +976,10 @@ def audit_ga4_daily_page_diagnostics(
 
     f0_leaks = [
         lk for lk in leaks
-        if lk.get("engine_id") == "F0_agiscorecard_feeder"
+        if isinstance(lk, dict)
+        and lk.get("engine_id") == "F0_agiscorecard_feeder"
         and lk.get("page_path") not in ("/", "/index.html", "/cn", "/cn.html")
-        and float(lk.get("attention_sec_28d") or 0.0) >= 150.0
+        and (_safe_float(lk.get("attention_sec_28d"), 0.0) or 0.0) >= 150.0
     ]
     if f0_leaks:
         f0_desc = ", ".join(f"{x['page_path']} ({x['ext_users_28d']}u, {x['avg_dwell_sec']}s)" for x in f0_leaks[:3])
@@ -965,10 +1024,10 @@ def audit_ga4_daily_page_diagnostics(
         "schema_version": schema_ver,
         "age_hours": age_h,
         "fresh_le_18h": age_h <= 18.0 and schema_ver >= 2,
-        "yesterday_fleet_external_users": int(fd.get("yesterday_fleet_external_users") or 0),
-        "yesterday_fleet_external_engaged": int(fd.get("yesterday_fleet_external_engaged") or 0),
-        "curr_7d_fleet_external_engaged": int(fd.get("curr_7d_fleet_external_engaged") or 0),
-        "fleet_wow_engaged_delta_pct": fd.get("fleet_wow_engaged_delta_pct"),
+        "yesterday_fleet_external_users": _safe_int(fd.get("yesterday_fleet_external_users"), 0),
+        "yesterday_fleet_external_engaged": _safe_int(fd.get("yesterday_fleet_external_engaged"), 0),
+        "curr_7d_fleet_external_engaged": _safe_int(fd.get("curr_7d_fleet_external_engaged"), 0),
+        "fleet_wow_engaged_delta_pct": _safe_float(fd.get("fleet_wow_engaged_delta_pct"), None),
         "top_sprouting_pages_7d": [
             {"engine_id": x["engine_id"], "page_path": x["page_path"], "ext_users_7d": x["ext_users_7d"], "primary_source": x.get("primary_source")}
             for x in sprouts[:8]
@@ -980,6 +1039,154 @@ def audit_ga4_daily_page_diagnostics(
         "mobile_drop_engines": mobile_drops,
     }
     return summary, actions
+
+
+def audit_ten_engine_and_wow_contraction(
+    ga4_truth: dict[str, Any] | None,
+    cro_coo_scorecard: dict[str, Any] | None,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Detects Fleet/Per-Engine GA4 WoW contractions and 10-Engine Anti-Goodhart drought/concentration/stagnation."""
+    actions: list[dict[str, Any]] = []
+    fleet_wow_pct: float | None = None
+    contracting_engines: list[dict[str, Any]] = []
+
+    if isinstance(ga4_truth, dict) and ga4_truth:
+        fd = ga4_truth.get("fleet_diagnostics") if isinstance(ga4_truth.get("fleet_diagnostics"), dict) else {}
+        prev_7d_fleet = _safe_float(fd.get("prev_7d_fleet_external_engaged"), 0.0) or 0.0
+        fleet_wow_pct = _safe_float(fd.get("fleet_wow_engaged_delta_pct"), None)
+        if fleet_wow_pct is not None:
+            if fleet_wow_pct <= -25.0 and (prev_7d_fleet >= 20.0 or prev_7d_fleet == 0.0):
+                actions.append(
+                    _action(
+                        action_id="CRO_FLEET_WOW_SEVERE_CONTRACTION",
+                        severity="P0",
+                        engine="FLEET_ALL_ENGINES",
+                        leak_type="TRAFFIC_WOW_CONTRACTION",
+                        auto_owner="morning_cro_0700",
+                        evidence=f"GA4 v2 fleet external engaged sessions contracted {fleet_wow_pct:+.1f}% WoW (prev_7d={prev_7d_fleet:g}).",
+                        concrete_fix="Execute multi-engine external acquisition breakout (DR96 leaderboard/dataset + Dual A2A/SKILL + IndexNow + Ship-Loudly drop).",
+                        target_files=["data/opc-ga4-truth.json", "data/opc-cro-coo-scorecard.json"],
+                        verification_cmd="python3 tools/fleet/opc_cro_coo_scorecard.py --selftest --write",
+                    )
+                )
+            elif -25.0 < fleet_wow_pct <= -20.0 and (prev_7d_fleet >= 20.0 or prev_7d_fleet == 0.0):
+                actions.append(
+                    _action(
+                        action_id="CRO_FLEET_WOW_CONTRACTION",
+                        severity="P1",
+                        engine="FLEET_ALL_ENGINES",
+                        leak_type="TRAFFIC_WOW_CONTRACTION",
+                        auto_owner="morning_cro_0700",
+                        evidence=f"GA4 v2 fleet external engaged sessions contracted {fleet_wow_pct:+.1f}% WoW.",
+                        concrete_fix="Accelerate external acquisition across dormant ENG_01..ENG_08 channels and verify IndexNow.",
+                        target_files=["data/opc-ga4-truth.json"],
+                        verification_cmd="python3 tools/fleet/opc_ga4_truth.py --check-fresh --max-age-hours 18",
+                    )
+                )
+
+        engines_map = ga4_truth.get("engines") if isinstance(ga4_truth.get("engines"), dict) else {}
+        for eid, g_eng in engines_map.items():
+            if not isinstance(g_eng, dict):
+                continue
+            ext_prev = g_eng.get("external_prev7d") if isinstance(g_eng.get("external_prev7d"), dict) else {}
+            wow_map = g_eng.get("wow_delta_pct") if isinstance(g_eng.get("wow_delta_pct"), dict) else {}
+            prev_eng = _safe_float(ext_prev.get("engagedSessions"), 0.0) or 0.0
+            wow_val = _safe_float(wow_map.get("external_engaged_sessions"), None)
+            if wow_val is not None and wow_val <= -20.0 and prev_eng >= 8.0:
+                short_tag = str(eid).split("_")[0].upper()
+                contracting_engines.append({"engine_id": eid, "wow_engaged_pct": wow_val, "prev_7d": prev_eng})
+                actions.append(
+                    _action(
+                        action_id=f"CRO_GA4_WOW_CONTRACTION_{short_tag}",
+                        severity="P1",
+                        engine=str(eid),
+                        leak_type="ENGINE_WOW_CONTRACTION",
+                        auto_owner="morning_cro_0700",
+                        evidence=f"{eid} external engaged sessions contracted {wow_val:+.1f}% WoW (prev_7d={prev_eng:g}).",
+                        concrete_fix="Clone top sprouting external queries, verify IndexNow/crawl-diet, and ship an off-site DR96/viral artifact drop.",
+                        target_files=["data/opc-ga4-truth.json"],
+                        verification_cmd="python3 tools/fleet/opc_rsi_pain_miner.py --write",
+                    )
+                )
+
+    sc_summary: dict[str, Any] = {
+        "checked": bool(isinstance(cro_coo_scorecard, dict) and cro_coo_scorecard),
+        "fleet_wow_engaged_delta_pct": fleet_wow_pct,
+        "contracting_engines": contracting_engines,
+        "active_engines_7d": None,
+        "dormant_engines_7d": [],
+        "final_grade": None,
+    }
+
+    if isinstance(cro_coo_scorecard, dict) and cro_coo_scorecard:
+        hc = cro_coo_scorecard.get("hard_caps") if isinstance(cro_coo_scorecard.get("hard_caps"), dict) else {}
+        active_cnt = _safe_int(cro_coo_scorecard.get("active_engines_7d"), 0)
+        raw_dormant = cro_coo_scorecard.get("dormant_engines_7d")
+        dormant = list(raw_dormant) if isinstance(raw_dormant, list) else []
+        max_share = _safe_float(cro_coo_scorecard.get("max_single_engine_share_7d_pct"), 0.0) or 0.0
+        video_tunnel = bool(hc.get("video_tunnel_vision_violated_24h", cro_coo_scorecard.get("video_tunnel_vision_violated_24h", False)))
+        single_ch = bool(hc.get("single_channel_concentration_violated_7d", cro_coo_scorecard.get("single_channel_concentration_violated_7d", False)))
+        stagnation = bool(hc.get("stagnation_auto_pivot_triggered", cro_coo_scorecard.get("stagnation_auto_pivot_triggered", False)))
+        raw_stag = cro_coo_scorecard.get("stagnation_pivot_engines")
+        stag_engines = list(raw_stag) if isinstance(raw_stag, list) else []
+
+        sc_summary.update(
+            {
+                "active_engines_7d": active_cnt,
+                "dormant_engines_7d": dormant,
+                "max_single_engine_share_7d_pct": max_share,
+                "final_grade": cro_coo_scorecard.get("final_grade"),
+                "recommended_grade_ceiling": cro_coo_scorecard.get("recommended_grade_ceiling"),
+            }
+        )
+
+        if video_tunnel or single_ch:
+            actions.append(
+                _action(
+                    action_id="CRO_OPS_SINGLE_CHANNEL_CONCENTRATION",
+                    severity="P0" if video_tunnel else "P1",
+                    engine="FLEET_10_ENGINE_OPS",
+                    leak_type="SINGLE_CHANNEL_CONCENTRATION",
+                    auto_owner="morning_cro_0700",
+                    evidence=(
+                        f"10-engine diversity cap tripped: active_engines_7d={active_cnt}/10, "
+                        f"max_share={max_share}%, video_tunnel_vision_24h={video_tunnel}."
+                    ),
+                    concrete_fix="Ship across >=3 distinct AI-native engines (Dual A2A/SKILL, n8n templates, live leaderboards, viral badges, /vs/profound) — never video-only.",
+                    target_files=["data/opc-cro-coo-scorecard.json"],
+                    verification_cmd="python3 tools/fleet/opc_cro_coo_scorecard.py --selftest --write",
+                )
+            )
+        if stagnation:
+            actions.append(
+                _action(
+                    action_id="CRO_OPS_STAGNATION_PIVOT_REQUIRED",
+                    severity="P1",
+                    engine="FLEET_10_ENGINE_OPS",
+                    leak_type="STAGNATION_AUTO_PIVOT",
+                    auto_owner="morning_cro_0700",
+                    evidence=f"Engines stuck >=14d in SEVERE_TRAFFIC_FAMINE with flat/negative GA4: {stag_engines}.",
+                    concrete_fix="Register and ship an explicit offer/channel pivot experiment (is_pivot_experiment=true) via opc_experiment_ledger.py.",
+                    target_files=["data/opc-experiment-ledger.jsonl"],
+                    verification_cmd="python3 tools/fleet/opc_experiment_ledger.py --selftest --write",
+                )
+            )
+        if dormant:
+            actions.append(
+                _action(
+                    action_id="CRO_OPS_DORMANT_ENGINES_7D",
+                    severity="P1" if (len(dormant) >= 4 or active_cnt < 3) else "P2",
+                    engine="FLEET_10_ENGINE_OPS",
+                    leak_type="DORMANT_OPS_ENGINES",
+                    auto_owner="morning_cro_0700",
+                    evidence=f"{len(dormant)}/10 AI-native ops engines had 0 actions in 7d: {dormant[:6]}.",
+                    concrete_fix="Dispatch ops-ai-distribution-atomizer & ops-revenue-lifecycle-conversion against top PAIN-OPS-ENG* tasks.",
+                    target_files=["data/opc-cro-coo-scorecard.json", "data/rsi-company/pain-ledger.json"],
+                    verification_cmd="python3 tools/fleet/opc_rsi_pain_miner.py --write",
+                )
+            )
+
+    return sc_summary, actions
 
 
 def build_cro_ops_audit(
@@ -998,6 +1205,7 @@ def build_cro_ops_audit(
     customer_ux_audit: dict[str, Any] | None = None,
     growth_pipe_actions: list[dict[str, Any]] | None = None,
     ga4_truth: dict[str, Any] | None = None,
+    cro_coo_scorecard: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     now_iso = now.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     eco_summary, eco_actions = audit_ecoback_shorts_and_cro(
@@ -1015,10 +1223,12 @@ def build_cro_ops_audit(
         okr=okr,
         now=now,
         buysomething_csv_paths=buysomething_csv_paths,
+        ga4_truth=ga4_truth,
     )
     ux_summary, ux_actions = audit_customer_ux_defects(customer_ux_audit)
     ga4_summary, ga4_actions = audit_ga4_daily_page_diagnostics(ga4_truth, now)
-    all_actions = eco_actions + other_actions + ux_actions + ga4_actions + list(growth_pipe_actions or [])
+    ten_eng_summary, ten_eng_actions = audit_ten_engine_and_wow_contraction(ga4_truth, cro_coo_scorecard)
+    all_actions = eco_actions + other_actions + ux_actions + ga4_actions + ten_eng_actions + list(growth_pipe_actions or [])
     all_actions.sort(key=lambda a: (SEVERITY_RANK.get(a["severity"], 9), a["engine"], a["id"]))
 
     p0 = [a for a in all_actions if a["severity"] == "P0"]
@@ -1060,6 +1270,7 @@ def build_cro_ops_audit(
         "engines": engines,
         "customer_ux_audit": ux_summary,
         "ga4_daily_operator_digest": ga4_summary,
+        "ten_engine_ops_health": ten_eng_summary,
         "auto_cro_actions": all_actions,
         "gh_probe_checked": bool((gh_probe or {}).get("checked")),
     }
@@ -1119,18 +1330,24 @@ def render_markdown(audit: dict[str, Any]) -> str:
             f"- **E1 GetEcoBack (`{e1.get('funnel_stage')}`)**: latest Short=`{e1.get('latest_short_video_id')}` -> `{e1.get('latest_short_guide_url')}`; "
             f"`/go.html` missing=`{e1.get('go_hub_missing_paths')}`; `casefold_ok={e1.get('casefold_integrity_ok')}`; "
             f"28d `/dp/` clicks=`{e1.get('dp_clicks_28d')}/{e1.get('clicks_28d')}` (`{e1.get('dp_share_pct_28d')}%`){pub_str}.",
-            f"- **E2 SiteReady B2B (`{e2.get('funnel_stage')}`)**: 7d scans=`{e2.get('scans_7d')}`, checkout_starts=`{e2.get('checkout_starts_7d')}`, "
+            f"- **E2 SiteReady B2B (`{e2.get('funnel_stage')}`)**: 7d scans(fused)=`{e2.get('scans_7d')}` "
+            f"(D1=`{e2.get('scans_7d_d1', e2.get('scans_7d'))}`, GA4 `569305475` audit_viewed_28d=`{e2.get('ga4_569305475_audit_viewed_28d', 0)}`, "
+            f"engaged_28d=`{e2.get('ga4_569305475_audit_engaged_28d', 0)}`, pricing_cta_28d=`{e2.get('ga4_569305475_pricing_cta_clicked_28d', 0)}`, "
+            f"ext_users_7d=`{e2.get('ga4_569305475_ext_users_7d', 0)}`), checkout_starts=`{e2.get('checkout_starts_7d')}`, "
             f"errors=`{e2.get('checkout_errors_7d')}`, bounce=`{e2.get('hard_bounce_rate_pct')}%`, paid=`{e2.get('paid_orders_creem')}`.",
             f"- **E4 BuySomething (`{e4.get('funnel_stage')}`)**: `card_checkout_ok={e4.get('card_checkout_ok')}`, newest CSV=`{e4.get('newest_sample_csv')}` "
             f"(`{e4.get('newest_sample_csv_age_days')}d`), paid=`{e4.get('paid_orders_creem')}`.",
             f"- **E5 BaiPiaoJi (`{e5.get('funnel_stage')}`)**: `rails_ok={e5.get('payment_rails_ok')}`, post-submit CTR=`{e5.get('submit_ctr_pct')}%` "
             f"(`{e5.get('submit_actions_7d')}/{e5.get('submit_post_views_7d')}`).",
-            f"- **E3 TheDollScout US (`{e3.get('funnel_stage')}`)**: `{e3.get('us_orders_180d')}/3` keepalive orders, 28d clicks=`{e3.get('affiliate_clicks_28d')}`.",
+            f"- **E3 TheDollScout US (`{e3.get('funnel_stage')}`)**: `{e3.get('us_orders_180d')}/3` PA-API floor orders, 28d clicks=`{e3.get('affiliate_clicks_28d')}`.",
             f"- **Multi-Viewport Customer UX (`1440px` / `375px` / `360px` App WebView)**: "
             f"`checked={(audit.get('customer_ux_audit') or {}).get('checked')}`, "
             f"`P0={(audit.get('customer_ux_audit') or {}).get('p0_critical', 0)}`, "
             f"`P1={(audit.get('customer_ux_audit') or {}).get('p1_high', 0)}`, "
             f"`checks={(audit.get('customer_ux_audit') or {}).get('total_checks', 0)}`.",
+            f"- **10-Engine AI Ops & WoW Health**: `scorecard_checked={(audit.get('ten_engine_ops_health') or {}).get('checked')}`, "
+            f"`active_engines_7d={(audit.get('ten_engine_ops_health') or {}).get('active_engines_7d')}`, "
+            f"`fleet_wow_pct={(audit.get('ten_engine_ops_health') or {}).get('fleet_wow_engaged_delta_pct')}`.",
             "",
         ]
     )
@@ -1298,7 +1515,82 @@ def selftest() -> int:
         assert "CRO_GA4_E1_HIGH_DWELL_ZERO_CLICK_URLS" in ga4_act_ids
         assert "CRO_GA4_MOBILE_ENGAGEMENT_DROP_E1" in ga4_act_ids
 
-    print("ok: opc_cro_ops_audit selftest passed (17 leak detectors + GA4 v2 URL/mobile diagnostics + multi-viewport UX guard + editorial guard)")
+        # F04 E2 GA4 569305475 fusion + WoW contraction + 10-engine drought/concentration checks
+        e2_fused_eng, e2_fused_acts = audit_other_four_engines(
+            cmo={
+                "d1": {"siteReadyWeb7d": {"externalScansOk": 0, "externalCheckoutStartsOk": 0, "externalCheckoutErrors": 0}, "submitFunnel7d": {}},
+                "outreach": {"hardBounceRatePct": 0.5},
+                "railHealth": {"rails": {"buySomethingCardCheckout": True, "bpjDualRail990": True}},
+                "creem": {"summary": {"byPartition": {"siteready_core": {"paidOrders": 0}, "siteready_eu_battery_dpp": {"paidOrders": 0}}}},
+            },
+            money={"sites": []},
+            okr={"goals": {"G2_us_associates_keepalive": {"current": {"ordered_items_180d": 3}}}},
+            now=now,
+            buysomething_csv_paths=[csv_fresh],
+            ga4_truth={
+                "engines": {
+                    "E2_siteready_b2b": {
+                        "external_7d": {"activeUsers": 25},
+                        "commercial_events_28d": {"sr_audit_viewed": 17, "sr_audit_engaged": 5, "sr_pricing_cta_clicked": 1},
+                    }
+                }
+            },
+        )
+        assert e2_fused_eng["E2_siteready_b2b"]["scans_7d_d1"] == 0
+        assert e2_fused_eng["E2_siteready_b2b"]["scans_7d_fused"] == 4
+        assert e2_fused_eng["E2_siteready_b2b"]["ga4_569305475_audit_viewed_28d"] == 17
+        assert any(a["id"] == "CRO_SR_GA4_ENGAGED_NO_PAID" for a in e2_fused_acts), e2_fused_acts
+
+        ten_sum, ten_acts = audit_ten_engine_and_wow_contraction(
+            {
+                "fleet_diagnostics": {"fleet_wow_engaged_delta_pct": -36.7, "prev_7d_fleet_external_engaged": 60},
+                "engines": {
+                    "E5_baipiaoji": {"external_prev7d": {"engagedSessions": 28}, "wow_delta_pct": {"external_engaged_sessions": -46.4}},
+                },
+            },
+            {
+                "active_engines_7d": 1,
+                "dormant_engines_7d": ["ENG_02_PROTOCOL_AGENT_DIST", "ENG_03_WORKFLOW_TEMPLATES", "ENG_04_OSS_LEADERBOARDS", "ENG_05_VIRAL_ARTIFACTS_BC"],
+                "max_single_engine_share_7d_pct": 100.0,
+                "hard_caps": {
+                    "single_channel_concentration_violated_7d": True,
+                    "video_tunnel_vision_violated_24h": True,
+                    "stagnation_auto_pivot_triggered": True,
+                },
+                "stagnation_pivot_engines": ["E4_buysomething_sourceradar"],
+            },
+        )
+        ten_ids = {a["id"] for a in ten_acts}
+        assert "CRO_FLEET_WOW_SEVERE_CONTRACTION" in ten_ids
+        assert "CRO_GA4_WOW_CONTRACTION_E5" in ten_ids
+        assert "CRO_OPS_SINGLE_CHANNEL_CONCENTRATION" in ten_ids
+        assert "CRO_OPS_STAGNATION_PIVOT_REQUIRED" in ten_ids
+        assert "CRO_OPS_DORMANT_ENGINES_7D" in ten_ids
+        assert ten_sum["checked"] is True
+
+        # Malformed non-numeric WoW / scorecard fields must degrade gracefully without ValueError/TypeError
+        mal_sum, mal_acts = audit_ten_engine_and_wow_contraction(
+            {
+                "fleet_diagnostics": {"fleet_wow_engaged_delta_pct": "bad", "prev_7d_fleet_external_engaged": "nope"},
+                "engines": {
+                    "E5_baipiaoji": {"external_prev7d": {"engagedSessions": "bad"}, "wow_delta_pct": {"external_engaged_sessions": "not-a-float"}},
+                    "E1_getecoback_de_au": {"external_prev7d": None, "wow_delta_pct": {"external_engaged_sessions": float("nan")}},
+                },
+            },
+            {
+                "active_engines_7d": "bad",
+                "dormant_engines_7d": "not-a-list",
+                "max_single_engine_share_7d_pct": "nan",
+                "recommended_grade_ceiling": "A+",
+                "final_grade": "A+",
+                "hard_caps": {},
+            },
+        )
+        assert mal_sum["fleet_wow_engaged_delta_pct"] is None and mal_sum["active_engines_7d"] == 0, mal_sum
+        assert mal_sum["dormant_engines_7d"] == [] and mal_sum["recommended_grade_ceiling"] == "A+", mal_sum
+        assert mal_acts == [], mal_acts
+
+    print("ok: opc_cro_ops_audit selftest passed (22 leak detectors + E2 GA4 569305475 fusion + WoW/10-engine drought + malformed coercion + UX guard)")
     return 0
 
 
@@ -1315,6 +1607,7 @@ def run_live_audit(*, check_gh_runs: bool = False) -> dict[str, Any]:
     csv_paths = sorted(glob.glob(os.path.join(ROOT, "sites", "buysomething", "site", "packs", "sample-*.csv")))
     customer_ux = _read_json(os.path.join(ROOT, "data", "opc-customer-ux-audit.json")) or None
     ga4_truth = _read_json(os.path.join(ROOT, "data", "opc-ga4-truth.json")) or None
+    cro_coo_scorecard = _read_json(os.path.join(ROOT, "data", "opc-cro-coo-scorecard.json")) or None
     gh_probe = probe_gh_shorts_and_deploy() if check_gh_runs else None
     growth_pipe_actions = probe_growth_pipes_code_health(ROOT)
 
@@ -1333,6 +1626,7 @@ def run_live_audit(*, check_gh_runs: bool = False) -> dict[str, Any]:
         customer_ux_audit=customer_ux,
         growth_pipe_actions=growth_pipe_actions,
         ga4_truth=ga4_truth,
+        cro_coo_scorecard=cro_coo_scorecard,
     )
 
 

@@ -51,6 +51,10 @@ AUTO_REGENERABLE_CONFLICT_PATHS = frozenset(
         "data/opc-moss-history.json",
         "data/opc-cro-ops-audit.json",
         "docs/opc-cro-ops-review.md",
+        "data/opc-cro-coo-scorecard.json",
+        "docs/opc-cro-coo-scorecard.md",
+        "data/opc-experiment-ledger.jsonl",
+        "docs/opc-experiment-ledger.md",
         "data/opc-ga4-truth.json",
         "docs/opc-ga4-truth.md",
         "docs/opc-rsi-active-surgery.md",
@@ -606,7 +610,15 @@ def selftest() -> int:
         assert r6["committed"] is True, r6
         assert "README.md" in r6["staged_files"] and "new_untracked.txt" in r6["staged_files"], r6
 
-    print("ok: opc_git_ship selftest passed (6/6 scenarios)")
+        for req_path in (
+            "data/opc-cro-coo-scorecard.json",
+            "docs/opc-cro-coo-scorecard.md",
+            "data/opc-experiment-ledger.jsonl",
+            "docs/opc-experiment-ledger.md",
+        ):
+            assert req_path in AUTO_REGENERABLE_CONFLICT_PATHS, f"Missing {req_path}"
+
+    print("ok: opc_git_ship selftest passed (6/6 scenarios + 4 M1 auto-regenerable conflict paths verified)")
     return 0
 
 

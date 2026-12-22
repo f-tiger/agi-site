@@ -545,6 +545,106 @@
       "check_type": "must_contain",
       "pattern": "smiski-secret-odds-guide",
       "rationale": "GA4 v2 Pillar 3: DollScout shopping-contract.mjs must admit /brands/*.html and US secret-odds collector guides (smiski-secret-odds-guide, sonny-angel-secret-robby-odds) for first-party shopping click measurement."
+    },
+    {
+      "rule_id": "RATCHET-053",
+      "tier": "hard",
+      "added_in_round": "chairman-2026-12-22-dual-cadence-10engine-m1",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_cro_coo_scorecard.py",
+      "check_type": "must_contain",
+      "pattern": "ENG_07_AI_VIDEO_SPOKE",
+      "rationale": "Chairman 2026-12-22 Mandate: Anti-Goodhart 10-Engine CRO/COO KPI Scorecard must enforce multiplicative multipliers, all 5 Hard Grade Caps, and hard-cap ENG_07_AI_VIDEO_SPOKE <= 2.0/20 ops points."
+    },
+    {
+      "rule_id": "RATCHET-054",
+      "tier": "hard",
+      "added_in_round": "chairman-2026-12-22-dual-cadence-10engine-m1",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_experiment_ledger.py",
+      "check_type": "must_contain",
+      "pattern": "KILL_AND_PIVOT",
+      "rationale": "Chairman 2026-12-22 Mandate: Isolated T+1/T+3/T+7 experiment attribution ledger must deterministically grade WIN/FLAT/KILL outcomes with KILL_AND_PIVOT without touching bet-outcomes.jsonl."
+    },
+    {
+      "rule_id": "RATCHET-055",
+      "tier": "hard",
+      "added_in_round": "chairman-2026-12-22-dual-cadence-10engine-m1",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_content_atomizer.py",
+      "check_type": "must_contain",
+      "pattern": "auto_post_allowed: false",
+      "rationale": "Chairman 2026-12-22 Mandate: 1-to-N Content Atomizer must compile 8 synchronized native outputs while permanently locking community combat briefs to auto_post_allowed: false (zero auto-posting)."
+    },
+    {
+      "rule_id": "RATCHET-056",
+      "tier": "hard",
+      "added_in_round": "chairman-2026-12-22-dual-cadence-10engine-m1",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_ic_audit_pack.py",
+      "check_type": "must_contain",
+      "pattern": "single_channel_concentration_violated_7d",
+      "rationale": "Chairman 2026-12-22 Mandate: 22:00 IC audit pack must close the 0-commit Grade A loophole, strip opc_ga4_truth from external acquisition, and enforce all 5 Anti-Goodhart caps including single-channel concentration."
+    },
+    {
+      "rule_id": "RATCHET-057",
+      "tier": "hard",
+      "added_in_round": "chairman-2026-12-22-dual-cadence-10engine-m1",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_moss_watchdog.py",
+      "check_type": "must_contain",
+      "pattern": "FLEET_WOW_CONTRACTION_LE_25PCT",
+      "rationale": "Chairman 2026-12-22 Mandate: MOSS watchdog must trigger immediate wakeup on KPI miss-streak, single-channel concentration, 14d stagnation auto-pivot, or Fleet WoW contraction <= -25%."
+    },
+    {
+      "rule_id": "RATCHET-058",
+      "tier": "hard",
+      "added_in_round": "chairman-2026-12-22-dual-cadence-10engine-m1",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "data/rsi-company/org-registry.json",
+      "check_type": "must_contain",
+      "pattern": "ops-ai-distribution-atomizer",
+      "rationale": "Chairman 2026-12-22 Mandate: RSI org-registry must register the 8-specialist cap including ops-ai-distribution-atomizer and ops-revenue-lifecycle-conversion under <=3 concurrent cap."
+    },
+    {
+      "rule_id": "RATCHET-059",
+      "tier": "hard",
+      "added_in_round": "chairman-2026-12-22-dual-cadence-10engine-m1",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_rsi_pain_miner.py",
+      "check_type": "must_contain",
+      "pattern": "PAIN-OPS-ENG01",
+      "rationale": "Chairman 2026-12-22 Mandate: RSI pain miner must dynamically generate PAIN-OPS-ENG01..10 tasks from dormant/underperforming 10-engine scorecard rows while preserving all 5 PAIN-FAMINE-* tasks."
+    },
+    {
+      "rule_id": "RATCHET-060",
+      "tier": "hard",
+      "added_in_round": "chairman-2026-12-22-dual-cadence-10engine-m1",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "tools/fleet/opc_rsi_evolution.py",
+      "check_type": "must_contain",
+      "pattern": "extract_l1_paid_orders_by_engine",
+      "rationale": "Chairman 2026-12-22 Mandate: RSI evolution must extract real settled L1 paid orders, siteready_core netUsd, and non-bot multi-engine b_c stock signals instead of hardcoded 0.0 constants."
+    },
+    {
+      "rule_id": "RATCHET-061",
+      "tier": "hard",
+      "added_in_round": "chairman-2026-12-22-dual-cadence-10engine-m1",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "data/opc-eval/cases/index.json",
+      "check_type": "must_contain",
+      "pattern": "IND-XAI-006",
+      "rationale": "Chairman 2026-12-22 Mandate: Dual-Anchor Casebook must retain all 6 verified 2025-2026 AI-era hyper-ARR cases (IND-XAI-001..006) without evicting IND-REV-001."
+    },
+    {
+      "rule_id": "RATCHET-062",
+      "tier": "hard",
+      "added_in_round": "chairman-2026-12-22-dual-cadence-10engine-m1",
+      "engine_id": "FLEET_GOVERNANCE",
+      "file": "data/opc-moss-charter.json",
+      "check_type": "must_contain",
+      "pattern": "cro_coo_kpi_contract",
+      "rationale": "Chairman 2026-12-22 Mandate: Active MOSS CEO charter must bind the Dual-Cadence 10-Engine cro_coo_kpi_contract and 5 Anti-Goodhart Hard Grade Caps."
     }
   ],
   "two_tier_policy": {

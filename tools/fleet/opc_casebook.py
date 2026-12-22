@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Dual-Anchor OPC Casebook Retriever, Validator & Markdown Renderer.
 
-Manages the 20-case Dual-Anchor Casebook (`data/opc-eval/cases/index.json`):
-  - Track `industry` (60% Ceiling Pull): verified 2025-2026 commercialization benchmarks & playbooks
+Manages the Dual-Anchor Casebook (`data/opc-eval/cases/index.json`):
+  - Track `industry` (60% Ceiling Pull): verified 2025-2026 commercialization & AI-era benchmarks
   - Track `internal` (40% Floor Guard): real repository failures, bot illusions, & guardrail saves
 
 Provides:
@@ -28,7 +28,9 @@ INDEX_PATH = ROOT / "data" / "opc-eval" / "cases" / "index.json"
 CASEBOOK_DIR = ROOT / "docs" / "opc-casebook"
 
 PII_OR_SECRET_PAT = re.compile(
-    r"(?:creem_live_[a-zA-Z0-9]+|re_[a-zA-Z0-9]{16,}|AIza[0-9A-Za-z_-]{20,}|ghp_[a-zA-Z0-9]{20,}|"
+    r"(?:(?<![a-zA-Z0-9_])creem_live_[a-zA-Z0-9_]+|"
+    r"(?<![a-zA-Z0-9_])re_(?:[a-zA-Z0-9]{16,}|[a-zA-Z0-9]{3,}_[a-zA-Z0-9]{10,})(?![a-zA-Z0-9_])|"
+    r"AIza[0-9A-Za-z_-]{20,}|ghp_[a-zA-Z0-9]{20,}|"
     r"[a-zA-Z0-9._%+-]+@(?!mail\.grokbot\.com|thereisnomoat\.fyi|546899\.xyz|agent\.qq\.com|example\.com)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})",
 )
 
@@ -65,7 +67,7 @@ def validate_casebook(doc: dict[str, Any]) -> list[str]:
     raw_blob = json.dumps(doc, ensure_ascii=False)
     pii_match = PII_OR_SECRET_PAT.search(raw_blob)
     if pii_match:
-        errors.append(f"PII or secret token detected in casebook: {pii_match.group(0)[:24]}...")
+        errors.append("PII or secret token detected in casebook (redacted)")
 
     for idx, c in enumerate(cases):
         if not isinstance(c, dict):
@@ -196,7 +198,7 @@ def render_all_markdown(doc: dict[str, Any], out_dir: Path = CASEBOOK_DIR) -> in
         f"- **Total Cases**: `{len(cases)}` (`{len(ind)}` Industry Commercialization Pull + `{len(intl)}` Internal Anti-Regression Floor)",
         "- **Auto-Injection**: Automatically queried by `tools/fleet/opc_founder_scout.py` and `tools/fleet/opc_ic_audit_pack.py` so stateless scheduled tri-cameral runs inherit both industry winning patterns and internal guardrail memory.",
         "",
-        "## Track A: Industry Commercialization Pull Benchmarks (10 Cases · 60% Ceiling Anchor)",
+        f"## Track A: Industry Commercialization Pull Benchmarks ({len(ind)} Cases · 60% Ceiling Anchor)",
         "",
         "| Case ID | Engines | Title | Quantified Benchmark | Eval Links |",
         "| --- | --- | --- | --- | --- |",
@@ -208,7 +210,7 @@ def render_all_markdown(doc: dict[str, Any], out_dir: Path = CASEBOOK_DIR) -> in
     readme_lines.extend(
         [
             "",
-            "## Track B: Internal Anti-Regression & Guardrail Cases (10 Cases · 40% Floor Anchor)",
+            f"## Track B: Internal Anti-Regression & Guardrail Cases ({len(intl)} Cases · 40% Floor Anchor)",
             "",
             "| Case ID | Archetype | Engines | Title | Eval Links |",
             "| --- | --- | --- | --- | --- |",
@@ -230,8 +232,8 @@ def selftest() -> int:
     cases = doc["cases"]
     ind = [c for c in cases if c["track"] == "industry"]
     intl = [c for c in cases if c["track"] == "internal"]
-    assert len(ind) >= 10, f"Expected >= 10 industry cases, got {len(ind)}"
-    assert len(intl) >= 12, f"Expected >= 12 internal cases, got {len(intl)}"
+    assert len(ind) >= 16, f"Expected >= 16 industry cases (incl. IND-XAI-001..006), got {len(ind)}"
+    assert len(intl) >= 13, f"Expected >= 13 internal cases, got {len(intl)}"
 
     rem = retrieve_casebook_reminders(engines=["E2_siteready"], tags=["bounce", "plg"], doc=doc)
     assert len(rem["industry_pull_reminders"]) == 2
@@ -239,11 +241,37 @@ def selftest() -> int:
     assert any("IND-" in r["case_id"] for r in rem["industry_pull_reminders"])
     assert any("CASE-" in r["case_id"] for r in rem["internal_guardrail_reminders"])
 
-    # PII rejection check
-    bad_doc = {"cases": [{**cases[0], "context": "Contact alice.realbuyer@company.de for quote"}]}
-    bad_errs = validate_casebook(bad_doc)
-    assert any("PII" in e for e in bad_errs), f"Expected PII catch, got {bad_errs}"
-    print(f"ok: opc_casebook selftest passed ({len(ind)} industry + {len(intl)} internal cases, zero PII, retrieval verified)")
+    # EVAL-C1-006 non-eviction guard: IND-REV-001 MUST remain in top-2 for E5_baipiaoji + [affiliate, recurring]!
+    rem_e5 = retrieve_casebook_reminders(engines=["E5_baipiaoji"], tags=["affiliate", "recurring"], max_industry=2, doc=doc)
+    e5_ids = [r["case_id"] for r in rem_e5["industry_pull_reminders"]]
+    assert "IND-REV-001" in e5_ids, f"EVAL-C1-006 eviction regression! IND-REV-001 missing from top-2: {e5_ids}"
+
+    # CASE-UX-001 remote-sandbox decoupling check (must match commit 6026492 & AGENTS.md)
+    ux_case = next((c for c in cases if c.get("case_id") == "CASE-UX-001"), {})
+    assert "--mode ci-read" in ux_case.get("how_it_pulls_us", ""), ux_case
+    assert "--mode live post-ship" not in ux_case.get("how_it_pulls_us", ""), ux_case
+
+    # PII & real-format Resend/Creem secret rejection + zero snake_case false positives
+    for bad_tok, forbidden_echo in (
+        ("Contact alice.realbuyer@company.de for quote", "alice.realbuyer@"),
+        ("RESEND_API_KEY=re_12345678_AbCdEfGhIjKlMnOpQrStUvWx", "re_12345678_"),
+        ("RESEND_FLAT=re_1234567890abcdefghij", "re_1234567890"),
+        ("RESEND_TEST=re_test_1234567890abcdef", "re_test_1234"),
+        ("CREEM_LIVE_API_KEY=creem_live_abc_1234567890", "creem_live_abc_"),
+    ):
+        bad_doc = {"cases": [{**cases[0], "context": bad_tok}]}
+        bad_errs = validate_casebook(bad_doc)
+        assert any("PII" in e for e in bad_errs), f"Expected PII/secret catch for {bad_tok!r}, got {bad_errs}"
+        assert forbidden_echo not in " ".join(bad_errs), f"Raw secret echoed in errors: {bad_errs}"
+    for safe_tok in (
+        "sre_cap_violated_24h",
+        "exposure_clock_locked_engines",
+        "require_daily_revenue_bearing_ship",
+        "re_run_monthly_audit_check",
+        "re_evaluate_daily_pipeline_score",
+    ):
+        assert PII_OR_SECRET_PAT.search(safe_tok) is None, f"False positive on benign identifier {safe_tok!r}"
+    print(f"ok: opc_casebook selftest passed ({len(ind)} industry + {len(intl)} internal cases, zero PII, retrieval & EVAL-C1-006 verified)")
     return 0
 
 

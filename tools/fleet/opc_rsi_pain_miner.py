@@ -387,6 +387,236 @@ def _scan_v34_growth_cro_pipes(root: Path) -> dict[str, Any]:
     }
 
 
+_OPS_ENGINE_PAIN_CATALOG: dict[str, dict[str, Any]] = {
+    "ENG_01_SEARCH_GEO_DIET": {
+        "pain_id": "PAIN-OPS-ENG01",
+        "engine_id": "E2_siteready_b2b",
+        "bandit_arm": "E2_gsc_indexed_hub_authority_bridge",
+        "direction_id": "ops_eng01_search_geo_diet",
+        "specialist_agent_id": "ops-ai-distribution-atomizer",
+        "title": "ENG_01 Search + AI-Search GEO/AEO & Crawl-Budget Diet Activation",
+        "buyer_pain": "Active fleet hosts lack unified 6-host IndexNow, llms.txt v2.1/llms-full.txt coverage, and noindex pruning on 0-impression filler pages.",
+        "attached_trafficked_hub": "https://agiscorecard.com/ & https://siteready.agiscorecard.com/",
+        "expected_14d_human_exposures": 35,
+        "expected_delta_daily_arrival_rate": 1.6,
+        "expected_delta_stock": 2.0,
+        "action_kind": "external_acquisition",
+        "traffic_signal_score": 88.0,
+        "checkout_proximity_score": 82.0,
+        "same_day_ship_score": 92.0,
+        "solution_summary": "Push truthful static <lastmod>, 6-host IndexNow, llms.txt v2.1 + llms-full.txt, and noindex,follow on 0-impression thin filler.",
+        "target_files": [".github/workflows/agi-indexnow.yml", "sites/baipiaoji/llms.txt", "sites/buysomething/site/llms-full.txt"],
+        "verification_cmds": ["python3 tools/fleet/opc_cro_coo_scorecard.py --selftest"],
+    },
+    "ENG_02_PROTOCOL_AGENT_DIST": {
+        "pain_id": "PAIN-OPS-ENG02",
+        "engine_id": "E2_siteready_b2b",
+        "bandit_arm": "E2_oss_github_action_funnel",
+        "direction_id": "ops_eng02_protocol_agent_distribution",
+        "specialist_agent_id": "ops-ai-distribution-atomizer",
+        "title": "ENG_02 Protocol & Agent-Led Distribution (Dual A2A Cards, SKILL.md, Zero-Auth GET, PR Bot)",
+        "buyer_pain": "External AI agents (Claude Code, Cursor, Codex, ChatGPT) cannot discover fleet tools without canonical /.well-known/agent-card.json + agent.json, SKILL.md, and zero-auth HTTP GET oracles.",
+        "attached_trafficked_hub": "https://github.com/f-tiger/siteready-ai & https://siteready.agiscorecard.com/",
+        "expected_14d_human_exposures": 40,
+        "expected_delta_daily_arrival_rate": 1.7,
+        "expected_delta_stock": 2.5,
+        "action_kind": "external_acquisition",
+        "traffic_signal_score": 90.0,
+        "checkout_proximity_score": 84.0,
+        "same_day_ship_score": 91.0,
+        "solution_summary": "Ship identical /.well-known/agent-card.json & agent.json across all 6 hosts, installable SKILL.md packs, sticky PR-comment GitHub Action, and MCP 1.0.1 parity (obeying CASE-BOT-002).",
+        "target_files": ["sites/agiscorecard/.well-known/agent-card.json", "sites/buysomething/site/SKILL.md"],
+        "verification_cmds": ["python3 tools/fleet/opc_cro_coo_scorecard.py --selftest"],
+    },
+    "ENG_03_WORKFLOW_TEMPLATES": {
+        "pain_id": "PAIN-OPS-ENG03",
+        "engine_id": "E4_buysomething_sourceradar",
+        "bandit_arm": "E4_chatgpt_sku_modal_inline_creem",
+        "direction_id": "ops_eng03_workflow_n8n_templates",
+        "specialist_agent_id": "ops-ai-distribution-atomizer",
+        "title": "ENG_03 Forkable n8n & GitHub Actions Workflow Template Distribution",
+        "buyer_pain": "Automation builders on n8n and GitHub Actions lack ready-to-import JSON/YAML recipes calling our live public compliance, tariff, and quota endpoints.",
+        "attached_trafficked_hub": "https://source.agiscorecard.com/ & https://github.com/f-tiger/siteready-ai",
+        "expected_14d_human_exposures": 30,
+        "expected_delta_daily_arrival_rate": 1.4,
+        "expected_delta_stock": 2.2,
+        "action_kind": "external_acquisition",
+        "traffic_signal_score": 86.0,
+        "checkout_proximity_score": 80.0,
+        "same_day_ship_score": 93.0,
+        "solution_summary": "Publish validated importable n8n JSON templates and GitHub Actions YAML recipes wired to live zero-auth fleet endpoints with zero hardcoded secrets.",
+        "target_files": ["tools/fleet/opc_content_atomizer.py"],
+        "verification_cmds": ["python3 tools/fleet/opc_content_atomizer.py --selftest"],
+    },
+    "ENG_04_OSS_LEADERBOARDS": {
+        "pain_id": "PAIN-OPS-ENG04",
+        "engine_id": "E4_buysomething_sourceradar",
+        "bandit_arm": "E4_chatgpt_sku_modal_inline_creem",
+        "direction_id": "ops_eng04_oss_ego_bait_leaderboards",
+        "specialist_agent_id": "ops-ai-distribution-atomizer",
+        "title": "ENG_04 Open-Source Wedge & Public Live 'Ego-Bait' Benchmark Leaderboards (DR96)",
+        "buyer_pain": "99% of AI answer engine citations come from third-party datasets and ranked leaderboards; static landing pages without CC-BY-4.0 DR96 mirrors earn zero external citations.",
+        "attached_trafficked_hub": "https://github.com/f-tiger/verified-ai-free-tiers & https://source.agiscorecard.com/",
+        "expected_14d_human_exposures": 45,
+        "expected_delta_daily_arrival_rate": 1.8,
+        "expected_delta_stock": 2.5,
+        "action_kind": "external_acquisition",
+        "traffic_signal_score": 91.0,
+        "checkout_proximity_score": 85.0,
+        "same_day_ship_score": 90.0,
+        "solution_summary": "Publish live public ranked leaderboards + CC-BY-4.0 CSV/JSON mirrors on GitHub DR96 & fleet sites from real on-disk datasets.",
+        "target_files": ["sites/buysomething/site/tariff-shock-index.html", "sites/baipiaoji/leaderboard/"],
+        "verification_cmds": ["python3 tools/fleet/opc_cro_coo_scorecard.py --selftest"],
+    },
+    "ENG_05_VIRAL_ARTIFACTS_BC": {
+        "pain_id": "PAIN-OPS-ENG05",
+        "engine_id": "E5_baipiaoji",
+        "bandit_arm": "E5_oauth_submit_traffic_proof_paywall",
+        "direction_id": "ops_eng05_viral_artifacts_bc_flywheel",
+        "specialist_agent_id": "ops-revenue-lifecycle-conversion",
+        "title": "ENG_05 Artifact-as-Distribution & Viral SVG Badge / Widget Flywheel (b_c > 0)",
+        "buyer_pain": "Users run audits, submit SaaS tools, and calculate landed costs without getting a 1-click embeddable SVG badge, iframe widget, or watermarked share card that compounds external backlinks.",
+        "attached_trafficked_hub": "https://baipiaoji.com/submit & https://siteready.agiscorecard.com/",
+        "expected_14d_human_exposures": 50,
+        "expected_delta_daily_arrival_rate": 1.7,
+        "expected_delta_stock": 2.8,
+        "action_kind": "external_acquisition",
+        "traffic_signal_score": 92.0,
+        "checkout_proximity_score": 88.0,
+        "same_day_ship_score": 91.0,
+        "solution_summary": "Ship 1-click pre-selected SVG badges, /api/verify-badge live verification, iframe widget modals, and shareable watermarked cards across E1..E5 & F0.",
+        "target_files": ["sites/baipiaoji/functions/api/verify-badge.js", "tools/fleet/backlinks.py"],
+        "verification_cmds": ["python3 tools/fleet/opc_cro_coo_scorecard.py --selftest"],
+    },
+    "ENG_06_ATOMIZER_SHIP_LOUDLY": {
+        "pain_id": "PAIN-OPS-ENG06",
+        "engine_id": "E2_siteready_b2b",
+        "bandit_arm": "E2_b2b_prefilled_audit_to_creem",
+        "direction_id": "ops_eng06_atomizer_ship_loudly_weekly",
+        "specialist_agent_id": "ops-ai-distribution-atomizer",
+        "title": "ENG_06 Weekly 'Ship Loudly' 1-to-N Content Atomization Sprint (8 Synchronized Outputs)",
+        "buyer_pain": "Quiet git commits generate zero external reach; every weekly flagship drop must compile automatically into Web+IndexNow, CSV+Release, A2A, X thread+SVG card, Shorts hook, Atom XML, embed+n8n, and read-only combat brief.",
+        "attached_trafficked_hub": "https://agiscorecard.com/ & https://siteready.agiscorecard.com/benchmarks",
+        "expected_14d_human_exposures": 40,
+        "expected_delta_daily_arrival_rate": 1.6,
+        "expected_delta_stock": 2.2,
+        "action_kind": "external_acquisition",
+        "traffic_signal_score": 89.0,
+        "checkout_proximity_score": 84.0,
+        "same_day_ship_score": 94.0,
+        "solution_summary": "Run tools/fleet/opc_content_atomizer.py on a verified weekly flagship manifest, register in opc_experiment_ledger.py, and publish synchronized multi-channel assets.",
+        "target_files": ["tools/fleet/opc_content_atomizer.py", "data/opc-atomizer-packs/"],
+        "verification_cmds": ["python3 tools/fleet/opc_content_atomizer.py --selftest"],
+    },
+    "ENG_07_AI_VIDEO_SPOKE": {
+        "pain_id": "PAIN-OPS-ENG07",
+        "engine_id": "E1_getecoback_de_au",
+        "bandit_arm": "E1_de_high_euro_short_to_go",
+        "direction_id": "ops_eng07_balanced_video_spoke",
+        "specialist_agent_id": "ops-ai-distribution-atomizer",
+        "title": "ENG_07 Balanced AI Video Spoke (17:00 UTC Locked, Strictly <= 2/20 Ops Pts)",
+        "buyer_pain": "Short-form video demos and Shorts must stay 1:1 synced with /go.html #code bridges and TikTok KV refresh persistence without ever becoming a single-channel monoculture.",
+        "attached_trafficked_hub": "https://getecoback.com/go.html",
+        "expected_14d_human_exposures": 25,
+        "expected_delta_daily_arrival_rate": 1.2,
+        "expected_delta_stock": 1.5,
+        "action_kind": "external_acquisition",
+        "traffic_signal_score": 78.0,
+        "checkout_proximity_score": 76.0,
+        "same_day_ship_score": 88.0,
+        "solution_summary": "Maintain 17:00 UTC daily Shorts + /go.html short-code sync, harden TikTok KV token refresh, and generate $0 Playwright/FFmpeg demo clips as strictly 1 of 10 engines.",
+        "target_files": ["ecoback_shorts/tiktok_api_publisher.py"],
+        "verification_cmds": ["python3 tools/fleet/opc_cro_ops_audit.py --selftest"],
+    },
+    "ENG_08_COMPETITOR_VACUUM": {
+        "pain_id": "PAIN-OPS-ENG08",
+        "engine_id": "E2_siteready_b2b",
+        "bandit_arm": "E2_b2b_prefilled_audit_to_creem",
+        "direction_id": "ops_eng08_competitor_vacuum_profound",
+        "specialist_agent_id": "ops-revenue-lifecycle-conversion",
+        "title": "ENG_08 Competitor-Vacuum & High-Intent Comparison Warfare (/vs/profound & 2027-02-18 EU DPP)",
+        "buyer_pain": "Profound retired Starter/Growth self-serve plans in Sept 2026 (Enterprise custom-quote only), stranding high-intent SMB/Agency buyers seeking $9.90-$499 self-serve AEO & compliance tools.",
+        "attached_trafficked_hub": "https://siteready.agiscorecard.com/vs/profound",
+        "expected_14d_human_exposures": 40,
+        "expected_delta_daily_arrival_rate": 1.7,
+        "expected_delta_stock": 2.0,
+        "action_kind": "external_acquisition",
+        "traffic_signal_score": 91.0,
+        "checkout_proximity_score": 94.0,
+        "same_day_ship_score": 90.0,
+        "solution_summary": "Ship factual, source-cited /vs/profound self-serve rescue page + 2027-02-18 EU Battery DPP & exact-model comparison wedges wired to 30s instant audit & Creem checkout.",
+        "target_files": ["../siteready-cloud-private/apps/web/src/app/(marketing)/vs/profound/page.tsx"],
+        "verification_cmds": ["python3 tools/fleet/opc_cro_coo_scorecard.py --selftest"],
+    },
+    "ENG_09_MONETIZATION_LIFECYCLE": {
+        "pain_id": "PAIN-OPS-ENG09",
+        "engine_id": "E2_siteready_b2b",
+        "bandit_arm": "E2_b2b_prefilled_audit_to_creem",
+        "direction_id": "ops_eng09_monetization_price_ladder_lifecycle",
+        "specialist_agent_id": "ops-revenue-lifecycle-conversion",
+        "title": "ENG_09 Full-Funnel Monetization Ladder, Checkout Rescue & Compliant Lifecycle Ops",
+        "buyer_pain": "Engaged buyers on SiteReady, SourceRadar, BaiPiaoJi, and DollScout drop off before Creem/Amazon checkout without clear $9.90/$29 -> $79/$499 ladders, opt-in alerts, or abandoned-checkout rescue.",
+        "attached_trafficked_hub": "https://siteready.agiscorecard.com/ & https://source.agiscorecard.com/",
+        "expected_14d_human_exposures": 35,
+        "expected_delta_daily_arrival_rate": 0.6,
+        "expected_delta_stock": 1.5,
+        "action_kind": "policy_or_offer",
+        "traffic_signal_score": 88.0,
+        "checkout_proximity_score": 95.0,
+        "same_day_ship_score": 91.0,
+        "solution_summary": "Surface above-fold $9.90/$29/$39/$79/$499 Creem ladders, live opt-in quota/drift alerts (0 DE_EU, 0 cold /submit), and abandoned checkout rescue under <2.0% bounce / <0.1% complaint circuit breakers.",
+        "target_files": ["sites/buysomething/site/index.html", "sites/baipiaoji/functions/api/dispatch-changes.js"],
+        "verification_cmds": ["python3 tools/fleet/opc_cro_ops_audit.py --selftest"],
+    },
+    "ENG_10_EXPERIMENTS_GOVERNANCE": {
+        "pain_id": "PAIN-OPS-ENG10",
+        "engine_id": "E5_baipiaoji",
+        "bandit_arm": "E5_high_dwell_planner_and_search_gap",
+        "direction_id": "ops_eng10_experiment_closure_governance",
+        "specialist_agent_id": "ops-revenue-lifecycle-conversion",
+        "title": "ENG_10 Closed-Loop T+1/T+3/T+7 Experiment Attribution & Anti-Goodhart Governance Closure",
+        "buyer_pain": "Unregistered campaigns or ungraded due T+7 experiments degrade m_experiment_closure (0.85x) and hide WIN/KILL learning across all 10 engines.",
+        "attached_trafficked_hub": "https://agiscorecard.com/",
+        "expected_14d_human_exposures": 25,
+        "expected_delta_daily_arrival_rate": 0.4,
+        "expected_delta_stock": 1.2,
+        "action_kind": "policy_or_offer",
+        "traffic_signal_score": 80.0,
+        "checkout_proximity_score": 80.0,
+        "same_day_ship_score": 95.0,
+        "solution_summary": "Register every operational campaign in opc_experiment_ledger.py, grade due T+1/T+3/T+7 checkpoints (>=80% closure), and scale WINs while killing/pivoting stagnant channels.",
+        "target_files": ["tools/fleet/opc_experiment_ledger.py", "data/opc-experiment-ledger.jsonl"],
+        "verification_cmds": ["python3 tools/fleet/opc_experiment_ledger.py --selftest --grade-due --write"],
+    },
+}
+
+
+def build_ops_engine_pains(scorecard: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Generates PAIN-OPS-ENG01..10 for dormant or underperforming AI-native ops engines."""
+    if not isinstance(scorecard, dict) or not scorecard:
+        return []
+    eng_map = scorecard.get("engines_10")
+    if not isinstance(eng_map, dict):
+        return []
+
+    out: list[dict[str, Any]] = []
+    for ops_eid, tpl in _OPS_ENGINE_PAIN_CATALOG.items():
+        row = eng_map.get(ops_eid)
+        if not isinstance(row, dict):
+            continue
+        actions_7d = int(row.get("actions_7d") or 0)
+        pts = float(row.get("pts_awarded") or 0.0)
+        status = str(row.get("status") or "DORMANT").upper()
+        if actions_7d == 0 or pts < 1.0 or status in ("DORMANT", "UNDERPERFORMING", "NEEDS_ACTIVATION"):
+            cand = dict(tpl)
+            cand["ops_engine_id"] = ops_eid
+            cand["funnel_stage"] = "STAGE_1_TRAFFIC_STARVED" if cand["action_kind"] == "external_acquisition" else "STAGE_2_CONVERSION_LEAK"
+            cand["tier"] = "TIER_P1_10ENGINE_OPS_ACTIVATION"
+            cand["scorecard_status_snapshot"] = {"status": status, "actions_7d": actions_7d, "pts_awarded": pts}
+            out.append(cand)
+    return out
+
+
 def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None = None) -> dict[str, Any]:
     now_dt = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     today_utc = today_override or now_dt.date()
@@ -398,6 +628,7 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
     cmo = _read_json(root / "data" / "cmo-monitor" / "latest.json", default={})
     okr = _read_json(root / "data" / "opc-okr-ledger.json", default={})
     bets_doc = _read_json(root / "data" / "fleet-bets.json", default={})
+    cro_coo_scorecard = _read_json(root / "data" / "opc-cro-coo-scorecard.json", default={})
 
     phase_cfg = memory.get("phase_state") or {}
     min_exposures = int(phase_cfg.get("min_expected_14d_human_exposures") or 15)
@@ -1025,6 +1256,9 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
             }
         )
 
+    # 10-Engine AI-Native Operations Pains (PAIN-OPS-ENG01..10) driven by data/opc-cro-coo-scorecard.json
+    raw_candidates.extend(build_ops_engine_pains(cro_coo_scorecard))
+
     ticket_by_engine = {
         "E1_getecoback_de_au": 1.67,
         "E2_siteready_b2b": 150.0,
@@ -1248,12 +1482,28 @@ def selftest() -> int:
     assert live["accepted_count"] >= 5, live
     assert live["resolved_in_code_count"] >= 1, live
     assert "engine_famine_regimes" in live and len(live["engine_famine_regimes"]) == 5, live
-    assert str(live["top_1_pain_id"]).startswith("PAIN-FAMINE-"), live["top_1_pain_id"]
+    assert str(live["top_1_pain_id"]).startswith(("PAIN-FAMINE-", "PAIN-OPS-")), live["top_1_pain_id"]
     assert PII_OR_SECRET_PAT.search(json.dumps(live, ensure_ascii=False)) is None
+
+    # 7. build_ops_engine_pains deterministically generates PAIN-OPS-ENG01..10 with valid specialists & zero PII
+    mock_sc = {
+        "engines_10": {
+            eid: {"engine_id": eid, "actions_7d": 0, "pts_awarded": 0.0, "status": "DORMANT"}
+            for eid in _OPS_ENGINE_PAIN_CATALOG
+        }
+    }
+    ops_pains = build_ops_engine_pains(mock_sc)
+    assert len(ops_pains) == 10, f"Expected 10 PAIN-OPS-* items, got {len(ops_pains)}"
+    ops_ids = [p["pain_id"] for p in ops_pains]
+    for idx in range(1, 11):
+        assert f"PAIN-OPS-ENG{idx:02d}" in ops_ids, f"Missing PAIN-OPS-ENG{idx:02d} in {ops_ids}"
+    valid_specs = {"ops-ai-distribution-atomizer", "ops-revenue-lifecycle-conversion"}
+    assert all(p["specialist_agent_id"] in valid_specs for p in ops_pains), ops_pains
+    assert PII_OR_SECRET_PAT.search(json.dumps(ops_pains, ensure_ascii=False)) is None
 
     print(
         f"ok: opc_rsi_pain_miner traffic-famine selftest passed "
-        f"(6/6 invariants, active={live['accepted_count']}, top1={live['top_1_pain_id']}, resolved={live['resolved_in_code_count']})"
+        f"(7/7 invariants, active={live['accepted_count']}, top1={live['top_1_pain_id']}, resolved={live['resolved_in_code_count']})"
     )
     return 0
 

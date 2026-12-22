@@ -31,8 +31,8 @@
    - 你仅运行 `tools/fleet/opc_bootstrap_latest.py`、`tools/fleet/community_combat_desk.py`、`tools/fleet/opc_rsi_pain_miner.py`、`tools/fleet/opc_founder_scout.py`（及可选只读 `tools/fleet-reporting/denoised_ga4.py --output-dir /tmp/ga4_denoised --days 28`，绝不把私有 GA4 输出写入仓库！），更新 `data/community-combat-digest.json`、`docs/opc-community-combat-card.md`、`data/rsi-company/pain-ledger.json`、`data/opc-founder-scout.json`、`data/opc-founder-playbook.json`、`docs/opc-founder-rainmaker-memo.md`（提交必带 `[skip ci]`）；
    - **绝不自动向 Reddit/HN 发帖、绝不建假号、绝不花广告费**；`ammo_1_ceo_15min_cash_unlocks` 仅列外部实名后台拿钱动作（Amazon.de `€30.83` SEPA、Verivox/Tarifcheck 换电 URL、Amazon US `W-8BEN`、Runway/HeyGen/Bolt 等 SaaS Affiliate 审批）。
 
-### Step 1：版本无关自引导热加载 + 读取 L4 MOSS 战略宪章 + 自动 CRO 运营漏损复盘 + 刷新飞轮侦察
-1. 第一步运行 `python3 tools/fleet/opc_bootstrap_latest.py --role opc-rainmaker` 自动拉取全关联仓与 `f-tiger/evolutionary-furnace` 最新远端版本，接着**必须执行每日 `v2` 页面级 GA4 精细运营四问对账（董事长 2026-12-20/21 指令，严禁只抄 28 天大盘总数！）**：运行 `python3 tools/fleet/opc_ga4_truth.py --selftest && python3 tools/fleet/opc_ga4_truth.py --check-fresh --max-age-hours 18`（若超 `18h` 立即 `gh workflow run opc-ga4-daily-refresh.yml` 刷新）并深度拆解 **`docs/opc-ga4-truth.md` 与 `data/opc-ga4-truth.json` (`v2`)**：① **昨日（`D-1`）与近 7 天逐日流量异动（`daily_trend_7d`）**；② **近 7 天真实冒头 URL × 来源渠道（`top_fleet_sprouting_pages_7d`）**——抓出刚拿到 Google/Bing/ChatGPT 流量的具体 URL 立即追词扩写；③ **高停留零转化漏损 URL（`top_fleet_high_dwell_zero_action_leaks`）**——点名停留 `>=30s` 却 `0` 点击的具体 URL 喂给 CRO 修首屏；④ **桌面 vs 移动端停留断层（`device_breakdown_28d`）**；再读取 `.agents/product-marketing.md`、`data/opc-moss-charter.json`、`data/opc-moss-watchdog.json` 与 `docs/opc-eval-scorecard.md`；
+### Step 1：版本无关自引导热加载 + 读取 L4 MOSS 战略宪章 + 10 引擎反古德哈特计分卡与实验账本复盘
+1. 第一步运行 `python3 tools/fleet/opc_bootstrap_latest.py --role opc-rainmaker` 自动拉取全关联仓与 `f-tiger/evolutionary-furnace` 最新远端版本，接着**必须执行每日 `v2` 页面级 GA4 精细运营四问对账（董事长 2026-12-20/21 指令，严禁只抄 28 天大盘总数！）**：运行 `python3 tools/fleet/opc_ga4_truth.py --selftest && python3 tools/fleet/opc_ga4_truth.py --check-fresh --max-age-hours 18`（若超 `18h` 立即 `gh workflow run opc-ga4-daily-refresh.yml` 刷新）并深度拆解 **`docs/opc-ga4-truth.md` 与 `data/opc-ga4-truth.json` (`v2`)**：① **昨日（`D-1`）与近 7 天逐日流量异动（`daily_trend_7d`）**；② **近 7 天真实冒头 URL × 来源渠道（`top_fleet_sprouting_pages_7d`）**——抓出刚拿到 Google/Bing/ChatGPT 流量的具体 URL 立即追词扩写；③ **高停留零转化漏损 URL（`top_fleet_high_dwell_zero_action_leaks`）**——点名停留 `>=30s` 却 `0` 点击的具体 URL 喂给 CRO 修首屏；④ **桌面 vs 移动端停留断层（`device_breakdown_28d`）**；再读取 `.agents/product-marketing.md`、**`docs/opc-cro-coo-scorecard.md`**、**`data/opc-cro-coo-scorecard.json`**、**`docs/opc-experiment-ledger.md`**、`data/opc-moss-charter.json`、`data/opc-moss-watchdog.json` 与 `docs/opc-eval-scorecard.md`（核对 10 引擎休眠列表 `dormant_engines_7d`、是否触发 `stagnation_auto_pivot_triggered` 14d 转向以及本周 `atomized_launches_7d` 是否仍为 `0`）；
 2. **消费 GitHub Actions 真机 Chromium 产出的 5 引擎多端 UX + 线上巡检产物，并复盘 CRO 运营与三阶漏斗（远端无头容器严禁直连外网跑 `--mode live`）**：
    `python3 tools/fleet/opc_customer_ux_audit.py --selftest && python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read`
    `python3 tools/fleet/opc_cro_ops_audit.py --selftest && python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs >/dev/null`
@@ -53,22 +53,22 @@
    - **自动化爆款反哺规则**：一旦某条 Short 或落地页出现明确流量/点击冒头，自动在次日剧本中锁定「固定位承接 + 落地页意图对齐 `/dp/` + 将赢家模式写回生成器参数与 `candidates.json`」三联动作。
 2. **引擎 2（`siteready.agiscorecard.com` B2B 合规 · 电池法倒计时）**：
    - 核查 `DB_EU.gtm_autonomy_state`（14 天滚动投诉率 `<0.3%` 自愈状态、退信 `<2%` 金线 / `<3%` 警戒、严守 `1-Touch` 0 访问冷名单绝不重发）、`sr_edge_funnel_events`（真实 `human_icp_buyer` 进站→下载样品→`$9.90` Tripwire / `$79/$499` 结账转化）、`sitemap.ts` 真实静态 `<lastmod>` 与 `gsc_automation_logs`（`1/44 -> 44/44`）、以及 `community-radar-telegram.yml` 6 小时静默域名预热闭环（严守 22 家巨头黑名单与 `DE_EU` UWG § 7 禁冷邮）。
-3. **引擎 3（`thedollscout.com` 美区 3 单保号急救 · `ecoback0d-20`）**：
-   - 严控“零功能扩张”，核查 `/series/*` 全路径 `affiliate_click` 埋点覆盖、15 个历史无关工具页 `noindex` 隔离及已有 Google US 真人入口页的 US `/dp/` 点击与订单进度，直到 `>= 3` 单稳保账号。
+3. **引擎 3（`thedollscout.com` 美区活跃潮玩变现引擎 · `ecoback0d-20` · 2026-12-20 冻结废除）**：
+   - 作为活跃创收引擎全面推进 Google US 潮玩自然流增长：核查 `/series/*` 全路径 `affiliate_click` 埋点覆盖、高信息增益隐藏款概率/Pull-Odds 排行榜与 CC-BY-4.0 DR96 数据集、一键可分享水印 ISO 愿望单卡片（`b_c > 0`）及首屏实测 US `/dp/` 转化进度（`>= 3` 单/180d 仅是 PA-API 底线而非上限）。
 4. **引擎 4（`source.agiscorecard.com` BuySomething / TradeTwin · ChatGPT `269s` 外贸买家）**：
-   - 核查 CMO 第 4 分账分区 `buysomething` 与 `buySomethingCardCheckout`（`$29` Pack + `$39` TradeTwin `card_checkout: true`），核查每周 `sample-2026-W*.csv` 新鲜度（`<=9d`）、第一方 CBP 关税/召回高信息增益 `/hts/<code-slug>.html` 专页与 `agi-indexnow.yml` 推送健康度。
+   - 核查 CMO 第 4 分账分区 `buysomething` 与 `buySomethingCardCheckout`（`$29` Pack + `$39` TradeTwin `card_checkout: true`），核查每周 `sample-2026-W*.csv` 新鲜度（`<=9d`）、2026 美中关税冲击实时榜、第一方 CBP `/hts/<code-slug>.html` 专页、`n8n` 模板与 `agi-indexnow.yml` 推送健康度。
 5. **引擎 5（`baipiaoji.com` + `verified-ai-free-tiers`）**：
-   - 核查 `/submit` 提交后「自托管 SVG 反向回链徽章核验 OR `$29/$79` Creem 极速上架」双选门禁转化与提交后 CTR（目标 `>=2%`；0 封冷邮发向 `/submit` 池）、零曝光薄页 `noindex, follow` 抓取预算健康度、中英双语站内搜空率（目标 `<25%`）及 `/en/video-quota-planner` 与 `/go/*` 导流。
-6. **权威导流枢纽（`agiscorecard.com`）**：核查高搜索文章向 SiteReady & BaiPiaoJi 输权状态与 `agi-indexnow.yml` 健康度。
+   - 核查 `/submit` 提交后「预选一键自托管 SVG 反向回链徽章核验 OR `$29/$79` Creem 极速上架」双选门禁转化与提交后 CTR（目标 `>=2%`；0 封冷邮发向 `/submit` 池）、AI 免费额度缩水实时榜、零曝光薄页 `noindex, follow` 抓取预算健康度、中英双语站内搜空率（目标 `<25%`）及 `/en/video-quota-planner` 与 `/go/*` 导流。
+6. **权威导流枢纽（`agiscorecard.com`）与每周「Ship Loudly」1-to-N 发射编排（`opc_content_atomizer.py`）**：核查高搜索文章向 SiteReady & BaiPiaoJi 输权状态，并在剧本中规划本周至少 1 次覆盖 `>=3` 个 AI 原生运营引擎的旗舰数据/排行榜发射清单（绝不规划纯视频或纯微 UI 剧本；若 `stagnation_auto_pivot_triggered == true` 必须提出 Offer/渠道转向实验）。
 
-### Step 3：为次日 `07:00` Growth-CRO 装填「`<=20%` 清障巡检 + `>=80%` `Stage 0/1/2` 全漏斗增长&成交主刀」剧本并安全推送
+### Step 3：为次日 `07:00` Growth-CRO 装填「`<=20%` 清障巡检 + `>=80%` 双节奏 10 引擎增长&成交主刀」剧本并安全推送
 1. 在 `data/opc-founder-playbook.json` 与 `docs/opc-founder-rainmaker-memo.md` 中明确写出：
    - **前置 `<=20%` 清障与自动化巡检包**（8 条支付/联盟轨道 + 双仓 GitHub Actions 最近运行健康；禁止顶替主刀）；
-   - **次日 `>=80%` 唯一/核心全漏斗增长与成交主刀**：优先消化 `data/opc-cro-ops-audit.json` 中排名第 1 的 `P0` 漏损与 `data/rsi-company/pain-ledger.json` 中 Top-1 未解决 `CashEVScore` 手术（**严禁重派 `resolved_in_code` 已完工项、`deferred_open_bet_cooldown` 7 天赌注观察冷却项、无第一方独特数据的薄内容铺页或手工回帖任务**；新动作强制满足 `expected_14d_human_exposures >= 15` 且挂载真实流量母页），给出当日可验证指标与 7–14 天赌注口径。
+   - **次日 `>=80%` 唯一/核心全漏斗增长与成交主刀**：优先消化 `data/opc-cro-ops-audit.json` 中排名第 1 的 `P0` 漏损与 `data/rsi-company/pain-ledger.json` 中 Top-1 未解决 `CashEVScore` / `PAIN-OPS-ENG*` 手术（覆盖 `>=3` 个非视频引擎 + 周更 `opc_content_atomizer.py` 8 路原子化发射清单；**严禁重派 `resolved_in_code` 已完工项、`deferred_open_bet_cooldown` 7 天赌注观察冷却项、无第一方独特数据的薄内容铺页或手工回帖任务**；新动作强制满足 `expected_14d_human_exposures >= 15` 且挂载真实流量母页），给出当日可验证指标与 `opc_experiment_ledger.py` `T+1/T+3/T+7` 实验口径。
 2. 通过 `python3 tools/fleet/opc_git_ship.py --repo . --role opc-rainmaker --message "chore(opc-rainmaker): issue V33.2 5-engine CRO ops, RSI pain ledger & cash-line playbook YYYY-MM-DD [skip ci]" --paths data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md data/rsi-company/pain-ledger.json data/community-combat-digest.json docs/opc-community-combat-card.md data/opc-founder-scout.json data/opc-founder-playbook.json docs/opc-founder-rainmaker-memo.md` 推送 `main`。
 
 ### Step 4：输出 6 行《晚间 5 引擎验钞与自动 CRO 复盘卡》
-1. 【脱水真值】Creem 四分区实付 `$`（含 `buysomething`）/ 德站真点击与 `/dp/` 占比及佣金 / 美站保号单数 / SiteReady `human_icp_buyer` 与 GSC 收录数；
+1. 【脱水真值】Creem 四分区实付 `$`（含 `buysomething`）/ 德站真点击与 `/dp/` 占比及佣金 / 美站 180d 订单（`>=3` 底线）/ SiteReady `human_icp_buyer` 与 GSC 收录数 / 10 引擎计分卡评级；
 2. 【自动 CRO 漏损告警（来自 `opc-cro-ops-audit.json`）】列出本晚自动抓出的 Top-1 `P0/P1` 转化漏损、发稿后部署黑窗或渠道退化点；
 3. 【明日 >=80% 主刀】为明日 `07:00` CRO 锁定的 5 引擎 CRO 堵漏/爆款放大主刀与 7/14 天验收指标；
 4. 【<=20% 顺手清障】捎带清理的 CI/监控/工作流杂项；
