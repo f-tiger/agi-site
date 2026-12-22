@@ -283,11 +283,16 @@
 
   function mountCalcCardsInContainer(container) {
     if (!container || container.querySelector('[data-calc-monetize="1"]')) return;
-    if (isZeroAmazonEditorialPath((location.pathname || "").toLowerCase())) return;
+    var p = (location.pathname || "").toLowerCase();
+    if (isZeroAmazonEditorialPath(p) || /btu-rechner/.test(p)) return;
     if (container.hidden) return;
+    if (container.querySelector('a[href*="#hohe-kuehllast"]')) return;
     var text = (container.textContent || "").trim();
     if (!text || text.length < 8) return;
-    if (!/(?:€|EUR|kWh|Watt|BTU|Jahr|Monat|Tag)/i.test(text)) return;
+    var unitRe = container.id === "eb-sz-res"
+      ? /(?:€|EUR|kWh|Watt|BTU|Jahr|Monat|Tag)/i
+      : /(?:€|EUR|kWh|Watt|Jahr|Monat|Tag)/i;
+    if (!unitRe.test(text)) return;
     if (/Gib die Leistungsaufnahme vom Typenschild ein/i.test(text)) return;
 
     // If container is an inline <output>, mount inside its parent section right after <output>
