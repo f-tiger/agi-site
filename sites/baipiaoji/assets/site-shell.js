@@ -176,6 +176,8 @@ function ensureSubmitDrawer(){
               <button type="button" class="bpj-drawer-badge-tab" role="tab" aria-selected="false" data-drawer-badge-tab="nextjs">Next.js</button>
             </div>
             <textarea id="bpjDrawerBadgeCode" class="bpj-drawer-code" readonly rows="2" aria-label="${zh?'预选徽章代码':'Pre-selected badge snippet'}"></textarea>
+            <p class="bpj-drawer-fmt-note" data-drawer-badge-md-note="1" role="note" hidden>${zh?'说明：GitHub README 会自动给外链加上 rel="nofollow"，因此 Markdown 徽章适合仓库展示；若要通过 /api/verify-badge 实时核验并激活 7 天优先队列，请把 HTML 或 Next.js 代码放在你自己的官网首页或页脚。':'Heads-up: GitHub READMEs automatically add rel="nofollow" to external links. Use Markdown for README visibility, or paste HTML / Next.js on your own homepage/footer to pass /api/verify-badge for 7-day priority review.'}</p>
+            <label class="bpj-drawer-url-label"><span>${zh?'徽章所在公开页面 URL（可选，支持 /about 或 /partners 子路径）：':'Public page URL where you placed the badge (optional, supports /about or /partners):'}</span><input type="text" id="bpjDrawerBadgeUrl" class="bpj-drawer-url-input" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="300" placeholder="https://your-tool.com/"></label>
             <div class="bpj-drawer-gate-actions">
               <button type="button" id="bpjDrawerCopyBadge" class="bpj-drawer-btn-copy">${zh?'📋 复制 HTML 徽章':'📋 Copy HTML Snippet'}</button>
               <button type="button" id="bpjDrawerVerifyBadge" class="bpj-drawer-btn-verify">${zh?'✅ 立即测试并实时核验徽章':'✅ Test & Verify My Badge Live'}</button>
@@ -210,9 +212,29 @@ function ensureSubmitDrawer(){
   };
   const BADGE_LABELS={html:'HTML',md:'Markdown',nextjs:'Next.js'};
   const form=wrap.querySelector('#bpjDrawerForm'),msg=wrap.querySelector('#bpjDrawerMsg'),postBox=wrap.querySelector('#bpjDrawerPost'),postText=wrap.querySelector('#bpjDrawerPostText'),srLink=wrap.querySelector('#bpjDrawerSiteReady');
-  const badgeCodeEl=wrap.querySelector('#bpjDrawerBadgeCode'),copyBadgeBtn=wrap.querySelector('#bpjDrawerCopyBadge'),verifyBadgeBtn=wrap.querySelector('#bpjDrawerVerifyBadge'),verifyMsgEl=wrap.querySelector('#bpjDrawerVerifyMsg'),verifyPreviewEl=wrap.querySelector('#bpjDrawerVerifyPreview');
+  const badgeCodeEl=wrap.querySelector('#bpjDrawerBadgeCode'),badgeMdNote=wrap.querySelector('[data-drawer-badge-md-note]'),badgeUrlInput=wrap.querySelector('#bpjDrawerBadgeUrl'),copyBadgeBtn=wrap.querySelector('#bpjDrawerCopyBadge'),verifyBadgeBtn=wrap.querySelector('#bpjDrawerVerifyBadge'),verifyMsgEl=wrap.querySelector('#bpjDrawerVerifyMsg'),verifyPreviewEl=wrap.querySelector('#bpjDrawerVerifyPreview');
   const badgeTabs=[...wrap.querySelectorAll('[data-drawer-badge-tab]')];
   let lastSubmittedUrl='',activeBadgeFmt='html';
+  const safeBadgeTargetUrl=(raw)=>{
+    let s=String(raw||'').trim().slice(0,300);
+    if(!s)return '';
+    if(!/^[a-z][a-z0-9+.-]*:/i.test(s)&&/^[a-z0-9.-]+\.[a-z]{2,}(?:\/.*)?$/i.test(s))s='https://'+s;
+    try{const u=new URL(s);if(u.protocol!=='https:'&&u.protocol!=='http:')return '';if(u.username||u.password)return '';u.hash='';return u.href;}catch{return '';}
+  };
+  const mapBadgeFailSlug=(code)=>{
+    if(code==='nofollow_present')return 'nofollow';
+    if(code==='page_robots_nofollow'||code==='header_robots_nofollow')return 'robots_nofollow';
+    if(code==='sponsored_or_ugc_present')return 'sponsored_ugc';
+    if(code==='empty_anchor_rejected')return 'empty_anchor';
+    if(code==='backlink_not_found'||code==='empty_html')return 'not_found';
+    if(code==='unsafe_redirect_target'||code==='cross_domain_redirect_blocked'||code==='redirect_limit_exceeded'||code==='invalid_redirect_location')return 'redirect_blocked';
+    if(code==='non_html_content_type')return 'non_html';
+    if(code==='doh_lookup_failed')return 'doh_fail';
+    if(code==='fetch_timeout_or_unreachable')return 'timeout';
+    if(code==='rate_limited')return 'rate_limited';
+    if(String(code||'').indexOf('upstream_http_')===0)return 'http_err';
+    return 'other';
+  };
   const selectDrawerSnippet=(focus=false)=>{
     if(!badgeCodeEl)return;
     try{if(focus)badgeCodeEl.focus({preventScroll:true});badgeCodeEl.select();badgeCodeEl.setSelectionRange?.(0,badgeCodeEl.value.length);}catch{}
@@ -232,6 +254,7 @@ function ensureSubmitDrawer(){
       activeBadgeFmt=tab.dataset.drawerBadgeTab||'html';
       for(const t of badgeTabs)t.setAttribute('aria-selected',String(t===tab));
       if(badgeCodeEl)badgeCodeEl.value=BADGE_SNIPPETS[activeBadgeFmt]||BADGE_SNIPPETS.html;
+      if(badgeMdNote)badgeMdNote.hidden=(activeBadgeFmt!=='md');
       setDrawerCopyLabel(false);
       selectDrawerSnippet(true);
     });
@@ -251,12 +274,15 @@ function ensureSubmitDrawer(){
   }
   if(verifyBadgeBtn&&verifyMsgEl){
     verifyBadgeBtn.addEventListener('click',async()=>{
-      const targetUrl=lastSubmittedUrl||safeOrigin(form.elements.url.value);
+      const rawUrl=(badgeUrlInput&&badgeUrlInput.value||'').trim();
+      const targetUrl=safeBadgeTargetUrl(rawUrl||lastSubmittedUrl||form.elements.url.value);
       if(!targetUrl){
         verifyMsgEl.className='bpj-drawer-msg is-err';
-        verifyMsgEl.textContent=zh?'请先提交有效的 https:// 官网地址。':'Please submit a valid https:// official URL first.';
+        verifyMsgEl.textContent=zh?'请先提交或输入有效的公开 https:// 网址（如 https://your-tool.com/）。':'Please submit or enter a valid public https:// URL first (e.g. https://your-tool.com/).';
         return;
       }
+      if(badgeUrlInput)badgeUrlInput.value=targetUrl;
+      if(!qa&&!isAnalyticsBlocked()&&window.bpjEv)window.bpjEv('biz','/biz/badge/verify-attempt');
       verifyBadgeBtn.disabled=true;
       verifyMsgEl.className='bpj-drawer-msg';
       verifyMsgEl.textContent=zh?('⏳ 正在实时核验 '+targetUrl+' 的反链徽章…'):('⏳ Checking live backlink on '+targetUrl+'…');
@@ -264,18 +290,26 @@ function ensureSubmitDrawer(){
         const vr=await fetch('/api/verify-badge'+(qa?'?__qa=1':''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:targetUrl})});
         const vd=await vr.json().catch(()=>({ok:false}));
         if(vd&&vd.ok&&vd.verified){
+          if(!qa&&!isAnalyticsBlocked()&&window.bpjEv)window.bpjEv('biz','/biz/badge/verify-ok');
           verifyBadgeBtn.textContent=zh?'✓ 已激活 7 天优先队列':'✓ 7-Day Priority Active';
           verifyMsgEl.className='bpj-drawer-msg is-ok';
           verifyMsgEl.textContent=zh?'🎉 徽章核验通过！已升级至 7 天优先人工核实队列（跳过 30 天常规排队）。':'🎉 Live badge verified! Upgraded to the 7-day priority editorial review queue.';
           window.bpjTrackKeyEvent('badge_verified_fasttrack',{targetDomain:'baipiaoji.com',slotPosition:'submit_drawer'});
           return;
         }
+        const failReason=vd&&vd.reason||'';
+        if(!qa&&!isAnalyticsBlocked()&&window.bpjEv)window.bpjEv('biz','/biz/badge/verify-fail/'+mapBadgeFailSlug(failReason));
         verifyBadgeBtn.disabled=false;
         verifyMsgEl.className='bpj-drawer-msg is-err';
-        verifyMsgEl.textContent=(vd&&vd.reason==='nofollow_present')
+        verifyMsgEl.textContent=failReason==='nofollow_present'
           ?(zh?'⚠️ 检测到链接带有 rel="nofollow"，请移除 nofollow 后再点核验。':'⚠️ Link found with rel="nofollow" — remove nofollow and verify again.')
-          :(zh?'尚未在目标页面检测到指向 https://baipiaoji.com 的有效链接，请发布徽章代码后重试。':'No live link to https://baipiaoji.com detected yet — publish the snippet and retry.');
+          :failReason==='page_robots_nofollow'||failReason==='header_robots_nofollow'
+          ?(zh?'⚠️ 目标页面或响应头含有 nofollow 指令，请移除后再试。':'⚠️ Target page or header carries a nofollow directive — remove it and retry.')
+          :failReason==='sponsored_or_ugc_present'
+          ?(zh?'⚠️ 检测到链接带有 sponsored / ugc 属性，请改为常规 <a> 链接后重试。':'⚠️ Link carries sponsored/ugc rel attribute — use a standard <a> link and retry.')
+          :(zh?'尚未在目标页面检测到指向 https://baipiaoji.com 的有效链接，请发布徽章代码后重试（如放在 /about 等子页请填完整 URL）。':'No live link to https://baipiaoji.com detected yet — publish the snippet and retry (enter full URL if placed on /about or /partners).');
       }catch{
+        if(!qa&&!isAnalyticsBlocked()&&window.bpjEv)window.bpjEv('biz','/biz/badge/verify-fail/network');
         verifyBadgeBtn.disabled=false;
         verifyMsgEl.className='bpj-drawer-msg is-err';
         verifyMsgEl.textContent=zh?'网络异常，请稍后重试。':'Network error — please retry shortly.';
@@ -342,6 +376,7 @@ function ensureSubmitDrawer(){
       }
       const cleanOrig=safeOrigin(payload.url);
       lastSubmittedUrl=cleanOrig||payload.url;
+      if(badgeUrlInput)badgeUrlInput.value=lastSubmittedUrl;
       if(verifyBadgeBtn){verifyBadgeBtn.disabled=false;verifyBadgeBtn.textContent=zh?'✅ 立即测试并实时核验徽章':'✅ Test & Verify My Badge Live';}
       if(verifyMsgEl){verifyMsgEl.className='bpj-drawer-msg';verifyMsgEl.textContent='';}
       if(srLink){

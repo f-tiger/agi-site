@@ -247,7 +247,7 @@ export function businessEvent(host, pathname, detail, allowed = {}) {
     return {name, tool_id: 'tradetwin', site_edition: pathname.startsWith('/zh/') ? 'zh' : 'en', repeat: true};
   }
   if (host === 'source.agiscorecard.com' &&
-      /^\/(?:(?:packs|sourcing-margins|landed-cost)(?:\.html)?|hts(?:\/[a-z0-9-]{1,64}(?:\.html)?)?)?\/?$/.test(pathname) &&
+      /^\/(?:(?:packs|sourcing-margins|landed-cost|tariff-shock-index)(?:\.html)?|hts(?:\/[a-z0-9-]{1,64}(?:\.html)?)?)?\/?$/.test(pathname) &&
       ['sourceradar_pick_open', 'sourceradar_calc_use', 'sourceradar_sample_csv', 'sourceradar_checkout_click'].includes(name)) {
     return {name, tool_id: 'sourceradar', repeat: true};
   }

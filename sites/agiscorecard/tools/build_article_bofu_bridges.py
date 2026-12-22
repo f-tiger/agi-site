@@ -21,12 +21,24 @@ ARTICLE_CLUSTERS: dict[str, str] = {
     "situational-awareness-summary": "compute_tariff",
     "who-is-leopold-aschenbrenner": "compute_tariff",
     "ai-infrastructure": "compute_tariff",
+    "ai-orders-of-magnitude-explained": "compute_tariff",
+    "was-aschenbrenner-right": "compute_tariff",
     "how-fast-is-ai-improving": "ai_readiness",
     "how-close-is-agi": "ai_readiness",
     "dario-amodei-agi-prediction": "ai_readiness",
     "what-is-agi": "ai_readiness",
     "when-will-agi-arrive": "ai_readiness",
     "is-chatgpt-agi": "ai_readiness",
+    "narrow-vs-general-ai": "ai_readiness",
+    "agi-2027-resolution": "ai_readiness",
+    "agi-vs-superintelligence": "ai_readiness",
+    "ai-2027-scenario-explained": "ai_readiness",
+    "ai-progress-2026-so-far": "ai_readiness",
+    "agi-prediction-markets": "ai_readiness",
+    "agi-odds-vs-evidence": "ai_readiness",
+    "will-agi-arrive-2027": "ai_readiness",
+    "ai-vs-human-intelligence": "ai_readiness",
+    "deepseek-vs-openai-gap": "ai_readiness",
 }
 
 EXTRA_TARGETS: tuple[tuple[str, str, str], ...] = (
@@ -86,6 +98,8 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             btn_scan = "免费检测 AI 引用就绪度 ↗"
             tt_href = "https://source.agiscorecard.com/zh/tradetwin"
             tt_label = "TradeTwin 关税与硬件 TCO 审计 ↗"
+            hts_label = "SourceRadar 美欧 HTS 与 301 关税矩阵 ↗"
+            csv_label = "免费关税样本 CSV (W52) ↗"
             sr_dpp_label = "欧盟 2027-02-18 电池法 GS1 DPP 检查器 ↗"
             disc = "注：自动化 DOM 检测覆盖约 35% 机器可测 WCAG 2.2 AA DOM 规则，非法律意见；不记录输入域名隐私。"
         elif lang == "ja":
@@ -96,6 +110,8 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             btn_scan = "無料でSiteReady診断を実行 ↗"
             tt_href = "https://source.agiscorecard.com/tradetwin"
             tt_label = "TradeTwin 2026年関税・着地コスト試算 ↗"
+            hts_label = "SourceRadar HTS・301条関税マトリクス ↗"
+            csv_label = "無料関税サンプル CSV (W52) ↗"
             sr_dpp_label = "EU 2027年バッテリーパスポート GS1 DPP チェッカー ↗"
             disc = "注：機械検出可能なWCAG 2.2 AA DOM項目（約35%）の技術プリチェックであり、法的助言ではありません。"
         else:
@@ -106,12 +122,18 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             btn_scan = "Run Free SiteReady Scan ↗"
             tt_href = "https://source.agiscorecard.com/tradetwin"
             tt_label = "TradeTwin Tariff & Landed-Cost Audit ↗"
+            hts_label = "SourceRadar HTS & §301 Tariff Matrix ↗"
+            csv_label = "Free Sample Tariff CSV (W52) ↗"
             sr_dpp_label = "EU 2027-02-18 Battery DPP GS1 Checker ↗"
             disc = "Note: ~35% automated WCAG 2.2 AA DOM checks; technical pre-check only, not legal advice."
 
         pills = (
             f'<a href="{tt_href}" target="_blank" rel="noopener" data-matrix-bridge="tradetwin" '
             f'style="{pill_primary_style}">{tt_label}</a>'
+            '<a href="https://source.agiscorecard.com/hts" target="_blank" rel="noopener" '
+            f'style="{pill_secondary_style}">{hts_label}</a>'
+            '<a href="https://source.agiscorecard.com/packs/sample-2026-W52.csv" target="_blank" rel="noopener" '
+            f'style="{pill_secondary_style}">{csv_label}</a>'
             '<a href="https://siteready.agiscorecard.com/eu-battery" target="_blank" rel="noopener" '
             f'data-siteready-cta="inline" style="{pill_secondary_style}">{sr_dpp_label}</a>'
             + badge_pill
@@ -124,6 +146,8 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             placeholder = "https://your-site.example"
             btn_scan = "免费运行 SiteReady 体检 ↗"
             sr_woo_label = "独立站 AI 导购（UCP/ACP）体检 ↗"
+            sr_vs_label = "Profound 自助替代方案 ($9.90+) ↗"
+            hts_label = "SourceRadar HTS 与关税矩阵 ↗"
             bpj_href = "https://baipiaoji.com/"
             bpj_label = "白嫖计：实测免费 AI 视频与 API 额度看板 ↗"
             ds_label = "273 站 AI 搜索实测基准 ↗"
@@ -135,6 +159,8 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             placeholder = "https://your-domain.jp"
             btn_scan = "無料でURLを診断 ↗"
             sr_woo_label = "WooCommerce / 自社EC AIショッピング対策 ↗"
+            sr_vs_label = "Profound セルフサーブ代替 ($9.90+) ↗"
+            hts_label = "SourceRadar HTS・関税マトリクス ↗"
             bpj_href = "https://baipiaoji.com/en/video-quota-planner"
             bpj_label = "検証済み無料AI動画＆APIクォータ比較 ↗"
             ds_label = "273サイトAI検索実測データセット ↗"
@@ -146,16 +172,22 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             placeholder = "https://your-domain.com"
             btn_scan = "Audit My URL Free ↗"
             sr_woo_label = "WooCommerce / Non-Shopify AI Shopping Rescue ↗"
+            sr_vs_label = "vs. Profound Self-Serve Rescue ($9.90+) ↗"
+            hts_label = "SourceRadar HTS & Tariff Matrix ↗"
             bpj_href = "https://baipiaoji.com/en/video-quota-planner"
             bpj_label = "Verified Free AI Video & API Quota Planner ↗"
             ds_label = "273-Site AI-Search Dataset ↗"
             disc = "Note: ~35% automated WCAG 2.2 AA DOM checks; technical pre-check only, not legal advice."
 
         pills = (
+            '<a href="https://siteready.agiscorecard.com/vs/profound" target="_blank" '
+            f'rel="noopener" data-siteready-cta="inline" style="{pill_primary_style}">{sr_vs_label}</a>'
             '<a href="https://siteready.agiscorecard.com/woocommerce-ai-shopping-rescue" target="_blank" '
-            f'rel="noopener" data-siteready-cta="inline" style="{pill_primary_style}">{sr_woo_label}</a>'
+            f'rel="noopener" data-siteready-cta="inline" style="{pill_secondary_style}">{sr_woo_label}</a>'
             '<a href="https://siteready.agiscorecard.com/benchmarks" target="_blank" '
             f'rel="noopener" data-siteready-cta="inline" style="{pill_secondary_style}">{ds_label}</a>'
+            '<a href="https://source.agiscorecard.com/hts" target="_blank" rel="noopener" '
+            f'style="{pill_secondary_style}">{hts_label}</a>'
             f'<a href="{bpj_href}" target="_blank" rel="noopener" '
             f'style="{pill_secondary_style}">{bpj_label}</a>'
             + badge_pill

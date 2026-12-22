@@ -3290,6 +3290,18 @@
    "win": "Telemetry visibility + subpath/http:// support + /badge/<slug>.svg recognition + nofollow warning unlocks verifiable b_c > 0 flywheel and stops silent failure",
    "lose": "Diagnose exact verify-fail/* reason distribution on 2027-01-05 and simplify badge placement or shift /submit offer toward $9.90 impulse fast-track",
    "source": "sites/baipiaoji/functions/api/verify-badge.js; sites/baipiaoji/scripts/build.mjs; ../verified-ai-free-tiers/sync.mjs"
+  },
+  {
+   "id": "cro-2026-12-22-5engine-beacon-mobile-bofu-0105",
+   "site": "fleet",
+   "due": "2027-01-05",
+   "status": "open",
+   "expected_14d_exposures": 120,
+   "metric": "GA4 v2 14d post-ship: (a) E3 thedollscout affiliate_click/affiliate_outbound_click (baseline 0/28d on 34 Google Org users), (b) E5 baipiaoji mobile avgEngagementSeconds (baseline 10.9s vs desktop 67.8s, 43.7% mobile share) + /tools/google-flow clicks, (c) E1 getecoback /dp/ click share (baseline 4/16=25.0%) & mobile dwell (58.0s), (d) F0->E2 siteready_audit_cta_click + SiteReady GA4 569305475 sr_audit_engaged/sr_pricing_cta_clicked",
+   "threshold": ">= 2 of 4 lift targets hit in 14d closed UTC window: E3 affiliate_click >= 2, E5 mobile avgEngagementSeconds >= 22s OR badge verify attempts >= 2, E1 /dp/ click share >= 40% OR mobile dwell >= 80s, E2 sr_pricing_cta_clicked >= 3 OR verified paid order >= 1",
+   "win": "Fixing real unload beacon races (TDS target=_blank), 6.2x mobile fold collapse (BPJ), 53-page script stacking + truncated copy + mislabeled ASINs (EcoBack), F0 BOFU bridges (narrow-vs-general-ai), and /check/[domain] telemetry/badge links lifts measured human conversion without micro-UI fluff",
+   "lose": "If E3 stays 0 clicks despite target=_blank + Google Org >= 20u or E5 mobile stays < 15s, execute channel/offer pivot on the lagging engine (record P1 ASIN provenance audit for 8 reverted winter-products-de.json SKUs on EcoBack)",
+   "source": "sites/thedollscout/scripts/collecting/; sites/baipiaoji/assets/homepage.css; sites/getecoback/tools/apply_winter_cro_v3.py; sites/agiscorecard/tools/build_article_bofu_bridges.py; ../siteready-cloud-private/apps/web/src/components/PreviewResultView.tsx"
   }
  ]
 }

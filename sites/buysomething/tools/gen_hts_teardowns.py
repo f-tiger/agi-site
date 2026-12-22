@@ -711,7 +711,7 @@ def render_index_page(records: list[dict[str, Any]], sample_csv_href: str | None
 def sync_sitemap_hts(raw_xml: str, records: list[dict[str, Any]]) -> str:
     block_lines = [
         "  <!-- hts-teardowns-sitemap:start -->",
-        f"  <url><loc>https://source.agiscorecard.com/hts/</loc><lastmod>{STATIC_LASTMOD}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>",
+        f"  <url><loc>https://source.agiscorecard.com/hts</loc><lastmod>{STATIC_LASTMOD}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>",
     ]
     for r in records:
         block_lines.append(
@@ -813,7 +813,7 @@ def sync_margins_bridge(
         csv_label = "Free 10-SKU Sample CSV &darr;"
         margins_label = "31-Pick Margin Spread"
     csv_chip = (
-        f' <a href="{esc(sample_csv_href)}" download style="{primary_chip_style}">{csv_label}</a>'
+        f' <a href="{esc(sample_csv_href)}" download style="{primary_chip_style}" onclick="try{{if(typeof ev===\'function\'){{ev(\'checkout_quote_click\',\'bridge:sample_csv\');}}else if(typeof srv===\'function\'){{srv(\'checkout_quote_click\',\'bridge:sample_csv\');}}}}catch(e){{}}">{csv_label}</a>'
         if sample_csv_href
         else ""
     )
@@ -924,6 +924,9 @@ def selftest() -> int:
     assert "/packs/sample-2026-W52.csv" in w52_llms.splitlines()[0] and "W51" not in w52_llms, (
         f"llms.txt Opportunity packs line failed W51->W52 rollover: {w52_llms}"
     )
+    sm_check = sync_sitemap_hts("<urlset>\n</urlset>\n", records)
+    assert "<loc>https://source.agiscorecard.com/hts</loc>" in sm_check
+    assert "<loc>https://source.agiscorecard.com/hts/</loc>" not in sm_check
 
     print(f"gen_hts_teardowns selftest: OK ({len(records)} deterministic category tear-downs + {sample_csv_href} verified)")
     return 0
@@ -971,7 +974,10 @@ def main(argv: list[str]) -> int:
             assert not HTS_10_DIGIT_RE.search(text), f"10-digit HTS leaked in {path}"
             if sample_csv_href:
                 assert sample_csv_href in text, f"Missing {sample_csv_href} in {path}"
-        assert "<!-- hts-teardowns-sitemap:start -->" in SITEMAP_PATH.read_text(encoding="utf-8")
+        sm_text = SITEMAP_PATH.read_text(encoding="utf-8")
+        assert "<!-- hts-teardowns-sitemap:start -->" in sm_text
+        assert "<loc>https://source.agiscorecard.com/hts</loc>" in sm_text, "Missing canonical /hts URL in sitemap.xml"
+        assert "<loc>https://source.agiscorecard.com/hts/</loc>" not in sm_text, "Trailing-slash /hts/ leaked into sitemap.xml"
         llms_text = LLMS_PATH.read_text(encoding="utf-8")
         assert "https://source.agiscorecard.com/hts" in llms_text
         if sample_csv_href:

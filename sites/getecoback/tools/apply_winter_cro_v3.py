@@ -261,9 +261,8 @@ BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
     "de longhi pinguino gentlejet pac ap98": ("dp", "B0F3XL6LK6"),
     "pinguino gentlejet pac ap98": ("dp", "B0F3XL6LK6"),
     "pac ap98": ("dp", "B0F3XL6LK6"),
-    "schmidbauer hybrid pro 600 w infrarotheizung": ("dp", "B0BWFPKH28"),
-    "midea nth20-17br heizlüfter": ("dp", "B005HGD9J6"),
-    "midea nth20-17br keramik heizlüfter": ("dp", "B005HGD9J6"),
+    # Keep Schmidbauer Hybrid Pro 600 W & Midea NTH20-17BR as honest exact-model searches
+    # (never map to Könighaus B0BWFPKH28 or Stadler Form Anna B005HGD9J6).
     "tragbare klimaanlage energieeffizient": ("dp", "B07NC5CP6F"),
     "tragbare klimaanlage 9000 btu": ("dp", "B07KJYD1ZP"),
     "mobile klimaanlage günstig": ("dp", "B07KJYD1ZP"),
@@ -445,6 +444,14 @@ HERO_GROUPS = {
             ("delonghi-ap98", "Leiser Premium-Monoblock", ["11.500 BTU/h · GentleJet-Luftstrom", "Kein Außengerät vor dem Fenster", "R290 · Timer & Fernbedienung"]),
             ("delonghi-n90", "Monoblock mit Silent-Modus", ["9.800 BTU/h Kühlleistung", "Kompakte Wohnraum-Klasse", "R290 · sofort ohne Halterung"]),
             ("klarstein-12k", "Stärkere 12.000-BTU-Klasse", ["12.000 BTU/h für größere Räume", "App-Steuerung & Timer", "Abluftschlauch-Abdichtung einplanen"]),
+        ],
+    ),
+    "cooling_sleep": (
+        "Kurz-Auswahl fürs Schlafzimmer: erst leise Luft & Feuchte, dann Kühlgerät",
+        [
+            ("stadler-peter-p018", "Leiser Turmventilator mit Timer", ["6 Stufen · Schwenkfunktion", "1–7h-Abschalt-Timer · Fernbedienung", "Stromsparend für die ganze Nacht"]),
+            ("meaco-two-12", "Bei schwüler Nachtluft (136 W)", ["5,40 L/24h bei 20 °C / 60 % RH", "Entzieht Schwüle statt nur Luft zu bewegen", "2,5-L-Tank & Abschalt-Hygrostat"]),
+            ("delonghi-n90", "Echte Kühlung ohne Bohren (9.800 BTU/h)", ["Silent-Modus · 50–52 dB(A) Datenblatt", "R290 · ohne Außengerät", "Abluftschlauch-Abdichtung einplanen"]),
         ],
     ),
     "laundry": (
@@ -672,6 +679,17 @@ def standardize_anchor_tags(html: str) -> str:
             slug_m = re.search(r'\bdata-slug=["\']([^"\']+)["\']', tag_str, re.I)
             slug = slug_m.group(1) if slug_m else slug_from_url(norm_url)
 
+            # Self-heal legacy baked-in mislabels so unverified models never point to a different model's ASIN.
+            if slug == "de-longhi-pinguino-pac-ex105" and "/dp/B0F3XL6LK6" in norm_url:
+                norm_url = f"https://www.amazon.de/s?k=De%27Longhi+Pinguino+PAC+EX105&tag={TAG}"
+                escaped_url = escape(norm_url, quote=True)
+            elif slug.startswith("schmidbauer-hybrid-pro") and "/dp/B0BWFPKH28" in norm_url:
+                norm_url = f"https://www.amazon.de/s?k=Schmidbauer+Hybrid+Pro+600+W+Infrarotheizung&tag={TAG}"
+                escaped_url = escape(norm_url, quote=True)
+            elif slug.startswith("midea-nth20") and "/dp/B005HGD9J6" in norm_url:
+                norm_url = f"https://www.amazon.de/s?k=Midea+NTH20-17BR+Heizl%C3%BCfter&tag={TAG}"
+                escaped_url = escape(norm_url, quote=True)
+
             # Remove old attributes we are standardizing
             cleaned = re.sub(r'\s+\b(?:href|rel|target|data-affiliate-event|data-store-tag|data-slot|data-aff-slot|data-slug)=(["\']).*?\1', "", tag_str, flags=re.I | re.S)
             attrs = (
@@ -811,7 +829,10 @@ def clean_uwg_and_friction_copy(html: str, rel_path: str) -> str:
 
 
 MOBILE_JUMP_BY_SLUG: dict[str, tuple[str, str, str, str]] = {
+    "index": ("#eb-hometool", "↓ Zum Haus-Rechner", "meaco-two-12", "136-W-Entfeuchter prüfen *"),
     "was-bedeutet-btu": ("#eb-sizer", "↓ Zum BTU-Rechner", "comfee-mpph-09crn7", "9.000 BTU prüfen *"),
+    "schmidbauer-infrarotheizung-test": ("#modelle", "↓ Wattklassen & Vergleich", "pm-231-e", "kWh-Messer PM 231 E *"),
+    "bei-hitze-schlafen": ("#eb-sizer", "↓ Zum BTU-Rechner", "stadler-peter-p018", "Turmventilator prüfen *"),
     "heizung-20-qm": ("#eb-models", "↓ Alle 5 Modelle (20 m²)", "ir600", "600 W Paneel prüfen *"),
     "infrarotheizung-watt-rechner": ("#watt-rechner-raumgroesse-und-daemmung-eingeben", "↓ Zum Watt-Rechner", "ir600", "600 W Paneel prüfen *"),
     "heizluefter-stromverbrauch": ("#eb-heater-cost", "↓ Zum Kostenrechner", "stadler-anna", "Heizlüfter prüfen *"),
@@ -866,6 +887,19 @@ def render_kurz_auswahl(group_key: str, slug: str = "") -> str:
             '</a> · '
             '<a href="/guide/klimaanlage-mit-heizfunktion.html#worauf-beim-kauf-achten" style="font-weight:700;color:#0f4c81">'
             'Klima-Heizfunktion prüfen →'
+            '</a></p>'
+        )
+    elif group_key == "cooling_sleep":
+        tco_bridge = (
+            '<p class="eb-kurz-disc" style="margin-top:6px">'
+            '<a href="#eb-sizer" style="font-weight:700;color:#0f4c81">'
+            '→ BTU-Bedarf für dein Schlafzimmer berechnen'
+            '</a> · '
+            '<a href="/guide/stromkosten-rechner.html" style="font-weight:700;color:#0f4c81">'
+            'Ventilator-Stromkosten pro Nacht →'
+            '</a> · '
+            '<a href="/guide/klimaanlage-vs-luftkuehler.html" style="font-weight:700;color:#0f4c81">'
+            'Klimaanlage vs. Luftkühler →'
             '</a></p>'
         )
     elif group_key in ("dehum_living", "dehum_cellar", "laundry", "measure_hygro"):
@@ -949,6 +983,8 @@ def classify_winter_hero(rel_path: str, slug: str) -> str | None:
         return "btu_quick_pick"
     if slug == "midea-portasplit-ausverkauft-alternativen":
         return "portasplit_alt"
+    if slug == "bei-hitze-schlafen":
+        return "cooling_sleep"
     if slug == "infrarotheizung-gegen-schimmel":
         return "ir_mould_compare"
     if (
@@ -1038,18 +1074,18 @@ EN_LEAK_ACCESSORY_HTML = (
     '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;">'
     '<strong style="display:block;color:#0f172a;margin-bottom:3px;">1. Check 1–2° tilt: Pocket Spirit Level</strong>'
     '<span style="display:block;color:#475569;font-size:12.5px;margin-bottom:8px;">Stops condensation overflowing the internal pan edge.</span>'
-    '<a href="https://www.amazon.com/s?k=Stabila+29103+Pocket+Level&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;background:#d97706;color:#fff;font-weight:700;padding:7px 11px;border-radius:7px;text-decoration:none;font-size:12.5px;margin-right:6px;">Amazon.com (US) *</a>'
-    '<a href="https://www.amazon.de/s?k=Stabila+Pocket+Electric+17775&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:6px 10px;border-radius:7px;text-decoration:none;font-size:12.5px;">Amazon.de (EU) *</a></div>'
+    '<a href="https://www.amazon.com/s?k=Stabila+29103+Pocket+Level&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="hero" data-slug="stabila-29103-us" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#d97706;color:#fff;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 6px 6px 0;">Amazon.com (US) *</a>'
+    '<a href="https://www.amazon.de/s?k=Stabila+Pocket+Electric+17775&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-slot="hero" data-slug="stabila-pocket-electric-17775" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 0 6px 0;">Amazon.de (EU) *</a></div>'
     '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;">'
     '<strong style="display:block;color:#0f172a;margin-bottom:3px;">2. Continuous gravity drain: 1/2&quot; (12 mm) Hose</strong>'
     '<span style="display:block;color:#475569;font-size:12.5px;margin-bottom:8px;">Measure your upper dehumidifying port O.D. (commonly 12 mm / 1/2 in or 3/5 in).</span>'
-    '<a href="https://www.amazon.com/s?k=1%2F2+inch+ID+clear+vinyl+condensate+drain+tubing&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;background:#d97706;color:#fff;font-weight:700;padding:7px 11px;border-radius:7px;text-decoration:none;font-size:12.5px;margin-right:6px;">Amazon.com (US) *</a>'
-    '<a href="https://www.amazon.de/s?k=Trotec+Kondensatschlauch+12mm&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:6px 10px;border-radius:7px;text-decoration:none;font-size:12.5px;">Amazon.de (EU) *</a></div>'
+    '<a href="https://www.amazon.com/s?k=1%2F2+inch+ID+clear+vinyl+condensate+drain+tubing&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="hero" data-slug="condensate-hose-half-inch-us" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#d97706;color:#fff;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 6px 6px 0;">Amazon.com (US) *</a>'
+    '<a href="https://www.amazon.de/s?k=Trotec+Kondensatschlauch+12mm&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-slot="hero" data-slug="trotec-kondensatschlauch-12mm" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 0 6px 0;">Amazon.de (EU) *</a></div>'
     '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;">'
     '<strong style="display:block;color:#0f172a;margin-bottom:3px;">3. Upward drain only: Mini Condensate Pump</strong>'
     '<span style="display:block;color:#475569;font-size:12.5px;margin-bottom:8px;">Only needed when no floor drain sits lower than the portable AC port.</span>'
-    '<a href="https://www.amazon.com/s?k=Little+Giant+VCMA-15ULS+condensate+pump&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;background:#d97706;color:#fff;font-weight:700;padding:7px 11px;border-radius:7px;text-decoration:none;font-size:12.5px;margin-right:6px;">Amazon.com (US) *</a>'
-    '<a href="https://www.amazon.de/s?k=Sauermann+Kondensatpumpe+SI-27&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:6px 10px;border-radius:7px;text-decoration:none;font-size:12.5px;">Amazon.de (EU) *</a></div>'
+    '<a href="https://www.amazon.com/s?k=Little+Giant+VCMA-15ULS+condensate+pump&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="hero" data-slug="little-giant-vcma-15uls-us" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#d97706;color:#fff;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 6px 6px 0;">Amazon.com (US) *</a>'
+    '<a href="https://www.amazon.de/s?k=Sauermann+Kondensatpumpe+SI-27&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-slot="hero" data-slug="sauermann-kondensatpumpe-si-27" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 0 6px 0;">Amazon.de (EU) *</a></div>'
     '</div></section><!--/EB_EN_LEAK_ACC-->'
 )
 
@@ -1130,6 +1166,16 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
             html = html.replace("</header>", hero_html + "</header>", 1)
         else:
             html = re.sub(r"</h1>", "</h1>" + hero_html, html, count=1, flags=re.I)
+
+    # Deduplicate redundant static "Auf dieser Seite" TOC when EB_TOC is already rendered
+    if slug == "schmidbauer-infrarotheizung-test" and "<!--EB_TOC-->" in html:
+        html = re.sub(
+            r'\s*<nav\b[^>]*aria-label="Auf dieser Seite"[^>]*>.*?</nav>',
+            "",
+            html,
+            count=1,
+            flags=re.I | re.S,
+        )
 
     if slug in EDITORIAL_ZERO_AMAZON_SLUGS:
         html = re.sub(
@@ -1305,9 +1351,14 @@ def repair_dom_and_footer(html: str, rel_path: str) -> str:
 
     # Separate scripts/comments/closing body+html from misplaced DOM nodes in tail
     scripts_and_comments: list[str] = []
+    seen_scripts: set[str] = set()
 
     def pull_script_or_comment(m: re.Match[str]) -> str:
-        scripts_and_comments.append(m.group(0))
+        blk = m.group(0)
+        key = re.sub(r"\s+", " ", blk).strip()
+        if key not in seen_scripts:
+            seen_scripts.add(key)
+            scripts_and_comments.append(blk)
         return ""
 
     # Pull <!--EB_TRACK-->...<!--/EB_TRACK--> or standalone <script>...</script>
@@ -1326,8 +1377,20 @@ def repair_dom_and_footer(html: str, rel_path: str) -> str:
             f_start = f_matches[-1].start() if f_matches else len(html)
         html = html[:f_start] + "\n" + rem.strip() + "\n" + html[f_start:]
 
-    clean_tail = "\n" + "\n".join(scripts_and_comments) + "\n</body>\n</html>\n"
-    return html + clean_tail
+    out = html + "\n" + "\n".join(scripts_and_comments) + "\n</body>\n</html>\n"
+    # Global idempotent dedup for stacked singleton markers / module scripts
+    for marker in ("EB_DEMAND_ASSETS", "EB_STICKY", "EB_POPUP"):
+        pat = re.compile(rf"<!--{marker}-->.*?<!--/{marker}-->", re.S)
+        matches = list(pat.finditer(out))
+        if len(matches) > 1:
+            for extra in reversed(matches[1:]):
+                out = out[: extra.start()] + out[extra.end() :]
+    dt_pat = re.compile(r'<script\b[^>]*src="/assets/demand-tools\.mjs"[^>]*></script>', re.I)
+    dt_matches = list(dt_pat.finditer(out))
+    if len(dt_matches) > 1:
+        for extra in reversed(dt_matches[1:]):
+            out = out[: extra.start()] + out[extra.end() :]
+    return out
 
 
 def clean_json_and_text_artifacts() -> None:

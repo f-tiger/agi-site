@@ -58,7 +58,7 @@ for(const [lang,c] of Object.entries(copy)) {
  const href=slug=>pre+(slug?'/'+slug:'/');
  const attrs=keys=>keys.map(k=>'data-'+k.replace(/[A-Z]/g,l=>'-'+l.toLowerCase())+'="'+esc(c[k])+'"').join(' ');
  const linkCards=`<div class="collector-grid">${['collection','display','guide'].map((k,i)=>`<a class="card" href="${href(k==='collection'?'collection-tracker':k==='display'?'display-calculator':'collector-guide')}"><span class="number" aria-hidden="true">0${i+1}</span><h2>${c[k]}</h2><p>${c[k+'Desc']}</p><strong>${k==='guide'?c.read:c.open}</strong></a>`).join('')}</div>`;
- const affAttrs=lang==='de'?'rel="sponsored nofollow noopener"':'rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="accessory_callout"';
+ const affAttrs=lang==='de'?'rel="sponsored nofollow noopener"':'target="_blank" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="accessory_callout"';
  const verifiedDisplaySection=renderVerifiedAsinSection({
   target:'display-calculator',
   lang,

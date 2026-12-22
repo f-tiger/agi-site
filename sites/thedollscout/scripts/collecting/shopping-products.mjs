@@ -58,7 +58,7 @@ function sourceLabel(p,lang){const c=shortlistCopy[lang];return p.reference?c.re
 function destination(p,{lang,route,esc,placement}){
  const c=shortlistCopy[lang],market=marketFor(lang),attrs=`data-shopping-item="${p.id}" data-shopping-placement="${placement}" data-shopping-destination`;
  if(!eligible(p,lang))return `<a class="button tds-secondary-btn" href="${route('en','shop')}#product-${p.id}">${c.usGuide}</a>`;
- if(p.id==='niubee-risers')return `<a class="button tds-secondary-btn" href="${esc(p.urls.US)}" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="comparison_table" data-amz-slot="guide-callout" ${attrs}>${c.amazon} ↗ *</a>`;
+ if(p.id==='niubee-risers')return `<a class="button tds-secondary-btn" href="${esc(p.urls.US)}" target="_blank" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="comparison_table" data-amz-slot="guide-callout" ${attrs}>${c.amazon} ↗ *</a>`;
  const url=p.reference||p.urls[market],label=p.reference?c.referenceCTA:market==='DE'?c.ikeaDE:c.ikea;
  return `<a class="button tds-secondary-btn" href="${esc(url)}" rel="noopener" data-shopping-official ${attrs}>${label} ↗</a>`;
 }

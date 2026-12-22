@@ -281,7 +281,7 @@ export function renderVerifiedAsinSection({
   <p class="us-asin-listing-title">${escHtml(item.title)}</p>
   <p class="us-asin-check"><strong>${escHtml(c.checkLabel)}:</strong> ${escHtml(check)}</p>
   <div class="us-asin-actions">
-    <a class="button amz-cta btn" href="${escHtml(item.dpUrl)}" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-amz-slot="${escHtml(amzSlot)}"${shoppingAttrs}>${escHtml(ctaText)}</a>
+    <a class="button amz-cta btn" href="${escHtml(item.dpUrl)}" target="_blank" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-amz-slot="${escHtml(amzSlot)}"${shoppingAttrs}>${escHtml(ctaText)}</a>
     <p class="tds-ftc-micro">${escHtml(c.ftcMicro)}</p>
   </div>
   <p class="us-asin-verified small">${item.byline ? `${escHtml(item.byline)} · ` : ''}${escHtml(c.checked)} <time datetime="${escHtml(item.verifiedAt || US_ASIN_SYNC_DATE)}">${escHtml(item.verifiedAt || US_ASIN_SYNC_DATE)}</time> · ASIN <code>${escHtml(item.asin)}</code></p>
@@ -296,7 +296,7 @@ export function renderVerifiedAsinSection({
   <h3>${escHtml(label)}</h3>
   <p class="us-asin-check"><strong>${escHtml(c.checkLabel)}:</strong> ${escHtml(check)}</p>
   <div class="us-asin-actions">
-    <a class="button tds-secondary-btn btn" href="${escHtml(fb.fallbackSearchUrl)}" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="guide_exit" data-amz-slot="${escHtml(amzSlot)}"${withShoppingItemAttrs ? ' data-shopping-merchant' : ''}>${escHtml(c.openSearch)}</a>
+    <a class="button tds-secondary-btn btn" href="${escHtml(fb.fallbackSearchUrl)}" target="_blank" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="guide_exit" data-amz-slot="${escHtml(amzSlot)}"${withShoppingItemAttrs ? ' data-shopping-merchant' : ''}>${escHtml(c.openSearch)}</a>
     <p class="tds-ftc-micro">${escHtml(c.ftcMicro)}</p>
   </div>
 </article>`;
@@ -358,7 +358,7 @@ export function renderQuickVerifiedStrip({
     const shoppingAttrs = withShoppingItemAttrs
       ? ` data-shopping-item="${escHtml(item.id)}" data-shopping-placement="${escHtml(placement)}" data-shopping-destination`
       : '';
-    return `<div class="us-quick-item" data-us-asin="${escHtml(item.asin)}"><div class="us-quick-meta"><span class="us-quick-title">${escHtml(title)}</span><span class="us-quick-tag${isOfficial ? ' is-official' : ''}">${escHtml(tag)}</span></div><a class="button amz-cta" href="${escHtml(item.dpUrl)}" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-amz-slot="${escHtml(amzSlot)}"${shoppingAttrs}>${escHtml(cta)}</a></div>`;
+    return `<div class="us-quick-item" data-us-asin="${escHtml(item.asin)}"><div class="us-quick-meta"><span class="us-quick-title">${escHtml(title)}</span><span class="us-quick-tag${isOfficial ? ' is-official' : ''}">${escHtml(tag)}</span></div><a class="button amz-cta" href="${escHtml(item.dpUrl)}" target="_blank" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-amz-slot="${escHtml(amzSlot)}"${shoppingAttrs}>${escHtml(cta)}</a></div>`;
   }).join('');
   return `<aside class="us-quick-shop" id="${escHtml(sectionId)}" aria-label="${escHtml(heading)}"><div class="us-quick-head"><strong>${escHtml(heading)}</strong><span class="us-quick-disclosure">Ad · Affiliate links (*). As an Amazon Associate I earn from qualifying purchases. Confirm &ldquo;Sold by&rdquo; at checkout.</span></div><div class="us-quick-grid">${rows}</div></aside>`;
 }

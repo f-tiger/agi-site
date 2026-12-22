@@ -54,5 +54,6 @@ def inject(html, slug, en=False):
     # Before generated comparison cards, after the article opening.
     pos = article.end()
     html = html[:pos]+block+tool+html[pos:]
+    html = strip(html, ['DEMAND_ASSETS'])
     assets = '<!--EB_DEMAND_ASSETS--><link rel="stylesheet" href="/assets/demand-tools.css"><script type="module" src="/assets/demand-tools.mjs"></script><!--/EB_DEMAND_ASSETS-->'
     return html.replace('</body>', assets+'</body>')
