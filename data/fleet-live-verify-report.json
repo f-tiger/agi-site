@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T23:11:44.838281+00:00",
+  "generatedAt": "2026-12-22T00:40:24.261382+00:00",
   "selectedModules": [
     "funnel",
     "siteready",
@@ -302,11 +302,11 @@
         "FAIL": 0
       },
       "metrics": {
-        "dp_links": 93,
+        "dp_links": 92,
         "search_links": 17,
-        "total_amazon_links": 110,
-        "dp_coverage_pct": 84.55,
-        "unique_asins": 35,
+        "total_amazon_links": 109,
+        "dp_coverage_pct": 84.4,
+        "unique_asins": 34,
         "mcp_tool_count": 8,
         "per_page": {
           "/": {
@@ -314,7 +314,7 @@
             "sk": 8
           },
           "/shop.html": {
-            "dp": 43,
+            "dp": 42,
             "sk": 8
           },
           "/brands/labubu.html": {
@@ -370,7 +370,7 @@
         {
           "status": "PASS",
           "name": "tds_us_dp_coverage_ge_75pct",
-          "detail": "dp=93/110 (84.5%), unique_asins=35"
+          "detail": "dp=92/109 (84.4%), unique_asins=34"
         },
         {
           "status": "PASS",

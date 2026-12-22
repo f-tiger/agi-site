@@ -1,7 +1,7 @@
 # OPC GA4-First Daily Page-Level Operator Report (4-House Mandatory Deep-Dive)
 
-- **Generated (UTC)**: `2026-12-21T23:13:36Z` | **Schema**: `v2` | **Status**: `success`
-- **Fleet Daily Pulse (Closed UTC)**: Yesterday (D-1) = **`13`** ext users (`6` engaged) | 7d Engaged = **`38`** (WoW `-36.7%` vs prev 7d `60`)
+- **Generated (UTC)**: `2026-12-22T00:42:01Z` | **Schema**: `v2` | **Status**: `success`
+- **Fleet Daily Pulse (Closed UTC)**: Yesterday (D-1) = **`12`** ext users (`6` engaged) | 7d Engaged = **`38`** (WoW `-36.7%` vs prev 7d `60`)
 - **Residual Bot Filter**: `Direct + Windows + 1920x1080` cluster = `580` users/28d (stripped from primary external decisions).
 
 ## 1. Executive Engine Pulse (D-1 Yesterday · 7d WoW · 28d MoM · Bayesian Cash EV)
@@ -9,7 +9,7 @@
 | Engine | D-1 Yest (u/eng) | 7d Ext Users (WoW) | 28d Ext Users (MoM) | Ext Engaged 28d | Avg Dwell | Google Org | Commercial Events (28d) | P(>=1/30d) | E[USD/mo] |
 | --- | :---: | :---: | :---: | ---: | ---: | ---: | --- | ---: | ---: |
 | `E1_getecoback_de_au` | **0** / 0 | **11** (-15%) | **61** (-29.9%) | 55 | 134.7s | 2 | `affiliate_click:9, affiliate_outbound_click:3, popup_click:2, tool_complete:2` | **30.7%** | **$0.61** |
-| `E2_siteready_b2b` *(cookieless)* | **3** / 0 | **25** (+317%) | **31** | 0 | 0.0s | 0 | `sr_audit_viewed:17, sr_audit_engaged:5, sr_pricing_cta_clicked:1` | **18.4%** | **$30.58** |
+| `E2_siteready_b2b` *(cookieless)* | **2** / 0 | **23** (+130%) | **33** | 0 | 0.0s | 0 | `sr_audit_viewed:17, sr_audit_engaged:5, sr_pricing_cta_clicked:1` | **18.4%** | **$30.58** |
 | `E3_thedollscout_us` | **1** / 0 | **12** (+71%) | **46** (+170.6%) | 24 | 23.8s | 34 | `collector_checklist_save:3, collector_odds_complete:1, fleet_account_entry:4` | **2.0%** | **$0.02** |
 | `E4_buysomething_sourceradar` | **0** / 0 | **2** (+100%) | **7** | 8 | 235.4s | 0 | `none` | **12.5%** | **$4.29** |
 | `E5_baipiaoji` | **7** / 4 | **30** (-35%) | **213** (-9.7%) | 126 | 40.1s | 4 | `click_tool:16, tool_submit_verified:21, quota_vendor_outbound:6` | **3.5%** | **$0.54** |
@@ -20,7 +20,7 @@
 | Engine | Daily External Users (`Date:Users`) | 7d Total | D-1 vs 7d Avg | Mobile Share | Mobile Gap? |
 | --- | --- | ---: | ---: | ---: | :---: |
 | `E1_getecoback_de_au` | `12-15:2` · `12-16:1` · `12-17:4` · `12-18:2` · `12-19:2` · `12-20:2` | 11 | `0.00x` | 32.8% | `WARN_DROP` |
-| `E2_siteready_b2b` | `12-14:4` · `12-15:4` · `12-16:1` · `12-17:4` · `12-18:3` · `12-19:6` · `12-20:3` | 25 | `0.84x` | 0.0% | `OK` |
+| `E2_siteready_b2b` | `12-15:4` · `12-16:1` · `12-17:4` · `12-18:3` · `12-19:6` · `12-20:3` · `12-21:2` | 23 | `0.61x` | 0.0% | `OK` |
 | `E3_thedollscout_us` | `12-15:1` · `12-16:3` · `12-17:1` · `12-18:3` · `12-19:1` · `12-20:2` · `12-21:1` | 12 | `0.58x` | 53.2% | `OK` |
 | `E4_buysomething_sourceradar` | `12-16:1` · `12-19:1` | 2 | `0.00x` | 57.1% | `OK` |
 | `E5_baipiaoji` | `12-15:5` · `12-16:2` · `12-17:7` · `12-18:3` · `12-19:3` · `12-20:3` · `12-21:7` | 30 | `1.63x` | 43.7% | `WARN_DROP` |
@@ -30,9 +30,9 @@
 
 | Engine | Sanitized `pagePath` | 7d Users | 28d Users | Avg Dwell | Top 7d Acquisition Source | 28d Commercial Actions |
 | --- | --- | ---: | ---: | ---: | --- | ---: |
-| `E2_siteready_b2b` | `/` | **12** | 14 | 0.0s | `(unassigned imported) / (unassigned imported) (12u)` | 0 |
-| `E2_siteready_b2b` | `/eu-battery` | **7** | 11 | 0.0s | `(unassigned imported) / (unassigned imported) (7u)` | 2 |
-| `E5_baipiaoji` | `/` | **6** | 8 | 14.4s | `cn.bing.com / referral (2u), 127.0.0.1:13604 / referral (1u), bing / organic (1u)` | 0 |
+| `E2_siteready_b2b` | `/` | **11** | 14 | 0.0s | `(unassigned imported) / (unassigned imported) (11u)` | 0 |
+| `E2_siteready_b2b` | `/eu-battery` | **6** | 11 | 0.0s | `(unassigned imported) / (unassigned imported) (6u)` | 2 |
+| `E5_baipiaoji` | `/` | **5** | 8 | 14.4s | `cn.bing.com / referral (2u), bing / organic (1u), doubao.com / referral (1u)` | 0 |
 | `E3_thedollscout_us` | `/brands/smiski` | **5** | 17 | 14.1s | `google / organic (4u), yahoo / organic (1u)` | 0 |
 | `E5_baipiaoji` | `/c/api` | **3** | 2 | 86.0s | `(not set) (2u), chatgpt.com / ai-assistant (1u)` | 5 |
 | `E4_buysomething_sourceradar` | `/` | **2** | 7 | 229.6s | `chatgpt.com / ai-assistant (2u)` | 0 |
@@ -41,7 +41,7 @@
 | `F0_agiscorecard_feeder` | `/` | **2** | 7 | 20.6s | `forum.effectivealtruism.org / referral (2u)` | 2 |
 | `E3_thedollscout_us` | `/series` | **2** | 9 | 11.0s | `google / organic (2u)` | 0 |
 | `E5_baipiaoji` | `/tools/google-flow` | **2** | 0 | 8.0s | `cn.bing.com / referral (2u)` | 0 |
-| `E5_baipiaoji` | `/c/chat` | **2** | 0 | 6.0s | `127.0.0.1:13604 / referral (1u), doubao.com / referral (1u)` | 2 |
+| `E1_getecoback_de_au` | `/go.html` | **2** | 2 | 0.0s | `youtube / organic_video (2u)` | 0 |
 
 ## 4. High-Dwell Zero-Action Leak URLs (`>=2` Ext Users & `>=30s` Dwell With `0` Commercial Clicks)
 

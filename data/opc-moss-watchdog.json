@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-21T23:13:44Z",
+  "generated_at": "2026-12-22T00:42:08Z",
   "severity": "YELLOW",
   "moss_wakeup_recommended": false,
   "emergency_takeover_authorized": false,
@@ -21,18 +21,18 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-21T15:58:57Z",
-        "age_hours": 7.25,
+        "last_seen_utc": "2026-12-21T23:34:33Z",
+        "age_hours": 1.13,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-21T14:14:54Z",
-        "age_hours": 8.98,
+        "age_hours": 10.45,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
-        "last_seen_utc": "2026-12-20T23:13:10Z",
-        "age_hours": 24.01,
+        "last_seen_utc": "2026-12-21T23:35:34Z",
+        "age_hours": 1.11,
         "status": "HEALTHY"
       }
     },
@@ -53,7 +53,7 @@
     "engines_due_for_pivot_review": []
   },
   "portfolio_and_regression": {
-    "sprint_day": 13,
+    "sprint_day": 14,
     "sprint_window_days": 30,
     "current_metrics": {
       "g1_b2b_net_usd": 0.0,
@@ -62,16 +62,16 @@
       "g2_tds_clicks_28d": 0,
       "g3_de_net_eur": 30.83,
       "g3_de_direct_orders": 0,
-      "g3_eco_clicks_28d": 16,
-      "g3_eco_dp_clicks_28d": 3
+      "g3_eco_clicks_28d": 15,
+      "g3_eco_dp_clicks_28d": 4
     },
     "engines_summary": {
       "E1_getecoback_de_au": {
         "weight_pct": 25,
         "de_net_eur_cumulative": 30.83,
         "de_direct_orders": 0,
-        "clicks_28d": 16,
-        "dp_clicks_28d": 3
+        "clicks_28d": 15,
+        "dp_clicks_28d": 4
       },
       "E2_siteready_b2b": {
         "weight_pct": 30,
@@ -96,10 +96,10 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 12.01,
+    "combat_desk_age_hours": 13.48,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
-    "charter_regression_detail": "accumulating_sample (0.3d / 7d min)"
+    "charter_regression_detail": "accumulating_sample (0.4d / 7d min)"
   },
   "infra_and_workflows": {
     "rails_total": 7,
@@ -151,7 +151,7 @@
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-21T23:13:39Z",
+    "generated_at": "2026-12-22T00:42:04Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
     "p1_high": 5,
@@ -159,7 +159,7 @@
   },
   "rsi_company_os": {
     "ratchet_ok": true,
-    "ratchet_checked_rules": 50,
+    "ratchet_checked_rules": 52,
     "ratchet_failures": [],
     "furnace_runtime": {
       "framework_repo": "f-tiger/evolutionary-furnace",
