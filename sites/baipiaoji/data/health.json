@@ -90,8 +90,7 @@
       "slug": "canva",
       "url": "https://www.canva.cn",
       "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "status": 403,
       "checked_at": "2026-12-22"
     },
     {
@@ -230,9 +229,8 @@
     {
       "slug": "codegeex",
       "url": "https://codegeex.cn",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-22"
     },
     {
@@ -484,9 +482,8 @@
     {
       "slug": "metaso",
       "url": "https://metaso.cn",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-22"
     },
     {
@@ -1608,8 +1605,8 @@
     {
       "slug": "aicamp",
       "url": "https://aicamp.so/",
-      "ok": false,
-      "status": 403,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-22"
     },
     {
@@ -3722,8 +3719,8 @@
     {
       "slug": "flatkey-ai",
       "url": "https://flatkey.ai/",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 403,
       "checked_at": "2026-12-22"
     },
     {
@@ -4845,8 +4842,8 @@
     {
       "slug": "pictory",
       "url": "https://pictory.ai/",
-      "ok": false,
-      "status": 403,
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-22"
     },
     {

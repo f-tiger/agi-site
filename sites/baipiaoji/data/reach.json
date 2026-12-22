@@ -1,13 +1,13 @@
 {
   "generated": "2026-12-22",
-  "source_generated_at": "2026-12-22T21:37:51.706Z",
-  "exported_at": "2026-12-22T21:37:51.780Z",
+  "source_generated_at": "2026-12-22T21:57:43.155Z",
+  "exported_at": "2026-12-22T21:57:43.221Z",
   "source": "/api/reach",
   "window_days": 28,
   "since": "2026-11-24",
   "until": "2026-12-22",
   "definition": "ev='' AND ref != '' — client-reported external-referrer page-view events; not verified humans, unique visitors, search-engine clicks or conversions. Direct/no-referrer visits and /__ self-test paths excluded. Historical rows can contain automated visits or repeated loads; no row-level data.",
-  "humans_referred": 466,
+  "humans_referred": 467,
   "referred_pageviews_complete_utc": {
     "count": 452,
     "window": {
@@ -18,11 +18,11 @@
     },
     "definition": "Client-reported external-referrer page-view events from complete UTC days, excluding marked CI, preview hosts and common loopback or local test referrers. Browser automation and repeated loads may remain. No direct arrivals, user identities, verified search clicks or conversions."
   },
-  "per_day": 16.6,
+  "per_day": 16.7,
   "by_kind": {
     "page": 159,
     "judgement": 54,
-    "tool": 157,
+    "tool": 158,
     "plans": 18,
     "upgrade": 21,
     "category": 13,
@@ -68,12 +68,12 @@
       "n": 7
     },
     {
-      "cat": "office",
+      "cat": "study",
       "n": 7
     },
     {
-      "cat": "study",
-      "n": 6
+      "cat": "office",
+      "n": 7
     },
     {
       "cat": "agent",
@@ -168,6 +168,11 @@
     {
       "slug": "dujia",
       "cat": "video",
+      "n": 2
+    },
+    {
+      "slug": "scispace",
+      "cat": "study",
       "n": 2
     },
     {
@@ -268,11 +273,6 @@
     {
       "slug": "qwen-chat",
       "cat": "chat",
-      "n": 1
-    },
-    {
-      "slug": "scispace",
-      "cat": "study",
       "n": 1
     },
     {
@@ -510,6 +510,10 @@
       "n": 2
     },
     {
+      "path": "scispace",
+      "n": 2
+    },
+    {
       "path": "seaart",
       "n": 2
     },
@@ -564,16 +568,12 @@
     {
       "path": "/why-did-my-ai-free-tier-stop-working",
       "n": 2
-    },
-    {
-      "path": "/agents/c/mcp",
-      "n": 2
     }
   ],
   "referrers": [
     {
       "ref": "www.google.com",
-      "n": 211
+      "n": 212
     },
     {
       "ref": "cn.bing.com",
@@ -2891,7 +2891,7 @@
   "manju_signals": {
     "schema_version": 1,
     "measurement_version": "manju-cloud-actions-v4",
-    "source_generated_at": "2026-12-22T21:37:51.706Z",
+    "source_generated_at": "2026-12-22T21:57:43.155Z",
     "window": {
       "requested_days": 28,
       "since": "2026-11-24",
@@ -2964,7 +2964,7 @@
     "viewer_depth": {
       "schema_version": 1,
       "source": "depth_signals",
-      "source_generated_at": "2026-12-22T21:37:51.706Z",
+      "source_generated_at": "2026-12-22T21:57:43.155Z",
       "measurement_start": "2026-10-31",
       "first_complete_utc_day": "2026-11-01",
       "window": {

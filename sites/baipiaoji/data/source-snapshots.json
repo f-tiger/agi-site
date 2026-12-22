@@ -1277,18 +1277,6 @@
      "$990,"
     ],
     "checked_then": "2026-08-02"
-   },
-   "pending": {
-    "seen": "2026-12-22",
-    "hash": "d73c60ad4728b642",
-    "added": [
-     "$24"
-    ],
-    "removed": [
-     "10minutes",
-     "250seconds",
-     "5minutes"
-    ]
    }
   },
   "fish-audio": {
@@ -1332,11 +1320,10 @@
   "caiyun": {
    "url": "https://docs.caiyunapp.com",
    "fetched": "2026-12-22",
-   "status": 0,
+   "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-09-12",
-   "note": "UND_ERR_CONNECT_TIMEOUT"
+   "baseline": "2026-09-12"
   },
   "consensus": {
    "url": "https://help.consensus.app",
@@ -1825,14 +1812,19 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-22",
-    "hash": "111650a7c2239f08",
+    "hash": "64a6da8410e9fab6",
     "added": [
-     "1.9k",
-     "1千"
+     "1.0天",
+     "1.4k",
+     "132k",
+     "1千",
+     "5.5k"
     ],
     "removed": [
      "1.1k",
+     "1.3k",
      "1.8k",
+     "11k",
      "12k",
      "162video",
      "2.2k",
@@ -1840,8 +1832,7 @@
      "3.3k",
      "44video",
      "50k",
-     "5k",
-     "7.9k"
+     "5k"
     ]
    }
   },

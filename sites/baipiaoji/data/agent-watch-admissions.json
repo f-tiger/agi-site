@@ -7137,333 +7137,63 @@
    "source_http": null,
    "repo_http": null,
    "reason": "network-or-response-error"
+  },
+  "turaxia-connect": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T21:58:59.652Z",
+   "source_http": 403,
+   "repo_http": 404,
+   "reason": "source HTTP 403"
+  },
+  "umesh-malik-blog-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T21:58:59.652Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "unifiedchambers-legal": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T21:58:59.652Z",
+   "source_http": 429,
+   "repo_http": null,
+   "reason": "source HTTP 429"
+  },
+  "unitedstarlinktracker-starlink-tracker": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T21:58:59.652Z",
+   "source_http": 405,
+   "repo_http": null,
+   "reason": "source HTTP 405"
+  },
+  "unlistedhomes-unlisted": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T21:58:59.652Z",
+   "source_http": 403,
+   "repo_http": null,
+   "reason": "source HTTP 403"
+  },
+  "uprampr-marketplace": {
+   "attempts": 1,
+   "first_attempt": "2026-12-22",
+   "last_attempt": "2026-12-22",
+   "attemptedAt": "2026-12-22T21:58:59.652Z",
+   "source_http": 503,
+   "repo_http": null,
+   "reason": "source HTTP 503"
   }
  },
  "admitted": [
-  {
-   "slug": "coverbureau-mcp",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "coversignalai-jevan-nfl-picks",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "coverthegaps-coverthegaps",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "coworkingview-mcp",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cpz-lab-mcp-cpzai",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "craftedtrust-mcp-shield",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "crashstory-crashstory",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "crawdar-business-research",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "crawlconsole-crawlconsole",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "crawlraven-mcp",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "create-web-page-create-web-page",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "createavataaars-avatars",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "createmod-schematics",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "crimsoncrawler-mcp-server",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "criora-criora",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cromanion-cromanion",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cronpulser-cronpulser",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "crosbynews-weather",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cross-deck-prism",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "crosswire-api-crosswire-polymarket-kalshi-arbitrage",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "crosswirepay-crosswire",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "crowdhum-crowdhum",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "crownofsilence-inner-circle",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "crucibleui-registry",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "cruise-itinerary-mcp",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "crustapi-search",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "cryptoamlpolicy-site",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cryptodataapi-mcp",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cryptoexchangecomparehq-site",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cryptohopper-mcp-data",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cryptolicencecosts-site",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cryptominium-cryptominium",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cryptoquant-mcp-server",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cryptowhaleinsights-whale-insights",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "csatzo-site",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "csidia-notes",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ctlsurf-notebook",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cumulativeweb-cwi-mcp-server",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "curaiz-remote-jobs",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "curatorsearch-jobs",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "currencyguard-guard-pricing",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": 403
-  },
-  {
-   "slug": "curtilo-site",
-   "date": "2026-11-13",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cutconvert-converter",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cve-security-cve-intelligence",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cyberspf-mcp",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cycle-platform-cycle-intelligence",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cyclecalcs-astronomy",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cymetica-event-trader-mcp",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cymetica-event-trader-research",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cymosoft-cymosoft",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "cypruscompanycost-site",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cyprusgrosstonet-site",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cyprusnondomcalculator-site",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "cytado-cytado",
-   "date": "2026-11-14",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "dadrasai-iranian-law",
    "date": "2026-11-14",
@@ -25136,6 +24866,330 @@
   },
   {
    "slug": "tryverifyemail-verifyemail",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tubegrade-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tubexperto-tubexperto",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tudetic-product-search",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tulotero-tulotero",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tulugar-tulugar",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "tutorializer-tutorializer",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tweetapi-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "tweetsmash-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "twelvedata-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "twelvepermissions-twelve-permissions",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "twitterxapi-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "twlawbot-tailexi",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "twmarketdata-tw-market-data",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "txtreel-txtreel",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "type-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "typeform-typeform",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "typefully-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "typestate-typestate",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "uaecorporatetaxcalculator-site",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "uapdrop-research-archive",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "ubiquary-shop",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ucpchecker-ucp-checker",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "udslib-uds-toolbox",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "ufffo-ufffo",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ugcpocket-ugc-pocket",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "uibeats-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "ujeebu-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ukraineborder-ukraine-travel",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ultimatewebscraper-web-scraper",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "ulule-mcp-public",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "uncountable-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "underlayerhq-underlayer",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "underpricedai-underpriced-ai",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "unflagdomain-website-blacklist-removal",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "unfoldip-patent-search",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "uni-msg-whatsapp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "unifapi-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "unifically-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "unipile-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "unitecargo-us-logistics-directory",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "unitemfg-us-manufacturing-directory",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "unitpost-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "universally-platform",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "unlayer-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "unlimitedtts-tts",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "unorouter-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "unrealugc-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "unstoppabledomains-mcp-server",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "unstuckapi-unstuck",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "uplika-uplika",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "upravio-public-knowledge",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "upshiftsites-mcp",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "uptimerobot-uptimerobot",
+   "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "uptybots-monitoring",
    "date": "2026-12-22",
    "source_http": 200,
    "repo_http": null

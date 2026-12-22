@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-22T21:39:36.945Z",
+  "lastRun": "2026-12-22T22:00:00.701Z",
   "status": "degraded",
-  "checkedSources": 8,
+  "checkedSources": 5,
   "queue": [
     {
       "caseId": "typingmind",
@@ -61,31 +61,31 @@
       "caseId": "jenni-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.linkedin.com/posts/davidjpark96_we-had-10-years-of-failure-before-any-semblance-activity-7205340923675746304-xIK0",
-      "lastChecked": "2026-12-17T06:31:30.932Z"
+      "lastChecked": "2026-12-22T22:00:00.701Z"
     },
     {
       "caseId": "customgpt",
       "reason": "source-unreachable",
       "sourceUrl": "https://customgpt.ai/customers/",
-      "lastChecked": "2026-12-17T06:31:30.932Z"
+      "lastChecked": "2026-12-22T22:00:00.701Z"
     },
     {
       "caseId": "julius-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://julius.ai/home/ai-powered-business-intelligence",
-      "lastChecked": "2026-12-18T05:53:36.929Z"
+      "lastChecked": "2026-12-22T22:00:00.701Z"
     },
     {
       "caseId": "chatbase",
       "reason": "source-unreachable",
       "sourceUrl": "https://supabase.com/customers/chatbase",
-      "lastChecked": "2026-12-18T05:53:36.929Z"
+      "lastChecked": "2026-12-22T22:00:00.701Z"
     },
     {
       "caseId": "bolt",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.lennysnewsletter.com/p/inside-bolt-eric-simons",
-      "lastChecked": "2026-12-18T05:53:36.929Z"
+      "lastChecked": "2026-12-22T22:00:00.701Z"
     },
     {
       "caseId": "lovable",
@@ -536,7 +536,7 @@
     "jenni-ai|https://www.linkedin.com/posts/davidjpark96_we-had-10-years-of-failure-before-any-semblance-activity-7205340923675746304-xIK0": {
       "caseId": "jenni-ai",
       "sourceUrl": "https://www.linkedin.com/posts/davidjpark96_we-had-10-years-of-failure-before-any-semblance-activity-7205340923675746304-xIK0",
-      "lastAttempt": "2026-12-17T06:31:30.932Z",
+      "lastAttempt": "2026-12-22T22:00:00.701Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -544,7 +544,7 @@
     "customgpt|https://customgpt.ai/customers/": {
       "caseId": "customgpt",
       "sourceUrl": "https://customgpt.ai/customers/",
-      "lastAttempt": "2026-12-17T06:31:30.932Z",
+      "lastAttempt": "2026-12-22T22:00:00.701Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -552,7 +552,7 @@
     "julius-ai|https://julius.ai/home/ai-powered-business-intelligence": {
       "caseId": "julius-ai",
       "sourceUrl": "https://julius.ai/home/ai-powered-business-intelligence",
-      "lastAttempt": "2026-12-18T05:53:36.929Z",
+      "lastAttempt": "2026-12-22T22:00:00.701Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -560,7 +560,7 @@
     "chatbase|https://supabase.com/customers/chatbase": {
       "caseId": "chatbase",
       "sourceUrl": "https://supabase.com/customers/chatbase",
-      "lastAttempt": "2026-12-18T05:53:36.929Z",
+      "lastAttempt": "2026-12-22T22:00:00.701Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -568,7 +568,7 @@
     "bolt|https://www.lennysnewsletter.com/p/inside-bolt-eric-simons": {
       "caseId": "bolt",
       "sourceUrl": "https://www.lennysnewsletter.com/p/inside-bolt-eric-simons",
-      "lastAttempt": "2026-12-18T05:53:36.929Z",
+      "lastAttempt": "2026-12-22T22:00:00.701Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1191,26 +1191,31 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 11,
+  "cursor": 16,
   "errors": [
     {
-      "caseId": "audiopen",
-      "sourceUrl": "https://www.audiopen.ai/",
+      "caseId": "jenni-ai",
+      "sourceUrl": "https://www.linkedin.com/posts/davidjpark96_we-had-10-years-of-failure-before-any-semblance-activity-7205340923675746304-xIK0",
       "reason": "body-limit"
     },
     {
-      "caseId": "castmagic",
-      "sourceUrl": "https://www.linkedin.com/posts/blainebolus_kicking-off-24-with-a-big-milestone-1m-activity-7148357869464154112-U4ic",
+      "caseId": "customgpt",
+      "sourceUrl": "https://customgpt.ai/customers/",
       "reason": "body-limit"
     },
     {
-      "caseId": "formula-bot",
-      "sourceUrl": "https://www.starterstory.com/stories/excelformulabot",
+      "caseId": "julius-ai",
+      "sourceUrl": "https://julius.ai/home/ai-powered-business-intelligence",
       "reason": "body-limit"
     },
     {
-      "caseId": "formula-bot",
-      "sourceUrl": "https://n8n.io/case-studies/formula-bot/",
+      "caseId": "chatbase",
+      "sourceUrl": "https://supabase.com/customers/chatbase",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "bolt",
+      "sourceUrl": "https://www.lennysnewsletter.com/p/inside-bolt-eric-simons",
       "reason": "body-limit"
     }
   ]
