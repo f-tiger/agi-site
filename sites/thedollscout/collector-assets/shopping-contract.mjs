@@ -25,14 +25,16 @@ export const SHOPPING_COLLECTOR_PREFIXES = Object.freeze(['/series/', '/de/serie
 export const SHOPPING_COLLECTOR_PATHS = Object.freeze([
   ...['/', '/de/', '/zh/'].map(prefix => prefix + 'series'),
   ...['', '/de'].flatMap(prefix =>
-    ['/where-to-buy', '/collection-tracker', '/rarity', '/psychology', '/fake-check', '/display-calculator', '/collector-guide', '/how-blind-boxes-work'].map(path => prefix + path))
+    ['/where-to-buy', '/collection-tracker', '/rarity', '/psychology', '/fake-check', '/display-calculator', '/collector-guide', '/how-blind-boxes-work'].map(path => prefix + path)),
+  '/smiski-secret-odds-guide',
+  '/sonny-angel-secret-robby-odds',
 ]);
 export const SHOPPING_HOME_PATHS = Object.freeze([]);
 export const ROOT_MARKET_TRANSITION = Object.freeze({path: '/', changed_on: '2026-12-07', previous_market: 'DE', current_market: 'US', historical_rows: 'unchanged'});
 export const SHOPPING_MERCHANTS = Object.freeze(['amazon.com', 'amazon.de', 'ikea.com', 'sonnyangelstore.com']);
 const paths = new Set([...SHOPPING_PATHS, ...SHOPPING_CATEGORY_PATHS, ...SHOPPING_BRAND_PATHS, ...SHOPPING_COLLECTOR_PATHS, ...SHOPPING_HOME_PATHS]);
 const seriesPathRe = /^\/(?:(?:de|zh)\/)?series\/(?:smiski|sonny-angel)-[a-z0-9-]+$/;
-const collectorHtmlRe = /^\/(?:(?:de|zh)\/)?(?:series\/(?:smiski|sonny-angel)-[a-z0-9-]+|series|where-to-buy|collection-tracker|rarity|psychology|fake-check|display-calculator|collector-guide|how-blind-boxes-work)\.html$/;
+const collectorHtmlRe = /^\/(?:(?:de|zh)\/)?(?:brands\/(?:labubu|skullpanda|jellycat|sonny-angel|smiski|hirono|dimoo|molly)|series\/(?:smiski|sonny-angel)-[a-z0-9-]+|series|where-to-buy|collection-tracker|rarity|psychology|fake-check|display-calculator|collector-guide|how-blind-boxes-work|smiski-secret-odds-guide|sonny-angel-secret-robby-odds)\.html$/;
 const ikeaPaths = Object.freeze({
   blaliden: {US: '/us/en/p/blaliden-glass-door-cabinet-black-00520519/', DE: '/de/de/p/blaliden-vitrine-schwarz-00520519/'},
   baggebo: {US: '/us/en/p/baggebo-glass-door-cabinet-metal-white-80502998/', DE: '/de/de/p/baggebo-vitrine-metall-weiss-80502998/'},

@@ -523,6 +523,28 @@
       "check_type": "must_contain",
       "pattern": "opc_ga4_truth.py --write",
       "rationale": "Owner directive 2026-12-21: automated pre-Rainmaker (04:15 UTC) & pre-CRO (14:15 UTC) GA4 v2 daily refresh workflow must keep data/opc-ga4-truth.json <=18h fresh so headless scheduled houses never recycle stale snapshots."
+    },
+    {
+      "rule_id": "RATCHET-051",
+      "tier": "soft",
+      "review_after": "2027-03-21",
+      "added_in_round": "chairman-2026-12-21-ga4-v2-four-pillars",
+      "engine_id": "F0_agiscorecard",
+      "file": "sites/agiscorecard/dario-amodei-agi-prediction.html",
+      "check_type": "must_contain",
+      "pattern": "data-agi-bofu-bridge=\"1\"",
+      "rationale": "GA4 v2 Pillar 2: top external-search AGIScorecard deep articles (44s-78.9s dwell, 0 clicks) must render topic-matched interactive BOFU tool launchers above the first body H2."
+    },
+    {
+      "rule_id": "RATCHET-052",
+      "tier": "soft",
+      "review_after": "2027-03-21",
+      "added_in_round": "chairman-2026-12-21-ga4-v2-four-pillars",
+      "engine_id": "E3_thedollscout",
+      "file": "sites/thedollscout/collector-assets/shopping-contract.mjs",
+      "check_type": "must_contain",
+      "pattern": "smiski-secret-odds-guide",
+      "rationale": "GA4 v2 Pillar 3: DollScout shopping-contract.mjs must admit /brands/*.html and US secret-odds collector guides (smiski-secret-odds-guide, sonny-angel-secret-robby-odds) for first-party shopping click measurement."
     }
   ],
   "two_tier_policy": {

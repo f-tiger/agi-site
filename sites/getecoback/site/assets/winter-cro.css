@@ -35,6 +35,25 @@
   border-radius: 999px;
   padding: 2px 10px;
 }
+.eb-calc-jump-bar {
+  margin: 0 0 10px;
+}
+.eb-calc-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  background: #eff6ff;
+  color: #0a4d7a !important;
+  border: 1.5px solid #93c5fd;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-decoration: none !important;
+}
+.eb-calc-jump-pill:hover {
+  background: #dbeafe;
+}
 .eb-kurz-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -103,12 +122,24 @@
     font-size: 1.02rem;
   }
   .eb-kurz-grid {
-    grid-template-columns: 1fr;
-    gap: 9px;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 10px;
+    padding-bottom: 6px;
   }
   .eb-kurz-card {
+    flex: 0 0 84%;
+    max-width: 300px;
+    scroll-snap-align: start;
     padding: 10px 11px;
     gap: 6px;
+  }
+  .eb-winter-bridge {
+    padding: 10px 12px;
+    margin: 10px auto 12px;
+    font-size: 0.84rem;
   }
 }
 .eb-kurz-badge {

@@ -96,3 +96,35 @@ test('siteready-entry renders crawlable BOFU direct checkers strip and preserves
   }
 });
 
+test('top external-search EN & ZH deep articles render topic-matched BOFU tool launcher after </h1> and tracked footer links',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {sitereadySurface,bridgeTarget}=await import('../analytics-assets/business.mjs');
+  const articles=[
+    ['aschenbrenner-q3-2026-letter.html','compute'],
+    ['zh/aschenbrenner-q3-2026-letter.html','compute'],
+    ['dario-amodei-agi-prediction.html','readiness'],
+    ['how-fast-is-ai-improving.html','readiness'],
+    ['zh/how-fast-is-ai-improving.html','readiness'],
+    ['situational-awareness-predictions.html','compute'],
+    ['ai-infrastructure.html','compute'],
+    ['what-is-agi.html','readiness'],
+  ];
+  for(const [file,cluster] of articles){
+    const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+    const h1Idx=html.indexOf('</h1>');
+    const bridgeIdx=html.indexOf('data-agi-bofu-bridge="1"');
+    assert.ok(h1Idx>0 && bridgeIdx>h1Idx,`${file} renders BOFU bridge strictly after </h1>`);
+    assert.equal((html.match(/class="sr-companion-bridge"/g)||[]).length,0,`${file} does not double-stack legacy sr-companion-bridge`);
+    assert.equal(sitereadySurface('agi_banner','https://siteready.agiscorecard.com/ai-agent-readiness-checker'),'agi_banner');
+    if(cluster==='compute'){
+      assert.match(html,/data-matrix-bridge="tradetwin"/,`${file} includes TradeTwin matrix bridge`);
+      assert.equal(bridgeTarget('tradetwin','https://source.agiscorecard.com/tradetwin'),'tradetwin');
+    }else{
+      assert.match(html,/woocommerce-ai-shopping-rescue/,`${file} includes WooCommerce AI Shopping Rescue link`);
+    }
+    const untrackedFooterLinks=html.match(/<a\b(?![^>]*\bdata-siteready-cta=)[^>]*\bhref="https:\/\/siteready\.agiscorecard\.com\/[^"]*"[^>]*>/gi)||[];
+    assert.equal(untrackedFooterLinks.length,0,`${file} has zero untracked siteready.agiscorecard.com anchor links`);
+  }
+});
+
+

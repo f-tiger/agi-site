@@ -117,8 +117,16 @@ test('shopping-contract preserves 18-path historical aggregate while admitting /
     assert.ok(SHOPPING_COLLECTOR_PATHS.includes(required), `${required} must be in SHOPPING_COLLECTOR_PATHS`);
   }
 
-  // Verify both canonical paths and .html routes
+  // Verify both canonical paths and .html routes (including /brands/*.html and new US odds guides)
   for (const usRoute of [
+    '/brands/smiski',
+    '/brands/smiski.html',
+    '/brands/sonny-angel.html',
+    '/zh/brands/smiski.html',
+    '/smiski-secret-odds-guide',
+    '/smiski-secret-odds-guide.html',
+    '/sonny-angel-secret-robby-odds',
+    '/sonny-angel-secret-robby-odds.html',
     '/series/sonny-angel-animal-series-4',
     '/series/sonny-angel-animal-series-4.html',
     '/zh/series/smiski-museum',
@@ -137,6 +145,7 @@ test('shopping-contract preserves 18-path historical aggregate while admitting /
   }
 
   for (const deRoute of [
+    '/de/brands/smiski.html',
     '/de/series/sonny-angel-animal-series-4',
     '/de/series/sonny-angel-animal-series-4.html',
     '/de/where-to-buy',
@@ -152,6 +161,22 @@ test('shopping-contract preserves 18-path historical aggregate while admitting /
   for (const rejected of ['/series/', '/series/PRIVATE', '/en/series/smiski-work', '/uk/series/smiski-work', '/members']) {
     assert.equal(isShoppingPath(rejected), false, `Must reject ${rejected}`);
     assert.equal(shoppingMarket(rejected), null, `Must return null for ${rejected}`);
+  }
+});
+
+test('brands/smiski.html surfaces #brand-series checklists above #verified-brand-picks display-case shelf and builds both US secret-odds guides cleanly', () => {
+  const smiskiHtml = fs.readFileSync(path.join(tdsRoot, 'brands/smiski.html'), 'utf8');
+  const seriesIdx = smiskiHtml.indexOf('id="brand-series"');
+  const picksIdx = smiskiHtml.indexOf('id="verified-brand-picks"');
+  assert.ok(seriesIdx > 0 && picksIdx > seriesIdx, 'brands/smiski.html must render #brand-series checklists above #verified-brand-picks');
+  assert.ok(smiskiHtml.includes('/smiski-secret-odds-guide'), 'brands/smiski.html must link to /smiski-secret-odds-guide');
+
+  const sitemap = fs.readFileSync(path.join(tdsRoot, 'sitemap.xml'), 'utf8');
+  for (const slug of ['smiski-secret-odds-guide', 'sonny-angel-secret-robby-odds']) {
+    const guideHtml = fs.readFileSync(path.join(tdsRoot, `${slug}.html`), 'utf8');
+    assert.ok(guideHtml.includes('class="us-quick-shop"'), `${slug}.html must render .us-quick-shop`);
+    assert.ok(guideHtml.includes('1:144'), `${slug}.html must render 1:144 pull-rate math`);
+    assert.ok(sitemap.includes(`<loc>https://thedollscout.com/${slug}</loc>`), `sitemap.xml must register /${slug}`);
   }
 });
 

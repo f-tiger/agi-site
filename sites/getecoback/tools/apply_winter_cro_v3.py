@@ -259,8 +259,12 @@ BROAD_QUERY_TO_TARGET: dict[str, tuple[str, str]] = {
     "mobile klimaanlage leise": ("dp", "B0F3XL6LK6"),
     "de'longhi pinguino gentlejet pac ap98": ("dp", "B0F3XL6LK6"),
     "de longhi pinguino gentlejet pac ap98": ("dp", "B0F3XL6LK6"),
+    "de'longhi pinguino pac ex105": ("dp", "B0F3XL6LK6"),
     "pinguino gentlejet pac ap98": ("dp", "B0F3XL6LK6"),
     "pac ap98": ("dp", "B0F3XL6LK6"),
+    "schmidbauer hybrid pro 600 w infrarotheizung": ("dp", "B0BWFPKH28"),
+    "midea nth20-17br heizlüfter": ("dp", "B005HGD9J6"),
+    "midea nth20-17br keramik heizlüfter": ("dp", "B005HGD9J6"),
     "tragbare klimaanlage energieeffizient": ("dp", "B07NC5CP6F"),
     "tragbare klimaanlage 9000 btu": ("dp", "B07KJYD1ZP"),
     "mobile klimaanlage günstig": ("dp", "B07KJYD1ZP"),
@@ -1024,6 +1028,31 @@ def is_legacy_summer_guide(rel_path: str, slug: str) -> bool:
     )
 
 
+EN_LEAK_ACCESSORY_HTML = (
+    '<!--EB_EN_LEAK_ACC--><section class="eb-en-leak-acc" aria-label="3-Step Portable AC Leak Diagnostic & Replacement Parts" '
+    'style="background:#f8fbff;border:1.5px solid #bfdbfe;border-radius:12px;padding:14px 16px;margin:14px 0 18px;font-size:14px;line-height:1.5;">'
+    '<div style="font-weight:800;color:#0a4d7a;font-size:15px;margin-bottom:6px;">Quick Fix Parts (Pick US or EU Storefront)</div>'
+    '<p style="margin:0 0 10px;color:#334155;font-size:13px;">Check the floor tilt and lower rubber drain plug first. If a seal, hose, or gravity path failed, match the part below (affiliate links — same price for you):</p>'
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">'
+    '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;">'
+    '<strong style="display:block;color:#0f172a;margin-bottom:3px;">1. Check 1–2° tilt: Pocket Spirit Level</strong>'
+    '<span style="display:block;color:#475569;font-size:12.5px;margin-bottom:8px;">Stops condensation overflowing the internal pan edge.</span>'
+    '<a href="https://www.amazon.com/s?k=Stabila+29103+Pocket+Level&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;background:#d97706;color:#fff;font-weight:700;padding:7px 11px;border-radius:7px;text-decoration:none;font-size:12.5px;margin-right:6px;">Amazon.com (US) *</a>'
+    '<a href="https://www.amazon.de/s?k=Stabila+Pocket+Electric+17775&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:6px 10px;border-radius:7px;text-decoration:none;font-size:12.5px;">Amazon.de (EU) *</a></div>'
+    '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;">'
+    '<strong style="display:block;color:#0f172a;margin-bottom:3px;">2. Continuous gravity drain: 1/2&quot; (12 mm) Hose</strong>'
+    '<span style="display:block;color:#475569;font-size:12.5px;margin-bottom:8px;">Measure your upper dehumidifying port O.D. (commonly 12 mm / 1/2 in or 3/5 in).</span>'
+    '<a href="https://www.amazon.com/s?k=1%2F2+inch+ID+clear+vinyl+condensate+drain+tubing&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;background:#d97706;color:#fff;font-weight:700;padding:7px 11px;border-radius:7px;text-decoration:none;font-size:12.5px;margin-right:6px;">Amazon.com (US) *</a>'
+    '<a href="https://www.amazon.de/s?k=Trotec+Kondensatschlauch+12mm&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:6px 10px;border-radius:7px;text-decoration:none;font-size:12.5px;">Amazon.de (EU) *</a></div>'
+    '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;">'
+    '<strong style="display:block;color:#0f172a;margin-bottom:3px;">3. Upward drain only: Mini Condensate Pump</strong>'
+    '<span style="display:block;color:#475569;font-size:12.5px;margin-bottom:8px;">Only needed when no floor drain sits lower than the portable AC port.</span>'
+    '<a href="https://www.amazon.com/s?k=Little+Giant+VCMA-15ULS+condensate+pump&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;background:#d97706;color:#fff;font-weight:700;padding:7px 11px;border-radius:7px;text-decoration:none;font-size:12.5px;margin-right:6px;">Amazon.com (US) *</a>'
+    '<a href="https://www.amazon.de/s?k=Sauermann+Kondensatpumpe+SI-27&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:6px 10px;border-radius:7px;text-decoration:none;font-size:12.5px;">Amazon.de (EU) *</a></div>'
+    '</div></section><!--/EB_EN_LEAK_ACC-->'
+)
+
+
 def apply_spatial_cro(html: str, rel_path: str) -> str:
     if "</head>" in html:
         head_end = html.find("</head>")
@@ -1036,17 +1065,32 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
                     html_head += cl
             html = html_head + html_tail
 
+    if rel_path == "en/guide/portable-ac-leaking-water.html":
+        html = re.sub(r"<!--EB_EN_LEAK_ACC-->.*?<!--/EB_EN_LEAK_ACC-->", "", html, flags=re.S)
+        if "<article>" in html:
+            html = html.replace("<article>", "<article>" + EN_LEAK_ACCESSORY_HTML, 1)
+        return html
+
     is_de = bool(re.search(r'<html\b[^>]*lang=["\']de(?:-DE)?["\']', html, re.I))
     is_redirect = bool(re.search(r'<meta\b[^>]*http-equiv=["\']refresh["\']', html, re.I))
     if not is_de or is_redirect or rel_path.startswith(("widgets/", "analytics-assets/", "v/")):
         return html
 
     slug = Path(rel_path).stem
+    if re.fullmatch(r"heizung-\d+-qm", slug):
+        html = re.sub(r"<!--EB_USMARKET-->.*?<!--/EB_USMARKET-->\n?", "", html, flags=re.S)
 
-    # Strip previous idempotent v3 blocks before re-applying (preserving any nested EB_HOUSEHOLD_LINK)
+    # Strip previous idempotent v3 blocks before re-applying (preserving any nested EB_HOUSEHOLD_LINK / EB_WINTER_LINK)
     def _strip_preserving_hh(m: re.Match) -> str:
-        m_hh = re.search(r"<!--EB_HOUSEHOLD_LINK-->.*?<!--/EB_HOUSEHOLD_LINK-->\n?", m.group(0), re.S)
-        return m_hh.group(0) if m_hh else ""
+        kept = []
+        for pat in (
+            r"<!--EB_HOUSEHOLD_LINK-->.*?<!--/EB_HOUSEHOLD_LINK-->\n?",
+            r"<!--EB_WINTER_LINK-->.*?<!--/EB_WINTER_LINK-->\n?",
+        ):
+            m_sub = re.search(pat, m.group(0), re.S)
+            if m_sub:
+                kept.append(m_sub.group(0))
+        return "".join(kept)
 
     html = re.sub(r"<!--EB_KURZ_AUSWAHL-->.*?<!--/EB_KURZ_AUSWAHL-->", _strip_preserving_hh, html, flags=re.S)
     html = re.sub(r"<!--EB_INLINE_ACC:[a-z0-9-]+-->.*?<!--/EB_INLINE_ACC:[a-z0-9-]+-->", "", html, flags=re.S)

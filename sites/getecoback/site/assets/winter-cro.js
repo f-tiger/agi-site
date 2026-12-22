@@ -24,7 +24,7 @@
       return explicit;
     }
     if (anchor.closest(".eb-kurz-auswahl, .eb-schnellcheck, [data-eb-tp], .cro-scenarios")) return "hero";
-    if (anchor.closest(".eb-calc-cards")) return "calc";
+    if (anchor.closest(".eb-calc-cards, #eb-sizer, #eb-sz-res")) return "calc";
     if (anchor.closest(".eb-inline-acc")) return "inline";
     return "card";
   }
@@ -91,6 +91,29 @@
 
   // 2. Dynamic calculator result monetization cards (data-slot="calc")
   var CALC_PROFILES = {
+    btu_ac: [
+      {
+        slug: "delonghi-n90",
+        badge: "9.800 BTU/h · Räume bis ~26 m²",
+        name: "De'Longhi PAC N90 ECO Silent",
+        desc: "Kompakter R290-Monoblock mit Silent-Modus für typische Schlaf- und Arbeitszimmer bis ca. 26 m².",
+        url: "https://www.amazon.de/dp/B07NC5CP6F?tag=" + TAG,
+      },
+      {
+        slug: "delonghi-ap98",
+        badge: "11.500 BTU/h · Leise GentleJet-Klasse",
+        name: "De'Longhi Pinguino GentleJet PAC AP98",
+        desc: "11.500 BTU/h Kühlleistung mit sanfter Luftverteilung ohne Außengerät vor dem Fenster.",
+        url: "https://www.amazon.de/dp/B0F3XL6LK6?tag=" + TAG,
+      },
+      {
+        slug: "klarstein-12k",
+        badge: "12.000 BTU/h · Große Räume 28–36 m²",
+        name: "Klarstein Kraftwerk Smart 12K",
+        desc: "Stärkere 3,5-kW-Klasse (12.000 BTU/h) mit App-Steuerung und Timer für größere Wohnräume.",
+        url: "https://www.amazon.de/dp/B08VWSP8FW?tag=" + TAG,
+      },
+    ],
     laundry: [
       {
         slug: "meaco-two-12",
@@ -180,12 +203,17 @@
     ],
   };
 
+  function isZeroAmazonEditorialPath(p) {
+    return /fenster-beschlagen-aussen|klimaanlage-mit-heizfunktion|mobile-klimaanlage-ueberwintern/.test(p);
+  }
+
   function pickProfile() {
     var p = (location.pathname || "").toLowerCase();
+    if (/btu|klimaanlage|kuehl|portasplit/.test(p)) return CALC_PROFILES.btu_ac;
     if (/waesche|trockner/.test(p)) return CALC_PROFILES.laundry;
     if (/thermostat|ventil|nachtabsenkung/.test(p)) return CALC_PROFILES.thermostat;
     if (/entfeuchter|feucht|schimmel|keller|lueften/.test(p)) return CALC_PROFILES.dehum;
-    if (/heizkosten-vergleich/.test(p)) return CALC_PROFILES.heating_compare;
+    if (/heizkosten-vergleich|heizluefter-stromverbrauch|heizung-\d+-qm/.test(p)) return CALC_PROFILES.heating_compare;
     return CALC_PROFILES.heating;
   }
 
@@ -196,7 +224,10 @@
 
     var title = document.createElement("p");
     title.className = "eb-calc-cards-title";
-    title.textContent = "Passende Stromspar-Alternative & Messzubehör zum Ergebnis";
+    var isBtu = /btu|klimaanlage|kuehl|portasplit/.test((location.pathname || "").toLowerCase());
+    title.textContent = isBtu
+      ? "Geprüfte BTU-Geräteklassen direkt vergleichen"
+      : "Passende Stromspar-Alternative & Messzubehör zum Ergebnis";
     wrap.appendChild(title);
 
     var grid = document.createElement("div");
@@ -252,10 +283,11 @@
 
   function mountCalcCardsInContainer(container) {
     if (!container || container.querySelector('[data-calc-monetize="1"]')) return;
+    if (isZeroAmazonEditorialPath((location.pathname || "").toLowerCase())) return;
     if (container.hidden) return;
     var text = (container.textContent || "").trim();
     if (!text || text.length < 8) return;
-    if (!/(?:€|EUR|kWh|Watt|Jahr|Monat|Tag)/i.test(text)) return;
+    if (!/(?:€|EUR|kWh|Watt|BTU|Jahr|Monat|Tag)/i.test(text)) return;
     if (/Gib die Leistungsaufnahme vom Typenschild ein/i.test(text)) return;
 
     // If container is an inline <output>, mount inside its parent section right after <output>
@@ -264,14 +296,38 @@
     host.appendChild(createCalcBlock(pickProfile()));
   }
 
+  function initMobileCalcJumpPill() {
+    var kurz = document.querySelector(".eb-kurz-auswahl");
+    if (!kurz || kurz.querySelector(".eb-kurz-mjump") || document.querySelector(".eb-calc-jump-bar")) return;
+    var calcTarget = document.querySelector(
+      "#eb-sizer, #eb-heater-cost, #winter-stromkosten, #waerme-rechner, #laundry-check, .winter-calculator, #rechner"
+    );
+    if (!calcTarget || !calcTarget.id) return;
+    var bar = document.createElement("div");
+    bar.className = "eb-calc-jump-bar";
+    var link = document.createElement("a");
+    link.className = "eb-calc-jump-pill";
+    link.href = "#" + calcTarget.id;
+    var isBtu = calcTarget.id === "eb-sizer";
+    link.textContent = isBtu
+      ? "🧮 Direkt zum BTU-Raumrechner auf dieser Seite ↓"
+      : "🧮 Direkt zum interaktiven Kostenrechner ↓";
+    bar.appendChild(link);
+    kurz.insertBefore(bar, kurz.firstChild);
+  }
+
   function initCalculatorMonetization() {
     var lang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
     if (lang && lang.indexOf("de") !== 0) return;
+    if (isZeroAmazonEditorialPath((location.pathname || "").toLowerCase())) return;
+
+    initMobileCalcJumpPill();
 
     var selectors = [
       "#result",
       "#hk-res",
       "#ir-ergebnis",
+      "#eb-sz-res",
       ".winter-calculator [data-result]",
       "#laundry-check [data-results]",
       "#eb-heater-cost [data-result]",
