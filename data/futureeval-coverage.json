@@ -1,14 +1,21 @@
 {
- "generated": "2026-12-21T17:26:24+00:00",
+ "generated": "2026-12-22T15:28:07+00:00",
  "definition": "share of sampled open FutureEval/MiniBench questions whose resolution text names a host the fleet archives on a schedule (tools/fleet/archived_sources.txt); unknown = not covered",
  "tournaments": [
   "33121"
  ],
- "sampled": 1,
+ "sampled": 2,
  "covered": 0,
  "coverage_share": 0.0,
  "stale": false,
  "sample": [
+  {
+   "post_id": 47053,
+   "title": "Will AMD announce a Zen 6 desktop Ryzen processor before January 6, 2027?",
+   "hosts": [],
+   "covered_by": null,
+   "tournament": "33121"
+  },
   {
    "post_id": 45615,
    "title": "Announcing Fall 2026 FutureEval Bot Tournament",
@@ -20,8 +27,8 @@
  "rules": [
   {
    "url": "https://www.metaculus.com/futureeval/participate/",
-   "sha256": "45cac4c323af371ef2c0ff2371ea40894d89ae697b5a73d2f95d515526b97a4a",
-   "retrieved": "2026-12-21",
+   "sha256": "c64799470b596de24537fac13cc6b41f9c17873af83a06a6e045451be72363aa",
+   "retrieved": "2026-12-22",
    "iso_dates_on_page": [
     "2023-11-08",
     "2024-05-13",
@@ -47,8 +54,8 @@
   },
   {
    "url": "https://www.metaculus.com/futureeval/",
-   "sha256": "609e300b5242dd160240a17e2c7a23a02ca262724077e4b64154f54862197c30",
-   "retrieved": "2026-12-21",
+   "sha256": "f26eab45edf71e3a693c3b94cc36c4af7ea35cb3ee43ba4b21ecaaeb1f9b979e",
+   "retrieved": "2026-12-22",
    "iso_dates_on_page": [
     "2023-11-08",
     "2024-05-13",

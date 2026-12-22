@@ -1,21 +1,21 @@
 {
- "generated": "2026-12-21T17:26:21Z",
+ "generated": "2026-12-22T15:28:06Z",
  "window_days": 28,
  "ok": true,
  "read_via": "endpoints",
  "errors": [],
  "fleet": {
   "search": 1079,
-  "ai": 35,
-  "fleet": 422,
+  "ai": 34,
+  "fleet": 923,
   "social": 20,
-  "self": 9569,
-  "direct": 52596,
-  "other": 92,
-  "unattributed": 6
+  "self": 10309,
+  "direct": 52408,
+  "other": 91,
+  "unattributed": 5
  },
- "fleet_human_pv": 63819,
- "fleet_observations": 63819,
+ "fleet_human_pv": 64869,
+ "fleet_observations": 64869,
  "measurement": {
   "unit": "endpoint_observations",
   "verified_people": false,
@@ -29,22 +29,22 @@
  "sites": [
   {
    "site": "agiscorecard",
-   "human_pv": 51917,
+   "human_pv": 52610,
    "by_source": {
-    "search": 298,
+    "search": 304,
     "ai": 10,
-    "fleet": 213,
+    "fleet": 487,
     "social": 0,
-    "self": 6988,
-    "direct": 44347,
-    "other": 61
+    "self": 7483,
+    "direct": 44264,
+    "other": 62
    },
    "by_search": {
-    "google.com": 134,
-    "duckduckgo.com": 55,
-    "bing.com": 50,
+    "google.com": 135,
+    "duckduckgo.com": 58,
+    "bing.com": 51,
     "m.baidu.com": 15,
-    "cn.bing.com": 10,
+    "cn.bing.com": 11,
     "qwant.com": 5,
     "ecosia.org": 5,
     "baidu.com": 5,
@@ -54,18 +54,18 @@
     "yandex.ru": 2
    },
    "by_fleet": {
-    "siteready.agiscorecard.com": 80,
-    "compass.agiscorecard.com": 16,
-    "gushen.agiscorecard.com": 13,
-    "goldrush.agiscorecard.com": 13,
-    "invest.agiscorecard.com": 7,
-    "codeword.agiscorecard.com": 7,
-    "learn.agiscorecard.com": 6,
-    "fanzha.agiscorecard.com": 6,
-    "35.agiscorecard.com": 6,
-    "firstjob.agiscorecard.com": 5,
-    "tools.agiscorecard.com": 4,
-    "powerbill.agiscorecard.com": 4
+    "siteready.agiscorecard.com": 167,
+    "compass.agiscorecard.com": 63,
+    "goldrush.agiscorecard.com": 24,
+    "learn.agiscorecard.com": 17,
+    "firstjob.agiscorecard.com": 17,
+    "35.agiscorecard.com": 16,
+    "gushen.agiscorecard.com": 15,
+    "fanzha.agiscorecard.com": 13,
+    "powerbill.agiscorecard.com": 11,
+    "codeword.agiscorecard.com": 10,
+    "evidence.agiscorecard.com": 9,
+    "calls.agiscorecard.com": 8
    },
    "by_other": {
     "agenticprint.org": 21,
@@ -76,14 +76,14 @@
     "rankshark.pro": 2,
     "protocolprobe.com": 2,
     "mcpserversatlas.com": 2,
+    "grokipedia.com": 2,
     "forum.effectivealtruism.org": 2,
     "workbuddy.cn": 1,
-    "lesswrong.com": 1,
-    "dataslug.com": 1
+    "lesswrong.com": 1
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 51917,
+   "observations": 52610,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -93,25 +93,25 @@
   },
   {
    "site": "baipiaoji",
-   "human_pv": 465,
+   "human_pv": 464,
    "by_source": {
-    "search": 416,
-    "ai": 15,
+    "search": 418,
+    "ai": 14,
     "fleet": 0,
     "social": 7,
     "self": 0,
     "direct": 0,
-    "other": 21
+    "other": 20
    },
    "by_search": {
-    "google.com": 202,
-    "cn.bing.com": 77,
+    "google.com": 210,
+    "cn.bing.com": 73,
     "bing.com": 57,
     "m.baidu.com": 38,
-    "m.sogou.com": 26,
+    "m.sogou.com": 25,
     "duckduckgo.com": 7,
-    "sogou.com": 4,
     "yandex.ru": 3,
+    "sogou.com": 3,
     "docs.google.com": 1,
     "news.yahoo.co.jp": 1
    },
@@ -119,8 +119,8 @@
    "by_other": {
     "aigate.icic.us.ci": 4,
     "github.com": 3,
-    "l.meta.ai": 3,
     "127.0.0.1": 2,
+    "l.meta.ai": 2,
     "114.114.114.114": 1,
     "app.vizcom.com": 1,
     "com.yandex.aliceapp": 1,
@@ -130,9 +130,9 @@
     "free.overme.cn": 1,
     "so.qq.com": 1
    },
-   "unattributed": 6,
+   "unattributed": 5,
    "via": "endpoint",
-   "observations": 465,
+   "observations": 464,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -142,19 +142,19 @@
   },
   {
    "site": "getecoback",
-   "human_pv": 776,
+   "human_pv": 760,
    "by_source": {
-    "search": 197,
+    "search": 190,
     "ai": 5,
     "fleet": 0,
     "social": 13,
-    "self": 38,
-    "direct": 523,
+    "self": 36,
+    "direct": 516,
     "other": 0
    },
    "by_search": {
-    "bing.com": 88,
-    "duckduckgo.com": 49,
+    "bing.com": 85,
+    "duckduckgo.com": 45,
     "google.com": 14,
     "antigravity.google.com": 14,
     "ecosia.org": 13,
@@ -168,7 +168,7 @@
    "by_other": {},
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 776,
+   "observations": 760,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -178,20 +178,20 @@
   },
   {
    "site": "thedollscout",
-   "human_pv": 1112,
+   "human_pv": 952,
    "by_source": {
-    "search": 71,
+    "search": 69,
     "ai": 2,
     "fleet": 0,
     "social": 0,
-    "self": 48,
-    "direct": 989,
+    "self": 45,
+    "direct": 834,
     "other": 2
    },
    "by_search": {
-    "google.com": 59,
+    "google.com": 56,
     "search.yahoo.com": 5,
-    "m.baidu.com": 4,
+    "m.baidu.com": 5,
     "bing.com": 2,
     "duckduckgo.com": 1
    },
@@ -202,7 +202,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 1112,
+   "observations": 952,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -212,14 +212,14 @@
   },
   {
    "site": "goldrush",
-   "human_pv": 392,
+   "human_pv": 408,
    "by_source": {
     "search": 1,
     "ai": 0,
     "fleet": 0,
     "social": 0,
-    "self": 59,
-    "direct": 332,
+    "self": 72,
+    "direct": 335,
     "other": 0
    },
    "by_search": {
@@ -229,7 +229,7 @@
    "by_other": {},
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 392,
+   "observations": 408,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -239,18 +239,18 @@
   },
   {
    "site": "gridlings",
-   "human_pv": 3097,
+   "human_pv": 3024,
    "by_source": {
-    "search": 37,
+    "search": 36,
     "ai": 1,
-    "fleet": 19,
+    "fleet": 29,
     "social": 0,
-    "self": 1010,
-    "direct": 2027,
+    "self": 918,
+    "direct": 2037,
     "other": 3
    },
    "by_search": {
-    "cn.bing.com": 20,
+    "cn.bing.com": 19,
     "google.com": 6,
     "bing.com": 4,
     "wenxin.baidu.com": 3,
@@ -259,14 +259,14 @@
     "baidu.com": 1
    },
    "by_fleet": {
-    "agiscorecard.com": 19
+    "agiscorecard.com": 29
    },
    "by_other": {
     "html-classic.itch.zone": 3
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 3097,
+   "observations": 3024,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -276,35 +276,35 @@
   },
   {
    "site": "buysomething",
-   "human_pv": 988,
+   "human_pv": 1128,
    "by_source": {
-    "search": 9,
+    "search": 10,
     "ai": 2,
-    "fleet": 54,
+    "fleet": 117,
     "social": 0,
-    "self": 104,
-    "direct": 814,
-    "other": 5
+    "self": 171,
+    "direct": 824,
+    "other": 4
    },
    "by_search": {
-    "google.com": 8,
+    "google.com": 9,
     "google.de": 1
    },
    "by_fleet": {
-    "agiscorecard.com": 46,
-    "compute.agiscorecard.com": 4,
+    "agiscorecard.com": 102,
+    "compute.agiscorecard.com": 11,
     "siteready.agiscorecard.com": 3,
     "permit.agiscorecard.com": 1
    },
    "by_other": {
-    "ai-powered.com": 2,
     "pulsegate.ai": 1,
     "rankshark.pro": 1,
-    "mcpserversatlas.com": 1
+    "mcpserversatlas.com": 1,
+    "ai-powered.com": 1
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 988,
+   "observations": 1128,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -314,33 +314,32 @@
   },
   {
    "site": "gamesledger",
-   "human_pv": 1160,
+   "human_pv": 1274,
    "by_source": {
-    "search": 36,
+    "search": 37,
     "ai": 0,
-    "fleet": 40,
+    "fleet": 77,
     "social": 0,
-    "self": 289,
-    "direct": 795,
+    "self": 372,
+    "direct": 788,
     "other": 0
    },
    "by_search": {
-    "bing.com": 12,
-    "google.com": 11,
-    "duckduckgo.com": 8,
+    "bing.com": 14,
+    "google.com": 12,
+    "duckduckgo.com": 7,
     "yandex.com": 1,
     "yahoo.com": 1,
     "qwant.com": 1,
-    "search.brave.com": 1,
     "noai.duckduckgo.com": 1
    },
    "by_fleet": {
-    "agiscorecard.com": 40
+    "agiscorecard.com": 77
    },
    "by_other": {},
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 1160,
+   "observations": 1274,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -350,28 +349,28 @@
   },
   {
    "site": "after35",
-   "human_pv": 1104,
+   "human_pv": 1229,
    "by_source": {
     "search": 6,
     "ai": 0,
-    "fleet": 9,
+    "fleet": 21,
     "social": 0,
-    "self": 277,
-    "direct": 812,
+    "self": 384,
+    "direct": 818,
     "other": 0
    },
    "by_search": {
     "google.com": 6
    },
    "by_fleet": {
-    "fanzha.agiscorecard.com": 5,
-    "learn.agiscorecard.com": 2,
-    "firstjob.agiscorecard.com": 2
+    "fanzha.agiscorecard.com": 9,
+    "learn.agiscorecard.com": 6,
+    "firstjob.agiscorecard.com": 6
    },
    "by_other": {},
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 1104,
+   "observations": 1229,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -381,27 +380,28 @@
   },
   {
    "site": "learn",
-   "human_pv": 522,
+   "human_pv": 563,
    "by_source": {
     "search": 1,
     "ai": 0,
-    "fleet": 5,
+    "fleet": 18,
     "social": 0,
-    "self": 182,
-    "direct": 334,
+    "self": 204,
+    "direct": 340,
     "other": 0
    },
    "by_search": {
     "google.com": 1
    },
    "by_fleet": {
-    "35.agiscorecard.com": 3,
-    "firstjob.agiscorecard.com": 2
+    "35.agiscorecard.com": 11,
+    "firstjob.agiscorecard.com": 6,
+    "fanzha.agiscorecard.com": 1
    },
    "by_other": {},
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 522,
+   "observations": 563,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -411,26 +411,26 @@
   },
   {
    "site": "fanzha",
-   "human_pv": 457,
+   "human_pv": 493,
    "by_source": {
     "search": 1,
     "ai": 0,
-    "fleet": 2,
+    "fleet": 3,
     "social": 0,
-    "self": 109,
-    "direct": 345,
+    "self": 134,
+    "direct": 355,
     "other": 0
    },
    "by_search": {
     "google.com": 1
    },
    "by_fleet": {
-    "codeword.agiscorecard.com": 2
+    "codeword.agiscorecard.com": 3
    },
    "by_other": {},
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 457,
+   "observations": 493,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -440,14 +440,14 @@
   },
   {
    "site": "firstjob",
-   "human_pv": 531,
+   "human_pv": 565,
    "by_source": {
     "search": 0,
     "ai": 0,
     "fleet": 0,
     "social": 0,
-    "self": 177,
-    "direct": 354,
+    "self": 206,
+    "direct": 359,
     "other": 0
    },
    "by_search": {},
@@ -455,7 +455,7 @@
    "by_other": {},
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 531,
+   "observations": 565,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -465,14 +465,14 @@
   },
   {
    "site": "codeword",
-   "human_pv": 764,
+   "human_pv": 809,
    "by_source": {
     "search": 3,
     "ai": 0,
-    "fleet": 41,
+    "fleet": 87,
     "social": 0,
-    "self": 186,
-    "direct": 534,
+    "self": 181,
+    "direct": 538,
     "other": 0
    },
    "by_search": {
@@ -480,12 +480,12 @@
     "google.com": 1
    },
    "by_fleet": {
-    "agiscorecard.com": 41
+    "agiscorecard.com": 87
    },
    "by_other": {},
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 764,
+   "observations": 809,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -495,14 +495,14 @@
   },
   {
    "site": "powerbill",
-   "human_pv": 534,
+   "human_pv": 590,
    "by_source": {
     "search": 3,
     "ai": 0,
-    "fleet": 39,
+    "fleet": 84,
     "social": 0,
-    "self": 102,
-    "direct": 390,
+    "self": 103,
+    "direct": 400,
     "other": 0
    },
    "by_search": {
@@ -510,12 +510,12 @@
     "google.com": 1
    },
    "by_fleet": {
-    "agiscorecard.com": 39
+    "agiscorecard.com": 84
    },
    "by_other": {},
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 534,
+   "observations": 590,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
