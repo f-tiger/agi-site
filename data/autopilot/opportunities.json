@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-22",
- "radar_fetched": "2026-12-22",
+ "generated": "2026-12-23",
+ "radar_fetched": "2026-12-23",
  "reddit_sources_ok": {
   "reddit_requests": false,
   "reddit_wish": false,
@@ -13,13 +13,43 @@
  },
  "note": "Derived facts only: no Reddit post text, bodies or permalinks are stored here or published. Themes are normalised request titles used as matching keys; demand = Google Trends rising; supply = PH/HN public feeds.",
  "counts": {
-  "candidates": 10,
-  "demand_confirmed": 1,
+  "candidates": 13,
+  "demand_confirmed": 0,
   "recurring": 0,
-  "scout": 9,
+  "scout": 13,
   "supplied": 1
  },
  "opportunities": [
+  {
+   "theme": "cloudflare s responsible ai page stops saying they don t train llms on your data",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-12-23"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 6.0,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
+  {
+   "theme": "ai labs are there adults in the room",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-12-23"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 5.58,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
   {
    "theme": "how should i securely shred documents now",
    "site": "",
@@ -36,78 +66,18 @@
    "fleet_pages": []
   },
   {
-   "theme": "is there a way to resume codex review from claude code",
+   "theme": "has anyone found a decent way of immortalising chats alongside code",
    "site": "",
    "kind": "request-board",
    "subreddit": "ask_hn",
    "days_seen": [
-    "2026-12-16"
+    "2026-12-22"
    ],
-   "state": "demand-confirmed",
-   "supplied": true,
-   "score": 4.44,
-   "demand": [
-    {
-     "site": "baipiaoji",
-     "q": "claude code github secret leaks",
-     "v": 9250,
-     "seed": "claude code",
-     "shared": [
-      "claude",
-      "code"
-     ]
-    },
-    {
-     "site": "baipiaoji",
-     "q": "gemini 4 neon claude code integration",
-     "v": 4200,
-     "seed": "claude code",
-     "shared": [
-      "claude",
-      "code"
-     ]
-    },
-    {
-     "site": "baipiaoji",
-     "q": "connecting claude code to note taker",
-     "v": 3700,
-     "seed": "claude code",
-     "shared": [
-      "claude",
-      "code"
-     ]
-    }
-   ],
-   "supply": [
-    {
-     "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
-     "url": "https://github.com/day50-dev/unrefuse",
-     "src": "hn_show",
-     "shared": [
-      "claude",
-      "code"
-     ]
-    },
-    {
-     "title": "Show HN: Noyce; local first app to switch from Claude Code to Codex in same chat",
-     "url": "https://github.com/NoyceDev/noyce",
-     "src": "hn_show",
-     "shared": [
-      "claude",
-      "code",
-      "codex"
-     ]
-    },
-    {
-     "title": "Ask HN: Where did you move to from Claude Code",
-     "url": "https://news.ycombinator.com/item?id=51002896",
-     "src": "hn_top_ai",
-     "shared": [
-      "claude",
-      "code"
-     ]
-    }
-   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 2.67,
+   "demand": [],
+   "supply": [],
    "fleet_pages": []
   },
   {
@@ -126,21 +96,6 @@
    "fleet_pages": []
   },
   {
-   "theme": "has anyone found a decent way of immortalising chats alongside code",
-   "site": "",
-   "kind": "request-board",
-   "subreddit": "ask_hn",
-   "days_seen": [
-    "2026-12-22"
-   ],
-   "state": "scout",
-   "supplied": false,
-   "score": 2.43,
-   "demand": [],
-   "supply": [],
-   "fleet_pages": []
-  },
-  {
    "theme": "where do hackers manage source code today",
    "site": "",
    "kind": "request-board",
@@ -150,7 +105,7 @@
    ],
    "state": "scout",
    "supplied": false,
-   "score": 2.24,
+   "score": 2.26,
    "demand": [],
    "supply": [],
    "fleet_pages": []
@@ -201,6 +156,21 @@
    "fleet_pages": []
   },
   {
+   "theme": "video podcast leaderboard",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-12-22"
+   ],
+   "state": "scout",
+   "supplied": false,
+   "score": 2.02,
+   "demand": [],
+   "supply": [],
+   "fleet_pages": []
+  },
+  {
    "theme": "flutter vs qt vs other frameworks for a high performance cross platform note tak",
    "site": "",
    "kind": "request-board",
@@ -228,6 +198,31 @@
    "score": 2.0,
    "demand": [],
    "supply": [],
+   "fleet_pages": []
+  },
+  {
+   "theme": "claude won t convert cm to inches for me",
+   "site": "",
+   "kind": "request-board",
+   "subreddit": "ask_hn",
+   "days_seen": [
+    "2026-12-22"
+   ],
+   "state": "scout",
+   "supplied": true,
+   "score": 1.58,
+   "demand": [],
+   "supply": [
+    {
+     "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+     "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+     "src": "hn_top_ai",
+     "shared": [
+      "claude",
+      "won"
+     ]
+    }
+   ],
    "fleet_pages": []
   }
  ]
