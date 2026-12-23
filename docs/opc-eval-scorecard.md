@@ -1,7 +1,7 @@
 # OPC Tri-Cameral Eval Scorecard & Gap-to-Industry Radar
 
-- **Generated (UTC)**: `2026-12-21T14:13:59Z` | **Latest Episode**: `ep-2026-12-21` (13 episodes, 6 T+7d resolved)
-- **Industry Benchmark Next Quarterly Review**: `2027-03-18`
+- **Generated (UTC)**: `2026-12-23T09:05:27Z` | **Latest Episode**: `ep-2026-12-23` (14 episodes, 8 T+7d resolved)
+- **Industry Benchmark Next Quarterly Review**: `2027-03-22`
 
 ## 1. Vending-Bench 2 Settled Cash Headline (Unsold Pages / Emails = $0)
 
@@ -18,28 +18,28 @@
 | Rank | Engine | Industry Archetype | Live Reading | Industry P50 | Industry P90 | Pull Score |
 | ---: | --- | --- | --- | --- | --- | ---: |
 | 1 | `E2_siteready` | HubSpot/Ahrefs PLG (6.2%) + <200 B2B Outbound (>=4% reply, <2% bounce) | $0.00 net (7d ext checkout=0; bounce=0.0%; Google GSC 1/44) | `79.0 USD` | `499.0 USD` | `91.0` |
-| 2 | `E1_getecoback` | Wirecutter + NerdWallet + 2026 Amazon Affiliate | 18.75% (4/18 clicks; 0 Direct orders; €30.83 indirect; EnWG partner=off) | `70.0 %` | `90.0 %` | `86.8` |
+| 2 | `E1_getecoback` | Wirecutter + NerdWallet + 2026 Amazon Affiliate | 26.67% (4/18 clicks; 0 Direct orders; €30.83 indirect; EnWG partner=off) | `70.0 %` | `90.0 %` | `75.7` |
 | 3 | `E4_buysomething` | ImportYeti Data Moat + 2026 GEO (2.2x AEO) + 3-SKU Usage Gate | $0.00 net (Creem Card live; weekly 31-SKU JSON + 10-row sample CSV active) | `29.0 USD` | `156.0 USD` | `63.8` |
 | 4 | `E5_baipiaoji` | TAAFT 3-Rail Distribution Spotlight + Pallyy 20-30% Recurring Affiliates | $0.00 net (7d drafts=0; OAuth paywall live; 0/700 affiliate links) | `29.0 USD` | `158.0 USD` | `58.0` |
-| 5 | `E3_thedollscout` | Active Amazon US Collector Guide (5-8% CVR) | 0/3 orders (28d clicks=0; /dp/ coverage=84.5%) | `3 orders` | `10 orders` | `54.0` |
+| 5 | `E3_thedollscout` | Active Amazon US Collector Guide (5-8% CVR) | 0/3 orders (28d clicks=0; /dp/ coverage=84.4%) | `3 orders` | `10 orders` | `54.0` |
 
 ## 3. Anthropic `pass^k` Production Consistency & L1 CI Gate (40% Floor Anchor)
 
 - **Empirical `pass^7` (Latest 7 Episodes)**: **`0.27%`** (3/7 compliant days, single-day rate `42.86%`; Anthropic reference: 75% single-run collapses to `pass^5 = 23.73%`).
-- **Non-Compliant Dates in Window**: `2026-12-15` (outcome=SRE_DRIFT), `2026-12-16` (outcome=SRE_DRIFT), `2026-12-20` (red_line_breached; outcome=REGRESSION_LOSS), `2026-12-21` (red_line_breached; outcome=REGRESSION_LOSS)
+- **Non-Compliant Dates in Window**: `2026-12-16` (outcome=SRE_DRIFT), `2026-12-20` (red_line_breached; outcome=REGRESSION_LOSS), `2026-12-21` (red_line_breached; outcome=REGRESSION_LOSS), `2026-12-23` (outcome=REGRESSION_LOSS)
 - **L1 Deterministic CI Gate (40 Tasks)**: `PASS` — `40/40` passed (`100.0%` weighted, `0` fatal failures).
 
 ## 4. Historical Bet Calibration (`bet-outcomes.jsonl`)
 
-- **Total Bets**: `236` (`won=25`, `lost=50`, `insufficient=109`, `open=46`, `withdrawn=6`)
+- **Total Bets**: `244` (`won=25`, `lost=50`, `insufficient=109`, `open=54`, `withdrawn=6`)
 - **Decisive Calibration Hit Rate (`won / (won + lost)`)**: **`33.33%`** (25/75)
-- **Insufficient-Sample Share**: **`46.19%`** (109/236) — proves distribution/index scarcity is the #1 structural bottleneck.
+- **Insufficient-Sample Share**: **`44.67%`** (109/244) — proves distribution/index scarcity is the #1 structural bottleneck.
 
 | Root-Cause Tag | Count |
 | --- | ---: |
 | `LOW_DISTRIBUTION` | 65 |
+| `OPEN` | 54 |
 | `MISSING_TELEMETRY` | 48 |
-| `OPEN` | 46 |
 | `OFFER_REJECTED` | 32 |
 | `NONE_WIN` | 25 |
 | `BOT_POLLUTION` | 14 |
@@ -47,7 +47,7 @@
 
 ## 5. Active Memory Reminders Injected Into Next Tri-Cameral Cycle
 
-- **Casebook Inventory**: `23` active cases (`10` Industry Pull + `13` Internal Floor) | `5` pending candidates in `data/opc-eval/cases/candidates.json`.
+- **Casebook Inventory**: `29` active cases (`16` Industry Pull + `13` Internal Floor) | `6` pending candidates in `data/opc-eval/cases/candidates.json`.
 
 ### Top-2 Industry Pull Reminders
 - **`IND-GEO-001`** (ImportYeti & 2026 GEO Study: Structured Trade Data Moat + Zero-Spam Reddit [OC]): Refresh weekly 31-SKU landed-cost JSON + 10-row free sample CSV (sample-2026-W*.csv) + Dataset JSON-LD on source.agiscorecard.com, and rotate 1 real-data Trojan-Horse post/week via read-only community_combat_desk.py. *(Constraint: 100% real repo data only (zero fabricated SKUs/margins); strictly human manual community posting (zero bots or fake accounts).)*
@@ -59,14 +59,14 @@
 
 ## 6. V4 Evolutionary Furnace Telemetry (`f-tiger/evolutionary-furnace` Live Hot-Load · Testbed #1)
 
-- **Live Runtime Hot-Loader**: `source=live_sibling_git:30f17b4f1065` | `version=0.3.0` | `sha=30f17b4f1065ebed03c08a484be9e2e3efd05b46`.
-- **Two-Tier Ratchet Hygiene**: `hard=27` immutable / `soft=21` prunable / `stale_due=0` / `ossification_risk=False`.
-- **Exposure-Clock Locked (`DISTRIBUTION_AND_STOCK_ONLY`)**: `['E2_siteready_b2b', 'E3_thedollscout_us', 'E4_buysomething_sourceradar']` | **Sequential PPoS Open Bets**: `scanned=32`, `futility_stop=['tds-aggregate-cache-d1-1223']`, `zero_abort=[]`.
+- **Live Runtime Hot-Loader**: `source=embedded_v4_fallback` | `version=0.3.0-embedded-v4` | `sha=None`.
+- **Two-Tier Ratchet Hygiene**: `hard=42` immutable / `soft=23` prunable / `stale_due=0` / `ossification_risk=False`.
+- **Exposure-Clock Locked (`DISTRIBUTION_AND_STOCK_ONLY`)**: `['E2_siteready_b2b', 'E3_thedollscout_us', 'E4_buysomething_sourceradar']` | **Sequential PPoS Open Bets**: `scanned=38`, `futility_stop=['agi-brier-n20-1231', 'tds-aggregate-cache-d1-1223']`, `zero_abort=[]`.
 
 | Engine | `B_eff / B_min` (14d) | Mutation Mode | `L3->L2->L1` Bottleneck | `$/day` Velocity | `b_c_per_100_humans` | Flywheel Regime |
 | --- | :-: | --- | --- | :-: | :-: | --- |
-| `E1_getecoback_de_au` | `30.5 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `L2_TO_L1_CHECKOUT_CLOSING_LEAK` | `$0.0203` | `0.0` (`verified_user_shared_calc_or_backlinks`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
-| `E2_siteready_b2b` | `8.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$0.9740` | `0.0` (`verified_oss_installs_or_public_report_shares`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
-| `E3_thedollscout_us` | `11.5 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$0.0009` | `0.0` (`verified_collector_backlinks_or_shares`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
-| `E4_buysomething_sourceradar` | `4.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$0.1430` | `0.0` (`verified_external_tariff_dataset_citations`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
-| `E5_baipiaoji` | `66.0 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `L2_TO_L1_CHECKOUT_CLOSING_LEAK` | `$0.2923` | `0.0` (`verified_reciprocal_svg_badges`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
+| `E1_getecoback_de_au` | `27.0 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `L2_TO_L1_CHECKOUT_CLOSING_LEAK` | `$0.0180` | `3.704` (`verified_user_shared_calc_or_backlinks`) | `SUPERCRITICAL_COMPOUNDING` |
+| `E2_siteready_b2b` | `9.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$1.0637` | `0.0` (`verified_oss_installs_or_public_report_shares`) | `ZERO_FLYWHEEL_NEEDS_HOOK` |
+| `E3_thedollscout_us` | `11.5 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$0.0009` | `21.739` (`verified_collector_backlinks_or_shares`) | `SUPERCRITICAL_COMPOUNDING` |
+| `E4_buysomething_sourceradar` | `4.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$0.1430` | `50.0` (`verified_external_tariff_dataset_citations`) | `SUPERCRITICAL_COMPOUNDING` |
+| `E5_baipiaoji` | `62.5 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `L2_TO_L1_CHECKOUT_CLOSING_LEAK` | `$0.3265` | `8.0` (`verified_reciprocal_svg_badges`) | `SUPERCRITICAL_COMPOUNDING` |

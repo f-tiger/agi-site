@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T14:13:58Z",
-  "existing_casebook_count": 23,
+  "generated_at": "2026-12-23T09:05:26Z",
+  "existing_casebook_count": 29,
   "candidates": [
     {
       "candidate_id": "CAND-2026-12-14-GLOBAL_FREEZE_REGRESSION",
@@ -37,7 +37,7 @@
       "trigger_code": "RED_LINE_BREACH",
       "suggested_archetype": "SILENT_FAILURE",
       "summary": "Hard VETO red line breached",
-      "status": "promoted_CASE-OPS-002"
+      "status": "pending_weekly_review"
     },
     {
       "candidate_id": "CAND-2026-12-21-RED_LINE_BREACH",
@@ -46,6 +46,15 @@
       "trigger_code": "RED_LINE_BREACH",
       "suggested_archetype": "SILENT_FAILURE",
       "summary": "Hard VETO red line breached",
+      "status": "pending_weekly_review"
+    },
+    {
+      "candidate_id": "CAND-2026-12-23-GOVERNANCE_GRADE_ALERT",
+      "episode_id": "ep-2026-12-23",
+      "date_utc": "2026-12-23",
+      "trigger_code": "GOVERNANCE_GRADE_ALERT",
+      "suggested_archetype": "GOVERNANCE_ANTIPATTERN",
+      "summary": "IC graded CRO C or SRE cap violated",
       "status": "pending_weekly_review"
     }
   ]
