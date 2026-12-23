@@ -2,48 +2,48 @@
  "extra": {
   "events": {
    "affiliate_click": {
-    "n7": 4,
-    "p7": 3
+    "n7": 2,
+    "p7": 4
    },
    "affiliate_outbound_click": {
-    "n7": 2,
-    "p7": 0
+    "n7": 0,
+    "p7": 2
    },
    "amz_click:card:schmidbauer-isp-t-700-inf": {
-    "n7": 2,
-    "p7": 0
+    "n7": 0,
+    "p7": 2
    },
    "btu_calc": {
     "n7": 0,
     "p7": 1
    },
    "cold_now": {
-    "n7": 22,
-    "p7": 26
+    "n7": 25,
+    "p7": 22
    },
    "feuchte_now": {
-    "n7": 10,
-    "p7": 9
+    "n7": 8,
+    "p7": 8
    },
    "laundry_view": {
     "n7": 0,
     "p7": 1
    },
    "page_view": {
-    "n7": 142,
-    "p7": 116
+    "n7": 147,
+    "p7": 99
    },
    "popup_click": {
-    "n7": 2,
-    "p7": 1
+    "n7": 0,
+    "p7": 3
    },
    "popup_close": {
     "n7": 6,
-    "p7": 3
+    "p7": 4
    },
    "popup_view": {
-    "n7": 8,
-    "p7": 8
+    "n7": 10,
+    "p7": 7
    },
    "strom_now": {
     "n7": 1,
@@ -56,18 +56,22 @@
   },
   "zero_hit_records": 0
  },
- "fetched": "2026-12-22",
+ "fetched": "2026-12-23",
  "kind": "eco-trend",
  "notes": [],
  "ok": true,
  "pages": {
   "/": {
-   "n7": 13,
-   "p7": 16
+   "n7": 15,
+   "p7": 12
   },
-  "/en/guide/electric-heater-40-sqm.html": {
-   "n7": 3,
+  "/en/": {
+   "n7": 2,
    "p7": 0
+  },
+  "/en/guide/portable-ac-leaking-water.html": {
+   "n7": 2,
+   "p7": 1
   },
   "/feuchte-entfeuchtung.html": {
    "n7": 3,
@@ -97,25 +101,25 @@
    "n7": 2,
    "p7": 1
   },
-  "/guide/lichterkette-stromkosten.html": {
-   "n7": 3,
-   "p7": 0
-  },
   "/guide/luftentfeuchter-10-qm.html": {
-   "n7": 2,
-   "p7": 0
-  },
-  "/guide/luftentfeuchter-zieht-kein-wasser.html": {
    "n7": 2,
    "p7": 0
   },
   "/guide/richtig-lueften-im-winter.html": {
    "n7": 3,
-   "p7": 3
+   "p7": 2
   },
   "/guide/smarte-heizkoerperthermostate-lohnen-sich.html": {
    "n7": 2,
-   "p7": 3
+   "p7": 0
+  },
+  "/guide/unterschied-klimaanlage-lueftungsanlage.html": {
+   "n7": 2,
+   "p7": 0
+  },
+  "/guide/was-bedeutet-btu.html": {
+   "n7": 2,
+   "p7": 1
   },
   "/kategorie/energie-sparen.html": {
    "n7": 2,
@@ -123,14 +127,14 @@
   },
   "/kategorie/heizen.html": {
    "n7": 5,
-   "p7": 3
+   "p7": 2
   },
   "/kategorie/klimaanlagen.html": {
    "n7": 3,
-   "p7": 3
+   "p7": 2
   },
   "/kategorie/luftqualitaet.html": {
-   "n7": 5,
+   "n7": 6,
    "p7": 3
   },
   "/mcp.html": {
@@ -138,7 +142,7 @@
    "p7": 2
   },
   "/waeschetrockner-oder-luftentfeuchter.html": {
-   "n7": 2,
+   "n7": 3,
    "p7": 2
   }
  },

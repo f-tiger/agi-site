@@ -3,13 +3,46 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.65,
+   "match": 0.667,
    "page": "guide/akku-heizluefter.html",
-   "q": "heizlüfter 12v auto",
+   "q": "heizlüfter mit fernbedienung",
    "seed": "heizlüfter",
    "source": "related-queries",
-   "stand": "2026-12-21",
-   "v": 66800
+   "stand": "2026-12-22",
+   "v": 91750
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.667,
+   "page": "guide/akku-heizluefter.html",
+   "q": "heizlüfter mit zeitschaltuhr",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-22",
+   "v": 83100
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.65,
+   "page": "guide/akku-heizluefter.html",
+   "q": "heizlüfter auto 12v",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-22",
+   "v": 66100
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.667,
+   "page": "guide/akku-heizluefter.html",
+   "q": "makita akku heizlüfter",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-22",
+   "v": 65850
   },
   {
    "heat": null,
@@ -36,24 +69,35 @@
   {
    "heat": null,
    "kind": "value",
-   "match": 0.875,
-   "page": "guide/akku-heizluefter.html",
-   "q": "heizlüfter 12 volt",
+   "match": 0.833,
+   "page": "tools.html",
+   "q": "heizlüfter 3000 watt",
    "seed": "heizlüfter",
    "source": "related-queries",
-   "stand": "2026-12-21",
-   "v": 51750
+   "stand": "2026-12-22",
+   "v": 61250
   },
   {
    "heat": null,
    "kind": "value",
-   "match": 0.9,
-   "page": "guide/infrarotheizung-garage.html",
-   "q": "heizlüfter garage",
+   "match": 1.0,
+   "page": "guide/akku-heizluefter.html",
+   "q": "heizlüfter 9 kw",
    "seed": "heizlüfter",
    "source": "related-queries",
-   "stand": "2026-12-21",
-   "v": 51050
+   "stand": "2026-12-22",
+   "v": 58850
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.875,
+   "page": "guide/akku-heizluefter.html",
+   "q": "12 volt heizlüfter",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-22",
+   "v": 54100
   },
   {
    "heat": null,
@@ -87,17 +131,6 @@
    "source": "related-queries",
    "stand": "2026-12-14",
    "v": 43950
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 0.883,
-   "page": "guide/heizung-15-qm.html",
-   "q": "heizlüfter fürs bad",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-12-21",
-   "v": 41150
   },
   {
    "heat": null,
@@ -209,11 +242,11 @@
    "kind": "value",
    "match": 1.0,
    "page": "guide/klimaanlage-wann-kaufen.html",
-   "q": "black friday klimaanlage",
+   "q": "klimaanlage black friday",
    "seed": "klimaanlage",
    "source": "related-queries",
-   "stand": "2026-12-14",
-   "v": 3550
+   "stand": "2026-12-22",
+   "v": 3600
   },
   {
    "heat": {
@@ -226,8 +259,8 @@
    "q": "infrarotheizung",
    "seed": "klimaanlage",
    "source": "related-queries",
-   "stand": "2026-12-14",
-   "v": 1200
+   "stand": "2026-12-22",
+   "v": 850
   },
   {
    "heat": null,
@@ -237,8 +270,30 @@
    "q": "klimaanlage zum heizen",
    "seed": "klimaanlage",
    "source": "related-queries",
-   "stand": "2026-12-14",
+   "stand": "2026-12-22",
    "v": 700
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.9,
+   "page": "guide/split-klimaanlage-ohne-kernbohrung.html",
+   "q": "split klimaanlage zum heizen",
+   "seed": "klimaanlage",
+   "source": "related-queries",
+   "stand": "2026-12-22",
+   "v": 650
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 1.0,
+   "page": "guide/klimaanlage-mit-heizfunktion.html",
+   "q": "heizen mit klimaanlage",
+   "seed": "klimaanlage",
+   "source": "related-queries",
+   "stand": "2026-12-22",
+   "v": 600
   },
   {
    "heat": null,
@@ -248,19 +303,8 @@
    "q": "klimaanlage heizen",
    "seed": "klimaanlage",
    "source": "related-queries",
-   "stand": "2026-12-14",
-   "v": 650
-  },
-  {
-   "heat": null,
-   "kind": "value",
-   "match": 1.0,
-   "page": "guide/klimaanlage-mit-heizfunktion.html",
-   "q": "mit klimaanlage heizen",
-   "seed": "klimaanlage",
-   "source": "related-queries",
-   "stand": "2026-12-14",
-   "v": 650
+   "stand": "2026-12-22",
+   "v": 600
   },
   {
    "heat": null,
@@ -270,8 +314,30 @@
    "q": "split-klimaanlage zum heizen",
    "seed": "klimaanlage",
    "source": "related-queries",
-   "stand": "2026-12-14",
-   "v": 450
+   "stand": "2026-12-22",
+   "v": 300
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.938,
+   "page": "guide/mobile-klimaanlage-tropft-wasser.html",
+   "q": "mobile klimaanlage mit heizfunktion",
+   "seed": "klimaanlage",
+   "source": "related-queries",
+   "stand": "2026-12-22",
+   "v": 300
+  },
+  {
+   "heat": null,
+   "kind": "value",
+   "match": 0.65,
+   "page": "guide/klimaanlage-mietwohnung.html",
+   "q": "verkleidung klimaanlage außengerät",
+   "seed": "klimaanlage",
+   "source": "related-queries",
+   "stand": "2026-12-22",
+   "v": 300
   }
  ],
  "first_party_demand": {
@@ -285,8 +351,18 @@
    "q": "9kw heizlüfter",
    "seed": "heizlüfter",
    "source": "related-queries",
-   "stand": "2026-12-21",
-   "v": 56450
+   "stand": "2026-12-22",
+   "v": 56000
+  },
+  {
+   "kind": "value",
+   "match": 0.5,
+   "page": "guide/akku-heizluefter.html",
+   "q": "heizlüfter 9kw",
+   "seed": "heizlüfter",
+   "source": "related-queries",
+   "stand": "2026-12-22",
+   "v": 55850
   },
   {
    "kind": "value",
@@ -295,38 +371,8 @@
    "q": "parkside heizlüfter",
    "seed": "heizlüfter",
    "source": "related-queries",
-   "stand": "2026-12-21",
-   "v": 48550
-  },
-  {
-   "kind": "value",
-   "match": 0.5,
-   "page": "guide/akku-heizluefter.html",
-   "q": "expert heizlüfter",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-12-21",
-   "v": 37850
-  },
-  {
-   "kind": "value",
-   "match": 0.5,
-   "page": "guide/akku-heizluefter.html",
-   "q": "heizlüfter baustelle",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-12-21",
-   "v": 36850
-  },
-  {
-   "kind": "value",
-   "match": 0.5,
-   "page": "guide/akku-heizluefter.html",
-   "q": "dahtec heizlüfter",
-   "seed": "heizlüfter",
-   "source": "related-queries",
-   "stand": "2026-12-21",
-   "v": 36300
+   "stand": "2026-12-22",
+   "v": 50000
   },
   {
    "kind": "value",
@@ -410,16 +456,6 @@
   },
   {
    "kind": "value",
-   "match": 0.438,
-   "page": "guide/klimaanlage-50-qm.html",
-   "q": "daikin klimaanlage bedienungsanleitung deutsch",
-   "seed": "klimaanlage",
-   "source": "related-queries",
-   "stand": "2026-12-14",
-   "v": 750
-  },
-  {
-   "kind": "value",
    "match": 0.333,
    "page": "guide/akku-heizluefter.html",
    "q": "dripl akku staubsauger",
@@ -437,26 +473,6 @@
    "source": "related-queries",
    "stand": "2026-12-19",
    "v": 600
-  },
-  {
-   "kind": "value",
-   "match": 0.5,
-   "page": "guide/split-klimaanlage-ohne-kernbohrung.html",
-   "q": "multi split klimaanlage 2 innengeräte",
-   "seed": "klimaanlage",
-   "source": "related-queries",
-   "stand": "2026-12-14",
-   "v": 350
-  },
-  {
-   "kind": "value",
-   "match": 0.5,
-   "page": "guide/air-zuma-erfahrungen.html",
-   "q": "klimaanlage verkleidung",
-   "seed": "klimaanlage",
-   "source": "related-queries",
-   "stand": "2026-12-14",
-   "v": 300
   },
   {
    "kind": "value",
@@ -519,9 +535,9 @@
    "v": 60
   }
  ],
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "geo": "DE",
- "heat_source": "measured 2026-12-22 (20 pages); no notes",
+ "heat_source": "measured 2026-12-23 (21 pages); no notes",
  "hot_pages": [
   {
    "n7": 26,
@@ -529,19 +545,19 @@
    "page": "/go.html"
   },
   {
-   "n7": 13,
-   "p7": 16,
+   "n7": 15,
+   "p7": 12,
    "page": "/"
   },
   {
-   "n7": 5,
+   "n7": 6,
    "p7": 3,
-   "page": "/kategorie/heizen.html"
+   "page": "/kategorie/luftqualitaet.html"
   },
   {
    "n7": 5,
-   "p7": 3,
-   "page": "/kategorie/luftqualitaet.html"
+   "p7": 2,
+   "page": "/kategorie/heizen.html"
   },
   {
    "n7": 4,
@@ -551,27 +567,32 @@
   {
    "n7": 3,
    "p7": 0,
-   "page": "/en/guide/electric-heater-40-sqm.html"
-  },
-  {
-   "n7": 3,
-   "p7": 0,
    "page": "/feuchte-entfeuchtung.html"
   },
   {
    "n7": 3,
-   "p7": 0,
-   "page": "/guide/lichterkette-stromkosten.html"
-  },
-  {
-   "n7": 3,
-   "p7": 3,
+   "p7": 2,
    "page": "/guide/richtig-lueften-im-winter.html"
   },
   {
    "n7": 3,
-   "p7": 3,
+   "p7": 2,
    "page": "/kategorie/klimaanlagen.html"
+  },
+  {
+   "n7": 3,
+   "p7": 2,
+   "page": "/waeschetrockner-oder-luftentfeuchter.html"
+  },
+  {
+   "n7": 2,
+   "p7": 0,
+   "page": "/en/"
+  },
+  {
+   "n7": 2,
+   "p7": 1,
+   "page": "/en/guide/portable-ac-leaking-water.html"
   },
   {
    "n7": 2,
@@ -592,18 +613,12 @@
    "n7": 2,
    "p7": 1,
    "page": "/guide/klimaanlage-wann-kaufen.html"
-  },
-  {
-   "n7": 2,
-   "p7": 0,
-   "page": "/guide/luftentfeuchter-10-qm.html"
   }
  ],
  "how_to_read": "Research candidates only; token matching is not an editorial or market decision. Relative growth is not search volume, and autocomplete is vocabulary evidence only. Underserved requires an observed zero in the matching measurement window; missing page measurements are unknown, and zero arrivals do not establish a title or internal-link cause. First-party evidence contains only aggregate zero-hit record counts, never raw search terms. Freshness, country, independent evidence and the reviewed page catalog must pass tools/eco_evolution.py before prioritising an existing page. This research queue does not publish. The separate getecoback scheduled deployment runs tools/auto_content.py to discover official product specifications, validate evidence and publish at most one substantive guide change per UTC day.",
  "note": "选题输入,不是选题依据。任何由它引出的页面仍要过本站三门与硬内容规则。本文件由 tools/autopilot 每日确定性生成,零 AI、零编造。",
  "offtopic_dropped": [
   "isopropylalkohol",
-  "ecomat 2000",
   "kfz versicherung vergleich",
   "vekto v18 akkusauger",
   "aeg roomovi",
