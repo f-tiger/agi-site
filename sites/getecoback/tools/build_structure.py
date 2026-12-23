@@ -1204,7 +1204,7 @@ CONTEXT_MODELS = {
  # foil would earn the same few cents and cost the thing this site actually has.
  "heizkosten-senken-als-mieter": [
    ("Programmierbarer Thermostatkopf", "Der größte Hebel", "Spart über die Absenkung, nicht über das Gerät — nur sinnvoll, wenn du sie wirklich einstellst. Alten Kopf aufheben und beim Auszug wieder anschrauben.", "€ · ca. 20–80 €", "heizk%C3%B6rperthermostat+programmierbar", "heater"),
-   ("Türdichtung / Zugluftstopper", "Wirkt sofort", "Für Türen, an denen du den Luftzug spürst. Billigste Maßnahme mit sofort spürbarem Effekt.", "€ · ab ca. 10 €", "t%C3%BCrdichtung+zugluftstopper", "heater"),
+   ("tesamoll P-Profil Gummidichtung (05395)", "Wirkt sofort", "Selbstklebende Gummidichtung gegen spürbare Spalten an Türen und Fenstern (10 m × 9 mm × 5,5 mm, 2er-Pack) — billigste Sofortmaßnahme ohne Bohren.", "€ · ab ca. 10 €", "tesamoll+P-Profil+Gummidichtung+05395", "heater"),
    ("Fenster-Isolierfolie", "Nur bei Einfachglas", "Deutlich nur auf echter Einfachverglasung. Auf Doppel-/Dreifachverglasung bringt sie wenig — vorher prüfen.", "€ · ca. 15–30 €", "fenster+isolierfolie+w%C3%A4rme", "shade"),
    ("Reflektorfolie", "Zuletzt, nicht zuerst", "Laut Branchenverband max. ~4 % und nur in schlecht gedämmten Gebäuden; praktisch 1–3 % im Raum. Altbau mit alten Rippenheizkörpern: ja. Neubau: kaum messbar.", "€ · ab ca. 10 €", "heizk%C3%B6rper+reflektorfolie", "heater"),
  ],

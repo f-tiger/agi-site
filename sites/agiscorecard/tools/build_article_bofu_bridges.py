@@ -103,7 +103,9 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             tt_href = "https://source.agiscorecard.com/zh/tradetwin"
             tt_label = "TradeTwin 关税与硬件 TCO 审计 ↗"
             hts_label = "SourceRadar 美欧 HTS 与 301 关税矩阵 ↗"
+            tsi_label = "2026 美中关税冲击与召回榜 ↗"
             csv_label = "免费关税样本 CSV (W52) ↗"
+            sr_vs_label = "Profound 自助替代方案 ($9.90+) ↗"
             sr_dpp_label = "欧盟 2027-02-18 电池法 GS1 DPP 检查器 ↗"
             disc = "注：自动化 DOM 检测覆盖约 35% 机器可测 WCAG 2.2 AA DOM 规则，非法律意见；不记录输入域名隐私。"
         elif lang == "ja":
@@ -115,7 +117,9 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             tt_href = "https://source.agiscorecard.com/tradetwin"
             tt_label = "TradeTwin 2026年関税・着地コスト試算 ↗"
             hts_label = "SourceRadar HTS・301条関税マトリクス ↗"
+            tsi_label = "2026年関税ショック＆リコール指数 ↗"
             csv_label = "無料関税サンプル CSV (W52) ↗"
+            sr_vs_label = "Profound セルフサーブ代替 ($9.90+) ↗"
             sr_dpp_label = "EU 2027年バッテリーパスポート GS1 DPP チェッカー ↗"
             disc = "注：機械検出可能なWCAG 2.2 AA DOM項目（約35%）の技術プリチェックであり、法的助言ではありません。"
         else:
@@ -127,17 +131,23 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             tt_href = "https://source.agiscorecard.com/tradetwin"
             tt_label = "TradeTwin Tariff & Landed-Cost Audit ↗"
             hts_label = "SourceRadar HTS & §301 Tariff Matrix ↗"
+            tsi_label = "2026 Tariff Shock & Recall Index ↗"
             csv_label = "Free Sample Tariff CSV (W52) ↗"
+            sr_vs_label = "vs. Profound Self-Serve Rescue ($9.90+) ↗"
             sr_dpp_label = "EU 2027-02-18 Battery DPP GS1 Checker ↗"
             disc = "Note: ~35% automated WCAG 2.2 AA DOM checks; technical pre-check only, not legal advice."
 
         pills = (
             f'<a href="{tt_href}" target="_blank" rel="noopener" data-matrix-bridge="tradetwin" '
             f'style="{pill_primary_style}">{tt_label}</a>'
+            '<a href="https://source.agiscorecard.com/tariff-shock-index" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
+            f'style="{pill_secondary_style}">{tsi_label}</a>'
             '<a href="https://source.agiscorecard.com/hts" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
             f'style="{pill_secondary_style}">{hts_label}</a>'
             '<a href="https://source.agiscorecard.com/packs/sample-2026-W52.csv" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
             f'style="{pill_secondary_style}">{csv_label}</a>'
+            '<a href="https://siteready.agiscorecard.com/vs/profound" target="_blank" rel="noopener" '
+            f'data-siteready-cta="inline" style="{pill_secondary_style}">{sr_vs_label}</a>'
             '<a href="https://siteready.agiscorecard.com/eu-battery" target="_blank" rel="noopener" '
             f'data-siteready-cta="inline" style="{pill_secondary_style}">{sr_dpp_label}</a>'
             + badge_pill
@@ -152,6 +162,7 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             sr_woo_label = "独立站 AI 导购（UCP/ACP）体检 ↗"
             sr_vs_label = "Profound 自助替代方案 ($9.90+) ↗"
             hts_label = "SourceRadar HTS 与关税矩阵 ↗"
+            tsi_label = "2026 美中关税冲击与召回榜 ↗"
             bpj_href = "https://baipiaoji.com/"
             bpj_label = "白嫖计：实测免费 AI 视频与 API 额度看板 ↗"
             ds_label = "273 站 AI 搜索实测基准 ↗"
@@ -165,6 +176,7 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             sr_woo_label = "WooCommerce / 自社EC AIショッピング対策 ↗"
             sr_vs_label = "Profound セルフサーブ代替 ($9.90+) ↗"
             hts_label = "SourceRadar HTS・関税マトリクス ↗"
+            tsi_label = "2026年関税ショック＆リコール指数 ↗"
             bpj_href = "https://baipiaoji.com/en/video-quota-planner"
             bpj_label = "検証済み無料AI動画＆APIクォータ比較 ↗"
             ds_label = "273サイトAI検索実測データセット ↗"
@@ -178,6 +190,7 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             sr_woo_label = "WooCommerce / Non-Shopify AI Shopping Rescue ↗"
             sr_vs_label = "vs. Profound Self-Serve Rescue ($9.90+) ↗"
             hts_label = "SourceRadar HTS & Tariff Matrix ↗"
+            tsi_label = "2026 Tariff Shock & Recall Index ↗"
             bpj_href = "https://baipiaoji.com/en/video-quota-planner"
             bpj_label = "Verified Free AI Video & API Quota Planner ↗"
             ds_label = "273-Site AI-Search Dataset ↗"
@@ -190,6 +203,8 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             f'rel="noopener" data-siteready-cta="inline" style="{pill_secondary_style}">{sr_woo_label}</a>'
             '<a href="https://siteready.agiscorecard.com/benchmarks" target="_blank" '
             f'rel="noopener" data-siteready-cta="inline" style="{pill_secondary_style}">{ds_label}</a>'
+            '<a href="https://source.agiscorecard.com/tariff-shock-index" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
+            f'style="{pill_secondary_style}">{tsi_label}</a>'
             '<a href="https://source.agiscorecard.com/hts" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
             f'style="{pill_secondary_style}">{hts_label}</a>'
             f'<a href="{bpj_href}" target="_blank" rel="noopener" data-matrix-bridge="baipiaoji" '

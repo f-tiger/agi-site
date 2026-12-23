@@ -117,8 +117,8 @@ async function sendOAuthSubmitReceipt({
   const cleanOrigin = safeOriginForLinks(toolUrl);
   const consoleUrl = `${origin}${prefix}/account#account-maker-panel`;
   const badgeTrackUrl = cleanOrigin
-    ? `${origin}${prefix}/submit?check=${encodeURIComponent(cleanOrigin)}#vendorBadgeTrack`
-    : `${origin}${prefix}/submit#vendorBadgeTrack`;
+    ? `${origin}${prefix}/submit?check=${encodeURIComponent(cleanOrigin)}#statusCheck`
+    : `${origin}${prefix}/submit#statusCheck`;
   const fastTrackUrl = `${origin}${prefix}/advertise?source=submit_receipt&fasttrack=1&tier=fasttrack29#adForm`;
   const siteReadyUrl = cleanOrigin
     ? `https://siteready.agiscorecard.com/?url=${encodeURIComponent(cleanOrigin)}&utm_source=baipiaoji&utm_medium=submit_receipt`

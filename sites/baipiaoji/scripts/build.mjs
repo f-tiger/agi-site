@@ -1199,6 +1199,23 @@ function toolPage(tool) {
       const board = QUOTA_BOARD_OF[tool.category];
       const hasAltPage = tools.filter((y) => y.category === tool.category && y.slug !== tool.slug && (y.limits || (y._tags || []).includes('完全免费'))).length >= 3;
       const pills = [];
+      const needsGlobalNet = (tool._tags || []).includes('需科学上网');
+      if (tool.category === 'search' && needsGlobalNet && zh) {
+        const metaso = bySlug.get('metaso');
+        if (metaso) {
+          pills.push(`<a class="tool-action-pill is-cn-alt" href="${esc(outLink(metaso))}" target="_blank" rel="${toolRel(metaso)}" data-tool="${esc(metaso.slug)}" data-target-domain="${esc(outDomain(metaso))}" data-cat="${esc(metaso.category)}" data-aff="${metaso.affiliate ? 1 : 0}" data-slot="quota_board" data-place="tool_top">国内直连替代：${esc(metaso.name)} ↗</a>`);
+        }
+      } else if (tool.slug === 'consensus' && !zh) {
+        const nblm = bySlug.get('notebooklm');
+        if (nblm) {
+          pills.push(`<a class="tool-action-pill is-cn-alt" href="${esc(outLink(nblm))}" target="_blank" rel="${toolRel(nblm)}" data-tool="${esc(nblm.slug)}" data-target-domain="${esc(outDomain(nblm))}" data-cat="${esc(nblm.category)}" data-aff="${nblm.affiliate ? 1 : 0}" data-slot="quota_board" data-place="tool_top">Free research peer: ${esc(nblm.name)} ↗</a>`);
+        }
+      } else if (tool.category === 'video' && needsGlobalNet && zh) {
+        const kling = bySlug.get('kling');
+        if (kling) {
+          pills.push(`<a class="tool-action-pill is-cn-alt" href="${esc(outLink(kling))}" target="_blank" rel="${toolRel(kling)}" data-tool="${esc(kling.slug)}" data-target-domain="${esc(outDomain(kling))}" data-cat="${esc(kling.category)}" data-aff="${kling.affiliate ? 1 : 0}" data-slot="quota_board" data-place="tool_top">国内直连替代：${esc(kling.name)} ↗</a>`);
+        }
+      }
       if (board) {
         pills.push(`<a class="tool-action-pill is-primary" href="${BASE}${board[0]}">${esc(zh ? board[1] : board[2])} →</a>`);
       }
@@ -1208,7 +1225,7 @@ function toolPage(tool) {
       pills.push(`<a class="tool-action-pill" href="${BASE}/watch.html?pick=${esc(tool.slug)}" onclick="try{if(window.bpjEv)bpjEv('calc','/calc/watch-hook/${esc(tool.slug)}')}catch(e){}">${zh ? '额度变更提醒（免费）' : 'Quota-change alert (free)'}</a>`);
       pills.push(`<a class="tool-action-pill is-subtle" href="${BASE}/submit.html#statusCheck" rel="nofollow">${zh ? '厂商核验徽章提速 →' : 'Maker? Verify badge →'}</a>`);
       return `<nav class="tool-next-actions" aria-label="${zh ? '下一步对比与提醒' : 'Next comparisons and alerts'}" data-tool-next-actions="1">${pills.join('')}</nav>
-    <style>.tool-next-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}.tool-action-pill{display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)!important;font-size:13px;font-weight:650;line-height:1.2;text-decoration:none!important;box-sizing:border-box}.tool-action-pill:hover{border-color:var(--plan);color:var(--plan)!important}.tool-action-pill.is-primary{border-color:#2453d4;background:#2453d4;color:#fff!important}.tool-action-pill.is-primary:hover{opacity:.92;color:#fff!important}.tool-action-pill.is-subtle{border-style:dashed;color:var(--ink-2)!important}</style>`;
+    <style>.detail-stage .go-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 10px}.detail-stage .go-top>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:10px;border:0;background:#059669;color:#fff!important;font-size:14.5px;font-weight:750;text-decoration:none!important;box-sizing:border-box;max-width:100%}.detail-stage .go-top>a:hover{background:#047857;color:#fff!important}@media(max-width:520px){.detail-stage .go-top>a{width:100%}}.tool-next-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}.tool-action-pill{display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)!important;font-size:13px;font-weight:650;line-height:1.2;text-decoration:none!important;box-sizing:border-box}.tool-action-pill:hover{border-color:var(--plan);color:var(--plan)!important}.tool-action-pill.is-primary{border-color:#2453d4;background:#2453d4;color:#fff!important}.tool-action-pill.is-primary:hover{opacity:.92;color:#fff!important}.tool-action-pill.is-cn-alt{border-color:#059669;background:rgba(16,185,129,.1);color:#047857!important}.tool-action-pill.is-subtle{border-style:dashed;color:var(--ink-2)!important}</style>`;
     })() : ''}
     ${taskLink}
     ${LOCALE.code==='zh'&&tool.slug==='kimi'?kimiTaskPanel():''}
@@ -1298,7 +1315,7 @@ function toolPage(tool) {
           </tr>`;
         }).join('')}</tbody>
       </table></div>
-      <p style="font-size:12.5px;margin:8px 0 0"><a href="${BASE}/search-quota-board.html">${zh ? '查看全部 10 家 AI 搜索免费额度公开度对照板 →' : 'See all 10 AI search free-tier transparency entries →'}</a></p>
+      <p style="font-size:12.5px;margin:8px 0 0"><a href="${BASE}/search-quota-board">${zh ? '查看全部 10 家 AI 搜索免费额度公开度对照板 →' : 'See all 10 AI search free-tier transparency entries →'}</a> · <a href="${BASE}/video-quota-planner">${zh ? 'AI 视频免费额度规划器 →' : 'AI video quota planner →'}</a></p>
     </section>`;
     })():''}
     <section class="panel evidence-panel" id="sources">
@@ -7453,6 +7470,14 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
               <button type="submit" style="min-height:44px;padding:8px 13px;border-radius:8px;border:1px solid #2453d4;background:transparent;color:#2453d4;font-weight:600;font-size:14px;cursor:pointer">${zh ? '查进度' : 'Check'}</button>
             </form>
             <div id="statusCheckResult" role="status" aria-live="polite" style="font-size:13px;line-height:1.6"></div>
+            <div id="statusCheckBadgeBox" class="jtbd-track jtbd-track-badge" style="margin:10px 0 0" data-always-on-badge="1">
+              <div class="jtbd-track-head">
+                <span>${zh ? '🏅 $0 徽章即刻提速（无需重填表单）' : '🏅 $0 Badge Fast-Track (verify anytime)'}</span>
+                <span class="jtbd-pill jtbd-pill-free">${zh ? '$0 · 7 天优先' : '$0 · 7d Priority'}</span>
+              </div>
+              <p>${zh ? '把下方自托管 SVG 徽章放到官网首页或页脚后，填入官网 URL 并点击「立即实时核验我的官网」，免付费直进 7 天优先队列：' : 'Paste the self-hosted SVG badge in your homepage/footer HTML, enter your public URL, and click Verify My Site Now for the free 7-day priority review queue:'}</p>
+              <div id="statusCheckBadgeMount"></div>
+            </div>
           </div>
           <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
           <span class="maker-preflight-badge">${zh ? '收录前免费预检 · SiteReady AI' : 'Free founder preflight · SiteReady AI'}</span>
@@ -7713,7 +7738,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     verifyBtn.dataset.verifyBadgeEndpoint='/api/verify-badge';
     verifyBtn.textContent=alreadyVerified
       ?(ZH?'✓ 已激活 7 天优先队列':'✓ 7-Day Priority Active')
-      :(ZH?'✅ 立即测试并实时核验徽章':'✅ Test & Verify My Badge Live');
+      :(ZH?'✅ 立即实时核验我的官网':'✅ Verify My Site Now');
     if(alreadyVerified)verifyBtn.disabled=true;
 
     var statusMsg=document.createElement('div');
@@ -7752,10 +7777,10 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           statusMsg.textContent=ZH
             ?(activeFmt==='md'
               ?'已复制 Markdown 徽章（适合 README 展示）；如需通过 /api/verify-badge 实时核验并激活 7 天优先队列，请将 HTML / Next.js 徽章放到官网首页或页脚。'
-              :'已复制 '+BADGE_TAB_LABELS[activeFmt]+' 代码：发布到官网首页/页脚（或 /about 等公开页面）后，点击「立即测试并实时核验徽章」即刻进入 7 天优先队列。')
+              :'已复制 '+BADGE_TAB_LABELS[activeFmt]+' 代码：发布到官网首页/页脚（或 /about 等公开页面）后，点击「立即实时核验我的官网」即刻进入 7 天优先队列。')
             :(activeFmt==='md'
               ?'Markdown snippet copied (great for READMEs). To pass /api/verify-badge for 7-day priority review, paste HTML / Next.js on your own homepage/footer.'
-              :(BADGE_TAB_LABELS[activeFmt]+' snippet copied — publish it on your homepage/footer (or /about) and click Test & Verify My Badge Live.'));
+              :(BADGE_TAB_LABELS[activeFmt]+' snippet copied — publish it on your homepage/footer (or /about) and click Verify My Site Now.'));
           setTimeout(function(){refreshCopyLabel(false);},2200);
         },
         function(){
@@ -7883,13 +7908,39 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     previewBox.appendChild(pvList);
     mountEl.appendChild(previewBox);
 
+    var dirtyUrl=false;
+    if(badgeUrlInput){
+      badgeUrlInput.addEventListener('input',function(){dirtyUrl=true;});
+    }
     if(options.autoSelect){
       selectSnippet(false);
     }
+    return {
+      setUrl:function(nextUrl, force){
+        var clean=safeBadgeTargetUrl(nextUrl);
+        if(!badgeUrlInput||!clean||(!force&&dirtyUrl))return;
+        badgeUrlInput.value=clean;
+      },
+      setVerified:function(isVerified){
+        if(!isVerified)return;
+        verifyBtn.disabled=true;
+        verifyBtn.textContent=ZH?'✓ 已激活 7 天优先队列':'✓ 7-Day Priority Active';
+        statusMsg.style.color='#047857';
+        statusMsg.textContent=ZH
+          ?'🎉 该域名已完成徽章核验：已排入 7 天优先人工核实队列（跳过 30 天常规排队）。'
+          :'🎉 Badge verified: queued in the 7-day priority editorial review queue.';
+      }
+    };
   }
 
   var postBadgeMount=document.getElementById('postSubmitBadgeMount');
-  mountBadgeVerifier(postBadgeMount,function(){return acceptedTool?safeBadgeTargetUrl(acceptedTool.url):'';},false);
+  var statusBadgeMount=document.getElementById('statusCheckBadgeMount');
+  var statusBadgeBox=document.getElementById('statusCheckBadgeBox');
+  var postBadgeApi=mountBadgeVerifier(postBadgeMount,function(){return acceptedTool?safeBadgeTargetUrl(acceptedTool.url):'';},false);
+  var statusBadgeApi=mountBadgeVerifier(statusBadgeMount,function(){
+    var scInEl=document.getElementById('statusCheckInput');
+    return safeBadgeTargetUrl((scInEl&&scInEl.value)||(acceptedTool&&acceptedTool.url)||(f.url&&f.url.value)||'');
+  },false);
 
   if(resubmitBtn){
     resubmitBtn.addEventListener('click',function(){
@@ -7941,8 +7992,8 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   }
   var urlInput=f.elements.namedItem('url');
   if(urlInput){
-    urlInput.addEventListener('input',function(){rsiPrefillSiteReady(urlInput.value);});
-    urlInput.addEventListener('change',function(){rsiPrefillSiteReady(urlInput.value);});
+    urlInput.addEventListener('input',function(){rsiPrefillSiteReady(urlInput.value);if(statusBadgeApi)statusBadgeApi.setUrl(urlInput.value,false);});
+    urlInput.addEventListener('change',function(){rsiPrefillSiteReady(urlInput.value);if(statusBadgeApi)statusBadgeApi.setUrl(urlInput.value,false);});
   }
   function formatPreflightButtonLabel(issueCount){
     if(issueCount>0){
@@ -8165,7 +8216,11 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
             :'Already submitted? Jump to queue check & $0 SVG badge verification →';
           statusJumpA.addEventListener('click',function(){
             var scIn=document.getElementById('statusCheckInput');
-            if(scIn&&submittedTool.url)scIn.value=submittedTool.url;
+            if(scIn&&submittedTool.url){
+              scIn.value=submittedTool.url;
+              if(statusBadgeApi)statusBadgeApi.setUrl(submittedTool.url,true);
+              renderStatusLookup(submittedTool.url);
+            }
           });
           statusJump.appendChild(statusJumpA);
           msg.appendChild(statusJump);
@@ -8200,7 +8255,8 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       f.reset();
       var vsEl=document.getElementById('vendorSponsor');
       if(vsEl)vsEl.hidden=false;
-      mountBadgeVerifier(postBadgeMount,function(){return acceptedTool?safeBadgeTargetUrl(acceptedTool.url):'';},false,{autoSelect:true});
+      postBadgeApi=mountBadgeVerifier(postBadgeMount,function(){return acceptedTool?safeBadgeTargetUrl(acceptedTool.url):'';},false,{autoSelect:true});
+      if(statusBadgeApi&&acceptedTool&&acceptedTool.url)statusBadgeApi.setUrl(acceptedTool.url,true);
       var signedInUser=window.bpjAccount&&window.bpjAccount.state&&window.bpjAccount.state.user;
       if(claimLink&&claimTitle&&claimDesc){
         if(d.bound_account||signedInUser){
@@ -8258,11 +8314,13 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   var scForm=document.getElementById('statusCheckForm'), scInput=document.getElementById('statusCheckInput'), scOut=document.getElementById('statusCheckResult');
   function renderStatusLookup(raw){
     if(!scOut)return;
-    var clean=safePublicOrigin(raw);
+    var cleanBadge=safeBadgeTargetUrl(raw);
+    var clean=cleanBadge?new URL(cleanBadge).origin:'';
     if(!clean){
-      scOut.textContent=ZH?'请输入有效的公开 https:// 官方网址。':'Please enter a valid public https:// official URL.';
+      scOut.textContent=ZH?'请输入有效的公开 http(s):// 官方网址。':'Please enter a valid public http(s):// official URL.';
       return;
     }
+    if(statusBadgeApi)statusBadgeApi.setUrl(cleanBadge,true);
     emitBiz('/biz/status-lookup/view');
     scOut.textContent=ZH?'正在核对队列…':'Checking queue…';
     fetch('/api/submission-status?url='+encodeURIComponent(clean))
@@ -8334,17 +8392,26 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
         runLivePreflight(targetOrig, diag, sLink);
 
         if(d.state==='queued'){
-          var badgeCard=document.createElement('div');
-          badgeCard.className='jtbd-track jtbd-track-badge';
-          badgeCard.style.marginBottom='10px';
-          var bh=document.createElement('div');
-          bh.className='jtbd-track-head';
-          bh.textContent=ZH?'🏅 轨道 2：$0 挂徽章提速至 7 天优先队列':'🏅 Track 2: $0 Badge -> 7-Day Priority Review';
-          badgeCard.appendChild(bh);
-          var bMount=document.createElement('div');
-          badgeCard.appendChild(bMount);
-          mountBadgeVerifier(bMount,function(){return safeBadgeTargetUrl(raw)||targetOrig;},Boolean(d.badge_verified));
-          scOut.appendChild(badgeCard);
+          if(statusBadgeApi){
+            statusBadgeApi.setUrl(cleanBadge||targetOrig,true);
+            statusBadgeApi.setVerified(Boolean(d.badge_verified));
+            if(statusBadgeBox){
+              statusBadgeBox.style.boxShadow='0 0 0 2px rgba(5,150,105,.45)';
+              setTimeout(function(){if(statusBadgeBox)statusBadgeBox.style.boxShadow='';},1800);
+            }
+          }else{
+            var badgeCard=document.createElement('div');
+            badgeCard.className='jtbd-track jtbd-track-badge';
+            badgeCard.style.marginBottom='10px';
+            var bh=document.createElement('div');
+            bh.className='jtbd-track-head';
+            bh.textContent=ZH?'🏅 轨道 2：$0 挂徽章提速至 7 天优先队列':'🏅 Track 2: $0 Badge -> 7-Day Priority Review';
+            badgeCard.appendChild(bh);
+            var bMount=document.createElement('div');
+            badgeCard.appendChild(bMount);
+            mountBadgeVerifier(bMount,function(){return safeBadgeTargetUrl(raw)||targetOrig;},Boolean(d.badge_verified));
+            scOut.appendChild(badgeCard);
+          }
         }
 
         var slaCard=document.createElement('div');
@@ -8404,6 +8471,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       });
   }
   if(scForm&&scInput){
+    scInput.addEventListener('input',function(){if(statusBadgeApi)statusBadgeApi.setUrl(scInput.value,false);});
     scForm.addEventListener('submit',function(e){
       e.preventDefault();
       renderStatusLookup(scInput.value);
@@ -8411,6 +8479,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     var qCheck=new URLSearchParams(location.search).get('check');
     if(qCheck){
       scInput.value=qCheck;
+      if(statusBadgeApi)statusBadgeApi.setUrl(qCheck,true);
       var scBox=document.getElementById('statusCheck');
       if(scBox){
         scBox.style.padding='12px';

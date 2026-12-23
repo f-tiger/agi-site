@@ -151,7 +151,7 @@ def parse(site, body):
 
 def fetch(site):
     _, body = fetch_url(ENDPOINTS[site], timeout=20,
-                        ua="fleet-heartbeat/traffic_sources (+https://github.com/f-tiger/agi-site)")
+                        ua="FleetAnalyticsProbe/1.0 fleet-heartbeat/traffic_sources (+https://github.com/f-tiger/agi-site)")
     return parse(site, json.loads(body))
 
 

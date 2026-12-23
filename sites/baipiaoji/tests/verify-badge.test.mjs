@@ -514,9 +514,129 @@ test('E5 flywheel: /badge/<slug>.svg sets badge_embedded, shared code hosts skip
       assert.ok(html.includes('/api/verify-badge'), `${rel} embed details must explain /api/verify-badge`);
       assert.ok(html.includes('data-aff="0"'), `${rel} must preserve zero fabricated affiliate flag`);
       assert.equal(html.includes('data-aff="1"'), false, `${rel} must not fabricate affiliate IDs`);
+      assert.ok(html.includes('.detail-stage .go-top>a{display:inline-flex'), `${rel} must style primary outbound CTA as prominent >=44px button`);
+    }
+    assert.ok(
+      readFileSync(join(distRoot, 'tools/consensus.html'), 'utf8').includes('data-tool="metaso" data-target-domain="metaso.cn"'),
+      'ZH /tools/consensus must surface CN-direct metaso alternative pill above the fold'
+    );
+    assert.ok(
+      readFileSync(join(distRoot, 'tools/consensus.html'), 'utf8').includes('/video-quota-planner'),
+      'ZH /tools/consensus peer bridge must cross-link /video-quota-planner'
+    );
+    for (const rel of ['submit.html', 'en/submit.html']) {
+      const html = readFileSync(join(distRoot, rel), 'utf8');
+      assert.ok(html.includes('id="statusCheckBadgeBox"') && html.includes('data-always-on-badge="1"'), `${rel} must render always-visible #statusCheckBadgeBox`);
+      assert.ok(html.includes('id="statusCheckBadgeMount"'), `${rel} must mount always-visible #statusCheckBadgeMount`);
+      assert.ok(html.includes('var cleanBadge=safeBadgeTargetUrl(raw)'), `${rel} status lookup must normalize http:// via safeBadgeTargetUrl`);
     }
   }
 });
+
+test('POST /api/verify-badge stamps submissions.badge_checked_at & logs zero-PII badge_verify_attempt / badge_verify_fail events (skipping QA)', async () => {
+  const sql = new DatabaseSync(':memory:');
+  sql.exec(`
+    CREATE TABLE submissions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      url TEXT NOT NULL,
+      badge_verified_at TEXT DEFAULT '',
+      badge_checked_at INTEGER DEFAULT 0
+    );
+    CREATE TABLE hits (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      d TEXT NOT NULL,
+      path TEXT NOT NULL,
+      lang TEXT DEFAULT '',
+      country TEXT DEFAULT '',
+      ref TEXT DEFAULT '',
+      ev TEXT DEFAULT ''
+    );
+  `);
+  const d1 = {
+    prepare(query) {
+      let values = [];
+      const stmt = {
+        bind(...args) { values = args; return stmt; },
+        async run() {
+          const r = sql.prepare(query).run(...values);
+          return { success: true, meta: { changes: r.changes } };
+        },
+        async first() { return sql.prepare(query).get(...values) || null; },
+        async all() { return { success: true, results: sql.prepare(query).all(...values) }; },
+      };
+      return stmt;
+    },
+  };
+  sql.prepare('INSERT INTO submissions (name, url) VALUES (?, ?)').run('RetryTool', 'https://retry-tool.ai/');
+
+  // 1. QA probe must NOT stamp badge_checked_at or pollute badge_events
+  await handleVerifyBadge({
+    request: new Request('https://baipiaoji.com/api/verify-badge?__qa=1', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: 'https://retry-tool.ai/' }),
+    }),
+    env: { DB: d1, HITS: d1 },
+    nowMs: 1_800_000_001_000,
+    fetchImpl: async () => new Response('<html><body>no link yet</body></html>', { status: 200, headers: { 'Content-Type': 'text/html' } }),
+  });
+  assert.equal(sql.prepare('SELECT badge_checked_at FROM submissions WHERE id = 1').get().badge_checked_at, 0);
+
+  // 2. Real failed attempt stamps badge_checked_at AND logs badge_verify_attempt + badge_verify_fail
+  const failRes = await handleVerifyBadge({
+    request: new Request('https://baipiaoji.com/api/verify-badge', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: 'http://www.retry-tool.ai/' }),
+    }),
+    env: { DB: d1, HITS: d1 },
+    nowMs: 1_800_000_010_000,
+    fetchImpl: async () => new Response('<html><body><a href="https://baipiaoji.com" rel="nofollow">BPJ</a></body></html>', { status: 200, headers: { 'Content-Type': 'text/html' } }),
+  });
+  assert.equal((await failRes.json()).reason, 'nofollow_present');
+  assert.equal(sql.prepare('SELECT badge_checked_at FROM submissions WHERE id = 1').get().badge_checked_at, 1_800_000_010_000);
+  assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM badge_events WHERE event = 'badge_verify_attempt'").get().n, 1);
+  assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM badge_events WHERE event = 'badge_verify_fail' AND tier = 'nofollow_present'").get().n, 1);
+
+  // 3. submit.js receipt & ad-draft.js rescue email must point to visible #statusCheck (never hidden #vendorBadgeTrack)
+  const submitJs = readFileSync(join(bpjRoot, 'functions/api/submit.js'), 'utf8');
+  assert.equal(submitJs.includes('#vendorBadgeTrack'), false, 'submit.js receipt must not point to hidden #vendorBadgeTrack');
+  assert.ok(submitJs.includes('#statusCheck'), 'submit.js receipt must point to visible #statusCheck');
+  const adDraftJs = readFileSync(join(bpjRoot, 'functions/api/ad-draft.js'), 'utf8');
+  assert.equal(adDraftJs.includes('#vendorBadgeTrack'), false, 'ad-draft.js rescue email must not point to hidden #vendorBadgeTrack');
+  assert.ok(adDraftJs.includes('#statusCheck'), 'ad-draft.js rescue email must point to visible #statusCheck');
+
+  // 4. Probe headers & FleetAnalyticsProbe UA must not pollute D1 telemetry or stamp badge_checked_at
+  for (const hdrs of [
+    { 'X-Probe': 'fleet-probe' },
+    { 'X-Agi-Probe': '1' },
+    { 'X-QA-Skip-Telemetry': '1' },
+    { 'User-Agent': 'FleetAnalyticsProbe/1.0 (+ci)' },
+  ]) {
+    await handleVerifyBadge({
+      request: new Request('https://baipiaoji.com/api/verify-badge', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...hdrs },
+        body: JSON.stringify({ url: 'https://retry-tool.ai/' }),
+      }),
+      env: { DB: d1, HITS: d1 },
+      nowMs: 1_800_000_020_000,
+      fetchImpl: async () => new Response('<html><body>no link</body></html>', { status: 200, headers: { 'Content-Type': 'text/html' } }),
+    });
+  }
+  assert.equal(sql.prepare('SELECT badge_checked_at FROM submissions WHERE id = 1').get().badge_checked_at, 1_800_000_010_000);
+  assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM badge_events WHERE event = 'badge_verify_attempt'").get().n, 1);
+
+  // 5. /api/verify-badge is rate-limited and probe UAs classify as declared_automation
+  const { RULES, trafficClass } = await import('../lib/traffic-controls.mjs');
+  assert.ok(RULES['/api/verify-badge'] && RULES['/api/verify-badge'].limit <= 10, '/api/verify-badge must be rate-limited');
+  assert.equal(
+    trafficClass(new Request('https://baipiaoji.com/api/verify-badge', { headers: { 'User-Agent': 'FleetAnalyticsProbe/1.0' } })),
+    'declared_automation'
+  );
+});
+
 
 
 

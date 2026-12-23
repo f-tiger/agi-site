@@ -29,7 +29,7 @@ import urllib.request
 TTL_SECONDS = 6 * 3600
 MAX_TRIES = 3
 _SLEEP = time.sleep  # 自检里换成空操作
-DEFAULT_UA = "fleet-heartbeat/endpoint_cache (+https://github.com/f-tiger/agi-site)"
+DEFAULT_UA = "FleetAnalyticsProbe/1.0 fleet-heartbeat/endpoint_cache (+https://github.com/f-tiger/agi-site)"
 
 
 def cache_dir():

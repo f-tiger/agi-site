@@ -1013,6 +1013,15 @@ function isQaOrDnt(request) {
   const dnt = (request.headers.get('dnt') || '').trim();
   const gpc = (request.headers.get('sec-gpc') || '').trim();
   if (dnt === '1' || gpc === '1') return true;
+  if (
+    request.headers.get('x-probe') ||
+    request.headers.get('x-agi-probe') ||
+    request.headers.get('x-qa-skip-telemetry')
+  ) {
+    return true;
+  }
+  const ua = request.headers.get('user-agent') || '';
+  if (/FleetAnalyticsProbe|fleet-analytics-probe|fleet-heartbeat/i.test(ua)) return true;
   try {
     const u = new URL(request.url);
     return ['qa', '__qa', 'ci', '__ci', '__probe', 'ci_audit'].some((k) => u.searchParams.has(k));
@@ -1029,7 +1038,67 @@ function hostOf(rawUrl) {
   }
 }
 
-async function recordD1BadgeVerified(env, request, target, verifiedIso) {
+async function recordD1BadgeAttempt(env, request, target, nowMs, attemptIso, outcome = 'attempt', reason = '') {
+  if (isQaOrDnt(request)) return;
+  const dbs = [env?.DB, env?.HITS].filter(Boolean);
+  const uniqueDbs = [...new Set(dbs)];
+  const dayUtc = attemptIso.slice(0, 10);
+  const safeReason = String(reason || '').replace(/[^a-z0-9_:-]/gi, '').slice(0, 60) || 'unknown';
+
+  for (const db of uniqueDbs) {
+    if (outcome === 'attempt') {
+      try {
+        const p1 = `https://${target.bareHost}%`;
+        const p2 = `https://www.${target.bareHost}%`;
+        const p3 = `http://${target.bareHost}%`;
+        const p4 = `http://www.${target.bareHost}%`;
+        const rowsRes = await db
+          .prepare(
+            `SELECT id, url FROM submissions
+             WHERE lower(url) LIKE ? OR lower(url) LIKE ? OR lower(url) LIKE ? OR lower(url) LIKE ?
+             ORDER BY id ASC LIMIT 25`
+          )
+          .bind(p1, p2, p3, p4)
+          .all();
+        const matched = ((rowsRes && rowsRes.results) || []).filter((r) => hostOf(r.url) === target.bareHost);
+        for (const row of matched) {
+          try {
+            await db
+              .prepare('UPDATE submissions SET badge_checked_at = ? WHERE id = ?')
+              .bind(nowMs, row.id)
+              .run();
+          } catch {
+            // badge_checked_at column optional in minimal test schemas
+          }
+        }
+      } catch {
+        // submissions table optional in isolated unit tests
+      }
+    }
+
+    try {
+      await db
+        .prepare(
+          'CREATE TABLE IF NOT EXISTS badge_events (id INTEGER PRIMARY KEY AUTOINCREMENT, d TEXT NOT NULL, origin TEXT NOT NULL, event TEXT NOT NULL, tier TEXT NOT NULL, created_at TEXT NOT NULL)'
+        )
+        .run();
+      await db
+        .prepare('INSERT INTO badge_events (d, origin, event, tier, created_at) VALUES (?, ?, ?, ?, ?)')
+        .bind(
+          dayUtc,
+          target.canonicalHttpsOrigin,
+          outcome === 'fail' ? 'badge_verify_fail' : 'badge_verify_attempt',
+          outcome === 'fail' ? safeReason : 'verify_badge_v2',
+          attemptIso
+        )
+        .run();
+    } catch {
+      // Non-fatal if read-only or mock D1 does not support DDL
+    }
+  }
+}
+
+async function recordD1BadgeVerified(env, request, target, verifiedIso, nowMs = Date.now()) {
   const dbs = [env?.DB, env?.HITS].filter(Boolean);
   const uniqueDbs = [...new Set(dbs)];
   const dayUtc = verifiedIso.slice(0, 10);
@@ -1060,6 +1129,14 @@ async function recordD1BadgeVerified(env, request, target, verifiedIso) {
             .run();
         } catch {
           // badge_verified_at column optional in minimal test schemas
+        }
+        try {
+          await db
+            .prepare('UPDATE submissions SET badge_checked_at = ? WHERE id = ?')
+            .bind(nowMs, row.id)
+            .run();
+        } catch {
+          // badge_checked_at column optional in minimal test schemas
         }
       }
     } catch {
@@ -1112,6 +1189,9 @@ export async function handleVerifyBadge({ request, env = {}, fetchImpl = fetch, 
     return json({ ok: false, code: 'badurl', reason: target.reason }, 400);
   }
 
+  const attemptIso = new Date(nowMs).toISOString();
+  await recordD1BadgeAttempt(env, request, target, nowMs, attemptIso, 'attempt');
+
   let fetched;
   try {
     fetched = await fetchGuardedHtml(target, fetchImpl, env);
@@ -1120,6 +1200,7 @@ export async function handleVerifyBadge({ request, env = {}, fetchImpl = fetch, 
   }
 
   if (!fetched.ok) {
+    await recordD1BadgeAttempt(env, request, target, nowMs, attemptIso, 'fail', fetched.reason);
     return json({
       ok: true,
       verified: false,
@@ -1150,6 +1231,7 @@ export async function handleVerifyBadge({ request, env = {}, fetchImpl = fetch, 
   }
 
   if (!inspection.found || !inspection.dofollow) {
+    await recordD1BadgeAttempt(env, request, target, nowMs, attemptIso, 'fail', inspection.reason);
     return json({
       ok: true,
       verified: false,
@@ -1159,7 +1241,7 @@ export async function handleVerifyBadge({ request, env = {}, fetchImpl = fetch, 
   }
 
   const verifiedIso = new Date(nowMs).toISOString();
-  await recordD1BadgeVerified(env, request, target, verifiedIso);
+  await recordD1BadgeVerified(env, request, target, verifiedIso, nowMs);
 
   return json({
     ok: true,

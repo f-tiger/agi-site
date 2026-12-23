@@ -41,7 +41,7 @@ function buildRescueEmail({ origin, row }) {
  const isEn = row.lang === 'en';
  const prefix = isEn ? '/en' : '';
  const priceLabel = `$${(Number(row.price_cents || 0) / 100).toFixed(row.price_cents % 100 === 0 ? 0 : 2)}`;
- const badgeUrl = `${origin}${prefix}/submit#vendorBadgeTrack`;
+ const badgeUrl = `${origin}${prefix}/submit#statusCheck`;
  const unsubUrl = `${origin}${prefix}/unsubscribe?t=${encodeURIComponent(row.unsub_token)}`;
  const safeName = String(row.name || '').replace(/[\r\n]+/g, ' ').slice(0, 60);
 

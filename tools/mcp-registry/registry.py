@@ -13,7 +13,7 @@ import urllib.request
 
 REGISTRY = 'https://registry.modelcontextprotocol.io/v0.1/servers/'
 SCHEMA = 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json'
-UA = 'agi-site-mcp-registration/1.0 (metadata-only)'
+UA = 'FleetAnalyticsProbe/1.0 agi-site-mcp-registration/1.0 (metadata-only)'
 BPJ_AI_NAME = 'io.github.f-tiger/bpj-ai-tools'
 BPJ_AI_ENDPOINT = 'https://baipiaoji.com/api/ai-mcp'
 
