@@ -806,14 +806,32 @@ def sync_margins_bridge(
         packs_label = "31 款选品与税率包 ($29) &rarr;"
         csv_label = "免费下载 10-SKU 样表 CSV &darr;"
         margins_label = "31 款选品毛利基线"
+        shock_label = "2026 关税冲击指数 &rarr;"
+        n8n_label = "免费 n8n 关税/召回告警模板 &#8599;"
     else:
         heading = f"Category-by-Category USITC HTS &amp; Section 301 Tear-Downs ({len(records)} Dossiers)"
         matrix_label = "Browse Full HTS Tear-Down Matrix &rarr;"
         packs_label = "31-SKU Opportunity Pack ($29) &rarr;"
         csv_label = "Free 10-SKU Sample CSV &darr;"
         margins_label = "31-Pick Margin Spread"
+        shock_label = "2026 Tariff Shock Index &rarr;"
+        n8n_label = "Free n8n Tariff/Recall Alert &#8599;"
+    ex_guard = (
+        "navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'"
+        "||navigator.globalPrivacyControl===true"
+        "||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)"
+        "||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied')"
+    )
+    bridge_onclick = (
+        lambda lbl: (
+            f"try{{if({ex_guard})return;"
+            f"if(typeof ev==='function'){{ev('matrix_bridge_click','{lbl}');}}"
+            f"else{{var b=JSON.stringify({{n:'matrix_bridge_click',l:'{lbl}',v:0,p:location.pathname}});"
+            f"navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{{method:'POST',body:b,keepalive:true}});}}}}catch(e){{}}"
+        )
+    )
     csv_chip = (
-        f' <a href="{esc(sample_csv_href)}" download style="{primary_chip_style}" onclick="try{{if(typeof ev===\'function\'){{ev(\'checkout_quote_click\',\'bridge:sample_csv\');}}else if(typeof srv===\'function\'){{srv(\'checkout_quote_click\',\'bridge:sample_csv\');}}}}catch(e){{}}">{csv_label}</a>'
+        f' <a href="{esc(sample_csv_href)}" download style="{primary_chip_style}" onclick="try{{if({ex_guard})return;if(typeof ev===\'function\'){{ev(\'checkout_quote_click\',\'bridge:sample_csv\');}}else if(typeof srv===\'function\'){{srv(\'checkout_quote_click\',\'bridge:sample_csv\');}}}}catch(e){{}}">{csv_label}</a>'
         if sample_csv_href
         else ""
     )
@@ -822,10 +840,12 @@ def sync_margins_bridge(
         '<section class="container" style="margin:1.5rem auto;padding:1.1rem 1.25rem;border-radius:12px;border:1px solid rgba(245,185,66,0.35);background:rgba(245,185,66,0.06);color:#e8edf4;">'
         f'<div style="font-weight:700;margin-bottom:0.65rem;color:#f5b942;">{heading}</div>'
         '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;">'
-        f'<a href="/hts/" style="{primary_chip_style}">{matrix_label}</a>'
+        f'<a href="/hts/" style="{primary_chip_style}" onclick="{bridge_onclick("bridge:hts_index")}">{matrix_label}</a>'
         f'{csv_chip}'
-        f' <a href="/packs" style="{chip_style}">{packs_label}</a>'
-        f' <a href="/sourcing-margins" style="{chip_style}">{margins_label}</a>'
+        f' <a href="/tariff-shock-index" style="{chip_style}" onclick="{bridge_onclick("bridge:tariff_shock_index")}">{shock_label}</a>'
+        f' <a href="https://github.com/f-tiger/agi-site/blob/main/datasets/us-china-hts-section-301/templates/n8n/sourceradar-tariff-recall-alert.json" target="_blank" rel="noopener" style="{chip_style}" onclick="{bridge_onclick("bridge:n8n_template")}">{n8n_label}</a>'
+        f' <a href="/packs" style="{chip_style}" onclick="{bridge_onclick("bridge:packs")}">{packs_label}</a>'
+        f' <a href="/sourcing-margins" style="{chip_style}" onclick="{bridge_onclick("bridge:margins")}">{margins_label}</a>'
         f' {links}'
         '</div>'
         '</section>'

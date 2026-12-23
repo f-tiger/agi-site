@@ -35,7 +35,7 @@ const allowedToLoad = shouldAllowGa4({
   optOutValue: optOut, legacyChoice, edgeExcluded: false, isIframe: false, strictRegistry: true,
 });
 if (allowedToLoad && window !== window.parent && url.hostname === data.host &&
-    url.protocol === 'https:' && !url.search && !url.hash) {
+    url.protocol === 'https:' && !url.search && !url.hash && !/^\/analytics-assets(?:\/|$)/i.test(url.pathname)) {
   started = true;
   window.dataLayer = [];
   function gtag(){window.dataLayer.push(arguments);}
@@ -43,6 +43,9 @@ if (allowedToLoad && window !== window.parent && url.hostname === data.host &&
   send = gtag; page = {...data, contentGroup};
   gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   gtag('js',new Date());
+  // Pin global defaults before config so GA4 Enhanced Measurement inside frame.html
+  // never falls back to the iframe's own /analytics-assets/frame(.html) location.
+  gtag('set',{page_location:url.href,page_title:data.title,page_referrer:data.referrer});
   const fields = {...validatedCampaign(data.campaign), content_group:contentGroup, page_location:url.href,page_title:data.title,page_referrer:data.referrer,
     send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'none', cookie_prefix:'fleet_'+data.host.replaceAll('.','_'),cookie_flags:'SameSite=Lax;Secure'};
   gtag('config',data.id,fields);

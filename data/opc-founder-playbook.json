@@ -5,7 +5,7 @@
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
  "playbook_id": "rainmaker-v30-2026-12-23",
- "generated_at": "2026-12-23T20:01:43Z",
+ "generated_at": "2026-12-23T23:18:04Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "moss_ceo_charter": {
   "charter_id": "moss-2026-12-22-dual-cadence-10engine-anti-goodhart",
@@ -63,9 +63,9 @@
    ]
   },
   "baipiaoji_founder_pool": {
-   "total_real_submissions": 986,
+   "total_real_submissions": 991,
    "s_tier_same_domain_unsent_ready": 191,
-   "remaining_s_tier_outreach": 12,
+   "remaining_s_tier_outreach": 15,
    "active_campaign": "pilot_990_v2_fasttrack",
    "outreach_mode": "circuit_breaker_tripped_v2_30_zero_conversion",
    "sent_today_utc": 0,
@@ -74,7 +74,7 @@
    "email_s30_conversions": 0,
    "circuit_breaker_limit": 30,
    "circuit_breaker_tripped": true,
-   "cmo_snapshot_generated_at": "2026-12-23T13:37:51.379Z",
+   "cmo_snapshot_generated_at": "2026-12-23T22:51:21.524Z",
    "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
   },
   "de_winter_and_electricity": {
@@ -175,7 +175,7 @@
   },
   {
    "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-   "reason": "Strip 90.56% MCP registry crawler initialize+tools/list foam (1862/2056), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts."
+   "reason": "Strip 90.44% MCP registry crawler initialize+tools/list foam (1977/2186), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts."
   },
   {
    "id": "KILL_RAW_DUPLICATE_REBLAST_AND_HARDCODE_HALLUCINATION",
@@ -187,7 +187,7 @@
   },
   {
    "id": "KILL_REDUNDANT_TDS_D1_CHURN",
-   "reason": "Snapshot (2026-12-23T15:24:13Z) recorded pre-stabilization yesterday=56.4% (dollscout-events=81,132), while post-c9396c0 today_pace dropped to 21.7% (dollscout-events=19,899); do NOT panic-churn caches before full-day UTC rollover — guard baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
+   "reason": "Snapshot (2026-12-23T22:39:17Z) recorded pre-stabilization yesterday=56.4% (dollscout-events=81,132), while post-c9396c0 today_pace dropped to 26.6% (dollscout-events=34,757); do NOT panic-churn caches before full-day UTC rollover — guard baipiaoji-hits & shared DB_EU ecoback-events cron polling instead."
   }
  ],
  "ammo_1_ceo_15min_cash_unlocks": [
@@ -231,22 +231,22 @@
    "siteready_estimated_real_scans_7d": 0,
    "siteready_external_checkout_starts_7d": 0,
    "siteready_estimated_real_checkout_starts_7d": 0,
-   "bpj_post_submit_views_7d": 153,
+   "bpj_post_submit_views_7d": 154,
    "bpj_ad_page_views_7d": 2,
    "bpj_vendor_wait_dismissals_7d": 28,
    "bpj_to_siteready_clicks_7d": 0,
-   "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 153 views; adPageViews=2, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
+   "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 154 views; adPageViews=2, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
    "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
   },
   "mcp_foam_stripping": {
-   "external_total_calls_7d": 2056,
-   "handshake_and_list_crawler_calls_7d": 1862,
-   "unsupported_method_calls_7d": 140,
-   "crawler_foam_share_pct": 90.56,
-   "actual_audit_tool_calls_7d": 54,
-   "actual_business_signal_pct": 2.63,
-   "fix_pack_pricing_queries_7d": 15,
-   "ci_probes_excluded_7d": 2911,
+   "external_total_calls_7d": 2186,
+   "handshake_and_list_crawler_calls_7d": 1977,
+   "unsupported_method_calls_7d": 149,
+   "crawler_foam_share_pct": 90.44,
+   "actual_audit_tool_calls_7d": 60,
+   "actual_business_signal_pct": 2.74,
+   "fix_pack_pricing_queries_7d": 18,
+   "ci_probes_excluded_7d": 3047,
    "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
   },
   "affiliate_direct_dp_watercourses": {
@@ -385,12 +385,12 @@
    {
     "id": "INIT_CASHLINE2_SITEREADY_B2B_BOUNCE_UNPAUSE_AND_GOOGLE_BUYER_SEO",
     "blocked_from_s4_engineering": false,
-    "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/54 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
+    "summary": "Cash Line 2 (B2B First-Dollar Unlock; MCP stripped of non-IDE crawlers: 0/60 verified IDE calls): audit DB_EU.gtm_autonomy_state (clear 6.0% bounce-breaker pause by purging dead generic support@ aliases before unpausing CN_HK SKU-specific battery/BFSG outreach), and expand Google GSC indexed buyer pages beyond 1/44 (/eu-battery -> DE/EN/ZH high-intent QR & BFSG generators)."
    },
    {
     "id": "INIT_CASHLINE3_BPJ_SUBMIT_ANTIBOT_OAUTH_OR_29USD_PAYWALL",
     "blocked_from_s4_engineering": false,
-    "summary": "Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall + Search/Affiliate Recovery across 153/7d views): keep free /submit gated behind Google OAuth (nofollow) and route automated submitters to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9); cut bilingual search_empty (86% -> <25%) and wire approved AI SaaS affiliate links on /en/video-quota-planner & top /go/* outbound clicks; permanently ban cold emails to /submit rows."
+    "summary": "Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall + Search/Affiliate Recovery across 154/7d views): keep free /submit gated behind Google OAuth (nofollow) and route automated submitters to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9); cut bilingual search_empty (86% -> <25%) and wire approved AI SaaS affiliate links on /en/video-quota-planner & top /go/* outbound clicks; permanently ban cold emails to /submit rows."
    },
    {
     "id": "INIT_CASHLINE4_BUYSOMETHING_CHATGPT_GEO_AND_CREEM_CARD",
@@ -420,7 +420,7 @@
    {
     "id": "INIT_DUE_BETS_SETTLE_D1_CHECK_AND_CMO_RAIL_SYNC",
     "blocked_from_s4_engineering": false,
-    "summary": "Verify mid-day D1 rollover (yesterday=56.4% pre-c9396c0 -> today_pace=21.7% at 15.4h; baipiaoji-hits=1,288,904 yday/242,351 today, ecoback-events=214,279 today, dollscout-events=19,899 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: agi-owner-alerts-d1-cache-1223 (2026-12-23, T-0d), bpj-sr-creem-tax-inclusive-recovery-1223 (2026-12-23, T-0d), tds-aggregate-cache-d1-1223 (2026-12-23, T-0d), eco-akku-heizluefter-1225 (2026-12-25, T-2d)."
+    "summary": "Verify mid-day D1 rollover (yesterday=56.4% pre-c9396c0 -> today_pace=26.6% at 22.65h; baipiaoji-hits=1,288,904 yday/365,754 today, ecoback-events=471,025 today, dollscout-events=34,757 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: eco-akku-heizluefter-1225 (2026-12-25, T-2d)."
    },
    {
     "id": "INIT_ADOPTED_FOUNDER_GROWTH_GEO_OUTREACH_AND_BPJ_BRIDGE",
@@ -450,30 +450,6 @@
   ],
   "due_soon_bets_within_3d": [
    {
-    "id": "agi-owner-alerts-d1-cache-1223",
-    "site": "agiscorecard",
-    "due": "2026-12-23",
-    "days_remaining": 0,
-    "metric": "data/fleet-d1-budget.json 中 agiscorecard-events 的每日 rows_read（基线 2026-12-08: 625,483 行/日），以及全账号稳态每日 rows_read 占比（基线 71.0%）",
-    "threshold": "agiscorecard-events 稳态每日 rows_read ≤ 250,000 行/日，且全账号稳态每日 rows_read ≤ 2,500,000（≤ 50.0%）"
-   },
-   {
-    "id": "bpj-sr-creem-tax-inclusive-recovery-1223",
-    "site": "baipiaoji",
-    "due": "2026-12-23",
-    "days_remaining": 0,
-    "metric": "data/cmo-monitor/latest.json 中 creem.summary.verifiedPaidOrders（amount_paid > 0）与 (externalCheckoutStartsOk + bpjCardDraftsCreated) 收银台拉起完付转化率",
-    "threshold": "累计收银台拉起 >= 10 次且 verifiedPaidOrders >= 1（实现首单真金白银破零）"
-   },
-   {
-    "id": "tds-aggregate-cache-d1-1223",
-    "site": "thedollscout",
-    "due": "2026-12-23",
-    "days_remaining": 0,
-    "metric": "data/fleet-d1-budget.json 中 dollscout-events 的每日 rows_read（基线 2026-12-08: 519,716 行/日；2026-12-09 22:58Z: 391,307 行/日），以及全账号稳态每日 rows_read 占比（基线 74.0%）",
-    "threshold": "dollscout-events 稳态每日 rows_read ≤ 220,000 行/日，且全账号稳态每日 rows_read ≤ 2,500,000（≤ 50.0%）"
-   },
-   {
     "id": "eco-akku-heizluefter-1225",
     "site": "getecoback",
     "due": "2026-12-25",
@@ -488,33 +464,9 @@
   "priority": "P1_REVENUE_FIRST_3TRACK_DEAL_CLOSING_WITH_20PCT_SRE_CAP",
   "sre_budget_cap_pct": 20,
   "require_daily_revenue_bearing_ship": true,
-  "precondition": "Yesterday (56.4% = 2,819,815 rows; dollscout-events=81,132) carried pre-c9396c0 index reads triggering verdict='warning', while post-c9396c0 today (2026-12-23T15:24:13Z, 15.4h elapsed) pace dropped to 21.7% (<=50% safe line; baipiaoji-hits=242,351, ecoback-events=214,279, dollscout-events=19,899). Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55% (hard red line >80%).",
-  "action": "1) [<=20% SRE & Workflow Hygiene Cap] Fast-clear CI/WAF friction & verify 8 live rails + cron health across agi-site & siteready-ai (D1 pace=21.7%, hard red line >80%; never re-trigger daily Shorts off-peak 17:00 UTC or double-send outreach caps) — NEVER let SRE replace today's Cash-Line Ship; 2) [>=80% 5-Engine Cash-Line & Active Distribution Shot] Ship >=1 mandatory Revenue-Bearing Action across the 5 Active Engines (0 hours on 25 frozen subsites): (a) Cash Line 1 (GetEcoBack DE/AU €30.83 proven engine): preserve /dp/ on active buyer guides & fenster-beschlagen-aussen zero-sell guard, expand winning [Model] Test / Alternativen / [X] qm clusters, push Google.de GSC indexation (2/10 -> 10/10), and keep AU summer cooling bridge + EnWG § 20a CPA ready; (b) Cash Line 2 (SiteReady B2B T-62d): audit DB_EU.gtm_autonomy_state (<3% bounce hygiene), track sr_edge_funnel_events (human_icp_buyer) & pre-checkout proof conversion ($79/$499/$1,499), and push Google GSC indexed buyer URLs beyond 1/44 (strictly blocking 22 Negative ICP giants); (c) Cash Line 3 (BaiPiaoJi): maintain Google OAuth free nofollow + $29/$79 Creem instant dofollow paywall, monitor search_empty (<25%) & /en/video-quota-planner /go/* affiliate readiness (0 cold emails to /submit bots); (d) Cash Line 4 (BuySomething / SourceRadar): verify $29 Pack & $39 TradeTwin Creem Card checkout (card_checkout: true), refresh weekly sample-2026-W*.csv + Dataset JSON-LD to convert ChatGPT 230.6s importers; (e) Cash Line 5 (TheDollScout US ACTIVE engine): grow US collector traffic and Amazon US ecoback0d-20 /dp/ clicks; >=3 qualifying orders/180d is the PA-API floor, not a ceiling; 3) Zero-Registration Active Distribution & Data Sync: verify 6h Telegram radar + refresh community_combat_desk.py (read-only human review, ZERO auto-posting), run 5-gate sync_asins.py (8 winter + 11 catalog null ASINs; honest /s?k= on 503), sync GitHub Releases/MCP on material milestones & push GSC/IndexNow; 4) Enforce V29 Anti-Bot Constitution (strip fake viewports/DC cities/BPJ /submit bots/30/30 closed/non-IDE MCP crawlers), register 7/14d revenue bet, and settle due bets (agi-owner-alerts-d1-cache-1223 due 2026-12-23, bpj-sr-creem-tax-inclusive-recovery-1223 due 2026-12-23, tds-aggregate-cache-d1-1223 due 2026-12-23, eco-akku-heizluefter-1225 due 2026-12-25).",
+  "precondition": "Yesterday (56.4% = 2,819,815 rows; dollscout-events=81,132) carried pre-c9396c0 index reads triggering verdict='warning', while post-c9396c0 today (2026-12-23T22:39:17Z, 22.65h elapsed) pace dropped to 26.6% (<=50% safe line; baipiaoji-hits=365,754, ecoback-events=471,025, dollscout-events=34,757). Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55% (hard red line >80%).",
+  "action": "1) [<=20% SRE & Workflow Hygiene Cap] Fast-clear CI/WAF friction & verify 8 live rails + cron health across agi-site & siteready-ai (D1 pace=26.6%, hard red line >80%; never re-trigger daily Shorts off-peak 17:00 UTC or double-send outreach caps) — NEVER let SRE replace today's Cash-Line Ship; 2) [>=80% 5-Engine Cash-Line & Active Distribution Shot] Ship >=1 mandatory Revenue-Bearing Action across the 5 Active Engines (0 hours on 25 frozen subsites): (a) Cash Line 1 (GetEcoBack DE/AU €30.83 proven engine): preserve /dp/ on active buyer guides & fenster-beschlagen-aussen zero-sell guard, expand winning [Model] Test / Alternativen / [X] qm clusters, push Google.de GSC indexation (2/10 -> 10/10), and keep AU summer cooling bridge + EnWG § 20a CPA ready; (b) Cash Line 2 (SiteReady B2B T-62d): audit DB_EU.gtm_autonomy_state (<3% bounce hygiene), track sr_edge_funnel_events (human_icp_buyer) & pre-checkout proof conversion ($79/$499/$1,499), and push Google GSC indexed buyer URLs beyond 1/44 (strictly blocking 22 Negative ICP giants); (c) Cash Line 3 (BaiPiaoJi): maintain Google OAuth free nofollow + $29/$79 Creem instant dofollow paywall, monitor search_empty (<25%) & /en/video-quota-planner /go/* affiliate readiness (0 cold emails to /submit bots); (d) Cash Line 4 (BuySomething / SourceRadar): verify $29 Pack & $39 TradeTwin Creem Card checkout (card_checkout: true), refresh weekly sample-2026-W*.csv + Dataset JSON-LD to convert ChatGPT 230.6s importers; (e) Cash Line 5 (TheDollScout US ACTIVE engine): grow US collector traffic and Amazon US ecoback0d-20 /dp/ clicks; >=3 qualifying orders/180d is the PA-API floor, not a ceiling; 3) Zero-Registration Active Distribution & Data Sync: verify 6h Telegram radar + refresh community_combat_desk.py (read-only human review, ZERO auto-posting), run 5-gate sync_asins.py (8 winter + 11 catalog null ASINs; honest /s?k= on 503), sync GitHub Releases/MCP on material milestones & push GSC/IndexNow; 4) Enforce V29 Anti-Bot Constitution (strip fake viewports/DC cities/BPJ /submit bots/30/30 closed/non-IDE MCP crawlers), register 7/14d revenue bet, and settle due bets (eco-akku-heizluefter-1225 due 2026-12-25).",
   "due_soon_bets_within_3d": [
-   {
-    "id": "agi-owner-alerts-d1-cache-1223",
-    "site": "agiscorecard",
-    "due": "2026-12-23",
-    "days_remaining": 0,
-    "metric": "data/fleet-d1-budget.json 中 agiscorecard-events 的每日 rows_read（基线 2026-12-08: 625,483 行/日），以及全账号稳态每日 rows_read 占比（基线 71.0%）",
-    "threshold": "agiscorecard-events 稳态每日 rows_read ≤ 250,000 行/日，且全账号稳态每日 rows_read ≤ 2,500,000（≤ 50.0%）"
-   },
-   {
-    "id": "bpj-sr-creem-tax-inclusive-recovery-1223",
-    "site": "baipiaoji",
-    "due": "2026-12-23",
-    "days_remaining": 0,
-    "metric": "data/cmo-monitor/latest.json 中 creem.summary.verifiedPaidOrders（amount_paid > 0）与 (externalCheckoutStartsOk + bpjCardDraftsCreated) 收银台拉起完付转化率",
-    "threshold": "累计收银台拉起 >= 10 次且 verifiedPaidOrders >= 1（实现首单真金白银破零）"
-   },
-   {
-    "id": "tds-aggregate-cache-d1-1223",
-    "site": "thedollscout",
-    "due": "2026-12-23",
-    "days_remaining": 0,
-    "metric": "data/fleet-d1-budget.json 中 dollscout-events 的每日 rows_read（基线 2026-12-08: 519,716 行/日；2026-12-09 22:58Z: 391,307 行/日），以及全账号稳态每日 rows_read 占比（基线 74.0%）",
-    "threshold": "dollscout-events 稳态每日 rows_read ≤ 220,000 行/日，且全账号稳态每日 rows_read ≤ 2,500,000（≤ 50.0%）"
-   },
    {
     "id": "eco-akku-heizluefter-1225",
     "site": "getecoback",
@@ -527,7 +479,7 @@
   "ui_edits_allowed": true
  },
  "ammo_2_cro_zero_ui_data_and_watercourses": {
-  "step_0_d1_freshness_gate": "Yesterday (56.4% = 2,819,815 rows; dollscout-events=81,132) carried pre-c9396c0 index reads triggering verdict='warning', while post-c9396c0 today (2026-12-23T15:24:13Z, 15.4h elapsed) pace dropped to 21.7% (<=50% safe line; baipiaoji-hits=242,351, ecoback-events=214,279, dollscout-events=19,899). Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55% (hard red line >80%).",
+  "step_0_d1_freshness_gate": "Yesterday (56.4% = 2,819,815 rows; dollscout-events=81,132) carried pre-c9396c0 index reads triggering verdict='warning', while post-c9396c0 today (2026-12-23T22:39:17Z, 22.65h elapsed) pace dropped to 26.6% (<=50% safe line; baipiaoji-hits=365,754, ecoback-events=471,025, dollscout-events=34,757). Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55% (hard red line >80%).",
   "step_1_de_winter_asin_refresh": {
    "command": "python3 sites/getecoback/tools/sync_asins.py --browser --refresh --apply",
    "target_uncaptured_models": [
@@ -749,7 +701,7 @@
     ]
    }
   },
-  "step_3_stier_v2_cohort_and_monitor_hygiene": "PERMANENTLY HALT cold email to unauthenticated BPJ /submit bot pool (30/30 closed); gate /submit via Google OAuth or $29 Creem instant dofollow API; settle/precheck due bets (agi-owner-alerts-d1-cache-1223 due 2026-12-23, bpj-sr-creem-tax-inclusive-recovery-1223 due 2026-12-23, tds-aggregate-cache-d1-1223 due 2026-12-23, eco-akku-heizluefter-1225 due 2026-12-25)."
+  "step_3_stier_v2_cohort_and_monitor_hygiene": "PERMANENTLY HALT cold email to unauthenticated BPJ /submit bot pool (30/30 closed); gate /submit via Google OAuth or $29 Creem instant dofollow API; settle/precheck due bets (eco-akku-heizluefter-1225 due 2026-12-25)."
  },
  "s5_expansion_and_moat": {
   "reverse_badge_dr_flywheel": {
@@ -917,32 +869,32 @@
   }
  },
  "s6_unit_economics_and_d1_verdict": {
-  "snapshot_generated_at": "2026-12-23T15:24:13Z",
+  "snapshot_generated_at": "2026-12-23T22:39:17Z",
   "latest_cache_mitigation_deployed_at": "2026-12-09T23:07:35Z",
   "latest_index_mitigation_deployed_at": "2026-12-12T13:40:34Z",
   "snapshot_predates_latest_cache_fix": false,
   "d1_verdict": "warning",
-  "d1_hours_elapsed_today": 15.4,
+  "d1_hours_elapsed_today": 22.65,
   "yesterday_pct_of_free_limit": 56.4,
-  "today_pace_pct_at_snapshot": 21.7,
+  "today_pace_pct_at_snapshot": 26.6,
   "baipiaoji_hits_rows_read_yesterday": 1288904,
-  "baipiaoji_hits_rows_read_today_partial": 242351,
+  "baipiaoji_hits_rows_read_today_partial": 365754,
   "baipiaoji_hits_share_pct": 45.7,
   "ecoback_events_rows_read_yesterday": 552226,
-  "ecoback_events_rows_read_today_partial": 214279,
+  "ecoback_events_rows_read_today_partial": 471025,
   "dollscout_events_rows_read_yesterday": 81132,
-  "dollscout_events_rows_read_today_partial": 19899,
+  "dollscout_events_rows_read_today_partial": 34757,
   "agiscorecard_events_rows_read_yesterday": 606573,
-  "agiscorecard_events_rows_read_today_partial": 202154,
-  "anti_thrash_rule": "Yesterday (56.4% = 2,819,815 rows; dollscout-events=81,132) carried pre-c9396c0 index reads triggering verdict='warning', while post-c9396c0 today (2026-12-23T15:24:13Z, 15.4h elapsed) pace dropped to 21.7% (<=50% safe line; baipiaoji-hits=242,351, ecoback-events=214,279, dollscout-events=19,899). Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55% (hard red line >80%)."
+  "agiscorecard_events_rows_read_today_partial": 282880,
+  "anti_thrash_rule": "Yesterday (56.4% = 2,819,815 rows; dollscout-events=81,132) carried pre-c9396c0 index reads triggering verdict='warning', while post-c9396c0 today (2026-12-23T22:39:17Z, 22.65h elapsed) pace dropped to 26.6% (<=50% safe line; baipiaoji-hits=365,754, ecoback-events=471,025, dollscout-events=34,757). Do NOT panic-churn caches — wait for fresh mid-day/full-day UTC rollover and only throttle baipiaoji-hits or shared DB_EU ecoback-events if steady pace rises >55% (hard red line >80%)."
  },
  "capital_allocation_summary": [
   {
    "asset": "getecoback (DE/AT/CH Winter + EnWG § 20a Tariff CPA + AU Summer Cooling)",
    "tier": "DOUBLE_DOWN",
-   "external_visits_28d": 208,
+   "external_visits_28d": 202,
    "d1_rows_read_yesterday": 552226,
-   "rationale": "Only asset with verified merchant sales (€30.83 / 20 items), 85.3% /dp/ live, Google.de 2/10->10/10 crawl rescue + AU summer cooling bridge + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads (214,279 in first 15.4h today vs 552,226 yday)."
+   "rationale": "Only asset with verified merchant sales (€30.83 / 20 items), 85.3% /dp/ live, Google.de 2/10->10/10 crawl rescue + AU summer cooling bridge + €20-€55+ tariff CPA upside; guard shared DB_EU ecoback-events D1 reads (471,025 in first 22.65h today vs 552,226 yday)."
   },
   {
    "asset": "siteready-ai + baipiaoji (B2B EU Battery DPP/BFSG & BPJ Anti-Bot Paywall + Search/Affiliate)",
@@ -954,7 +906,7 @@
   {
    "asset": "buysomething / sourceradar (source.agiscorecard.com — ChatGPT GEO + $29/$39 Creem Card)",
    "tier": "ACTIVE_GROWTH_AND_DISTRIBUTION",
-   "external_visits_28d": 16,
+   "external_visits_28d": 17,
    "d1_rows_read_yesterday": 0,
    "rationale": "Cleanest AI-search buyer cohort (100% ChatGPT referral, 230.6s avg engagement); Creem Live card checkout ($29 Pack + $39 TradeTwin) + sample-2026-W51.csv Dataset schema live — scale weekly pack freshness & GEO citations."
   },
@@ -968,9 +920,9 @@
   {
    "asset": "agiscorecard (Authority Feeder -> SiteReady & BaiPiaoJi)",
    "tier": "AUTHORITY_FEEDER",
-   "external_visits_28d": 376,
+   "external_visits_28d": 379,
    "d1_rows_read_yesterday": 606573,
-   "rationale": "73/98 authentic search readers; owner-alerts 1800s aggregateCache deployed (606,573/d yday, 202,154 today); keep D1 <=50% and funnel organic AI readers to siteready.agiscorecard.com & baipiaoji.com."
+   "rationale": "73/98 authentic search readers; owner-alerts 1800s aggregateCache deployed (606,573/d yday, 282,880 today); keep D1 <=50% and funnel organic AI readers to siteready.agiscorecard.com & baipiaoji.com."
   }
  ],
  "relevant_casebook_reminders": {
@@ -1123,41 +1075,55 @@
   "top_exposure_clock_arm": "E1_de_clicked_guide_direct_dp",
   "top_exposure_clock_win_prob": 0.6532,
   "rsi_ratchet_ok": true,
-  "rsi_ratchet_checked_rules": 65,
+  "rsi_ratchet_checked_rules": 69,
   "anti_churn_rule": "Never prescribe resolved_in_code or deferred_open_bet_cooldown (7-day open-bet observation window) surgeries to 07:00 CRO; enforce expected_14d_human_exposures >= 15 and parent-hub attachment."
  },
  "cro_ops_review": {
-  "generated_at": "2026-12-23T20:01:36Z",
-  "overall_status": "ACTION_NEEDED",
+  "generated_at": "2026-12-23T23:17:57Z",
+  "overall_status": "CRITICAL_LEAK",
   "counts": {
-   "p0_critical": 0,
+   "p0_critical": 1,
    "p1_high": 8,
    "p2_medium": 2,
    "info_optional_human_token": 0,
-   "autonomous_actionable_total": 10
+   "autonomous_actionable_total": 11
   },
   "top_autonomous_action": {
-   "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
-   "severity": "P1",
+   "id": "CRO_ECO_POST_SHORT_DEPLOY_FAILED",
+   "severity": "P0",
    "engine": "E1_getecoback_de_au",
-   "leak_type": "AFFILIATE_SEARCH_LEAKAGE",
+   "leak_type": "POST_PUBLISH_DEPLOY_BLACKOUT",
    "auto_owner": "morning_cro_0700",
-   "evidence": "getecoback 28d direct /dp/ click share is 25.0% (4/16 clicks < 50% target).",
-   "concrete_fix": "Audit top-clicked German pages in fleet-money.json and replace remaining /s?k= links with 5-gate verified /dp/ ASINs.",
+   "evidence": "Latest deploy-getecoback.yml run 51454940501 (push) concluded failure after Short run 51446747542",
+   "concrete_fix": "Diagnose failing deploy-getecoback.yml gate immediately and push green fix so /go.html reflects the live Short during peak surge.",
    "target_files": [
-    "sites/getecoback/tools/apply_winter_cro_v3.py",
-    "sites/getecoback/data/winter-products-de.json"
+    ".github/workflows/deploy-getecoback.yml",
+    "sites/getecoback/site/go.html"
    ],
-   "verification_cmd": "python3 tools/verify_getecoback.py"
+   "verification_cmd": "gh run list --workflow deploy-getecoback.yml -L 3"
   },
   "auto_cro_actions_top5": [
+   {
+    "id": "CRO_ECO_POST_SHORT_DEPLOY_FAILED",
+    "severity": "P0",
+    "engine": "E1_getecoback_de_au",
+    "leak_type": "POST_PUBLISH_DEPLOY_BLACKOUT",
+    "auto_owner": "morning_cro_0700",
+    "evidence": "Latest deploy-getecoback.yml run 51454940501 (push) concluded failure after Short run 51446747542",
+    "concrete_fix": "Diagnose failing deploy-getecoback.yml gate immediately and push green fix so /go.html reflects the live Short during peak surge.",
+    "target_files": [
+     ".github/workflows/deploy-getecoback.yml",
+     "sites/getecoback/site/go.html"
+    ],
+    "verification_cmd": "gh run list --workflow deploy-getecoback.yml -L 3"
+   },
    {
     "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
     "severity": "P1",
     "engine": "E1_getecoback_de_au",
     "leak_type": "AFFILIATE_SEARCH_LEAKAGE",
     "auto_owner": "morning_cro_0700",
-    "evidence": "getecoback 28d direct /dp/ click share is 25.0% (4/16 clicks < 50% target).",
+    "evidence": "getecoback 28d direct /dp/ click share is 28.6% (4/14 clicks < 50% target).",
     "concrete_fix": "Audit top-clicked German pages in fleet-money.json and replace remaining /s?k= links with 5-gate verified /dp/ ASINs.",
     "target_files": [
      "sites/getecoback/tools/apply_winter_cro_v3.py",
@@ -1205,19 +1171,6 @@
      "../siteready-cloud-private/apps/web/src/app/(marketing)/"
     ],
     "verification_cmd": "gh run list -R f-tiger/siteready-cloud-private --workflow ci.yml -L 2"
-   },
-   {
-    "id": "CRO_TDS_US_KEEPALIVE_ZERO_CLICKS",
-    "severity": "P1",
-    "engine": "E3_thedollscout_us",
-    "leak_type": "KEEPALIVE_CLICK_DROUGHT",
-    "auto_owner": "morning_cro_0700",
-    "evidence": "TheDollScout Amazon US keepalive is 0/3 orders with 0 affiliate clicks in 28d.",
-    "concrete_fix": "Grow US collector entry traffic and keep verified US /dp/ links above the fold on Google US entry pages (/brands/smiski, /rarity, /collection-tracker); TDS is an ACTIVE engine (freeze abolished 2026-12-20).",
-    "target_files": [
-     "sites/thedollscout/"
-    ],
-    "verification_cmd": "gh run list --workflow tds-indexnow.yml -L 2"
    }
   ],
   "review_doc_ref": "docs/opc-cro-ops-review.md"

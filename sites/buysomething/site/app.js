@@ -4,6 +4,14 @@
   const chipsWrap = document.getElementById("trackChips");
   function sr(n, l, v) {
     try {
+      if (
+        navigator.webdriver ||
+        navigator.doNotTrack === "1" ||
+        window.doNotTrack === "1" ||
+        navigator.globalPrivacyControl === true ||
+        /(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search) ||
+        (typeof localStorage !== "undefined" && localStorage.getItem("fleet_ga4_choice_v1") === "denied")
+      ) return;
       var b = JSON.stringify({ n: n, l: (l || "").slice(0, 80), v: v || 0, p: location.pathname });
       navigator.sendBeacon ? navigator.sendBeacon("/e", b) : fetch("/e", { method: "POST", body: b, keepalive: true });
       var gaMap = { pick_open: "sourceradar_pick_open", calc_use: "sourceradar_calc_use", checkout_quote_click: "sourceradar_checkout_click" };

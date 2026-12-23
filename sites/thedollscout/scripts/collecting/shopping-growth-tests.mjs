@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {onRequestGet as growth, SHOPPING_PATHS, SHOPPING_QUERY, CACHE_SECONDS, SCHEMA_VERSION, shoppingWindow, shoppingQueryWithPlan, aggregateShopping} from '../../functions/api/shopping-growth.js';
+import {onRequestGet as growth, SHOPPING_PATHS, SHOPPING_BRAND_PATHS, SHOPPING_QUERY, BRAND_SERIES_QUERY, COMBINED_SHOPPING_QUERY, CACHE_SECONDS, SCHEMA_VERSION, shoppingWindow, shoppingQueryWithPlan, aggregateShopping, aggregateBrandSeries} from '../../functions/api/shopping-growth.js';
 import {SHOPPING_TUPLES, readShoppingTupleAllowed} from '../../collector-assets/shopping-contract.mjs';
 import {usesDateRangeIndex} from '../../functions/api/collector-growth.js';
 import {onRequestPost as beacon} from '../../functions/api/ev.js';
@@ -280,3 +280,64 @@ test('German smart-home report covers one page, with distinct ECO views and Amaz
   assert.equal((await result.json()).daily, null);
   db.close();
 });
+
+test('Additive brand_series_counts covers 24 brand guides and /series pages without altering the historical 18-path contract', async () => {
+  assert.equal(SHOPPING_BRAND_PATHS.length, 24);
+  assert.ok(SHOPPING_BRAND_PATHS.includes('/brands/smiski'));
+  assert.ok((BRAND_SERIES_QUERY.match(/\b(?:AND|OR)\b/g) || []).length < 25);
+  assert.ok((COMBINED_SHOPPING_QUERY.match(/\b(?:AND|OR)\b/g) || []).length < 25);
+
+  const db = database(), insert = db.prepare('INSERT INTO hits(d,path,country,ev,ref) VALUES (?,?,?,?,?)');
+  for (const [d, p, c, e, r] of [
+    ['2026-11-08', '/shop', 'US', '', 'PRIVATE'],
+    ['2026-11-08', '/shop/display-cases', 'US', 'affiliate_click', 'amazon.com'],
+    ['2026-11-08', '/brands/smiski', 'US', '', 'PRIVATE'],
+    ['2026-11-08', '/brands/smiski', 'US', 'affiliate_click', 'amazon.com'],
+    ['2026-11-08', '/de/brands/labubu', 'DE', '', 'PRIVATE'],
+    ['2026-11-08', '/series', 'US', '', 'PRIVATE'],
+    ['2026-11-08', '/series/smiski-work', 'US', '', 'PRIVATE'],
+    ['2026-11-08', '/series/smiski-work', 'US', 'affiliate_click', 'amazon.com'],
+    ['2026-11-08', '/zh/series/sonny-angel-snack-series', 'CN', 'shopping_official_click', 's1|sonnyangelstore.com|my-bestie|card'],
+    ['2026-11-08', '/__ci/brands/smiski', 'US', '', 'PRIVATE'],
+    ['2026-11-08', '/brands/__ci', 'US', '', 'PRIVATE'],
+    ['2026-11-08', '/series/smiski-__ci', 'US', '', 'PRIVATE'],
+    ['2026-11-08', '/series/not-allowlisted', 'US', '', 'PRIVATE'],
+    ['2026-11-09', '/brands/smiski', 'US', '', 'PRIVATE'],
+  ]) insert.run(d, p, c, e, r);
+
+  const bounds = ['2026-11-08', '2026-11-09'];
+  assert.equal(usesDateRangeIndex(db.prepare('EXPLAIN QUERY PLAN ' + BRAND_SERIES_QUERY).all(...bounds)), true);
+  assert.equal(usesDateRangeIndex(db.prepare('EXPLAIN QUERY PLAN ' + COMBINED_SHOPPING_QUERY).all(...bounds)), true);
+
+  const standalone = aggregateBrandSeries(db.prepare(BRAND_SERIES_QUERY).all(...bounds), firstWindow);
+  assert.deepEqual(standalone.brands, {pageviews: 2, affiliate_clicks: 1, official_clicks: 0, compare_actions: 0});
+  assert.deepEqual(standalone.series, {pageviews: 2, affiliate_clicks: 1, official_clicks: 1, compare_actions: 0});
+  assert.equal(standalone.by_path['/brands/smiski'].pageviews, 1);
+  assert.equal(standalone.by_path['/brands/smiski'].affiliate_clicks, 1);
+  assert.equal(standalone.by_path['/series/smiski-work'].pageviews, 1);
+  assert.doesNotMatch(JSON.stringify(standalone), /PRIVATE|__ci|not-allowlisted/);
+
+  const ctx = contextForDB(db);
+  await atDate('2026-11-09T12:00:00Z', async () => {
+    const response = await growth(ctx), report = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(ctx.calls.filter(sql => sql.startsWith('SELECT')).length, 1);
+    assert.equal(report.scope.paths.length, 18);
+    assert.deepEqual(report.counts, {pageviews: 1, affiliate_clicks: 1, official_clicks: 0, compare_actions: 0});
+    assert.equal(report.daily.length, 2);
+    assert.deepEqual(report.brand_series_counts, standalone);
+    assert.doesNotMatch(JSON.stringify(report), /PRIVATE|__ci|not-allowlisted/);
+  });
+
+  // Pending coverage keeps brand_series_counts null (missing data is never zero)
+  const pendingCtx = contextForDB(db);
+  await atDate('2026-11-08T23:59:59Z', async () => {
+    const report = await (await growth(pendingCtx)).json();
+    assert.equal(report.counts, null);
+    assert.equal(report.brand_series_counts, null);
+  });
+  // Overflow / negative count fails closed
+  assert.throws(() => aggregateBrandSeries([{path: '/brands/smiski', ev: '', n: -1}], firstWindow), /Invalid brand_series/);
+  db.close();
+});
+

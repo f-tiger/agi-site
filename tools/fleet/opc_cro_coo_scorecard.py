@@ -972,30 +972,36 @@ def compute_cro_coo_scorecard(
 
     # 7. Reputation & Anti-Slop Circuit Breaker (Cap 4 — fail-closed on non-null malformed bounce/complaint rates)
     outreach = _as_dict(cmo_doc.get("outreach"))
-    raw_bounce = hard_bounce_pct_override if hard_bounce_pct_override is not None else outreach.get("hardBounceRatePct")
-    raw_complaint = complaint_rate_pct_override if complaint_rate_pct_override is not None else outreach.get("complaintRatePct")
+    sr_gtm = _as_dict(cmo_doc.get("sitereadyGtm"))
+    siteready_paused = bool(sr_gtm.get("systemPaused"))
+    bpj_breaker = bool(outreach.get("circuitBreakerTripped"))
 
-    bounce_telemetry_malformed = False
-    if raw_bounce is None:
-        hard_bounce_pct: float | None = 0.0
-    else:
-        parsed_bounce = _safe_float(raw_bounce)
-        if parsed_bounce is None or parsed_bounce < 0.0:
-            hard_bounce_pct = None
-            bounce_telemetry_malformed = True
-        else:
-            hard_bounce_pct = parsed_bounce
+    def _merge_rate_pct(override_val: Any, *candidates: Any) -> tuple[float | None, bool]:
+        if override_val is not None:
+            parsed = _safe_float(override_val)
+            if parsed is None or parsed < 0.0:
+                return None, True
+            return parsed, False
+        vals: list[float] = []
+        for raw in candidates:
+            if raw is None:
+                continue
+            parsed = _safe_float(raw)
+            if parsed is None or parsed < 0.0:
+                return None, True
+            vals.append(parsed)
+        return (max(vals) if vals else 0.0), False
 
-    complaint_telemetry_malformed = False
-    if raw_complaint is None:
-        complaint_rate_pct: float | None = 0.0
-    else:
-        parsed_complaint = _safe_float(raw_complaint)
-        if parsed_complaint is None or parsed_complaint < 0.0:
-            complaint_rate_pct = None
-            complaint_telemetry_malformed = True
-        else:
-            complaint_rate_pct = parsed_complaint
+    hard_bounce_pct, bounce_telemetry_malformed = _merge_rate_pct(
+        hard_bounce_pct_override,
+        outreach.get("hardBounceRatePct"),
+        sr_gtm.get("hardBounceRatePct"),
+    )
+    complaint_rate_pct, complaint_telemetry_malformed = _merge_rate_pct(
+        complaint_rate_pct_override,
+        outreach.get("complaintRatePct"),
+        sr_gtm.get("complaintRate14dPct"),
+    )
 
     reputation_telemetry_malformed = bounce_telemetry_malformed or complaint_telemetry_malformed
     shorts_off_1700_utc = not bool(shorts_locked_1700_utc)
@@ -1004,6 +1010,8 @@ def compute_cro_coo_scorecard(
         reputation_telemetry_malformed
         or (hard_bounce_pct is not None and hard_bounce_pct > 2.0)
         or (complaint_rate_pct is not None and complaint_rate_pct > 0.1)
+        or siteready_paused
+        or bpj_breaker
         or slop_or_redline_breach
     )
     outbound_auto_paused = reputation_anti_slop_breaker_tripped
@@ -1133,7 +1141,8 @@ def compute_cro_coo_scorecard(
                 "cap_id": "CAP_4_REPUTATION_ANTI_SLOP_BREAKER",
                 "ceiling": cap4_ceiling,
                 "reason": (
-                    f"Reputation/anti-slop breaker tripped (bounce={b_disp}, complaint={c_disp}, "
+                    f"Reputation/anti-slop breaker tripped (siteready_paused={siteready_paused}, "
+                    f"bpj_breaker={bpj_breaker}, bounce={b_disp}, complaint={c_disp}, "
                     f"telemetry_malformed={reputation_telemetry_malformed}, "
                     f"un_noindexed_filler={un_noindexed_zero_imp_filler_detected}, shorts_off_1700_utc={shorts_off_1700_utc}, "
                     f"redline_breach={redline_breach}); outbound_auto_paused=True."
@@ -1263,6 +1272,8 @@ def compute_cro_coo_scorecard(
             "fleet_wow_engaged_delta_pct": fleet_wow_pct,
             "hard_bounce_pct": hard_bounce_pct,
             "complaint_rate_pct": complaint_rate_pct,
+            "siteready_system_paused": siteready_paused,
+            "bpj_circuit_breaker_tripped": bpj_breaker,
             "shorts_locked_1700_utc": bool(shorts_locked_1700_utc),
         },
         "active_engines_7d": active_engines_7d,
@@ -1346,9 +1357,12 @@ def build_live_scorecard(root: Path = ROOT, *, now: dt.datetime | None = None) -
     exp_records = _read_jsonl(root / "data" / "opc-experiment-ledger.jsonl")
     episodes = _read_jsonl(root / "data" / "opc-eval" / "results" / "episodes.jsonl")
 
-    # Optional fallback read of bounce rate from last CRO ops audit if absent in cmo.outreach
+    # Optional fallback read of bounce rate from last CRO ops audit if absent in both cmo.outreach & cmo.sitereadyGtm
     bounce_override: float | None = None
-    if _as_dict(cmo.get("outreach")).get("hardBounceRatePct") is None:
+    if (
+        _as_dict(cmo.get("outreach")).get("hardBounceRatePct") is None
+        and _as_dict(cmo.get("sitereadyGtm")).get("hardBounceRatePct") is None
+    ):
         prev_cro = _read_json(root / "data" / "opc-cro-ops-audit.json")
         e2_b = _as_dict(_as_dict(prev_cro.get("engines")).get("E2_siteready_b2b")).get("hard_bounce_rate_pct")
         bounce_override = _safe_float(e2_b)
@@ -2022,8 +2036,57 @@ def selftest(quiet: bool = False) -> int:
     assert c24_ovf["activity_summary"]["atomized_launches_7d"] == 0, c24_ovf["activity_summary"]
     json.dumps(c24_ovf, allow_nan=False)
 
+    # 25. Live sitereadyGtm pause + complaintRate14dPct=0.68 + BPJ circuitBreakerTripped must trip Cap 4 (ceiling C, NOT VETO)
+    c25_live = compute_cro_coo_scorecard(
+        now=now,
+        commits_24h=balanced_7d[:2],
+        commits_7d=balanced_7d,
+        atomized_packs_7d=1,
+        cmo={
+            "outreach": {"circuitBreakerTripped": True, "campaignSent": 30, "emailS30Conversions": 0},
+            "sitereadyGtm": {
+                "configured": True,
+                "systemPaused": True,
+                "pauseReason": "Circuit breaker auto-paused: 14d rolling spam complaint rate 0.68% (complaints_14d=1/147) >= 0.10% threshold.",
+                "sentRolling50": 50,
+                "bouncedRolling50": 1,
+                "hardBounceRatePct": 2.0,
+                "complaintsTotal": 1,
+                "complaintRate14dPct": 0.68,
+                "updatedAt": "2026-12-23T20:00:58.941Z",
+            },
+        },
+    )
+    assert c25_live["reputation_anti_slop_breaker_tripped"] is True, c25_live
+    assert c25_live["outbound_auto_paused"] is True, c25_live
+    assert c25_live["multipliers"]["m_reputation"] == 0.50, c25_live
+    assert c25_live["recommended_grade_ceiling"] == "C", c25_live
+    assert c25_live["final_grade"] != "VETO", c25_live
+    assert c25_live["score_breakdown"]["reliability_compliance"] == 10.0, c25_live["score_breakdown"]
+    assert c25_live["activity_summary"]["hard_bounce_pct"] == 2.0, c25_live["activity_summary"]
+    assert c25_live["activity_summary"]["complaint_rate_pct"] == 0.68, c25_live["activity_summary"]
+    assert c25_live["activity_summary"]["siteready_system_paused"] is True, c25_live["activity_summary"]
+    assert c25_live["activity_summary"]["bpj_circuit_breaker_tripped"] is True, c25_live["activity_summary"]
+    cap4_c25 = next(c for c in c25_live["active_caps"] if c["cap_id"] == "CAP_4_REPUTATION_ANTI_SLOP_BREAKER")
+    for tok in ("siteready_paused=True", "bpj_breaker=True", "bounce=2.0%", "complaint=0.68%"):
+        assert tok in cap4_c25["reason"], cap4_c25
+
+    c25_clean = compute_cro_coo_scorecard(
+        now=now,
+        commits_24h=balanced_7d[:2],
+        commits_7d=balanced_7d,
+        atomized_packs_7d=1,
+        cmo={
+            "outreach": {"hardBounceRatePct": 1.0, "complaintRatePct": 0.02, "circuitBreakerTripped": False},
+            "sitereadyGtm": {"configured": True, "systemPaused": False, "hardBounceRatePct": 2.0, "complaintRate14dPct": 0.05},
+        },
+    )
+    assert c25_clean["reputation_anti_slop_breaker_tripped"] is False, c25_clean
+    assert c25_clean["activity_summary"]["hard_bounce_pct"] == 2.0, c25_clean["activity_summary"]
+    assert c25_clean["activity_summary"]["complaint_rate_pct"] == 0.05, c25_clean["activity_summary"]
+
     if not quiet:
-        print("ok: opc_cro_coo_scorecard selftest passed (24/24 Anti-Goodhart cap, multiplier, video<=2/20, anti-gaming, C-quoted/NUL-z/overflow, malformed-type & PII invariants verified)")
+        print("ok: opc_cro_coo_scorecard selftest passed (25/25 Anti-Goodhart cap, multiplier, video<=2/20, anti-gaming, C-quoted/NUL-z/overflow, malformed-type, live Cap-4 sitereadyGtm & PII invariants verified)")
     return 0
 
 

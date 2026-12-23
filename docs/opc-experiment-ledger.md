@@ -1,10 +1,10 @@
 # OPC Closed-Loop Experiment Attribution Ledger (`T+1 / T+3 / T+7`)
 
-- **Generated (UTC)**: `2026-12-23T22:34:44Z`
+- **Generated (UTC)**: `2026-12-23T23:17:54Z`
 - **Isolation Contract**: Stored strictly in `data/opc-experiment-ledger.jsonl` (zero coupling to `data/opc-eval/results/bet-outcomes.jsonl`).
-- **Total Campaigns**: `15` | **Due T+7**: `0` | **Graded Due T+7**: `0` (`100.0%` closure)
-- **Verdicts**: `WIN=0` · `FLAT=0` · `KILL=0` · `PENDING=15`
-- **7d Velocity**: `campaigns_shipped_7d=15` · `atomized_launches_7d=1`
+- **Total Campaigns**: `20` | **Due T+7**: `0` | **Graded Due T+7**: `0` (`100.0%` closure)
+- **Verdicts**: `WIN=0` · `FLAT=0` · `KILL=0` · `PENDING=20`
+- **7d Velocity**: `campaigns_shipped_7d=20` · `atomized_launches_7d=1`
 
 ## Auto-Grading Rubric
 - **`T+1` (24h)**: Live sanity & initial exposure snapshot.
@@ -33,3 +33,8 @@
 | `exp-2026-12-23-e2-siteready-n8n-woo-readiness` | `E2_siteready_b2b` | `ENG_03_WORKFLOW_TEMPLATES` | `2026-12-23T22:30:00Z` | YES | `PENDING` | `OBSERVE` | `https://github.com/f-tiger/siteready-ai/blob/main/templates/n8n/woocommerce-ai-shopping-readiness-check.json` |
 | `exp-2026-12-23-e4-buysomething-n8n-tariff-alert` | `E4_buysomething_sourceradar` | `ENG_03_WORKFLOW_TEMPLATES` | `2026-12-23T22:30:00Z` | YES | `PENDING` | `OBSERVE` | `https://github.com/f-tiger/agi-site/blob/main/datasets/us-china-hts-section-301/templates/n8n/sourceradar-tariff-recall-alert.json` |
 | `exp-2026-12-23-e5-badge-telemetry-consensus-cn` | `E5_baipiaoji` | `ENG_05_VIRAL_ARTIFACTS_BC` | `2026-12-23T22:30:00Z` | YES | `PENDING` | `OBSERVE` | `https://baipiaoji.com/submit#statusCheck` |
+| `exp-2026-12-23-cro-e2-dpp-kit-v130-n8n` | `E2_siteready_b2b` | `ENG_02_PROTOCOL_AGENT_DIST` | `2026-12-23T23:08:40Z` | YES | `PENDING` | `OBSERVE` | `https://github.com/f-tiger/shopify-woocommerce-eu-battery-dpp/pull/2` |
+| `exp-2026-12-23-cro-e3-brand-series-telemetry-llms` | `E3_thedollscout_us` | `ENG_01_SEARCH_GEO_DIET` | `2026-12-23T23:12:00Z` | YES | `PENDING` | `OBSERVE` | `https://thedollscout.com/llms.txt` |
+| `exp-2026-12-23-cro-e1-leak-mobile-dp-btu` | `E1_getecoback_de_au` | `ENG_09_MONETIZATION_LIFECYCLE` | `2026-12-23T23:16:00Z` | no | `PENDING` | `OBSERVE` | `https://getecoback.com/en/guide/portable-ac-leaking-water.html` |
+| `exp-2026-12-23-cro-e4-hero-n8n-shock-bridge` | `E4_buysomething_sourceradar` | `ENG_03_WORKFLOW_TEMPLATES` | `2026-12-23T23:16:00Z` | YES | `PENDING` | `OBSERVE` | `https://source.agiscorecard.com/` |
+| `exp-2026-12-23-cro-e5-en-gflow-mobile-tool-top` | `E5_baipiaoji` | `ENG_05_VIRAL_ARTIFACTS_BC` | `2026-12-23T23:16:00Z` | no | `PENDING` | `OBSERVE` | `https://baipiaoji.com/en/tools/google-flow` |

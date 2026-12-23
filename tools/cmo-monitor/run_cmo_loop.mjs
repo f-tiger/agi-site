@@ -25,6 +25,7 @@ const PROBE_UA =
 
 export const DEFAULT_ACCOUNT_ID = '7e9f369c0c394fc3d5f4f8cf45a3e292';
 export const DEFAULT_BPJ_D1_ID = '1ee08cb8-a174-4ec3-8dbc-89ef5d28aa05';
+export const DEFAULT_SITEREADY_EU_D1_ID = '75e45e05-44b5-4c56-9a3b-dd504b5c53f1';
 export const SITEREADY_INDEXNOW_KEY = 'e8a4f92c1b7d4e6a9c3f0b2d5e7a8c1f';
 export const WEB_FUNNEL_CLEAN_SINCE = '2026-12-12';
 
@@ -223,6 +224,114 @@ export async function d1Query({
   const payload = await res.json();
   const first = Array.isArray(payload?.result) ? payload.result[0] : null;
   return Array.isArray(first?.results) ? first.results : [];
+}
+
+/**
+ * Parses a 14-day spam complaint rate fraction `N/M` from `gtm_autonomy_state.pause_reason`
+ * (e.g. `complaints_14d=1/147` -> `0.68`). Returns `null` when unavailable or invalid.
+ */
+export function parseComplaintRate14dPct(pauseReason) {
+  if (typeof pauseReason !== 'string' || !pauseReason.trim()) return null;
+  const tagged = /complaints(?:_14d)?\s*=\s*(\d+)\s*\/\s*(\d+)/i.exec(pauseReason);
+  const match =
+    tagged ||
+    (/complaint/i.test(pauseReason)
+      ? /\(\s*(\d+)\s*\/\s*(\d+)\s*\)/.exec(pauseReason) ||
+        /(?<![\d/])(\d+)\s*\/\s*(\d+)(?![\d/])/.exec(pauseReason)
+      : null);
+  if (!match) return null;
+  const num = Number(match[1]);
+  const denom = Number(match[2]);
+  if (!Number.isFinite(num) || !Number.isFinite(denom) || denom <= 0 || num < 0) return null;
+  return Number(((num / denom) * 100).toFixed(2));
+}
+
+function redactBasicPii(text) {
+  return text.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[REDACTED]');
+}
+
+/**
+ * Derives the zero-PII `sitereadyGtm` telemetry object from a `gtm_autonomy_state` row.
+ */
+export function deriveSiteReadyGtm(row, { configured = true, error = null } = {}) {
+  if (!row || typeof row !== 'object') {
+    return {
+      configured: Boolean(configured),
+      systemPaused: null,
+      pauseReason: null,
+      warmupStartedAt: null,
+      sentRolling50: null,
+      bouncedRolling50: null,
+      hardBounceRatePct: null,
+      complaintsTotal: null,
+      complaintRate14dPct: null,
+      updatedAt: null,
+      ...(error ? { error } : {}),
+    };
+  }
+  const systemPaused = Boolean(Number(row.system_paused));
+  const pauseReason =
+    typeof row.pause_reason === 'string' && row.pause_reason.trim()
+      ? redactBasicPii(row.pause_reason.trim())
+      : null;
+  const warmupStartedAt =
+    typeof row.warmup_started_at === 'string' && row.warmup_started_at.trim()
+      ? row.warmup_started_at.trim()
+      : null;
+  const sentRaw = row.sent_rolling_50 == null ? 0 : Number(row.sent_rolling_50);
+  const bouncedRaw = row.bounced_rolling_50 == null ? 0 : Number(row.bounced_rolling_50);
+  const complaintsRaw = row.complaints_total == null ? 0 : Number(row.complaints_total);
+  const sentRolling50 = Number.isFinite(sentRaw) ? Math.max(0, Math.trunc(sentRaw)) : 0;
+  const bouncedRolling50 = Number.isFinite(bouncedRaw) ? Math.max(0, Math.trunc(bouncedRaw)) : 0;
+  const complaintsTotal = Number.isFinite(complaintsRaw) ? Math.max(0, Math.trunc(complaintsRaw)) : 0;
+  const hardBounceRatePct =
+    sentRolling50 > 0 ? Number(((bouncedRolling50 / sentRolling50) * 100).toFixed(2)) : null;
+  const complaintRate14dPct = parseComplaintRate14dPct(pauseReason);
+  const updatedAt =
+    typeof row.updated_at === 'string' && row.updated_at.trim() ? row.updated_at.trim() : null;
+
+  return {
+    configured: Boolean(configured),
+    systemPaused,
+    pauseReason,
+    warmupStartedAt,
+    sentRolling50,
+    bouncedRolling50,
+    hardBounceRatePct,
+    complaintsTotal,
+    complaintRate14dPct,
+    updatedAt,
+  };
+}
+
+/**
+ * Fetches `gtm_autonomy_state` (singleton_id=1) from the SiteReady EU D1 database (`ecoback-events` / `DB_EU`).
+ * Gracefully degrades if the table is absent or the query errors so the CMO loop never crashes.
+ */
+export async function collectSiteReadyGtmState({
+  accountId = DEFAULT_ACCOUNT_ID,
+  databaseId = DEFAULT_SITEREADY_EU_D1_ID,
+  cfApiToken = '',
+  fetchImpl = fetch,
+} = {}) {
+  if (!cfApiToken) {
+    return deriveSiteReadyGtm(null, { configured: false, error: 'missing_cf_api_token' });
+  }
+  try {
+    const rows = await d1Query({
+      accountId,
+      databaseId,
+      cfApiToken,
+      sql: 'SELECT system_paused, pause_reason, warmup_started_at, sent_rolling_50, bounced_rolling_50, complaints_total, updated_at FROM gtm_autonomy_state WHERE singleton_id = 1',
+      fetchImpl,
+    });
+    return deriveSiteReadyGtm(rows[0] || null, { configured: true });
+  } catch (err) {
+    return deriveSiteReadyGtm(null, {
+      configured: true,
+      error: err?.message ? `gtm_autonomy_state_unavailable:${String(err.message).slice(0, 80)}` : 'gtm_autonomy_state_unavailable',
+    });
+  }
 }
 
 export async function collectD1FunnelMetrics({
@@ -1325,7 +1434,7 @@ export async function runCmoLoop({
   }
   const resendApiKey = env.RESEND_API_KEY?.trim() || '';
 
-  const [creem, d1, railHealth, indexNow, outreach] = await Promise.all([
+  const [creem, d1, sitereadyGtm, railHealth, indexNow, outreach] = await Promise.all([
     fetchCreemRevenue({ creemApiKey, fetchImpl }),
     collectD1FunnelMetrics({ accountId, cfApiToken, nowMs, fetchImpl }).catch(() =>
       collectEdgeRuntimeD1Fallback({ adsWatchSecret, fetchImpl, nowMs }).catch((err) => ({
@@ -1333,6 +1442,12 @@ export async function runCmoLoop({
         error: err?.message || 'd1_query_failed',
       }))
     ),
+    collectSiteReadyGtmState({
+      accountId,
+      databaseId: env.SITEREADY_EU_D1_ID?.trim() || DEFAULT_SITEREADY_EU_D1_ID,
+      cfApiToken,
+      fetchImpl,
+    }).catch(() => deriveSiteReadyGtm(null, { configured: Boolean(cfApiToken), error: 'gtm_autonomy_state_unavailable' })),
     auditAndHealFleetRails({ adsWatchSecret, fetchImpl }),
     maybePushSiteReadyIndexNow({ state: prevState, fetchImpl }),
     maybeDispatchSTierOutreach({
@@ -1360,6 +1475,7 @@ export async function runCmoLoop({
     generatedAt: new Date(nowMs).toISOString(),
     creem,
     d1,
+    sitereadyGtm,
     railHealth,
     indexNow,
     outreach,

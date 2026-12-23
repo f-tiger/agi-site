@@ -4,11 +4,15 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {
+  DEFAULT_SITEREADY_EU_D1_ID,
   WEB_FUNNEL_CLEAN_SINCE,
   auditAndHealFleetRails,
   collectEdgeRuntimeD1Fallback,
+  collectSiteReadyGtmState,
+  deriveSiteReadyGtm,
   diagnoseNextBestAction,
   isMcpVersionAtLeastOne,
+  parseComplaintRate14dPct,
   renderScoreboardMarkdown,
   runCmoLoop,
   summarizeCreemTransactions,
@@ -409,3 +413,106 @@ test('BPJ Creem card is the required rail; degraded Web3 USDT aux rail only warn
   assert.equal(cardDown.rails.bpjDualRail990, false);
   assert.ok(cardDown.alerts.includes('bpj_creem_card_checkout_down'));
 });
+
+test('sitereadyGtm parses live DB_EU gtm_autonomy_state (1/147 -> 0.68%, 1/50 -> 2.0%) and degrades gracefully', async () => {
+  assert.equal(DEFAULT_SITEREADY_EU_D1_ID, '75e45e05-44b5-4c56-9a3b-dd504b5c53f1');
+  const pauseReason =
+    'Circuit breaker auto-paused: 14d rolling spam complaint rate 0.68% (complaints_14d=1/147) >= 0.10% threshold.';
+  assert.equal(parseComplaintRate14dPct(pauseReason), 0.68);
+  assert.equal(parseComplaintRate14dPct('spam complaint (2/200) exceeded'), 1);
+  assert.equal(parseComplaintRate14dPct('manual pause on 2026/12/23'), null);
+  assert.equal(parseComplaintRate14dPct(null), null);
+
+  const liveRow = {
+    system_paused: 1,
+    pause_reason: pauseReason,
+    warmup_started_at: '2026-12-10T17:09:42.089Z',
+    sent_rolling_50: 50,
+    bounced_rolling_50: 1,
+    complaints_total: 1,
+    updated_at: '2026-12-23T20:00:58.941Z',
+  };
+  const derived = deriveSiteReadyGtm(liveRow);
+  assert.deepEqual(derived, {
+    configured: true,
+    systemPaused: true,
+    pauseReason,
+    warmupStartedAt: '2026-12-10T17:09:42.089Z',
+    sentRolling50: 50,
+    bouncedRolling50: 1,
+    hardBounceRatePct: 2,
+    complaintsTotal: 1,
+    complaintRate14dPct: 0.68,
+    updatedAt: '2026-12-23T20:00:58.941Z',
+  });
+
+  // Zero sent_rolling_50 keeps hardBounceRatePct null (never fakes 0%) and strips accidental emails
+  const zeroSent = deriveSiteReadyGtm({
+    system_paused: 0,
+    pause_reason: 'Check contact@private.de',
+    sent_rolling_50: 0,
+    bounced_rolling_50: 0,
+    complaints_total: 0,
+    updated_at: '2026-12-23T20:00:58.941Z',
+  });
+  assert.equal(zeroSent.hardBounceRatePct, null);
+  assert.equal(zeroSent.systemPaused, false);
+  assert.equal(zeroSent.pauseReason, 'Check [REDACTED]');
+
+  // Missing token degrades without fetch
+  const unconf = await collectSiteReadyGtmState({ cfApiToken: '' });
+  assert.equal(unconf.configured, false);
+  assert.equal(unconf.systemPaused, null);
+
+  // Live fetch hits DB_EU ID with singleton_id = 1 query
+  const seenUrls = [];
+  let seenSql = '';
+  const okRes = await collectSiteReadyGtmState({
+    cfApiToken: 'cf_mock_token',
+    fetchImpl: async (url, init) => {
+      seenUrls.push(String(url));
+      seenSql = JSON.parse(init.body).sql;
+      return new Response(JSON.stringify({ result: [{ results: [liveRow] }] }), { status: 200 });
+    },
+  });
+  assert.ok(seenUrls[0].includes(`/d1/database/${DEFAULT_SITEREADY_EU_D1_ID}/query`));
+  assert.match(seenSql, /FROM gtm_autonomy_state WHERE singleton_id = 1/);
+  assert.equal(okRes.hardBounceRatePct, 2);
+  assert.equal(okRes.complaintRate14dPct, 0.68);
+  assert.equal(okRes.systemPaused, true);
+
+  // Missing table / D1 HTTP error never throws
+  const errRes = await collectSiteReadyGtmState({
+    cfApiToken: 'cf_mock_token',
+    fetchImpl: async () => new Response('no such table: gtm_autonomy_state', { status: 500 }),
+  });
+  assert.equal(errRes.configured, true);
+  assert.equal(errRes.systemPaused, null);
+  assert.match(errRes.error, /gtm_autonomy_state_unavailable/);
+
+  // runCmoLoop attaches sitereadyGtm at top level
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cmo-sr-gtm-'));
+  const loopRes = await runCmoLoop({
+    env: {
+      CLOUDFLARE_API_TOKEN: 'cf_mock_token',
+      CREEM_API_KEY: 'creem_mock_key',
+    },
+    outDir: tmpDir,
+    fetchImpl: async (url, init = {}) => {
+      const u = String(url);
+      if (u.includes(`/d1/database/${DEFAULT_SITEREADY_EU_D1_ID}/query`)) {
+        assert.match(JSON.parse(init.body).sql, /gtm_autonomy_state/);
+        return new Response(JSON.stringify({ result: [{ results: [liveRow] }] }), { status: 200 });
+      }
+      if (u.includes('/d1/database/')) return new Response(JSON.stringify({ result: [{ results: [] }] }), { status: 200 });
+      if (u.startsWith('https://api.creem.io/')) return new Response(JSON.stringify({ items: [] }), { status: 200 });
+      if (u.includes('/email/sending/limits')) return new Response(JSON.stringify({ result: { recipient_mode: 'verified_only' } }), { status: 200 });
+      if (u === 'https://api.indexnow.org/indexnow') return new Response('', { status: 202 });
+      return new Response('{}', { status: 404 });
+    },
+  });
+  assert.equal(loopRes.report.sitereadyGtm.systemPaused, true);
+  assert.equal(loopRes.report.sitereadyGtm.hardBounceRatePct, 2);
+  assert.equal(loopRes.report.sitereadyGtm.complaintRate14dPct, 0.68);
+});
+

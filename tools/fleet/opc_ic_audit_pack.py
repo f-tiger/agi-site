@@ -1141,6 +1141,7 @@ def evaluate_four_hard_red_lines(
     d1_cmo = cmo.get("d1") if isinstance(cmo, dict) and isinstance(cmo.get("d1"), dict) else {}
     sr_web = d1_cmo.get("siteReadyWeb7d") if isinstance(d1_cmo.get("siteReadyWeb7d"), dict) else {}
     outreach = cmo.get("outreach") if isinstance(cmo, dict) and isinstance(cmo.get("outreach"), dict) else {}
+    sr_gtm = cmo.get("sitereadyGtm") if isinstance(cmo, dict) and isinstance(cmo.get("sitereadyGtm"), dict) else {}
     v_totals = verify.get("totals") if isinstance(verify, dict) and isinstance(verify.get("totals"), dict) else {}
     d1_y = d1.get("yesterday") if isinstance(d1, dict) and isinstance(d1.get("yesterday"), dict) else {}
     d1_t = d1.get("today") if isinstance(d1, dict) and isinstance(d1.get("today"), dict) else {}
@@ -1149,9 +1150,34 @@ def evaluate_four_hard_red_lines(
     checkout_errors, bad_chk = _safe_int_strict(sr_web.get("externalCheckoutErrors"))
     if bad_chk:
         malformed_fields.append("cmo.d1.siteReadyWeb7d.externalCheckoutErrors")
-    hard_bounce_rate_pct, bad_bounce = _safe_finite_float_strict(outreach.get("hardBounceRatePct"))
-    if bad_bounce:
+    outreach_bounce_pct, bad_bounce_outreach = _safe_finite_float_strict(outreach.get("hardBounceRatePct"))
+    if bad_bounce_outreach:
         malformed_fields.append("cmo.outreach.hardBounceRatePct")
+    sr_bounce_pct, bad_bounce_sr = _safe_finite_float_strict(sr_gtm.get("hardBounceRatePct"))
+    if bad_bounce_sr:
+        malformed_fields.append("cmo.sitereadyGtm.hardBounceRatePct")
+    bad_bounce = bad_bounce_outreach or bad_bounce_sr
+    hard_bounce_rate_pct: float | None = (
+        None
+        if bad_bounce
+        else max(outreach_bounce_pct or 0.0, sr_bounce_pct or 0.0)
+    )
+    raw_sr_complaint = sr_gtm.get("complaintRate14dPct")
+    complaint_rate_14d_pct: float | None = None
+    if raw_sr_complaint is not None and raw_sr_complaint != "":
+        parsed_complaint, bad_complaint = _safe_finite_float_strict(raw_sr_complaint)
+        if bad_complaint:
+            malformed_fields.append("cmo.sitereadyGtm.complaintRate14dPct")
+        else:
+            complaint_rate_14d_pct = parsed_complaint
+    siteready_system_paused = bool(sr_gtm.get("systemPaused"))
+    siteready_pause_reason = (
+        re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "[REDACTED]", sr_gtm["pauseReason"].strip())
+        if isinstance(sr_gtm.get("pauseReason"), str) and sr_gtm["pauseReason"].strip()
+        else None
+    )
+    bpj_circuit_breaker_tripped = bool(outreach.get("circuitBreakerTripped"))
+
     v_fail, bad_vfail = _safe_int_strict(v_totals.get("FAIL"))
     if bad_vfail:
         malformed_fields.append("verify.totals.FAIL")
@@ -1199,6 +1225,10 @@ def evaluate_four_hard_red_lines(
             "breached": r3_breach,
             "checkout_errors_7d": checkout_errors,
             "hard_bounce_rate_pct": hard_bounce_rate_pct,
+            "complaint_rate_14d_pct": complaint_rate_14d_pct,
+            "siteready_system_paused": siteready_system_paused,
+            "siteready_pause_reason": siteready_pause_reason,
+            "bpj_circuit_breaker_tripped": bpj_circuit_breaker_tripped,
             "live_verify_fail_count": v_fail,
             "telemetry_malformed": bool(bad_chk or bad_bounce or bad_vfail),
             "rule": "Live Creem checkout healthy (0 fatal errors) and hard email bounce rate <= 6.0%.",
@@ -2776,6 +2806,29 @@ def selftest() -> int:
             r_mv = evaluate_cro_sre_cap_24h(w_mv, {"commits": []})
             assert r_mv["daily_revenue_bearing_ship_verified_24h"] is False, (mv_label, r_mv)
             assert r_mv["recommended_grade_ceiling"] == "C", (mv_label, r_mv)
+
+    # 4g. Live sitereadyGtm 2.0% bounce / 0.68% complaint / paused telemetry surfaced honestly without false >6% red-line breach
+    rl_sr = evaluate_four_hard_red_lines(
+        cmo={
+            "outreach": {"circuitBreakerTripped": True},
+            "sitereadyGtm": {
+                "configured": True,
+                "systemPaused": True,
+                "pauseReason": "Circuit breaker auto-paused: 14d rolling spam complaint rate 0.68% (complaints_14d=1/147) >= 0.10% threshold.",
+                "hardBounceRatePct": 2.0,
+                "complaintRate14dPct": 0.68,
+            },
+        },
+        d1={},
+        verify={},
+    )
+    rl_c = rl_sr["red_lines"]["c_creem_checkout_or_email_bounce_gt_6pct"]
+    assert rl_c["breached"] is False, rl_sr
+    assert rl_c["hard_bounce_rate_pct"] == 2.0, rl_c
+    assert rl_c["complaint_rate_14d_pct"] == 0.68, rl_c
+    assert rl_c["siteready_system_paused"] is True, rl_c
+    assert rl_c["bpj_circuit_breaker_tripped"] is True, rl_c
+    assert "complaints_14d=1/147" in (rl_c["siteready_pause_reason"] or ""), rl_c
 
     # 5. Chain F01/F02/F03 selftests (pure stdlib, isolated temp dirs)
     import opc_content_atomizer

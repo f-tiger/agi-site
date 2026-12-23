@@ -3330,6 +3330,19 @@
    "win": "Scale n8n/workflow-template catalog across remaining high-intent verticals & publish CC-BY-4.0 dataset releases.",
    "lose": "If 0 clicks after 14d despite >= 15 real F0/DR96 exposures, retire low-performing template format and pivot channel.",
    "source": "docs/opc-moss-ceo-brief.md"
+  },
+  {
+   "id": "cro-2026-12-23-cap4-honesty-5engine-leaks-0106",
+   "site": "fleet",
+   "due": "2027-01-06",
+   "metric": "Closed-UTC 14d outcomes: (a) data/cmo-monitor/latest.json sitereadyGtm live pause/complaint/bounce tracking stays populated (0 false 0.0% green), (b) E1 /dp/ click share (baseline 4/14=28.6%) & portable-ac-leaking-water/was-bedeutet-btu GA4 clicks (baseline 0), (c) E3 shopping-growth brand_series_counts non-zero reads on /brands/smiski & /series, (d) E4 / matrix_bridge_click/checkout_quote_click (baseline 0 on 7u/229.6s ChatGPT), (e) E5 /tools/consensus & /tools/google-flow tool_top clicks + badge_events (baseline 0/154 CTR).",
+   "threshold": ">= 1 of: E1 /dp/ click share >= 40% with >= 1 commercial click on leaking-water/btu guides, OR E4 >= 1 tracked human commercial/bridge click, OR E5 >= 1 verified badge/tool_top lift, OR E3 >= 1 US affiliate_click (and Cap 4 stays strictly honest).",
+   "win": "Honest Cap 4 guardrails plus GA4-v2 page-level leak fixes and DR96 DPP kit v1.3.0 sync turn existing high-dwell visits into measurable commercial actions.",
+   "lose": "If 0 clicks across E1/E3/E4/E5 high-dwell URLs after >= 15 combined real human exposures, pivot offer/above-fold CTA format again.",
+   "source": "tools/fleet/opc_cro_coo_scorecard.py; tools/cmo-monitor/run_cmo_loop.mjs; sites/getecoback/tools/apply_winter_cro_v3.py; sites/thedollscout/functions/api/shopping-growth.js; sites/buysomething/site/index.html; sites/baipiaoji/scripts/build.mjs",
+   "status": "open",
+   "expected_14d_human_exposures": 60,
+   "t0_2026-12-23": "Cap4 live: sitereadyGtm paused (1/147=0.68% complaint, 1/50=2.0% bounce), BPJ breaker tripped (30 sent/0 conv). E1 4/14=28.6% /dp/, E3 34 Google Org & 0 clicks, E4 7u/229.6s ChatGPT & 0 actions, E5 0/154 submit CTR & 0 badges."
   }
  ]
 }
