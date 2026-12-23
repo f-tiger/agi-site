@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine_version": "EVERGREEN_EVOLUTIONARY_FURNACE_V4_TRAFFIC_FAMINE",
-  "updated_at": "2026-12-23T06:25:25Z",
+  "updated_at": "2026-12-23T21:28:49Z",
   "phase_state": {
     "current_phase": "PHASE_A_COLD_START_FUNNEL_STATE_MACHINE",
     "phase_b_unlock_rule": "Unlock hierarchical exposure-clock Thompson Sampling per engine once 7d_denoised_human_visits >= 100 OR verified_paid_orders >= 3",
@@ -53,7 +53,7 @@
       "alpha": 4.9629,
       "beta": 11.6248,
       "posterior_win_prob": 0.2992,
-      "cumulative_human_exposures": 2276,
+      "cumulative_human_exposures": 2279,
       "last_clock_tick_exposures": 2260,
       "l2_conversions": 4,
       "l1_net_usd_equiv": 0.0,
@@ -257,17 +257,6 @@
     }
   ],
   "cycle_history": [
-    {
-      "date_utc": "2026-12-19",
-      "at": "2026-12-19T13:25:31Z",
-      "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
-      "top_1_next_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
-      "ratchet_passed": 24,
-      "genome_mutations": [],
-      "creem_net_usd": 0.0,
-      "eco_de_eur": 30.83,
-      "rollbacks": 0
-    },
     {
       "date_utc": "2026-12-19",
       "at": "2026-12-19T15:07:01Z",
@@ -605,10 +594,22 @@
       "creem_net_usd": 0.0,
       "eco_de_eur": 30.83,
       "rollbacks": 0
+    },
+    {
+      "date_utc": "2026-12-23",
+      "at": "2026-12-23T21:28:49Z",
+      "furnace_source": "embedded_v4_fallback",
+      "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
+      "top_1_next_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
+      "ratchet_passed": 63,
+      "genome_mutations": [],
+      "creem_net_usd": 0.0,
+      "eco_de_eur": 30.83,
+      "rollbacks": 0
     }
   ],
   "latest_summary": {
-    "evaluated_at": "2026-12-23T06:25:25Z",
+    "evaluated_at": "2026-12-23T21:28:49Z",
     "furnace_runtime_source": "embedded_v4_fallback (v0.3.0-embedded-v4)",
     "rsi_ratchet": "63/65 PASS",
     "ratchet_two_tier": "hard=42/soft=23/stale=0",
@@ -660,7 +661,7 @@
       "version": "0.3.0-embedded-v4",
       "commit_sha": null
     },
-    "evaluated_at": "2026-12-23T06:25:25Z",
+    "evaluated_at": "2026-12-23T21:28:49Z",
     "exposure_clock_hard_gate": {
       "b_min_14d": 15.0,
       "locked_distribution_only_engines": [
@@ -724,15 +725,15 @@
         },
         "E5_baipiaoji": {
           "engine_id": "E5_baipiaoji",
-          "b_eff_14d": 62.5,
+          "b_eff_14d": 59.0,
           "b_min_14d": 15.0,
-          "sample_sufficiency_ratio": 4.167,
-          "snr": 1.6654,
-          "normalized_descent_efficiency": 0.4452,
+          "sample_sufficiency_ratio": 3.933,
+          "snr": 1.5722,
+          "normalized_descent_efficiency": 0.4356,
           "pipe_broken": false,
           "allowed_mutation_mode": "FULL_POLICY_AND_CONVERSION_EVOLUTION",
           "forbid_micro_cro_tweaks": false,
-          "reason": "Exposure-Clock unlocked (B_eff=62.5 >= B_min=15.0, SNR=1.6654): authorized for conversion-closing and trust-region policy evolution."
+          "reason": "Exposure-Clock unlocked (B_eff=59.0 >= B_min=15.0, SNR=1.5722): authorized for conversion-closing and trust-region policy evolution."
         }
       },
       "multisensor_fusion_by_engine": {
@@ -783,11 +784,11 @@
         "E5_baipiaoji": {
           "entity_id": "E5_baipiaoji",
           "window_days": 14.0,
-          "ga4_external_engaged": 62.5,
+          "ga4_external_engaged": 59.0,
           "cookieless_verified_intent": 0.0,
           "edge_d1_human": 0.0,
-          "fused_b_eff": 62.5,
-          "daily_arrival_rate": 4.4643,
+          "fused_b_eff": 59.0,
+          "daily_arrival_rate": 4.2143,
           "dominant_sensor": "ga4_external_engaged",
           "cookieless_rescued": false
         }
@@ -869,7 +870,7 @@
         },
         "E5_baipiaoji": {
           "entity_id": "E5_baipiaoji",
-          "daily_arrival_rate": 4.4643,
+          "daily_arrival_rate": 4.2143,
           "target_daily_arrival_rate": 3.5,
           "min_viable_daily_rate": 1.0714,
           "famine_severity_index": 0.0,
@@ -879,7 +880,7 @@
           "mandatory_action_classes": [
             "joint_distribution_and_conversion_scale"
           ],
-          "reason": "Arrival rate 4.46/day >= target 3.50/day: healthy scale regime."
+          "reason": "Arrival rate 4.21/day >= target 3.50/day: healthy scale regime."
         }
       }
     },
@@ -940,8 +941,8 @@
           "stock_unit": "verified_reciprocal_svg_badges",
           "current_stock_k": 10.0,
           "new_stock_delta_28d": 10.0,
-          "exposures_28d": 125.0,
-          "b_c_per_100_humans": 8.0,
+          "exposures_28d": 118.0,
+          "b_c_per_100_humans": 8.475,
           "compounding_index": 7.0,
           "flywheel_regime": "SUPERCRITICAL_COMPOUNDING"
         }
@@ -1015,16 +1016,16 @@
       },
       "E5_baipiaoji": {
         "entity_id": "E5_baipiaoji",
-        "l3_exposures": 125.0,
+        "l3_exposures": 118.0,
         "l2_intents": 15.0,
         "l1_paid_orders": 0.0,
         "net_ticket_usd": 29.0,
         "monetization_rail_wired": true,
-        "p_l3_to_l2_mean": 0.1103,
+        "p_l3_to_l2_mean": 0.1159,
         "p_l2_to_l1_mean": 0.0229,
         "l2_surrogate_trust_weight": 0.5714,
-        "expected_usd_per_100_exposures": 7.314,
-        "expected_usd_per_day": 0.3265,
+        "expected_usd_per_100_exposures": 7.685,
+        "expected_usd_per_day": 0.3239,
         "primary_bottleneck": "L2_TO_L1_CHECKOUT_CLOSING_LEAK"
       }
     },
@@ -1156,11 +1157,11 @@
           "entity_id": "E5_baipiaoji",
           "elapsed_days": 14.0,
           "remaining_days": 0.0,
-          "observed_exposures": 63,
+          "observed_exposures": 59,
           "observed_successes": 8,
           "target_rate": 0.05,
-          "posterior_mean_rate": 0.1164,
-          "posterior_prob_above_target": 0.9838,
+          "posterior_mean_rate": 0.1232,
+          "posterior_prob_above_target": 0.9885,
           "predictive_prob_of_success_ppos": 1.0,
           "expected_remaining_exposures": 0,
           "decision": "EARLY_COMMIT_SUPERIORITY",
@@ -1204,13 +1205,13 @@
           "entity_id": "E5_baipiaoji",
           "elapsed_days": 9.0,
           "remaining_days": 5.0,
-          "observed_exposures": 40,
+          "observed_exposures": 38,
           "observed_successes": 5,
           "target_rate": 0.05,
-          "posterior_mean_rate": 0.11,
-          "posterior_prob_above_target": 0.9411,
+          "posterior_mean_rate": 0.1146,
+          "posterior_prob_above_target": 0.9498,
           "predictive_prob_of_success_ppos": 1.0,
-          "expected_remaining_exposures": 22,
+          "expected_remaining_exposures": 21,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
           "reason": "In-flight (PPoS=100.00%)."
@@ -1252,16 +1253,16 @@
           "entity_id": "E5_baipiaoji",
           "elapsed_days": 6.0,
           "remaining_days": 8.0,
-          "observed_exposures": 27,
+          "observed_exposures": 25,
           "observed_successes": 3,
           "target_rate": 0.05,
-          "posterior_mean_rate": 0.0946,
-          "posterior_prob_above_target": 0.8287,
-          "predictive_prob_of_success_ppos": 0.917,
-          "expected_remaining_exposures": 36,
+          "posterior_mean_rate": 0.1,
+          "posterior_prob_above_target": 0.8502,
+          "predictive_prob_of_success_ppos": 1.0,
+          "expected_remaining_exposures": 33,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (PPoS=91.70%)."
+          "reason": "In-flight (PPoS=100.00%)."
         },
         {
           "bet_id": "v27-tds-us-keepalive-1231",
@@ -1300,13 +1301,13 @@
           "entity_id": "E5_baipiaoji",
           "elapsed_days": 5.0,
           "remaining_days": 8.0,
-          "observed_exposures": 22,
+          "observed_exposures": 21,
           "observed_successes": 3,
           "target_rate": 0.05,
-          "posterior_mean_rate": 0.1094,
-          "posterior_prob_above_target": 0.8805,
+          "posterior_mean_rate": 0.1129,
+          "posterior_prob_above_target": 0.89,
           "predictive_prob_of_success_ppos": 1.0,
-          "expected_remaining_exposures": 35,
+          "expected_remaining_exposures": 34,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
           "reason": "In-flight (PPoS=100.00%)."
@@ -1380,16 +1381,16 @@
           "entity_id": "E5_baipiaoji",
           "elapsed_days": 5.0,
           "remaining_days": 9.0,
-          "observed_exposures": 22,
+          "observed_exposures": 21,
           "observed_successes": 3,
           "target_rate": 0.05,
-          "posterior_mean_rate": 0.1094,
-          "posterior_prob_above_target": 0.8805,
-          "predictive_prob_of_success_ppos": 0.9494,
-          "expected_remaining_exposures": 40,
+          "posterior_mean_rate": 0.1129,
+          "posterior_prob_above_target": 0.89,
+          "predictive_prob_of_success_ppos": 1.0,
+          "expected_remaining_exposures": 38,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (PPoS=94.94%)."
+          "reason": "In-flight (PPoS=100.00%)."
         },
         {
           "bet_id": "cro-tds-us-above-fold-dp-0101",
@@ -1460,16 +1461,16 @@
           "entity_id": "E5_baipiaoji",
           "elapsed_days": 4.0,
           "remaining_days": 10.0,
-          "observed_exposures": 18,
+          "observed_exposures": 17,
           "observed_successes": 2,
           "target_rate": 0.05,
-          "posterior_mean_rate": 0.0893,
-          "posterior_prob_above_target": 0.7474,
-          "predictive_prob_of_success_ppos": 0.7844,
-          "expected_remaining_exposures": 45,
+          "posterior_mean_rate": 0.0926,
+          "posterior_prob_above_target": 0.7631,
+          "predictive_prob_of_success_ppos": 0.9137,
+          "expected_remaining_exposures": 42,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (PPoS=78.44%)."
+          "reason": "In-flight (PPoS=91.37%)."
         },
         {
           "bet_id": "moss-2026-12-19-e4-hts-0hop-creem-0102",
@@ -1572,16 +1573,16 @@
           "entity_id": "E5_baipiaoji",
           "elapsed_days": 2.0,
           "remaining_days": 12.0,
-          "observed_exposures": 9,
+          "observed_exposures": 8,
           "observed_successes": 1,
           "target_rate": 0.05,
-          "posterior_mean_rate": 0.0789,
-          "posterior_prob_above_target": 0.6104,
-          "predictive_prob_of_success_ppos": 0.6009,
-          "expected_remaining_exposures": 54,
+          "posterior_mean_rate": 0.0833,
+          "posterior_prob_above_target": 0.6329,
+          "predictive_prob_of_success_ppos": 0.7193,
+          "expected_remaining_exposures": 48,
           "decision": "CONTINUE_OBSERVING",
           "days_saved_estimate": 0.0,
-          "reason": "In-flight (PPoS=60.09%)."
+          "reason": "In-flight (PPoS=71.93%)."
         },
         {
           "bet_id": "cro-2026-12-21-e1-btu-f0-bridges-0104",
@@ -1677,7 +1678,7 @@
       "E5_baipiaoji": {
         "alpha": 2.6125,
         "beta": 3.5334,
-        "expected_usd_per_day": 0.3265,
+        "expected_usd_per_day": 0.3239,
         "expected_stock_per_day": 0.3571
       }
     }

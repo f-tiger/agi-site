@@ -1,6 +1,6 @@
 # OPC 5-Engine Automated CRO Operations & Funnel Review
 
-- **Generated (UTC)**: `2026-12-23T20:01:36Z`
+- **Generated (UTC)**: `2026-12-23T21:28:46Z`
 - **Overall Status**: `ACTION_NEEDED` (P0=`0`, P1=`8`, P2=`2`, Optional Token Info=`0`)
 - **GitHub Actions Deep Probe**: `True`
 
@@ -29,7 +29,7 @@
 
 ## 5-Engine Funnel Snapshot
 
-- **E1 GetEcoBack (`STAGE_2_CONVERSION_LEAK`)**: latest Short=`wTujRV1e52A` -> `https://getecoback.com/guide/beheizter-waeschestaender.html`; `/go.html` missing=`[]`; `casefold_ok=True`; 28d `/dp/` clicks=`4/16` (`25.0%`); public Shorts=`13` live / `2276` views (top=`yGdM8JrY268` `628` views).
+- **E1 GetEcoBack (`STAGE_2_CONVERSION_LEAK`)**: latest Short=`wTujRV1e52A` -> `https://getecoback.com/guide/beheizter-waeschestaender.html`; `/go.html` missing=`[]`; `casefold_ok=True`; 28d `/dp/` clicks=`4/16` (`25.0%`); public Shorts=`13` live / `2279` views (top=`yGdM8JrY268` `628` views).
 - **E2 SiteReady B2B (`STAGE_1_TRAFFIC_STARVED`)**: 7d scans(fused)=`4` (D1=`0`, GA4 `569305475` audit_viewed_28d=`18`, engaged_28d=`5`, pricing_cta_28d=`1`, ext_users_7d=`21`), checkout_starts=`0`, errors=`0`, bounce=`0.0%`, paid=`0`.
 - **E4 BuySomething (`STAGE_1_TRAFFIC_STARVED`)**: `card_checkout_ok=True`, newest CSV=`sample-2026-W51.csv` (`0.0d`), paid=`0`.
 - **E5 BaiPiaoJi (`STAGE_2_CONVERSION_LEAK`)**: `rails_ok=True`, post-submit CTR=`0.0%` (`0/153`).

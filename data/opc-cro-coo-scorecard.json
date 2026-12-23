@@ -1,20 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T09:05:19Z",
+  "generated_at": "2026-12-23T21:28:46Z",
   "scanned_repos": [
-    "agi-site",
-    "agiscorecard-mcp",
-    "evolutionary-furnace",
-    "getecoback-mcp",
-    "shopify-woocommerce-eu-battery-dpp",
-    "siteready-ai",
-    "siteready-cloud-private",
-    "verified-ai-free-tiers"
+    "agi-site"
   ],
   "score_breakdown": {
     "revenue_pipeline": 11.06,
     "revenue_pipeline_max": 35.0,
-    "ext_traffic_citations_bc": 9.44,
+    "ext_traffic_citations_bc": 11.31,
     "ext_traffic_citations_bc_max": 30.0,
     "ten_engine_launch_ops": 20.0,
     "ten_engine_launch_ops_max": 20.0,
@@ -22,7 +15,7 @@
     "eng07_video_pts_max": 2.0,
     "reliability_compliance": 15.0,
     "reliability_compliance_max": 15.0,
-    "base_score": 55.5
+    "base_score": 57.4
   },
   "multipliers": {
     "m_diversity": 1.0,
@@ -30,13 +23,13 @@
     "m_experiment_closure": 1.0,
     "anti_goodhart_multiplier": 1.0
   },
-  "final_kpi_score": 55.5,
+  "final_kpi_score": 57.4,
   "raw_grade": "C-",
   "recommended_grade_ceiling": "A+",
   "final_grade": "C-",
   "mandatory_consequence_action": "OFFER_OR_CHANNEL_PIVOT_REQUIRED",
   "outbound_auto_paused": false,
-  "kpi_miss_streak_days": 2,
+  "kpi_miss_streak_days": 3,
   "hard_caps": {
     "zero_ops_output_24h": false,
     "zero_micro_ui_cap_violated_24h": false,
@@ -62,113 +55,98 @@
   "reputation_anti_slop_breaker_tripped": false,
   "weekly_ship_loudly_missed_7d": false,
   "activity_summary": {
-    "total_non_bot_commits_24h": 28,
-    "external_dist_or_revenue_commits_24h": 21,
+    "total_non_bot_commits_24h": 8,
+    "external_dist_or_revenue_commits_24h": 5,
     "video_only_commits_24h": 0,
-    "total_non_bot_commits_7d": 79,
-    "total_engine_actions_7d": 126,
+    "total_non_bot_commits_7d": 38,
+    "total_engine_actions_7d": 91,
     "active_engines_7d": 10,
-    "dominant_engine_7d": "ENG_02_PROTOCOL_AGENT_DIST",
-    "max_single_engine_share_7d_pct": 20.6,
+    "dominant_engine_7d": "ENG_01_SEARCH_GEO_DIET",
+    "max_single_engine_share_7d_pct": 18.7,
     "atomized_launches_7d": 1,
     "due_t7_experiments": 0,
     "graded_due_t7_experiments": 0,
     "experiment_closure_rate_pct": 100.0,
-    "fleet_wow_engaged_delta_pct": -29.1,
+    "fleet_wow_engaged_delta_pct": -17.4,
     "hard_bounce_pct": 0.0,
     "complaint_rate_pct": 0.0,
     "shorts_locked_1700_utc": true
   },
   "active_engines_7d": 10,
   "dormant_engines_7d": [],
-  "max_single_engine_share_7d_pct": 20.6,
+  "max_single_engine_share_7d_pct": 18.7,
   "engines_10": {
     "ENG_01_SEARCH_GEO_DIET": {
       "engine_id": "ENG_01_SEARCH_GEO_DIET",
       "label": "Search + AI-Search GEO/AEO + Crawl-Budget Diet",
-      "actions_24h": 8,
-      "actions_7d": 19,
-      "share_7d_pct": 15.1,
+      "actions_24h": 4,
+      "actions_7d": 17,
+      "share_7d_pct": 18.7,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site",
-        "siteready-ai",
-        "siteready-cloud-private"
+        "agi-site"
       ]
     },
     "ENG_02_PROTOCOL_AGENT_DIST": {
       "engine_id": "ENG_02_PROTOCOL_AGENT_DIST",
       "label": "Protocol & Agent-Led Distribution (MCP/A2A/SKILL/CLI/Action)",
-      "actions_24h": 14,
-      "actions_7d": 26,
-      "share_7d_pct": 20.6,
+      "actions_24h": 1,
+      "actions_7d": 7,
+      "share_7d_pct": 7.7,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site",
-        "agiscorecard-mcp",
-        "getecoback-mcp",
-        "siteready-ai",
-        "siteready-cloud-private",
-        "verified-ai-free-tiers"
+        "agi-site"
       ]
     },
     "ENG_03_WORKFLOW_TEMPLATES": {
       "engine_id": "ENG_03_WORKFLOW_TEMPLATES",
       "label": "Workflow & Template Marketplace (n8n / GH Actions / Kits)",
-      "actions_24h": 6,
-      "actions_7d": 10,
-      "share_7d_pct": 7.9,
+      "actions_24h": 0,
+      "actions_7d": 2,
+      "share_7d_pct": 2.2,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site",
-        "agiscorecard-mcp",
-        "getecoback-mcp",
-        "shopify-woocommerce-eu-battery-dpp",
-        "siteready-ai",
-        "verified-ai-free-tiers"
+        "agi-site"
       ]
     },
     "ENG_04_OSS_LEADERBOARDS": {
       "engine_id": "ENG_04_OSS_LEADERBOARDS",
       "label": "Open-Source Wedge & Public Live Leaderboards (DR96)",
-      "actions_24h": 10,
-      "actions_7d": 21,
-      "share_7d_pct": 16.7,
+      "actions_24h": 3,
+      "actions_7d": 14,
+      "share_7d_pct": 15.4,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site",
-        "siteready-cloud-private",
-        "verified-ai-free-tiers"
+        "agi-site"
       ]
     },
     "ENG_05_VIRAL_ARTIFACTS_BC": {
       "engine_id": "ENG_05_VIRAL_ARTIFACTS_BC",
       "label": "Artifact-as-Distribution & Viral Embed Flywheel (b_c > 0)",
-      "actions_24h": 7,
-      "actions_7d": 11,
-      "share_7d_pct": 8.7,
+      "actions_24h": 3,
+      "actions_7d": 12,
+      "share_7d_pct": 13.2,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site",
-        "siteready-cloud-private"
+        "agi-site"
       ]
     },
     "ENG_06_ATOMIZER_SHIP_LOUDLY": {
       "engine_id": "ENG_06_ATOMIZER_SHIP_LOUDLY",
       "label": "1-to-N Content Atomization & Ship-Loudly Social/RSS",
-      "actions_24h": 4,
-      "actions_7d": 6,
-      "share_7d_pct": 4.8,
+      "actions_24h": 2,
+      "actions_7d": 7,
+      "share_7d_pct": 7.7,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
@@ -179,9 +157,9 @@
     "ENG_07_AI_VIDEO_SPOKE": {
       "engine_id": "ENG_07_AI_VIDEO_SPOKE",
       "label": "AI Video Spoke (Shorts/TikTok 17:00 UTC — Capped <= 2/20)",
-      "actions_24h": 3,
-      "actions_7d": 4,
-      "share_7d_pct": 3.2,
+      "actions_24h": 2,
+      "actions_7d": 6,
+      "share_7d_pct": 6.6,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
@@ -192,43 +170,40 @@
     "ENG_08_COMPETITOR_VACUUM": {
       "engine_id": "ENG_08_COMPETITOR_VACUUM",
       "label": "Competitor-Vacuum & High-Intent Comparison Warfare",
-      "actions_24h": 2,
-      "actions_7d": 5,
-      "share_7d_pct": 4.0,
+      "actions_24h": 1,
+      "actions_7d": 8,
+      "share_7d_pct": 8.8,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site",
-        "siteready-cloud-private"
+        "agi-site"
       ]
     },
     "ENG_09_MONETIZATION_LIFECYCLE": {
       "engine_id": "ENG_09_MONETIZATION_LIFECYCLE",
       "label": "Full-Funnel Monetization, Price Ladder & Lifecycle Ops",
-      "actions_24h": 5,
-      "actions_7d": 14,
-      "share_7d_pct": 11.1,
+      "actions_24h": 1,
+      "actions_7d": 10,
+      "share_7d_pct": 11.0,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site",
-        "siteready-cloud-private"
+        "agi-site"
       ]
     },
     "ENG_10_EXPERIMENTS_GOVERNANCE": {
       "engine_id": "ENG_10_EXPERIMENTS_GOVERNANCE",
       "label": "Closed-Loop Experiment Ledger & Anti-Goodhart Governance",
-      "actions_24h": 4,
-      "actions_7d": 10,
-      "share_7d_pct": 7.9,
+      "actions_24h": 1,
+      "actions_7d": 8,
+      "share_7d_pct": 8.8,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site",
-        "evolutionary-furnace"
+        "agi-site"
       ]
     }
   }
