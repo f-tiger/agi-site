@@ -1,15 +1,15 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-23T22:34:56Z",
+  "generated_at": "2026-12-23T23:36:17Z",
   "severity": "YELLOW",
   "moss_wakeup_recommended": true,
   "emergency_takeover_authorized": false,
   "summary_reasons": [
-    "CRO_KPI_MISS_STREAK:streak=3,ceiling=A+",
+    "CRO_KPI_MISS_STREAK:streak=3,ceiling=C",
     "STAGNATION_14D_AUTO_PIVOT:['E3_thedollscout_us', 'E4_buysomething_sourceradar']"
   ],
   "wakeup_reasons": [
-    "CRO_KPI_MISS_STREAK:streak=3,ceiling=A+",
+    "CRO_KPI_MISS_STREAK:streak=3,ceiling=C",
     "STAGNATION_14D_AUTO_PIVOT:['E3_thedollscout_us', 'E4_buysomething_sourceradar']"
   ],
   "constitution_check": {
@@ -26,18 +26,18 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-23T22:34:51Z",
-        "age_hours": 0.0,
+        "last_seen_utc": "2026-12-23T23:18:04Z",
+        "age_hours": 0.3,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-23T09:05:56Z",
-        "age_hours": 13.48,
+        "age_hours": 14.51,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
-        "last_seen_utc": "2026-12-22T23:25:44Z",
-        "age_hours": 23.15,
+        "last_seen_utc": "2026-12-23T23:21:26Z",
+        "age_hours": 0.25,
         "status": "HEALTHY"
       }
     },
@@ -67,7 +67,7 @@
       "g2_tds_clicks_28d": 0,
       "g3_de_net_eur": 30.83,
       "g3_de_direct_orders": 0,
-      "g3_eco_clicks_28d": 16,
+      "g3_eco_clicks_28d": 14,
       "g3_eco_dp_clicks_28d": 4
     },
     "engines_summary": {
@@ -75,7 +75,7 @@
         "weight_pct": 25,
         "de_net_eur_cumulative": 30.83,
         "de_direct_orders": 0,
-        "clicks_28d": 16,
+        "clicks_28d": 14,
         "dp_clicks_28d": 4
       },
       "E2_siteready_b2b": {
@@ -101,7 +101,7 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 11.59,
+    "combat_desk_age_hours": 12.61,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
     "charter_regression_detail": "insufficient_elapsed_days"
@@ -118,12 +118,33 @@
     "d1_telemetry_malformed": false,
     "d1_hard_quota_p0": false,
     "workflows": {
-      "checked": false,
+      "checked": true,
+      "agi_site": {
+        "checked": true,
+        "workflows_checked": 8,
+        "failed_workflows": []
+      },
+      "siteready_ai": {
+        "checked": true,
+        "workflows_checked": 2,
+        "cloud_private": {
+          "checked": false,
+          "workflows_checked": 0,
+          "failed_workflows": [],
+          "reason": "private_repo_token_missing_or_unauthorized"
+        },
+        "oss": {
+          "checked": true,
+          "workflows_checked": 2,
+          "failed_workflows": []
+        },
+        "failed_workflows": []
+      },
       "failed_workflows": []
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-23T22:34:50Z",
+    "generated_at": "2026-12-23T23:36:14Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
     "p1_high": 8,
@@ -131,13 +152,13 @@
   },
   "cro_coo_scorecard": {
     "checked": true,
-    "generated_at": "2026-12-23T22:34:44Z",
-    "final_kpi_score": 57.4,
-    "final_grade": "C-",
-    "recommended_grade_ceiling": "A+",
+    "generated_at": "2026-12-23T23:36:13Z",
+    "final_kpi_score": 25.8,
+    "final_grade": "F",
+    "recommended_grade_ceiling": "C",
     "kpi_miss_streak_days": 3,
     "active_engines_7d": 10,
-    "mandatory_consequence_action": "OFFER_OR_CHANNEL_PIVOT_REQUIRED",
+    "mandatory_consequence_action": "PAUSE_OUTBOUND_AND_REPAIR_REPUTATION",
     "hard_caps": {
       "zero_ops_output_24h": false,
       "zero_micro_ui_cap_violated_24h": false,
@@ -145,7 +166,7 @@
       "video_tunnel_vision_violated_24h": false,
       "stagnation_auto_pivot_triggered": true,
       "stagnation_repeating_without_pivot": false,
-      "reputation_anti_slop_breaker_tripped": false,
+      "reputation_anti_slop_breaker_tripped": true,
       "redline_breach": false,
       "weekly_ship_loudly_missed_7d": false
     },
@@ -153,7 +174,7 @@
   },
   "experiment_ledger": {
     "checked": true,
-    "total_campaigns": 15,
+    "total_campaigns": 20,
     "due_t7_count": 0,
     "graded_due_t7_count": 0,
     "closure_rate_pct": 100.0,
@@ -165,16 +186,16 @@
     "ratchet_failures": [],
     "furnace_runtime": {
       "framework_repo": "f-tiger/evolutionary-furnace",
-      "source_mode": "live_sibling_git:b3a009c96317",
-      "version": "0.3.0",
-      "commit_sha": "b3a009c96317ed07aa808e9353bceb0aa0e850f3"
+      "source_mode": "embedded_v4_fallback",
+      "version": "0.3.0-embedded-v4",
+      "commit_sha": null
     },
     "early_stop_futility_bets": [
       "agi-brier-n20-1231"
     ],
     "early_abort_zero_arrival_bets": [],
     "top_1_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
-    "resolved_in_code_count": 8,
-    "deferred_cooldown_count": 1
+    "resolved_in_code_count": 7,
+    "deferred_cooldown_count": 2
   }
 }

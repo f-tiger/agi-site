@@ -1,12 +1,12 @@
 # OPC 5-Engine Automated CRO Operations & Funnel Review
 
-- **Generated (UTC)**: `2026-12-23T23:17:57Z`
-- **Overall Status**: `CRITICAL_LEAK` (P0=`1`, P1=`8`, P2=`2`, Optional Token Info=`0`)
+- **Generated (UTC)**: `2026-12-23T23:36:14Z`
+- **Overall Status**: `ACTION_NEEDED` (P0=`0`, P1=`8`, P2=`2`, Optional Token Info=`2`)
 - **GitHub Actions Deep Probe**: `True`
 
 ## V34 Three-Stage Funnel Router (`FUNNEL_STAGE_GATE_V34`)
 
-- **`E1_getecoback_de_au`**: `STAGE_0_PIPE_BROKEN`
+- **`E1_getecoback_de_au`**: `STAGE_2_CONVERSION_LEAK`
 - **`E2_siteready_b2b`**: `STAGE_1_TRAFFIC_STARVED`
 - **`E4_buysomething_sourceradar`**: `STAGE_1_TRAFFIC_STARVED`
 - **`E5_baipiaoji`**: `STAGE_2_CONVERSION_LEAK`
@@ -16,7 +16,6 @@
 
 | Sev | Engine | Owner | Leak ID | Evidence & Auto-Fix |
 | :-: | :--- | :--- | :--- | :--- |
-| `P0` | `E1_getecoback_de_au` | `morning_cro_0700` | `CRO_ECO_POST_SHORT_DEPLOY_FAILED` | Latest deploy-getecoback.yml run 51454940501 (push) concluded failure after Short run 51446747542 **Fix:** Diagnose failing deploy-getecoback.yml gate immediately and push green fix so /go.html reflects the live Short during peak surge. |
 | `P1` | `E1_getecoback_de_au` | `morning_cro_0700` | `CRO_ECO_LOW_DP_CLICK_SHARE` | getecoback 28d direct /dp/ click share is 28.6% (4/14 clicks < 50% target). **Fix:** Audit top-clicked German pages in fleet-money.json and replace remaining /s?k= links with 5-gate verified /dp/ ASINs. |
 | `P1` | `E1_getecoback_de_au` | `morning_cro_0700` | `CRO_GA4_E1_HIGH_DWELL_ZERO_CLICK_URLS` | Live GA4 v2 caught high-dwell German/EN guides with 0 commercial clicks: /guide/was-bedeutet-btu.html (6u, 354.0s), /en/guide/portable-ac-leaking-water.html (4u, 49.0s), /guide/heizung-20-qm.html (2u, 93.0s). **Fix:** Surface intent-matched verified /dp/ quick-pick cards and mobile-visible above-fold calculator CTA on these exact trafficked guides. |
 | `P1` | `E2_siteready_b2b` | `morning_cro_0700` | `CRO_GA4_F0_DEEP_ARTICLES_ZERO_BRIDGE_CLICKS` | Live GA4 v2 shows Bing/ChatGPT readers dwelling on agiscorecard deep articles with 0 BOFU bridge clicks: /aschenbrenner-q3-2026-letter (7u, 78.9s), /situational-awareness-predictions (5u, 50.6s), /dario-amodei-agi-prediction (3u, 75.0s). **Fix:** Inject contextual SiteReady AI-Readiness / SourceRadar BOFU bridge card onto top trafficked agiscorecard deep articles. |
@@ -27,10 +26,12 @@
 | `P1` | `FLEET_10_ENGINE_OPS` | `morning_cro_0700` | `CRO_OPS_STAGNATION_PIVOT_REQUIRED` | Engines stuck >=14d in SEVERE_TRAFFIC_FAMINE with flat/negative GA4: ['E3_thedollscout_us', 'E4_buysomething_sourceradar']. **Fix:** Register and ship an explicit offer/channel pivot experiment (is_pivot_experiment=true) via opc_experiment_ledger.py. |
 | `P2` | `E1_getecoback_de_au` | `morning_cro_0700` | `CRO_GA4_MOBILE_ENGAGEMENT_DROP_E1` | GA4 v2 device split shows mobile carries 31.1% of external users on E1_getecoback_de_au but <45% of desktop average dwell. **Fix:** Audit top mobile landing URLs at 375px/360px so primary calculator/action card appears above the first mobile fold. |
 | `P2` | `E5_baipiaoji` | `morning_cro_0700` | `CRO_GA4_MOBILE_ENGAGEMENT_DROP_E5` | GA4 v2 device split shows mobile carries 41.1% of external users on E5_baipiaoji but <45% of desktop average dwell. **Fix:** Audit top mobile landing URLs at 375px/360px so primary calculator/action card appears above the first mobile fold. |
+| `INFO` | `E1_getecoback_de_au` | `optional_human_token` | `TOKEN_OPT_TIKTOK_REFRESH` | Latest daily_ecoback_short.yml log reported TikTok refresh token invalid_grant. **Fix:** Optional non-blocking: refresh TIKTOK_REFRESH_TOKEN secret when convenient (MOSS/CRO do not wait). |
+| `INFO` | `E1_getecoback_de_au` | `optional_human_token` | `TOKEN_OPT_YOUTUBE_FORCE_SSL` | Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS). **Fix:** Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait). |
 
 ## 5-Engine Funnel Snapshot
 
-- **E1 GetEcoBack (`STAGE_0_PIPE_BROKEN`)**: latest Short=`414gp2ReSyY` -> `https://getecoback.com/guide/heizkosten-senken-als-mieter.html`; `/go.html` missing=`[]`; `casefold_ok=True`; 28d `/dp/` clicks=`4/14` (`28.6%`); public Shorts=`13` live / `2279` views (top=`yGdM8JrY268` `628` views).
+- **E1 GetEcoBack (`STAGE_2_CONVERSION_LEAK`)**: latest Short=`414gp2ReSyY` -> `https://getecoback.com/guide/heizkosten-senken-als-mieter.html`; `/go.html` missing=`[]`; `casefold_ok=True`; 28d `/dp/` clicks=`4/14` (`28.6%`); public Shorts=`14` live / `2279` views (top=`yGdM8JrY268` `628` views).
 - **E2 SiteReady B2B (`STAGE_1_TRAFFIC_STARVED`)**: 7d scans(fused)=`4` (D1=`0`, GA4 `569305475` audit_viewed_28d=`18`, engaged_28d=`5`, pricing_cta_28d=`1`, ext_users_7d=`21`), checkout_starts=`0`, errors=`0`, bounce=`0.0%`, paid=`0`.
 - **E4 BuySomething (`STAGE_1_TRAFFIC_STARVED`)**: `card_checkout_ok=True`, newest CSV=`sample-2026-W51.csv` (`0.0d`), paid=`0`.
 - **E5 BaiPiaoJi (`STAGE_2_CONVERSION_LEAK`)**: `rails_ok=True`, post-submit CTR=`0.0%` (`0/154`).

@@ -1,6 +1,6 @@
 # OPC Multi-Viewport Customer UX & Config-Drift Audit
 
-- **Generated (UTC)**: `2026-12-23T21:27:45.036Z`
+- **Generated (UTC)**: `2026-12-23T23:35:10.361Z`
 - **Mode**: `live` | **Browser Probe**: `ok`
 - **Viewports**: desktop_web (1440x900), mobile_web (375x812), app_webview_360 (360x740)
 - **Summary**: `P0=0`, `P1=0`, `P2=0` across `27` rendered viewport checks
@@ -29,7 +29,7 @@
 | `baipiaoji.com` | `quota_board` | `desktop_web` | 0px | 69px | 0 | 0 | 0 | 0/3 | PASS |
 | `baipiaoji.com` | `quota_board` | `mobile_web` | 0px | 65px | 0 | 0 | 0 | 0/3 | PASS |
 | `baipiaoji.com` | `quota_board` | `app_webview_360` | 0px | 63px | 0 | 0 | 0 | 0/3 | PASS |
-| `baipiaoji.com` | `submit_zh` | `desktop_web` | 0px | 69px | 0 | 0 | 0 | 2/5 | PASS |
+| `baipiaoji.com` | `submit_zh` | `desktop_web` | 0px | 69px | 1 | 0 | 0 | 2/5 | PASS |
 | `baipiaoji.com` | `submit_zh` | `mobile_web` | 0px | 65px | 0 | 0 | 0 | 2/4 | PASS |
 | `baipiaoji.com` | `submit_zh` | `app_webview_360` | 0px | 63px | 0 | 0 | 0 | 2/4 | PASS |
 | `agiscorecard.com` | `home_en` | `desktop_web` | 0px | 73px | 0 | 0 | 0 | 3/5 | PASS |
