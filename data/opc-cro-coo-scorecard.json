@@ -1,8 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T06:25:22Z",
+  "generated_at": "2026-12-23T09:05:19Z",
   "scanned_repos": [
-    "agi-site"
+    "agi-site",
+    "agiscorecard-mcp",
+    "evolutionary-furnace",
+    "getecoback-mcp",
+    "shopify-woocommerce-eu-battery-dpp",
+    "siteready-ai",
+    "siteready-cloud-private",
+    "verified-ai-free-tiers"
   ],
   "score_breakdown": {
     "revenue_pipeline": 11.06,
@@ -55,14 +62,14 @@
   "reputation_anti_slop_breaker_tripped": false,
   "weekly_ship_loudly_missed_7d": false,
   "activity_summary": {
-    "total_non_bot_commits_24h": 11,
-    "external_dist_or_revenue_commits_24h": 8,
+    "total_non_bot_commits_24h": 28,
+    "external_dist_or_revenue_commits_24h": 21,
     "video_only_commits_24h": 0,
-    "total_non_bot_commits_7d": 43,
-    "total_engine_actions_7d": 98,
+    "total_non_bot_commits_7d": 79,
+    "total_engine_actions_7d": 126,
     "active_engines_7d": 10,
-    "dominant_engine_7d": "ENG_01_SEARCH_GEO_DIET",
-    "max_single_engine_share_7d_pct": 19.4,
+    "dominant_engine_7d": "ENG_02_PROTOCOL_AGENT_DIST",
+    "max_single_engine_share_7d_pct": 20.6,
     "atomized_launches_7d": 1,
     "due_t7_experiments": 0,
     "graded_due_t7_experiments": 0,
@@ -74,71 +81,86 @@
   },
   "active_engines_7d": 10,
   "dormant_engines_7d": [],
-  "max_single_engine_share_7d_pct": 19.4,
+  "max_single_engine_share_7d_pct": 20.6,
   "engines_10": {
     "ENG_01_SEARCH_GEO_DIET": {
       "engine_id": "ENG_01_SEARCH_GEO_DIET",
       "label": "Search + AI-Search GEO/AEO + Crawl-Budget Diet",
-      "actions_24h": 6,
+      "actions_24h": 8,
       "actions_7d": 19,
-      "share_7d_pct": 19.4,
+      "share_7d_pct": 15.1,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site"
+        "agi-site",
+        "siteready-ai",
+        "siteready-cloud-private"
       ]
     },
     "ENG_02_PROTOCOL_AGENT_DIST": {
       "engine_id": "ENG_02_PROTOCOL_AGENT_DIST",
       "label": "Protocol & Agent-Led Distribution (MCP/A2A/SKILL/CLI/Action)",
-      "actions_24h": 5,
-      "actions_7d": 7,
-      "share_7d_pct": 7.1,
+      "actions_24h": 14,
+      "actions_7d": 26,
+      "share_7d_pct": 20.6,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site"
+        "agi-site",
+        "agiscorecard-mcp",
+        "getecoback-mcp",
+        "siteready-ai",
+        "siteready-cloud-private",
+        "verified-ai-free-tiers"
       ]
     },
     "ENG_03_WORKFLOW_TEMPLATES": {
       "engine_id": "ENG_03_WORKFLOW_TEMPLATES",
       "label": "Workflow & Template Marketplace (n8n / GH Actions / Kits)",
-      "actions_24h": 2,
-      "actions_7d": 2,
-      "share_7d_pct": 2.0,
+      "actions_24h": 6,
+      "actions_7d": 10,
+      "share_7d_pct": 7.9,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site"
+        "agi-site",
+        "agiscorecard-mcp",
+        "getecoback-mcp",
+        "shopify-woocommerce-eu-battery-dpp",
+        "siteready-ai",
+        "verified-ai-free-tiers"
       ]
     },
     "ENG_04_OSS_LEADERBOARDS": {
       "engine_id": "ENG_04_OSS_LEADERBOARDS",
       "label": "Open-Source Wedge & Public Live Leaderboards (DR96)",
-      "actions_24h": 6,
-      "actions_7d": 15,
-      "share_7d_pct": 15.3,
+      "actions_24h": 10,
+      "actions_7d": 21,
+      "share_7d_pct": 16.7,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site"
+        "agi-site",
+        "siteready-cloud-private",
+        "verified-ai-free-tiers"
       ]
     },
     "ENG_05_VIRAL_ARTIFACTS_BC": {
       "engine_id": "ENG_05_VIRAL_ARTIFACTS_BC",
       "label": "Artifact-as-Distribution & Viral Embed Flywheel (b_c > 0)",
-      "actions_24h": 4,
-      "actions_7d": 12,
-      "share_7d_pct": 12.2,
+      "actions_24h": 7,
+      "actions_7d": 11,
+      "share_7d_pct": 8.7,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site"
+        "agi-site",
+        "siteready-cloud-private"
       ]
     },
     "ENG_06_ATOMIZER_SHIP_LOUDLY": {
@@ -146,7 +168,7 @@
       "label": "1-to-N Content Atomization & Ship-Loudly Social/RSS",
       "actions_24h": 4,
       "actions_7d": 6,
-      "share_7d_pct": 6.1,
+      "share_7d_pct": 4.8,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
@@ -158,8 +180,8 @@
       "engine_id": "ENG_07_AI_VIDEO_SPOKE",
       "label": "AI Video Spoke (Shorts/TikTok 17:00 UTC — Capped <= 2/20)",
       "actions_24h": 3,
-      "actions_7d": 6,
-      "share_7d_pct": 6.1,
+      "actions_7d": 4,
+      "share_7d_pct": 3.2,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
@@ -170,40 +192,43 @@
     "ENG_08_COMPETITOR_VACUUM": {
       "engine_id": "ENG_08_COMPETITOR_VACUUM",
       "label": "Competitor-Vacuum & High-Intent Comparison Warfare",
-      "actions_24h": 1,
-      "actions_7d": 9,
-      "share_7d_pct": 9.2,
+      "actions_24h": 2,
+      "actions_7d": 5,
+      "share_7d_pct": 4.0,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site"
+        "agi-site",
+        "siteready-cloud-private"
       ]
     },
     "ENG_09_MONETIZATION_LIFECYCLE": {
       "engine_id": "ENG_09_MONETIZATION_LIFECYCLE",
       "label": "Full-Funnel Monetization, Price Ladder & Lifecycle Ops",
-      "actions_24h": 3,
-      "actions_7d": 11,
-      "share_7d_pct": 11.2,
+      "actions_24h": 5,
+      "actions_7d": 14,
+      "share_7d_pct": 11.1,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site"
+        "agi-site",
+        "siteready-cloud-private"
       ]
     },
     "ENG_10_EXPERIMENTS_GOVERNANCE": {
       "engine_id": "ENG_10_EXPERIMENTS_GOVERNANCE",
       "label": "Closed-Loop Experiment Ledger & Anti-Goodhart Governance",
-      "actions_24h": 3,
-      "actions_7d": 11,
-      "share_7d_pct": 11.2,
+      "actions_24h": 4,
+      "actions_7d": 10,
+      "share_7d_pct": 7.9,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
       "repos_touched": [
-        "agi-site"
+        "agi-site",
+        "evolutionary-furnace"
       ]
     }
   }

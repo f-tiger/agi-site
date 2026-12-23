@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-22T23:24:10Z",
+ "last_reconciled_at": "2026-12-23T09:05:12Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -142,8 +142,8 @@
      "bpjWeb3OrdersIntent": 0,
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
-     "actualAuditToolCalls7d": 54,
-     "handshakeAndListCalls7d": 1878
+     "actualAuditToolCalls7d": 53,
+     "handshakeAndListCalls7d": 1763
     },
     "status": "pre_revenue"
    }
@@ -213,7 +213,7 @@
      "affiliate_click_28d": 16,
      "product_dp_clicks_28d": 4,
      "search_fallback_clicks_28d": 11,
-     "core_dp_coverage_pct": 85.2,
+     "core_dp_coverage_pct": 85.3,
      "core_dp_coverage_ge_68pct": true,
      "enwg_20a_module_live": true,
      "tariff_partner_url_configured": false
@@ -547,15 +547,36 @@
    "g4_d1_yesterday_pct": 47.5,
    "g4_d1_today_pace_pct": 26.6,
    "g4_gates_ok": true
+  },
+  {
+   "date": "2026-12-23",
+   "at": "2026-12-23T09:05:12Z",
+   "ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
+   "g1_net_usd": 0.0,
+   "g1_buysomething_usd": 0.0,
+   "g1_checkout_starts_7d": 0,
+   "g1_badge_verified_7d": 0,
+   "g2_us_orders": 0,
+   "g2_tds_clicks_28d": 0,
+   "g2_us_dp_pct": 84.4,
+   "g3_de_net_eur": 30.83,
+   "g3_de_direct_orders": 0,
+   "g3_eco_clicks_28d": 16,
+   "g3_de_dp_pct": 85.3,
+   "g4_verify_pass": 77,
+   "g4_verify_fail": 0,
+   "g4_d1_yesterday_pct": 47.5,
+   "g4_d1_today_pace_pct": 26.6,
+   "g4_gates_ok": true
   }
  ],
  "active_ic_directive": {
-  "directive_id": "ic-2026-12-21-v33-2-famine-ratchet-regression-guard",
-  "issued_at": "2026-12-21T14:13:00Z",
-  "cro_last_commit_grade": "C+",
+  "directive_id": "ic-2026-12-23-v33-2-anti-goodhart-wow-cap4-audit",
+  "issued_at": "2026-12-23T09:05:00Z",
+  "cro_last_commit_grade": "C",
   "directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "revert_commits": [],
-  "mandatory_next_focus": "ENFORCE V33.2/V34 + v0.3.0 TRAFFIC-FAMINE REVENUE_FIRST_CONVERSION_UNLOCK (ZERO global freeze; fix build_structure.py generator regression BEFORE next deploy-getecoback.yml inside <=20% gate, then ship >=80% PAIN-FAMINE-* external acquisition assets; 0h on 25 frozen subsites; ZERO micro-UI tweaks on SEVERE_TRAFFIC_FAMINE engines E2/E3/E4; DO NOT re-assign 8 resolved_in_code items or cooldown bet v33-rsi-e1-priority-dp-and-hub-bridge-0102): (1) [<=20% Generator Ratchet Restoration, Failed Workflow Recovery & D1 Freshness — DO NOT substitute for External Acquisition Ship] (a) PRE-DEPLOY BLOCKER — Patch sites/getecoback/tools/build_structure.py (lines ~2189-2211, 3055-3101, 3673-3674, 4387-4460, 4921-4980; NEVER blindly revert 5eae7d7 and lose valid ASIN syncs, fix the generator source!) so regeneration preserves: (i) zero EB_TOPPICK on en/guide/12l-vs-20l-dehumidifier-uk.html (RATCHET-002), (ii) zero EB_TRACK on go.html + _ex() CI/DNT/GPC/opt-out guard intact across ALL 15 regenerated HTML files (RATCHET-043 HARD), and (iii) zero amazon.de / EB_PROFILE / EB_STICKY on fenster-beschlagen-aussen.html (RATCHET-044 HARD editorial integrity), then regenerate and assert opc_rsi_evolution.py --selftest passes 48/48 BEFORE triggering deploy-getecoback.yml; (b) Diagnose & repair failed Deploy buysomething (run 50789858886, 2026-12-21T11:23:50Z) so E4 W51/W52 updates deploy live, plus agiscorecard prediction-market odds (run 50785573483, 10:59:07Z) and unhealed fleet-heartbeat.yml (run 50634261232, 2026-12-20T13:57:41Z) to obtain a fresh post-7c44625 D1 steady percentage (<=50% target; keep 30k-row/run TTL prune cap); (c) Execute PPoS futility review on tds-aggregate-cache-d1-1223 (due 2026-12-23; dollscout-events improved to 111,940 <= 220k — settle honestly once fresh fleet-heartbeat D1 snapshot lands) and trigger fresh GA4 snapshot via opc-moss-watchdog.yml (16:30 UTC; cached 2026-12-20 snapshot is 32.2h old). (2) [>=80% Traffic-Famine 4-Pillar External Acquisition Ship — PAIN-FAMINE-* priority, expected_14d_human_exposures >= 15, ZERO micro-UI on E2/E3/E4] (a) E2 SiteReady B2B (30% | TOP-1 PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001, CashEV=83.48, $29.22/mo, SEVERE_TRAFFIC_FAMINE B_eff=8.0/15.0): ship DR96 GitHub OSS validator/Action/benchmark distribution assets pointing to /check/*, /benchmarks (live 273-site Dataset), and /woocommerce-ai-shopping-rescue to break Google GSC 1/44 wall; preserve <2% bounce, 1-Touch non-DE outbound, 0 DE_EU cold mail, and 0 Negative ICP 22 giants (do NOT tweak buttons/UI or rebuild resolved BOFU/STATIC_ROUTE_LASTMOD/$9.90 Tripwire); (b) E1 GetEcoBack DE/AU (25% | PAIN-FAMINE-E1-BING-QUERY-CLONE-AND-GOOGLE-DIET-001, CashEV=84.73, 30.7% 30d prob, -20.9% MoM, MODERATE_TRAFFIC_DEFICIT B_eff=30.5/15.0): RESPECT v33-rsi-e1-priority-dp-and-hub-bridge-0102 cooldown; clone proven Bing/DDG DE calculator queries with IndexNow push, apply noindex,follow crawl-budget diet to 0-impression filler (keep Google.de moving 2->15+/mo), preserve fenster-beschlagen-aussen 0 Amazon & storage_veto.txt clean, and verify 17:00 UTC daily_ecoback_short.yml stays green post-50676307201 (NEVER trigger off-peak); (c) E3 TheDollScout US (20% | PAIN-FAMINE-E3-GOOGLE-ORGANIC-SERIES-EXPANSION-001, CashEV=80.4, #1 Google Org 33u +144.4% MoM, SEVERE_TRAFFIC_FAMINE B_eff=11.5/15.0): expand high-info-gain US collector rarity/series data tables for Google US organic acquisition (NO micro-UI tweaks) and track whether deployed .us-quick-shop /dp/ links lift clicks off 0/28d toward >=3 qualifying orders/180d floor; (d) E4 BuySomething/SourceRadar (15% | PAIN-FAMINE-E4-DR96-TARIFF-DATASET-AND-INDEXNOW-001, CashEV=83.98, $4.29/mo, 235.4s ChatGPT dwell, SEVERE_TRAFFIC_FAMINE B_eff=4.0/15.0): FIRST restore Deploy buysomething green, then push DR96 public GitHub US-China HTS/Section-301 CSV dataset + Bing/ChatGPT IndexNow (keep sample-2026-W51/W52.csv <7d fresh) linking directly to /hts/* & /packs inline Creem $29/$39 checkout; (e) E5 BaiPiaoJi (10% | PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001, CashEV=83.26, 226 ext users -8.9% MoM, FULL_POLICY B_eff=66.0/15.0): convert 164/wk real /submit SaaS founders from badgeVerifiedCount=0 to >=3 verified external SVG domain backlinks (b_c > 0 flywheel; 1-click badge copy + /api/verify-badge fast-track, ZERO cold emails to /submit rows), sync DR96 verified-ai-free-tiers, and wire Top-20 AI SaaS affiliates to close the 0/700 monetization gap (verify search_empty <25%). (3) [Zero-Reg Read-Only Distribution & UX Hygiene] Keep community_combat_desk.py (6 cards, read_only_human_review) & 6h Telegram radar strictly read-only (zero auto-posting, zero fake accounts); consume opc-moss-watchdog.yml live 27-viewport audit via --mode ci-read in restricted VMs; require 48/48 ratchet PASS before every ship.",
+  "mandatory_next_focus": "ENFORCE V33.2/V34 + 2026-12-22 10-ENGINE ANTI-GOODHART REVENUE_FIRST_CONVERSION_UNLOCK (ZERO global freeze; 0h on 25 frozen subsites; respect 7 resolved_in_code items & 2 cooldown bets; ZERO micro-UI tweaks on SEVERE_TRAFFIC_FAMINE engines E2/E3/E4; keep DB_EU & BPJ outreach auto-paused until rolling 14d clears; DO NOT dispatch daily_ecoback_short.yml off-peak 17:00 UTC): (1) [<=20% P0 Telemetry/CI/Cap-4 Blind-Spot Repair — MUST NOT replace external acquisition ship] (a) Wire live DB_EU.gtm_autonomy_state (system_paused, 14d complaint %, rolling-50 bounce %) and cmo-monitor outreach.circuitBreakerTripped into tools/fleet/opc_cro_coo_scorecard.py & opc_ic_audit_pack.py so Cap 4 stops showing false 0.0% complaint/bounce green while outbound is auto-paused; (b) Diagnose & repair fleet-heartbeat.yml step 27 (2nd consecutive fail: 51095778306, 2026-12-22T15:27:24Z; fleet-d1-budget.json now 17.6h old) and verify daily_ecoback_short.yml turns green at scheduled 17:00 UTC cron post-0b18575; (c) Honestly settle 2026-12-23 due bets once fresh heartbeat lands: tds-aggregate-cache-d1-1223 (103,104 <= 220k = WON, do NOT futility-stop), agi-owner-alerts-d1-cache-1223 (379,241 vs 625,483 = -39.4%), bpj-sr-creem-tax-inclusive-recovery-1223 ($0 paid = NO win yet); (d) Monitor baipiaoji-hits (980,966 = 41.3% of 2.38M D1) and keep steady D1 <=50%. (2) [>=80% P0 WoW Contraction Breakout & High-Dwell GA4-v2 URL Leak Closing across >=3 AI-Native Engines] (a) E2 SiteReady B2B (30% | TOP-1 PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001, $31.91/mo, SEVERE_TRAFFIC_FAMINE B_eff=9.0/15.0, DB_EU paused 0.68% complaint): keep DB_EU paused strictly per Cap 4 (do NOT blast cold mail), drive external DR96 GitHub OSS / Action / n8n / /vs/profound rescue / 273-site Dataset citations to break GSC 1/44 & convert sr_audit_viewed=18 -> first Creem $9.90/$29/$79/$499 order; also wire F0 agiscorecard BOFU bridges on high-dwell zero-click articles (/aschenbrenner-q3-2026-letter 7u/78.9s, /situational-awareness-predictions 5u/50.6s, /how-fast-is-ai-improving 4u/59.2s, /dario-amodei-agi-prediction 3u/75.0s, /cn 3u/36.3s) to stem F0 -64.3% WoW drop; (b) E1 GetEcoBack DE/AU (25% | B_eff=27.0/15.0, STAGE_2, -31.5% MoM, 4/16=25.0% /dp/ share): surface intent-matched 5-gate /dp/ quick-pick & mobile-fold calculator CTA on EXACT GA4-v2 high-dwell 0-click URLs (/guide/was-bedeutet-btu.html 6u/354.0s, /en/guide/portable-ac-leaking-water.html 4u/49.0s, /guide/heizung-20-qm.html 2u/93.0s, /guide/heizluefter-stromverbrauch.html 2u/71.5s) to fix mobile WARN_DROP (31.1%) & push /dp/ share 25%->50%+ while strictly preserving fenster-beschlagen-aussen 0-Amazon & storage_veto.txt; (c) E3 TheDollScout US (20% | SEVERE_TRAFFIC_FAMINE B_eff=11.5/15.0, #1 Google Org 34u +150% MoM, 0 clicks / 0/3 orders): fix shopping-growth.js blind spot (missing SHOPPING_BRAND_PATHS & /series/*) + add series-matrix to llms.txt, keep above-fold US /dp/ active on sprouting /brands/smiski (5u/14.1s Google) & /series (2u/11.0s Google) with zero micro-UI churn, and register/execute pivot-safe collector distribution toward >=3 orders/180d floor; (d) E4 BuySomething/SourceRadar (15% | SEVERE_TRAFFIC_FAMINE B_eff=4.0/15.0, 235.4s ChatGPT dwell, / 7u/229.6s 0 actions): verify f-tiger/us-china-hts-section-301-dataset push (e02ca07, CC-BY-4.0 public rows only — zero paid JSON) once repo token attached, push Bing/ChatGPT IndexNow on fresh weekly CSV & /tariff-shock-index.html, and eliminate 0-action leakage on / for ChatGPT importers toward Creem $29/$39 card checkout; (e) E5 BaiPiaoJi (10% | B_eff=62.5/15.0, -37.5% WoW engaged, 0/152 submit CTR, 0/700 affiliate wired): close /tools/consensus (4u/49.2s cn.bing) & /tools/google-flow (2u/8.0s sprouting) conversion & mobile-fold gaps (43.7% WARN_DROP), convert 152/wk real /submit founders into verified external SVG badges (b_c > 0; zero cold emails to /submit rows!), keep pilot_990_v2_fasttrack circuit breaker halted pending offer/subject overhaul, and verify live deploy-baipiaoji badge telemetry. (3) [Dual-Cadence & Read-Only Safety] Keep >=3 distinct AI-native engines active, maintain >=1 weekly 8-output Ship-Loudly atomized pack (strictly read-only Community Combat Desk, zero auto-post), ensure opc-moss-watchdog refreshes GA4 v2 & live 27-viewport Chromium audits, and pass 65/65 RSI ratchets before every ship.",
   "cro_obedience_rule": "V29 (superseding V26 TRUTH-FIRST CASH-LINE EXPANSION) 5-ENGINE & ZERO-REGISTRATION ACTIVE DISTRIBUTION (SRE <=20% CAP): Enforce Anti-Bot Constitution (strip fake viewports incl. 1600x1600, DC cities incl. Quincy, BPJ /submit bots & non-IDE MCP crawlers)! Cap CI/WAF/cron hygiene at <=20% effort and ship >=1 mandatory Revenue-Bearing Action across the 5 Active Engines (0h on 25 frozen subsites): (1) GetEcoBack DE/AU (/dp/ protection, winning [Model] Test / Alternativen / [X] qm clusters, Google.de GSC 2/10->10/10, EnWG § 20a CPA, AU cooling), (2) SiteReady B2B (DB_EU <3% bounce hygiene, pre-checkout proof & $79/$499 rescue, GSC 1/44->44/44, 6h Telegram radar), (3) TheDollScout US (bounded ecoback0d-20 3-order keepalive), (4) BuySomething/SourceRadar ($29/$39 Creem card_checkout + weekly sample CSV Dataset GEO), or (5) BaiPiaoJi (OAuth nofollow + $29/$79 Creem paywall, bilingual search <25% empty, /en/video-quota-planner affiliate; ZERO cold emails to /submit rows)."
  },
  "active_rainmaker_playbook": {
