@@ -133,6 +133,18 @@
     "alreadySentTotal": 105,
     "remainingSTier": 15
   },
+  "sitereadyGtm": {
+    "configured": true,
+    "systemPaused": true,
+    "pauseReason": "Circuit breaker auto-paused: 14d rolling spam complaint rate 0.68% (complaints_14d=1/147) >= 0.10% threshold.",
+    "warmupStartedAt": "2026-12-10T17:09:42.089Z",
+    "sentRolling50": 50,
+    "bouncedRolling50": 1,
+    "hardBounceRatePct": 2.0,
+    "complaintsTotal": 1,
+    "complaintRate14dPct": 0.68,
+    "updatedAt": "2026-12-23T20:00:58.941Z"
+  },
   "actionsExecuted": [],
   "cmoDiagnosis": "OUTREACH CIRCUIT BREAKER TRIPPED (pilot_990_v2_fasttrack reached 30 sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming."
 }

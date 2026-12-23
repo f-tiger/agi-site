@@ -1215,17 +1215,22 @@ function toolPage(tool) {
         if (kling) {
           pills.push(`<a class="tool-action-pill is-cn-alt" href="${esc(outLink(kling))}" target="_blank" rel="${toolRel(kling)}" data-tool="${esc(kling.slug)}" data-target-domain="${esc(outDomain(kling))}" data-cat="${esc(kling.category)}" data-aff="${kling.affiliate ? 1 : 0}" data-slot="quota_board" data-place="tool_top">国内直连替代：${esc(kling.name)} ↗</a>`);
         }
+      } else if (tool.slug === 'google-flow' && !zh) {
+        const kling = bySlug.get('kling');
+        if (kling) {
+          pills.push(`<a class="tool-action-pill is-cn-alt" href="${esc(outLink(kling))}" target="_blank" rel="${toolRel(kling)}" data-tool="${esc(kling.slug)}" data-target-domain="${esc(outDomain(kling))}" data-cat="${esc(kling.category)}" data-aff="${kling.affiliate ? 1 : 0}" data-slot="quota_board" data-place="tool_top">Free video peer: ${esc(kling.name)} ↗</a>`);
+        }
       }
       if (board) {
-        pills.push(`<a class="tool-action-pill is-primary" href="${BASE}${board[0]}">${esc(zh ? board[1] : board[2])} →</a>`);
+        pills.push(`<a class="tool-action-pill is-primary" href="${BASE}${board[0]}" data-place="tool_top">${esc(zh ? board[1] : board[2])} →</a>`);
       }
       if (hasAltPage) {
-        pills.push(`<a class="tool-action-pill" href="${BASE}/alternatives/${esc(tool.slug)}.html">${zh ? '已核实免费替代' : 'Verified free alternatives'} →</a>`);
+        pills.push(`<a class="tool-action-pill" href="${BASE}/alternatives/${esc(tool.slug)}.html" data-place="tool_top">${zh ? '已核实免费替代' : 'Verified free alternatives'} →</a>`);
       }
-      pills.push(`<a class="tool-action-pill" href="${BASE}/watch.html?pick=${esc(tool.slug)}" onclick="try{if(window.bpjEv)bpjEv('calc','/calc/watch-hook/${esc(tool.slug)}')}catch(e){}">${zh ? '额度变更提醒（免费）' : 'Quota-change alert (free)'}</a>`);
-      pills.push(`<a class="tool-action-pill is-subtle" href="${BASE}/submit.html#statusCheck" rel="nofollow">${zh ? '厂商核验徽章提速 →' : 'Maker? Verify badge →'}</a>`);
+      pills.push(`<a class="tool-action-pill" href="${BASE}/watch.html?pick=${esc(tool.slug)}" data-place="tool_top" onclick="try{if(window.bpjEv)bpjEv('calc','/calc/watch-hook/${esc(tool.slug)}')}catch(e){}">${zh ? '额度变更提醒（免费）' : 'Quota-change alert (free)'}</a>`);
+      pills.push(`<a class="tool-action-pill is-subtle" href="${BASE}/submit.html#statusCheck" rel="nofollow" data-place="tool_top">${zh ? '厂商核验徽章提速 →' : 'Maker? Verify badge →'}</a>`);
       return `<nav class="tool-next-actions" aria-label="${zh ? '下一步对比与提醒' : 'Next comparisons and alerts'}" data-tool-next-actions="1">${pills.join('')}</nav>
-    <style>.detail-stage .go-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 10px}.detail-stage .go-top>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:10px;border:0;background:#059669;color:#fff!important;font-size:14.5px;font-weight:750;text-decoration:none!important;box-sizing:border-box;max-width:100%}.detail-stage .go-top>a:hover{background:#047857;color:#fff!important}@media(max-width:520px){.detail-stage .go-top>a{width:100%}}.tool-next-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}.tool-action-pill{display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)!important;font-size:13px;font-weight:650;line-height:1.2;text-decoration:none!important;box-sizing:border-box}.tool-action-pill:hover{border-color:var(--plan);color:var(--plan)!important}.tool-action-pill.is-primary{border-color:#2453d4;background:#2453d4;color:#fff!important}.tool-action-pill.is-primary:hover{opacity:.92;color:#fff!important}.tool-action-pill.is-cn-alt{border-color:#059669;background:rgba(16,185,129,.1);color:#047857!important}.tool-action-pill.is-subtle{border-style:dashed;color:var(--ink-2)!important}</style>`;
+    <style>.detail-stage .go-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 10px}.detail-stage .go-top>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:10px;border:0;background:#059669;color:#fff!important;font-size:14.5px;font-weight:750;text-decoration:none!important;box-sizing:border-box;max-width:100%}.detail-stage .go-top>a:hover{background:#047857;color:#fff!important}@media(max-width:520px){.detail-stage .go-top>a{width:100%}.tool-next-actions{gap:6px;margin:8px 0 10px}.tool-action-pill{padding:6px 11px;font-size:12.5px}}.tool-next-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}.tool-action-pill{display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)!important;font-size:13px;font-weight:650;line-height:1.2;text-decoration:none!important;box-sizing:border-box}.tool-action-pill:hover{border-color:var(--plan);color:var(--plan)!important}.tool-action-pill.is-primary{border-color:#2453d4;background:#2453d4;color:#fff!important}.tool-action-pill.is-primary:hover{opacity:.92;color:#fff!important}.tool-action-pill.is-cn-alt{border-color:#059669;background:rgba(16,185,129,.1);color:#047857!important}.tool-action-pill.is-subtle{border-style:dashed;color:var(--ink-2)!important}</style>`;
     })() : ''}
     ${taskLink}
     ${LOCALE.code==='zh'&&tool.slug==='kimi'?kimiTaskPanel():''}
