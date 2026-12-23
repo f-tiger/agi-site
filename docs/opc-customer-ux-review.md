@@ -1,6 +1,6 @@
 # OPC Multi-Viewport Customer UX & Config-Drift Audit
 
-- **Generated (UTC)**: `2026-12-22T22:41:21.636Z`
+- **Generated (UTC)**: `2026-12-23T06:24:06.384Z`
 - **Mode**: `live` | **Browser Probe**: `ok`
 - **Viewports**: desktop_web (1440x900), mobile_web (375x812), app_webview_360 (360x740)
 - **Summary**: `P0=0`, `P1=0`, `P2=0` across `27` rendered viewport checks

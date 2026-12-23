@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T22:42:20Z",
+  "generated_at": "2026-12-23T06:25:09Z",
   "collection_mode": "zero_token_public_rss_and_watch",
   "channel_id": "UC70t_u8LLm_hFxkrjSaS4QQ",
   "channel_handle": "@ecobackde",
@@ -8,12 +8,12 @@
     "tracked_history_count": 20,
     "live_video_count": 13,
     "unavailable_video_count": 7,
-    "total_views_tracked": 2272,
-    "median_views": 122.0,
+    "total_views_tracked": 2276,
+    "median_views": 124.0,
     "top_winner_video_id": "yGdM8JrY268",
     "top_winner_views": 628,
     "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html",
-    "rss_entries_fetched": 15
+    "rss_entries_fetched": 0
   },
   "top_winners": [
     {
@@ -26,7 +26,7 @@
       "topic_domain": "radiator_thermostat",
       "views": 628,
       "likes": 0,
-      "views_per_day": 124.0,
+      "views_per_day": 116.6,
       "published_at": "2026-12-17T21:09:45.633952+00:00"
     },
     {
@@ -39,7 +39,7 @@
       "topic_domain": "radiator_thermostat",
       "views": 385,
       "likes": 1,
-      "views_per_day": 31.3,
+      "views_per_day": 30.5,
       "published_at": "2026-12-10T15:06:22.291405+00:00"
     },
     {
@@ -52,7 +52,7 @@
       "topic_domain": "ventilation_mold",
       "views": 230,
       "likes": 0,
-      "views_per_day": 56.6,
+      "views_per_day": 52.4,
       "published_at": "2026-12-18T21:07:43.355532+00:00"
     },
     {
@@ -65,7 +65,7 @@
       "topic_domain": "ventilation_mold",
       "views": 162,
       "likes": 0,
-      "views_per_day": 19.5,
+      "views_per_day": 18.8,
       "published_at": "2026-12-14T15:19:21.468610+00:00"
     },
     {
@@ -78,7 +78,7 @@
       "topic_domain": "radiator_thermostat",
       "views": 142,
       "likes": 0,
-      "views_per_day": 9.9,
+      "views_per_day": 9.7,
       "published_at": "2026-12-08T14:40:37.426359+00:00"
     }
   ],
@@ -87,35 +87,35 @@
       "live_count": 2,
       "avg_views": 102.5,
       "max_views": 136,
-      "ratio_vs_median": 0.84,
+      "ratio_vs_median": 0.83,
       "score_delta": 0
     },
     "laundry_dehumidifier": {
       "live_count": 4,
-      "avg_views": 94.5,
+      "avg_views": 94.8,
       "max_views": 111,
-      "ratio_vs_median": 0.77,
+      "ratio_vs_median": 0.76,
       "score_delta": 0
     },
     "power_tariff_water": {
       "live_count": 1,
-      "avg_views": 20.0,
-      "max_views": 20,
-      "ratio_vs_median": 0.16,
+      "avg_views": 21.0,
+      "max_views": 21,
+      "ratio_vs_median": 0.17,
       "score_delta": -2
     },
     "radiator_thermostat": {
       "live_count": 4,
-      "avg_views": 319.2,
+      "avg_views": 319.8,
       "max_views": 628,
-      "ratio_vs_median": 2.62,
+      "ratio_vs_median": 2.58,
       "score_delta": 3
     },
     "ventilation_mold": {
       "live_count": 2,
       "avg_views": 196.0,
       "max_views": 230,
-      "ratio_vs_median": 1.61,
+      "ratio_vs_median": 1.58,
       "score_delta": 2
     }
   },
@@ -143,7 +143,7 @@
     },
     "/guide/beheizter-waeschestaender.html": {
       "video_id": "wTujRV1e52A",
-      "views": 102,
+      "views": 103,
       "likes": 0,
       "status": "live",
       "published_at": "2026-12-21T23:36:49.073940+00:00"
@@ -199,7 +199,7 @@
     },
     "/guide/heizung-30-qm.html": {
       "video_id": "HSUZAluYFpQ",
-      "views": 122,
+      "views": 124,
       "likes": 0,
       "status": "live",
       "published_at": "2026-12-12T12:19:42.206339+00:00"
@@ -213,7 +213,7 @@
     },
     "/guide/lichterkette-stromkosten.html": {
       "video_id": "PDLs54JuyJ8",
-      "views": 20,
+      "views": 21,
       "likes": 0,
       "status": "live",
       "published_at": "2026-12-15T13:21:54.692823+00:00"
@@ -268,8 +268,8 @@
       "status": "live",
       "views": 99,
       "likes": 0,
-      "views_per_day": 6.1,
-      "source": "youtube_atom_rss"
+      "views_per_day": 6.0,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "il-mUgw08t4",
@@ -364,8 +364,8 @@
       "status": "live",
       "views": 142,
       "likes": 0,
-      "views_per_day": 9.9,
-      "source": "youtube_atom_rss"
+      "views_per_day": 9.7,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "iiXUGO0j-TY",
@@ -380,8 +380,8 @@
       "status": "live",
       "views": 66,
       "likes": 0,
-      "views_per_day": 4.8,
-      "source": "youtube_atom_rss"
+      "views_per_day": 4.7,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "xfaR0_DMJxk",
@@ -412,8 +412,8 @@
       "status": "live",
       "views": 385,
       "likes": 1,
-      "views_per_day": 31.3,
-      "source": "youtube_atom_rss"
+      "views_per_day": 30.5,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "pG0QBdIPV5w",
@@ -442,10 +442,10 @@
       "format_name": "Euro-Kostencheck & Stromrechnung",
       "published_at": "2026-12-12T12:19:42.206339+00:00",
       "status": "live",
-      "views": 122,
+      "views": 124,
       "likes": 0,
-      "views_per_day": 11.7,
-      "source": "youtube_atom_rss"
+      "views_per_day": 11.5,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "y2Wb0_rJUf0",
@@ -460,8 +460,8 @@
       "status": "live",
       "views": 162,
       "likes": 0,
-      "views_per_day": 19.5,
-      "source": "youtube_atom_rss"
+      "views_per_day": 18.8,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "PDLs54JuyJ8",
@@ -474,10 +474,10 @@
       "format_name": "Mythos vs. Bauphysik (Typischer Mieter-Fehler)",
       "published_at": "2026-12-15T13:21:54.692823+00:00",
       "status": "live",
-      "views": 20,
+      "views": 21,
       "likes": 0,
       "views_per_day": 2.7,
-      "source": "youtube_atom_rss"
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "1_4xDzHVSXc",
@@ -492,8 +492,8 @@
       "status": "live",
       "views": 69,
       "likes": 0,
-      "views_per_day": 10.4,
-      "source": "youtube_atom_rss"
+      "views_per_day": 10.0,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "U6owkfVr_WY",
@@ -508,8 +508,8 @@
       "status": "live",
       "views": 111,
       "likes": 0,
-      "views_per_day": 18.6,
-      "source": "youtube_atom_rss"
+      "views_per_day": 17.6,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "yGdM8JrY268",
@@ -524,8 +524,8 @@
       "status": "live",
       "views": 628,
       "likes": 0,
-      "views_per_day": 124.0,
-      "source": "youtube_atom_rss"
+      "views_per_day": 116.6,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "kxvGnYZtDyE",
@@ -540,8 +540,8 @@
       "status": "live",
       "views": 230,
       "likes": 0,
-      "views_per_day": 56.6,
-      "source": "youtube_atom_rss"
+      "views_per_day": 52.4,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "j0B88yeQnBg",
@@ -556,8 +556,8 @@
       "status": "live",
       "views": 136,
       "likes": 0,
-      "views_per_day": 65.2,
-      "source": "youtube_atom_rss"
+      "views_per_day": 56.5,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "wTujRV1e52A",
@@ -570,32 +570,11 @@
       "format_name": "Euro-Kostencheck & Stromrechnung",
       "published_at": "2026-12-21T23:36:49.073940+00:00",
       "status": "live",
-      "views": 102,
+      "views": 103,
       "likes": 0,
-      "views_per_day": 106.0,
-      "source": "youtube_atom_rss"
+      "views_per_day": 80.2,
+      "source": "youtube_watch_html"
     }
   ],
-  "untracked_rss_videos": [
-    {
-      "video_id": "yA4oryEimPM",
-      "youtube_url": "https://www.youtube.com/shorts/yA4oryEimPM",
-      "title": "Wie viel kostet ein Heizlüfter im Monat wirklich? #Shorts",
-      "published_at": "2026-12-19T20:16:02+00:00",
-      "views": 186,
-      "likes": 0,
-      "status": "live",
-      "source": "youtube_atom_rss_untracked"
-    },
-    {
-      "video_id": "bWx0SP50u4Y",
-      "youtube_url": "https://www.youtube.com/shorts/bWx0SP50u4Y",
-      "title": "Thermovorhang vor der Heizung? ❌ Teurer Denkfehler!",
-      "published_at": "2026-11-29T08:02:53+00:00",
-      "views": 287,
-      "likes": 1,
-      "status": "live",
-      "source": "youtube_atom_rss_untracked"
-    }
-  ]
+  "untracked_rss_videos": []
 }

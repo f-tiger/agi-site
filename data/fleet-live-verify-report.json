@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T22:40:56.553071+00:00",
+  "generatedAt": "2026-12-23T06:23:44.420788+00:00",
   "selectedModules": [
     "funnel",
     "siteready",
@@ -177,14 +177,14 @@
         "FAIL": 0
       },
       "metrics": {
-        "dp_links": 109,
+        "dp_links": 110,
         "search_links": 19,
-        "total_amazon_links": 128,
-        "dp_coverage_pct": 85.16,
+        "total_amazon_links": 129,
+        "dp_coverage_pct": 85.27,
         "unique_asins": 59,
         "per_page": {
           "/": {
-            "dp": 12,
+            "dp": 13,
             "sk": 0
           },
           "/produkte.html": {
@@ -266,7 +266,7 @@
         {
           "status": "PASS",
           "name": "eco_dp_coverage_ge_60pct",
-          "detail": "dp=109, search=19, dp_ratio=85.2% (min 60.0%), unique_asins=59"
+          "detail": "dp=110, search=19, dp_ratio=85.3% (min 60.0%), unique_asins=59"
         },
         {
           "status": "PASS",

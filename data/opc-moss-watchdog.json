@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-22T22:42:27Z",
+  "generated_at": "2026-12-23T06:25:26Z",
   "severity": "YELLOW",
   "moss_wakeup_recommended": true,
   "emergency_takeover_authorized": false,
@@ -32,18 +32,18 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-22T22:28:47Z",
-        "age_hours": 0.23,
+        "last_seen_utc": "2026-12-22T23:24:10Z",
+        "age_hours": 7.02,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-21T14:14:54Z",
-        "age_hours": 32.46,
+        "age_hours": 40.18,
         "status": "STALE_28H"
       },
       "morning_cro_0700": {
-        "last_seen_utc": "2026-12-21T23:35:34Z",
-        "age_hours": 23.11,
+        "last_seen_utc": "2026-12-22T23:25:44Z",
+        "age_hours": 7.0,
         "status": "HEALTHY"
       }
     },
@@ -66,7 +66,7 @@
     "engines_due_for_pivot_review": []
   },
   "portfolio_and_regression": {
-    "sprint_day": 14,
+    "sprint_day": 15,
     "sprint_window_days": 30,
     "current_metrics": {
       "g1_b2b_net_usd": 0.0,
@@ -109,7 +109,7 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 11.91,
+    "combat_desk_age_hours": 19.62,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
     "charter_regression_detail": "insufficient_elapsed_days"
@@ -178,7 +178,7 @@
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-22T22:42:23Z",
+    "generated_at": "2026-12-23T06:25:22Z",
     "overall_status": "CRITICAL_LEAK",
     "p0_critical": 1,
     "p1_high": 9,
@@ -186,8 +186,8 @@
   },
   "cro_coo_scorecard": {
     "checked": true,
-    "generated_at": "2026-12-22T22:42:22Z",
-    "final_kpi_score": 55.3,
+    "generated_at": "2026-12-23T06:25:22Z",
+    "final_kpi_score": 55.5,
     "final_grade": "C-",
     "recommended_grade_ceiling": "A+",
     "kpi_miss_streak_days": 2,
@@ -208,7 +208,7 @@
   },
   "experiment_ledger": {
     "checked": true,
-    "total_campaigns": 7,
+    "total_campaigns": 11,
     "due_t7_count": 0,
     "graded_due_t7_count": 0,
     "closure_rate_pct": 100.0,
@@ -225,6 +225,7 @@
       "commit_sha": null
     },
     "early_stop_futility_bets": [
+      "agi-brier-n20-1231",
       "tds-aggregate-cache-d1-1223"
     ],
     "early_abort_zero_arrival_bets": [],

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T22:42:27Z",
+  "generated_at": "2026-12-23T06:25:26Z",
   "max_active_subagents_per_cycle": 3,
   "hibernated_stale_specialists": [],
   "cro_p0_open": 1,
@@ -41,7 +41,7 @@
       "cash_ev_score": 83.48,
       "engine_id": "E2_siteready_b2b",
       "assigned_subagent": "surgeon-siteready-plg-gsc",
-      "title": "Break SiteReady Google Sandbox (GSC 1/44, 17 Audit Views/28d) via DR96 GitHub OSS Action/Validator & 1-Touch Prefilled Reports",
+      "title": "Break SiteReady Google Sandbox (GSC 1/44, 18 Audit Views/28d) via DR96 GitHub OSS Action/Validator & 1-Touch Prefilled Reports",
       "attached_trafficked_hub": "https://github.com/f-tiger/siteready-ai & https://siteready.agiscorecard.com/eu-battery",
       "expected_14d_human_exposures": 55,
       "solution_summary": "Ship DR96 GitHub OSS EU-Battery DPP / WCAG 2.2 CLI & GitHub Action README/Releases linking directly to pre-rendered siteready.agiscorecard.com/check/<domain> reports, submit IndexNow, and run compliant non-DE 1-Touch diagnostic outreach (<2% bounce).",
@@ -59,8 +59,8 @@
         "Workspace": "inherit"
       },
       "falsifiable_14d_bet_template": {
-        "id": "v33-rsi-famine-e2-dr96-github-oss-and-gsc-unblock-001-0105",
-        "due": "2027-01-05",
+        "id": "v33-rsi-famine-e2-dr96-github-oss-and-gsc-unblock-001-0106",
+        "due": "2027-01-06",
         "expected_14d_exposures": 55,
         "win": "Solidify commercial gene into default playbook and compound parent hub traffic",
         "lose": "Auto-rollback or hibernate failing pattern in data/rsi-company/rsi-memory.json"
@@ -71,9 +71,9 @@
       "cash_ev_score": 82.5,
       "engine_id": "E5_baipiaoji",
       "assigned_subagent": "surgeon-bpj-tds-monetizer",
-      "title": "Unlock Sleeping 159/wk Real SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
+      "title": "Unlock Sleeping 152/wk Real SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
       "attached_trafficked_hub": "https://baipiaoji.com/submit & https://github.com/f-tiger/verified-ai-free-tiers",
-      "expected_14d_human_exposures": 159,
+      "expected_14d_human_exposures": 152,
       "solution_summary": "Streamline post-submit 1-click pre-selected HTML/Markdown SVG badge copy + instant verify-badge queue jump preview, and sync verified-ai-free-tiers DR96 GitHub README quota tables & deep links with IndexNow ping.",
       "target_files": [
         "sites/baipiaoji/scripts/build.mjs",
@@ -90,9 +90,9 @@
         "Workspace": "inherit"
       },
       "falsifiable_14d_bet_template": {
-        "id": "v33-rsi-famine-e5-bc-reciprocal-flywheel-001-0105",
-        "due": "2027-01-05",
-        "expected_14d_exposures": 159,
+        "id": "v33-rsi-famine-e5-bc-reciprocal-flywheel-001-0106",
+        "due": "2027-01-06",
+        "expected_14d_exposures": 152,
         "win": "Solidify commercial gene into default playbook and compound parent hub traffic",
         "lose": "Auto-rollback or hibernate failing pattern in data/rsi-company/rsi-memory.json"
       }
