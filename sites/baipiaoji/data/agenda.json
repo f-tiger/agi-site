@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "note": "由 scripts/trend-radar.mjs 每日聚合五路站内信号生成。只排队不写事实；核实动作按硬规则执行。分数是领先指标的相对排序，不是预测。",
   "counts": {
-    "candidate": 17,
+    "candidate": 15,
     "category_hot": 0,
     "stale": 5,
     "demand": 0
@@ -28,12 +28,24 @@
     {
       "id": "drift:deepl",
       "type": "source_drift",
-      "title": "来源页变动：DeepL（2026-12-22 确认）",
-      "why": "官方来源页的数字令牌变了——新增 86b；消失 2m。本站条目仍是 2026-09-21 的版本",
+      "title": "来源页变动：DeepL（2026-12-23 确认）",
+      "why": "官方来源页的数字令牌变了——新增 1k / 1mb / 3gb；消失 0k / 211m / 80m / 86b。本站条目仍是 2026-09-21 的版本",
       "action": "打开 https://www.deepl.com/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
         "deepl",
         "https://www.deepl.com/pricing"
+      ],
+      "score": 75
+    },
+    {
+      "id": "drift:ollama",
+      "type": "source_drift",
+      "title": "来源页变动：Ollama（2026-12-23 确认）",
+      "why": "官方来源页的数字令牌变了——新增 19.8k / 191.1k；消失 19.7k / 190.8k。本站条目仍是 2026-08-04 的版本",
+      "action": "打开 https://github.com/ollama/ollama 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "ollama",
+        "https://github.com/ollama/ollama"
       ],
       "score": 75
     },
@@ -52,22 +64,22 @@
       "score": 70
     },
     {
-      "id": "drift:exa",
+      "id": "drift:framer",
       "type": "source_drift",
-      "title": "来源页变动：Exa（2026-12-22 确认）",
-      "why": "官方来源页的数字令牌变了——新增 无；消失 $500。本站条目仍是 2026-08-13 的版本",
-      "action": "打开 https://exa.ai/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "title": "来源页变动：Framer（2026-12-23 确认）",
+      "why": "官方来源页的数字令牌变了——新增 $20 / 22m / €0 / €10；消失 10,000credits / 100,000credits / 15,000credits / 20,000credits。本站条目仍是 2026-08-06 的版本",
+      "action": "打开 https://framer.com/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
-        "exa",
-        "https://exa.ai/pricing"
+        "framer",
+        "https://framer.com/pricing"
       ],
       "score": 65
     },
     {
       "id": "drift:n8n",
       "type": "source_drift",
-      "title": "来源页变动：n8n（2026-12-22 确认）",
-      "why": "官方来源页的数字令牌变了——新增 6days；消失 3days。本站条目仍是 2026-08-04 的版本",
+      "title": "来源页变动：n8n（2026-12-23 确认）",
+      "why": "官方来源页的数字令牌变了——新增 7days；消失 6days。本站条目仍是 2026-08-04 的版本",
       "action": "打开 https://docs.n8n.io 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
         "n8n",
@@ -76,38 +88,26 @@
       "score": 65
     },
     {
-      "id": "drift:replit",
+      "id": "drift:lovable",
       "type": "source_drift",
-      "title": "来源页变动：Replit（2026-12-22 确认）",
-      "why": "官方来源页的数字令牌变了——新增 无；消失 5m。本站条目仍是 2026-08-03 的版本",
-      "action": "打开 https://docs.replit.com 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "title": "来源页变动：Lovable（2026-12-23 确认）",
+      "why": "官方来源页的数字令牌变了——新增 110% / 120% / 1b / 35%；消失 无。本站条目仍是 2026-08-03 的版本",
+      "action": "打开 https://docs.lovable.dev 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
-        "replit",
-        "https://docs.replit.com"
+        "lovable",
+        "https://docs.lovable.dev"
       ],
       "score": 65
     },
     {
-      "id": "drift:continue",
+      "id": "drift:aippt",
       "type": "source_drift",
-      "title": "来源页变动：Continue（2026-12-22 确认）",
-      "why": "官方来源页的数字令牌变了——新增 5.7k；消失 5.6k。本站条目仍是 2026-08-04 的版本",
-      "action": "打开 https://github.com/continuedev/continue 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "title": "来源页变动：AiPPT（2026-12-23 确认）",
+      "why": "官方来源页的数字令牌变了——新增 无；消失 0元 / 1000次 / 100mb / 100次。本站条目仍是 2026-08-04 的版本",
+      "action": "打开 https://aippt.cn 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
       "refs": [
-        "continue",
-        "https://github.com/continuedev/continue"
-      ],
-      "score": 65
-    },
-    {
-      "id": "drift:zhipu-glm",
-      "type": "source_drift",
-      "title": "来源页变动：智谱开放平台（2026-12-22 确认）",
-      "why": "官方来源页的数字令牌变了——新增 无；消失 5m。本站条目仍是 2026-08-01 的版本",
-      "action": "打开 https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "zhipu-glm",
-        "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash"
+        "aippt",
+        "https://aippt.cn"
       ],
       "score": 65
     },
@@ -150,7 +150,7 @@
     {
       "id": "stale:zhipu-glm",
       "type": "refresh",
-      "title": "复核过期：智谱开放平台（143 天未核实）",
+      "title": "复核过期：智谱开放平台（144 天未核实）",
       "why": "核实日期是判定的保质期，本站卖的就是新鲜度",
       "action": "复核官方页面，走 limits-edit.mjs 两步写入；数字未变也要刷新 checked",
       "refs": [
@@ -161,7 +161,7 @@
     {
       "id": "stale:nvidia-nim",
       "type": "refresh",
-      "title": "复核过期：NVIDIA NIM（143 天未核实）",
+      "title": "复核过期：NVIDIA NIM（144 天未核实）",
       "why": "核实日期是判定的保质期，本站卖的就是新鲜度",
       "action": "复核官方页面，走 limits-edit.mjs 两步写入；数字未变也要刷新 checked",
       "refs": [
