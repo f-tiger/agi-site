@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T13:37:51.379Z",
+  "generatedAt": "2026-12-23T22:51:21.524Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -42,13 +42,13 @@
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 986,
+      "totalReal": 991,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 153,
+      "submitPostViews": 154,
       "statusLookupViews": 0,
-      "vendorCardViews": 153,
+      "vendorCardViews": 154,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
@@ -65,29 +65,29 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 2056,
-      "handshakeAndListCalls": 1862,
-      "actualAuditToolCalls": 54,
-      "unsupportedMethodCalls": 140,
-      "ciProbeCallsExcluded": 2911,
+      "externalUnverifiedCalls": 2186,
+      "handshakeAndListCalls": 1977,
+      "actualAuditToolCalls": 60,
+      "unsupportedMethodCalls": 149,
+      "ciProbeCallsExcluded": 3047,
       "byTool": {
-        "initialize": 968,
-        "tools/list": 894,
-        "unsupported_method": 140,
+        "initialize": 1032,
+        "tools/list": 945,
+        "unsupported_method": 149,
+        "get_fix_pack_options": 18,
+        "query_agentic_hardware_catalog": 9,
+        "preview_llms_txt": 9,
         "verify_eu_battery_gs1_dpp": 3,
-        "query_agentic_hardware_catalog": 8,
-        "preview_llms_txt": 8,
-        "get_fix_pack_options": 15,
         "generate_german_bfsg_accessibility_statement": 4,
-        "audit_site_readiness": 16
+        "audit_site_readiness": 17
       },
       "byClientSignal": {
-        "unknown": 1852,
-        "user_agent:python_runtime": 126,
-        "user_agent:node_runtime": 68,
+        "unknown": 1966,
+        "user_agent:python_runtime": 137,
+        "user_agent:node_runtime": 72,
         "client_info:mcp_sdk": 3,
         "user_agent:mcp_sdk": 2,
-        "user_agent:browser_runtime": 5
+        "user_agent:browser_runtime": 6
       }
     },
     "siteReadyWeb7d": {
@@ -131,7 +131,7 @@
     "campaignSent": 30,
     "emailS30Conversions": 0,
     "alreadySentTotal": 105,
-    "remainingSTier": 12
+    "remainingSTier": 15
   },
   "actionsExecuted": [],
   "cmoDiagnosis": "OUTREACH CIRCUIT BREAKER TRIPPED (pilot_990_v2_fasttrack reached 30 sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming."
