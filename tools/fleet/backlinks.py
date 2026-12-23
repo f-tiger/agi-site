@@ -31,7 +31,7 @@ OUT = os.path.join(ROOT, "data", "fleet-backlinks.json")
 TRAFFIC_SOURCES = os.path.join(ROOT, "data", "fleet-traffic-sources.json")
 TARGETS = os.path.join(ROOT, "tools", "fleet", "backlink_targets.json")
 PR_PACK_DIR = os.path.join(ROOT, "docs", "awesome-list-pr-packs")
-UA = "fleet-heartbeat/backlinks (+https://github.com/f-tiger/agi-site)"
+UA = "FleetAnalyticsProbe/1.0 fleet-heartbeat/backlinks (+https://github.com/f-tiger/agi-site)"
 
 # Active 5 revenue engines + 1 authority feeder ONLY (0h on frozen subsites).
 ACTIVE_SITE_HOSTS: dict[str, str] = {

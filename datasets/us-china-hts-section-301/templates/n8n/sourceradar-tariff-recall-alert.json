@@ -1,0 +1,282 @@
+{
+  "name": "SourceRadar — US-China Tariff, HTS Passport & CPSC Recall Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## SourceRadar US-China Tariff, HTS Passport & CPSC Recall Alert\n\nZero-auth, read-only monitor polling public CC-BY-4.0 endpoints on `source.agiscorecard.com`:\n- `https://source.agiscorecard.com/recalls.json`\n- `https://source.agiscorecard.com/duty-stack.json`\n- `https://source.agiscorecard.com/passports.json`\n\n### Setup (Zero Hardcoded Secrets)\n1. Set `ALERT_WEBHOOK_URL` (or `SLACK_WEBHOOK_URL` / `DISCORD_WEBHOOK_URL`).\n2. Optional env vars: `ALERT_FORMAT` (`slack` | `discord` | `json`, auto-detected from URL), `LOOKBACK_DAYS` (`14`), `MIN_RECALL_COUNT` (`1`), `FORCE_DIGEST` (`false`).\n3. Live index & free sample CSV:\n   - https://source.agiscorecard.com/tariff-shock-index\n   - https://source.agiscorecard.com/hts/\n   - https://source.agiscorecard.com/packs/sample-2026-W52.csv",
+        "height": 300,
+        "width": 460
+      },
+      "id": "sr-radar-sticky-01",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        40
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "sr-radar-manual-01",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        180,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 6,
+              "triggerAtMinute": 15
+            }
+          ]
+        }
+      },
+      "id": "sr-radar-schedule-01",
+      "name": "Daily Schedule (06:15 UTC)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://source.agiscorecard.com/recalls.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "sr-radar-http-recalls",
+      "name": "Fetch CPSC Recalls",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://source.agiscorecard.com/duty-stack.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "sr-radar-http-duty",
+      "name": "Fetch US Duty Stack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://source.agiscorecard.com/passports.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "sr-radar-http-passports",
+      "name": "Fetch HTS Passports",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const recallsData = $('Fetch CPSC Recalls').first().json || {};\nconst dutyData = $('Fetch US Duty Stack').first().json || {};\nconst passportsData = $input.first().json || {};\n\nconst env = (typeof $env === 'object' && $env) ? $env : {};\nconst lookbackDays = Math.max(1, parseInt(env.LOOKBACK_DAYS || '14', 10) || 14);\nconst minRecallCount = Math.max(1, parseInt(env.MIN_RECALL_COUNT || '1', 10) || 1);\nconst forceDigest = String(env.FORCE_DIGEST || '').toLowerCase() === 'true';\nconst webhookUrl = String(env.ALERT_WEBHOOK_URL || env.SLACK_WEBHOOK_URL || env.DISCORD_WEBHOOK_URL || '');\nconst explicitFormat = String(env.ALERT_FORMAT || '').trim().toLowerCase();\nconst alertFormat = explicitFormat || (/discord(?:app)?\\.com\\/api\\/webhooks/i.test(webhookUrl) ? 'discord' : (/hooks\\.slack\\.com/i.test(webhookUrl) ? 'slack' : 'json'));\n\nconst state = (typeof $getWorkflowStaticData === 'function') ? $getWorkflowStaticData('global') : {};\nconst isFirstRun = !state.initialized;\n\nconst generatedDay = String(recallsData.generated || passportsData.generated || dutyData.updated || '2026-12-21').slice(0, 10);\nconst refMs = Date.parse(generatedDay + 'T00:00:00Z');\nconst cutoffMs = Number.isFinite(refMs) ? (refMs - lookbackDays * 86400000) : 0;\n\n// 1. Detect new or recent CPSC recall hits\nconst prevRecallLatest = (state.lastRecallLatestBySlug && typeof state.lastRecallLatestBySlug === 'object') ? state.lastRecallLatestBySlug : {};\nconst nextRecallLatest = {};\nconst newOrRecentRecalls = [];\nfor (const [slug, info] of Object.entries(recallsData.picks || {})) {\n  const count = Number(info?.n || 0);\n  const latest = info?.latest ? String(info.latest).slice(0, 10) : null;\n  if (latest) nextRecallLatest[slug] = latest;\n  if (count < minRecallCount || !latest) continue;\n  const latestMs = Date.parse(latest + 'T00:00:00Z');\n  const isNew = !isFirstRun && prevRecallLatest[slug] !== latest;\n  const isRecentInitial = isFirstRun && Number.isFinite(latestMs) && latestMs >= cutoffMs;\n  if (isNew || isRecentInitial) {\n    const topItem = Array.isArray(info?.items) && info.items[0] ? info.items[0] : null;\n    newOrRecentRecalls.push({\n      slug,\n      count,\n      latest,\n      title: topItem?.title ? String(topItem.title) : null,\n      url: topItem?.url ? String(topItem.url) : null,\n      reason: isNew ? 'new_recall_date' : 'recent_window'\n    });\n  }\n}\nnewOrRecentRecalls.sort((a, b) => String(b.latest).localeCompare(String(a.latest)) || b.count - a.count || a.slug.localeCompare(b.slug));\n\n// 2. Detect US duty-stack updates (IEEPA, Section 301, de minimis, MPF/HMF)\nconst dutyUpdated = String(dutyData.updated || '').slice(0, 10);\nconst dutyRules = Array.isArray(dutyData.rules) ? dutyData.rules : [];\nconst dutySignature = dutyRules.map((r) => `${r.n}:${r.rule}:${r.status}:${r.as_of || ''}`).join('|');\nconst dutyChanged = !isFirstRun && (state.lastDutyUpdated !== dutyUpdated || state.lastDutySignature !== dutySignature);\nconst recentDutyRules = dutyRules.filter((r) => {\n  if (!isFirstRun || !r?.as_of) return false;\n  const ts = Date.parse(String(r.as_of).slice(0, 10) + 'T00:00:00Z');\n  return Number.isFinite(ts) && ts >= cutoffMs;\n});\n\n// 3. Detect HTS passport rate / Section 301 status changes\nconst prevPassportSig = (state.lastPassportSigBySlug && typeof state.lastPassportSigBySlug === 'object') ? state.lastPassportSigBySlug : {};\nconst nextPassportSig = {};\nconst passportChanges = [];\nfor (const [slug, info] of Object.entries(passportsData.picks || {})) {\n  const sig = `${info?.candidate_htsno || ''}|${info?.general_rate || ''}|${info?.s301?.status || ''}|${info?.as_of || ''}`;\n  nextPassportSig[slug] = sig;\n  if (!isFirstRun && prevPassportSig[slug] !== sig) {\n    passportChanges.push({\n      slug,\n      candidate_htsno: info?.candidate_htsno || null,\n      general_rate: info?.general_rate || null,\n      s301_status: info?.s301?.status || null,\n      as_of: info?.as_of || null\n    });\n  }\n}\n\nconst shouldAlert = forceDigest || newOrRecentRecalls.length > 0 || dutyChanged || recentDutyRules.length > 0 || passportChanges.length > 0;\n\n// Persist state for next scheduled run\nstate.initialized = true;\nstate.lastDutyUpdated = dutyUpdated;\nstate.lastDutySignature = dutySignature;\nstate.lastRecallsGenerated = String(recallsData.generated || '');\nstate.lastPassportsGenerated = String(passportsData.generated || '');\nstate.lastRecallLatestBySlug = nextRecallLatest;\nstate.lastPassportSigBySlug = nextPassportSig;\n\nconst lines = [\n  `SourceRadar Tariff, HTS & CPSC Recall Alert (${generatedDay})`,\n  `CPSC recall signals (${isFirstRun ? lookbackDays + 'd initial window' : 'new vs last run'}): ${newOrRecentRecalls.length}`,\n  ...newOrRecentRecalls.slice(0, 5).map((r) => `- ${r.slug}: ${r.count} recall(s), latest ${r.latest}${r.url ? ' (' + r.url + ')' : ''}`),\n  `US duty stack updated: ${dutyUpdated || 'unknown'} | changed=${dutyChanged} | active rules=${dutyRules.length}`,\n  ...(dutyChanged ? dutyRules.slice(0, 5).map((r) => `- [${r.status}] ${r.rule}${r.as_of ? ' (' + r.as_of + ')' : ''}`) : []),\n  `HTS passport diffs vs last run: ${passportChanges.length} (total tracked: ${Object.keys(nextPassportSig).length})`,\n  ...passportChanges.slice(0, 5).map((p) => `- ${p.slug}: HTS ${p.candidate_htsno || 'n/a'} · base ${p.general_rate || 'n/a'} · s301=${p.s301_status || 'n/a'}`),\n  'Index: https://source.agiscorecard.com/tariff-shock-index',\n  'HTS: https://source.agiscorecard.com/hts/ | Sample CSV: https://source.agiscorecard.com/packs/sample-2026-W52.csv',\n  'Note: Screening signals only — confirm HTS classification & duties with a licensed customs broker.'\n];\nconst text = lines.join('\\n');\n\nconst webhookPayload = alertFormat === 'discord'\n  ? { content: text.slice(0, 1950) }\n  : alertFormat === 'slack'\n    ? { text }\n    : {\n        source: 'sourceradar-cc-by-4.0',\n        generatedDay,\n        dutyUpdated,\n        dutyChanged,\n        recallSignalCount: newOrRecentRecalls.length,\n        passportDiffCount: passportChanges.length,\n        newOrRecentRecalls: newOrRecentRecalls.slice(0, 10),\n        passportChanges: passportChanges.slice(0, 10),\n        indexUrl: 'https://source.agiscorecard.com/tariff-shock-index',\n        text\n      };\n\nreturn [{\n  json: {\n    shouldAlert,\n    isFirstRun,\n    alertFormat,\n    generatedDay,\n    dutyUpdated,\n    dutyChanged,\n    recallSignalCount: newOrRecentRecalls.length,\n    passportDiffCount: passportChanges.length,\n    newOrRecentRecalls: newOrRecentRecalls.slice(0, 10),\n    passportChanges: passportChanges.slice(0, 10),\n    text,\n    webhookPayload\n  }\n}];"
+      },
+      "id": "sr-radar-code-diff",
+      "name": "Detect Recall & Duty Changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "sr-radar-cond-alert",
+              "leftValue": "={{$json.shouldAlert}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "sr-radar-if-alert",
+      "name": "New Recall or Duty Change?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.ALERT_WEBHOOK_URL || $env.SLACK_WEBHOOK_URL || $env.DISCORD_WEBHOOK_URL}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.webhookPayload) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "sr-radar-http-webhook",
+      "name": "Send Alert Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1660,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch CPSC Recalls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Schedule (06:15 UTC)": {
+      "main": [
+        [
+          {
+            "node": "Fetch CPSC Recalls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch CPSC Recalls": {
+      "main": [
+        [
+          {
+            "node": "Fetch US Duty Stack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch US Duty Stack": {
+      "main": [
+        [
+          {
+            "node": "Fetch HTS Passports",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch HTS Passports": {
+      "main": [
+        [
+          {
+            "node": "Detect Recall & Duty Changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Detect Recall & Duty Changes": {
+      "main": [
+        [
+          {
+            "node": "New Recall or Duty Change?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New Recall or Duty Change?": {
+      "main": [
+        [
+          {
+            "node": "Send Alert Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "https://github.com/f-tiger/buySomething",
+    "license": "CC-BY-4.0"
+  }
+}

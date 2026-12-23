@@ -4,7 +4,8 @@ export const RULES=Object.freeze({
  '/api/vendor':{limit:5,seconds:600,bytes:12000},
  '/api/submit':{limit:5,seconds:600,bytes:16000},
  '/api/claim':{limit:6,seconds:600,bytes:16000},
- '/api/manju-inquiry':{limit:5,seconds:600,bytes:6000}
+ '/api/manju-inquiry':{limit:5,seconds:600,bytes:6000},
+ '/api/verify-badge':{limit:6,seconds:600,bytes:2000}
 });
 const json=(code,status,retry)=>Response.json({ok:false,code,status:code,...(retry?{retryAfter:retry,retry_after_s:retry}:{})},{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex',...(retry?{'Retry-After':String(retry)}:{})}});
 const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
@@ -23,7 +24,7 @@ export async function boundedBody(request,max){
 export function trafficClass(request){
  if(request.cf?.botManagement?.verifiedBot===true)return 'verified_bot';
  const ua=request.headers.get('user-agent')||'';
- if(/bot|spider|crawler|headless|playwright|curl|wget|python|node\//i.test(ua))return 'declared_automation';
+ if(/bot|spider|crawler|headless|playwright|curl|wget|python|node\/|probe/i.test(ua))return 'declared_automation';
  const m=ua.match(/Chrome\/(\d+)\.\d+\.(\d+)\./);
  if((m&&+m[1]<=60&&+m[2]>=4000)||(/iPhone|iPad/.test(ua)&&/AppleWebKit\/537\.36/.test(ua)&&/Chrome\//.test(ua)&&!/CriOS\//.test(ua)))return 'ua_anomaly';
  return 'unclassified';

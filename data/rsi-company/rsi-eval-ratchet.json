@@ -675,6 +675,46 @@
       "check_type": "must_contain",
       "pattern": "SHARED_CODE_HOSTS",
       "rationale": "verify-badge.js must block root-homepage fallback on shared code hosts (github.com, gitlab.com, npmjs.com, etc.) while recognizing /badge/<slug>.svg."
+    },
+    {
+      "rule_id": "RATCHET-066",
+      "tier": "hard",
+      "added_in_round": "moss-2026-12-23-2200-evergreen-cycle",
+      "engine_id": "E5_baipiaoji",
+      "file": "sites/baipiaoji/lib/traffic-controls.mjs",
+      "check_type": "must_contain",
+      "pattern": "'/api/verify-badge'",
+      "rationale": "POST /api/verify-badge triggers outbound DoH+HTML fetches and D1 writes; must remain rate-limited in traffic-controls.mjs."
+    },
+    {
+      "rule_id": "RATCHET-067",
+      "tier": "hard",
+      "added_in_round": "moss-2026-12-23-2200-evergreen-cycle",
+      "engine_id": "E5_baipiaoji",
+      "file": "sites/baipiaoji/functions/api/ad-draft.js",
+      "check_type": "must_not_contain",
+      "pattern": "#vendorBadgeTrack",
+      "rationale": "Abandoned-checkout rescue email must point to always-visible #statusCheck, never hidden #vendorBadgeTrack."
+    },
+    {
+      "rule_id": "RATCHET-068",
+      "tier": "hard",
+      "added_in_round": "moss-2026-12-23-2200-evergreen-cycle",
+      "engine_id": "E4_buysomething_sourceradar",
+      "file": "sites/buysomething/site/sitemap.xml",
+      "check_type": "must_contain",
+      "pattern": "https://source.agiscorecard.com/hts/",
+      "rationale": "Cloudflare Pages 307-redirects directory /hts to /hts/; sitemap.xml must list trailing-slash /hts/ so fleet-heartbeat sitemap_guard stays green."
+    },
+    {
+      "rule_id": "RATCHET-069",
+      "tier": "hard",
+      "added_in_round": "moss-2026-12-23-2200-evergreen-cycle",
+      "engine_id": "E5_baipiaoji",
+      "file": "sites/baipiaoji/functions/api/verify-badge.js",
+      "check_type": "must_contain",
+      "pattern": "FleetAnalyticsProbe",
+      "rationale": "verify-badge.js must exclude FleetAnalyticsProbe/X-Probe traffic from D1 badge_events and badge_checked_at stamps."
     }
   ],
   "two_tier_policy": {

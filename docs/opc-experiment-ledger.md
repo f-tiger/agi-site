@@ -1,10 +1,10 @@
 # OPC Closed-Loop Experiment Attribution Ledger (`T+1 / T+3 / T+7`)
 
-- **Generated (UTC)**: `2026-12-23T21:28:46Z`
+- **Generated (UTC)**: `2026-12-23T22:34:44Z`
 - **Isolation Contract**: Stored strictly in `data/opc-experiment-ledger.jsonl` (zero coupling to `data/opc-eval/results/bet-outcomes.jsonl`).
-- **Total Campaigns**: `11` | **Due T+7**: `0` | **Graded Due T+7**: `0` (`100.0%` closure)
-- **Verdicts**: `WIN=0` · `FLAT=0` · `KILL=0` · `PENDING=11`
-- **7d Velocity**: `campaigns_shipped_7d=11` · `atomized_launches_7d=1`
+- **Total Campaigns**: `15` | **Due T+7**: `0` | **Graded Due T+7**: `0` (`100.0%` closure)
+- **Verdicts**: `WIN=0` · `FLAT=0` · `KILL=0` · `PENDING=15`
+- **7d Velocity**: `campaigns_shipped_7d=15` · `atomized_launches_7d=1`
 
 ## Auto-Grading Rubric
 - **`T+1` (24h)**: Live sanity & initial exposure snapshot.
@@ -29,3 +29,7 @@
 | `exp-2026-12-22-cro-e2-check-domain-telemetry-mcp-rotate` | `E2_siteready_b2b` | `ENG_02_PROTOCOL_AGENT_DIST` | `2026-12-22T23:24:00Z` | YES | `PENDING` | `OBSERVE` | `https://siteready.agiscorecard.com/check/example.com` |
 | `exp-2026-12-22-cro-e3-blank-beacon-28series-seo` | `E3_thedollscout_us` | `ENG_01_SEARCH_GEO_DIET` | `2026-12-22T23:24:00Z` | YES | `PENDING` | `OBSERVE` | `https://thedollscout.com/brands/smiski` |
 | `exp-2026-12-22-cro-e5-mobile-fold-gflow-drawer` | `E5_baipiaoji` | `ENG_09_MONETIZATION_LIFECYCLE` | `2026-12-22T23:24:00Z` | no | `PENDING` | `OBSERVE` | `https://baipiaoji.com/tools/google-flow` |
+| `exp-2026-12-23-e1-btu-heizkosten-verified-dp` | `E1_getecoback_de_au` | `ENG_09_MONETIZATION_LIFECYCLE` | `2026-12-23T22:30:00Z` | no | `PENDING` | `OBSERVE` | `https://getecoback.com/guide/heizkosten-senken-als-mieter.html` |
+| `exp-2026-12-23-e2-siteready-n8n-woo-readiness` | `E2_siteready_b2b` | `ENG_03_WORKFLOW_TEMPLATES` | `2026-12-23T22:30:00Z` | YES | `PENDING` | `OBSERVE` | `https://github.com/f-tiger/siteready-ai/blob/main/templates/n8n/woocommerce-ai-shopping-readiness-check.json` |
+| `exp-2026-12-23-e4-buysomething-n8n-tariff-alert` | `E4_buysomething_sourceradar` | `ENG_03_WORKFLOW_TEMPLATES` | `2026-12-23T22:30:00Z` | YES | `PENDING` | `OBSERVE` | `https://github.com/f-tiger/agi-site/blob/main/datasets/us-china-hts-section-301/templates/n8n/sourceradar-tariff-recall-alert.json` |
+| `exp-2026-12-23-e5-badge-telemetry-consensus-cn` | `E5_baipiaoji` | `ENG_05_VIRAL_ARTIFACTS_BC` | `2026-12-23T22:30:00Z` | YES | `PENDING` | `OBSERVE` | `https://baipiaoji.com/submit#statusCheck` |

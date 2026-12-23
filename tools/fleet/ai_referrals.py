@@ -113,7 +113,7 @@ def parse_endpoint(site, body):
 
 
 def fetch_endpoint(site):
-    _, body = fetch_url(ENDPOINTS[site], timeout=20, ua="fleet-heartbeat/ai_referrals (+https://github.com/f-tiger/agi-site)")
+    _, body = fetch_url(ENDPOINTS[site], timeout=20, ua="FleetAnalyticsProbe/1.0 fleet-heartbeat/ai_referrals (+https://github.com/f-tiger/agi-site)")
     return parse_endpoint(site, json.loads(body))
 
 

@@ -2820,8 +2820,10 @@
    "win": "owner-alerts 1800s aggregateCache + pageviews_human 覆盖索引生效，D1 免费档读预算重回安全水位",
    "lose": "若仍 > 250,000 行/日，继续按 d1AnalyticsAdaptiveGroups 排查 communityRoute / memberRoute 剩余未缓存路径",
    "source": "sites/agiscorecard/tools/analytics-worker/index.js:612-675",
-   "status": "open",
-   "t0_2026-12-09": "2026-12-08 agiscorecard-events rows_read=625,483 (read_queries=3,452)，全账号 3,548,096 (71.0%)"
+   "status": "lost",
+   "t0_2026-12-09": "2026-12-08 agiscorecard-events rows_read=625,483 (read_queries=3,452)，全账号 3,548,096 (71.0%)",
+   "settled": "2026-12-23",
+   "reading": "data/fleet-d1-budget.json (2026-12-22 closed UTC, generated 2026-12-23T15:24:13Z): agiscorecard-events rows_read=606,573 (>250,000 threshold, vs 625,483 baseline), account-wide total=2,819,815 (56.4% > 50.0% cap). Per literal lose rule, marked lost; audit remaining uncached communityRoute/memberRoute & baipiaoji-hits (1,288,904) read paths."
   },
   {
    "id": "bpj-sr-creem-tax-inclusive-recovery-1223",
@@ -2832,8 +2834,10 @@
    "win": "全系 4 款主力商品开启 abandoned_cart_recovery_enabled=true + tax_mode=inclusive（含税一口价消除欧盟 +19% VAT 跳价冲击）有效促成完付",
    "lose": "若收银台拉起 < 10 次记 insufficient（前端引流瓶颈）；若拉起 >= 10 次仍 0 实付则记 lost 并复盘买方匹配度与支付方式摩擦",
    "source": "sites/baipiaoji/lib/ad-commerce.js:96-107",
-   "status": "open",
-   "t0_2026-12-09": "verifiedPaidOrders=0 (verifiedNetUsd=$0.00, zeroDollarTestOrPromoOrders=1), siteReadyWeb7d.externalCheckoutStartsOk=2 (starter:1, pro:1), bpjCardDraftsCreated=0"
+   "status": "insufficient",
+   "t0_2026-12-09": "verifiedPaidOrders=0 (verifiedNetUsd=$0.00, zeroDollarTestOrPromoOrders=1), siteReadyWeb7d.externalCheckoutStartsOk=2 (starter:1, pro:1), bpjCardDraftsCreated=0",
+   "settled": "2026-12-23",
+   "reading": "data/cmo-monitor/latest.json (2026-12-23T13:37:51Z): creem.summary.verifiedPaidOrders=0, verifiedNetUsd=$0.00, and externalCheckoutStartsOk + bpjCardDraftsCreated = 0 (<10 checkout starts gate). Per exact pre-registered rule ('若收银台拉起 < 10 次记 insufficient（前端引流瓶颈）'), marked insufficient."
   },
   {
    "id": "tds-aggregate-cache-d1-1223",
@@ -2844,8 +2848,10 @@
    "win": "thedollscout 默认聚合缓存由 300s 提至 1800s + paid-laundry-operating 1800s 私有缓存 + collector-growth 600s 缓存生效，D1 免费档读预算回落至 <=50% 安全线",
    "lose": "若 dollscout-events 仍 > 220,000 行/日，继续按 d1AnalyticsAdaptiveGroups 排查 hits(d, ev) 部分索引或 /api/pulse 四联查询拆分",
    "source": "sites/thedollscout/lib/aggregate-cache.js:1-60; sites/thedollscout/functions/api/paid-laundry-operating.js:88-120",
-   "status": "open",
-   "t0_2026-12-09": "2026-12-08 dollscout-events rows_read=519,716 (486 queries); 2026-12-09 22:58Z rows_read=391,307 (416 queries), account pace 74.0% (error)"
+   "status": "lost",
+   "t0_2026-12-09": "2026-12-08 dollscout-events rows_read=519,716 (486 queries); 2026-12-09 22:58Z rows_read=391,307 (416 queries), account pace 74.0% (error)",
+   "settled": "2026-12-23",
+   "reading": "data/fleet-d1-budget.json (2026-12-22 closed UTC, generated 2026-12-23T15:24:13Z): dollscout-events rows_read=81,132 (PASS vs <=220,000 target, -84.4% vs 519,716 baseline!), BUT account-wide total=2,819,815 (56.4% > 50.0% threshold). Dual AND condition failed strictly on account-wide ratio due to baipiaoji-hits (1.29M) & agiscorecard-events (607k)."
   },
   {
    "id": "cmo-3line-creem-partition-1227",
@@ -3302,6 +3308,28 @@
    "win": "Fixing real unload beacon races (TDS target=_blank), 6.2x mobile fold collapse (BPJ), 53-page script stacking + truncated copy + mislabeled ASINs (EcoBack), F0 BOFU bridges (narrow-vs-general-ai), and /check/[domain] telemetry/badge links lifts measured human conversion without micro-UI fluff",
    "lose": "If E3 stays 0 clicks despite target=_blank + Google Org >= 20u or E5 mobile stays < 15s, execute channel/offer pivot on the lagging engine (record P1 ASIN provenance audit for 8 reverted winter-products-de.json SKUs on EcoBack)",
    "source": "sites/thedollscout/scripts/collecting/; sites/baipiaoji/assets/homepage.css; sites/getecoback/tools/apply_winter_cro_v3.py; sites/agiscorecard/tools/build_article_bofu_bridges.py; ../siteready-cloud-private/apps/web/src/components/PreviewResultView.tsx"
+  },
+  {
+   "id": "v33-rsi-famine-e5-bc-reciprocal-flywheel-001-0106",
+   "site": "baipiaoji",
+   "due": "2027-01-06",
+   "status": "open",
+   "metric": "baipiaoji-hits D1 submissions.badge_checked_at > 0, badge_events(badge_verify_attempt / badge_verified), and baipiaoji.com /tools/consensus + /tools/google-flow GA4 click_tool/quota_vendor_outbound (2026-12-24..2027-01-06; expected_14d_exposures >= 153 real submitters).",
+   "threshold": "badge_checked_at > 0 >= 5 attempts AND (badge_verified >= 1 external SaaS domain OR verified Creem fasttrack29/homepage79 order >= 1 OR /tools/consensus outbound clicks >= 1).",
+   "win": "Solidify always-on #statusCheck badge hub + CN-direct peer pill pattern into default BPJ playbook and expand to top-10 blocked tools.",
+   "lose": "If >= 15 real submitters view #statusCheck and badge_verify_attempt == 0, pivot offer to instant free preview card + lower-friction $9.90 impulse fast-track.",
+   "source": "docs/opc-moss-ceo-brief.md"
+  },
+  {
+   "id": "moss-2026-12-23-e4-e2-n8n-templates-0106",
+   "site": "buysomething",
+   "due": "2027-01-06",
+   "status": "open",
+   "metric": "GA4 v2 external engaged sessions + F0->E2/E4 siteready_audit_cta_click/matrix_bridge_click + GitHub referral traffic on buySomething/siteready-ai n8n templates (expected_14d_exposures >= 40 combined across F0 17u/28d + E2/E4 DR96).",
+   "threshold": ">= 1 verified F0->E2/E4 BOFU bridge click OR >= +25% 7d external sessions lift on E4/E2 vs baseline (E4=1u/7d, E2=21u/7d).",
+   "win": "Scale n8n/workflow-template catalog across remaining high-intent verticals & publish CC-BY-4.0 dataset releases.",
+   "lose": "If 0 clicks after 14d despite >= 15 real F0/DR96 exposures, retire low-performing template format and pivot channel.",
+   "source": "docs/opc-moss-ceo-brief.md"
   }
  ]
 }

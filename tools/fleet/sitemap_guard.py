@@ -32,7 +32,7 @@ HOSTS = ["agiscorecard.com", "baipiaoji.com", "getecoback.com", "thedollscout.co
          "calls.agiscorecard.com", "disclosures.agiscorecard.com",
          "localebatch.agiscorecard.com"]
 
-UA = "fleet-heartbeat/sitemap_guard (+https://github.com/f-tiger/agi-site)"
+UA = "FleetAnalyticsProbe/1.0 fleet-heartbeat/sitemap_guard (+https://github.com/f-tiger/agi-site)"
 SAMPLE = 4
 
 

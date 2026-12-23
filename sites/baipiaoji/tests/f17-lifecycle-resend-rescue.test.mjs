@@ -350,7 +350,7 @@ test('F17 Part 2A: submit.js sends 0-sec transactional receipt ONLY to authentic
   assert.equal(receiptCalls.length, 1);
   assert.deepEqual(receiptCalls[0].body.to, ['verified-founder@example.com']);
   assert.equal(receiptCalls[0].opt.redirect, 'manual');
-  assert.match(receiptCalls[0].body.text, /vendorBadgeTrack/);
+  assert.match(receiptCalls[0].body.text, /#statusCheck/);
   assert.match(receiptCalls[0].body.text, /tier=fasttrack29/);
 });
 
@@ -497,7 +497,7 @@ test('F17 Part 2B: ad-draft.js captures authenticated Creem rescue, enforces Bea
     assert.deepEqual(rescueMails[0].body.to, ['rescue-founder@example.com']);
     assert.equal(rescueMails[0].opt.redirect, 'manual');
     assert.match(rescueMails[0].body.text, /https:\/\/checkout\.creem\.io\//);
-    assert.match(rescueMails[0].body.text, /vendorBadgeTrack/);
+    assert.match(rescueMails[0].body.text, /#statusCheck/);
     assert.equal(rescueMails[0].body.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
 
     // 6. Second sweep -> 0 duplicate emails (strict 1-Touch Law)
@@ -551,6 +551,8 @@ test('F17 Part 2B: ad-draft.js captures authenticated Creem rescue, enforces Bea
     const authDraft2 = await authDraftRes2.json();
     const r2 = db.sql.prepare('SELECT * FROM bpj_ad_rescue WHERE order_id = ?').get(authDraft2.id);
 
+    // Backdate r2 so it falls inside the rescue window before the HTTP sweep call
+    db.sql.prepare('UPDATE bpj_ad_rescue SET created = ? WHERE order_id = ?').run(r2.created - 3600, authDraft2.id);
     const optOutSweepRes = await adDraftPost({
       request: new Request('https://baipiaoji.com/api/ad-draft', {
         method: 'POST',
@@ -565,17 +567,19 @@ test('F17 Part 2B: ad-draft.js captures authenticated Creem rescue, enforces Bea
       }),
       env: { ...env },
     });
-    // Backdate r2 so it falls inside window and run via dispatch helper
-    db.sql.prepare('UPDATE bpj_ad_rescue SET created = ? WHERE order_id = ?').run(r2.created - 3600, authDraft2.id);
+    assert.equal(optOutSweepRes.status, 200);
+    const optOutHttpJson = await optOutSweepRes.json();
+    assert.equal(optOutHttpJson.sent, 0);
+    assert.equal(optOutHttpJson.skipped_unsub, 1);
+    // Second call must be a no-op (row already stamped skipped by HTTP sweep above)
     const optOutSweep = await dispatchAbandonedAdDraftRescue({
       env,
       origin: 'https://baipiaoji.com',
       now: r2.created,
       fetchImpl: env.__AD_RESCUE_FETCH,
     });
-    assert.equal(optOutSweepRes.status, 200);
     assert.equal(optOutSweep.sent, 0);
-    assert.equal(optOutSweep.skipped_unsub, 1);
+    assert.equal(optOutSweep.skipped_unsub, 0);
     assert.equal(rescueMails.length, 1, 'Opted-out founder must receive ZERO future rescue emails');
   } finally {
     globalThis.fetch = oldFetch;

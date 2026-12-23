@@ -26,7 +26,7 @@ OWNER = os.path.join(ROOT, "data", "fleet-money-owner.json")
 GRACE_DAYS = 3
 # 钱线站:有收款面或联盟链接的站。其余站没有钱线,不在这里假装有。
 MONEY_SITES = ["getecoback", "agiscorecard", "baipiaoji", "thedollscout", "buysomething"]
-UA = "fleet-heartbeat/money_line (+https://github.com/f-tiger/agi-site)"
+UA = "FleetAnalyticsProbe/1.0 fleet-heartbeat/money_line (+https://github.com/f-tiger/agi-site)"
 
 
 def fetch(site):

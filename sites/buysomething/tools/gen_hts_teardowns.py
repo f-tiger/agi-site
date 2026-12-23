@@ -578,7 +578,7 @@ def render_category_page(
 
 
 def render_index_page(records: list[dict[str, Any]], sample_csv_href: str | None = None) -> str:
-    url = "https://source.agiscorecard.com/hts"
+    url = "https://source.agiscorecard.com/hts/"
     csv_cta_html = (
         f'\n        <a class="hts-btn-secondary" href="{esc(sample_csv_href)}" download onclick="ev(\'checkout_quote_click\',\'hts:index:sample_csv\')">Download Free 10-SKU CSV Sample</a>'
         if sample_csv_href
@@ -711,7 +711,7 @@ def render_index_page(records: list[dict[str, Any]], sample_csv_href: str | None
 def sync_sitemap_hts(raw_xml: str, records: list[dict[str, Any]]) -> str:
     block_lines = [
         "  <!-- hts-teardowns-sitemap:start -->",
-        f"  <url><loc>https://source.agiscorecard.com/hts</loc><lastmod>{STATIC_LASTMOD}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>",
+        f"  <url><loc>https://source.agiscorecard.com/hts/</loc><lastmod>{STATIC_LASTMOD}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>",
     ]
     for r in records:
         block_lines.append(
@@ -738,7 +738,7 @@ def sync_llms_hts(raw_llms: str, records: list[dict[str, Any]], sample_csv_href:
     csv_note = f" Free 10-SKU CSV sample: https://source.agiscorecard.com{sample_csv_href}." if sample_csv_href else ""
     gh_mirror_note = " Open CC-BY-4.0 GitHub mirror (duty stack, Section 301 ladder, CPSC recalls, Federal Register changes): https://github.com/f-tiger/agi-site/tree/main/datasets/us-china-hts-section-301."
     bullet = (
-        f"- [Category HTS candidate & Section 301 landed-cost tear-downs](https://source.agiscorecard.com/hts): "
+        f"- [Category HTS candidate & Section 301 landed-cost tear-downs](https://source.agiscorecard.com/hts/): "
         f"{len(records)} deterministic category dossiers joining 1688 factory cost bands, official USITC candidate headings (/passports.json), "
         f"post-IEEPA Section 301 landed unit math ($800 de minimis suspended indefinitely since 2026-06-24), and 365-day CPSC recall counts — including {sample_links}.{csv_note}{gh_mirror_note}"
     )
@@ -822,7 +822,7 @@ def sync_margins_bridge(
         '<section class="container" style="margin:1.5rem auto;padding:1.1rem 1.25rem;border-radius:12px;border:1px solid rgba(245,185,66,0.35);background:rgba(245,185,66,0.06);color:#e8edf4;">'
         f'<div style="font-weight:700;margin-bottom:0.65rem;color:#f5b942;">{heading}</div>'
         '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;">'
-        f'<a href="/hts" style="{primary_chip_style}">{matrix_label}</a>'
+        f'<a href="/hts/" style="{primary_chip_style}">{matrix_label}</a>'
         f'{csv_chip}'
         f' <a href="/packs" style="{chip_style}">{packs_label}</a>'
         f' <a href="/sourcing-margins" style="{chip_style}">{margins_label}</a>'
@@ -925,8 +925,8 @@ def selftest() -> int:
         f"llms.txt Opportunity packs line failed W51->W52 rollover: {w52_llms}"
     )
     sm_check = sync_sitemap_hts("<urlset>\n</urlset>\n", records)
-    assert "<loc>https://source.agiscorecard.com/hts</loc>" in sm_check
-    assert "<loc>https://source.agiscorecard.com/hts/</loc>" not in sm_check
+    assert "<loc>https://source.agiscorecard.com/hts/</loc>" in sm_check
+    assert "<loc>https://source.agiscorecard.com/hts</loc>" not in sm_check
 
     print(f"gen_hts_teardowns selftest: OK ({len(records)} deterministic category tear-downs + {sample_csv_href} verified)")
     return 0
@@ -976,10 +976,10 @@ def main(argv: list[str]) -> int:
                 assert sample_csv_href in text, f"Missing {sample_csv_href} in {path}"
         sm_text = SITEMAP_PATH.read_text(encoding="utf-8")
         assert "<!-- hts-teardowns-sitemap:start -->" in sm_text
-        assert "<loc>https://source.agiscorecard.com/hts</loc>" in sm_text, "Missing canonical /hts URL in sitemap.xml"
-        assert "<loc>https://source.agiscorecard.com/hts/</loc>" not in sm_text, "Trailing-slash /hts/ leaked into sitemap.xml"
+        assert "<loc>https://source.agiscorecard.com/hts/</loc>" in sm_text, "Missing canonical /hts/ URL in sitemap.xml"
+        assert "<loc>https://source.agiscorecard.com/hts</loc>" not in sm_text, "Non-trailing /hts (307 redirect) leaked into sitemap.xml"
         llms_text = LLMS_PATH.read_text(encoding="utf-8")
-        assert "https://source.agiscorecard.com/hts" in llms_text
+        assert "https://source.agiscorecard.com/hts/" in llms_text
         if sample_csv_href:
             assert sample_csv_href in llms_text, f"Missing {sample_csv_href} in llms.txt"
         for p, _lang in bridge_targets:
