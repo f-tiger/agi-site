@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T05:52:43.542Z",
+  "generatedAt": "2026-12-23T13:37:51.379Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -42,19 +42,19 @@
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 984,
+      "totalReal": 986,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 152,
+      "submitPostViews": 153,
       "statusLookupViews": 0,
-      "vendorCardViews": 152,
+      "vendorCardViews": 153,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
       "sponsorCtaClicks": 0,
-      "vendorWaitDismissals": 27,
+      "vendorWaitDismissals": 28,
       "adPageViews": 2,
       "postSubmitActionCtrPct": 0
     },
@@ -65,29 +65,29 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 1948,
-      "handshakeAndListCalls": 1763,
-      "actualAuditToolCalls": 53,
-      "unsupportedMethodCalls": 132,
-      "ciProbeCallsExcluded": 2749,
+      "externalUnverifiedCalls": 2056,
+      "handshakeAndListCalls": 1862,
+      "actualAuditToolCalls": 54,
+      "unsupportedMethodCalls": 140,
+      "ciProbeCallsExcluded": 2911,
       "byTool": {
-        "initialize": 911,
-        "tools/list": 852,
-        "unsupported_method": 132,
+        "initialize": 968,
+        "tools/list": 894,
+        "unsupported_method": 140,
         "verify_eu_battery_gs1_dpp": 3,
         "query_agentic_hardware_catalog": 8,
         "preview_llms_txt": 8,
         "get_fix_pack_options": 15,
         "generate_german_bfsg_accessibility_statement": 4,
-        "audit_site_readiness": 15
+        "audit_site_readiness": 16
       },
       "byClientSignal": {
-        "unknown": 1758,
-        "user_agent:python_runtime": 118,
-        "user_agent:node_runtime": 64,
-        "client_info:mcp_sdk": 2,
-        "user_agent:browser_runtime": 5,
-        "user_agent:mcp_sdk": 1
+        "unknown": 1852,
+        "user_agent:python_runtime": 126,
+        "user_agent:node_runtime": 68,
+        "client_info:mcp_sdk": 3,
+        "user_agent:mcp_sdk": 2,
+        "user_agent:browser_runtime": 5
       }
     },
     "siteReadyWeb7d": {
