@@ -1,7 +1,7 @@
 # OPC GA4-First Daily Page-Level Operator Report (4-House Mandatory Deep-Dive)
 
-- **Generated (UTC)**: `2026-12-23T06:25:09Z` | **Schema**: `v2` | **Status**: `success`
-- **Fleet Daily Pulse (Closed UTC)**: Yesterday (D-1) = **`11`** ext users (`7` engaged) | 7d Engaged = **`39`** (WoW `-29.1%` vs prev 7d `55`)
+- **Generated (UTC)**: `2026-12-23T11:26:27Z` | **Schema**: `v2` | **Status**: `success`
+- **Fleet Daily Pulse (Closed UTC)**: Yesterday (D-1) = **`10`** ext users (`7` engaged) | 7d Engaged = **`39`** (WoW `-29.1%` vs prev 7d `55`)
 - **Residual Bot Filter**: `Direct + Windows + 1920x1080` cluster = `564` users/28d (stripped from primary external decisions).
 
 ## 1. Executive Engine Pulse (D-1 Yesterday · 7d WoW · 28d MoM · Bayesian Cash EV)
@@ -12,7 +12,7 @@
 | `E2_siteready_b2b` *(cookieless)* | **2** / 0 | **21** (+50%) | **35** | 0 | 0.0s | 0 | `sr_audit_viewed:18, sr_audit_engaged:5, sr_pricing_cta_clicked:1` | **19.2%** | **$31.91** |
 | `E3_thedollscout_us` | **0** / 0 | **11** (+57%) | **45** (+150.0%) | 23 | 24.3s | 34 | `collector_checklist_save:3, collector_odds_complete:1, fleet_account_entry:4` | **2.0%** | **$0.02** |
 | `E4_buysomething_sourceradar` | **0** / 0 | **2** (+100%) | **7** | 8 | 235.4s | 0 | `none` | **12.5%** | **$4.29** |
-| `E5_baipiaoji` | **3** / 2 | **27** (-40%) | **206** (-11.2%) | 125 | 41.7s | 4 | `click_tool:15, tool_submit_verified:31, quota_vendor_outbound:6` | **5.1%** | **$0.79** |
+| `E5_baipiaoji` | **2** / 2 | **26** (-42%) | **205** (-11.6%) | 125 | 41.9s | 4 | `click_tool:15, tool_submit_verified:31, quota_vendor_outbound:6` | **5.1%** | **$0.79** |
 | `F0_agiscorecard_feeder` | **2** / 2 | **8** (-58%) | **73** (+46.0%) | 64 | 81.7s | 0 | `siteready_audit_cta_click:2, tool_use_verified:4, tool_click:5` | **0.0%** | **$0.00** |
 
 ## 2. 7-Day Day-by-Day External User Pulse (`D-7 -> D-1` Anomaly Check)
@@ -23,7 +23,7 @@
 | `E2_siteready_b2b` | `12-16:1` · `12-17:4` · `12-18:3` · `12-19:6` · `12-20:3` · `12-21:2` · `12-22:2` | 21 | `0.67x` | 0.0% | `OK` |
 | `E3_thedollscout_us` | `12-16:3` · `12-17:1` · `12-18:3` · `12-19:1` · `12-20:2` · `12-21:1` | 11 | `0.00x` | 54.3% | `OK` |
 | `E4_buysomething_sourceradar` | `12-16:1` · `12-19:1` | 2 | `0.00x` | 57.1% | `OK` |
-| `E5_baipiaoji` | `12-16:2` · `12-17:7` · `12-18:3` · `12-19:3` · `12-20:3` · `12-21:6` · `12-22:3` | 27 | `0.78x` | 43.7% | `WARN_DROP` |
+| `E5_baipiaoji` | `12-16:2` · `12-17:7` · `12-18:3` · `12-19:3` · `12-20:3` · `12-21:6` · `12-22:2` | 26 | `0.54x` | 43.4% | `WARN_DROP` |
 | `F0_agiscorecard_feeder` | `12-16:1` · `12-17:1` · `12-18:1` · `12-20:1` · `12-21:2` · `12-22:2` | 8 | `1.75x` | 30.1% | `OK` |
 
 ## 3. Top Sprouting External Landing URLs (Last 7d — Clone Query Clusters & Push IndexNow)
