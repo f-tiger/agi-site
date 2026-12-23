@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T15:28:07+00:00",
+ "generated": "2026-12-23T15:24:20+00:00",
  "definition": "share of sampled open FutureEval/MiniBench questions whose resolution text names a host the fleet archives on a schedule (tools/fleet/archived_sources.txt); unknown = not covered",
  "tournaments": [
   "33121"
@@ -10,9 +10,11 @@
  "stale": false,
  "sample": [
   {
-   "post_id": 47053,
-   "title": "Will AMD announce a Zen 6 desktop Ryzen processor before January 6, 2027?",
-   "hosts": [],
+   "post_id": 47244,
+   "title": "Will North Korea's Supreme People's Assembly elect a Chairman of its Standing Committee between December 24, 2026 and January 7, 2027?",
+   "hosts": [
+    "www.metaculus.com"
+   ],
    "covered_by": null,
    "tournament": "33121"
   },
@@ -27,8 +29,8 @@
  "rules": [
   {
    "url": "https://www.metaculus.com/futureeval/participate/",
-   "sha256": "c64799470b596de24537fac13cc6b41f9c17873af83a06a6e045451be72363aa",
-   "retrieved": "2026-12-22",
+   "sha256": "4849962e729a7b23286f7392bf63d4e990b7b77cd895bfd7501c16c1025e179d",
+   "retrieved": "2026-12-23",
    "iso_dates_on_page": [
     "2023-11-08",
     "2024-05-13",
@@ -54,8 +56,8 @@
   },
   {
    "url": "https://www.metaculus.com/futureeval/",
-   "sha256": "f26eab45edf71e3a693c3b94cc36c4af7ea35cb3ee43ba4b21ecaaeb1f9b979e",
-   "retrieved": "2026-12-22",
+   "sha256": "57a934074b5654ce1240f34207f614935c7552bb33521b88d77089ab4afa775a",
+   "retrieved": "2026-12-23",
    "iso_dates_on_page": [
     "2023-11-08",
     "2024-05-13",
