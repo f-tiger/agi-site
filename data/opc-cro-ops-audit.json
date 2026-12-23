@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-23T09:02:05Z",
-  "overall_status": "CRITICAL_LEAK",
+  "generated_at": "2026-12-23T20:01:36Z",
+  "overall_status": "ACTION_NEEDED",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
     "E2_siteready_b2b": "STAGE_1_TRAFFIC_STARVED",
@@ -11,25 +11,25 @@
     "E3_thedollscout_us": "STAGE_2_CONVERSION_LEAK"
   },
   "counts": {
-    "p0_critical": 1,
-    "p1_high": 9,
+    "p0_critical": 0,
+    "p1_high": 8,
     "p2_medium": 2,
     "info_optional_human_token": 0,
-    "autonomous_actionable_total": 12
+    "autonomous_actionable_total": 10
   },
   "top_autonomous_action": {
-    "id": "CRO_FLEET_WOW_SEVERE_CONTRACTION",
-    "severity": "P0",
-    "engine": "FLEET_ALL_ENGINES",
-    "leak_type": "TRAFFIC_WOW_CONTRACTION",
+    "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
+    "severity": "P1",
+    "engine": "E1_getecoback_de_au",
+    "leak_type": "AFFILIATE_SEARCH_LEAKAGE",
     "auto_owner": "morning_cro_0700",
-    "evidence": "GA4 v2 fleet external engaged sessions contracted -29.1% WoW (prev_7d=55).",
-    "concrete_fix": "Execute multi-engine external acquisition breakout (DR96 leaderboard/dataset + Dual A2A/SKILL + IndexNow + Ship-Loudly drop).",
+    "evidence": "getecoback 28d direct /dp/ click share is 25.0% (4/16 clicks < 50% target).",
+    "concrete_fix": "Audit top-clicked German pages in fleet-money.json and replace remaining /s?k= links with 5-gate verified /dp/ ASINs.",
     "target_files": [
-      "data/opc-ga4-truth.json",
-      "data/opc-cro-coo-scorecard.json"
+      "sites/getecoback/tools/apply_winter_cro_v3.py",
+      "sites/getecoback/data/winter-products-de.json"
     ],
-    "verification_cmd": "python3 tools/fleet/opc_cro_coo_scorecard.py --selftest --write"
+    "verification_cmd": "python3 tools/verify_getecoback.py"
   },
   "engines": {
     "E1_getecoback_de_au": {
@@ -109,7 +109,7 @@
     },
     "E5_baipiaoji": {
       "payment_rails_ok": true,
-      "submit_post_views_7d": 152,
+      "submit_post_views_7d": 153,
       "submit_actions_7d": 0,
       "submit_ctr_pct": 0.0,
       "funnel_stage": "STAGE_2_CONVERSION_LEAK"
@@ -134,12 +134,12 @@
   "ga4_daily_operator_digest": {
     "checked": true,
     "schema_version": 2,
-    "age_hours": 2.6,
+    "age_hours": 0.1,
     "fresh_le_18h": true,
-    "yesterday_fleet_external_users": 11,
-    "yesterday_fleet_external_engaged": 7,
-    "curr_7d_fleet_external_engaged": 39,
-    "fleet_wow_engaged_delta_pct": -29.1,
+    "yesterday_fleet_external_users": 10,
+    "yesterday_fleet_external_engaged": 2,
+    "curr_7d_fleet_external_engaged": 38,
+    "fleet_wow_engaged_delta_pct": -17.4,
     "top_sprouting_pages_7d": [
       {
         "engine_id": "E2_siteready_b2b",
@@ -150,14 +150,8 @@
       {
         "engine_id": "E5_baipiaoji",
         "page_path": "/",
-        "ext_users_7d": 5,
+        "ext_users_7d": 4,
         "primary_source": "cn.bing.com / referral"
-      },
-      {
-        "engine_id": "E3_thedollscout_us",
-        "page_path": "/brands/smiski",
-        "ext_users_7d": 5,
-        "primary_source": "google / organic"
       },
       {
         "engine_id": "E2_siteready_b2b",
@@ -166,16 +160,22 @@
         "primary_source": "(unassigned imported) / (unassigned imported)"
       },
       {
+        "engine_id": "E5_baipiaoji",
+        "page_path": "/submit",
+        "ext_users_7d": 3,
+        "primary_source": "(not set)"
+      },
+      {
+        "engine_id": "E3_thedollscout_us",
+        "page_path": "/brands/smiski",
+        "ext_users_7d": 3,
+        "primary_source": "google / organic"
+      },
+      {
         "engine_id": "E1_getecoback_de_au",
         "page_path": "/guide/was-bedeutet-btu.html",
         "ext_users_7d": 2,
         "primary_source": "bing / organic"
-      },
-      {
-        "engine_id": "E4_buysomething_sourceradar",
-        "page_path": "/",
-        "ext_users_7d": 2,
-        "primary_source": "chatgpt.com / ai-assistant"
       },
       {
         "engine_id": "E5_baipiaoji",
@@ -217,12 +217,6 @@
       },
       {
         "engine_id": "F0_agiscorecard_feeder",
-        "page_path": "/how-fast-is-ai-improving",
-        "ext_users_28d": 4,
-        "avg_dwell_sec": 59.2
-      },
-      {
-        "engine_id": "F0_agiscorecard_feeder",
         "page_path": "/dario-amodei-agi-prediction",
         "ext_users_28d": 3,
         "avg_dwell_sec": 75.0
@@ -238,6 +232,12 @@
         "page_path": "/en/guide/portable-ac-leaking-water.html",
         "ext_users_28d": 4,
         "avg_dwell_sec": 49.0
+      },
+      {
+        "engine_id": "E1_getecoback_de_au",
+        "page_path": "/guide/heizung-20-qm.html",
+        "ext_users_28d": 2,
+        "avg_dwell_sec": 93.0
       }
     ],
     "mobile_drop_engines": [
@@ -247,17 +247,12 @@
   },
   "ten_engine_ops_health": {
     "checked": true,
-    "fleet_wow_engaged_delta_pct": -29.1,
+    "fleet_wow_engaged_delta_pct": -17.4,
     "contracting_engines": [
       {
-        "engine_id": "E5_baipiaoji",
-        "wow_engaged_pct": -37.5,
-        "prev_7d": 24.0
-      },
-      {
         "engine_id": "F0_agiscorecard_feeder",
-        "wow_engaged_pct": -64.3,
-        "prev_7d": 14.0
+        "wow_engaged_pct": -61.5,
+        "prev_7d": 13.0
       }
     ],
     "active_engines_7d": 10,
@@ -267,20 +262,6 @@
     "recommended_grade_ceiling": "A+"
   },
   "auto_cro_actions": [
-    {
-      "id": "CRO_FLEET_WOW_SEVERE_CONTRACTION",
-      "severity": "P0",
-      "engine": "FLEET_ALL_ENGINES",
-      "leak_type": "TRAFFIC_WOW_CONTRACTION",
-      "auto_owner": "morning_cro_0700",
-      "evidence": "GA4 v2 fleet external engaged sessions contracted -29.1% WoW (prev_7d=55).",
-      "concrete_fix": "Execute multi-engine external acquisition breakout (DR96 leaderboard/dataset + Dual A2A/SKILL + IndexNow + Ship-Loudly drop).",
-      "target_files": [
-        "data/opc-ga4-truth.json",
-        "data/opc-cro-coo-scorecard.json"
-      ],
-      "verification_cmd": "python3 tools/fleet/opc_cro_coo_scorecard.py --selftest --write"
-    },
     {
       "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
       "severity": "P1",
@@ -316,7 +297,7 @@
       "engine": "E2_siteready_b2b",
       "leak_type": "STAGE_1_FEEDER_BRIDGE_GAP",
       "auto_owner": "morning_cro_0700",
-      "evidence": "Live GA4 v2 shows Bing/ChatGPT readers dwelling on agiscorecard deep articles with 0 BOFU bridge clicks: /aschenbrenner-q3-2026-letter (7u, 78.9s), /situational-awareness-predictions (5u, 50.6s), /how-fast-is-ai-improving (4u, 59.2s).",
+      "evidence": "Live GA4 v2 shows Bing/ChatGPT readers dwelling on agiscorecard deep articles with 0 BOFU bridge clicks: /aschenbrenner-q3-2026-letter (7u, 78.9s), /situational-awareness-predictions (5u, 50.6s), /dario-amodei-agi-prediction (3u, 75.0s).",
       "concrete_fix": "Inject contextual SiteReady AI-Readiness / SourceRadar BOFU bridge card onto top trafficked agiscorecard deep articles.",
       "target_files": [
         "sites/agiscorecard/tools/build_home_focus.py"
@@ -355,7 +336,7 @@
       "engine": "E5_baipiaoji",
       "leak_type": "CONVERSION_FUNNEL_DROPOFF",
       "auto_owner": "morning_cro_0700",
-      "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/152 views < 2.0%).",
+      "evidence": "BaiPiaoJi post-submit CTR is 0.0% (0/153 views < 2.0%).",
       "concrete_fix": "Sharpen post-submit OAuth/Creem $29/$79 instant dofollow value proof and keep search_empty < 25%.",
       "target_files": [
         "sites/baipiaoji/lib/search-results.mjs",
@@ -364,25 +345,12 @@
       "verification_cmd": "node --test sites/baipiaoji/tests/*.test.mjs"
     },
     {
-      "id": "CRO_GA4_WOW_CONTRACTION_E5",
-      "severity": "P1",
-      "engine": "E5_baipiaoji",
-      "leak_type": "ENGINE_WOW_CONTRACTION",
-      "auto_owner": "morning_cro_0700",
-      "evidence": "E5_baipiaoji external engaged sessions contracted -37.5% WoW (prev_7d=24).",
-      "concrete_fix": "Clone top sprouting external queries, verify IndexNow/crawl-diet, and ship an off-site DR96/viral artifact drop.",
-      "target_files": [
-        "data/opc-ga4-truth.json"
-      ],
-      "verification_cmd": "python3 tools/fleet/opc_rsi_pain_miner.py --write"
-    },
-    {
       "id": "CRO_GA4_WOW_CONTRACTION_F0",
       "severity": "P1",
       "engine": "F0_agiscorecard_feeder",
       "leak_type": "ENGINE_WOW_CONTRACTION",
       "auto_owner": "morning_cro_0700",
-      "evidence": "F0_agiscorecard_feeder external engaged sessions contracted -64.3% WoW (prev_7d=14).",
+      "evidence": "F0_agiscorecard_feeder external engaged sessions contracted -61.5% WoW (prev_7d=13).",
       "concrete_fix": "Clone top sprouting external queries, verify IndexNow/crawl-diet, and ship an off-site DR96/viral artifact drop.",
       "target_files": [
         "data/opc-ga4-truth.json"
@@ -421,7 +389,7 @@
       "engine": "E5_baipiaoji",
       "leak_type": "MOBILE_ENGAGEMENT_DROP",
       "auto_owner": "morning_cro_0700",
-      "evidence": "GA4 v2 device split shows mobile carries 43.7% of external users on E5_baipiaoji but <45% of desktop average dwell.",
+      "evidence": "GA4 v2 device split shows mobile carries 41.1% of external users on E5_baipiaoji but <45% of desktop average dwell.",
       "concrete_fix": "Audit top mobile landing URLs at 375px/360px so primary calculator/action card appears above the first mobile fold.",
       "target_files": [
         "tools/fleet/opc_customer_ux_audit.py"
