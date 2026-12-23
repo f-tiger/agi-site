@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-22T09:35:44Z",
+  "checkedAt": "2026-12-23T09:09:32Z",
   "sources": [
     {
       "id": "openai",
       "company": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
-      "checkedAt": "2026-12-22T09:35:44Z",
-      "lastSuccessAt": "2026-12-22T09:35:44Z",
+      "checkedAt": "2026-12-23T09:09:32Z",
+      "lastSuccessAt": "2026-12-23T09:09:32Z",
       "ok": true,
       "error": null
     },
@@ -14,8 +14,8 @@
       "id": "anthropic",
       "company": "Anthropic",
       "url": "https://www.anthropic.com/news",
-      "checkedAt": "2026-12-22T09:35:44Z",
-      "lastSuccessAt": "2026-12-22T09:35:44Z",
+      "checkedAt": "2026-12-23T09:09:32Z",
+      "lastSuccessAt": "2026-12-23T09:09:32Z",
       "ok": true,
       "error": null
     },
@@ -23,8 +23,8 @@
       "id": "meta",
       "company": "Meta",
       "url": "https://about.fb.com/news/feed/",
-      "checkedAt": "2026-12-22T09:35:44Z",
-      "lastSuccessAt": "2026-12-22T09:35:44Z",
+      "checkedAt": "2026-12-23T09:09:32Z",
+      "lastSuccessAt": "2026-12-23T09:09:32Z",
       "ok": true,
       "error": null
     },
@@ -32,7 +32,7 @@
       "id": "xai",
       "company": "xAI / SpaceX",
       "url": "https://x.ai/news",
-      "checkedAt": "2026-12-22T09:35:44Z",
+      "checkedAt": "2026-12-23T09:09:32Z",
       "lastSuccessAt": "2026-10-31T16:20:44Z",
       "ok": false,
       "error": "http_403"
@@ -41,13 +41,53 @@
       "id": "deepmind",
       "company": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "checkedAt": "2026-12-22T09:35:44Z",
-      "lastSuccessAt": "2026-12-22T09:35:44Z",
+      "checkedAt": "2026-12-23T09:09:32Z",
+      "lastSuccessAt": "2026-12-23T09:09:32Z",
       "ok": true,
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "485b3725f878d0a2ea3e616c",
+      "company": "OpenAI",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "publishedAt": "2026-12-22T19:00:00Z",
+      "discoveredAt": "2026-12-23T09:09:32Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "405742c61e44c0a92470f34c",
+      "company": "Google DeepMind",
+      "title": "Bringing real-time security oversight to AI agents",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+      "publishedAt": "2026-12-22T14:02:46Z",
+      "discoveredAt": "2026-12-23T09:09:32Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "bcb138e2775990be69911346",
+      "company": "OpenAI",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "publishedAt": "2026-12-22T12:00:00Z",
+      "discoveredAt": "2026-12-23T09:09:32Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
+    {
+      "id": "f0d10c2831494cc6f6aca051",
+      "company": "OpenAI",
+      "title": "Opening an OpenAI Office in Canada",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "publishedAt": "2026-12-22T00:00:00Z",
+      "discoveredAt": "2026-12-23T09:09:32Z",
+      "signal": "neutral",
+      "reviewStatus": "automatic"
+    },
     {
       "id": "33203439d49b8a58fa214803",
       "company": "Meta",
@@ -2775,7 +2815,7 @@
       "url": "https://deepmind.google/blog/advancing-private-ai-compute-with-secure-server-side-memory",
       "publishedAt": "2026-09-23T16:00:57Z",
       "discoveredAt": "2026-10-31T15:47:37Z",
-      "signal": "infrastructure",
+      "signal": "neutral",
       "reviewStatus": "automatic"
     },
     {
