@@ -1,22 +1,133 @@
 {
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 107,
-  "fetched_fail": 20,
-  "pending": 13,
+  "fetched_ok": 105,
+  "fetched_fail": 22,
+  "pending": 8,
   "items": [
     {
       "slug": "deepl",
       "url": "https://www.deepl.com/pricing",
-      "confirmed": "2026-12-22",
-      "first_seen": "2026-12-21",
+      "confirmed": "2026-12-23",
+      "first_seen": "2026-12-22",
       "added": [
-        "86b"
+        "1k",
+        "1mb",
+        "3gb"
       ],
       "removed": [
-        "2m"
+        "0k",
+        "211m",
+        "80m",
+        "86b"
       ],
       "checked_then": "2026-09-21"
+    },
+    {
+      "slug": "ollama",
+      "url": "https://github.com/ollama/ollama",
+      "confirmed": "2026-12-23",
+      "first_seen": "2026-12-22",
+      "added": [
+        "19.8k",
+        "191.1k"
+      ],
+      "removed": [
+        "19.7k",
+        "190.8k"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "framer",
+      "url": "https://framer.com/pricing",
+      "confirmed": "2026-12-23",
+      "first_seen": "2026-12-22",
+      "added": [
+        "$20",
+        "22m",
+        "€0",
+        "€10",
+        "€20/mo",
+        "€30"
+      ],
+      "removed": [
+        "10,000credits",
+        "100,000credits",
+        "15,000credits",
+        "20,000credits",
+        "3,000credits",
+        "30,000credits",
+        "5,000credits",
+        "50,000credits"
+      ],
+      "checked_then": "2026-08-06"
+    },
+    {
+      "slug": "n8n",
+      "url": "https://docs.n8n.io",
+      "confirmed": "2026-12-23",
+      "first_seen": "2026-12-22",
+      "added": [
+        "7days"
+      ],
+      "removed": [
+        "6days"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "lovable",
+      "url": "https://docs.lovable.dev",
+      "confirmed": "2026-12-23",
+      "first_seen": "2026-12-22",
+      "added": [
+        "110%",
+        "120%",
+        "1b",
+        "35%",
+        "40%",
+        "45%",
+        "60%",
+        "65%",
+        "70%",
+        "85%"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-03"
+    },
+    {
+      "slug": "aippt",
+      "url": "https://aippt.cn",
+      "confirmed": "2026-12-23",
+      "first_seen": "2026-12-22",
+      "added": [],
+      "removed": [
+        "0元",
+        "1000次",
+        "100mb",
+        "100次",
+        "10个",
+        "150次",
+        "2个",
+        "30个",
+        "50次",
+        "5分钟",
+        "600mb",
+        "6个"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "zhipu-glm",
+      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
+      "confirmed": "2026-12-23",
+      "first_seen": "2026-12-22",
+      "added": [],
+      "removed": [
+        "78b"
+      ],
+      "checked_then": "2026-08-01"
     },
     {
       "slug": "exa",
@@ -28,19 +139,6 @@
         "$500"
       ],
       "checked_then": "2026-08-13"
-    },
-    {
-      "slug": "n8n",
-      "url": "https://docs.n8n.io",
-      "confirmed": "2026-12-22",
-      "first_seen": "2026-12-21",
-      "added": [
-        "6days"
-      ],
-      "removed": [
-        "3days"
-      ],
-      "checked_then": "2026-08-04"
     },
     {
       "slug": "replit",
@@ -65,17 +163,6 @@
         "5.6k"
       ],
       "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "zhipu-glm",
-      "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
-      "confirmed": "2026-12-22",
-      "first_seen": "2026-12-21",
-      "added": [],
-      "removed": [
-        "5m"
-      ],
-      "checked_then": "2026-08-01"
     },
     {
       "slug": "tongyi",
@@ -111,21 +198,6 @@
       "checked_then": "2026-08-04"
     },
     {
-      "slug": "ollama",
-      "url": "https://github.com/ollama/ollama",
-      "confirmed": "2026-12-20",
-      "first_seen": "2026-12-19",
-      "added": [
-        "190.8k",
-        "2.5k"
-      ],
-      "removed": [
-        "190.7k",
-        "2.4k"
-      ],
-      "checked_then": "2026-08-04"
-    },
-    {
       "slug": "krea",
       "url": "https://krea.ai/pricing",
       "confirmed": "2026-12-20",
@@ -154,18 +226,6 @@
         "2,222images",
         "257images",
         "277images"
-      ],
-      "checked_then": "2026-08-06"
-    },
-    {
-      "slug": "framer",
-      "url": "https://framer.com/pricing",
-      "confirmed": "2026-12-19",
-      "first_seen": "2026-12-18",
-      "added": [],
-      "removed": [
-        "$20/mo",
-        "22m"
       ],
       "checked_then": "2026-08-06"
     },
@@ -242,18 +302,6 @@
       "removed": [
         "0m",
         "7m"
-      ],
-      "checked_then": "2026-08-03"
-    },
-    {
-      "slug": "lovable",
-      "url": "https://docs.lovable.dev",
-      "confirmed": "2026-12-17",
-      "first_seen": "2026-12-16",
-      "added": [],
-      "removed": [
-        "21b",
-        "5b"
       ],
       "checked_then": "2026-08-03"
     },

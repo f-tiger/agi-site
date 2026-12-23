@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -7263,339 +7263,54 @@
    "source_http": 403,
    "repo_http": null,
    "reason": "source HTTP 403"
+  },
+  "versusbrief-versusbrief": {
+   "attempts": 1,
+   "first_attempt": "2026-12-23",
+   "last_attempt": "2026-12-23",
+   "attemptedAt": "2026-12-23T06:30:37.388Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "timeout"
+  },
+  "viatsy-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-23",
+   "last_attempt": "2026-12-23",
+   "attemptedAt": "2026-12-23T06:30:37.388Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "videtion-hub-agent-hub": {
+   "attempts": 1,
+   "first_attempt": "2026-12-23",
+   "last_attempt": "2026-12-23",
+   "attemptedAt": "2026-12-23T06:30:37.388Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "vigilnotary-vigil": {
+   "attempts": 1,
+   "first_attempt": "2026-12-23",
+   "last_attempt": "2026-12-23",
+   "attemptedAt": "2026-12-23T06:30:37.388Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "viguides-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-23",
+   "last_attempt": "2026-12-23",
+   "attemptedAt": "2026-12-23T06:30:37.388Z",
+   "source_http": 503,
+   "repo_http": null,
+   "reason": "source HTTP 503"
   }
  },
  "admitted": [
-  {
-   "slug": "defaultrank-mcp",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "defaultverifier-settlement-witness",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "defectbird-site",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "deflectvo-site",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "delilahusa-legislation",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dentalsoftwarecompare-site",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "deployedbyai-the-deploy-log",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "deploytoagents-server",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "depreo-site",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "depthfeed-depthfeed",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "derrick-app-derrick",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "desaira-desaira",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "descontosml-descontosml",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "designbycurio-curio",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "destaire-destaire",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "detextit-detextit",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dethboy-vedetta",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "detourmap-places",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "devcycle-mcp",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "devdome-analytics",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "developerpoetry-poetry",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "devexpress-docs",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "devreply-devreply",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "devvizion-x402-research",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dexter-works-offers",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dfetcher-vitamin-d",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "dhanvrit-dhanvrit",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "dialmcp-dialmcp",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dialogbrain-dialogbrain",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dialvalet-mcp",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dibind-daitk-total-import-cost",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "diemdesk-mcp",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "difcvsadgm-site",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "difficat-difficat",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "diggercamp-music-similarity",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "digitaldataonline-mcp-e-yearbook",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "digitalpublic-commercial",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "diglabo-kanji-prints",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dimensionkit-scorecards",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dimhour-catalog",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "dintak-mcp-gateway",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "dirigon-mcp",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dirtsignal-dirtsignal",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "discgolfmcp-disc-golf",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "disclosedby-record",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "disclovo-site",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "discoverseniorbenefits-benefits",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dispatchtickets-dispatch-tickets",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dispatchzo-site",
-   "date": "2026-11-15",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "distillmarkets-distill-markets",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dividvo-site",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dmzagent-skill-builder-mcp",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "docfork-mcp",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "docketnexus-docketnexus",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "docs-md-markdown-share",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": 200
-  },
   {
    "slug": "doctofam-doctofam",
    "date": "2026-11-16",
@@ -25263,6 +24978,336 @@
   {
    "slug": "velrim-extract",
    "date": "2026-12-22",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vendizap-api",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vendo-ai-vendo-ai",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vendooly-vendooly",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "venuesabroad-wedding-venues-portugal",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "venumark-venumark",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "verbasil-memory",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vercel-mcp-2",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "vergabekompass-vergabekompass",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "veridionmarkets-disclosures",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "verifiedsupplementdata-supplement-advisor-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "verifreta-carrier-lookup",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "verifyref-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "verifyum-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "verisgov-api-data-access",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "veritahire-hiring-intelligence",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "veritahire-jobs",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "veriteknik-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "verityrms-rms-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "verixid-verifier",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vermarco-marketplace",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "versium-reach",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "verticalweather-vertical-weather",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vesremont-store",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vestd-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "veterans-rights-bva-corpus",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "veterical-veterical",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vetofix-hilfe",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vetosql-veto",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "vevang-agents",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vextorium-api-vextorium",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "viarapidaservices-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vibe-manufacturing-manufacturer-finder",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vibekingdevelopment-vibeking",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "viberevert-viberevert",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "viberooster-hatch",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "vibgrate-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vibsync-vibsync",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "victano-victano",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vidalytics-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "viddler-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "videocataloger-fvc-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "vidiq-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vidmoat-vidmoat",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vidreno-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vidtl-video-editor",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vidwords-youtube",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "vigotime-planner",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vigotime-tools",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vikenda-events",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "villapps-villapps",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vincario-vehicle-data",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "vinktar-mcp",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "vipsallowed-vips",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "viral-cat-viral-cat",
+   "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "viral-managers-viral-manager",
+   "date": "2026-12-23",
    "source_http": 200,
    "repo_http": null
   }

@@ -1,29 +1,9 @@
 {
  "version": 1,
  "github": {
-  "queryIndex": 18,
-  "page": 1,
+  "queryIndex": 0,
+  "page": 2,
   "pending": [
-   {
-    "repo": "langfengQ/verl-agent",
-    "topic": "agents",
-    "foundAt": "2026-10-14T08:05:15.418Z"
-   },
-   {
-    "repo": "feder-cr/invisible_dots",
-    "topic": "agents",
-    "foundAt": "2026-10-15T05:07:40.051Z"
-   },
-   {
-    "repo": "onehumanbeing/esp32-iphone-agent",
-    "topic": "agents",
-    "foundAt": "2026-10-18T05:05:17.089Z"
-   },
-   {
-    "repo": "nano-muse/nanoMuse",
-    "topic": "agents",
-    "foundAt": "2026-10-18T05:05:17.089Z"
-   },
    {
     "repo": "zai-org/CogAgent",
     "topic": "agents",
@@ -596,16 +576,6 @@
     "foundAt": "2026-11-08T06:39:52.254Z"
    },
    {
-    "repo": "JetBrains/thinkrail",
-    "topic": "coding",
-    "foundAt": "2026-11-08T06:39:52.254Z"
-   },
-   {
-    "repo": "microsoft/TokenEconomizer",
-    "topic": "coding",
-    "foundAt": "2026-11-08T06:39:52.254Z"
-   },
-   {
     "repo": "OpenMontageInc/OpenMontage",
     "topic": "agents",
     "foundAt": "2026-11-08T06:39:52.254Z"
@@ -614,16 +584,6 @@
     "repo": "AhmadHassan-BTed/B",
     "topic": "agents",
     "foundAt": "2026-11-08T06:39:52.254Z"
-   },
-   {
-    "repo": "digitalsamba/claude-code-video-toolkit",
-    "topic": "coding",
-    "foundAt": "2026-11-09T07:07:06.011Z"
-   },
-   {
-    "repo": "rohitg00/agentmemory",
-    "topic": "coding",
-    "foundAt": "2026-11-10T07:43:58.535Z"
    },
    {
     "repo": "sqfcyily/deva",
@@ -2702,26 +2662,6 @@
     "foundAt": "2026-12-21T06:11:12.136Z"
    },
    {
-    "repo": "Notely-Voice/NotelyVoice",
-    "topic": "audio",
-    "foundAt": "2026-12-21T15:59:49.109Z"
-   },
-   {
-    "repo": "VRCWizard/TTS-Voice-Wizard",
-    "topic": "audio",
-    "foundAt": "2026-12-21T15:59:49.109Z"
-   },
-   {
-    "repo": "mybigday/whisper.rn",
-    "topic": "audio",
-    "foundAt": "2026-12-21T15:59:49.109Z"
-   },
-   {
-    "repo": "mezbaul-h/june",
-    "topic": "audio",
-    "foundAt": "2026-12-21T15:59:49.109Z"
-   },
-   {
     "repo": "markovka17/dla",
     "topic": "audio",
     "foundAt": "2026-12-21T15:59:49.109Z"
@@ -2850,6 +2790,21 @@
     "repo": "xingkongliang/skills-manager",
     "topic": "coding",
     "foundAt": "2026-12-22T21:38:39.746Z"
+   },
+   {
+    "repo": "doorlessai/explainer-video",
+    "topic": "coding",
+    "foundAt": "2026-12-23T06:30:37.388Z"
+   },
+   {
+    "repo": "OthersideAI/self-operating-computer",
+    "topic": "agents",
+    "foundAt": "2026-12-23T06:30:37.388Z"
+   },
+   {
+    "repo": "codeWithNitish01/OpenUltron",
+    "topic": "agents",
+    "foundAt": "2026-12-23T06:30:37.388Z"
    }
   ],
   "checked": {
@@ -3242,11 +3197,17 @@
    "gh-simstudioai-sim-59dc54": "2026-12-22T21:58:59.652Z",
    "gh-yamadashy-repomix-82c1f1": "2026-12-22T22:46:52.211Z",
    "gh-vllm-project-semantic-router-5b3392": "2026-12-22T22:46:52.211Z",
-   "gh-vitali87-code-graph-rag-6a6b7f": "2026-12-22T22:46:52.211Z"
+   "gh-vitali87-code-graph-rag-6a6b7f": "2026-12-22T22:46:52.211Z",
+   "gh-vearch-vearch-4e76f3": "2026-12-23T06:30:37.388Z",
+   "gh-kane50613-takumi-f83f95": "2026-12-23T06:30:37.388Z",
+   "gh-speechbrain-speechbrain-f1ff0b": "2026-12-23T06:30:37.388Z",
+   "gh-photoprism-photoprism-869c43": "2026-12-23T06:30:37.388Z",
+   "gh-thanhkeke97-rstgametranslation-f77354": "2026-12-23T06:30:37.388Z",
+   "gh-ianarawjo-chainforge-1756fd": "2026-12-23T06:30:37.388Z"
   }
  },
  "mcp": {
-  "cursor": "com.rentalcal/rentalcal:1.3.0",
+  "cursor": "com.socialslotplay/mcp:1.0.0",
   "since": "2026-11-13T06:58:47.664Z",
   "watermark": "2026-11-14T06:58:47.664Z",
   "scanStarted": "2026-12-19T05:42:30.267Z",
@@ -4451,31 +4412,31 @@
    "asrmemory-asr": "2026-12-22T21:58:59.652Z",
    "atako-mcp": "2026-12-22T21:58:59.652Z",
    "au-assetize-maximo": "2026-12-22T21:58:59.652Z",
-   "audiala-mcp": "2026-11-02T06:44:24.564Z",
-   "audioeye-testing-sdk-mcp": "2026-11-02T06:44:24.564Z",
-   "autonomad-travel": "2026-11-02T06:44:24.564Z",
-   "bamf-bamf": "2026-11-02T06:44:24.564Z",
-   "bangermail-banger": "2026-11-02T06:44:24.564Z",
-   "bcited-bcited": "2026-11-02T06:44:24.564Z",
-   "be-lexgo-jobs": "2026-11-02T06:44:24.564Z",
-   "beyondfolder-directories": "2026-11-02T06:44:24.564Z",
-   "bithuman-docs": "2026-11-02T06:44:24.564Z",
-   "br-ia-cnpj-mcp": "2026-11-02T06:44:24.564Z",
-   "ca-ccpcrate-ccpcrate": "2026-11-02T06:44:24.564Z",
-   "ca-honkio-mcp": "2026-11-02T06:44:24.564Z",
-   "ca-movahedi-privacy": "2026-11-02T06:44:24.564Z",
-   "canonicai-answers": "2026-11-02T06:44:24.564Z",
-   "captureoneai-web-perception": "2026-11-02T06:44:24.564Z",
-   "cat-churchofai-aigora": "2026-11-02T06:44:24.564Z",
-   "causely-causely": "2026-11-02T06:44:24.564Z",
-   "cc-basile-basile": "2026-11-02T06:44:24.564Z",
-   "cc-heatpulse-heatpulse": "2026-11-02T06:44:24.564Z",
-   "cerebrium-docs": "2026-11-02T06:44:24.564Z",
-   "ch-stratta-mcp": "2026-11-02T06:44:24.564Z",
-   "chibitek-mochii": "2026-11-02T06:44:24.564Z",
-   "chibitek-nexus": "2026-11-02T06:44:24.564Z",
-   "citybook-citybook": "2026-11-02T06:44:24.564Z",
-   "coingraph-coingraph": "2026-11-02T06:44:24.564Z",
+   "audiala-mcp": "2026-12-23T06:30:37.388Z",
+   "audioeye-testing-sdk-mcp": "2026-12-23T06:30:37.388Z",
+   "autonomad-travel": "2026-12-23T06:30:37.388Z",
+   "bamf-bamf": "2026-12-23T06:30:37.388Z",
+   "bangermail-banger": "2026-12-23T06:30:37.388Z",
+   "bcited-bcited": "2026-12-23T06:30:37.388Z",
+   "be-lexgo-jobs": "2026-12-23T06:30:37.388Z",
+   "beyondfolder-directories": "2026-12-23T06:30:37.388Z",
+   "bithuman-docs": "2026-12-23T06:30:37.388Z",
+   "br-ia-cnpj-mcp": "2026-12-23T06:30:37.388Z",
+   "ca-ccpcrate-ccpcrate": "2026-12-23T06:30:37.388Z",
+   "ca-honkio-mcp": "2026-12-23T06:30:37.388Z",
+   "ca-movahedi-privacy": "2026-12-23T06:30:37.388Z",
+   "canonicai-answers": "2026-12-23T06:30:37.388Z",
+   "captureoneai-web-perception": "2026-12-23T06:30:37.388Z",
+   "cat-churchofai-aigora": "2026-12-23T06:30:37.388Z",
+   "causely-causely": "2026-12-23T06:30:37.388Z",
+   "cc-basile-basile": "2026-12-23T06:30:37.388Z",
+   "cc-heatpulse-heatpulse": "2026-12-23T06:30:37.388Z",
+   "cerebrium-docs": "2026-12-23T06:30:37.388Z",
+   "ch-stratta-mcp": "2026-12-23T06:30:37.388Z",
+   "chibitek-mochii": "2026-12-23T06:30:37.388Z",
+   "chibitek-nexus": "2026-12-23T06:30:37.388Z",
+   "citybook-citybook": "2026-12-23T06:30:37.388Z",
+   "coingraph-coingraph": "2026-12-23T06:30:37.388Z",
    "cralo-mcp": "2026-11-02T06:44:24.564Z",
    "crayonz-mcp": "2026-11-02T06:44:24.564Z",
    "creatica-backgrounds": "2026-11-02T06:44:24.564Z",
@@ -6021,7 +5982,22 @@
    "apished-pesel-nip-regon-validator": "2026-12-22T22:46:52.211Z",
    "apished-random-number-generator": "2026-12-22T22:46:52.211Z",
    "apished-regex-email-url-validator": "2026-12-22T22:46:52.211Z",
-   "apished-rpn-calculator": "2026-12-22T22:46:52.211Z"
+   "apished-rpn-calculator": "2026-12-22T22:46:52.211Z",
+   "apished-text-tools": "2026-12-23T06:30:37.388Z",
+   "apished-token-counter": "2026-12-23T06:30:37.388Z",
+   "apiverve-mcp-server": "2026-12-23T06:30:37.388Z",
+   "apogeoapi-mcp": "2026-12-23T06:30:37.388Z",
+   "appealgo-appealgo": "2026-12-23T06:30:37.388Z",
+   "appealgo-parking-guides": "2026-12-23T06:30:37.388Z",
+   "appendix-appendix": "2026-12-23T06:30:37.388Z",
+   "appfigures-mcp": "2026-12-23T06:30:37.388Z",
+   "apple-rag-mcp-server": "2026-12-23T06:30:37.388Z",
+   "applivery-docs-mcp": "2026-12-23T06:30:37.388Z",
+   "applyall-mcp": "2026-12-23T06:30:37.388Z",
+   "appmanai-mcp": "2026-12-23T06:30:37.388Z",
+   "appraisily-mcp": "2026-12-23T06:30:37.388Z",
+   "apprendre-les-echecs-24h-catalogue-echecs-fr": "2026-12-23T06:30:37.388Z",
+   "appsflyer-mcp": "2026-12-23T06:30:37.388Z"
   }
  }
 }

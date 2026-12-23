@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-22T22:47:51.070Z",
+  "lastRun": "2026-12-23T06:32:03.679Z",
   "status": "degraded",
   "checkedSources": 5,
   "queue": [
@@ -109,19 +109,19 @@
       "caseId": "synthesia",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.synthesia.io/post/100-million-revenue-adobe-investment",
-      "lastChecked": "2026-12-18T15:46:38.308Z"
+      "lastChecked": "2026-12-23T06:32:03.679Z"
     },
     {
       "caseId": "heygen",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.heygen.com/blog/heygen-surpasses-200m-arr",
-      "lastChecked": "2026-12-18T23:28:33.102Z"
+      "lastChecked": "2026-12-23T06:32:03.679Z"
     },
     {
       "caseId": "glean",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.glean.com/press/glean-surpasses-200m-in-arr-for-enterprise-ai-doubling-revenue-in-nine-months",
-      "lastChecked": "2026-12-18T23:28:33.102Z"
+      "lastChecked": "2026-12-23T06:32:03.679Z"
     },
     {
       "caseId": "harvey",
@@ -626,11 +626,11 @@
     "midjourney|https://www.cbinsights.com/research/midjourney-revenue-valuation/": {
       "caseId": "midjourney",
       "sourceUrl": "https://www.cbinsights.com/research/midjourney-revenue-valuation/",
-      "lastAttempt": "2026-12-18T15:46:38.308Z",
+      "lastAttempt": "2026-12-23T06:32:03.679Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-12-18T15:46:38.308Z",
-      "lastHash": "5124cd37acd60d4fd9bbd839fd1b42b7213fa60fdead11e44e52fc185dca51b0",
+      "lastSuccess": "2026-12-23T06:32:03.679Z",
+      "lastHash": "54ef5181e07338b74a44a15fcedd7c248a1db064891df7117ed41034d87cbc1c",
       "hash": "a3a469a1a583d0748bd575b1a16e6b0cdba7fad50caf1056adb53efeaca8e70e",
       "simhash": "a6082704b4c1a81e",
       "words": 387,
@@ -639,7 +639,7 @@
     "synthesia|https://www.synthesia.io/post/100-million-revenue-adobe-investment": {
       "caseId": "synthesia",
       "sourceUrl": "https://www.synthesia.io/post/100-million-revenue-adobe-investment",
-      "lastAttempt": "2026-12-18T15:46:38.308Z",
+      "lastAttempt": "2026-12-23T06:32:03.679Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -647,7 +647,7 @@
     "heygen|https://www.heygen.com/blog/heygen-surpasses-200m-arr": {
       "caseId": "heygen",
       "sourceUrl": "https://www.heygen.com/blog/heygen-surpasses-200m-arr",
-      "lastAttempt": "2026-12-18T23:28:33.102Z",
+      "lastAttempt": "2026-12-23T06:32:03.679Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -655,10 +655,10 @@
     "photoroom|https://help.photoroom.com/en/articles/9626719-what-is-photoroom": {
       "caseId": "photoroom",
       "sourceUrl": "https://help.photoroom.com/en/articles/9626719-what-is-photoroom",
-      "lastAttempt": "2026-12-18T23:28:33.102Z",
+      "lastAttempt": "2026-12-23T06:32:03.679Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-12-18T23:28:33.102Z",
+      "lastSuccess": "2026-12-23T06:32:03.679Z",
       "lastHash": "66e98277f2a2fe7ff23bbfb09f2d37283f3fdba2da8a5c3daa015ed39770a823",
       "hash": "66e98277f2a2fe7ff23bbfb09f2d37283f3fdba2da8a5c3daa015ed39770a823",
       "simhash": "2ad22595e494c99c",
@@ -668,7 +668,7 @@
     "glean|https://www.glean.com/press/glean-surpasses-200m-in-arr-for-enterprise-ai-doubling-revenue-in-nine-months": {
       "caseId": "glean",
       "sourceUrl": "https://www.glean.com/press/glean-surpasses-200m-in-arr-for-enterprise-ai-doubling-revenue-in-nine-months",
-      "lastAttempt": "2026-12-18T23:28:33.102Z",
+      "lastAttempt": "2026-12-23T06:32:03.679Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1191,16 +1191,21 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 21,
+  "cursor": 26,
   "errors": [
     {
-      "caseId": "lovable",
-      "sourceUrl": "https://lovable.dev/blog/agent",
+      "caseId": "synthesia",
+      "sourceUrl": "https://www.synthesia.io/post/100-million-revenue-adobe-investment",
       "reason": "body-limit"
     },
     {
-      "caseId": "elevenlabs",
-      "sourceUrl": "https://elevenlabs.io/blog/500m-arr-and-new-investors",
+      "caseId": "heygen",
+      "sourceUrl": "https://www.heygen.com/blog/heygen-surpasses-200m-arr",
+      "reason": "body-limit"
+    },
+    {
+      "caseId": "glean",
+      "sourceUrl": "https://www.glean.com/press/glean-surpasses-200m-in-arr-for-enterprise-ai-doubling-revenue-in-nine-months",
       "reason": "body-limit"
     }
   ]

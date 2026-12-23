@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "immersive-translate",
-  "opusclip",
-  "tusiart",
-  "elevenlabs",
-  "feishu-miaoji",
-  "google-ai-studio",
-  "ima",
-  "scispace"
+  "tongyi-wanxiang",
+  "wordvice",
+  "ai360",
+  "bing-image",
+  "chatgpt",
+  "liblib",
+  "qoder",
+  "aider"
  ],
- "cursor": "scispace",
+ "cursor": "aider",
  "summary": {
   "ready": 47,
   "empty": 30,
@@ -470,7 +470,7 @@
    "name": "通义万相",
    "cat": "image",
    "reach": 2,
-   "probed": "2026-12-18",
+   "probed": "2026-12-23",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -752,27 +752,27 @@
    "slug": "ai360",
    "name": "360 AI 搜索",
    "cat": "search",
-   "reach": 0,
-   "probed": "2026-12-19",
+   "reach": 1,
+   "probed": "2026-12-23",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://so.360.com/pricing",
      "status": 200,
-     "bytes": 6567,
+     "bytes": 6155,
      "tokens": 0
     },
     {
      "url": "https://so.360.com/price",
      "status": 200,
-     "bytes": 6567,
+     "bytes": 6155,
      "tokens": 0
     },
     {
      "url": "https://so.360.com/plans",
      "status": 200,
-     "bytes": 6567,
+     "bytes": 6155,
      "tokens": 0
     }
    ],
@@ -787,7 +787,7 @@
    "name": "Aider",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-23",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -885,7 +885,7 @@
    "name": "Bing 图像创作",
    "cat": "image",
    "reach": 1,
-   "probed": "2026-12-18",
+   "probed": "2026-12-23",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -979,7 +979,7 @@
    "name": "ChatGPT",
    "cat": "chat",
    "reach": 1,
-   "probed": "2026-12-18",
+   "probed": "2026-12-23",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -993,7 +993,7 @@
    "best": {
     "url": "https://chatgpt.com/pricing",
     "tokens": 7,
-    "excerpt": "a notebook.\\\",\\\"kind\\\":\\\"markdown\\\"},{\\\"markdown\\\":\\\"## 💡 Useful notes\\\",\\\"kind\\\":\\\"markdown\\\"},{\\\"markdown\\\":\\\"Use a $450 planning allowance for two people: $300 for two nights, $120 for meals, and $30 for local transport. Intercity tickets and any tour fees are additional; confirm actual prices before booking. Keep skywatching optional.\\\",\\\"kind\\\":\\\"markdown\\\"}]},{\\\"id\\\":\\\"budget-tracker\\\",\\\"title\\\":\\\"Budget tracker\\\",\\\"prefillPrompt\\\":\\\"Use financial information from connected apps you can access and details I’ve shared to make a budget tracker for this month. Organize income and spending and track my savings goals, using my accounts’ currencies and keeping their totals separate. If no f"
+    "excerpt": "a notebook.\\\",\\\"kind\\\":\\\"markdown\\\"},{\\\"markdown\\\":\\\"## 💡 Useful notes\\\",\\\"kind\\\":\\\"markdown\\\"},{\\\"markdown\\\":\\\"Use a $450 planning allowance for two people: $300 for two nights, $120 for meals, and $30 for local transport. Intercity tickets and any tour fees are additional; confirm actual prices before booking. Keep skywatching optional.\\\",\\\"kind\\\":\\\"markdown\\\"}],\\\"title\\\":\\\"Trip planner\\\",\\\"setupQuestion\\\":\\\"Where would you like to go—or would you like help choosing?\\\",\\\"id\\\":\\\"trip-planner\\\",\\\"prompt\\\":\\\"Make a flexible itinerary and planning checklist using the trip details I’ve shared. Include ideas for activities, transport, and accommodation, keeping confirmed bookings easy to identi"
    }
   },
   "codebuddy": {
@@ -2378,7 +2378,7 @@
    "name": "Qoder（阿里）",
    "cat": "coding",
    "reach": 1,
-   "probed": "2026-12-19",
+   "probed": "2026-12-23",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -2919,8 +2919,8 @@
    "slug": "liblib",
    "name": "LiblibAI 哩布哩布",
    "cat": "image",
-   "reach": 2,
-   "probed": "2026-12-18",
+   "reach": 1,
+   "probed": "2026-12-23",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -2984,7 +2984,7 @@
    "name": "Wordvice AI",
    "cat": "writing",
    "reach": 2,
-   "probed": "2026-12-18",
+   "probed": "2026-12-23",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -3003,7 +3003,7 @@
     {
      "url": "https://wordvice.ai/plans",
      "status": 200,
-     "bytes": 598894,
+     "bytes": 600000,
      "tokens": 20
     }
    ],
