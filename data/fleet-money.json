@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T15:28:10+00:00",
+ "generated": "2026-12-23T22:39:31+00:00",
  "note": "aggregate counts read from each site's public pulse/reach endpoint; owner_reported figures are hand-entered from PartnerNet screenshots with their data window and are never extrapolated",
  "sites": [
   {
@@ -7,7 +7,7 @@
    "via": "endpoint",
    "money": {
     "days": 28,
-    "affiliate_click_28d": 16,
+    "affiliate_click_28d": 14,
     "affiliate_click_us_market_28d": 0,
     "affiliate_click_amazon_com_28d": 0,
     "affiliate_diagnostics": {
@@ -15,36 +15,36 @@
      "legacy_window": "28d key includes today plus 28 previous UTC dates",
      "timezone": "UTC",
      "complete_28d": {
-      "start": "2026-11-24",
-      "end_exclusive": "2026-12-22",
-      "clicks": 15
+      "start": "2026-11-25",
+      "end_exclusive": "2026-12-23",
+      "clicks": 14
      },
      "recent_7d": {
-      "start": "2026-12-15",
-      "end_exclusive": "2026-12-22",
-      "clicks": 3
+      "start": "2026-12-16",
+      "end_exclusive": "2026-12-23",
+      "clicks": 2
      },
      "previous_7d": {
-      "start": "2026-12-08",
-      "end_exclusive": "2026-12-15",
-      "clicks": 3
+      "start": "2026-12-09",
+      "end_exclusive": "2026-12-16",
+      "clicks": 4
      },
-     "today_partial": 1,
+     "today_partial": 0,
      "markets_28d": {
-      "de": 15,
+      "de": 14,
       "us": 0,
       "unknown": 0
      },
      "destinations_28d": {
       "product": 4,
-      "search": 11,
+      "search": 10,
       "prime_trial": 0,
       "other_or_unknown": 0
      },
      "winter_cro_beacon": {
       "complete_28d": 2,
-      "recent_7d": 2,
-      "previous_7d": 0,
+      "recent_7d": 0,
+      "previous_7d": 2,
       "today_partial": 0,
       "dp_28d": 0,
       "search_28d": 2
@@ -57,7 +57,7 @@
     "member_orders_by_state": {}
    },
    "summary": {
-    "affiliate_click_28d": 16,
+    "affiliate_click_28d": 14,
     "paid_orders": 0,
     "subscribers": 1
    }
@@ -70,9 +70,9 @@
     "subscribers": 5,
     "ev_calc_use_28d": 5,
     "ev_tool_click_28d": 6,
-    "pv_advertise_28d": 299,
-    "pv_audits_28d": 99,
-    "pv_workbench_28d": 407,
+    "pv_advertise_28d": 292,
+    "pv_audits_28d": 84,
+    "pv_workbench_28d": 370,
     "member_orders_by_state": {},
     "discuss_profiles": 0
    },
@@ -100,8 +100,8 @@
     "proofkit_order_definition": "BPJ membership orders first attributed to the customer quote studio; states are not export counts or profit. Other membership tools and older orders excluded; failed query is null.",
     "proofkit_orders_complete_utc": {
      "window": {
-      "start": "2026-11-24",
-      "end_exclusive": "2026-12-22",
+      "start": "2026-11-25",
+      "end_exclusive": "2026-12-23",
       "complete_days": 28,
       "date_basis": "UTC"
      },
@@ -120,16 +120,16 @@
      "paid": 0
     },
     "proposal_deck_order_window": {
-     "start": "2026-11-24",
-     "end_exclusive": "2026-12-22",
+     "start": "2026-11-25",
+     "end_exclusive": "2026-12-23",
      "complete_days": 28,
      "date_basis": "UTC"
     },
     "proposal_deck_order_definition": "Membership orders first attributed to ProposalDeck and created during this complete UTC window, classified at its exclusive end. Paid means a confirmed payment recorded by then. Each order is counted once. Buyer, cloud delivery and profit metrics require separate records. A failed read is null.",
     "trade_workbench_orders_complete_utc": {
      "window": {
-      "start": "2026-11-24",
-      "end_exclusive": "2026-12-22",
+      "start": "2026-11-25",
+      "end_exclusive": "2026-12-23",
       "complete_days": 28,
       "date_basis": "UTC"
      },
@@ -141,9 +141,9 @@
      "definition": "Membership orders first attributed to the trade workbench and created in this complete UTC window, classified at its exclusive end. Paid means a confirmed payment recorded by then. Orders count once. A failed read is null."
     },
     "scope_note": "Inventory/state counts are lifetime unless a metric explicitly says window; go_28d and biz_28d retain legacy names and use the requested window. Video-order states are windowed. These are not an attributed acquisition funnel.",
-    "submissions_total": 980,
-    "go_28d": 109,
-    "biz_28d": 1715,
+    "submissions_total": 991,
+    "go_28d": 106,
+    "biz_28d": 1732,
     "claims_verified": 0,
     "attestations_queued": 0
    },
@@ -177,9 +177,9 @@
      "web3_bsc_usdt": true,
      "card_checkout": true
     },
-    "calc_use_28d": 3,
-    "creem_checkout_click_28d": 159,
-    "mcp_call_28d": 244,
+    "calc_use_28d": 4,
+    "creem_checkout_click_28d": 162,
+    "mcp_call_28d": 252,
     "pick_open_28d": 15,
     "tradetwin_funnel_28d": {},
     "tradetwin_orders_by_state": {
@@ -275,6 +275,6 @@
   "spend_usd_30d": 0,
   "net_usd_30d": null,
   "north_star_resolved_prelogged": 0,
-  "generated": "2026-12-22T15:28:07+00:00"
+  "generated": "2026-12-23T22:39:27+00:00"
  }
 }

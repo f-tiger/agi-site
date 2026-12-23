@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T15:24:26Z",
+ "generated": "2026-12-23T22:39:32Z",
  "window_days": 28,
  "rule": "demand caller = >=10 argument-bearing calls, >=5 distinct days, argument variety >= 1/4 of those calls; ci/operator/indexer never count. Pre-registered 2026-09-24, before anything qualified.",
  "sites": [
@@ -9,19 +9,19 @@
    "exposed": true,
    "missing": [],
    "days": 28,
-   "calls": 247,
+   "calls": 252,
    "ci": 0,
-   "operator": 30,
-   "indexer": 76,
-   "other": 141,
-   "with_args": 47,
+   "operator": 31,
+   "indexer": 77,
+   "other": 144,
+   "with_args": 48,
    "callers": 15,
    "demand_callers": 0,
    "variety": "shape_only",
    "best_caller": {
-    "calls": 24,
-    "days": 16,
-    "shapes": 4
+    "calls": 25,
+    "days": 13,
+    "shapes": 2
    }
   },
   {
@@ -30,26 +30,26 @@
    "exposed": true,
    "missing": [],
    "days": 28,
-   "calls": 576,
+   "calls": 622,
    "by_tool": {
-    "entfeuchter_ablaufcheck": 92,
-    "hitzewelle_vorschau": 86,
+    "entfeuchter_ablaufcheck": 95,
+    "hitzewelle_vorschau": 91,
     "luftreiniger_ersatzfilter_zuordnung": 41,
     "klimaanlage_filterpflege_check": 22,
     "entfeuchter_leerer_tank_check": 22,
     "mobile_klima_einlagern_check": 21,
-    "entfeuchter_kalt_modellbeleg": 18,
-    "fenster_beschlag_einordnen": 13,
+    "entfeuchter_kalt_modellbeleg": 21,
+    "fenster_beschlag_einordnen": 16,
     "ab_haushaltsversuch_stoerfaktoren": 12,
     "abluftplatte_lochposition_pruefen": 11
    },
    "ci": 40,
    "operator": 3,
-   "indexer": 292,
-   "other": 241,
-   "with_args": 241,
+   "indexer": 335,
+   "other": 244,
+   "with_args": 244,
    "callers": 9,
-   "demand_callers": 2,
+   "demand_callers": 1,
    "variety": "shape_only",
    "best_caller": {
     "calls": 95,
@@ -80,14 +80,14 @@
   }
  ],
  "fleet": {
-  "calls_28d": 1082,
-  "demand_callers": 2,
+  "calls_28d": 1133,
+  "demand_callers": 1,
   "demand_measurable_on": [
    "buysomething",
    "getecoback",
    "baipiaoji"
   ],
   "demand_unmeasurable_on": [],
-  "verdict": "2 demand caller(s)"
+  "verdict": "1 demand caller(s)"
  }
 }

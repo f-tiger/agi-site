@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T15:24:20+00:00",
+ "generated": "2026-12-23T22:39:27+00:00",
  "definition": "share of sampled open FutureEval/MiniBench questions whose resolution text names a host the fleet archives on a schedule (tools/fleet/archived_sources.txt); unknown = not covered",
  "tournaments": [
   "33121"
@@ -10,9 +10,13 @@
  "stale": false,
  "sample": [
   {
-   "post_id": 47244,
-   "title": "Will North Korea's Supreme People's Assembly elect a Chairman of its Standing Committee between December 24, 2026 and January 7, 2027?",
+   "post_id": 47246,
+   "title": "Will the Lean FRO and/or the Mathlib Initiative publish a statement confirming OpenAI's Lean proof of the extended Riemann hypothesis between December 24, 2026 ",
    "hosts": [
+    "github.com",
+    "lean-lang.org",
+    "leanprover-community.github.io",
+    "mathlib-initiative.org",
     "www.metaculus.com"
    ],
    "covered_by": null,
@@ -29,7 +33,7 @@
  "rules": [
   {
    "url": "https://www.metaculus.com/futureeval/participate/",
-   "sha256": "4849962e729a7b23286f7392bf63d4e990b7b77cd895bfd7501c16c1025e179d",
+   "sha256": "33c698f4e68cf9036528ba25a9e0afc41ff5cd9c10f3bca6f37eef9feb9a262b",
    "retrieved": "2026-12-23",
    "iso_dates_on_page": [
     "2023-11-08",
@@ -56,7 +60,7 @@
   },
   {
    "url": "https://www.metaculus.com/futureeval/",
-   "sha256": "57a934074b5654ce1240f34207f614935c7552bb33521b88d77089ab4afa775a",
+   "sha256": "ee65edb1b96286ef894d2a8e622adeb7c6268912d78931e8499aa59b3465668a",
    "retrieved": "2026-12-23",
    "iso_dates_on_page": [
     "2023-11-08",
