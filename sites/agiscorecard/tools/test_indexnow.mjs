@@ -60,3 +60,18 @@ test('generated homepage source updates enter only the existing canonical homepa
   assert.deepEqual(result.updated,[ORIGIN+'/',ORIGIN+'/cn']);assert.deepEqual(result.removed,[]);
  }
 });
+
+test('pure fleet-analytics ?v=<hash> HTML churn is skipped by IndexNow while real content edits still submit',()=>{
+ const pageUrl=ORIGIN+'/progress-index';
+ const prev=`<link rel="canonical" href="${pageUrl}"><h1>AGI</h1><link rel="stylesheet" href="/analytics-assets/consent.css?v=9fff07b5cc70"><script type="module" src="/analytics-assets/consent.mjs?v=9fff07b5cc70"></script>`;
+ const onlyHashBump=`<link rel="canonical" href="${pageUrl}"><h1>AGI</h1><link rel="stylesheet" href="/analytics-assets/consent.css?v=8f23635de1cb"><script type="module" src="/analytics-assets/consent.mjs?v=8f23635de1cb"></script>`;
+ const realEdit=`<link rel="canonical" href="${pageUrl}"><h1>AGI 2026 Q4</h1><link rel="stylesheet" href="/analytics-assets/consent.css?v=8f23635de1cb"><script type="module" src="/analytics-assets/consent.mjs?v=8f23635de1cb"></script>`;
+ assert.deepEqual(
+  selectUrls({current:[pageUrl],previous:[pageUrl],changed:['sites/agiscorecard/progress-index.html'],html:()=>onlyHashBump,previousHtml:()=>prev}),
+  {updated:[],removed:[]}
+ );
+ assert.deepEqual(
+  selectUrls({current:[pageUrl],previous:[pageUrl],changed:['sites/agiscorecard/progress-index.html'],html:()=>realEdit,previousHtml:()=>prev}),
+  {updated:[pageUrl],removed:[]}
+ );
+});

@@ -30,13 +30,20 @@ from config import REPO
 
 LEDGER_DIR = os.path.join(REPO, "data", "autopilot")
 HASH_LEN = 16
+# Shared fleet asset cache-busters (?v=<hash>) change across every page whenever
+# analytics/account bundles update; they are NEVER editorial content updates.
+ASSET_VERSION_RE = re.compile(
+    r"(/(?:analytics-assets|member-assets|account-assets)/[^\"'\s?]+)\?v=[a-f0-9]+",
+    re.I,
+)
 
 
 def content_hash(cfg, abs_path):
-    """sha256 of the page with injected chrome blanked out."""
+    """sha256 of the page with injected chrome and asset cache-busters blanked out."""
     with open(abs_path, "rb") as fh:
         raw = fh.read()
     text = raw.decode("utf-8", errors="replace")
+    text = ASSET_VERSION_RE.sub(r"\1?v=ASSET", text)
     for pat in cfg.normalize:
         text = pat.sub("", text)
     # Trailing-whitespace / CRLF churn is not a content change.

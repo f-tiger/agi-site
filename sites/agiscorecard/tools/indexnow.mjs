@@ -30,9 +30,20 @@ export function resolveBaseCommit(savedBase,head,gitFn){
   }catch{}
   return {baseCommit:fallbackBase,fallback:true,requestedBase:clean||null,reason:'orphan_or_unreachable_base'};
 }
-export function selectUrls({current,previous,changed,html}){
+export function normalizeAssetVersions(text){
+  return String(text||'').replace(/(\/(?:analytics-assets|member-assets|account-assets)\/[^"'\s?]+)\?v=[a-f0-9]+/gi,'$1?v=ASSET');
+}
+export function selectUrls({current,previous,changed,html,previousHtml}){
   const active=new Set(current),old=new Set(previous),selected=new Set(current.filter(u=>!old.has(u)));
-  for(const file of changed){if(!file.startsWith(SITE)||!file.endsWith('.html'))continue;const text=html(file);if(!text)continue;const url=canonical(text);if(url&&active.has(url))selected.add(url);}
+  for(const file of changed){
+    if(!file.startsWith(SITE)||!file.endsWith('.html'))continue;
+    const text=html(file);if(!text)continue;
+    if(typeof previousHtml==='function'){
+      const prevText=previousHtml(file);
+      if(prevText&&normalizeAssetVersions(prevText)===normalizeAssetVersions(text))continue;
+    }
+    const url=canonical(text);if(url&&active.has(url))selected.add(url);
+  }
   if(changed.includes(SITE+'data.json'))for(const p of ['/','/cn','/progress-index','/zh/progress-index','/for-agents'])if(active.has(ORIGIN+p))selected.add(ORIGIN+p);
   // Homepage HTML is generated at deploy time; its source updates still count.
   if(changed.some(f=>[SITE+'home-focus/rotation.mjs',SITE+'home-focus/media.mjs',SITE+'foresight-assets/home.mjs',SITE+'foresight-assets/discovery.json'].includes(f)))for(const p of ['/','/cn'])if(active.has(ORIGIN+p))selected.add(ORIGIN+p);
@@ -62,7 +73,8 @@ async function main(){
   const headers=probeHeaders('agiscorecard indexnow verification');
   const response=await fetch(ORIGIN+'/sitemap.xml?ci=1',{headers,signal:AbortSignal.timeout(20000)});if(response.status!==200)throw Error('Live sitemap unavailable');
   const current=sitemapUrls(await response.text()),changed=git('diff','--name-only',resolved.baseCommit,head,'--',SITE).split('\n').filter(Boolean);
-  const plan=selectUrls({current,previous:state.urls,changed,html:f=>fs.existsSync(path.join(ROOT,f))?fs.readFileSync(path.join(ROOT,f),'utf8'):''});
+  const previousHtml=file=>{try{return git('show',`${resolved.baseCommit}:${file}`);}catch{return '';}};
+  const plan=selectUrls({current,previous:state.urls,changed,html:f=>fs.existsSync(path.join(ROOT,f))?fs.readFileSync(path.join(ROOT,f),'utf8'):'',previousHtml});
   const verified=[];
   for(const url of plan.updated){const r=await fetch(url,{redirect:'manual',headers,signal:AbortSignal.timeout(20000)});checkPage(url,r,await r.text());verified.push(url);}
   const skippedRemovals=[];

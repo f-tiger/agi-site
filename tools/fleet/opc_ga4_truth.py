@@ -195,6 +195,8 @@ ENGINE_SPECS: tuple[dict[str, Any], ...] = (
         "cookieless": False,
         "commercial_events": (
             "siteready_audit_cta_click",
+            "siteready_audit_launch",
+            "matrix_bridge_click",
             "tool_use_verified",
             "tool_click",
             "invest_tool_click",
@@ -1019,6 +1021,16 @@ def render_markdown(report: dict[str, Any]) -> str:
     fd = report.get("fleet_diagnostics") or {}
     wow = fd.get("fleet_wow_engaged_delta_pct")
     wow_str = f"{wow:+.1f}%" if wow is not None else "n/a"
+    w19_parts = []
+    for eid, data in (report.get("engines") or {}).items():
+        if data.get("status") != "success":
+            continue
+        w19 = data.get("direct_win1920_bot_cluster_28d") or data.get("direct_win1920_audit_28d") or {}
+        wu = int(w19.get("activeUsers") or 0)
+        we = int(w19.get("engagedSessions") or 0)
+        if wu > 0:
+            w19_parts.append(f"`{eid.split('_')[0]}:{wu}u/{we}eng`")
+    w19_detail = (" — " + ", ".join(w19_parts)) if w19_parts else ""
     lines = [
         "# OPC GA4-First Daily Page-Level Operator Report (4-House Mandatory Deep-Dive)",
         "",
@@ -1028,7 +1040,7 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"(`{fd.get('yesterday_fleet_external_engaged', 0)}` engaged) | 7d Engaged = **`{fd.get('curr_7d_fleet_external_engaged', 0)}`** "
             f"(WoW `{wow_str}` vs prev 7d `{fd.get('prev_7d_fleet_external_engaged', 0)}`)"
         ),
-        f"- **Residual Bot Filter**: `Direct + Windows + 1920x1080` cluster = `{fd.get('residual_direct_win1920_users_28d', 0)}` users/28d (stripped from primary external decisions).",
+        f"- **Residual Bot Filter**: `Direct + Windows + 1920x1080` cluster = `{fd.get('residual_direct_win1920_users_28d', 0)}` users/28d (stripped from primary external decisions{w19_detail}).",
         "",
         "## 1. Executive Engine Pulse (D-1 Yesterday · 7d WoW · 28d MoM · Bayesian Cash EV)",
         "",

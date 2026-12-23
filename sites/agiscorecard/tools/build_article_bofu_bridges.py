@@ -39,6 +39,10 @@ ARTICLE_CLUSTERS: dict[str, str] = {
     "will-agi-arrive-2027": "ai_readiness",
     "ai-vs-human-intelligence": "ai_readiness",
     "deepseek-vs-openai-gap": "ai_readiness",
+    "progress-index": "ai_readiness",
+    "two-year-scorecard": "compute_tariff",
+    "amodei-white-collar-bloodbath-prediction": "ai_readiness",
+    "agi-test": "ai_readiness",
 }
 
 EXTRA_TARGETS: tuple[tuple[str, str, str], ...] = (
@@ -105,7 +109,7 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         elif lang == "ja":
             kicker = "AIインフラ・関税＆AI検索対応チェック · 登録不要"
             headline = "2026年ハードウェア関税と自社サイトのAI検索引用 readiness を10秒診断"
-            sub = "AI計算資源・サプライチェーンの議論を実務へ：ChatGPT・Claude・Perplexityが自社サイトを正しく取得できるか（llms.txt v2.1 + WCAG 2.2 DOM）または2026年対米関税着地コストを無料チェック。"
+            sub = "AI計算資源・サプライチェーンの議論を実務へ：ChatGPT・Claude・Perplexityが自社サイトを正しく取得できるか（<code>llms.txt</code> v2.1 + WCAG 2.2 DOM）または2026年対米関税着地コストを無料チェック。"
             placeholder = "https://your-company.jp"
             btn_scan = "無料でSiteReady診断を実行 ↗"
             tt_href = "https://source.agiscorecard.com/tradetwin"
@@ -117,7 +121,7 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         else:
             kicker = "Actionable AI & Hardware Ops Tools · Zero Login"
             headline = "Audit AI-Search Readiness & Hardware Tariff Exposure in 10 Seconds"
-            sub = "From macro AI capex to your own stack: test whether ChatGPT, Claude & Perplexity can crawl your site (`llms.txt` v2.1 + WCAG 2.2 DOM), or stress-test 2026 hardware tariff landed cost."
+            sub = "From macro AI capex to your own stack: test whether ChatGPT, Claude &amp; Perplexity can crawl your site (<code>llms.txt</code> v2.1 + WCAG 2.2 DOM), or stress-test 2026 hardware tariff landed cost."
             placeholder = "https://your-company.com"
             btn_scan = "Run Free SiteReady Scan ↗"
             tt_href = "https://source.agiscorecard.com/tradetwin"
@@ -130,9 +134,9 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         pills = (
             f'<a href="{tt_href}" target="_blank" rel="noopener" data-matrix-bridge="tradetwin" '
             f'style="{pill_primary_style}">{tt_label}</a>'
-            '<a href="https://source.agiscorecard.com/hts" target="_blank" rel="noopener" '
+            '<a href="https://source.agiscorecard.com/hts" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
             f'style="{pill_secondary_style}">{hts_label}</a>'
-            '<a href="https://source.agiscorecard.com/packs/sample-2026-W52.csv" target="_blank" rel="noopener" '
+            '<a href="https://source.agiscorecard.com/packs/sample-2026-W52.csv" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
             f'style="{pill_secondary_style}">{csv_label}</a>'
             '<a href="https://siteready.agiscorecard.com/eu-battery" target="_blank" rel="noopener" '
             f'data-siteready-cta="inline" style="{pill_secondary_style}">{sr_dpp_label}</a>'
@@ -142,7 +146,7 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         if lang == "zh":
             kicker = "AI 搜索时代生存自检 · 零注册免登录"
             headline = "AI 能力加速迭代：ChatGPT 与 Claude 能抓取并推荐你的网站吗？"
-            sub = "实测 273 个站点中 0% 通过最新 Nov 2026 `llms.txt` v2.1 规范。输入网址秒级检测 AI 代理可读性与无障碍 DOM 合规度："
+            sub = "实测 273 个站点中 0% 通过最新 Nov 2026 <code>llms.txt</code> v2.1 规范。输入网址秒级检测 AI 代理可读性与无障碍 DOM 合规度："
             placeholder = "https://your-site.example"
             btn_scan = "免费运行 SiteReady 体检 ↗"
             sr_woo_label = "独立站 AI 导购（UCP/ACP）体检 ↗"
@@ -155,7 +159,7 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         elif lang == "ja":
             kicker = "AI検索時代のサイト診断 · 登録不要"
             headline = "AIが加速する今、ChatGPTやClaudeはあなたのサイトを引用できますか？"
-            sub = "実測273サイト中、Nov 2026 `llms.txt` v2.1準拠は0%。URLを入力してAIエージェント可読性とWCAG 2.2 AA DOM適合性を無料診断："
+            sub = "実測273サイト中、Nov 2026 <code>llms.txt</code> v2.1準拠は0%。URLを入力してAIエージェント可読性とWCAG 2.2 AA DOM適合性を無料診断："
             placeholder = "https://your-domain.jp"
             btn_scan = "無料でURLを診断 ↗"
             sr_woo_label = "WooCommerce / 自社EC AIショッピング対策 ↗"
@@ -168,7 +172,7 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         else:
             kicker = "AI-Era Website Survival Check · Zero Login"
             headline = "As AI Accelerates, Can ChatGPT, Perplexity & Claude Cite Your Site?"
-            sub = "0 of 273 benchmarked sites pass strict Nov 2026 `llms.txt` v2.1. Run a free stateless audit on your domain (`llms.txt` v2.1 + 6 deterministic WCAG 2.2 AA DOM rules):"
+            sub = "0 of 273 benchmarked sites pass strict Nov 2026 <code>llms.txt</code> v2.1. Run a free stateless audit on your domain (<code>llms.txt</code> v2.1 + 6 deterministic WCAG 2.2 AA DOM rules):"
             placeholder = "https://your-domain.com"
             btn_scan = "Audit My URL Free ↗"
             sr_woo_label = "WooCommerce / Non-Shopify AI Shopping Rescue ↗"
@@ -186,9 +190,9 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             f'rel="noopener" data-siteready-cta="inline" style="{pill_secondary_style}">{sr_woo_label}</a>'
             '<a href="https://siteready.agiscorecard.com/benchmarks" target="_blank" '
             f'rel="noopener" data-siteready-cta="inline" style="{pill_secondary_style}">{ds_label}</a>'
-            '<a href="https://source.agiscorecard.com/hts" target="_blank" rel="noopener" '
+            '<a href="https://source.agiscorecard.com/hts" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
             f'style="{pill_secondary_style}">{hts_label}</a>'
-            f'<a href="{bpj_href}" target="_blank" rel="noopener" '
+            f'<a href="{bpj_href}" target="_blank" rel="noopener" data-matrix-bridge="baipiaoji" '
             f'style="{pill_secondary_style}">{bpj_label}</a>'
             + badge_pill
         )
@@ -249,6 +253,9 @@ LEGACY_COMPANION_RE = re.compile(
 )
 
 
+EVIDENCE_ASSET_END = "<!-- evidence-asset:end -->"
+
+
 def transform_page(html: str, cluster: str, lang: str = "en") -> str:
     if isinstance(lang, bool):
         lang = "zh" if lang else "en"
@@ -260,6 +267,14 @@ def transform_page(html: str, cluster: str, lang: str = "en") -> str:
     disc_idx = cleaned.find(DISCOVERY_CITATION_END)
     if disc_idx != -1:
         ins_at = disc_idx + len(DISCOVERY_CITATION_END)
+        injected = cleaned[:ins_at] + render_bridge(cluster, lang) + cleaned[ins_at:]
+        return backfill_footer_cta_attrs(injected)
+
+    # Never inject inside <!-- evidence-asset:start -->...<!-- evidence-asset:end -->
+    # (which contains <h2 id="evidence-heading"> on progress-index & will-agi-arrive-2027).
+    ev_idx = cleaned.find(EVIDENCE_ASSET_END)
+    if ev_idx != -1:
+        ins_at = ev_idx + len(EVIDENCE_ASSET_END)
         injected = cleaned[:ins_at] + render_bridge(cluster, lang) + cleaned[ins_at:]
         return backfill_footer_cta_attrs(injected)
 

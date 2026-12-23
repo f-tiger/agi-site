@@ -50,6 +50,11 @@ DATACENTER_CITIES = (
     "Des Moines",
     "Boydton",
     "Quincy",
+    # Added 2026-12-23 after 28d 4-site audit: 85/85 sessions 0% engaged, 100% Direct headless sweeps
+    "Puteaux",
+    "Reston",
+    "Tallahassee",
+    "Waukesha",
 )
 
 BASE_METRICS = (
@@ -120,6 +125,8 @@ def build_clean_filter(hosts: tuple[str, ...] | None = None) -> dict:
                 }
             }
         },
+        # Strip any historical internal iframe path leaks (/analytics-assets/frame.html or /analytics-assets/frame)
+        {"notExpression": {"filter": {"fieldName": "pagePath", "stringFilter": {"matchType": "CONTAINS", "value": "/analytics-assets/"}}}},
     ]
     if hosts:
         expressions.append({"filter": {"fieldName": "hostName", "inListFilter": {"values": list(hosts)}}})
@@ -289,7 +296,7 @@ def render_markdown(report: dict) -> str:
         f"- 生成时间 (UTC): `{report.get('generated_utc')}`",
         f"- 状态: `{report.get('status')}`",
         "",
-        "| 站点 | Property | 原始用户 | 真机脱水用户 | 外部非Direct用户 | 外部互动会话 | 真机人均停留(秒) | Direct Win1920 嫌疑 |",
+        "| 站点 | Property | 原始用户 | 真机脱水用户 | 外部非Direct用户 | 外部互动会话 (ER%) | 真机人均停留(秒) | Direct Win1920 嫌疑 (u/eng) |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for sid, data in report.get("sites", {}).items():
@@ -300,10 +307,13 @@ def render_markdown(report: dict) -> str:
         cs = data.get("clean_summary", {})
         es = data.get("external_summary", {})
         w19 = data.get("direct_win1920_audit", {})
+        es_s = int(es.get("sessions", 0) or 0)
+        es_eng = int(es.get("engagedSessions", 0) or 0)
+        es_er = f"{(es_eng / es_s * 100):.0f}%" if es_s > 0 else "n/a"
         lines.append(
             f"| `{sid}` | `{data.get('property_id')}` | {raw_u} | **{cs.get('activeUsers', 0)}** | "
-            f"**{es.get('activeUsers', 0)}** | {es.get('engagedSessions', 0)} | "
-            f"**{cs.get('avgEngagementSeconds', 0.0)}s** | {w19.get('activeUsers', 0)} |"
+            f"**{es.get('activeUsers', 0)}** | {es_eng} ({es_er}) | "
+            f"**{cs.get('avgEngagementSeconds', 0.0)}s** | {w19.get('activeUsers', 0)} / {w19.get('engagedSessions', 0)} |"
         )
     return "\n".join(lines) + "\n"
 

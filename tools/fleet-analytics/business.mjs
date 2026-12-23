@@ -54,8 +54,9 @@ export function funnelName(name) {
 // Cross-site bridge cards may only point at these live product surfaces.
 export const BRIDGE_TARGETS = Object.freeze({
   skillshield: ['agiscorecard.com', /^\/(?:zh\/)?skillshield$/],
-  sourceradar: ['source.agiscorecard.com', /^\/(?:zh\/)?(?:mcp|landed-cost)?$/],
-  tradetwin: ['source.agiscorecard.com', /^\/(?:zh\/)?tradetwin(?:\/[a-z0-9-]{1,64})?$/]
+  sourceradar: ['source.agiscorecard.com', /^\/(?:zh\/)?(?:mcp|landed-cost|hts|tariff-shock-index|packs\/sample-[a-z0-9-]+\.csv)?$/],
+  tradetwin: ['source.agiscorecard.com', /^\/(?:zh\/)?tradetwin(?:\/[a-z0-9-]{1,64})?$/],
+  baipiaoji: ['baipiaoji.com', /^\/(?:en\/)?(?:video-quota-planner|coding-quota-board|chat-limits-board|c\/[a-z0-9-]+)?$/]
 });
 export function bridgeTarget(target, href) {
   if (typeof target !== 'string' || !Object.hasOwn(BRIDGE_TARGETS, target)) return '';
@@ -96,7 +97,8 @@ export function shouldAllowGa4({
   if (String(optOutValue || '') === '1' || String(legacyChoice || '') === 'denied') return false;
   const q = typeof search === 'string' ? new URLSearchParams(search) : (search || new URLSearchParams());
   if (['ci', '__ci', '__probe', 'qa', '__qa', 'ci_audit'].some(k => q.has(k)) || q.get('utm_source') === 'verify') return false;
-  if (String(pathname || '').startsWith('/__ci')) return false;
+  const p = String(pathname || '');
+  if (p.startsWith('/__ci') || /^\/analytics-assets(?:\/|$)/i.test(p)) return false;
   const ua = String(userAgent || '').replace(/\bCubot\b/gi, '');
   if (GA4_BOT_UA_RE.test(ua)) return false;
   return true;

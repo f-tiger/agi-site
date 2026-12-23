@@ -76,7 +76,8 @@ class DenoisedGA4Tests(unittest.TestCase):
         flt = build_clean_filter(("getecoback.com",))
         exprs = flt["andGroup"]["expressions"]
         self.assertIn("1600x1600", BOT_RESOLUTIONS)
-        self.assertIn("Quincy", DATACENTER_CITIES)
+        for city in ("Quincy", "Puteaux", "Reston", "Tallahassee", "Waukesha"):
+            self.assertIn(city, DATACENTER_CITIES)
         self.assertEqual(exprs[0]["notExpression"]["filter"]["inListFilter"]["values"], list(BOT_RESOLUTIONS))
         self.assertEqual(exprs[1]["notExpression"]["filter"]["inListFilter"]["values"], list(DATACENTER_CITIES))
         self.assertEqual(exprs[-1]["filter"]["inListFilter"]["values"], ["getecoback.com"])
@@ -84,6 +85,7 @@ class DenoisedGA4Tests(unittest.TestCase):
         self.assertIn("Linux", raw)
         self.assertIn("1440x900", raw)
         self.assertIn("390x844", raw)
+        self.assertIn("/analytics-assets/", raw)
         ext = build_external_non_direct_filter(("getecoback.com",))
         self.assertEqual(ext["andGroup"]["expressions"][-1]["notExpression"]["filter"]["fieldName"], "sessionDefaultChannelGroup")
         w19 = build_direct_win1920_audit_filter(("getecoback.com",))

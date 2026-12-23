@@ -284,6 +284,10 @@ test('Net-funnel GA4 guard blocks preview hosts, headless UAs, ?ci_audit=1, and 
  }
  assert.equal(fixture({host:'baipiaoji.com', query:'?ci_audit=1'}).frame(), undefined);
  assert.equal(fixture({host:'baipiaoji.com', optOut:'1'}).frame(), undefined);
+ for (const framePath of ['/analytics-assets/frame.html', '/analytics-assets/frame', '/analytics-assets/consent.mjs']) {
+  assert.equal(shouldAllowGa4({hostname:'agiscorecard.com', expectedHost:'agiscorecard.com', id:'G-FZXLMBB5QB', allowed, pathname:framePath, userAgent:'Mozilla/5.0 Chrome/142.0', strictRegistry:true}), false, framePath);
+ }
+ assert.match(fs.readFileSync(new URL('collector.mjs', import.meta.url), 'utf8'), /gtag\('set',\{page_location:url\.href,page_title:data\.title,page_referrer:data\.referrer\}\)/);
  assert.equal(shouldAllowGa4({hostname:'baipiaoji.com', expectedHost:'baipiaoji.com', id:'G-H79D948F4Z', allowed, userAgent:'Mozilla/5.0 Chrome/142.0', strictRegistry:true}), true);
  assert.equal(contentGroupFor('baipiaoji.com', '/c/coding'), 'ai_quota_hub');
  assert.equal(contentGroupFor('baipiaoji.com', '/manju/'), 'zhenxuan_drama');
@@ -291,6 +295,13 @@ test('Net-funnel GA4 guard blocks preview hosts, headless UAs, ?ci_audit=1, and 
  assert.equal(contentGroupFor('baipiaoji.com', '/studio/pdf-tools'), 'bpj_studio');
  const f = fixture({host:'baipiaoji.com', path:'/manju/'}); f.handshake();
  assert.equal(f.posts.find(x => x.d.type === 'fleet-ga4-page').d.data.contentGroup, 'zhenxuan_drama');
+ // Verify expanded cross-engine bridge targets on agiscorecard.com BOFU pills
+ assert.deepEqual(businessEvent('agiscorecard.com', '/aschenbrenner-q3-2026-letter', {name:'bridge:sourceradar'}, allowed), {
+  name:'matrix_bridge_click', tool_id:'matrix-bridge', bridge_target:'sourceradar', human_verified:'yes', repeat:true
+ });
+ assert.deepEqual(businessEvent('agiscorecard.com', '/progress-index', {name:'bridge:baipiaoji'}, allowed), {
+  name:'matrix_bridge_click', tool_id:'matrix-bridge', bridge_target:'baipiaoji', human_verified:'yes', repeat:true
+ });
 });
 
 test('Four standardized GA4 key conversion events require human interaction and emit sanitized params', () => {

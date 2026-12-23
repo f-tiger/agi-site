@@ -95,6 +95,20 @@ def main():
     check("a nav/chrome rewrite does NOT count as a content change",
           "a.html" not in changed4, "changed=%r" % changed4)
 
+    # 4b. RED FIXTURE: rotating shared fleet-analytics ?v=<hash> across all pages must
+    #     NOT trigger site-wide <lastmod> spoofing (root cause of 2026-12-20..23 Bing churn).
+    f.write("a.html", "<html><head><title>A</title></head><body><h1>A</h1><p>alpha</p>"
+                      "<link rel=\"stylesheet\" href=\"/analytics-assets/consent.css?v=1111aaaa2222\">"
+                      "<script type=\"module\" src=\"/analytics-assets/consent.mjs?v=1111aaaa2222\"></script></body></html>")
+    data4a, _, _ = f.scan("2026-09-14", prior=json.loads(json.dumps(data4)))
+    f.write("a.html", "<html><head><title>A</title></head><body><h1>A</h1><p>alpha</p>"
+                      "<link rel=\"stylesheet\" href=\"/analytics-assets/consent.css?v=9999ffff8888\">"
+                      "<script type=\"module\" src=\"/analytics-assets/consent.mjs?v=9999ffff8888\"></script></body></html>")
+    data4b, changed4b, _ = f.scan("2026-09-15", prior=json.loads(json.dumps(data4a)))
+    check("fleet-analytics ?v=<hash> rotation does NOT count as a content change",
+          "a.html" not in changed4b and data4b["pages"]["a.html"]["changed"] == data4a["pages"]["a.html"]["changed"],
+          "changed=%r" % changed4b)
+
     # 5. RED FIXTURE: a sitemap URL that maps to no file must REFUSE the whole write.
     with open(f.sitemap, "a", encoding="utf-8") as fh:
         pass
