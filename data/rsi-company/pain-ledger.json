@@ -7,7 +7,7 @@
     "version": "0.3.0-embedded-v4",
     "commit_sha": null
   },
-  "generated_at": "2026-12-23T23:36:16Z",
+  "generated_at": "2026-12-24T06:34:20Z",
   "fleet_traffic_famine_emergency": true,
   "fleet_external_engaged_sessions_28d": 265.0,
   "fleet_traffic_famine_exit_target_28d": 1000.0,
@@ -30,20 +30,20 @@
     },
     "E2_siteready_b2b": {
       "entity_id": "E2_siteready_b2b",
-      "daily_arrival_rate": 0.6429,
+      "daily_arrival_rate": 0.7143,
       "target_daily_arrival_rate": 3.5,
       "min_viable_daily_rate": 1.0714,
-      "famine_severity_index": 0.8163,
+      "famine_severity_index": 0.7959,
       "regime": "SEVERE_TRAFFIC_FAMINE",
       "forbid_on_site_micro_ui": true,
-      "arrival_gain_multiplier": 3.0408,
+      "arrival_gain_multiplier": 2.9897,
       "mandatory_action_classes": [
         "off_site_dr96_ecosystem_parasite",
         "winning_query_indexnow_geo_expansion",
         "crawl_budget_noindex_pruning",
         "reciprocal_backlink_bc_flywheel"
       ],
-      "reason": "B_eff_14d=9.0 < B_min=15.0 (0.64/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+      "reason": "B_eff_14d=10.0 < B_min=15.0 (0.71/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
     },
     "E3_thedollscout_us": {
       "entity_id": "E3_thedollscout_us",
@@ -109,7 +109,7 @@
       "bandit_arm": "E2_gsc_indexed_hub_authority_bridge",
       "direction_id": "siteready_dr96_github_oss_action_and_1touch_prefill",
       "specialist_agent_id": "surgeon-siteready-plg-gsc",
-      "title": "Break SiteReady Google Sandbox (GSC 1/44, 18 Audit Views/28d) via DR96 GitHub OSS Action/Validator & 1-Touch Prefilled Reports",
+      "title": "Break SiteReady Google Sandbox (GSC 1/44, 20 Audit Views/28d) via DR96 GitHub OSS Action/Validator & 1-Touch Prefilled Reports",
       "buyer_pain": "EU battery exporters and WooCommerce merchants search GitHub/Google/ChatGPT for Regulation (EU) 2023/1542 DPP QR & BFSG WCAG 2.2 validators, while standalone low-DR domain pages sit in Google's crawl sandbox.",
       "attached_trafficked_hub": "https://github.com/f-tiger/siteready-ai & https://siteready.agiscorecard.com/eu-battery",
       "expected_14d_human_exposures": 55,
@@ -130,54 +130,54 @@
       "bandit_win_prior": 0.4639,
       "cash_ev_score": 83.48,
       "ga4_live_sprouting_urls_7d": [
-        "/ (9u via (unassigned imported) / (unassigned imported))",
-        "/eu-battery (4u via (unassigned imported) / (unassigned imported))",
+        "/ (8u via (unassigned imported) / (unassigned imported))",
+        "/eu-battery (5u via (unassigned imported) / (unassigned imported))",
         "/check/[domain] (2u via (unassigned imported) / (unassigned imported))",
         "/pricing (2u via (unassigned imported) / (unassigned imported))"
       ],
       "ga4_live_high_dwell_leak_urls": [],
       "traffic_famine_regime": {
         "entity_id": "E2_siteready_b2b",
-        "daily_arrival_rate": 0.6429,
+        "daily_arrival_rate": 0.7143,
         "target_daily_arrival_rate": 3.5,
         "min_viable_daily_rate": 1.0714,
-        "famine_severity_index": 0.8163,
+        "famine_severity_index": 0.7959,
         "regime": "SEVERE_TRAFFIC_FAMINE",
         "forbid_on_site_micro_ui": true,
-        "arrival_gain_multiplier": 3.0408,
+        "arrival_gain_multiplier": 2.9897,
         "mandatory_action_classes": [
           "off_site_dr96_ecosystem_parasite",
           "winning_query_indexnow_geo_expansion",
           "crawl_budget_noindex_pruning",
           "reciprocal_backlink_bc_flywheel"
         ],
-        "reason": "B_eff_14d=9.0 < B_min=15.0 (0.64/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
+        "reason": "B_eff_14d=10.0 < B_min=15.0 (0.71/day): SEVERE_TRAFFIC_FAMINE — 100% micro-UI/self-link lockout; mandate external traffic acquisition."
       },
       "ex_ante_feasibility": {
         "bet_or_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
         "entity_id": "E2_siteready_b2b",
         "action_kind": "distribution_or_stock",
         "sensor_observable": true,
-        "estimated_daily_rate": 1.2057,
-        "expected_window_exposures": 16.88,
+        "estimated_daily_rate": 1.32,
+        "expected_window_exposures": 18.48,
         "b_min": 15.0,
-        "poisson_power_ge_b_min": 0.7095,
+        "poisson_power_ge_b_min": 0.8217,
         "feasible": true,
         "decision": "ALLOW_LAUNCH",
-        "reason": "Powered (expected=16.9, power=70.95%)."
+        "reason": "Powered (expected=18.5, power=82.17%)."
       },
       "ids_velocity": {
         "action_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
         "entity_id": "E2_siteready_b2b",
-        "expected_delta_usd_30d": 311.27,
+        "expected_delta_usd_30d": 326.7,
         "expected_delta_stock": 3.5,
         "posterior_uncertainty_bits": 0.7198,
-        "expected_resolve_days": 9.01,
-        "value_velocity_per_day": 133.2024,
-        "info_velocity_per_day": 0.6394,
-        "ids_velocity_index": 133.8418
+        "expected_resolve_days": 8.7,
+        "value_velocity_per_day": 136.5842,
+        "info_velocity_per_day": 0.662,
+        "ids_velocity_index": 137.2463
       },
-      "ids_velocity_index": 133.8418
+      "ids_velocity_index": 137.2463
     },
     {
       "pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
@@ -187,10 +187,10 @@
       "bandit_arm": "E5_high_dwell_planner_and_search_gap",
       "direction_id": "baipiaoji_bc_badge_conversion_and_dr96_oss_sync",
       "specialist_agent_id": "surgeon-bpj-tds-monetizer",
-      "title": "Unlock Sleeping 154/wk Real SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
-      "buyer_pain": "154 real AI tool founders view baipiaoji.com/submit every 7d, yet badgeVerifiedCount=0. Even a 3-5% 1-click badge embed yields 20+ real external SaaS domain backlinks/month to lift fleet Google DR.",
+      "title": "Unlock Sleeping 123/wk Real SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
+      "buyer_pain": "123 real AI tool founders view baipiaoji.com/submit every 7d, yet badgeVerifiedCount=0. Even a 3-5% 1-click badge embed yields 20+ real external SaaS domain backlinks/month to lift fleet Google DR.",
       "attached_trafficked_hub": "https://baipiaoji.com/submit & https://github.com/f-tiger/verified-ai-free-tiers",
-      "expected_14d_human_exposures": 154,
+      "expected_14d_human_exposures": 123,
       "expected_delta_daily_arrival_rate": 2.8,
       "expected_delta_stock": 4.0,
       "action_kind": "external_acquisition",

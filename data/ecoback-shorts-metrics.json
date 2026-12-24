@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T23:36:11Z",
+  "generated_at": "2026-12-24T06:34:03Z",
   "collection_mode": "zero_token_public_rss_and_watch",
   "channel_id": "UC70t_u8LLm_hFxkrjSaS4QQ",
   "channel_handle": "@ecobackde",
@@ -8,12 +8,12 @@
     "tracked_history_count": 21,
     "live_video_count": 14,
     "unavailable_video_count": 7,
-    "total_views_tracked": 2279,
-    "median_views": 117.5,
+    "total_views_tracked": 2449,
+    "median_views": 130.5,
     "top_winner_video_id": "yGdM8JrY268",
     "top_winner_views": 628,
     "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html",
-    "rss_entries_fetched": 15
+    "rss_entries_fetched": 0
   },
   "top_winners": [
     {
@@ -26,7 +26,7 @@
       "topic_domain": "radiator_thermostat",
       "views": 628,
       "likes": 0,
-      "views_per_day": 102.9,
+      "views_per_day": 98.2,
       "published_at": "2026-12-17T21:09:45.633952+00:00"
     },
     {
@@ -39,7 +39,7 @@
       "topic_domain": "radiator_thermostat",
       "views": 385,
       "likes": 1,
-      "views_per_day": 28.8,
+      "views_per_day": 28.2,
       "published_at": "2026-12-10T15:06:22.291405+00:00"
     },
     {
@@ -52,11 +52,24 @@
       "topic_domain": "ventilation_mold",
       "views": 230,
       "likes": 0,
-      "views_per_day": 45.1,
+      "views_per_day": 42.6,
       "published_at": "2026-12-18T21:07:43.355532+00:00"
     },
     {
       "rank": 4,
+      "video_id": "414gp2ReSyY",
+      "youtube_url": "https://www.youtube.com/shorts/414gp2ReSyY",
+      "guide_url": "https://getecoback.com/guide/heizkosten-senken-als-mieter.html",
+      "guide_path": "/guide/heizkosten-senken-als-mieter.html",
+      "title": "Thermostat vs. Reflektorfolie: Was spart als Mieter wirklich? | EcoBack #Shorts",
+      "topic_domain": "radiator_thermostat",
+      "views": 167,
+      "likes": 0,
+      "views_per_day": 465.8,
+      "published_at": "2026-12-23T21:57:49.800345+00:00"
+    },
+    {
+      "rank": 5,
       "video_id": "y2Wb0_rJUf0",
       "youtube_url": "https://www.youtube.com/shorts/y2Wb0_rJUf0",
       "guide_url": "https://getecoback.com/guide/infrarotheizung-gegen-schimmel.html",
@@ -65,57 +78,44 @@
       "topic_domain": "ventilation_mold",
       "views": 162,
       "likes": 0,
-      "views_per_day": 17.3,
+      "views_per_day": 16.8,
       "published_at": "2026-12-14T15:19:21.468610+00:00"
-    },
-    {
-      "rank": 5,
-      "video_id": "9UveJMEjEPk",
-      "youtube_url": "https://www.youtube.com/shorts/9UveJMEjEPk",
-      "guide_url": "https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
-      "guide_path": "/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
-      "title": "Smarte Thermostate: 30 % sparen oder Fehlkauf? Ventil-Check! #Shorts",
-      "topic_domain": "radiator_thermostat",
-      "views": 142,
-      "likes": 0,
-      "views_per_day": 9.2,
-      "published_at": "2026-12-08T14:40:37.426359+00:00"
     }
   ],
   "domain_stats": {
     "electric_spot_heating": {
       "live_count": 2,
-      "avg_views": 102.5,
-      "max_views": 136,
-      "ratio_vs_median": 0.87,
+      "avg_views": 103.5,
+      "max_views": 137,
+      "ratio_vs_median": 0.79,
       "score_delta": 0
     },
     "laundry_dehumidifier": {
       "live_count": 4,
-      "avg_views": 95.0,
+      "avg_views": 95.2,
       "max_views": 111,
-      "ratio_vs_median": 0.81,
-      "score_delta": 0
+      "ratio_vs_median": 0.73,
+      "score_delta": -1
     },
     "power_tariff_water": {
       "live_count": 1,
       "avg_views": 23.0,
       "max_views": 23,
-      "ratio_vs_median": 0.2,
+      "ratio_vs_median": 0.18,
       "score_delta": -2
     },
     "radiator_thermostat": {
       "live_count": 5,
-      "avg_views": 255.8,
+      "avg_views": 289.2,
       "max_views": 628,
-      "ratio_vs_median": 2.18,
+      "ratio_vs_median": 2.22,
       "score_delta": 3
     },
     "ventilation_mold": {
       "live_count": 2,
       "avg_views": 196.0,
       "max_views": 230,
-      "ratio_vs_median": 1.67,
+      "ratio_vs_median": 1.5,
       "score_delta": 2
     }
   },
@@ -143,7 +143,7 @@
     },
     "/guide/beheizter-waeschestaender.html": {
       "video_id": "wTujRV1e52A",
-      "views": 104,
+      "views": 105,
       "likes": 0,
       "status": "live",
       "published_at": "2026-12-21T23:36:49.073940+00:00"
@@ -220,7 +220,7 @@
     },
     "/guide/heizdecke-stromverbrauch.html": {
       "video_id": "1_4xDzHVSXc",
-      "views": 69,
+      "views": 70,
       "likes": 0,
       "status": "live",
       "published_at": "2026-12-16T08:02:47.349886+00:00"
@@ -248,14 +248,14 @@
     },
     "/guide/heizluefter-stromverbrauch.html": {
       "video_id": "j0B88yeQnBg",
-      "views": 136,
+      "views": 137,
       "likes": 0,
       "status": "live",
       "published_at": "2026-12-20T20:36:25.828630+00:00"
     },
     "/guide/heizkosten-senken-als-mieter.html": {
       "video_id": "414gp2ReSyY",
-      "views": 0,
+      "views": 167,
       "likes": 0,
       "status": "live",
       "published_at": "2026-12-23T21:57:49.800345+00:00"
@@ -275,8 +275,8 @@
       "status": "live",
       "views": 99,
       "likes": 0,
-      "views_per_day": 5.7,
-      "source": "youtube_atom_rss"
+      "views_per_day": 5.6,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "il-mUgw08t4",
@@ -371,8 +371,8 @@
       "status": "live",
       "views": 142,
       "likes": 0,
-      "views_per_day": 9.2,
-      "source": "youtube_atom_rss"
+      "views_per_day": 9.1,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "iiXUGO0j-TY",
@@ -388,7 +388,7 @@
       "views": 66,
       "likes": 0,
       "views_per_day": 4.4,
-      "source": "youtube_atom_rss"
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "xfaR0_DMJxk",
@@ -419,8 +419,8 @@
       "status": "live",
       "views": 385,
       "likes": 1,
-      "views_per_day": 28.8,
-      "source": "youtube_atom_rss"
+      "views_per_day": 28.2,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "pG0QBdIPV5w",
@@ -451,8 +451,8 @@
       "status": "live",
       "views": 124,
       "likes": 0,
-      "views_per_day": 10.8,
-      "source": "youtube_atom_rss"
+      "views_per_day": 10.5,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "y2Wb0_rJUf0",
@@ -467,8 +467,8 @@
       "status": "live",
       "views": 162,
       "likes": 0,
-      "views_per_day": 17.3,
-      "source": "youtube_atom_rss"
+      "views_per_day": 16.8,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "PDLs54JuyJ8",
@@ -483,8 +483,8 @@
       "status": "live",
       "views": 23,
       "likes": 0,
-      "views_per_day": 2.7,
-      "source": "youtube_atom_rss"
+      "views_per_day": 2.6,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "1_4xDzHVSXc",
@@ -497,10 +497,10 @@
       "format_name": "30-Sekunden-Messprotokoll & Richtwerte",
       "published_at": "2026-12-16T08:02:47.349886+00:00",
       "status": "live",
-      "views": 69,
+      "views": 70,
       "likes": 0,
-      "views_per_day": 9.0,
-      "source": "youtube_atom_rss"
+      "views_per_day": 8.8,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "U6owkfVr_WY",
@@ -515,8 +515,8 @@
       "status": "live",
       "views": 111,
       "likes": 0,
-      "views_per_day": 15.8,
-      "source": "youtube_atom_rss"
+      "views_per_day": 15.2,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "yGdM8JrY268",
@@ -531,8 +531,8 @@
       "status": "live",
       "views": 628,
       "likes": 0,
-      "views_per_day": 102.9,
-      "source": "youtube_atom_rss"
+      "views_per_day": 98.2,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "kxvGnYZtDyE",
@@ -547,8 +547,8 @@
       "status": "live",
       "views": 230,
       "likes": 0,
-      "views_per_day": 45.1,
-      "source": "youtube_atom_rss"
+      "views_per_day": 42.6,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "j0B88yeQnBg",
@@ -561,10 +561,10 @@
       "format_name": "30-Sekunden-Messprotokoll & Richtwerte",
       "published_at": "2026-12-20T20:36:25.828630+00:00",
       "status": "live",
-      "views": 136,
+      "views": 137,
       "likes": 0,
-      "views_per_day": 43.5,
-      "source": "youtube_atom_rss"
+      "views_per_day": 40.1,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "wTujRV1e52A",
@@ -577,10 +577,10 @@
       "format_name": "Euro-Kostencheck & Stromrechnung",
       "published_at": "2026-12-21T23:36:49.073940+00:00",
       "status": "live",
-      "views": 104,
+      "views": 105,
       "likes": 0,
-      "views_per_day": 52.0,
-      "source": "youtube_atom_rss"
+      "views_per_day": 45.9,
+      "source": "youtube_watch_html"
     },
     {
       "video_id": "414gp2ReSyY",
@@ -593,22 +593,11 @@
       "format_name": "Praxis-Duell A vs. B (Entscheidung)",
       "published_at": "2026-12-23T21:57:49.800345+00:00",
       "status": "live",
-      "views": 0,
+      "views": 167,
       "likes": 0,
-      "views_per_day": 0.0,
-      "source": "youtube_atom_rss"
+      "views_per_day": 465.8,
+      "source": "youtube_watch_html"
     }
   ],
-  "untracked_rss_videos": [
-    {
-      "video_id": "yA4oryEimPM",
-      "youtube_url": "https://www.youtube.com/shorts/yA4oryEimPM",
-      "title": "Wie viel kostet ein Heizlüfter im Monat wirklich? #Shorts",
-      "published_at": "2026-12-19T20:16:02+00:00",
-      "views": 184,
-      "likes": 0,
-      "status": "live",
-      "source": "youtube_atom_rss_untracked"
-    }
-  ]
+  "untracked_rss_videos": []
 }

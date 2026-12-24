@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T23:36:10Z",
+  "generated_at": "2026-12-24T06:34:03Z",
   "status": "success",
   "window": {
     "yesterday": "yesterday..yesterday",
@@ -11,7 +11,7 @@
   },
   "governance_mandate": "Owner directives 2026-12-20 & 2026-12-21: All 4 OPC houses (21:00 Rainmaker, 22:00 IC, 23:00 MOSS-CEO, 07:00 CRO) MUST perform a DAILY PAGE-LEVEL GA4 operator deep-dive (D-1 yesterday delta, 7d WoW sprouting URLs, high-dwell zero-action leak URLs, and mobile vs desktop gaps) BEFORE choosing priorities, scoring bets, or allocating compute.",
   "fleet_diagnostics": {
-    "yesterday_fleet_external_users": 10,
+    "yesterday_fleet_external_users": 12,
     "yesterday_fleet_external_engaged": 2,
     "curr_7d_fleet_external_engaged": 38,
     "prev_7d_fleet_external_engaged": 46,
@@ -22,12 +22,12 @@
     "ranking_by_expected_usd": [
       {
         "engine_id": "E2_siteready_b2b",
-        "yesterday_ext_users": 2,
+        "yesterday_ext_users": 4,
         "ext_engaged_7d": 0,
         "ext_engaged_28d": 0,
         "google_organic_users": 0,
-        "expected_monthly_usd": 31.91,
-        "p_30d_ge1_pct": 19.2
+        "expected_monthly_usd": 34.44,
+        "p_30d_ge1_pct": 20.5
       },
       {
         "engine_id": "E4_buysomething_sourceradar",
@@ -73,20 +73,45 @@
         "ext_users_28d": 14,
         "ext_engaged_28d": 0,
         "ext_pv_28d": 16,
-        "ext_users_7d": 9,
+        "ext_users_7d": 8,
         "ext_engaged_7d": 0,
         "avg_dwell_sec": 0.0,
         "attention_sec_28d": 0.0,
-        "recent_7d_share": 0.64,
+        "recent_7d_share": 0.57,
         "top_sources_28d": [
           "(unassigned imported) / (unassigned imported) (14u)"
         ],
         "top_sources_7d": [
-          "(unassigned imported) / (unassigned imported) (9u)"
+          "(unassigned imported) / (unassigned imported) (8u)"
         ],
         "primary_source": "(unassigned imported) / (unassigned imported)",
         "commercial_events_28d": {},
         "commercial_action_count_28d": 0
+      },
+      {
+        "engine_id": "E2_siteready_b2b",
+        "page_path": "/eu-battery",
+        "ext_users_28d": 12,
+        "ext_engaged_28d": 0,
+        "ext_pv_28d": 13,
+        "ext_users_7d": 5,
+        "ext_engaged_7d": 0,
+        "avg_dwell_sec": 0.0,
+        "attention_sec_28d": 0.0,
+        "recent_7d_share": 0.42,
+        "top_sources_28d": [
+          "(unassigned imported) / (unassigned imported) (12u)"
+        ],
+        "top_sources_7d": [
+          "(unassigned imported) / (unassigned imported) (5u)"
+        ],
+        "primary_source": "(unassigned imported) / (unassigned imported)",
+        "commercial_events_28d": {
+          "sr_audit_viewed": 13,
+          "sr_audit_engaged": 1,
+          "sr_pricing_cta_clicked": 1
+        },
+        "commercial_action_count_28d": 2
       },
       {
         "engine_id": "E5_baipiaoji",
@@ -112,31 +137,6 @@
         "primary_source": "cn.bing.com / referral",
         "commercial_events_28d": {},
         "commercial_action_count_28d": 0
-      },
-      {
-        "engine_id": "E2_siteready_b2b",
-        "page_path": "/eu-battery",
-        "ext_users_28d": 11,
-        "ext_engaged_28d": 0,
-        "ext_pv_28d": 11,
-        "ext_users_7d": 4,
-        "ext_engaged_7d": 0,
-        "avg_dwell_sec": 0.0,
-        "attention_sec_28d": 0.0,
-        "recent_7d_share": 0.36,
-        "top_sources_28d": [
-          "(unassigned imported) / (unassigned imported) (11u)"
-        ],
-        "top_sources_7d": [
-          "(unassigned imported) / (unassigned imported) (4u)"
-        ],
-        "primary_source": "(unassigned imported) / (unassigned imported)",
-        "commercial_events_28d": {
-          "sr_audit_viewed": 11,
-          "sr_audit_engaged": 1,
-          "sr_pricing_cta_clicked": 1
-        },
-        "commercial_action_count_28d": 2
       },
       {
         "engine_id": "E5_baipiaoji",
@@ -1500,37 +1500,30 @@
         "siteready.agiscorecard.com"
       ],
       "cookieless_consent_mode": true,
-      "raw_28d_users": 35,
-      "strict_28d_users": 35,
+      "raw_28d_users": 40,
+      "strict_28d_users": 39,
       "external_yesterday": {
-        "activeUsers": 2,
+        "activeUsers": 4,
         "engagedSessions": 0,
-        "screenPageViews": 3,
+        "screenPageViews": 6,
         "avgEngagementSeconds": 0.0,
-        "vs_7d_daily_avg_ratio": 0.67
+        "vs_7d_daily_avg_ratio": 1.17
       },
       "external_7d": {
-        "activeUsers": 21,
+        "activeUsers": 24,
         "engagedSessions": 0,
-        "screenPageViews": 24,
+        "screenPageViews": 29,
         "avgEngagementSeconds": 0.0
       },
       "external_prev7d": {
-        "activeUsers": 14,
+        "activeUsers": 15,
         "engagedSessions": 0
       },
       "wow_delta_pct": {
-        "external_users": 50.0,
+        "external_users": 60.0,
         "external_engaged_sessions": null
       },
       "daily_trend_7d": [
-        {
-          "date": "2026-12-16",
-          "activeUsers": 1,
-          "engagedSessions": 0,
-          "screenPageViews": 1,
-          "avgEngagementSeconds": 0.0
-        },
         {
           "date": "2026-12-17",
           "activeUsers": 4,
@@ -1572,14 +1565,21 @@
           "engagedSessions": 0,
           "screenPageViews": 3,
           "avgEngagementSeconds": 0.0
+        },
+        {
+          "date": "2026-12-23",
+          "activeUsers": 4,
+          "engagedSessions": 0,
+          "screenPageViews": 6,
+          "avgEngagementSeconds": 0.0
         }
       ],
       "external_28d": {
-        "activeUsers": 35,
-        "sessions": 39,
+        "activeUsers": 39,
+        "sessions": 44,
         "engagedSessions": 0,
         "avgEngagementSeconds": 0.0,
-        "screenPageViews": 42
+        "screenPageViews": 48
       },
       "external_prev28d": {
         "activeUsers": 0,
@@ -1601,7 +1601,7 @@
       "top_external_sources_28d": [
         {
           "sessionSourceMedium": "(unassigned imported) / (unassigned imported)",
-          "activeUsers": 35,
+          "activeUsers": 39,
           "engagedSessions": 0,
           "userEngagementDuration": 0.0,
           "avgEngagementSeconds": 0.0
@@ -1617,7 +1617,21 @@
         },
         {
           "country": "United States",
-          "activeUsers": 7,
+          "activeUsers": 9,
+          "engagedSessions": 0,
+          "userEngagementDuration": 0.0,
+          "avgEngagementSeconds": 0.0
+        },
+        {
+          "country": "China",
+          "activeUsers": 1,
+          "engagedSessions": 0,
+          "userEngagementDuration": 0.0,
+          "avgEngagementSeconds": 0.0
+        },
+        {
+          "country": "Ireland",
+          "activeUsers": 1,
           "engagedSessions": 0,
           "userEngagementDuration": 0.0,
           "avgEngagementSeconds": 0.0
@@ -1630,16 +1644,16 @@
           "ext_users_28d": 14,
           "ext_engaged_28d": 0,
           "ext_pv_28d": 16,
-          "ext_users_7d": 9,
+          "ext_users_7d": 8,
           "ext_engaged_7d": 0,
           "avg_dwell_sec": 0.0,
           "attention_sec_28d": 0.0,
-          "recent_7d_share": 0.64,
+          "recent_7d_share": 0.57,
           "top_sources_28d": [
             "(unassigned imported) / (unassigned imported) (14u)"
           ],
           "top_sources_7d": [
-            "(unassigned imported) / (unassigned imported) (9u)"
+            "(unassigned imported) / (unassigned imported) (8u)"
           ],
           "primary_source": "(unassigned imported) / (unassigned imported)",
           "commercial_events_28d": {},
@@ -1648,27 +1662,48 @@
         {
           "engine_id": "E2_siteready_b2b",
           "page_path": "/eu-battery",
-          "ext_users_28d": 11,
+          "ext_users_28d": 12,
           "ext_engaged_28d": 0,
-          "ext_pv_28d": 11,
-          "ext_users_7d": 4,
+          "ext_pv_28d": 13,
+          "ext_users_7d": 5,
           "ext_engaged_7d": 0,
           "avg_dwell_sec": 0.0,
           "attention_sec_28d": 0.0,
-          "recent_7d_share": 0.36,
+          "recent_7d_share": 0.42,
           "top_sources_28d": [
-            "(unassigned imported) / (unassigned imported) (11u)"
+            "(unassigned imported) / (unassigned imported) (12u)"
           ],
           "top_sources_7d": [
-            "(unassigned imported) / (unassigned imported) (4u)"
+            "(unassigned imported) / (unassigned imported) (5u)"
           ],
           "primary_source": "(unassigned imported) / (unassigned imported)",
           "commercial_events_28d": {
-            "sr_audit_viewed": 11,
+            "sr_audit_viewed": 13,
             "sr_audit_engaged": 1,
             "sr_pricing_cta_clicked": 1
           },
           "commercial_action_count_28d": 2
+        },
+        {
+          "engine_id": "E2_siteready_b2b",
+          "page_path": "/bfsg-accessibility-checker",
+          "ext_users_28d": 2,
+          "ext_engaged_28d": 0,
+          "ext_pv_28d": 2,
+          "ext_users_7d": 1,
+          "ext_engaged_7d": 0,
+          "avg_dwell_sec": 0.0,
+          "attention_sec_28d": 0.0,
+          "recent_7d_share": 0.5,
+          "top_sources_28d": [
+            "(unassigned imported) / (unassigned imported) (2u)"
+          ],
+          "top_sources_7d": [
+            "(unassigned imported) / (unassigned imported) (1u)"
+          ],
+          "primary_source": "(unassigned imported) / (unassigned imported)",
+          "commercial_events_28d": {},
+          "commercial_action_count_28d": 0
         },
         {
           "engine_id": "E2_siteready_b2b",
@@ -1714,7 +1749,28 @@
         },
         {
           "engine_id": "E2_siteready_b2b",
-          "page_path": "/benchmarks",
+          "page_path": "/woocommerce-ai-shopping-rescue",
+          "ext_users_28d": 2,
+          "ext_engaged_28d": 0,
+          "ext_pv_28d": 2,
+          "ext_users_7d": 2,
+          "ext_engaged_7d": 0,
+          "avg_dwell_sec": 0.0,
+          "attention_sec_28d": 0.0,
+          "recent_7d_share": 1.0,
+          "top_sources_28d": [
+            "(unassigned imported) / (unassigned imported) (2u)"
+          ],
+          "top_sources_7d": [
+            "(unassigned imported) / (unassigned imported) (2u)"
+          ],
+          "primary_source": "(unassigned imported) / (unassigned imported)",
+          "commercial_events_28d": {},
+          "commercial_action_count_28d": 0
+        },
+        {
+          "engine_id": "E2_siteready_b2b",
+          "page_path": "/ai-agent-readiness-checker",
           "ext_users_28d": 1,
           "ext_engaged_28d": 0,
           "ext_pv_28d": 1,
@@ -1735,19 +1791,21 @@
         },
         {
           "engine_id": "E2_siteready_b2b",
-          "page_path": "/bfsg-accessibility-checker",
+          "page_path": "/benchmarks",
           "ext_users_28d": 1,
           "ext_engaged_28d": 0,
           "ext_pv_28d": 1,
-          "ext_users_7d": 0,
+          "ext_users_7d": 1,
           "ext_engaged_7d": 0,
           "avg_dwell_sec": 0.0,
           "attention_sec_28d": 0.0,
-          "recent_7d_share": 0.0,
+          "recent_7d_share": 1.0,
           "top_sources_28d": [
             "(unassigned imported) / (unassigned imported) (1u)"
           ],
-          "top_sources_7d": [],
+          "top_sources_7d": [
+            "(unassigned imported) / (unassigned imported) (1u)"
+          ],
           "primary_source": "(unassigned imported) / (unassigned imported)",
           "commercial_events_28d": {},
           "commercial_action_count_28d": 0
@@ -1843,46 +1901,6 @@
             "sr_audit_viewed": 1
           },
           "commercial_action_count_28d": 0
-        },
-        {
-          "engine_id": "E2_siteready_b2b",
-          "page_path": "/privacy",
-          "ext_users_28d": 1,
-          "ext_engaged_28d": 0,
-          "ext_pv_28d": 1,
-          "ext_users_7d": 0,
-          "ext_engaged_7d": 0,
-          "avg_dwell_sec": 0.0,
-          "attention_sec_28d": 0.0,
-          "recent_7d_share": 0.0,
-          "top_sources_28d": [
-            "(unassigned imported) / (unassigned imported) (1u)"
-          ],
-          "top_sources_7d": [],
-          "primary_source": "(unassigned imported) / (unassigned imported)",
-          "commercial_events_28d": {},
-          "commercial_action_count_28d": 0
-        },
-        {
-          "engine_id": "E2_siteready_b2b",
-          "page_path": "/scorecard/eu-audit/rheinvolt-ebike.de",
-          "ext_users_28d": 1,
-          "ext_engaged_28d": 0,
-          "ext_pv_28d": 1,
-          "ext_users_7d": 0,
-          "ext_engaged_7d": 0,
-          "avg_dwell_sec": 0.0,
-          "attention_sec_28d": 0.0,
-          "recent_7d_share": 0.0,
-          "top_sources_28d": [
-            "(unassigned imported) / (unassigned imported) (1u)"
-          ],
-          "top_sources_7d": [],
-          "primary_source": "(unassigned imported) / (unassigned imported)",
-          "commercial_events_28d": {
-            "sr_audit_viewed": 1
-          },
-          "commercial_action_count_28d": 0
         }
       ],
       "sprouting_external_pages_7d": [
@@ -1892,16 +1910,16 @@
           "ext_users_28d": 14,
           "ext_engaged_28d": 0,
           "ext_pv_28d": 16,
-          "ext_users_7d": 9,
+          "ext_users_7d": 8,
           "ext_engaged_7d": 0,
           "avg_dwell_sec": 0.0,
           "attention_sec_28d": 0.0,
-          "recent_7d_share": 0.64,
+          "recent_7d_share": 0.57,
           "top_sources_28d": [
             "(unassigned imported) / (unassigned imported) (14u)"
           ],
           "top_sources_7d": [
-            "(unassigned imported) / (unassigned imported) (9u)"
+            "(unassigned imported) / (unassigned imported) (8u)"
           ],
           "primary_source": "(unassigned imported) / (unassigned imported)",
           "commercial_events_28d": {},
@@ -1910,23 +1928,23 @@
         {
           "engine_id": "E2_siteready_b2b",
           "page_path": "/eu-battery",
-          "ext_users_28d": 11,
+          "ext_users_28d": 12,
           "ext_engaged_28d": 0,
-          "ext_pv_28d": 11,
-          "ext_users_7d": 4,
+          "ext_pv_28d": 13,
+          "ext_users_7d": 5,
           "ext_engaged_7d": 0,
           "avg_dwell_sec": 0.0,
           "attention_sec_28d": 0.0,
-          "recent_7d_share": 0.36,
+          "recent_7d_share": 0.42,
           "top_sources_28d": [
-            "(unassigned imported) / (unassigned imported) (11u)"
+            "(unassigned imported) / (unassigned imported) (12u)"
           ],
           "top_sources_7d": [
-            "(unassigned imported) / (unassigned imported) (4u)"
+            "(unassigned imported) / (unassigned imported) (5u)"
           ],
           "primary_source": "(unassigned imported) / (unassigned imported)",
           "commercial_events_28d": {
-            "sr_audit_viewed": 11,
+            "sr_audit_viewed": 13,
             "sr_audit_engaged": 1,
             "sr_pricing_cta_clicked": 1
           },
@@ -1976,6 +1994,48 @@
         },
         {
           "engine_id": "E2_siteready_b2b",
+          "page_path": "/woocommerce-ai-shopping-rescue",
+          "ext_users_28d": 2,
+          "ext_engaged_28d": 0,
+          "ext_pv_28d": 2,
+          "ext_users_7d": 2,
+          "ext_engaged_7d": 0,
+          "avg_dwell_sec": 0.0,
+          "attention_sec_28d": 0.0,
+          "recent_7d_share": 1.0,
+          "top_sources_28d": [
+            "(unassigned imported) / (unassigned imported) (2u)"
+          ],
+          "top_sources_7d": [
+            "(unassigned imported) / (unassigned imported) (2u)"
+          ],
+          "primary_source": "(unassigned imported) / (unassigned imported)",
+          "commercial_events_28d": {},
+          "commercial_action_count_28d": 0
+        },
+        {
+          "engine_id": "E2_siteready_b2b",
+          "page_path": "/ai-agent-readiness-checker",
+          "ext_users_28d": 1,
+          "ext_engaged_28d": 0,
+          "ext_pv_28d": 1,
+          "ext_users_7d": 1,
+          "ext_engaged_7d": 0,
+          "avg_dwell_sec": 0.0,
+          "attention_sec_28d": 0.0,
+          "recent_7d_share": 1.0,
+          "top_sources_28d": [
+            "(unassigned imported) / (unassigned imported) (1u)"
+          ],
+          "top_sources_7d": [
+            "(unassigned imported) / (unassigned imported) (1u)"
+          ],
+          "primary_source": "(unassigned imported) / (unassigned imported)",
+          "commercial_events_28d": {},
+          "commercial_action_count_28d": 0
+        },
+        {
+          "engine_id": "E2_siteready_b2b",
           "page_path": "/benchmarks",
           "ext_users_28d": 1,
           "ext_engaged_28d": 0,
@@ -2017,80 +2077,34 @@
             "sr_audit_viewed": 1
           },
           "commercial_action_count_28d": 0
-        },
-        {
-          "engine_id": "E2_siteready_b2b",
-          "page_path": "/eu-battery/guides/de/lmt-ebike-battery-passport-2027",
-          "ext_users_28d": 1,
-          "ext_engaged_28d": 0,
-          "ext_pv_28d": 1,
-          "ext_users_7d": 1,
-          "ext_engaged_7d": 0,
-          "avg_dwell_sec": 0.0,
-          "attention_sec_28d": 0.0,
-          "recent_7d_share": 1.0,
-          "top_sources_28d": [
-            "(unassigned imported) / (unassigned imported) (1u)"
-          ],
-          "top_sources_7d": [
-            "(unassigned imported) / (unassigned imported) (1u)"
-          ],
-          "primary_source": "(unassigned imported) / (unassigned imported)",
-          "commercial_events_28d": {
-            "sr_audit_viewed": 1
-          },
-          "commercial_action_count_28d": 0
-        },
-        {
-          "engine_id": "E2_siteready_b2b",
-          "page_path": "/eu-battery/guides/de/portable-power-under-2kwh-art13-qr-guide",
-          "ext_users_28d": 1,
-          "ext_engaged_28d": 0,
-          "ext_pv_28d": 1,
-          "ext_users_7d": 1,
-          "ext_engaged_7d": 0,
-          "avg_dwell_sec": 0.0,
-          "attention_sec_28d": 0.0,
-          "recent_7d_share": 1.0,
-          "top_sources_28d": [
-            "(unassigned imported) / (unassigned imported) (1u)"
-          ],
-          "top_sources_7d": [
-            "(unassigned imported) / (unassigned imported) (1u)"
-          ],
-          "primary_source": "(unassigned imported) / (unassigned imported)",
-          "commercial_events_28d": {
-            "sr_audit_viewed": 1
-          },
-          "commercial_action_count_28d": 0
         }
       ],
       "high_dwell_zero_action_pages": [],
       "device_breakdown_28d": {
         "by_device": {
           "desktop": {
-            "activeUsers": 35,
+            "activeUsers": 39,
             "engagedSessions": 0,
             "avgEngagementSeconds": 0.0,
             "engagementRatePct": 0.0,
-            "screenPageViews": 42
+            "screenPageViews": 48
           }
         },
         "mobile_user_share_pct": 0.0,
         "mobile_engagement_drop_flagged": false
       },
       "commercial_events_28d": {
-        "sr_audit_viewed": 18,
+        "sr_audit_viewed": 20,
         "sr_audit_engaged": 5,
         "sr_pricing_cta_clicked": 1
       },
       "conversion_forecast": {
         "model": "b2b_creem_high_ticket_bayesian",
-        "expected_orders_30d": 0.213,
-        "p_ge1_order_30d_pct": 19.2,
-        "p_ge1_order_90d_pct": 47.2,
-        "expected_monthly_usd": 31.91,
-        "note": "Observed 18 human ICP audit views/28d x 1.10% posterior CVR x $150 blended ticket"
+        "expected_orders_30d": 0.23,
+        "p_ge1_order_30d_pct": 20.5,
+        "p_ge1_order_90d_pct": 49.8,
+        "expected_monthly_usd": 34.44,
+        "note": "Observed 20 human ICP audit views/28d x 1.07% posterior CVR x $150 blended ticket"
       }
     },
     "E3_thedollscout_us": {
@@ -3728,7 +3742,7 @@
       ],
       "external_28d": {
         "activeUsers": 71,
-        "sessions": 97,
+        "sessions": 96,
         "engagedSessions": 62,
         "avgEngagementSeconds": 81.9,
         "screenPageViews": 111

@@ -1,7 +1,7 @@
 # OPC GA4-First Daily Page-Level Operator Report (4-House Mandatory Deep-Dive)
 
-- **Generated (UTC)**: `2026-12-23T23:36:10Z` | **Schema**: `v2` | **Status**: `success`
-- **Fleet Daily Pulse (Closed UTC)**: Yesterday (D-1) = **`10`** ext users (`2` engaged) | 7d Engaged = **`38`** (WoW `-17.4%` vs prev 7d `46`)
+- **Generated (UTC)**: `2026-12-24T06:34:03Z` | **Schema**: `v2` | **Status**: `success`
+- **Fleet Daily Pulse (Closed UTC)**: Yesterday (D-1) = **`12`** ext users (`2` engaged) | 7d Engaged = **`38`** (WoW `-17.4%` vs prev 7d `46`)
 - **Residual Bot Filter**: `Direct + Windows + 1920x1080` cluster = `494` users/28d (stripped from primary external decisions — `E1:70u/0eng`, `E3:74u/1eng`, `E5:231u/64eng`, `F0:119u/4eng`).
 
 ## 1. Executive Engine Pulse (D-1 Yesterday · 7d WoW · 28d MoM · Bayesian Cash EV)
@@ -9,7 +9,7 @@
 | Engine | D-1 Yest (u/eng) | 7d Ext Users (WoW) | 28d Ext Users (MoM) | Ext Engaged 28d | Avg Dwell | Google Org | Commercial Events (28d) | P(>=1/30d) | E[USD/mo] |
 | --- | :---: | :---: | :---: | ---: | ---: | ---: | --- | ---: | ---: |
 | `E1_getecoback_de_au` | **1** / 1 | **13** (+18%) | **61** (-27.4%) | 54 | 131.0s | 2 | `affiliate_click:8, affiliate_outbound_click:4, popup_click:2, tool_complete:2` | **27.8%** | **$0.54** |
-| `E2_siteready_b2b` *(cookieless)* | **2** / 0 | **21** (+50%) | **35** | 0 | 0.0s | 0 | `sr_audit_viewed:18, sr_audit_engaged:5, sr_pricing_cta_clicked:1` | **19.2%** | **$31.91** |
+| `E2_siteready_b2b` *(cookieless)* | **4** / 0 | **24** (+60%) | **39** | 0 | 0.0s | 0 | `sr_audit_viewed:20, sr_audit_engaged:5, sr_pricing_cta_clicked:1` | **20.5%** | **$34.44** |
 | `E3_thedollscout_us` | **0** / 0 | **8** (+0%) | **45** (+150.0%) | 23 | 24.3s | 34 | `collector_checklist_save:3, collector_odds_complete:1, fleet_account_entry:4` | **2.0%** | **$0.02** |
 | `E4_buysomething_sourceradar` | **0** / 0 | **1** (-50%) | **7** | 8 | 235.4s | 0 | `none` | **12.5%** | **$4.29** |
 | `E5_baipiaoji` | **7** / 1 | **31** (-11%) | **202** (-12.2%) | 118 | 45.8s | 4 | `click_tool:15, tool_submit_verified:34, quota_vendor_outbound:6` | **5.6%** | **$0.87** |
@@ -20,7 +20,7 @@
 | Engine | Daily External Users (`Date:Users`) | 7d Total | D-1 vs 7d Avg | Mobile Share | Mobile Gap? |
 | --- | --- | ---: | ---: | ---: | :---: |
 | `E1_getecoback_de_au` | `12-17:4` · `12-18:2` · `12-19:2` · `12-20:2` · `12-22:4` · `12-23:1` | 13 | `0.54x` | 31.1% | `WARN_DROP` |
-| `E2_siteready_b2b` | `12-16:1` · `12-17:4` · `12-18:3` · `12-19:6` · `12-20:3` · `12-21:2` · `12-22:2` | 21 | `0.67x` | 0.0% | `OK` |
+| `E2_siteready_b2b` | `12-17:4` · `12-18:3` · `12-19:6` · `12-20:3` · `12-21:2` · `12-22:2` · `12-23:4` | 24 | `1.17x` | 0.0% | `OK` |
 | `E3_thedollscout_us` | `12-17:1` · `12-18:3` · `12-19:1` · `12-20:2` · `12-21:1` | 8 | `0.00x` | 54.3% | `OK` |
 | `E4_buysomething_sourceradar` | `12-19:1` | 1 | `0.00x` | 57.1% | `OK` |
 | `E5_baipiaoji` | `12-17:7` · `12-18:3` · `12-19:3` · `12-20:3` · `12-21:6` · `12-22:2` · `12-23:7` | 31 | `1.58x` | 41.1% | `WARN_DROP` |
@@ -30,9 +30,9 @@
 
 | Engine | Sanitized `pagePath` | 7d Users | 28d Users | Avg Dwell | Top 7d Acquisition Source | 28d Commercial Actions |
 | --- | --- | ---: | ---: | ---: | --- | ---: |
-| `E2_siteready_b2b` | `/` | **9** | 14 | 0.0s | `(unassigned imported) / (unassigned imported) (9u)` | 0 |
+| `E2_siteready_b2b` | `/` | **8** | 14 | 0.0s | `(unassigned imported) / (unassigned imported) (8u)` | 0 |
+| `E2_siteready_b2b` | `/eu-battery` | **5** | 12 | 0.0s | `(unassigned imported) / (unassigned imported) (5u)` | 2 |
 | `E5_baipiaoji` | `/` | **4** | 8 | 14.2s | `cn.bing.com / referral (2u), bing / organic (1u), doubao.com / referral (1u)` | 0 |
-| `E2_siteready_b2b` | `/eu-battery` | **4** | 11 | 0.0s | `(unassigned imported) / (unassigned imported) (4u)` | 2 |
 | `E5_baipiaoji` | `/submit` | **3** | 3 | 308.7s | `(not set) (3u)` | 7 |
 | `E3_thedollscout_us` | `/brands/smiski` | **3** | 17 | 14.1s | `google / organic (2u), yahoo / organic (1u)` | 0 |
 | `E1_getecoback_de_au` | `/guide/was-bedeutet-btu.html` | **2** | 6 | 354.0s | `bing / organic (2u)` | 0 |

@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-23T23:36:17Z",
+  "generated_at": "2026-12-24T06:34:22Z",
   "severity": "YELLOW",
   "moss_wakeup_recommended": true,
   "emergency_takeover_authorized": false,
@@ -27,17 +27,17 @@
     "chambers": {
       "rainmaker_2100": {
         "last_seen_utc": "2026-12-23T23:18:04Z",
-        "age_hours": 0.3,
+        "age_hours": 7.27,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-23T09:05:56Z",
-        "age_hours": 14.51,
+        "age_hours": 21.47,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
         "last_seen_utc": "2026-12-23T23:21:26Z",
-        "age_hours": 0.25,
+        "age_hours": 7.22,
         "status": "HEALTHY"
       }
     },
@@ -58,7 +58,7 @@
     "engines_due_for_pivot_review": []
   },
   "portfolio_and_regression": {
-    "sprint_day": 15,
+    "sprint_day": 16,
     "sprint_window_days": 30,
     "current_metrics": {
       "g1_b2b_net_usd": 0.0,
@@ -101,7 +101,7 @@
       }
     },
     "overdue_open_bets": [],
-    "combat_desk_age_hours": 12.61,
+    "combat_desk_age_hours": 19.58,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
     "charter_regression_detail": "insufficient_elapsed_days"
@@ -144,7 +144,7 @@
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-23T23:36:14Z",
+    "generated_at": "2026-12-24T06:34:17Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
     "p1_high": 8,
@@ -152,8 +152,8 @@
   },
   "cro_coo_scorecard": {
     "checked": true,
-    "generated_at": "2026-12-23T23:36:13Z",
-    "final_kpi_score": 25.8,
+    "generated_at": "2026-12-24T06:34:17Z",
+    "final_kpi_score": 25.9,
     "final_grade": "F",
     "recommended_grade_ceiling": "C",
     "kpi_miss_streak_days": 3,
