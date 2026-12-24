@@ -29,17 +29,16 @@ const fleetWrappedWorker = {
   }
 };
 
-const accountWrappedWorker = withFleetAccount(fleetWrappedWorker);
 const edgeCachedWorker = {
-  ...accountWrappedWorker,
+  ...fleetWrappedWorker,
   async fetch(request, env, ctx) {
     return withEdgeHtmlCache(
       request,
       ctx,
-      () => accountWrappedWorker.fetch(request, env, ctx),
+      () => fleetWrappedWorker.fetch(request, env, ctx),
       {cacheControl: ACTIVE_HTML_CACHE_CONTROL, cacheKeyPrefix: 'eco-html-v1'},
     );
   },
 };
 
-export default withMonitorOptOut(edgeCachedWorker);
+export default withMonitorOptOut(withFleetAccount(edgeCachedWorker));

@@ -1529,17 +1529,16 @@ export function markdownCanonical(pathname) {
   return pathname === '/index.md' ? '/' : pathname.slice(0,-3);
 }
 
-const accountWrappedWorker = withFleetAccount(fleetWrappedWorker, agiMemberRequest);
 const edgeCachedWorker = {
-  ...accountWrappedWorker,
+  ...fleetWrappedWorker,
   async fetch(request, env, ctx) {
     return withEdgeHtmlCache(
       request,
       ctx,
-      () => accountWrappedWorker.fetch(request, env, ctx),
+      () => fleetWrappedWorker.fetch(request, env, ctx),
       {cacheControl: ACTIVE_HTML_CACHE_CONTROL, cacheKeyPrefix: 'agi-html-v1'},
     );
   },
 };
 
-export default withMonitorOptOut(edgeCachedWorker);
+export default withMonitorOptOut(withFleetAccount(edgeCachedWorker, agiMemberRequest));

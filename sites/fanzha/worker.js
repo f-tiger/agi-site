@@ -1,5 +1,6 @@
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
+import {HIBERNATED_HTML_CACHE_CONTROL, withEdgeHtmlCache} from '../../tools/fleet/edge-html-cache.mjs';
 // 识骗 worker:静态资产 + /e 白名单事件 + 服务端 page_view + ua_audit + /api/pulse。
 // 舰队铁律:每次 D1 写都 try/catch + waitUntil,统计永远不能 500 站点。表名带前缀 f——本站与 after35、learn 共用一个 D1 库
 // (账号 10 库上限),两站的行永远不混在同一张表里。
@@ -152,7 +153,7 @@ const fleetWrappedWorker = {
       });
     }
     const res = await env.ASSETS.fetch(request);
-    if (request.method === "GET" && res.status === 200) {
+    if (env?.HIBERNATE_PV !== "1" && request.method === "GET" && res.status === 200) {
       const type = res.headers.get("content-type") || "";
       if (type.includes("text/html") || ["/llms.txt", "/llms-full.txt", "/sitemap.xml"].includes(p) || p.endsWith(".md")) {
         const ua = request.headers.get("user-agent") || ""; const cls = uaClass(ua);
@@ -164,4 +165,15 @@ const fleetWrappedWorker = {
   },
 };
 
-export default withFleetAccount(fleetWrappedWorker);
+const accountWrappedWorker = withFleetAccount(fleetWrappedWorker);
+export default {
+  ...accountWrappedWorker,
+  async fetch(request, env, ctx) {
+    return withEdgeHtmlCache(
+      request,
+      ctx,
+      () => accountWrappedWorker.fetch(request, env, ctx),
+      {cacheControl: HIBERNATED_HTML_CACHE_CONTROL, cacheKeyPrefix: 'fanzha-hib-v1'},
+    );
+  },
+};

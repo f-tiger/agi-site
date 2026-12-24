@@ -1,5 +1,6 @@
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
+import {HIBERNATED_HTML_CACHE_CONTROL, withEdgeHtmlCache} from '../../tools/fleet/edge-html-cache.mjs';
 // goldrush worker: static assets + /e event whitelist + server-side pageview.
 // Fleet pattern (same as buysomething/gridlings): every D1 write is try/catch +
 // waitUntil — analytics must never be able to 500 the site.
@@ -266,7 +267,7 @@ const fleetWrappedWorker = {
     }
 
     const res = await env.ASSETS.fetch(request);
-    if (request.method === "GET" && res.status === 200) {
+    if (env?.HIBERNATE_PV !== "1" && request.method === "GET" && res.status === 200) {
       const type = res.headers.get("content-type") || "";
       if (type.includes("text/html") || ["/ledger.json", "/llms.txt", "/protocol.md", "/agix.md", "/skill/claim-ledger/SKILL.md", "/claimledger.schema.json"].includes(url.pathname)) {
         const pvUa = request.headers.get("user-agent") || "";
@@ -286,4 +287,15 @@ const fleetWrappedWorker = {
   },
 };
 
-export default withFleetAccount(fleetWrappedWorker);
+const accountWrappedWorker = withFleetAccount(fleetWrappedWorker);
+export default {
+  ...accountWrappedWorker,
+  async fetch(request, env, ctx) {
+    return withEdgeHtmlCache(
+      request,
+      ctx,
+      () => accountWrappedWorker.fetch(request, env, ctx),
+      {cacheControl: HIBERNATED_HTML_CACHE_CONTROL, cacheKeyPrefix: 'goldrush-hib-v1'},
+    );
+  },
+};

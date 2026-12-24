@@ -1,5 +1,6 @@
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
+import {HIBERNATED_HTML_CACHE_CONTROL, withEdgeHtmlCache} from '../../tools/fleet/edge-html-cache.mjs';
 // gamesledger worker:静态资产 + /api/live 实时代理 + /badge SVG + D1 转化埋点。
 // 埋点铁律(与 agi 同):写库全部 try/catch + waitUntil,绝不允许把站点打到 500。
 const STEAM = "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=";
@@ -218,11 +219,22 @@ const fleetWrappedWorker = {
     // 服务端 pageview(HTML 导航请求;JSON/SVG/txt 数据面不计)——JS 关闭者与 AI 爬虫也被如实计数
     const res = await env.ASSETS.fetch(request);
     const accept = request.headers.get("accept") || "";
-    if (request.method === "GET" && accept.includes("text/html") && res.status === 200) {
+    if (env?.HIBERNATE_PV !== "1" && request.method === "GET" && accept.includes("text/html") && res.status === 200) {
       log(env, ctx, request, "page_view", null, null);
     }
     return res;
   },
 };
 
-export default withFleetAccount(fleetWrappedWorker);
+const accountWrappedWorker = withFleetAccount(fleetWrappedWorker);
+export default {
+  ...accountWrappedWorker,
+  async fetch(request, env, ctx) {
+    return withEdgeHtmlCache(
+      request,
+      ctx,
+      () => accountWrappedWorker.fetch(request, env, ctx),
+      {cacheControl: HIBERNATED_HTML_CACHE_CONTROL, cacheKeyPrefix: 'gamesledger-hib-v1'},
+    );
+  },
+};

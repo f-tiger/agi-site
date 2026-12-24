@@ -1,5 +1,6 @@
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath,analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
+import {HIBERNATED_HTML_CACHE_CONTROL, withEdgeHtmlCache} from '../../tools/fleet/edge-html-cache.mjs';
 import {withAggregateCache} from '../../tools/fleet-reporting/cache.mjs';
 import {secConcept} from './sec-api.mjs';
 import discovery from '../../tools/discovery/content.json' with {type:'json'};
@@ -63,4 +64,15 @@ const fleetWrappedWorker = {
  async scheduled(_event,env){if(!env.DB)return;await initialize(env.DB);for(const table of ["venture_events","filinglens_events"])await env.DB.prepare(`DELETE FROM ${table} WHERE day < date('now','-34 days')`).run();}
 };
 
-export default withFleetAccount(fleetWrappedWorker);
+const accountWrappedWorker = withFleetAccount(fleetWrappedWorker);
+export default {
+  ...accountWrappedWorker,
+  async fetch(request, env, ctx) {
+    return withEdgeHtmlCache(
+      request,
+      ctx,
+      () => accountWrappedWorker.fetch(request, env, ctx),
+      {cacheControl: HIBERNATED_HTML_CACHE_CONTROL, cacheKeyPrefix: 'venture-lab-hib-v1'},
+    );
+  },
+};

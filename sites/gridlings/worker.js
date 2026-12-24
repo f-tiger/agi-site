@@ -1,5 +1,6 @@
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
+import {HIBERNATED_HTML_CACHE_CONTROL, withEdgeHtmlCache} from '../../tools/fleet/edge-html-cache.mjs';
 // Gridlings worker: static assets + /e beacon + server-side pageview log.
 // All D1 writes are try/catch + waitUntil — analytics must never 500 the game.
 // GEO rules/answer pages: extensionless → .html, one set instead of ten else-ifs.
@@ -322,7 +323,7 @@ const fleetWrappedWorker = {
     const accept = request.headers.get("accept") || "";
     // some crawlers send text/html Accept on asset fetches — keep pv page-only
     const isAsset = /\.(js|css|json|png|svg|txt|ico|xml|webmanifest|map)$/.test(url.pathname);
-    if (request.method === "GET" && accept.includes("text/html") && res.status === 200 && !isAsset) {
+    if (env?.HIBERNATE_PV !== "1" && request.method === "GET" && accept.includes("text/html") && res.status === 200 && !isAsset) {
       const pvUa = request.headers.get("user-agent") || "";
       const pvCls = uaClass(pvUa);
       auditUa(env, ctx, pvUa, pvCls);
@@ -340,4 +341,15 @@ const fleetWrappedWorker = {
   }
 };
 
-export default withFleetAccount(fleetWrappedWorker);
+const accountWrappedWorker = withFleetAccount(fleetWrappedWorker);
+export default {
+  ...accountWrappedWorker,
+  async fetch(request, env, ctx) {
+    return withEdgeHtmlCache(
+      request,
+      ctx,
+      () => accountWrappedWorker.fetch(request, env, ctx),
+      {cacheControl: HIBERNATED_HTML_CACHE_CONTROL, cacheKeyPrefix: 'gridlings-hib-v1'},
+    );
+  },
+};
