@@ -463,7 +463,12 @@ def default_pinned_comment(target_url: str, has_calculator: bool = True, short_c
 
 
 def ensure_above_fold_description(
-    desc: str, target_url: str, *, has_calculator: bool = True, short_code: str = ""
+    desc: str,
+    target_url: str,
+    *,
+    has_calculator: bool = True,
+    short_code: str = "",
+    question_lead: str = "",
 ) -> str:
     """Place the UTM-attributed /go-youtube hub & canonical guide above the fold on line 1."""
     clean = str(desc or "").strip()
@@ -477,6 +482,9 @@ def ensure_above_fold_description(
         else f"📲 Alle Checks{code_tag} & geprüften Geräte aus diesem Short: {BIO_GO_YOUTUBE_URL}"
     )
     header = f"{lead}\n📐 Direkter Fachratgeber: {target_url}"
+    q_clean = re.sub(r"\s+", " ", str(question_lead or "")).strip()
+    if q_clean and q_clean.lower() not in clean.lower():
+        header = f"{header}\n🔎 Kurz-Antwort: {q_clean}"
     if not clean:
         return header
     return f"{header}\n\n{clean}"
@@ -602,6 +610,7 @@ def _commercial_tier_score(
         points += 4
     if MOISTURE_VERTICAL_RE.search(url) and not summer_only:
         points += 6
+    dom = classify_topic_domain(url)
     if is_winter:
         if WINTER_HIGH_INTENT_RE.search(url) and not summer_only:
             points += 5
@@ -613,12 +622,21 @@ def _commercial_tier_score(
             points += 4
         if LOW_PAIN_MICRO_RE.search(url):
             points -= 6
+        # Empirical @ecobackde Shorts winter distribution (2026-12 GA4/RSS audit):
+        # radiator_thermostat (2.22x median, 289.2 avg) & ventilation_mold (1.50x, 196.0 avg)
+        # strongly outperform power_tariff_water (0.18x, 23.0 avg).
+        if not summer_only:
+            if dom == "radiator_thermostat":
+                points += 3
+            elif dom == "ventilation_mold":
+                points += 2
+            elif dom == "power_tariff_water":
+                points -= 2
     else:
         if SUMMER_PRIORITY_RE.search(url):
             points += 4
 
     if empirical_domain_deltas and not (is_winter and summer_only):
-        dom = classify_topic_domain(url)
         raw_delta = empirical_domain_deltas.get(dom, 0)
         if isinstance(raw_delta, int):
             points += max(-3, min(4, raw_delta))
@@ -1165,6 +1183,7 @@ Return ONLY valid JSON with these exact keys:
                 target_url,
                 has_calculator=bool(dossier.get("has_calculator")),
                 short_code=short_code,
+                question_lead=normalize_german_typography(str(data.get("hook_headline") or "")),
             )
 
             pinned = normalize_german_typography(str(data.get("pinned_comment") or ""))

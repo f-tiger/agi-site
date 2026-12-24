@@ -354,11 +354,12 @@ export function renderQuickVerifiedStrip({
     const isOfficial = item.bucket === 'B';
     const title = QUICK_LABEL_BY_ID[item.id] || item.labelEn;
     const tag = isOfficial ? 'Official Brand' : 'Display Gear';
-    const cta = 'Check Price on Amazon ↗ *';
+    const cta = isOfficial ? 'Official Store · Check Price ↗ *' : 'Check Price on Amazon ↗ *';
+    const slot = amzSlot === 'hero-quick-strip' ? 'hero_quickpick' : 'product_card';
     const shoppingAttrs = withShoppingItemAttrs
       ? ` data-shopping-item="${escHtml(item.id)}" data-shopping-placement="${escHtml(placement)}" data-shopping-destination`
       : '';
-    return `<div class="us-quick-item" data-us-asin="${escHtml(item.asin)}"><div class="us-quick-meta"><span class="us-quick-title">${escHtml(title)}</span><span class="us-quick-tag${isOfficial ? ' is-official' : ''}">${escHtml(tag)}</span></div><a class="button amz-cta" href="${escHtml(item.dpUrl)}" target="_blank" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="product_card" data-amz-slot="${escHtml(amzSlot)}"${shoppingAttrs}>${escHtml(cta)}</a></div>`;
+    return `<div class="us-quick-item" data-us-asin="${escHtml(item.asin)}"><div class="us-quick-meta"><span class="us-quick-title">${escHtml(title)}</span><span class="us-quick-tag${isOfficial ? ' is-official' : ''}">${escHtml(tag)}</span></div><a class="button amz-cta" href="${escHtml(item.dpUrl)}" target="_blank" rel="sponsored noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="${escHtml(slot)}" data-amz-slot="${escHtml(amzSlot)}"${shoppingAttrs}>${escHtml(cta)}</a></div>`;
   }).join('');
   return `<aside class="us-quick-shop" id="${escHtml(sectionId)}" aria-label="${escHtml(heading)}"><div class="us-quick-head"><strong>${escHtml(heading)}</strong><span class="us-quick-disclosure">Ad · Affiliate links (*). As an Amazon Associate I earn from qualifying purchases. Confirm &ldquo;Sold by&rdquo; at checkout.</span></div><div class="us-quick-grid">${rows}</div></aside>`;
 }

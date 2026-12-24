@@ -572,3 +572,38 @@
   background: #b45309;
 }
 
+/* Mobile 360px-640px fold tightening (closes -65% mobile vs desktop dwell gap) */
+@media (max-width: 640px) {
+  body > header,
+  header:not(.eb-nav) {
+    padding: 16px 0 14px !important;
+  }
+  article {
+    padding-top: 16px !important;
+  }
+  .eb-winter-handoff {
+    padding: 10px 12px !important;
+    margin: 10px 0 !important;
+    font-size: 0.85rem !important;
+    line-height: 1.45 !important;
+  }
+  #eb-sizer {
+    margin-top: 12px !important;
+    padding: 0 12px !important;
+  }
+  #eb-sizer > div {
+    padding: 12px 13px !important;
+  }
+  #eb-sz-res {
+    margin-top: 10px !important;
+    padding: 11px 12px !important;
+  }
+  .eb-sizer-actions a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 140px;
+    text-align: center;
+  }
+}

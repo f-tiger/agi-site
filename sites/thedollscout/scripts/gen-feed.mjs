@@ -27,6 +27,22 @@ const KNOWN_META = {
     title: 'SMISKI Secret Odds & 1:144 Full-Case Pull-Rate Guide',
     description: 'Exact 1:144 SMISKI secret probability math across single boxes and 12-box inner cases with verified series checklists.',
   },
+  '/smiski-weight-box-feel-guide': {
+    title: 'SMISKI Box Weight & Feel Guide: Seal Checks vs. Loose-Box Myths',
+    description: 'Why Dreams Inc. publishes no official box weights, why loose-box weighing leads to cherry-picked duds, and 5 factory seal checks.',
+  },
+  '/smiski-real-vs-fake-guide': {
+    title: 'Real vs Fake SMISKI: 7 Physical Packaging, Glow & Stamp Checks (2026)',
+    description: 'Spot counterfeit SMISKI glow-in-the-dark figures fast across matte ATBC-PVC finish, phosphorescent glow, Dreams stamp, and verified US stores.',
+  },
+  '/best-smiski-display-cases': {
+    title: 'Best Display Cases & Acrylic Risers for SMISKI Figures (5–7 cm Fit Guide)',
+    description: 'Usable inside-height and tier-depth clearance reference for 5–7 cm glow-in-the-dark SMISKI figures across open acrylic risers and dustproof cases.',
+  },
+  '/where-to-buy-smiski-us': {
+    title: 'Where to Buy Authentic SMISKI in the US (Official Channels & Amazon Check)',
+    description: 'Compare Dreams USA, 5-gate verified Amazon US brand listings, and authorized local boutiques to avoid counterfeits and weighed loose boxes.',
+  },
   '/sonny-angel-secret-robby-odds': {
     title: 'Sonny Angel Secret & Robby Angel 1:144 Pull-Rate Guide',
     description: 'Exact 1:144 Sonny Angel secret and Robby Angel probability table with 10 verified regular series checklists.',
