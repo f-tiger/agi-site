@@ -756,8 +756,9 @@
     {
       "slug": "xfyun-peiyin",
       "url": "https://peiyin.xunfei.cn",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
+      "error": "AbortError",
       "checked_at": "2026-12-24"
     },
     {
@@ -903,9 +904,8 @@
     {
       "slug": "qianfan",
       "url": "https://qianfan.cloud.baidu.com",
-      "ok": false,
-      "status": 0,
-      "error": "UND_ERR_SOCKET",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-24"
     },
     {

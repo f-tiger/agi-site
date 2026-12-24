@@ -1,13 +1,13 @@
 {
   "generated": "2026-12-24",
-  "source_generated_at": "2026-12-24T15:43:50.278Z",
-  "exported_at": "2026-12-24T15:43:50.397Z",
+  "source_generated_at": "2026-12-24T18:26:34.264Z",
+  "exported_at": "2026-12-24T18:26:34.343Z",
   "source": "/api/reach",
   "window_days": 28,
   "since": "2026-11-26",
   "until": "2026-12-24",
   "definition": "ev='' AND ref != '' — client-reported external-referrer page-view events; not verified humans, unique visitors, search-engine clicks or conversions. Direct/no-referrer visits and /__ self-test paths excluded. Historical rows can contain automated visits or repeated loads; no row-level data.",
-  "humans_referred": 463,
+  "humans_referred": 464,
   "referred_pageviews_complete_utc": {
     "count": 454,
     "window": {
@@ -18,11 +18,11 @@
     },
     "definition": "Client-reported external-referrer page-view events from complete UTC days, excluding marked CI, preview hosts and common loopback or local test referrers. Browser automation and repeated loads may remain. No direct arrivals, user identities, verified search clicks or conversions."
   },
-  "per_day": 16.5,
+  "per_day": 16.6,
   "by_kind": {
     "page": 164,
     "judgement": 53,
-    "tool": 153,
+    "tool": 154,
     "plans": 17,
     "upgrade": 21,
     "vs": 22,
@@ -49,7 +49,7 @@
     },
     {
       "cat": "writing",
-      "n": 17
+      "n": 18
     },
     {
       "cat": "coding",
@@ -241,6 +241,11 @@
       "n": 1
     },
     {
+      "slug": "grammarly",
+      "cat": "writing",
+      "n": 1
+    },
+    {
       "slug": "jianying",
       "cat": "video",
       "n": 1
@@ -278,11 +283,6 @@
     {
       "slug": "chatgpt",
       "cat": "chat",
-      "n": 1
-    },
-    {
-      "slug": "chatwoot",
-      "cat": "office",
       "n": 1
     }
   ],
@@ -581,7 +581,7 @@
     },
     {
       "ref": "m.baidu.com",
-      "n": 38
+      "n": 39
     },
     {
       "ref": "m.sogou.com",
@@ -707,13 +707,13 @@
   ],
   "events": {
     "manju": 7092,
-    "biz": 1734,
+    "biz": 1743,
     "ai_solo": 1161,
-    "github_tools": 574,
-    "sub_view": 209,
+    "github_tools": 575,
+    "sub_view": 210,
     "gs": 171,
     "home": 143,
-    "go": 103,
+    "go": 104,
     "quote": 86,
     "calc": 59,
     "star": 36,
@@ -726,8 +726,8 @@
     "depth": 1
   },
   "submissions": {
-    "new": 998,
-    "total": 998
+    "new": 1000,
+    "total": 1000
   },
   "ads": {},
   "commercial_triggers": {
@@ -739,7 +739,7 @@
       "video_post_export": "2026-10-29"
     },
     "counts": {
-      "vendor-view": 445,
+      "vendor-view": 446,
       "vendor-sponsor": 0,
       "vendor-wait": 81,
       "ad-view": 20,
@@ -1141,8 +1141,8 @@
     "accounts": {
       "created": 45,
       "new_accounts_currently_email_verified": 24,
-      "total_non_test": 69,
-      "total_currently_email_verified": 37
+      "total_non_test": 70,
+      "total_currently_email_verified": 38
     },
     "accounts_daily": [
       {
@@ -2798,7 +2798,7 @@
   "manju_signals": {
     "schema_version": 1,
     "measurement_version": "manju-cloud-actions-v4",
-    "source_generated_at": "2026-12-24T15:43:50.278Z",
+    "source_generated_at": "2026-12-24T18:26:34.264Z",
     "window": {
       "requested_days": 28,
       "since": "2026-11-26",
@@ -2871,7 +2871,7 @@
     "viewer_depth": {
       "schema_version": 1,
       "source": "depth_signals",
-      "source_generated_at": "2026-12-24T15:43:50.278Z",
+      "source_generated_at": "2026-12-24T18:26:34.264Z",
       "measurement_start": "2026-10-31",
       "first_complete_utc_day": "2026-11-01",
       "window": {

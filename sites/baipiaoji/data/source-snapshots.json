@@ -1281,8 +1281,10 @@
    },
    "pending": {
     "seen": "2026-12-24",
-    "hash": "206eb1e6d2645616",
-    "added": [],
+    "hash": "21fc4ff370928757",
+    "added": [
+     "$21"
+    ],
     "removed": [
      "10minutes",
      "250seconds",
@@ -1333,10 +1335,11 @@
   "caiyun": {
    "url": "https://docs.caiyunapp.com",
    "fetched": "2026-12-24",
-   "status": 200,
+   "status": 0,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-09-12"
+   "baseline": "2026-09-12",
+   "note": "UND_ERR_CONNECT_TIMEOUT"
   },
   "consensus": {
    "url": "https://help.consensus.app",
@@ -1833,13 +1836,13 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-24",
-    "hash": "5d7702660e3272e6",
+    "hash": "67c52ca00af754aa",
     "added": [
+     "1.0天",
      "1.4k",
-     "1.7k",
+     "1千",
      "3.6k",
-     "3image",
-     "8.3k"
+     "7k"
     ],
     "removed": [
      "1.1k",
@@ -3063,10 +3066,8 @@
    },
    "pending": {
     "seen": "2026-12-24",
-    "hash": "9b94ff3f9a7d801c",
-    "added": [
-     "21b"
-    ],
+    "hash": "d10a9a1bd2d8a1ff",
+    "added": [],
     "removed": [
      "1mb"
     ]

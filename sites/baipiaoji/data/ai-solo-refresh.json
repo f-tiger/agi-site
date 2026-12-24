@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-24T15:45:44.647Z",
+  "lastRun": "2026-12-24T18:27:59.290Z",
   "status": "degraded",
   "checkedSources": 8,
   "queue": [
@@ -193,43 +193,43 @@
       "caseId": "olive-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.fiercehealthcare.com/health-tech/once-high-flying-unicorn-olive-ai-sells-two-key-businesses-winds-down-operations",
-      "lastChecked": "2026-12-19T14:04:53.899Z"
+      "lastChecked": "2026-12-24T18:27:59.290Z"
     },
     {
       "caseId": "builder-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.computerworld.com/article/3991362/microsoft-backed-no-code-ai-startup-files-for-bankruptcy.html",
-      "lastChecked": "2026-12-19T14:04:53.899Z"
+      "lastChecked": "2026-12-24T18:27:59.290Z"
     },
     {
       "caseId": "embodied",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.axios.com/2024/12/10/moxie-kids-robot-shuts-down",
-      "lastChecked": "2026-12-19T14:14:26.454Z"
+      "lastChecked": "2026-12-24T18:27:59.290Z"
     },
     {
       "caseId": "embodied",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.businessinsider.com/moxie-robot-toy-shutting-down-kids-embodied-goodbye-2024-12",
-      "lastChecked": "2026-12-19T14:14:26.454Z"
+      "lastChecked": "2026-12-24T18:27:59.290Z"
     },
     {
       "caseId": "ghost-autonomy",
       "reason": "source-unreachable",
       "sourceUrl": "https://autotechinsight.ihsmarkit.com/main/news/view/printer-friendly?id=5275319",
-      "lastChecked": "2026-12-19T14:14:26.454Z"
+      "lastChecked": "2026-12-24T18:27:59.290Z"
     },
     {
       "caseId": "argo-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.euronews.com/next/2022/11/01/ford-motor-autonomous-argo",
-      "lastChecked": "2026-12-19T14:14:26.454Z"
+      "lastChecked": "2026-12-24T18:27:59.290Z"
     },
     {
       "caseId": "argo-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.investing.com/news/stock-market-news/ford-withdraws-petition-seeking-us-approval-to-deploy-selfdriving-vehicles-3045478",
-      "lastChecked": "2026-12-19T14:14:26.454Z"
+      "lastChecked": "2026-12-24T18:27:59.290Z"
     },
     {
       "caseId": "cruise-robotaxi",
@@ -790,19 +790,19 @@
     "olive-ai|https://www.fiercehealthcare.com/health-tech/once-high-flying-unicorn-olive-ai-sells-two-key-businesses-winds-down-operations": {
       "caseId": "olive-ai",
       "sourceUrl": "https://www.fiercehealthcare.com/health-tech/once-high-flying-unicorn-olive-ai-sells-two-key-businesses-winds-down-operations",
-      "lastAttempt": "2026-12-19T14:04:53.899Z",
+      "lastAttempt": "2026-12-24T18:27:59.290Z",
       "status": "unreachable",
-      "http": 403,
+      "http": null,
       "consecutiveChange": 0
     },
     "builder-ai|https://www.linkedin.com/posts/builderai_today-engineerai-corporation-known-as-activity-7330581919031521280-w7hu": {
       "caseId": "builder-ai",
       "sourceUrl": "https://www.linkedin.com/posts/builderai_today-engineerai-corporation-known-as-activity-7330581919031521280-w7hu",
-      "lastAttempt": "2026-12-19T14:04:53.899Z",
+      "lastAttempt": "2026-12-24T18:27:59.290Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-12-19T14:04:53.899Z",
-      "lastHash": "91b20d2ae545de0b2b47e5dd9b4546e9fd46790c57aa571abf60e487248ff628",
+      "lastSuccess": "2026-12-24T18:27:59.290Z",
+      "lastHash": "0551613ef4f9f17e02bdde77e3fff321b757872a5c7faeafb7d9f4926c197026",
       "hash": "b06ae8125922ad5ab2818846c35f563a05cf1ce3bbdfb271d5cc327c995ec26f",
       "simhash": "6c1135c105eaa258",
       "words": 239,
@@ -811,7 +811,7 @@
     "builder-ai|https://www.computerworld.com/article/3991362/microsoft-backed-no-code-ai-startup-files-for-bankruptcy.html": {
       "caseId": "builder-ai",
       "sourceUrl": "https://www.computerworld.com/article/3991362/microsoft-backed-no-code-ai-startup-files-for-bankruptcy.html",
-      "lastAttempt": "2026-12-19T14:04:53.899Z",
+      "lastAttempt": "2026-12-24T18:27:59.290Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -819,7 +819,7 @@
     "embodied|https://www.axios.com/2024/12/10/moxie-kids-robot-shuts-down": {
       "caseId": "embodied",
       "sourceUrl": "https://www.axios.com/2024/12/10/moxie-kids-robot-shuts-down",
-      "lastAttempt": "2026-12-19T14:14:26.454Z",
+      "lastAttempt": "2026-12-24T18:27:59.290Z",
       "status": "unreachable",
       "http": 403,
       "consecutiveChange": 0
@@ -827,7 +827,7 @@
     "embodied|https://www.businessinsider.com/moxie-robot-toy-shutting-down-kids-embodied-goodbye-2024-12": {
       "caseId": "embodied",
       "sourceUrl": "https://www.businessinsider.com/moxie-robot-toy-shutting-down-kids-embodied-goodbye-2024-12",
-      "lastAttempt": "2026-12-19T14:14:26.454Z",
+      "lastAttempt": "2026-12-24T18:27:59.290Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -835,7 +835,7 @@
     "ghost-autonomy|https://autotechinsight.ihsmarkit.com/main/news/view/printer-friendly?id=5275319": {
       "caseId": "ghost-autonomy",
       "sourceUrl": "https://autotechinsight.ihsmarkit.com/main/news/view/printer-friendly?id=5275319",
-      "lastAttempt": "2026-12-19T14:14:26.454Z",
+      "lastAttempt": "2026-12-24T18:27:59.290Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -843,7 +843,7 @@
     "argo-ai|https://www.euronews.com/next/2022/11/01/ford-motor-autonomous-argo": {
       "caseId": "argo-ai",
       "sourceUrl": "https://www.euronews.com/next/2022/11/01/ford-motor-autonomous-argo",
-      "lastAttempt": "2026-12-19T14:14:26.454Z",
+      "lastAttempt": "2026-12-24T18:27:59.290Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -851,7 +851,7 @@
     "argo-ai|https://www.investing.com/news/stock-market-news/ford-withdraws-petition-seeking-us-approval-to-deploy-selfdriving-vehicles-3045478": {
       "caseId": "argo-ai",
       "sourceUrl": "https://www.investing.com/news/stock-market-news/ford-withdraws-petition-seeking-us-approval-to-deploy-selfdriving-vehicles-3045478",
-      "lastAttempt": "2026-12-19T14:14:26.454Z",
+      "lastAttempt": "2026-12-24T18:27:59.290Z",
       "status": "unreachable",
       "http": 403,
       "consecutiveChange": 0
@@ -1191,26 +1191,31 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 36,
+  "cursor": 41,
   "errors": [
     {
-      "caseId": "coqui",
-      "sourceUrl": "https://www.linkedin.com/pulse/coqui-shutting-down-josh-meyer-fpsve",
+      "caseId": "olive-ai",
+      "sourceUrl": "https://www.fiercehealthcare.com/health-tech/once-high-flying-unicorn-olive-ai-sells-two-key-businesses-winds-down-operations",
       "reason": "body-limit"
     },
     {
-      "caseId": "humane-ai-pin",
-      "sourceUrl": "https://support.humane.com/hc/en-us/articles/34243204841997-Ai-Pin-Consumers-FAQ",
-      "reason": "network-error"
+      "caseId": "builder-ai",
+      "sourceUrl": "https://www.computerworld.com/article/3991362/microsoft-backed-no-code-ai-startup-files-for-bankruptcy.html",
+      "reason": "unsafe-source"
     },
     {
-      "caseId": "humane-ai-pin",
-      "sourceUrl": "https://www.theverge.com/news/614883/humane-ai-hp-acquisition-pin-shutdown",
+      "caseId": "embodied",
+      "sourceUrl": "https://www.businessinsider.com/moxie-robot-toy-shutting-down-kids-embodied-goodbye-2024-12",
       "reason": "body-limit"
     },
     {
-      "caseId": "neeva-consumer-search",
-      "sourceUrl": "https://www.searchenginejournal.com/neeva-the-ad-free-search-engine-announces-closure/487414/",
+      "caseId": "ghost-autonomy",
+      "sourceUrl": "https://autotechinsight.ihsmarkit.com/main/news/view/printer-friendly?id=5275319",
+      "reason": "unsafe-source"
+    },
+    {
+      "caseId": "argo-ai",
+      "sourceUrl": "https://www.euronews.com/next/2022/11/01/ford-motor-autonomous-argo",
       "reason": "body-limit"
     }
   ]
