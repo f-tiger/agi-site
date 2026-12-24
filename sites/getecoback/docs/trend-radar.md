@@ -10,8 +10,8 @@
 
 ## 3. 自有漏斗：周环比加速中的页面（n7 vs 前 7 天）
 - `/go.html` — 8 → 26
-- `/` — 13 → 15
-- `/kategorie/luftqualitaet.html` — 3 → 6
+- `/` — 13 → 18
+- `/kategorie/luftqualitaet.html` — 3 → 7
 - `/kategorie/heizen.html` — 3 → 4
 - `/guide/fritz-smart-thermo-302-batterie-leer.html` — 0 → 4
 - `/waeschetrockner-oder-luftentfeuchter.html` — 0 → 3
@@ -26,10 +26,10 @@
 ## 5. 漏斗事件周环比
 | 事件 | 前7天 | 近7天 |
 |---|---|---|
-| page_view | 105 | 150 |
+| page_view | 105 | 155 |
 | cold_now | 22 | 26 |
-| popup_view | 6 | 12 |
-| popup_close | 4 | 8 |
+| popup_view | 6 | 14 |
+| popup_close | 4 | 10 |
 | feuchte_now | 9 | 6 |
 | affiliate_click | 4 | 2 |
 | strom_now | 0 | 1 |
@@ -45,7 +45,7 @@
 - 已剔除标记为机器人及 CI 路径；历史未知 UA 仍保留，不能认定全是真人。
 - 引荐不是引用覆盖率；无 Referrer 的 AI 到访可能无法识别，Google AI 搜索无法由此单独拆分。
 - 不以低基数的百分比触发 GEO 扩张；先核查落地页、任务完成及商家点击，再决定投入。
-- MCP 请求计数（接口的近28天窗口，未验证独立采用）：entfeuchter_ablaufcheck×103、hitzewelle_vorschau×92、luftreiniger_ersatzfilter_zuordnung×43、klimaanlage_filterpflege_check×21、entfeuchter_kalt_modellbeleg×21、mobile_klima_einlagern_check×20、entfeuchter_leerer_tank_check×20、fenster_beschlag_einordnen×19、saugroboter_station_aufstellcheck×12、geraet_wahl×12
+- MCP 请求计数（接口的近28天窗口，未验证独立采用）：entfeuchter_ablaufcheck×103、hitzewelle_vorschau×92、luftreiniger_ersatzfilter_zuordnung×45、klimaanlage_filterpflege_check×21、entfeuchter_kalt_modellbeleg×21、mobile_klima_einlagern_check×20、entfeuchter_leerer_tank_check×20、fenster_beschlag_einordnen×19、saugroboter_station_aufstellcheck×12、geraet_wahl×12
 - 请求数不等于真实客户、AI 引用或到站访问；探针/自动化/重复调用仍需独立核验，不能据此触发扩工具集。
 
 ---
