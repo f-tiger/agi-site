@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -7308,333 +7308,63 @@
    "source_http": 503,
    "repo_http": null,
    "reason": "source HTTP 503"
+  },
+  "vocenya-docs": {
+   "attempts": 1,
+   "first_attempt": "2026-12-24",
+   "last_attempt": "2026-12-24",
+   "attemptedAt": "2026-12-24T06:40:49.791Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "vouchedpros-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-24",
+   "last_attempt": "2026-12-24",
+   "attemptedAt": "2026-12-24T06:40:49.791Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "timeout"
+  },
+  "vstudiodigital-mervext": {
+   "attempts": 1,
+   "first_attempt": "2026-12-24",
+   "last_attempt": "2026-12-24",
+   "attemptedAt": "2026-12-24T06:40:49.791Z",
+   "source_http": 502,
+   "repo_http": 200,
+   "reason": "source HTTP 502"
+  },
+  "walnai-website": {
+   "attempts": 1,
+   "first_attempt": "2026-12-24",
+   "last_attempt": "2026-12-24",
+   "attemptedAt": "2026-12-24T06:40:49.791Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "watchtower-api-sanctions-screening": {
+   "attempts": 1,
+   "first_attempt": "2026-12-24",
+   "last_attempt": "2026-12-24",
+   "attemptedAt": "2026-12-24T06:40:49.791Z",
+   "source_http": 530,
+   "repo_http": 200,
+   "reason": "source HTTP 530"
+  },
+  "way-parking": {
+   "attempts": 1,
+   "first_attempt": "2026-12-24",
+   "last_attempt": "2026-12-24",
+   "attemptedAt": "2026-12-24T06:40:49.791Z",
+   "source_http": 403,
+   "repo_http": null,
+   "reason": "source HTTP 403"
   }
  },
  "admitted": [
-  {
-   "slug": "doctofam-doctofam",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dododentist-dododentist",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dogechain-dogechain",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dokyumi-document-extraction",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "domain-sentinel-domain-sentinel",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "domaincanary-mcp",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "domainposture-mcp",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "domduck-domduck",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dominickprevete-dscr-lender-data",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dominickprevete-instant-term-sheet",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dominionobservatory-observatory",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "doodates-mcp",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "doomscrollr-mcp",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "doorprofit-doorprofit",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "doorsetbook-site",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "doseedo-doseedo",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "doseplot-agent-api",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dotprompts-dotprompts",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dotsweep-dotsweep",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "downforjustmeoreveryone-is-it-down",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "downtester-status",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "dplooy-hosting",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "draftboard-mcp",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dragapp-mcp-server",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "drapecut-drapecut",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "drawscheduleworks-site",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dreamboothstudio-dreambooth",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dribba-dribba",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "drillable-gateway",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "drillerdb-drillerdb",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "dripost-dripost",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dripraven-dripraven",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "drivings-driving-test-study",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "droplinked-mcp-server",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "dropwatchhq-agent-receipts",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-ai-api-radar",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-bio-catalyst",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-cassandra-predict",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-compliance-evidence",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-compliance-radar",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-coverage-trigger",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-distress-abc",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-distress-diligence",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-drop-index",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-ehr-migration-checklist",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-entity-screen",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-exclude-feed",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-found-money",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-freight-intel",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-govcon-contractor-signals",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-govcon-feed",
-   "date": "2026-11-16",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-govcon-recompete",
-   "date": "2026-11-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-grant-finder",
-   "date": "2026-11-17",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "dropwatchhq-health-intel",
-   "date": "2026-11-17",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "dropwatchhq-legit-check",
    "date": "2026-11-17",
@@ -25308,6 +25038,330 @@
   {
    "slug": "viral-managers-viral-manager",
    "date": "2026-12-23",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "viraloutliers-viral-outliers",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "viralrecast-viralrecast",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "virtualdataroomcompare-site",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "virtualhangar-owners-beacon",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vistalink-hotels",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "visualsandbox-visual-sandbox",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vixdeo-vixdeo",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vmotif-vmotif",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "vocaneo-vocaneo",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "vocuno-vocuno",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "voice-school-singing-vocal-lesson-booking",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "voicedispatcher-mcp-near-me",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "voicemoat-voicemoat",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "voltcast-voltcast",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "votepredictor-elections",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vouchtrail-vouchtrail",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "voyagehacks-travel",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "voyagier-cli",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "voydar-voydar",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vp0-mcp",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "vulnrable-vulnrable",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "vuntum-mcp",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "wachete-wachete",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "wafergraph-mcp",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "wahlu-mcp-server",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "walkmyplan-walkmyplan",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "wallet-connectors-wallet-verifier-mcp",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "walletbureau-mcp",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "walletpassbuilder-mcp",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "wapiworld-wapiworld",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "warmysender-mcp",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "washbodega-service-discovery",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "washlib-washlib",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "watchandnavy-mariner-gps-tools",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "watchandnavy-road-user-tools",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "wauldo-wauldo",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "wavelengthflow-wavelength",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "waystationagents-commons",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "wayza-start",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "wayza-wayza",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "wcway-wcway",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "wealthschema-mcp",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "wearabledocs-wearabledocs",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "weare904digitalmedia-booking",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "wearmu-mu",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "weatherofrecord-weather-of-record",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "weatherthatdoesntsuck-weather",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "weav-mcp",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "weavori-mcp",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "webanto-webanto",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "webeyez-webeyez",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "webflow-mcp",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "webhook-studio-webhooks",
+   "date": "2026-12-24",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "webhookadmin-webhookadmin",
+   "date": "2026-12-24",
    "source_http": 200,
    "repo_http": null
   }

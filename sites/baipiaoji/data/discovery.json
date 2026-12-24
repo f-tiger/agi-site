@@ -1,6 +1,26 @@
 {
   "items": [
     {
+      "name": "Tracking HN sentiment on AI labs and their models",
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "host": "adriankrebs.ch",
+      "src": "https://news.ycombinator.com/item?id=51026332",
+      "points": 401,
+      "comments": 190,
+      "found": "2026-12-24",
+      "status": "candidate"
+    },
+    {
+      "name": "Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+      "url": "https://github.com/erfanzar/inferrex",
+      "host": "github.com",
+      "src": "https://news.ycombinator.com/item?id=51022963",
+      "points": 316,
+      "comments": 96,
+      "found": "2026-12-24",
+      "status": "candidate"
+    },
+    {
       "name": "LocalGPT – a ChatGPT-style iOS/Android app for your own LLM server",
       "url": "https://github.com/yazinsai/localgpt",
       "host": "github.com",
@@ -151,5 +171,5 @@
       "status": "candidate"
     }
   ],
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }
