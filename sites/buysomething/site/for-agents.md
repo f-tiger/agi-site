@@ -34,6 +34,7 @@ Ready-to-import weekly/daily Tariff & CPSC Recall alert workflow template:
 - `https://source.agiscorecard.com/recalls.json` — 365-day CPSC recall counts by category
 - `https://source.agiscorecard.com/tariff-shock-index` — Public ranked Tariff Shock & Recall Index
 - `https://source.agiscorecard.com/feed.xml` — Dated RSS 2.0 feed
+- `https://source.agiscorecard.com/pricing.md` — Self-serve pricing & Creem checkout specification (`$0` / `$29` / `$39`)
 - `https://source.agiscorecard.com/llms-full.txt` — Full single-file markdown reference
 
 ## Attribution & Honesty Rules

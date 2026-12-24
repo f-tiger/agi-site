@@ -41,23 +41,71 @@
 
   <section class="hero">
     <div class="container">
-      <p class="hero-kicker">Curated in Shenzhen &amp; Yiwu · Updated weekly · Built for US/EU buyers</p>
-      <h1>See what's exploding in China —<br><span class="accent">4–12 weeks before it hits TikTok.</span></h1>
+      <p class="hero-kicker">2026 Post-IEEPA US-China HTS / §301 Calculator &amp; 1688 Sourcing Radar · Updated weekly</p>
+      <h1>2026 China-to-US Landed Cost &amp;<br><span class="accent">1688 Factory Spread — Before You Wire a Deposit.</span></h1>
       <p class="hero-sub">
-        Ad-spy tools show you products <strong>after</strong> your competitors start running ads.
-        Alibaba shows you 200 million listings. We run a <strong>two-sided radar</strong>: the China
-        side reads what's already proven on Douyin and 1688; the Western side verifies each pick
-        against <strong>daily Google Trends momentum</strong>. Then we hand you the numbers that
-        actually decide a purchase order: <strong>factory-vs-retail spread, lifecycle stage, landed
-        cost under 2026 tariffs, and the certification list</strong> — before you wire a deposit.
+        Run official post-IEEPA <strong>HTS + Section 301 + MPF/HMF landed-cost math</strong> in 3 seconds,
+        then inspect <strong>31 USITC-backed category dossiers</strong> comparing <strong>1688 factory cost vs.
+        Alibaba vs. US/EU retail</strong>, 365-day CPSC recalls, and daily Google Trends momentum — 4–12 weeks
+        before trends saturate TikTok.
       </p>
       <p class="hero-sub">Running an OEM factory website? Audit AI-sourcing readiness and embed a 3-second landed-cost closer with <a href="/tradetwin">TradeTwin AI</a> (<a href="/zh/tradetwin" lang="zh-CN">中文版</a>). After the purchase order: check the supplier invoice against it with <a href="https://rfqdesk.agiscorecard.com/agent">TradeCheck</a>.</p>
+
+      <div class="hero-calc-card" id="heroQuickCalc" aria-label="2026 China to US Landed-Cost Quick Calculator">
+        <div class="hero-calc-head">
+          <span class="hero-calc-badge">Instant 2026 Duty Estimator (100-Unit Ocean Order · $800 De Minimis Suspended)</span>
+          <a class="hero-calc-open" id="hqFullLink" href="/landed-cost?val=850&amp;ship=180&amp;base=2.5&amp;s301=25&amp;s232=0&amp;ocean=1">Full Breakdown &amp; Share URL &rarr;</a>
+        </div>
+        <div class="hero-calc-grid">
+          <label class="hq-field" for="hqFob">
+            <span>1688 / FOB Unit ($)</span>
+            <input type="number" id="hqFob" min="0.5" max="10000" step="0.5" value="8.50" inputmode="decimal">
+          </label>
+          <label class="hq-field" for="hqFreight">
+            <span>Ocean Freight / Unit ($)</span>
+            <input type="number" id="hqFreight" min="0" max="5000" step="0.25" value="1.80" inputmode="decimal">
+          </label>
+          <label class="hq-field" for="hqPreset">
+            <span>HTS Base + Section 301 Preset</span>
+            <select id="hqPreset">
+              <option value="2.5|25|0|1" selected>General Goods (2.5% Base + 25% §301)</option>
+              <option value="0|25|0|1">LED / Electronics (0% Base + 25% §301)</option>
+              <option value="3.9|7.5|0|1">Home / Apparel List 4A (3.9% + 7.5% §301)</option>
+              <option value="3.4|50|0|1">Solar / Industrial Note 31 (3.4% + 50% §301)</option>
+              <option value="2.5|25|25|1">Steel/Alum Derivative (+25% §232 + 25% §301)</option>
+              <option value="0|100|0|1">EV / Medical Note 31 (0% + 100% §301)</option>
+            </select>
+          </label>
+        </div>
+        <div class="hero-calc-results" aria-live="polite">
+          <div class="hq-metric">
+            <span class="hq-metric-label">Landed Unit Cost</span>
+            <strong class="hq-metric-val" id="hqLanded">$12.98</strong>
+          </div>
+          <div class="hq-metric">
+            <span class="hq-metric-label">Duty + MPF/HMF / Unit</span>
+            <strong class="hq-metric-val" id="hqDuty">$2.68 (27.5%)</strong>
+          </div>
+          <div class="hq-metric">
+            <span class="hq-metric-label">3&times; Target Retail</span>
+            <strong class="hq-metric-val hq-green" id="hqRetail">$38.94</strong>
+          </div>
+          <div class="hq-metric">
+            <span class="hq-metric-label">100-Unit PO Landed</span>
+            <strong class="hq-metric-val" id="hqBatch">$1,298</strong>
+          </div>
+        </div>
+        <p class="hero-calc-note">Uses official CBP MPF (0.3464%, $33 floor) + ocean HMF (0.125%) on a 100-unit entry; IEEPA tariffs struck down 2026-02-20. Non-binding estimate — verify your HTS code on <a href="/hts/">31 USITC dossiers</a> or with a licensed broker.</p>
+      </div>
+
       <div class="hero-cta-row">
         <a class="btn btn-primary" href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack">Buy 31-SKU Opportunity Pack ($29 · Card / Apple Pay) &rarr;</a>
         <a class="btn btn-gold" href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin">Buy 50-SKU TradeTwin Pass ($39 · Card / Apple Pay) &rarr;</a>
         <a class="btn btn-secondary" href="/packs/sample-2026-W52.csv" download>Free 10-SKU Sample CSV (Compare vs. Full) &darr;</a>
       </div>
       <p class="hero-sub-links">
+        <a href="/hts/" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;var b=JSON.stringify({n:'matrix_bridge_click',l:'hero:hts_index',v:0,p:location.pathname});if(typeof ev==='function'){ev('matrix_bridge_click','hero:hts_index');}else{navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">31 Category HTS Tear-Downs &rarr;</a>
+        &middot;
         <a href="/landed-cost?val=400&amp;ship=60&amp;base=2.5&amp;s301=25&amp;s232=0&amp;ocean=1" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;var b=JSON.stringify({n:'matrix_bridge_click',l:'hero:landed_cost',v:0,p:location.pathname});if(typeof ev==='function'){ev('matrix_bridge_click','hero:landed_cost');}else{navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">Open Shareable 2026 Landed-Cost Calculator &rarr;</a>
         &middot;
         <a href="/tariff-shock-index" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;var b=JSON.stringify({n:'matrix_bridge_click',l:'hero:tariff_shock_index',v:0,p:location.pathname});if(typeof ev==='function'){ev('matrix_bridge_click','hero:tariff_shock_index');}else{navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">2026 Tariff Shock Index &rarr;</a>
@@ -66,15 +114,75 @@
         &middot;
         <a href="#embed-tradetwin" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;var b=JSON.stringify({n:'matrix_bridge_click',l:'hero:embed_tradetwin',v:0,p:location.pathname});if(typeof ev==='function'){ev('matrix_bridge_click','hero:embed_tradetwin');}else{navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">Embed 3-Second TradeTwin Widget (Free) &darr;</a>
         &middot;
-        <a href="/packs" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;var b=JSON.stringify({n:'matrix_bridge_click',l:'hero:packs',v:0,p:location.pathname});if(typeof ev==='function'){ev('matrix_bridge_click','hero:packs');}else{navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">See all 31-SKU Pack contents</a>
+        <a href="/pricing.md">Pricing Spec (.md)</a>
       </p>
       <div class="hero-stats">
-        <div class="stat"><span class="stat-num" id="statCount">24</span><span class="stat-label">curated picks</span></div>
+        <div class="stat"><span class="stat-num" id="statCount">31</span><span class="stat-label">USITC-backed picks</span></div>
         <div class="stat"><span class="stat-num" id="statTracks">14</span><span class="stat-label">hot tracks</span></div>
         <div class="stat"><span class="stat-num" id="statSpread">—</span><span class="stat-label">avg. retail ÷ factory price</span></div>
         <div class="stat"><span class="stat-num">4–12 wks</span><span class="stat-label">signal lead time</span></div>
       </div>
     </div>
+    <script>
+    (function () {
+      var fobEl = document.getElementById("hqFob");
+      var frEl = document.getElementById("hqFreight");
+      var prEl = document.getElementById("hqPreset");
+      var outLanded = document.getElementById("hqLanded");
+      var outDuty = document.getElementById("hqDuty");
+      var outRetail = document.getElementById("hqRetail");
+      var outBatch = document.getElementById("hqBatch");
+      var fullLink = document.getElementById("hqFullLink");
+      if (!fobEl || !frEl || !prEl) return;
+      var tracked = false;
+      function update(fromUser) {
+        var fob = Math.max(0.1, Math.min(100000, Number(fobEl.value) || 0));
+        var fr = Math.max(0, Math.min(50000, Number(frEl.value) || 0));
+        var parts = String(prEl.value || "2.5|25|0|1").split("|");
+        var base = Number(parts[0]) || 0;
+        var s301 = Number(parts[1]) || 0;
+        var s232 = Number(parts[2]) || 0;
+        var ocean = parts[3] === "0" ? "0" : "1";
+        var ratePct = base + s301 + s232;
+        var batchVal = fob * 100;
+        var batchShip = fr * 100;
+        var batchDuty = batchVal * (ratePct / 100);
+        var batchMpf = Math.max(0.003464 * batchVal, 33);
+        var batchHmf = ocean === "1" ? 0.00125 * batchVal : 0;
+        var batchTotal = batchVal + batchShip + batchDuty + batchMpf + batchHmf;
+        var unitDutyFee = (batchDuty + batchMpf + batchHmf) / 100;
+        var unitLanded = batchTotal / 100;
+        if (outLanded) outLanded.textContent = "$" + unitLanded.toFixed(2);
+        if (outDuty) outDuty.textContent = "$" + unitDutyFee.toFixed(2) + " (" + (Math.round(ratePct * 10) / 10) + "%)";
+        if (outRetail) outRetail.textContent = "$" + (unitLanded * 3).toFixed(2);
+        if (outBatch) outBatch.textContent = "$" + Math.round(batchTotal).toLocaleString();
+        if (fullLink) {
+          var q = new URLSearchParams();
+          q.set("val", String(Math.round(batchVal)));
+          q.set("ship", String(Math.round(batchShip)));
+          q.set("base", String(base));
+          q.set("s301", String(s301));
+          q.set("s232", String(s232));
+          q.set("ocean", ocean);
+          fullLink.href = "/landed-cost?" + q.toString();
+        }
+        if (fromUser && !tracked) {
+          tracked = true;
+          try {
+            if (navigator.webdriver || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || /(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search) || (typeof localStorage !== "undefined" && localStorage.getItem("fleet_ga4_choice_v1") === "denied")) return;
+            var payload = JSON.stringify({ n: "calc_use", l: "hero_quick_calc", v: 0, p: location.pathname });
+            if (navigator.sendBeacon) navigator.sendBeacon("/e", payload);
+            else fetch("/e", { method: "POST", body: payload, keepalive: true });
+            window.dispatchEvent(new CustomEvent("fleet:business", { detail: { name: "sourceradar_calc_use" } }));
+          } catch (e) {}
+        }
+      }
+      fobEl.addEventListener("input", function () { update(true); });
+      frEl.addEventListener("input", function () { update(true); });
+      prEl.addEventListener("change", function () { update(true); });
+      update(false);
+    })();
+    </script>
   </section>
 
   <div class="policy-strip">
@@ -154,7 +262,7 @@
       <div class="grid" id="productGrid"></div>
       <p class="empty" id="emptyState" hidden>No products match — try clearing filters.</p>
     </div>
-  <!-- hts-crawl-bridge:start --><section class="container" style="margin:1.5rem auto;padding:1.1rem 1.25rem;border-radius:12px;border:1px solid rgba(245,185,66,0.35);background:rgba(245,185,66,0.06);color:#e8edf4;"><div style="font-weight:700;margin-bottom:0.65rem;color:#f5b942;">Category-by-Category USITC HTS &amp; Section 301 Tear-Downs (20 Dossiers)</div><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a href="/hts/" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.75rem;border-radius:8px;border:1px solid rgba(245,185,66,0.55);background:rgba(245,185,66,0.14);color:#f5b942;font-size:0.86rem;font-weight:700;text-decoration:none;" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;if(typeof ev==='function'){ev('matrix_bridge_click','bridge:hts_index');}else{var b=JSON.stringify({n:'matrix_bridge_click',l:'bridge:hts_index',v:0,p:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">Browse Full HTS Tear-Down Matrix &rarr;</a> <a href="/packs/sample-2026-W52.csv" download style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.75rem;border-radius:8px;border:1px solid rgba(245,185,66,0.55);background:rgba(245,185,66,0.14);color:#f5b942;font-size:0.86rem;font-weight:700;text-decoration:none;" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;if(typeof ev==='function'){ev('checkout_quote_click','bridge:sample_csv');}else if(typeof srv==='function'){srv('checkout_quote_click','bridge:sample_csv');}}catch(e){}">Free 10-SKU Sample CSV &darr;</a> <a href="/tariff-shock-index" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;if(typeof ev==='function'){ev('matrix_bridge_click','bridge:tariff_shock_index');}else{var b=JSON.stringify({n:'matrix_bridge_click',l:'bridge:tariff_shock_index',v:0,p:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">2026 Tariff Shock Index &rarr;</a> <a href="https://github.com/f-tiger/agi-site/blob/main/datasets/us-china-hts-section-301/templates/n8n/sourceradar-tariff-recall-alert.json" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;if(typeof ev==='function'){ev('matrix_bridge_click','bridge:n8n_template');}else{var b=JSON.stringify({n:'matrix_bridge_click',l:'bridge:n8n_template',v:0,p:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">Free n8n Tariff/Recall Alert &#8599;</a> <a href="/packs" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;if(typeof ev==='function'){ev('matrix_bridge_click','bridge:packs');}else{var b=JSON.stringify({n:'matrix_bridge_click',l:'bridge:packs',v:0,p:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">31-SKU Opportunity Pack ($29) &rarr;</a> <a href="/sourcing-margins" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;if(typeof ev==='function'){ev('matrix_bridge_click','bridge:margins');}else{var b=JSON.stringify({n:'matrix_bridge_click',l:'bridge:margins',v:0,p:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">31-Pick Margin Spread</a> <a href="/hts/veg-chopper" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">14-in-1 Vegetable Chopper (HTS 8210.00.00)</a> <a href="/hts/led-mask" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Red-Light LED Therapy Mask (HTS 9018.20.00)</a> <a href="/hts/carpet-cleaner" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Portable Carpet &amp; Upholstery Cleaner (HTS 8509.80.50)</a> <a href="/hts/massage-gun" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Mini Massage Gun (Type-C) (HTS 9019.10.60)</a> <a href="/hts/robot-pet" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Emotional Companion Robot Pet (HTS 9503.00.00)</a> <a href="/hts/spin-scrubber" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Cordless Electric Spin Scrubber (HTS 8509.80.50)</a></div></section><!-- hts-crawl-bridge:end -->
+  <!-- hts-crawl-bridge:start --><section class="container" style="margin:1.5rem auto;padding:1.1rem 1.25rem;border-radius:12px;border:1px solid rgba(245,185,66,0.35);background:rgba(245,185,66,0.06);color:#e8edf4;"><div style="font-weight:700;margin-bottom:0.65rem;color:#f5b942;">Category-by-Category USITC HTS &amp; Section 301 Tear-Downs (31 Dossiers)</div><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a href="/hts/" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.75rem;border-radius:8px;border:1px solid rgba(245,185,66,0.55);background:rgba(245,185,66,0.14);color:#f5b942;font-size:0.86rem;font-weight:700;text-decoration:none;" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;if(typeof ev==='function'){ev('matrix_bridge_click','bridge:hts_index');}else{var b=JSON.stringify({n:'matrix_bridge_click',l:'bridge:hts_index',v:0,p:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">Browse Full HTS Tear-Down Matrix &rarr;</a> <a href="/packs/sample-2026-W52.csv" download style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.75rem;border-radius:8px;border:1px solid rgba(245,185,66,0.55);background:rgba(245,185,66,0.14);color:#f5b942;font-size:0.86rem;font-weight:700;text-decoration:none;" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;if(typeof ev==='function'){ev('checkout_quote_click','bridge:sample_csv');}else if(typeof srv==='function'){srv('checkout_quote_click','bridge:sample_csv');}}catch(e){}">Free 10-SKU Sample CSV &darr;</a> <a href="/tariff-shock-index" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;if(typeof ev==='function'){ev('matrix_bridge_click','bridge:tariff_shock_index');}else{var b=JSON.stringify({n:'matrix_bridge_click',l:'bridge:tariff_shock_index',v:0,p:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">2026 Tariff Shock Index &rarr;</a> <a href="https://github.com/f-tiger/agi-site/blob/main/datasets/us-china-hts-section-301/templates/n8n/sourceradar-tariff-recall-alert.json" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;if(typeof ev==='function'){ev('matrix_bridge_click','bridge:n8n_template');}else{var b=JSON.stringify({n:'matrix_bridge_click',l:'bridge:n8n_template',v:0,p:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">Free n8n Tariff/Recall Alert &#8599;</a> <a href="/packs" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;if(typeof ev==='function'){ev('matrix_bridge_click','bridge:packs');}else{var b=JSON.stringify({n:'matrix_bridge_click',l:'bridge:packs',v:0,p:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">31-SKU Opportunity Pack ($29) &rarr;</a> <a href="/sourcing-margins" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;" onclick="try{if(navigator.webdriver||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/(?:^|[?&])(?:ci_audit|__probe|__ci|qa|__qa)(?:=|$|&)/.test(location.search)||(typeof localStorage!=='undefined'&&localStorage.getItem('fleet_ga4_choice_v1')==='denied'))return;if(typeof ev==='function'){ev('matrix_bridge_click','bridge:margins');}else{var b=JSON.stringify({n:'matrix_bridge_click',l:'bridge:margins',v:0,p:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/e',b):fetch('/e',{method:'POST',body:b,keepalive:true});}}catch(e){}">31-Pick Margin Spread</a> <a href="/hts/veg-chopper" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">14-in-1 Vegetable Chopper (HTS 8210.00.00)</a> <a href="/hts/led-mask" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Red-Light LED Therapy Mask (HTS 9018.20.00)</a> <a href="/hts/carpet-cleaner" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Portable Carpet &amp; Upholstery Cleaner (HTS 8509.80.50)</a> <a href="/hts/massage-gun" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Mini Massage Gun (Type-C) (HTS 9019.10.60)</a> <a href="/hts/robot-pet" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Emotional Companion Robot Pet (HTS 9503.00.00)</a> <a href="/hts/spin-scrubber" style="display:inline-flex;align-items:center;min-height:44px;padding:0.25rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:#93c5fd;font-size:0.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere;">Cordless Electric Spin Scrubber (HTS 8509.80.50)</a></div></section><!-- hts-crawl-bridge:end -->
 </main>
 
   <section class="pricing" id="pricing">
@@ -289,5 +397,6 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b">
 </body>
 </html>

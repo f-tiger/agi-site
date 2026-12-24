@@ -1210,6 +1210,7 @@ function toolPage(tool) {
         if (nblm) {
           pills.push(`<a class="tool-action-pill is-cn-alt" href="${esc(outLink(nblm))}" target="_blank" rel="${toolRel(nblm)}" data-tool="${esc(nblm.slug)}" data-target-domain="${esc(outDomain(nblm))}" data-cat="${esc(nblm.category)}" data-aff="${nblm.affiliate ? 1 : 0}" data-slot="quota_board" data-place="tool_top">Free research peer: ${esc(nblm.name)} ↗</a>`);
         }
+        pills.push(`<a class="tool-action-pill" href="${BASE}/c/search.html" data-place="tool_top">Compare all AI search free tiers →</a>`);
       } else if (tool.category === 'video' && needsGlobalNet && zh) {
         const kling = bySlug.get('kling');
         if (kling) {
@@ -1220,6 +1221,7 @@ function toolPage(tool) {
         if (kling) {
           pills.push(`<a class="tool-action-pill is-cn-alt" href="${esc(outLink(kling))}" target="_blank" rel="${toolRel(kling)}" data-tool="${esc(kling.slug)}" data-target-domain="${esc(outDomain(kling))}" data-cat="${esc(kling.category)}" data-aff="${kling.affiliate ? 1 : 0}" data-slot="quota_board" data-place="tool_top">Free video peer: ${esc(kling.name)} ↗</a>`);
         }
+        pills.push(`<a class="tool-action-pill is-primary" href="${BASE}/upgrade/video-cost.html" data-place="tool_top">Compare AI video cost per second →</a>`);
       }
       if (board) {
         pills.push(`<a class="tool-action-pill is-primary" href="${BASE}${board[0]}" data-place="tool_top">${esc(zh ? board[1] : board[2])} →</a>`);
@@ -7379,80 +7381,79 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           <span id="submitAcceptedText" role="status" aria-live="polite"></span>
           <button type="button" class="receipt-link-btn" id="resubmitAnotherBtn">${zh ? '+ 继续提交另一个工具' : '+ Submit another tool'}</button>
         </div>
-        <div class="sub-note receipt-sponsor-card" id="vendorSponsor" data-dual-fasttrack-gate="1" hidden>
-          <h3>${zh ? '✅ 提交已入列 · 双通道优先核实门禁（二选一跳过 30 天排队）' : '✅ Submission queued · Instant Queue Jump vs $29 Paid Fast-Track'}</h3>
-          <div class="badge-compare-grid" data-badge-vs-paid="1">
+        <div class="sub-note receipt-sponsor-card" id="vendorSponsor" data-dual-fasttrack-gate="1" data-binary-fasttrack="1" hidden>
+          <h3>${zh ? '✅ 提交已入列 · 二选一跳过 30 天常规排队' : '✅ Submission queued · Pick 1 of 2 Ways to Skip the 30-Day Queue'}</h3>
+          <div class="badge-compare-grid" data-compact="1" data-badge-vs-paid="1">
             <div class="badge-compare-col is-badge">
-              <strong>${zh ? '🏅 $0 社区徽章提速（免付费插队）' : '🏅 $0 Instant Queue Jump (Community Badge)'}</strong>
+              <strong>${zh ? '🏅 方案 A：$0 自托管徽章（7 天优先核实）' : '🏅 Option A: $0 Community Badge (7-Day Priority)'}</strong>
               <ul>
-                <li>${zh ? '费用：<b>$0</b>' : 'Cost: <b>$0</b>'}</li>
-                <li>${zh ? '速度：核验通过即入 <b>7 天优先人工核实队列</b>' : 'Speed: <b>7-day priority editorial review</b>'}</li>
-                <li>${zh ? '权益：收录后优先展示<b>官方核实出处</b>与双语条目' : 'Benefit: <b>Priority bilingual profile</b> &amp; verified source badge'}</li>
-                <li>${zh ? '要求：粘贴 1 行 HTML / Markdown / Next.js 徽章' : 'Action: 1-line HTML / Markdown / Next.js snippet'}</li>
+                <li>${zh ? '费用 <b>$0</b> · 粘贴 1 行 HTML / Markdown / Next.js 徽章即刻核验进入 <b>7 天优先核实队列</b>' : 'Cost <b>$0</b> · Paste 1-line HTML / Markdown / Next.js snippet for <b>7-day priority editorial review</b>'}</li>
               </ul>
             </div>
             <div class="badge-compare-col is-paid">
-              <strong>${zh ? '⚡ $29 优先核实 + 14 天类目赞助位（Creem）' : '⚡ $29 Priority Fast-Track + 14d Sponsored Slot'}</strong>
+              <strong>${zh ? '⚡ 方案 B：$29 / $9.90 Creem 免改代码直通（24–48h）' : '⚡ Option B: $29 / $9.90 Creem Fast-Track (24–48h)'}</strong>
               <ul>
-                <li>${zh ? '费用：<b>$29 一次性</b>（银行卡 / Apple Pay）' : 'Cost: <b>$29 one-time</b> (Card / Apple Pay)'}</li>
-                <li>${zh ? '速度：<b>24–48h 优先人工+自动校验 + 14d 类目标注赞助位</b>' : 'Speed: <b>24–48h priority review + 14d labeled slot</b>'}</li>
-                <li>${zh ? '标注：明示赞助展示（含 <code>rel="sponsored"</code>，无需改官网代码）' : 'Labeling: Clear sponsored slot (<code>rel="sponsored"</code>, no site edits)'}</li>
-                <li>${zh ? '保障：未通过安全校验 <b>100% 原路退款</b>' : 'Promise: <b>100% refund</b> if eligibility fails'}</li>
+                <li>${zh ? '<b>$29 一次性</b>（或 $9.90 轻试投）· <b>24–48h 优先核实 + 14 天标注赞助位</b>（<code>rel="sponsored"</code>，不过 <b>100% 退款</b>）' : '<b>$29 one-time</b> (or $9.90 entry) · <b>24–48h priority review + 14d labeled slot</b> (<code>rel="sponsored"</code>, <b>100% refund</b> if ineligible)'}</li>
               </ul>
             </div>
           </div>
           <p class="badge-compare-foot">${zh
-            ? '对比普通免费队列（约 30+ 天人工核验，目录标准链接统一为 rel="noopener nofollow"，赞助位统一为 rel="sponsored"）：我们不会向未认证投稿发送冷推销邮件，一切进度均在本页自助查询。'
-            : 'vs. Standard free queue (~30+ days manual review; standard directory links carry rel="noopener nofollow" and paid slots carry rel="sponsored"). Zero cold emails to unauthenticated submissions — check status anytime right on this page.'}</p>
-          <div class="jtbd-track-stack">
+            ? '不操作则默认留在约 30+ 天免费队列（标准收录统一 rel="noopener nofollow"，赞助位统一 rel="sponsored"；零冷邮件打扰）。'
+            : 'Take no action to stay in the ~30+ day standard free queue (rel="noopener nofollow"; sponsored slots carry rel="sponsored"; zero cold emails).'}</p>
+          <div class="jtbd-track-stack jtbd-binary-grid">
             <div class="jtbd-track jtbd-track-badge" id="vendorBadgeTrack">
               <div class="jtbd-track-head">
-                <span>${zh ? '🏅 选项 1（免费即刻提速）：挂自托管 SVG 徽章进入 7 天优先队列' : '🏅 Option 1 (Free Instant Fast-Track): Self-Hosted SVG Badge -> 7-Day Priority'}</span>
-                <span class="jtbd-pill jtbd-pill-free">${zh ? '$0 · 7 天优先核实' : '$0 · 7-Day Priority'}</span>
+                <span>${zh ? '🏅 方案 A（$0 免费提速）：挂徽章进 7 天优先队列' : '🏅 Option A ($0 Free Fast-Track): Paste Badge -> 7-Day Priority'}</span>
+                <span class="jtbd-pill jtbd-pill-free">${zh ? '$0 · 7 天优先' : '$0 · 7d Priority'}</span>
               </div>
               <p>${zh
-                ? '下方代码已自动预选，切换 HTML / Markdown / Next.js 后一键复制并放到官网首页，再点击实时核验（/api/verify-badge）即刻进入 7 天优先核实队列：'
-                : 'Pre-selected and ready to paste — pick HTML, Markdown, or Next.js, copy in one click to your homepage, then click Verify Live Badge (/api/verify-badge) for 7-day priority review:'}</p>
+                ? '1 步完成：复制下方预选代码放到官网首页，点击核验（/api/verify-badge）即刻提速：'
+                : '1 step: copy the pre-selected badge snippet to your homepage, then click Verify Live Badge (/api/verify-badge):'}</p>
               <div id="postSubmitBadgeMount"></div>
             </div>
             <div class="jtbd-track jtbd-track-sla">
               <div class="jtbd-track-head">
-                <span>${zh ? '⚡ 选项 2（免挂徽章付费直通）：Creem 24–48h 优先核实 + 标注赞助位' : '⚡ Option 2 (No-Badge Paid Fast-Track): Creem 24–48h Priority Verify + Sponsored Slot'}</span>
+                <span>${zh ? '⚡ 方案 B（免改代码直通）：Creem 24–48h 优先核实 + 赞助位' : '⚡ Option B (Zero Code Edits): Creem 24–48h Fast-Track + Slot'}</span>
                 <span class="jtbd-pill jtbd-pill-sla">$29 / $79</span>
               </div>
               <p>${zh
-                ? '不想改官网代码挂徽章？跳过 30 天常规排队：通过 Creem 付款后 24–48 小时内优先完成人工与自动化 HTTPS/额度核实，附带明确标注的赞助展示位（含 rel="sponsored"，若未通过安全校验 100% 原路退款）。'
-                : 'Prefer not to edit your site? Skip the 30+ day queue: 24–48h priority manual + automated HTTPS &amp; quota verification across baipiaoji.com &amp; /en/ after Creem payment, paired with a clearly labeled sponsored placement (rel="sponsored"; 100% refund if eligibility fails).'}</p>
+                ? '银行卡 / Apple Pay 自助结账：24–48h 优先人工+脚本核实中英文双站上线，附带明确标注的赞助位（rel="sponsored"；未通过安全校验 100% 原路退款）。'
+                : 'Self-serve Card / Apple Pay: 24–48h priority manual + automated check across baipiaoji.com &amp; /en/, plus a labeled sponsored slot (rel="sponsored"; 100% refund if ineligible).'}</p>
               <div class="jtbd-proof-strip" ${proofDataAttrs}>${proofStripHtml}</div>
-              <div class="receipt-cta-row" style="margin:6px 0 0">
+              <div class="receipt-cta-row" style="margin:8px 0 0">
                 <a class="receipt-btn-primary" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1&amp;tier=fasttrack29#adForm" data-commercial-action="vendor-sponsor" data-fast-track-checkout="submit_post" data-slot-position="submit_post">${zh ? '⚡ $29 24–48h 优先核实 + 14 天类目赞助位 →' : '⚡ $29 Priority + 14d Sponsored Slot →'}</a>
-                <a class="receipt-btn-secondary" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1&amp;tier=homepage79#adForm" data-commercial-action="vendor-sponsor-home79" data-fast-track-checkout="submit_post" data-slot-position="submit_post">${zh ? '🌟 $79 首页精选赞助 (30 天双语) →' : '🌟 $79 Homepage Sponsor (30d) →'}</a>
+                <a class="receipt-btn-secondary" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1&amp;tier=homepage79#adForm" data-commercial-action="vendor-sponsor-home79" data-fast-track-checkout="submit_post" data-slot-position="submit_post">${zh ? '🌟 $79 首页 30 天双语赞助 →' : '🌟 $79 Homepage Sponsor (30d) →'}</a>
               </div>
               <p style="margin:8px 0 0;font-size:12px">${zh
-                ? `只需轻门槛试投？<br><a class="submit-fast-alt-link" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1#adForm" data-commercial-action="vendor-sponsor-sla990" data-fast-track-checkout="submit_post" data-slot-position="submit_post"><b>$9.90 / 9.90 USDT · 48 小时核验 SLA + 14 天类目赞助位 →</b></a>`
-                : `Prefer our lowest entry tier?<br><a class="submit-fast-alt-link" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1#adForm" data-commercial-action="vendor-sponsor-sla990" data-fast-track-checkout="submit_post" data-slot-position="submit_post"><b>$9.90 / 9.90 USDT · 48h Express SLA + 14d Category Slot →</b></a>`}</p>
-            </div>
-            <div class="jtbd-track">
-              <div class="jtbd-track-head">
-                <span>${zh ? '⏳ 轨道 1：普通免费队列' : '⏳ Track 1: Standard Free Queue'}</span>
-                <span class="jtbd-pill jtbd-pill-std">${zh ? '约 30 天以上 · 常规排期' : '~30+ Days · Standard queue'}</span>
-              </div>
-              <p>${zh
-                ? '无需任何操作，按提交先后顺序排队人工核验（当前排期约 30 天以上），核验通过后按本站统一标准收录（默认 rel="noopener nofollow"）。'
-                : 'No action required. Reviewed manually in submission order (~30+ days queue), listed under our standard editorial policy (default rel="noopener nofollow").'}</p>
-              <button type="button" data-commercial-action="vendor-wait" style="min-height:44px;padding:8px 13px;border-radius:8px;border:1px solid rgba(148,163,184,.55);background:transparent;font-size:12.5px;cursor:pointer">${zh ? '继续在普通免费队列等候' : 'Stay in standard free queue'}</button>
+                ? `低门槛试投：<a class="submit-fast-alt-link" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1#adForm" data-commercial-action="vendor-sponsor-sla990" data-fast-track-checkout="submit_post" data-slot-position="submit_post"><b>$9.90 · 48h 优先核实 SLA + 14 天类目位 →</b></a>`
+                : `Lowest entry tier: <a class="submit-fast-alt-link" href="${BASE}/advertise.html?source=submit&amp;fasttrack=1#adForm" data-commercial-action="vendor-sponsor-sla990" data-fast-track-checkout="submit_post" data-slot-position="submit_post"><b>$9.90 · 48h Express SLA + 14d Category Slot →</b></a>`}</p>
             </div>
           </div>
           <div id="livePreflightBox" class="receipt-diag-box" hidden></div>
-          <div class="receipt-cta-row" style="margin-top:6px">
-            <a id="postSubmitSiteReadyLink" class="receipt-btn-secondary" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit_post&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_submit">${zh ? '🔍 免费查看官网预检报告 ↗' : '🔍 View free site preflight report ↗'}</a>
-            <a id="postSubmitShareXLink" class="receipt-btn-secondary" href="https://x.com/intent/tweet?text=${encodeURIComponent(zh ? '刚把我们的 AI 工具提交到了白嫖计免费额度核实目录（via @Edison4Tp）— 免费查看官方额度与核实状态：' : 'Just submitted our AI tool to BaiPiaoJi’s verified free-tier directory (via @Edison4Tp) — check official free quotas & listing status:')}&amp;url=${encodeURIComponent(zh ? 'https://baipiaoji.com/' : 'https://baipiaoji.com/en/')}&amp;via=Edison4Tp" target="_blank" rel="noopener noreferrer" data-x-share-intent="bpj_submit">${zh ? '𝕏 分享收录进展到 X (@Edison4Tp) ↗' : '𝕏 Share on X (@Edison4Tp) ↗'}</a>
-          </div>
-          <div id="postSubmitAccountClaim" style="margin:10px 0 0;padding:10px 12px;border-radius:9px;background:rgba(15,23,42,.04);border:1px dashed rgba(37,99,235,.35);font-size:12.8px;line-height:1.55">
-            <strong id="postSubmitAccountTitle">${zh ? '📌 绑定免费厂商账户（免重填邮箱）：' : '📌 Claim in your free Founder Console (no re-typing):'}</strong>
-            <span id="postSubmitAccountDesc">${zh ? '随时追踪核实排期、在线补充免费额度出处，并在收录后查看 7 天浏览与官网点击统计。' : 'Track review progress, update your free-tier proof anytime, and view 7-day listing views & outbound clicks once listed.'}</span>
-            <a id="postSubmitAccountLink" href="${BASE}/account?from=submit&amp;next=${encodeURIComponent((BASE || '') + '/submit')}" style="display:inline-flex;align-items:center;min-height:44px;padding:6px 0;margin-top:2px;font-weight:700;color:#1d4ed8">${zh ? '10 秒激活免费厂商后台 →' : 'Activate free Founder Console in 10s →'}</a>
-          </div>
+          <details class="post-submit-more-options">
+            <summary>${zh ? '其他选项：保留 30+ 天免费排队 · 绑定厂商后台 · 分享进展 / 官网预检' : 'More options: Stay in 30+ day free queue · Founder Console · Share / Site Preflight'}</summary>
+            <div class="post-submit-more-body">
+              <div class="jtbd-track">
+                <div class="jtbd-track-head">
+                  <span>${zh ? '⏳ 普通免费队列' : '⏳ Standard Free Queue'}</span>
+                  <span class="jtbd-pill jtbd-pill-std">${zh ? '约 30 天以上' : '~30+ Days'}</span>
+                </div>
+                <p>${zh
+                  ? '无需操作，按提交顺序人工核验（默认 rel="noopener nofollow"）。'
+                  : 'No action needed — reviewed manually in order (default rel="noopener nofollow").'}</p>
+                <button type="button" data-commercial-action="vendor-wait" style="min-height:44px;padding:8px 13px;border-radius:8px;border:1px solid rgba(148,163,184,.55);background:transparent;font-size:12.5px;cursor:pointer">${zh ? '继续在普通免费队列等候' : 'Stay in standard free queue'}</button>
+              </div>
+              <div class="receipt-cta-row" style="margin-top:8px">
+                <a id="postSubmitSiteReadyLink" class="receipt-btn-secondary" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit_post&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_submit">${zh ? '🔍 免费查看官网预检报告 ↗' : '🔍 View free site preflight report ↗'}</a>
+                <a id="postSubmitShareXLink" class="receipt-btn-secondary" href="https://x.com/intent/tweet?text=${encodeURIComponent(zh ? '刚把我们的 AI 工具提交到了白嫖计免费额度核实目录（via @Edison4Tp）— 免费查看官方额度与核实状态：' : 'Just submitted our AI tool to BaiPiaoJi’s verified free-tier directory (via @Edison4Tp) — check official free quotas & listing status:')}&amp;url=${encodeURIComponent(zh ? 'https://baipiaoji.com/' : 'https://baipiaoji.com/en/')}&amp;via=Edison4Tp" target="_blank" rel="noopener noreferrer" data-x-share-intent="bpj_submit">${zh ? '𝕏 分享收录进展到 X (@Edison4Tp) ↗' : '𝕏 Share on X (@Edison4Tp) ↗'}</a>
+              </div>
+              <div id="postSubmitAccountClaim" style="margin:10px 0 0;padding:10px 12px;border-radius:9px;background:rgba(15,23,42,.04);border:1px dashed rgba(37,99,235,.35);font-size:12.8px;line-height:1.55">
+                <strong id="postSubmitAccountTitle">${zh ? '📌 绑定免费厂商账户（免重填邮箱）：' : '📌 Claim in your free Founder Console (no re-typing):'}</strong>
+                <span id="postSubmitAccountDesc">${zh ? '随时追踪核实排期、在线补充免费额度出处，并在收录后查看 7 天浏览与官网点击统计。' : 'Track review progress, update your free-tier proof anytime, and view 7-day listing views & outbound clicks once listed.'}</span>
+                <a id="postSubmitAccountLink" href="${BASE}/account?from=submit&amp;next=${encodeURIComponent((BASE || '') + '/submit')}" style="display:inline-flex;align-items:center;min-height:44px;padding:6px 0;margin-top:2px;font-weight:700;color:#1d4ed8">${zh ? '10 秒激活免费厂商后台 →' : 'Activate free Founder Console in 10s →'}</a>
+              </div>
+            </div>
+          </details>
         </div>
         <p class="sub-note" id="vendorPath" hidden>${zh
           ? `你是这个工具的厂商、需要针对多产品定制排期咨询？<a href="${BASE}/for-vendors.html?intent=expedite#vendorForm" data-biz="from-submit"><b>可提交人工加急询单 →</b></a>`

@@ -135,16 +135,20 @@ export function pricingMarkdown({name,baseUrl,affiliateEnabled}) {
 - ${affiliateDisclosure(false,affiliateEnabled)}
 - Compare upgrades: ${baseUrl}/upgrade/
 
-## Labelled advertising
-- Separate from directory inclusion and ranking. Payment buys a specified placement and term; no guaranteed clicks or sales.
-- Current price, inventory, payment availability and terms: ${baseUrl}/advertise
+## Self-serve Priority Review & Labelled Sponsorship
+- Separate from editorial scoring and ranking; paid slots always carry rel="sponsored" and never buy paid dofollow links or alter objective quota verdicts.
+- **$0 Community Badge Fast-Track (7-Day Priority)**: Add a 1-line self-hosted BaiPiaoJi SVG badge on your homepage and verify live at ${baseUrl}/submit#statusCheck (/api/verify-badge) to jump the ~30+ day standard free queue into the 7-day priority editorial queue.
+- **$9.90 / 9.90 USDT — 48h Express Review SLA + 14-Day Category Slot**: Entry-tier priority verification plus a clearly labeled 14-day category sponsorship (rel="sponsored").
+- **$29 One-Time (Creem Card / Apple Pay) — 24–48h Priority Fast-Track + 14-Day Category Sponsored Slot**: Priority manual + automated HTTPS/quota verification across Chinese (baipiaoji.com) and English (/en/) editions plus a 14-day labeled sponsored card. 100% refund if eligibility checks fail.
+- **$79 One-Time (Creem Card / Apple Pay) — 30-Day Bilingual Homepage Featured Sponsor**: 24–48h priority verification plus 30-day labeled homepage & category sponsorship (rel="sponsored").
+- Current availability, slot inventory, and terms: ${baseUrl}/advertise
 
 ## Planned data services — not on sale
 - Full-catalog monitoring, historical data export and higher MCP quotas have no set price and are not included in membership.
 - Free webhook monitoring of up to 3 tools: ${baseUrl}/watch
 
 ## Never sold
-- Paid inclusion, directory ranking or verified badges; commission influencing verdicts or directory ranking.
+- Paid inclusion, directory ranking, paid dofollow links, or verified badges; commission influencing verdicts or directory ranking.
 
 Details: ${baseUrl}/pricing
 `;
