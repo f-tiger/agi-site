@@ -921,8 +921,8 @@ jobs:
           echo "✅ 订阅链路自测通过（新订阅 / 重复合并 / 非法邮箱拒绝 / 退订）"
         continue-on-error: true
 
-      # 提交链路自测：验证公开 Turnstile/Creem 配置、curl 爬虫 UA 403 bot_blocked、
-      # 真实浏览器 UA 下非法 URL 400、蜜罐静默拦截（verified=false）以及无 Turnstile token 403 拒单。
+      # 提交链路自测：验证公开 Turnstile/Creem/登录门禁配置、curl 爬虫 UA 403 bot_blocked、
+      # 真实浏览器 UA 下非法 URL 400、蜜罐静默拦截（verified=false）以及未登录 401 强制拦截。
       - name: Self-test submit endpoint
         if: (env.BPJ_RECEIPTS_RECOVERY != 'true') && env.OUTCOME_READ_ONLY_RELEASE != 'true'
         id: st_submit
@@ -933,6 +933,7 @@ jobs:
           cfg_body=$(cat /tmp/cfg.json)
           echo "submit(config)  HTTP $cfg_code  $cfg_body"
           [ "$cfg_code" = "200" ] || { echo "::error::/api/submit?config=1 返回异常"; exit 1; }
+          echo "$cfg_body" | grep -q '"auth_required_for_free_queue":true' || { echo "::error::免费提交登录门禁配置异常"; exit 1; }
           echo "$cfg_body" | grep -q '"turnstile_site_key":"0x' || { echo "::error::TURNSTILE_SITE_KEY 未在线注入"; exit 1; }
           echo "$cfg_body" | grep -q '"fast_track_checkout_url":"https://www.creem.io/product/' || { echo "::error::CREEM_FAST_TRACK_CHECKOUT_URL 未在线注入"; exit 1; }
           # Use ?__probe=1 (whitelisted by WAF 01-Allow-AI-Search-And-Probes and excluded from GA4/D1
@@ -947,18 +948,18 @@ jobs:
           b_bad=$(cat /tmp/r.json)
           c_hp=$(api '{"name":"bot","url":"https://example.com","source_url":"https://example.com/pricing","website":"https://spam.invalid","_t":3000}')
           b_hp=$(cat /tmp/r.json)
-          c_ts=$(api '{"name":"__ci-selftest","url":"https://baipiaoji.com/__ci-submit-selftest","source_url":"https://baipiaoji.com/method","_t":3000}')
-          b_ts=$(cat /tmp/r.json)
+          c_auth=$(api '{"name":"__ci-selftest","url":"https://baipiaoji.com/__ci-submit-selftest","source_url":"https://baipiaoji.com/method","_t":3000}')
+          b_auth=$(cat /tmp/r.json)
           echo "submit(bot-ua)  HTTP $c_bot  $b_bot"
           echo "submit(badurl)  HTTP $c_bad  $b_bad"
           echo "submit(honeypot) HTTP $c_hp  $b_hp"
-          echo "submit(no-turnstile) HTTP $c_ts  $b_ts"
-          [ "$c_bot" = "403" ] && [ "$c_bad" = "400" ] && [ "$c_hp" = "200" ] && [ "$c_ts" = "403" ] \
-            || { echo "::error::提交链路反爬虫/校验自测未通过"; exit 1; }
+          echo "submit(unauthed) HTTP $c_auth  $b_auth"
+          [ "$c_bot" = "403" ] && [ "$c_bad" = "400" ] && [ "$c_hp" = "200" ] && [ "$c_auth" = "401" ] \
+            || { echo "::error::提交链路反爬虫/登录门禁自测未通过"; exit 1; }
           echo "$b_bot" | grep -q 'bot_blocked' || { echo "::error::curl UA 未返回 bot_blocked"; exit 1; }
           echo "$b_hp" | grep -q '"verified":false' || { echo "::error::蜜罐未返回 verified=false"; exit 1; }
-          echo "$b_ts" | grep -q 'turnstile' || { echo "::error::无 Turnstile token 未返回 turnstile 拒绝码"; exit 1; }
-          echo "✅ 提交链路自测通过（配置就绪 / curl 爬虫 403 / 非法 URL 400 / 蜜罐静默拦截 / Turnstile 403 强校验）"
+          echo "$b_auth" | grep -q 'auth_required_for_free_queue' || { echo "::error::未登录提交未返回 auth_required_for_free_queue"; exit 1; }
+          echo "✅ 提交链路自测通过（配置就绪 / curl 爬虫 403 / 非法 URL 400 / 蜜罐静默拦截 / 未登录 401 强制拦截）"
         continue-on-error: true
 
       # 认领链路自测（2026-09-26）：GET 状态、未知 slug 404、未认领时更正 403——三条都不出网核验厂商域名

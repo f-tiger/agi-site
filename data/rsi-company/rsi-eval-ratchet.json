@@ -715,6 +715,26 @@
       "check_type": "must_contain",
       "pattern": "FleetAnalyticsProbe",
       "rationale": "verify-badge.js must exclude FleetAnalyticsProbe/X-Probe traffic from D1 badge_events and badge_checked_at stamps."
+    },
+    {
+      "rule_id": "RATCHET-070",
+      "tier": "hard",
+      "added_in_round": "owner-2026-12-24-bpj-mandatory-auth",
+      "engine_id": "E5_baipiaoji",
+      "file": "sites/baipiaoji/functions/api/submit.js",
+      "check_type": "must_not_contain",
+      "pattern": "!user && !turnstileVerified",
+      "rationale": "Owner fix 2026-12-24: Cloudflare Turnstile is an additional anti-bot check (AND), never a bypass (OR) around mandatory account login for free /api/submit queue."
+    },
+    {
+      "rule_id": "RATCHET-071",
+      "tier": "hard",
+      "added_in_round": "owner-2026-12-24-bpj-no-antiselling-reach",
+      "engine_id": "E5_baipiaoji",
+      "file": "sites/baipiaoji/scripts/build.mjs",
+      "check_type": "must_not_contain",
+      "pattern": "次外部搜索/AI 引流访问",
+      "rationale": "Owner directive 2026-12-24: never display raw low 28d sitewide hit counters on homepage sales/conversion cards; anchor buyer value on bilingual directory scope and /limits.json + /api/mcp distribution."
     }
   ],
   "two_tier_policy": {

@@ -4,8 +4,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
-import { onRequestGet as submitGet, onRequestPost as submitPost, MIN_SUBMIT_DWELL_MS } from '../functions/api/submit.js';
+import { onRequestGet as submitGet, onRequestPost as submitPost, MIN_SUBMIT_DWELL_MS, UNVERIFIED_ACCOUNT_SUBMIT_LIMIT } from '../functions/api/submit.js';
 import { onRequest as middlewareOnRequest } from '../functions/_middleware.js';
+import { ACCOUNT_COOKIE, ensureAccounts, hash, issueSession, now } from '../lib/free-account.js';
 
 const bpjRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const distRoot = join(bpjRoot, 'dist');
@@ -30,6 +31,7 @@ function makeDb() {
     prepare(query) {
       let values = [];
       const q = {
+        query,
         bind(...args) { values = args; return q; },
         run() {
           const r = sql.prepare(query).run(...values);
@@ -40,11 +42,37 @@ function makeDb() {
       };
       return q;
     },
+    async batch(items) {
+      sql.exec('BEGIN');
+      try {
+        const out = [];
+        for (const item of items) out.push(await item.run());
+        sql.exec('COMMIT');
+        return out;
+      } catch (err) {
+        sql.exec('ROLLBACK');
+        throw err;
+      }
+    },
   };
   return { sql, HITS };
 }
 
-function mkPost(body, { ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/142.0.0.0 Safari/537.36' } = {}) {
+async function seedSignedInCookie(HITS, { id, username, email, emailVerified = 1 }) {
+  const env = { HITS };
+  await ensureAccounts(env);
+  const t = now();
+  await HITS.prepare(
+    'INSERT INTO free_accounts (id, username, password_hash, recovery_hash, session_version, created, updated, qa) VALUES (?,?,?,?,1,?,?,0)'
+  ).bind(id, username, 'scrypt-v1$00000000000000000000000000000000$' + '0'.repeat(64), hash('rec-' + id), t, t).run();
+  await HITS.prepare(
+    'INSERT INTO free_account_identities (account_id, email, display_name, display_key, email_verified, email_verified_at) VALUES (?,?,?,?,?,?)'
+  ).bind(id, email, username, username.toLowerCase(), emailVerified, emailVerified ? t : null).run();
+  const tok = await issueSession(env, { id, session_version: 1 });
+  return `${ACCOUNT_COOKIE}=${tok}`;
+}
+
+function mkPost(body, { ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/142.0.0.0 Safari/537.36', cookie = '' } = {}) {
   return new Request('https://baipiaoji.com/api/submit', {
     method: 'POST',
     headers: {
@@ -52,12 +80,13 @@ function mkPost(body, { ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Ch
       'Content-Type': 'application/json',
       'CF-Connecting-IP': '198.51.100.42',
       'User-Agent': ua,
+      ...(cookie ? { Cookie: cookie } : {}),
     },
     body: JSON.stringify(body),
   });
 }
 
-test('GET /api/submit returns public Turnstile site key, Creem fast-track URL, and min_dwell_ms without leaking secrets', async () => {
+test('GET /api/submit returns public Turnstile site key, Creem fast-track URL, auth flag, and min_dwell_ms without leaking secrets', async () => {
   const res = await submitGet({
     env: {
       TURNSTILE_SITE_KEY: '0x4AAAAAA_PUBLIC_SITEKEY',
@@ -70,12 +99,13 @@ test('GET /api/submit returns public Turnstile site key, Creem fast-track URL, a
   assert.equal(text.includes('PRIVATE_SECRET'), false);
   const data = JSON.parse(text);
   assert.equal(data.ok, true);
+  assert.equal(data.auth_required_for_free_queue, true);
   assert.equal(data.turnstile_site_key, '0x4AAAAAA_PUBLIC_SITEKEY');
   assert.equal(data.fast_track_checkout_url, 'https://www.creem.io/checkout/fast-track-19');
   assert.equal(data.min_dwell_ms, 2500);
 });
 
-test('POST /api/submit enforces >=2500ms dwell, honeypot verified=false, source_url validation, and server-side Turnstile siteverify', async () => {
+test('POST /api/submit enforces mandatory login (Turnstile cannot bypass auth), >=2500ms dwell, honeypot, UTM strip, authenticated Turnstile, and unverified account cap', async () => {
   const { sql, HITS } = makeDb();
 
   // 1. Honeypot tripped -> returns silent 200 with verified:false (never triggers tool_submit_verified) and 0 DB writes
@@ -104,23 +134,10 @@ test('POST /api/submit enforces >=2500ms dwell, honeypot verified=false, source_
   assert.equal(badSrc.status, 400);
   assert.equal((await badSrc.json()).code, 'badsourceurl');
 
-  // 4. Turnstile enabled: missing/invalid token fails closed with 403 turnstile_failed
-  const failFetch = async () => new Response(JSON.stringify({ success: false }), { status: 200 });
-  const tsFail = await submitPost({
-    env: { HITS, TURNSTILE_SECRET_KEY: 'secret-test', __TURNSTILE_FETCH: failFetch },
-    request: mkPost({
-      name: 'HumanTool',
-      url: 'https://humantool.ai',
-      source_url: 'https://humantool.ai/pricing',
-      _t: 4200,
-      cf_turnstile_response: 'bad-token',
-    }),
-  });
-  assert.equal(tsFail.status, 403);
-  assert.equal((await tsFail.json()).code, 'turnstile_failed');
-
-  // 5. Turnstile enabled + valid response + hostname + action + >=2500ms -> 200 verified:true & persists source_url
+  // 4. Unauthenticated POST EVEN WITH valid Turnstile token MUST be blocked with 401 auth_required_for_free_queue and 0 DB writes
+  let turnstileCalls = 0;
   const okFetch = async (url, init) => {
+    turnstileCalls++;
     assert.equal(url, 'https://challenges.cloudflare.com/turnstile/v0/siteverify');
     assert.equal(init.method, 'POST');
     return new Response(
@@ -128,26 +145,112 @@ test('POST /api/submit enforces >=2500ms dwell, honeypot verified=false, source_
       { status: 200 }
     );
   };
-  const tsOk = await submitPost({
+  const anonWithTurnstile = await submitPost({
     env: { HITS, TURNSTILE_SECRET_KEY: 'secret-test', __TURNSTILE_FETCH: okFetch },
     request: mkPost({
-      name: 'HumanTool',
-      url: 'https://humantool.ai',
-      source_url: 'https://humantool.ai/pricing',
-      note: '50 free credits/month',
+      name: 'DirectoryBlast',
+      url: 'https://blast.example/?utm_source=baipiaoji-com&utm_medium=directory',
+      email: 'blast.qa58@thereisnomoat.fyi',
       _t: 4200,
       cf_turnstile_response: 'valid-turnstile-token',
     }),
+  });
+  assert.equal(anonWithTurnstile.status, 401);
+  assert.equal((await anonWithTurnstile.json()).code, 'auth_required_for_free_queue');
+  assert.equal(turnstileCalls, 0, 'Unauthenticated request must fail closed before calling Turnstile');
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM submissions').get().n, 0);
+
+  // 5. Authenticated user + Turnstile enabled + missing/invalid token -> fails closed with 403 turnstile_failed
+  const verifiedCookie = await seedSignedInCookie(HITS, {
+    id: 'acc_verified_ts',
+    username: 'maker_verified',
+    email: 'founder@humantool.ai',
+    emailVerified: 1,
+  });
+  const failFetch = async () => new Response(JSON.stringify({ success: false }), { status: 200 });
+  const tsFail = await submitPost({
+    env: { HITS, TURNSTILE_SECRET_KEY: 'secret-test', __TURNSTILE_FETCH: failFetch },
+    request: mkPost(
+      {
+        name: 'HumanTool',
+        url: 'https://humantool.ai',
+        source_url: 'https://humantool.ai/pricing',
+        _t: 4200,
+        cf_turnstile_response: 'bad-token',
+      },
+      { cookie: verifiedCookie }
+    ),
+  });
+  assert.equal(tsFail.status, 403);
+  assert.equal((await tsFail.json()).code, 'turnstile_failed');
+
+  // 6. Authenticated user + valid Turnstile + >=2500ms -> 200 verified:true, strips utm_* tracking params, persists source_url & authenticated_founder
+  const tsOk = await submitPost({
+    env: { HITS, TURNSTILE_SECRET_KEY: 'secret-test', __TURNSTILE_FETCH: okFetch },
+    request: mkPost(
+      {
+        name: 'HumanTool',
+        url: 'https://humantool.ai/?utm_source=baipiaoji-com&utm_medium=directory&utm_campaign=launch',
+        source_url: 'https://humantool.ai/pricing',
+        note: '50 free credits/month',
+        _t: 4200,
+        cf_turnstile_response: 'valid-turnstile-token',
+      },
+      { cookie: verifiedCookie }
+    ),
   });
   assert.equal(tsOk.status, 200);
   const okJson = await tsOk.json();
   assert.equal(okJson.ok, true);
   assert.equal(okJson.verified, true);
   assert.equal(okJson.turnstile_verified, true);
-  assert.equal(okJson.submitter_class, 'turnstile_verified_human');
-  const row = sql.prepare('SELECT note, submitter_class FROM submissions WHERE url = ?').get('https://humantool.ai/');
+  assert.equal(okJson.bound_account, true);
+  assert.equal(okJson.submitter_class, 'authenticated_founder');
+  const row = sql.prepare('SELECT url, note, account_id, submitter_class FROM submissions WHERE url = ?').get('https://humantool.ai/');
+  assert.ok(row, 'Tracking params (utm_*) must be stripped before persistence');
   assert.match(row.note, /https:\/\/humantool\.ai\/pricing/);
-  assert.equal(row.submitter_class, 'turnstile_verified_human');
+  assert.equal(row.account_id, 'acc_verified_ts');
+  assert.equal(row.submitter_class, 'authenticated_founder');
+
+  // 7. Unauthenticated duplicate URL probe must return 401 auth_required_for_free_queue (never leak 200 already)
+  const anonDup = await submitPost({
+    env: { HITS, TURNSTILE_SECRET_KEY: 'secret-test', __TURNSTILE_FETCH: okFetch },
+    request: mkPost({
+      name: 'HumanTool',
+      url: 'https://humantool.ai/',
+      _t: 4200,
+      cf_turnstile_response: 'valid-turnstile-token',
+    }),
+  });
+  assert.equal(anonDup.status, 401);
+  assert.equal((await anonDup.json()).code, 'auth_required_for_free_queue');
+
+  // 8. Unverified email account (email_verified=0) is capped at UNVERIFIED_ACCOUNT_SUBMIT_LIMIT (2), 3rd returns 403 email_verification_required
+  const unverifiedCookie = await seedSignedInCookie(HITS, {
+    id: 'acc_unverified_cap',
+    username: 'maker_unverified',
+    email: 'farm@546899.xyz',
+    emailVerified: 0,
+  });
+  for (let i = 1; i <= UNVERIFIED_ACCOUNT_SUBMIT_LIMIT; i++) {
+    const r = await submitPost({
+      env: { HITS, TURNSTILE_SECRET_KEY: 'secret-test', __TURNSTILE_FETCH: okFetch },
+      request: mkPost(
+        { name: `IndieTool ${i}`, url: `https://indie-tool-${i}.example`, _t: 4200, cf_turnstile_response: 'valid-turnstile-token' },
+        { cookie: unverifiedCookie }
+      ),
+    });
+    assert.equal(r.status, 200);
+  }
+  const overCap = await submitPost({
+    env: { HITS, TURNSTILE_SECRET_KEY: 'secret-test', __TURNSTILE_FETCH: okFetch },
+    request: mkPost(
+      { name: 'IndieTool 3', url: 'https://indie-tool-3.example', _t: 4200, cf_turnstile_response: 'valid-turnstile-token' },
+      { cookie: unverifiedCookie }
+    ),
+  });
+  assert.equal(overCap.status, 403);
+  assert.equal((await overCap.json()).code, 'email_verification_required');
 });
 
 test('Middleware enforces X-Robots-Tag: noindex, nofollow on /submit and /en/submit (GET & HEAD)', async () => {

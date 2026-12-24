@@ -10,8 +10,18 @@ import {BATCH_UNAUTHENTICATED_LIMIT, classifySubmissionSource, ensureSubmissions
 import {trafficClass} from '../../lib/traffic-controls.mjs';
 
 export const MIN_SUBMIT_DWELL_MS = 2500;
+export const UNVERIFIED_ACCOUNT_SUBMIT_LIMIT = 2;
 const TURNSTILE_ACTION = 'tool_submit';
 const CANONICAL_ORIGIN = 'https://baipiaoji.com';
+const TRACKING_QUERY_RE = /^(?:utm_[a-z0-9_]+|fbclid|gclid|mc_cid|mc_eid|igshid|si)$/i;
+
+export function stripTrackingParams(rawUrl) {
+  const u = new URL(String(rawUrl || ''));
+  for (const key of [...u.searchParams.keys()]) {
+    if (TRACKING_QUERY_RE.test(key)) u.searchParams.delete(key);
+  }
+  return u.href;
+}
 
 function safeHttpsCheckoutUrl(raw) {
   const s = String(raw || '').trim();
@@ -67,6 +77,7 @@ export async function onRequestGet({ env }) {
   return new Response(
     JSON.stringify({
       ok: true,
+      auth_required_for_free_queue: String(env?.BPJ_ALLOW_ANON_FREE_SUBMIT || '') !== '1',
       turnstile_site_key: siteKey,
       fast_track_checkout_url: fastTrackUrl,
       min_dwell_ms: MIN_SUBMIT_DWELL_MS,
@@ -184,13 +195,15 @@ export async function onRequestPost(ctx) {
     // 蜜罐：真人看不见 website 字段。静默返回成功但不标记 verified，前端绝不上报转化事件。
     if (String(b.website || '').trim()) return json({ ok: true, code: 'ok', verified: false });
 
+    const allowAnon = String(env?.BPJ_ALLOW_ANON_FREE_SUBMIT || '') === '1';
+
     // 客户端表单耗时检测：拦截显式传入且 < 2500ms 的瞬时脚本提交（缺省时兼容已登录/历史单测直调）。
     if (
       typeof b._t === 'number' &&
       Number.isFinite(b._t) &&
       b._t >= 0 &&
       b._t < MIN_SUBMIT_DWELL_MS &&
-      String(env?.BPJ_ALLOW_ANON_FREE_SUBMIT || '') !== '1'
+      !allowAnon
     ) {
       return json({ ok: false, code: 'bot_blocked', reason: 'too_fast', min_dwell_ms: MIN_SUBMIT_DWELL_MS }, 403);
     }
@@ -202,11 +215,11 @@ export async function onRequestPost(ctx) {
     let sourceUrl = String(b.source_url || b.pricing_url || '').trim().slice(0, 300);
 
     if (!name) return json({ ok: false, code: 'noname' }, 400);
-    // URL 必须能解析且是 http(s)——这是收录标准的第一道门（官方 URL），提交时就把好
+    // URL 必须能解析且是 http(s)——这是收录标准的第一道门（官方 URL），同时剥离 utm_* 等追踪参数防止去重绕过
     try {
       const u = new URL(url);
       if (!/^https?:$/.test(u.protocol)) throw new Error('scheme');
-      url = u.href;
+      url = stripTrackingParams(u.href);
     } catch {
       return json({ ok: false, code: 'badurl' }, 400);
     }
@@ -228,7 +241,21 @@ export async function onRequestPost(ctx) {
       return json({ ok: false, code: 'bademail' }, 400);
     }
 
-    // Cloudflare Turnstile 服务端 siteverify（配置 TURNSTILE_SECRET_KEY / TURNSTILE_SECRET 后强制失败关闭）。
+    // 反垃圾机器刷榜与商业闭环门禁：免费队列一律强制要求已登录账户（置于 Turnstile 与查重之前，
+    // 防止未登录脚本借 Turnstile 绕过注册、或借重复 URL 探测 D1 与虚报 GA4 转化）。
+    const user = await getAccount(request, env).catch(() => null);
+    if (!user && !allowAnon) {
+      return json(
+        {
+          ok: false,
+          code: 'auth_required_for_free_queue',
+          tiers: ['fasttrack29', 'homepage79'],
+        },
+        401
+      );
+    }
+
+    // Cloudflare Turnstile 服务端 siteverify（配置 TURNSTILE_SECRET_KEY / TURNSTILE_SECRET 后作为登录后附加防刷校验，强制失败关闭）。
     const turnstileSecret = String(env?.TURNSTILE_SECRET_KEY || env?.TURNSTILE_SECRET || '').trim();
     let turnstileVerified = false;
     if (turnstileSecret) {
@@ -248,17 +275,13 @@ export async function onRequestPost(ctx) {
     }
 
     await ensureSubmissionsSchema(env.HITS);
-    const user = await getAccount(request, env).catch(() => null);
     if (user && !email && user.email) {
       email = normalizeEmail(user.email);
     }
 
-    const submitterClass =
-      !user && turnstileVerified
-        ? 'turnstile_verified_human'
-        : classifySubmissionSource(request, email, user);
+    const submitterClass = classifySubmissionSource(request, email, user);
 
-    // 同一 URL 重复提交不报错也不重复记——若当前已登录且原记录未绑账号（且无邮箱冲突或邮箱已验证一致），顺手认领归档
+    // 同一 URL 重复提交不报错也不重复记——若当前已登录且原记录未绑账号（且邮箱已验证一致），顺手认领归档
     const dup = await env.HITS.prepare('SELECT id, email, account_id FROM submissions WHERE url = ?').bind(url).first();
     if (dup) {
       let boundAccount = !!(user && dup.account_id === user.id);
@@ -282,16 +305,22 @@ export async function onRequestPost(ctx) {
       });
     }
 
-    // 反垃圾机器刷榜与商业闭环门禁：未登录且未过 Turnstile 的匿名 POST 一律拒绝，防止目录群发机器人写库。
-    if (!user && !turnstileVerified && String(env?.BPJ_ALLOW_ANON_FREE_SUBMIT || '') !== '1') {
-      return json(
-        {
-          ok: false,
-          code: 'auth_required_for_free_queue',
-          tiers: ['fasttrack29', 'homepage79'],
-        },
-        401
-      );
+    // 未验证邮箱的密码账户限额（≤2 条），防止批量脚本注册未验证小号灌水；Google OAuth 与已验证邮箱无此限制。
+    if (user && Number(user.email_verified) !== 1) {
+      const priorAcc = await env.HITS.prepare('SELECT COUNT(*) AS n FROM submissions WHERE account_id = ?')
+        .bind(user.id)
+        .first();
+      if (Number(priorAcc?.n || 0) >= UNVERIFIED_ACCOUNT_SUBMIT_LIMIT) {
+        return json(
+          {
+            ok: false,
+            code: 'email_verification_required',
+            limit: UNVERIFIED_ACCOUNT_SUBMIT_LIMIT,
+            tiers: ['fasttrack29', 'homepage79'],
+          },
+          403
+        );
+      }
     }
 
     // 兼容历史匿名测试模式下的同邮箱批量限流（≥5 条需绑账号）

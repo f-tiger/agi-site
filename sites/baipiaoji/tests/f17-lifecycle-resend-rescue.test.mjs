@@ -257,10 +257,10 @@ test('F17 Part 2A: submit.js sends 0-sec transactional receipt ONLY to authentic
     },
   };
 
-  // 1. Unauthenticated Turnstile human submission supplying b.email -> ZERO cold email!
+  // 1. Unauthenticated Turnstile submission supplying b.email -> 401 auth_required_for_free_queue & ZERO cold email!
   const pendingPromises = [];
-  const anonRes = await submitPost({
-    request: new Request('https://baipiaoji.com/api/submit', {
+  const anonReq = () =>
+    new Request('https://baipiaoji.com/api/submit', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -273,8 +273,19 @@ test('F17 Part 2A: submit.js sends 0-sec transactional receipt ONLY to authentic
         _t: 4000,
         cf_turnstile_response: 'valid-token',
       }),
-    }),
+    });
+  const anonBlockedRes = await submitPost({
+    request: anonReq(),
     env,
+    waitUntil(p) { pendingPromises.push(p); },
+  });
+  assert.equal(anonBlockedRes.status, 401);
+  assert.equal((await anonBlockedRes.json()).code, 'auth_required_for_free_queue');
+
+  // Even under explicit legacy BPJ_ALLOW_ANON_FREE_SUBMIT='1', unauthenticated row must NEVER receive an email
+  const anonRes = await submitPost({
+    request: anonReq(),
+    env: { ...env, BPJ_ALLOW_ANON_FREE_SUBMIT: '1' },
     waitUntil(p) { pendingPromises.push(p); },
   });
   assert.equal(anonRes.status, 200);

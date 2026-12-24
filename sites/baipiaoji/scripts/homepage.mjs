@@ -49,10 +49,10 @@ export function homepageModel(lang, base, categories, guidance, countOf, agentCo
     makerHub: {
       eyebrow: t('开发者与 AI 厂商收录通道', 'For AI tool makers & founders'),
       title: t('你的 AI 工具有免费额度？提交收录，进入中英双语目录', 'Built an AI tool with a free tier? Get listed across ZH & EN'),
-      intro: t('提交入口不再隐藏。为拦截自动化目录群发爬虫，免费队列需 10 秒 Google / 账户登录验证真人；急需上线并获取 dofollow 链接可直接走极速自动上架。',
-        'Submit directly without hunting through footers. To block spam bots, the free standard queue uses a 10s human sign-in — or skip the queue with Creem Instant Auto-Publish (dofollow).'),
-      proof: stats.reachProof || t('中英双语目录收录 · 每日公开 /go/* 官网直达点击统计（非单工具承诺）',
-        'Bilingual ZH & EN directory with daily public /go/* official-site click tracking (not a per-tool guarantee)'),
+      intro: t('面向有免费额度的 AI 工具与开发者产品：免费队列先完成 10 秒 Google / 账户登录即可按序排队核实；希望免排队并在同类工具页同步曝光，可直接走 Creem 自助优先核实与标注赞助位（未通过校验 100% 退款）。',
+        'For AI tools & developer products with a free tier: sign in in 10s for the free standard review queue, or skip the backlog with self-serve Creem priority verification + labeled category sponsorship (100% refund if ineligible).'),
+      proof: stats.reachProof || t('📚 中英双语 AI 工具目录 · 同步直供 /limits.json 与 /api/mcp 供 AI 搜索与 Agent 检索',
+        '📚 Bilingual ZH & EN AI directory · synced to /limits.json & /api/mcp for AI search & agents'),
       freeHref: base + '/submit',
       fast29Href: base + '/advertise?source=home&fasttrack=1&tier=fasttrack29#adForm',
       home79Href: base + '/advertise?source=home&fasttrack=1&tier=homepage79#adForm',
@@ -213,15 +213,15 @@ export function renderHomepage({model, featured = [], esc, search, limitCheck, a
       <div class="maker-tier-grid">
         <article class="maker-tier-card">
           <div class="maker-tier-head"><strong>${t('免费收录队列', 'Free standard queue')}</strong><span class="maker-pill">$0</span></div>
-          <p>${t('需填写官方定价页出处并完成人机校验（拦截自动群发爬虫），按序人工核实官方额度，默认 nofollow 链接。', 'Provide your official pricing URL and pass bot verification. Manual review against official free-tier docs; standard nofollow link.')}</p>
+          <p>${t('先完成 10 秒登录验证真人并填写官方定价页出处，按序人工核实官方免费额度，默认 nofollow 链接（可选 $0 徽章提速至 7 天）。', 'Sign in (10s) to verify you’re human and provide your official pricing URL. Reviewed manually in order with a standard nofollow link (optional $0 badge fast-tracks to 7d).')}</p>
           <a class="maker-btn-ghost" href="${url(makerHub.freeHref)}" rel="nofollow" data-bpj-submit-drawer="hero">${t('免费提交工具 →', 'Submit for free →')}</a>
         </article>
         <article class="maker-tier-card maker-tier-featured">
-          <div class="maker-tier-head"><strong>${t('⚡ 极速核实与自动上架', '⚡ Fast-Track Verify & Publish')}</strong><span class="maker-pill maker-pill-primary">$29 / $79</span></div>
-          <p>${t('免排队零等待：Creem 自助结账享 48h 优先人工+脚本双核实并点亮「已核实出处」徽章（未通过 100% 原路退款，零流量造假承诺）。', 'Skip the 30+ day queue: Creem checkout unlocks 48h priority verification + Verified Source badge (100% refund if eligibility fails, zero fake traffic guarantees).')}</p>
+          <div class="maker-tier-head"><strong>${t('⚡ 优先核实与标注赞助位', '⚡ Priority Verify & Sponsored Slot')}</strong><span class="maker-pill maker-pill-primary">$29 / $79</span></div>
+          <p>${t('跳过 30 天常规排队：Creem 自助结账享 24–48h 优先双核实 + 点亮「已核实出处」徽章 + 14 天类目与工具页同步赞助位（rel="sponsored"，未通过 100% 原路退款）。', 'Skip the 30+ day queue: Creem checkout unlocks 24–48h priority verification + Verified Source badge + 14-day labeled category & tool-page sponsorship (rel="sponsored"; 100% refund if ineligible).')}</p>
           <div class="maker-tier-actions">
-            <a class="maker-btn-primary" href="${url(makerHub.fast29Href)}" data-fast-track-checkout="hero" data-slot-position="hero">${t('⚡ $29 即刻自动上架 →', '⚡ $29 Instant Publish →')}</a>
-            <a class="maker-btn-link" href="${url(makerHub.home79Href)}" data-fast-track-checkout="hero" data-slot-position="hero">${t('$79 首页 30 天精选 →', '$79 Homepage Featured →')}</a>
+            <a class="maker-btn-primary" href="${url(makerHub.fast29Href)}" data-fast-track-checkout="hero" data-slot-position="hero">${t('⚡ $29 优先核实 + 14 天赞助 →', '⚡ $29 Fast-Track + 14d Slot →')}</a>
+            <a class="maker-btn-link" href="${url(makerHub.home79Href)}" data-fast-track-checkout="hero" data-slot-position="hero">${t('$79 首页 30 天双语精选 →', '$79 30d Bilingual Homepage →')}</a>
           </div>
         </article>
       </div>

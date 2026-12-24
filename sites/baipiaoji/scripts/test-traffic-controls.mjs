@@ -35,7 +35,7 @@ test('concurrent duplicate submissions produce one queued row while default unau
  const HITS=db(),request=()=>req('/api/submit',JSON.stringify({name:'Fixture',url:'https://example.com/'}));
  const gated=await submit({request:request(),env:{HITS}});
  assert.equal(gated.status,401);assert.equal((await gated.json()).code,'auth_required_for_free_queue');
- assert.equal(HITS.sqlite.prepare('SELECT count(*) n FROM submissions').get().n,0);
+ assert.equal(HITS.sqlite.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='submissions'").get(),undefined);
  const results=await Promise.all(Array.from({length:4},()=>submit({request:request(),env:{HITS,BPJ_ALLOW_ANON_FREE_SUBMIT:'1'}})));
  assert.ok(results.every(r=>r.status===200));assert.equal(HITS.sqlite.prepare('SELECT count(*) n FROM submissions').get().n,1);
 });

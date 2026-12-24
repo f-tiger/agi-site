@@ -3512,16 +3512,9 @@ for (const L of LOCALES) {
   }
 
 
-  const homeReachDays = typeof REACH?.referred_pageviews_complete_utc?.window?.complete_days === 'number'
-    ? REACH.referred_pageviews_complete_utc.window.complete_days
-    : (typeof REACH?.window_days === 'number' ? REACH.window_days : 28);
-  const homeExtRef = typeof REACH?.referred_pageviews_complete_utc?.count === 'number' ? REACH.referred_pageviews_complete_utc.count : null;
-  const homeGoClicks = typeof REACH?.events?.go === 'number' ? REACH.events.go : null;
-  const homeReachProof = homeExtRef !== null && homeGoClicks !== null
-    ? (LOCALE.code === 'zh'
-      ? `📊 近 ${homeReachDays} 天全站实测：${homeExtRef} 次外部搜索/AI 引流访问 · ${homeGoClicks} 次 /go/* 官网直达点击（全站汇总，非单工具承诺）`
-      : `📊 Verified ${homeReachDays}d sitewide reach: ${homeExtRef} external search & AI referrals · ${homeGoClicks} /go/* official-site clicks (site totals, not a per-tool guarantee)`)
-    : '';
+  const homeReachProof = LOCALE.code === 'zh'
+    ? `📚 收录覆盖 ${RAW_TOOLS.length} 款中英双语 AI 工具 · ${catEntries.length} 大赛道 · 同步直供 /limits.json 与 /api/mcp 供 AI 搜索与 Agent 检索`
+    : `📚 ${RAW_TOOLS.length} bilingual AI tools across ${catEntries.length} verticals · synced to /limits.json & /api/mcp for AI search & agents`;
   const home = homepageModel(LOCALE.code, BASE, catEntries, categoryGuidance, countOf, AGENT_N, {
     totalTools: RAW_TOOLS.length,
     verifiedTools: RAW_TOOLS.filter(t => t.limits).length,
@@ -7082,6 +7075,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       <label><span>${zh ? '回复邮箱' : 'Reply email'}</span>
         <input type="email" id="bizMail" placeholder="you@company.com" autocomplete="off"></label>
     </div>
+    <div id="bizTurnstileMount" style="margin-top:10px" hidden></div>
     <div class="ask-hint" style="margin-top:12px"><button type="button" id="bizGo">${zh ? '提交询价' : 'Send inquiry'}</button></div>
     <p id="bizOut" class="sub-note" aria-live="polite"></p>
   </section>
@@ -7089,6 +7083,37 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   (function(){
     var go=document.getElementById('bizGo'); if(!go) return;
     var ZH=document.documentElement.lang.indexOf('zh')===0;
+    var BASE_PATH=${JSON.stringify(BASE)};
+    var loadedAt=Date.now(), tsSiteKey='', tsWidgetId=null, tsToken='';
+    var tsMount=document.getElementById('bizTurnstileMount');
+    function ensureBizTurnstile(){
+      var u=window.bpjAccount&&window.bpjAccount.state&&window.bpjAccount.state.user;
+      if(!tsMount)return;
+      tsMount.hidden=!u||!tsSiteKey;
+      if(!u||!tsSiteKey||tsWidgetId!==null)return;
+      var render=function(){
+        if(!window.turnstile||typeof window.turnstile.render!=='function'||tsWidgetId!==null)return;
+        tsWidgetId=window.turnstile.render(tsMount,{
+          sitekey:tsSiteKey,
+          action:'tool_submit',
+          callback:function(tok){tsToken=String(tok||'');},
+          'expired-callback':function(){tsToken='';},
+          'error-callback':function(){tsToken='';}
+        });
+      };
+      if(window.turnstile){render();}
+      else{
+        var s=document.createElement('script');
+        s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        s.async=true;s.defer=true;s.onload=render;
+        document.head.appendChild(s);
+      }
+    }
+    fetch('/api/submit?config=1',{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(cfg){if(cfg&&cfg.turnstile_site_key){tsSiteKey=String(cfg.turnstile_site_key).trim();ensureBizTurnstile();}})
+      .catch(function(){});
+    document.addEventListener('bpj-account-state',ensureBizTurnstile);
     go.addEventListener('click',function(){
       var u=document.getElementById('bizUrl').value.trim(),
           n=document.getElementById('bizNote').value.trim(),
@@ -7098,9 +7123,16 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       if(!u||!n){out.textContent=ZH?'URL 和用途都要填。':'URL and use case are both required.';return;}
       out.textContent=ZH?'提交中…':'Sending…';
       fetch('/api/submit',{method:'POST',headers:{'content-type':'application/json'},
-        body:JSON.stringify({name:'[api-inquiry] '+u.replace(/^https?:\/\//,'').slice(0,60),url:u,note:'[api-inquiry] '+n,email:m})})
+        body:JSON.stringify({name:'[api-inquiry] '+u.replace(/^https?:\/\//,'').slice(0,60),url:u,note:'[api-inquiry] '+n,email:m,_t:Math.max(0,Date.now()-loadedAt),cf_turnstile_response:tsToken})})
         .then(function(r){return r.json()})
-        .then(function(j){if(j.ok){out.textContent=ZH?'✅ 已收到。我们会按留下的邮箱回复。':'✅ Received. We reply to the email you left.';}else if(j.code==='auth_required_for_free_queue'){var nx=encodeURIComponent(location.pathname);out.innerHTML=ZH?'🔒 为防垃圾机器人灌水，免费提交询价请先 <a href="/account?from=developers&next='+nx+'"><b>10 秒 Google / 账号登录 →</b></a>（商业合作亦可直达 <a href="/advertise.html">赞助与收录页</a>）。':'🔒 To block spam bots, please <a href="/account?from=developers&next='+nx+'"><b>sign in with Google / account (10s) →</b></a> to send an inquiry (or see <a href="/en/advertise.html">Sponsor &amp; Fast-Track</a>).';}else{out.textContent=(ZH?'提交失败：':'Failed: ')+(j.code||'');}})
+        .then(function(j){
+          if(window.turnstile&&tsWidgetId!==null){try{window.turnstile.reset(tsWidgetId);tsToken='';}catch(e){}}
+          if(j.ok){out.textContent=ZH?'✅ 已收到。我们会按留下的邮箱回复。':'✅ Received. We reply to the email you left.';}
+          else if(j.code==='auth_required_for_free_queue'){var nx=encodeURIComponent(location.pathname);out.innerHTML=ZH?'🔒 为防垃圾机器人灌水，免费提交询价请先 <a href="'+BASE_PATH+'/account?from=developers&next='+nx+'"><b>10 秒 Google / 账号登录 →</b></a>（商业合作亦可直达 <a href="'+BASE_PATH+'/advertise.html">赞助与收录页</a>）。':'🔒 To block spam bots, please <a href="'+BASE_PATH+'/account?from=developers&next='+nx+'"><b>sign in with Google / account (10s) →</b></a> to send an inquiry (or see <a href="'+BASE_PATH+'/advertise.html">Sponsor &amp; Fast-Track</a>).';}
+          else if(j.code==='email_verification_required'){out.innerHTML=ZH?'📧 未验证邮箱账户已达免费提交上限，请先前往 <a href="'+BASE_PATH+'/account"><b>个人中心验证邮箱或关联 Google →</b></a>':'📧 Unverified email accounts hit the free limit. Please <a href="'+BASE_PATH+'/account"><b>verify your email or link Google →</b></a>';}
+          else if(j.code==='turnstile_failed'){out.textContent=ZH?'人机验证未通过，请完成 Cloudflare Turnstile 验证后再点提交。':'Please complete the Cloudflare Turnstile check and try again.';ensureBizTurnstile();}
+          else{out.textContent=(ZH?'提交失败：':'Failed: ')+(j.code||'');}
+        })
         .catch(function(){out.textContent=ZH?'网络错误，稍后再试。':'Network error, try again.';});
     });
   })();
@@ -7444,8 +7476,8 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           <label><span>${zh ? '你的邮箱（可选，仅用于回复处理结果或认领厂商后台）' : 'Your email (optional, for outcome notice or claiming your Founder Console)'}</span>
             <input type="email" name="email" maxlength="254"></label>
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-          <div id="submitTurnstileMount" style="margin:8px 0 2px"></div>
-          <button type="submit">${zh ? '提交免费收录' : 'Submit to free queue'}</button>
+          <div id="submitTurnstileMount" style="margin:8px 0 2px" hidden></div>
+          <button type="submit" id="submitFreeBtn">${zh ? '提交免费收录' : 'Submit to free queue'}</button>
           <p class="sub-msg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -7519,15 +7551,40 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
   var f=document.getElementById('submitForm'); if(!f)return;
   var formLoadedAt=Date.now();
   var acceptedTool=null;
+  var turnstileSiteKey='', turnstileWidgetId=null, turnstileToken='';
   var qaVisit=['qa','__qa','ci','__ci','__probe'].some(function(k){return new URLSearchParams(location.search).has(k)});
   var botOrPrivacy=function(){return navigator.webdriver===true||navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true;};
   var emitBiz=function(path){if(!qaVisit&&!botOrPrivacy()&&window.bpjEv)bpjEv('biz',path);};
   var acceptedBar=document.getElementById('submitAcceptedBar'), acceptedText=document.getElementById('submitAcceptedText'), resubmitBtn=document.getElementById('resubmitAnotherBtn');
-  var accountBar=document.getElementById('submitAccountBar'), authPrompt=document.getElementById('submitAuthPrompt'), authPromptLink=document.getElementById('submitAuthPromptLink'), claimLink=document.getElementById('postSubmitAccountLink'), claimTitle=document.getElementById('postSubmitAccountTitle'), claimDesc=document.getElementById('postSubmitAccountDesc');
+  var accountBar=document.getElementById('submitAccountBar'), authPrompt=document.getElementById('submitAuthPrompt'), authPromptLink=document.getElementById('submitAuthPromptLink'), submitFreeBtn=document.getElementById('submitFreeBtn'), turnstileMount=document.getElementById('submitTurnstileMount'), claimLink=document.getElementById('postSubmitAccountLink'), claimTitle=document.getElementById('postSubmitAccountTitle'), claimDesc=document.getElementById('postSubmitAccountDesc');
+  function ensureSubmitTurnstile(){
+    var u=window.bpjAccount&&window.bpjAccount.state&&window.bpjAccount.state.user;
+    if(!turnstileMount)return;
+    turnstileMount.hidden=!u||!turnstileSiteKey;
+    if(!u||!turnstileSiteKey||turnstileWidgetId!==null)return;
+    var renderWidget=function(){
+      if(!window.turnstile||typeof window.turnstile.render!=='function'||turnstileWidgetId!==null)return;
+      turnstileWidgetId=window.turnstile.render(turnstileMount,{
+        sitekey:turnstileSiteKey,
+        action:'tool_submit',
+        callback:function(tok){turnstileToken=String(tok||'');},
+        'expired-callback':function(){turnstileToken='';},
+        'error-callback':function(){turnstileToken='';}
+      });
+    };
+    if(window.turnstile){renderWidget();}
+    else{
+      var ts=document.createElement('script');
+      ts.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      ts.async=true;ts.defer=true;ts.onload=renderWidget;
+      document.head.appendChild(ts);
+    }
+  }
   function saveDraft(){
     try{
-      var d={name:f.name.value,url:f.url.value,note:f.note.value,email:f.email.value,expires:Date.now()+900000};
-      if(d.name||d.url||d.note)sessionStorage.setItem('bpj_submit_draft_v1',JSON.stringify(d));
+      var srcEl=f.elements.namedItem('source_url');
+      var d={name:f.name.value,url:f.url.value,source_url:srcEl?srcEl.value:'',note:f.note.value,email:f.email.value,expires:Date.now()+900000};
+      if(d.name||d.url||d.source_url||d.note)sessionStorage.setItem('bpj_submit_draft_v1',JSON.stringify(d));
     }catch(e){}
   }
   try{
@@ -7535,8 +7592,10 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     if(rawDraft){
       var dr=JSON.parse(rawDraft);
       if(dr&&dr.expires>Date.now()){
+        var srcEl=f.elements.namedItem('source_url');
         if(dr.name&&!f.name.value)f.name.value=dr.name;
         if(dr.url&&!f.url.value)f.url.value=dr.url;
+        if(dr.source_url&&srcEl&&!srcEl.value)srcEl.value=dr.source_url;
         if(dr.note&&!f.note.value)f.note.value=dr.note;
         if(dr.email&&!f.email.value)f.email.value=dr.email;
       }
@@ -7559,7 +7618,9 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     });
   });
   function syncSubmitAccountState(){
-    var u=window.bpjAccount&&window.bpjAccount.state&&window.bpjAccount.state.user;
+    var accState=window.bpjAccount&&window.bpjAccount.state;
+    var u=accState&&accState.user;
+    var knownSignedOut=!!(accState&&accState.loaded&&!accState.error&&!u);
     if(accountBar){
       if(u){
         accountBar.hidden=false;
@@ -7573,6 +7634,12 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       }
     }
     if(authPrompt)authPrompt.hidden=!!u;
+    if(submitFreeBtn){
+      submitFreeBtn.textContent=knownSignedOut
+        ?(ZH?'先 10 秒登录并提交免费收录 →':'Sign in (10s) to submit for free →')
+        :(ZH?'提交免费收录':'Submit to free queue');
+    }
+    ensureSubmitTurnstile();
   }
   document.addEventListener('bpj-account-state',syncSubmitAccountState);
   syncSubmitAccountState();
@@ -8124,7 +8191,6 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     }catch(err){}
     emitBiz('/biz/from-submit/click');
   });
-  var turnstileWidgetId=null, turnstileToken='';
   fetch('/api/submit?config=1',{cache:'no-store'})
     .then(function(r){return r.ok?r.json():null;})
     .then(function(cfg){
@@ -8139,25 +8205,9 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           btnEl.rel='noopener';
         });
       }
-      var mount=document.getElementById('submitTurnstileMount');
-      if(mount&&cfg.turnstile_site_key){
-        var renderWidget=function(){
-          if(!window.turnstile||typeof window.turnstile.render!=='function'||turnstileWidgetId!==null)return;
-          turnstileWidgetId=window.turnstile.render(mount,{
-            sitekey:cfg.turnstile_site_key,
-            action:'tool_submit',
-            callback:function(tok){turnstileToken=String(tok||'');},
-            'expired-callback':function(){turnstileToken='';},
-            'error-callback':function(){turnstileToken='';}
-          });
-        };
-        if(window.turnstile){renderWidget();}
-        else{
-          var ts=document.createElement('script');
-          ts.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-          ts.async=true;ts.defer=true;ts.onload=renderWidget;
-          document.head.appendChild(ts);
-        }
+      if(cfg.turnstile_site_key){
+        turnstileSiteKey=String(cfg.turnstile_site_key).trim();
+        ensureSubmitTurnstile();
       }
     }).catch(function(){});
   f.addEventListener('submit',function(e){
@@ -8190,8 +8240,8 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           var leadDiv=document.createElement('div');
           leadDiv.style.marginBottom='8px';
           leadDiv.textContent=ZH
-            ?'🛡️ 为拦截自动化目录群发机器人，免费普通队列需先 10 秒登录验证真人；或免登录直接走 Creem 优先核实 + 标注赞助位（rel="sponsored"）：'
-            :'🛡️ To block automated directory-submission bots, the free standard queue requires a 10s human sign-in — or skip login & queue with Creem Fast-Track + labeled sponsored placement (rel="sponsored"):';
+            ?'🛡️ 为拦截自动化目录群发机器人，免费普通队列需先 10 秒登录验证真人（草稿已保存）；或免登录直接走 Creem 优先核实 + 标注赞助位（rel="sponsored"）：'
+            :'🛡️ To block automated directory-submission bots, the free standard queue requires a 10s human sign-in (your draft is saved) — or skip login & queue with Creem Fast-Track + labeled sponsored placement (rel="sponsored"):';
           msg.appendChild(leadDiv);
           var paywallProof=document.createElement('div');
           paywallProof.className='jtbd-proof-strip';
@@ -8246,6 +8296,16 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           msg.appendChild(statusJump);
           return;
         }
+        if(d.code==='email_verification_required'){
+          saveDraft();
+          msg.textContent=ZH?'📧 未验证邮箱的账户最多可先提交 2 个免费工具（草稿已保存）。请前往个人中心验证邮箱或关联 Google 后继续提交： ':'📧 Unverified email accounts can submit up to 2 free tools (draft saved). Please verify your email or link Google to continue: ';
+          var verA=document.createElement('a');
+          verA.href=BASE_PATH+'/account?from=submit&next='+encodeURIComponent((BASE_PATH||'')+'/submit');
+          verA.textContent=ZH?'前往个人中心验证邮箱 →':'Verify email in account →';
+          verA.style.fontWeight='700';
+          msg.appendChild(verA);
+          return;
+        }
         if(d.code==='batch_requires_account'){
           saveDraft();
           saveSubmitClaimHandoff(submittedTool.name,submittedTool.url,submittedTool.email);
@@ -8257,6 +8317,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           msg.appendChild(accA);
           return;
         }
+        if(d.code==='turnstile_failed')ensureSubmitTurnstile();
         msg.textContent = d.code==='turnstile_failed' ? (ZH?'人机验证未通过，请重新完成 Cloudflare Turnstile 验证后再提交。':'Cloudflare Turnstile verification failed. Please complete the check and retry.')
           : d.code==='badsourceurl' ? (ZH?'官方定价页 / 额度出处 URL 不正确——需要以 http(s):// 开头的完整地址。':'Official pricing/source URL does not parse — a full http(s):// address is needed.')
           : d.code==='bot_blocked' ? (ZH?'系统检测到自动化提交行为或提交过快（需至少核对 2.5 秒），已拦截。如为真人请稍候重试。':'Automated or too-fast submission (<2.5s) blocked. Humans can pause briefly and retry.')

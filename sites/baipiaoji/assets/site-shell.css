@@ -205,6 +205,9 @@ body.bpj-drawer-open{overflow:hidden}
 .bpj-drawer-btn-fast{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:10px 14px;border-radius:9px;background:#2453d4;color:#fff!important;font-size:14px;font-weight:700;text-decoration:none;text-align:center}
 .bpj-drawer-btn-fast:hover{filter:brightness(.93)}
 .bpj-drawer-form{display:grid;gap:10px;margin-top:8px}
+.bpj-drawer-auth-prompt{display:grid;gap:8px;padding:10px 12px;margin:0 0 8px;border-radius:10px;border:1px solid rgba(37,99,235,.32);background:var(--plan-s);font-size:12.6px;line-height:1.5;color:var(--ink)}
+.bpj-drawer-auth-prompt a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border-radius:8px;background:#2453d4;color:#fff!important;font-weight:700;font-size:13px;text-decoration:none!important;text-align:center}
+.bpj-drawer-account-bar{padding:9px 11px;margin:0 0 8px;border-radius:9px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);font-size:12.5px;line-height:1.48;color:var(--ink)}
 .bpj-drawer-form label{display:grid;gap:4px;font-size:13px;font-weight:650;color:var(--ink)}
 .bpj-drawer-form input:not([type=checkbox]),.bpj-drawer-form textarea{width:100%;min-height:44px;padding:9px 11px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:16px;line-height:1.4;font-family:inherit}
 .bpj-drawer-form textarea{min-height:68px;resize:vertical}

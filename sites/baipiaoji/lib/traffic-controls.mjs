@@ -5,7 +5,8 @@ export const RULES=Object.freeze({
  '/api/submit':{limit:5,seconds:600,bytes:16000},
  '/api/claim':{limit:6,seconds:600,bytes:16000},
  '/api/manju-inquiry':{limit:5,seconds:600,bytes:6000},
- '/api/verify-badge':{limit:6,seconds:600,bytes:2000}
+ '/api/verify-badge':{limit:6,seconds:600,bytes:2000},
+ '/api/submission-status':{limit:6,seconds:600,bytes:2000}
 });
 const json=(code,status,retry)=>Response.json({ok:false,code,status:code,...(retry?{retryAfter:retry,retry_after_s:retry}:{})},{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex',...(retry?{'Retry-After':String(retry)}:{})}});
 const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
