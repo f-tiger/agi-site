@@ -1,4 +1,4 @@
-# 舰队需求摘要 · 2026-12-23
+# 舰队需求摘要 · 2026-12-24
 
 零 AI 汇总;每条带日期;它是**选题输入不是选题依据**,任何由此引出的页面仍过三门(数据/需求/变现)。
 
@@ -32,15 +32,15 @@
 - reddit_requests: **不可用** — stopped 2026-09-28: public JSON 403 for 14+ days (pre-registered rule); runs again only via OAuth
 - reddit_vertical: **不可用** — stopped 2026-09-28: public JSON 403 for 14+ days (pre-registered rule); runs again only via OAuth
 - reddit_wish: **不可用** — stopped 2026-09-28: public JSON 403 for 14+ days (pre-registered rule); runs again only via OAuth
-- hn_ask: ok, 7 条
+- hn_ask: ok, 10 条
 - hn_show: ok, 30 条
-- hn_top_ai: ok, 16 条
-- 雷达快照日期:2026-12-22(1 天前)
+- hn_top_ai: ok, 11 条
+- 雷达快照日期:2026-12-23(1 天前)
 
 ## 候选 idea 源探针(只报状态,200 且有内容才值得写解析器)
 - betalist: HTTP 404 text/html; charset=UTF-8 3069B
-- indiehackers_rss: HTTP 403 text/html; charset=UTF-8 5449B
-- producthunt_topic_ai: HTTP 403 text/html; charset=UTF-8 5546B
+- indiehackers_rss: HTTP 403 text/html; charset=UTF-8 5466B
+- producthunt_topic_ai: HTTP 403 text/html; charset=UTF-8 5572B
 - yc_rfs: HTTP 200 text/html; charset=utf-8 84537B
 - reddit_rss_public: HTTP 404 application/atom+xml; charset=UTF-8 266B
 - reddit_json_public: HTTP 403 text/html 190238B
@@ -48,21 +48,21 @@
 - stackexchange_softwarerecs: HTTP 200 application/json; charset=utf-8 380B
 - bluesky_public_search: HTTP 403 text/html 2334B
 - bluesky_alt_host: HTTP 200 application/json; charset=utf-8 2469B
-- lemmy_world_search: HTTP 200 application/json 18112B
+- lemmy_world_search: HTTP 200 application/json 8666B
 
 - Reddit 访问通道:public-json(oauth = owner 已注册官方 app;public-json = 未鉴权,runner 09-13 起逐板 403)
 ## 求做帖(Reddit request 板 + wish 句式 + Ask HN + Software Recommendations SE + Bluesky 求做搜索)
 只读,机器永不发帖。出现在这里 ≠ 有人在搜它。
+- ↑542 · ask_hn · Cloudflare's Responsible AI page stops saying they don't train LLMs on your data — https://news.ycombinator.com/item?id=51016411
+- ↑79 · ask_hn · AI Labs, are there adults in the room? — https://news.ycombinator.com/item?id=51017485
 - ↑56 · ask_hn · How should I securely shred documents now? — https://news.ycombinator.com/item?id=50939678
 - ↑12 · ask_hn · NBC's "Peacock" Streaming Service Still Doesn't Support Linux (6 Years Later) — https://news.ycombinator.com/item?id=50930350
-- ↑4 · ask_hn · Has anyone found a decent way of immortalising 'chats' alongside code? — https://news.ycombinator.com/item?id=51002942
+- ↑9 · ask_hn · Claude won't convert cm to inches for me — https://news.ycombinator.com/item?id=51006290
+- ↑6 · ask_hn · Has anyone found a decent way of immortalising 'chats' alongside code? — https://news.ycombinator.com/item?id=51002942
+- ↑3 · ask_hn · Where do hackers manage source code today? — https://news.ycombinator.com/item?id=50995816
 - ↑3 · ask_hn · What are the most pressing scientific issues facing the world today? — https://news.ycombinator.com/item?id=50976013
 - ↑3 · ask_hn · Is there any organization working on ensuring open intelligence? — https://news.ycombinator.com/item?id=50981684
-- ↑2 · ask_hn · Where do hackers manage source code today? — https://news.ycombinator.com/item?id=50995816
-- ↑2 · ask_hn · is there a way to resume codex review from Claude code? — https://news.ycombinator.com/item?id=50913300
-- ↑1 · softwarerecs · Anti-virus to install on an off-line PC — https://softwarerecs.stackexchange.com/questions/95913/anti-virus-to-install-on-an-off-line-pc
-- ↑0 · softwarerecs · Which Software Is Recommended for Migrating Multiple MBOX Files to Office 365? — https://softwarerecs.stackexchange.com/questions/95938/which-software-is-recommended-for-migrating-multiple-mbox-files-to-office-365
-- ↑0 · softwarerecs · Flutter vs Qt vs Other Frameworks for a High-Performance, Cross-Platform Note-Taking App? — https://softwarerecs.stackexchange.com/questions/95926/flutter-vs-qt-vs-other-frameworks-for-a-high-performance-cross-platform-note-ta
+- ↑1 · ask_hn · Video/Podcast Leaderboard — https://news.ycombinator.com/item?id=51007878
 
 ## Reddit 垂直板块 · 14 天内重现的问题(这才是需求信号)
 按站给定板块 + 句式(startup_radar.mjs 的 VERTICAL),只读。同一标题出现在 ≥2 个不同日期才列。
@@ -70,62 +70,61 @@
 
 ## agiscorecard
 **Trends rising(逐 seed 时效)**
-- [STALE] **artificial general intelligence** → agi meaning (61750), what is agi artificial general intelligence (180), artificial general intelligence examples (110), what is agi (100)
-- [STALE] **agi timeline** → (空)
-- [10d] **13f filings** → when are 13f filings due (545900)
-- [10d] **ai stocks** → top tourist attractions in paris (42300), greg abel berkshire hathaway ai stocks (39700), cheapest flights to tokyo (36250), best time to visit maldives (34650)
+- [1d] **artificial general intelligence** → artificial general intelligence definition (new), artificial general intelligence (agi) (new), artificial general intelligence stocks (new), artificial general intelligence examples (new)
+- [1d] **agi timeline** → agi timeline sam altman (new)
+- [STALE] **13f filings** → when are 13f filings due (545900)
+- [STALE] **ai stocks** → top tourist attractions in paris (42300), greg abel berkshire hathaway ai stocks (39700), cheapest flights to tokyo (36250), best time to visit maldives (34650)
 **创业雷达词表命中(PH/HN/Reddit)**
-- SoterAI
-- MotionUIKit
-- tastelab
-- String
-- GPT-Ada
-- Flytrap
-- Pointy
-- Claude Opus 5.6
-**autopilot 需求队列**:gaps **4** / covered 2 · heat: measured 2026-12-23 (5 pages); no notes(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)
-- kind=value · match=0.5 · page=ai-stock-exposure.html · q=ant stock
-- kind=value · match=0.47 · page=invest/cathie-wood.html · q=ai boom top stocks nvidia tsmc
-- kind=value · match=0.5 · page=ai-stock-exposure.html · q=rzai stock
+- Claude 3D Builds
+- Lelu
+- Bob
+- Devin for iPhone and iPad
+- Statefold
+- Osaurus for iPhone and iPad
+- MusicXML Singer
+- Axiom MCP
+**autopilot 需求队列**:gaps **1** / covered 3 · heat: measured 2026-12-24 (5 pages); no notes(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)
+- kind=autocomplete-new · match=0.575 · page=what-is-agi.html · q=artificial general intelligence stocks
 **第一方需求**:`{"search_no_result": [], "site_search": []}`
 
 ## baipiaoji
 **Trends rising(逐 seed 时效)**
-- [3d] **deepseek** → deepseek 1017 (170850), deepseek v4.1 flash 1017 (84900), deepseek 1214 (73800), deepseek v4.1 flash 1214 (27800)
+- [4d] **deepseek** → deepseek 1017 (170850), deepseek v4.1 flash 1017 (84900), deepseek 1214 (73800), deepseek v4.1 flash 1214 (27800)
 - [STALE] **midjourney** → midjourney v8.2 (30800), seedance 2.5 (4900), runway gen-2 (4750), software testing strategies (2150)
 - [STALE] **suno** → bmg suno (15100), jason isbell suno lawsuit (14150), suno artist incubator program (8050), treblo (6800)
-- [2d] **sora** → zootopia sora (50150), furry sora kingdom hearts (12700), teachhub (9900), sora zootopia (5350)
-- [1d] **gemini** → gemini argon 4 (30750), gemini argon (11600), gemini 4 neon (5400), gemini 4 hydrogen (2950)
-- [1d] **perplexity** → headway careers (14100), vanta careers (11600), cheapest flights to tokyo (10900), ramp careers (9550)
-- [3d] **cursor** → how to bake a cake (8450), best time to visit maldives (8300), how to make sushi (7450), cheapest flights to tokyo (6000)
-- [2d] **claude code** → how to bake a cake (23150), cheapest flights to tokyo (21300), best time to visit maldives (18950), how to make sushi (18900)
+- [3d] **sora** → zootopia sora (50150), furry sora kingdom hearts (12700), teachhub (9900), sora zootopia (5350)
+- [2d] **gemini** → gemini argon 4 (30750), gemini argon (11600), gemini 4 neon (5400), gemini 4 hydrogen (2950)
+- [2d] **perplexity** → headway careers (14100), vanta careers (11600), cheapest flights to tokyo (10900), ramp careers (9550)
+- [4d] **cursor** → how to bake a cake (8450), best time to visit maldives (8300), how to make sushi (7450), cheapest flights to tokyo (6000)
+- [3d] **claude code** → how to bake a cake (23150), cheapest flights to tokyo (21300), best time to visit maldives (18950), how to make sushi (18900)
 **创业雷达词表命中(PH/HN/Reddit)**
 - Pointy
 - DeepSeek prices may be causing Anthropic to influence government regulations
+- Google got Gemini back to the frontier
 **autopilot 需求队列**:该站未纳入 autopilot
 
 ## getecoback
 **Trends rising(逐 seed 时效)**
-- [1d] **klimaanlage** → aeg roomovi (8000), klimaanlage black friday (3600), infrarotheizung (850), klimaanlage zum heizen (700)
-- [9d] **schimmel entfernen** → isopropylalkohol (66350), schimmel am fenstergummi entfernen (64900), hausmittel gegen schimmel (47000), schimmel im schlafzimmer entfernen (43950)
-- [7d] **infrarotheizung** → könighaus infrarotheizung standgerät (61850), infrarotheizung schreibtisch (47050), infrarotheizung wohnmobil (37550), könighaus infrarotheizung 1000 watt (37350)
-- [2d] **luftentfeuchter** → aldi ambiano luftentfeuchter (203400), ukraine krim brücke (54950), amazon verliert 40 satelliten (52600), pingi luftentfeuchter (51450)
-- [1d] **heizlüfter** → heizlüfter mit fernbedienung (91750), heizlüfter mit zeitschaltuhr (83100), heizlüfter auto 12v (66100), makita akku heizlüfter (65850)
-- [6d] **kaffeevollautomat** → (空)
-- [5d] **akku staubsauger** → vekto v18 akkusauger (15650), cleanmaxx akku zyklon staubsauger 30427 (15550), akkustaubsauger vergleich (13850), dyson v8 origin akku staubsauger kabellos, handstaubsauger, beutellos (9850)
-- [4d] **matratze** → emma original flip matratze (600), beco maxima plus (300), beco matratzen (250), h3 matratze bis wieviel kg (170)
-- [7d] **condizionatore portatile** → condizionatore caldo freddo portatile (700), pompa di calore (400), condizionatore portatile pompa di calore (350), condizionatore portatile con pompa di calore (300)
-- [6d] **deumidificatore** → deumidificatore termosifone (49950), deumidificatore per asciugare i panni (31250), deumidificatore per termosifoni (28800), umidificatore ambiente (21900)
-- [8d] **portable air conditioner** → portable air conditioner pick up today (new)
-- [7d] **dehumidifier** → dehumidifier black friday (600), dehumidifier for gun safe (200), can a dehumidifier help with mold (160), aprilaire humidifier (150)
+- [1d] **klimaanlage** → aeg roomovi (9700), klimaanlage black friday (2900), infrarotheizung (750), split-klimaanlage zum heizen (700)
+- [1d] **schimmel entfernen** → fenster silikon schimmel entfernen (100700), schimmel aus silikon entfernen (52400), schimmel richtig entfernen (36650), essig gegen schimmel (34350)
+- [8d] **infrarotheizung** → könighaus infrarotheizung standgerät (61850), infrarotheizung schreibtisch (47050), infrarotheizung wohnmobil (37550), könighaus infrarotheizung 1000 watt (37350)
+- [3d] **luftentfeuchter** → aldi ambiano luftentfeuchter (203400), ukraine krim brücke (54950), amazon verliert 40 satelliten (52600), pingi luftentfeuchter (51450)
+- [2d] **heizlüfter** → heizlüfter mit fernbedienung (91750), heizlüfter mit zeitschaltuhr (83100), heizlüfter auto 12v (66100), makita akku heizlüfter (65850)
+- [7d] **kaffeevollautomat** → (空)
+- [6d] **akku staubsauger** → vekto v18 akkusauger (15650), cleanmaxx akku zyklon staubsauger 30427 (15550), akkustaubsauger vergleich (13850), dyson v8 origin akku staubsauger kabellos, handstaubsauger, beutellos (9850)
+- [5d] **matratze** → emma original flip matratze (600), beco maxima plus (300), beco matratzen (250), h3 matratze bis wieviel kg (170)
+- [8d] **condizionatore portatile** → condizionatore caldo freddo portatile (700), pompa di calore (400), condizionatore portatile pompa di calore (350), condizionatore portatile con pompa di calore (300)
+- [7d] **deumidificatore** → deumidificatore termosifone (49950), deumidificatore per asciugare i panni (31250), deumidificatore per termosifoni (28800), umidificatore ambiente (21900)
+- [9d] **portable air conditioner** → portable air conditioner pick up today (new)
+- [8d] **dehumidifier** → dehumidifier black friday (600), dehumidifier for gun safe (200), can a dehumidifier help with mold (160), aprilaire humidifier (150)
 **创业雷达词表命中(PH/HN/Reddit)**
 - (无)
-**autopilot 需求队列**:gaps **19** / covered 30 · heat: measured 2026-12-23 (21 pages); no notes(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)
+**autopilot 需求队列**:gaps **19** / covered 31 · heat: measured 2026-12-24 (21 pages); no notes(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)
 - kind=value · match=0.5 · page=guide/akku-heizluefter.html · q=9kw heizlüfter
 - kind=value · match=0.5 · page=guide/akku-heizluefter.html · q=heizlüfter 9kw
 - kind=value · match=0.5 · page=guide/akku-heizluefter.html · q=parkside heizlüfter
 **第一方需求**:`{"zero_hit_records": 0}`
-**季节日历**(5 年季节性 × 德语页标题覆盖;峰值月在 42 天内开始;数据 2026-12-08,15 天前,锚 heizlüfter)
+**季节日历**(5 年季节性 × 德语页标题覆盖;峰值月在 42 天内开始;数据 2026-12-08,16 天前,锚 heizlüfter)
 | 词 | 峰值 | 峰值月 | 距峰值月 | 冬÷九月 | 标题覆盖页 | 状态 |
 |---|---|---|---|---|---|---|
 | luftbefeuchter | 21.0 | 12 月 | 本月 | 2.76 | 3 | 已覆盖 3 页 |
@@ -133,9 +132,9 @@
 | schimmel fenster | 4.2 | 12 月 | 本月 | 4.63 | 3 | 已覆盖 3 页 |
 | schimmel schlafzimmer | 2.2 | 12 月 | 本月 | 4.01 | 0 | 已裁定:预登记:eco-schimmel-fenster-1213 赢了才补(2026-09-15) |
 | schimmel tapete | 2.2 | 12 月 | 本月 | 2.22 | 0 | 已裁定:预登记:eco-schimmel-fenster-1213 赢了才补(2026-09-15) |
-| schimmel | 115.9 | 1 月 | 9 天 | 1.43 | 11 | 已覆盖 11 页 |
-| schwarzer schimmel | 2.7 | 1 月 | 9 天 | 1.58 | 0 | 已裁定:菌种/健康声明边界;扩展条件挂 eco-schimmel-fenster-1213(2026-09-09) |
-| saugwischer | 7.1 | 2 月 | 40 天 | 1.37 | 1 | 已裁定:业主授权的具名选购路径，增长未验证(2026-11-12) |
+| schimmel | 115.9 | 1 月 | 8 天 | 1.43 | 11 | 已覆盖 11 页 |
+| schwarzer schimmel | 2.7 | 1 月 | 8 天 | 1.58 | 0 | 已裁定:菌种/健康声明边界;扩展条件挂 eco-schimmel-fenster-1213(2026-09-09) |
+| saugwischer | 7.1 | 2 月 | 39 天 | 1.37 | 1 | 已裁定:业主授权的具名选购路径，增长未验证(2026-11-12) |
 读法:数值只在本文件内可比(与 rising 不可比);「未覆盖 · 待过三门」才是候选,仍要过需求/变现门;过了门的写进扩展队列,每天最多建一页(2026-09-24 起不再等 eco-new-page-discovery-1020,新页的发现面由首页「Neu im Ratgeber」块承担,是否奏效看 eco-newest-block-1008)。
 **扩展队列**(更新 2026-12-15;blocked 1 · built 22 · gated 1 · queued 4 · rejected 9 · removed 1 · withdrawn 5)
 - `schimmel-hinter-kleiderschrank-aussenwand` — Schimmel hinter dem Kleiderschrank an der Außenwand: Mindestabstand & Taupunkt · 待办:Verify Umweltbundesamt furniture-clearance guidance (5–10 cm wall gap + plinth ventilation).
@@ -156,7 +155,7 @@
 - [STALE] **solar camping lights** → (空)
 **创业雷达词表命中(PH/HN/Reddit)**
 - (无)
-**autopilot 需求队列**:gaps **0** / covered 0 · heat: measured 2026-12-23 (0 pages); no notes
+**autopilot 需求队列**:gaps **0** / covered 0 · heat: measured 2026-12-24 (0 pages); no notes
 **第一方需求**:`{"picks": {"bottle-warmer": {"open": 1, "out": 0}, "carpet-cleaner": {"open": 1, "out": 0}, "led-mask": {"open": 4, "out": 0}, "massage-gun": {"open": 1, "out": 0}, "pruning-set": {"open": 1, "out": 0`
 **扩展队列**(更新 2026-12-21;built 15 · queued 2 · rejected 3 · verified_ready 5;**可建 <3,当天先补货**)
 - `tradetwin/precision-spring-probes-test-sockets` — Kelvin BGA/QFN Semiconductor Burn-In Test Sockets & Gold-Plated Pogo Spring Probes: Pitch/Contact Resistance Schema & §301 Guide · 待办:Wave-4 CMI industrial reserve (semiconductor ATE/burn-in sockets & spring probes, 0% §232, zero AD/CVD): author bilingual playbook + register route in business.
@@ -166,21 +165,19 @@
 **Trends rising(逐 seed 时效)**
 - (无 rising 文件)
 **创业雷达词表命中(PH/HN/Reddit)**
-- Show HN: Open-source RTS game Beyond All Reason running in the browser
-- Show HN: No Dark Corners – Daily Puzzle Game Based on the Art Gallery Problem
-- Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography
+- Straphanger
 **autopilot 需求队列**:gaps **0** / covered 0 · heat: no public aggregate endpoint on this site — heat needs eithe
 
 ## thedollscout
 **Trends rising(逐 seed 时效)**
-- [9d] **labubu** → cat mode labubu (120300), labubu cat mode on (46100), labubu cat mode secret (13200), littlest pet shop labubu (4050)
+- [10d] **labubu** → cat mode labubu (120300), labubu cat mode on (46100), labubu cat mode secret (13200), littlest pet shop labubu (4050)
 - [STALE] **fake labubu** → fake labubu dolls (new), fake labubu name (new), fake labubu amazon (new), fake labubu feet (new)
 - [STALE] **pop mart** → hirono mist walker (9350), hirono after dark (7950), pop mart monster hunter (1200), nightmare before christmas pop mart (800)
 - [STALE] **pdf accessibility** → how to bake a cake (1300), best time to visit maldives (1250), cheapest flights to tokyo (900), best laptop for work (850)
 - [STALE] **pdf remediation** → (空)
 - [STALE] **compare pdf** → cheapest flights to tokyo (9100), compare and contrast essay examples pdf (1500), how to bake a cake (1450), how to make sushi (600)
-- [9d] **jellycat** → costco jellycat advent calendar (17900), does jellycat have a black friday sale (4650), advent calendar (3650), jellycat advent calendar (3650)
-- [8d] **sonny angel** → sonny angel christmas cat (359800), sonny angel shu uemura (38700), shu uemura (37600), sonny angel christmas cats (22800)
+- [10d] **jellycat** → costco jellycat advent calendar (17900), does jellycat have a black friday sale (4650), advent calendar (3650), jellycat advent calendar (3650)
+- [9d] **sonny angel** → sonny angel christmas cat (359800), sonny angel shu uemura (38700), shu uemura (37600), sonny angel christmas cats (22800)
 **创业雷达词表命中(PH/HN/Reddit)**
 - (无)
 **autopilot 需求队列**:gaps **19** / covered 6 · heat: no public aggregate endpoint on this site — heat needs eithe(gaps 量的是标题与开篇有没有接住,不是站内有没有这一页——建页前先 grep 正文)
@@ -203,62 +200,62 @@
 **autopilot 需求队列**:该站未纳入 autopilot
 
 ## 机会撮合(reddit 请求 × Trends rising × PH/HN 供给;data/autopilot/opportunities.json)
-- 候选 10 · 趋势主题重合 1 · 重现 0 · 已有人做 1(生成 2026-12-22;Reddit 源 ok:{'reddit_requests': False, 'reddit_wish': False, 'reddit_vertical': False, 'hn_ask': True, 'softwarerecs': True, 'bluesky_wish': False, 'lemmy_wish': False, 'reddit_access': 'public-json'})
+- 候选 13 · 趋势主题重合 0 · 重现 0 · 已有人做 1(生成 2026-12-23;Reddit 源 ok:{'reddit_requests': False, 'reddit_wish': False, 'reddit_vertical': False, 'hn_ask': True, 'softwarerecs': True, 'bluesky_wish': False, 'lemmy_wish': False, 'reddit_access': 'public-json'})
 - 旧字段 demand-confirmed 仅指与 Google Trends 的主题重合，不代表客户确认、独立买家数或付费意愿；以下候选仍须读取原帖和核验客户行动。
+- [scout] cloudflare s responsible ai page stops saying they don t train llms on your data · 1 天 · 站 -
+- [scout] ai labs are there adults in the room · 1 天 · 站 -
 - [scout] how should i securely shred documents now · 1 天 · 站 -
-- [demand-confirmed] is there a way to resume codex review from claude code · 1 天 · 站 - · rising「claude code github secret leaks」(9250) · 已有人做
-- [scout] nbc s peacock streaming service still doesn t support linux 6 years later · 1 天 · 站 -
 - [scout] has anyone found a decent way of immortalising chats alongside code · 1 天 · 站 -
+- [scout] nbc s peacock streaming service still doesn t support linux 6 years later · 1 天 · 站 -
 - [scout] where do hackers manage source code today · 1 天 · 站 -
 - [scout] what are the most pressing scientific issues facing the world today · 1 天 · 站 -
 - [scout] is there any organization working on ensuring open intelligence · 1 天 · 站 -
-- [scout] anti virus to install on an off line pc · 1 天 · 站 -
 
 ## AI 助手引荐(28 天窗,真人 pv 里 referrer 是 ChatGPT/Perplexity/Claude/Copilot 等)
-- 舰队合计 **37** 次 / 真人 pv 64869,剔除已标记噪音站 8010(快照 2026-12-22;09-12 手测基线 69)
-- 其中 claude.ai **1** 次(可能含舰队自己在 claude.ai/code 里的点击,分不开所以不剔除;不含它是 36 次。判定线照旧读合计)
-- baipiaoji: 16 / 464 pv · www.doubao.com 7, chatgpt.com 6, l.meta.ai 2, yuanbao.tencent.com 1
-- agiscorecard: 10 / 52610 pv · chatgpt.com 5, perplexity.ai 4, claude.ai 1 · ⚠ pv 不是读者数:server-side pageviews; JS page_view beacon 1,641/28d on 2026-09-23
-- getecoback: 5 / 760 pv · chatgpt.com 5
-- buysomething: 3 / 1128 pv · https://chatgpt.com/ 2, https://source.agiscorecard.com/zh/tradetwin/custom-packaging 1
-- thedollscout: 2 / 952 pv · chatgpt.com 2
-- gridlings: 1 / 3024 pv · https://kagi.com/ 1
-- goldrush: 0 / 408 pv · —
-- gamesledger: 0 / 1274 pv · —
-- after35: 0 / 1229 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
-- learn: 0 / 563 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
+- 舰队合计 **38** 次 / 真人 pv 63852,剔除已标记噪音站 7952(快照 2026-12-23;09-12 手测基线 69)
+- 其中 claude.ai **1** 次(可能含舰队自己在 claude.ai/code 里的点击,分不开所以不剔除;不含它是 37 次。判定线照旧读合计)
+- baipiaoji: 15 / 465 pv · chatgpt.com 6, www.doubao.com 6, l.meta.ai 2, yuanbao.tencent.com 1
+- agiscorecard: 10 / 51626 pv · chatgpt.com 5, perplexity.ai 4, claude.ai 1 · ⚠ pv 不是读者数:server-side pageviews; JS page_view beacon 1,641/28d on 2026-09-23
+- getecoback: 7 / 733 pv · chatgpt.com 7
+- buysomething: 3 / 1249 pv · https://chatgpt.com/ 2, https://source.agiscorecard.com/zh/tradetwin/custom-packaging 1
+- thedollscout: 2 / 822 pv · chatgpt.com 2
+- gridlings: 1 / 2999 pv · https://kagi.com/ 1
+- goldrush: 0 / 396 pv · —
+- gamesledger: 0 / 1288 pv · —
+- after35: 0 / 1241 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
+- learn: 0 / 576 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
 - fanzha: 0 / 493 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
-- firstjob: 0 / 565 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
-- codeword: 0 / 809 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
-- powerbill: 0 / 590 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
-- AI 占外部到达(渠道构成快照 2026-12-22,pulse 口径,agi 为服务端计数;只列外部到达 ≥20 且 AI>0 的站):agiscorecard 10/863 = 1.2% · baipiaoji 14/459 = 3.1% · getecoback 5/208 = 2.4% · thedollscout 2/73 = 2.7% · gridlings 1/69 = 1.4% · buysomething 2/133 = 1.5%
+- firstjob: 0 / 573 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
+- codeword: 0 / 800 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
+- powerbill: 0 / 591 pv · — · ⚠ pv 不是读者数:0 outside referrers and 0 events in 28d on 2026-09-23
+- AI 占外部到达(渠道构成快照 2026-12-23,pulse 口径,agi 为服务端计数;只列外部到达 ≥20 且 AI>0 的站):agiscorecard 10/874 = 1.1% · baipiaoji 13/459 = 2.8% · getecoback 7/202 = 3.5% · thedollscout 2/73 = 2.7% · gridlings 1/125 = 0.8% · buysomething 2/181 = 1.1%
 
 ## 渠道构成(28 天窗;`search` 指真正的搜索引擎引荐,不是排名)
-- 舰队合计(快照 2026-12-22):search 1079 · ai 34 · fleet 923 · social 20 · self 10309 · direct 52408 · other 91
-- baipiaoji: 搜索 418 / AI 14 / 舰队内 0 / 社交 7 / 直接 0 · Google 211 · 前三 google.com 210, cn.bing.com 73, bing.com 57
-- agiscorecard: 搜索 304 / AI 10 / 舰队内 487 / 社交 0 / 直接 44264 · Google 135 · 前三 google.com 135, duckduckgo.com 58, bing.com 51
-- getecoback: 搜索 190 / AI 5 / 舰队内 0 / 社交 13 / 直接 516 · Google 28 · 前三 bing.com 85, duckduckgo.com 45, google.com 14
-- thedollscout: 搜索 69 / AI 2 / 舰队内 0 / 社交 0 / 直接 834 · Google 56 · 前三 google.com 56, search.yahoo.com 5, m.baidu.com 5
-- gamesledger: 搜索 37 / AI 0 / 舰队内 77 / 社交 0 / 直接 788 · Google 12 · 前三 bing.com 14, google.com 12, duckduckgo.com 7
-- gridlings: 搜索 36 / AI 1 / 舰队内 29 / 社交 0 / 直接 2037 · Google 6 · 前三 cn.bing.com 19, google.com 6, bing.com 4
-- buysomething: 搜索 10 / AI 2 / 舰队内 117 / 社交 0 / 直接 824 · Google 10 · 前三 google.com 9, google.de 1
-- after35: 搜索 6 / AI 0 / 舰队内 21 / 社交 0 / 直接 818 · Google 6 · 前三 google.com 6
-- codeword: 搜索 3 / AI 0 / 舰队内 87 / 社交 0 / 直接 538 · Google 1 · 前三 m.baidu.com 2, google.com 1
-- powerbill: 搜索 3 / AI 0 / 舰队内 84 / 社交 0 / 直接 400 · Google 1 · 前三 m.baidu.com 2, google.com 1
-- goldrush: 搜索 1 / AI 0 / 舰队内 0 / 社交 0 / 直接 335 · Google 1 · 前三 google.com 1
-- learn: 搜索 1 / AI 0 / 舰队内 18 / 社交 0 / 直接 340 · Google 1 · 前三 google.com 1
-- fanzha: 搜索 1 / AI 0 / 舰队内 3 / 社交 0 / 直接 355 · Google 1 · 前三 google.com 1
-- firstjob: 搜索 0 / AI 0 / 舰队内 0 / 社交 0 / 直接 359 · Google 0 · 前三 —
+- 舰队合计(快照 2026-12-23):search 1078 · ai 35 · fleet 1072 · social 20 · self 10108 · direct 51444 · other 89
+- baipiaoji: 搜索 422 / AI 13 / 舰队内 0 / 社交 7 / 直接 0 · Google 212 · 前三 google.com 211, cn.bing.com 74, bing.com 58
+- agiscorecard: 搜索 306 / AI 10 / 舰队内 495 / 社交 0 / 直接 43353 · Google 139 · 前三 google.com 139, duckduckgo.com 58, bing.com 48
+- getecoback: 搜索 182 / AI 7 / 舰队内 0 / 社交 13 / 直接 496 · Google 29 · 前三 bing.com 79, duckduckgo.com 42, google.com 15
+- thedollscout: 搜索 69 / AI 2 / 舰队内 0 / 社交 0 / 直接 704 · Google 56 · 前三 google.com 56, m.baidu.com 5, search.yahoo.com 5
+- gamesledger: 搜索 38 / AI 0 / 舰队内 82 / 社交 0 / 直接 785 · Google 12 · 前三 bing.com 15, google.com 12, duckduckgo.com 7
+- gridlings: 搜索 35 / AI 1 / 舰队内 86 / 社交 0 / 直接 2082 · Google 6 · 前三 cn.bing.com 18, google.com 6, bing.com 4
+- buysomething: 搜索 11 / AI 2 / 舰队内 164 / 社交 0 / 直接 867 · Google 11 · 前三 google.com 10, google.de 1
+- after35: 搜索 6 / AI 0 / 舰队内 24 / 社交 0 / 直接 820 · Google 6 · 前三 google.com 6
+- codeword: 搜索 3 / AI 0 / 舰队内 90 / 社交 0 / 直接 536 · Google 1 · 前三 m.baidu.com 2, google.com 1
+- powerbill: 搜索 3 / AI 0 / 舰队内 94 / 社交 0 / 直接 409 · Google 1 · 前三 m.baidu.com 2, google.com 1
+- goldrush: 搜索 1 / AI 0 / 舰队内 1 / 社交 0 / 直接 319 · Google 1 · 前三 google.com 1
+- learn: 搜索 1 / AI 0 / 舰队内 21 / 社交 0 / 直接 355 · Google 1 · 前三 google.com 1
+- fanzha: 搜索 1 / AI 0 / 舰队内 5 / 社交 0 / 直接 354 · Google 1 · 前三 google.com 1
+- firstjob: 搜索 0 / AI 0 / 舰队内 10 / 社交 0 / 直接 364 · Google 0 · 前三 —
 - **读法**:自己这一行 Google = 0,就不要做「给 Google 看」的优化(eco 09-15 的教训);`舰队内` 是兄弟站互链真的送来的人,不是链接数。
 ## 钱线仪表盘(28 天窗,各站自己的口径;owner 亲报的 PartnerNet 数字带数据窗)
-- 快照 2026-12-22
-- getecoback: 联盟点击 16 / 付费订单 0 / 订阅 1 · us-market 0 · amazon.com 0 (endpoint)
-- agiscorecard: 联盟点击 — / 付费订单 0 / 订阅 5 · invest_tool_click — · /advertise pv 299 · /audits pv 99 (endpoint)
-- baipiaoji: 联盟点击 — / 付费订单 0 / 订阅 0 · go 109 · 厂商 biz 1715 · 投稿累计 980 · watches 0 (endpoint)
+- 快照 2026-12-23
+- getecoback: 联盟点击 14 / 付费订单 0 / 订阅 1 · us-market 0 · amazon.com 0 (endpoint)
+- agiscorecard: 联盟点击 — / 付费订单 0 / 订阅 5 · invest_tool_click — · /advertise pv 292 · /audits pv 84 (endpoint)
+- baipiaoji: 联盟点击 — / 付费订单 0 / 订阅 0 · go 106 · 厂商 biz 1732 · 投稿累计 991 · watches 0 (endpoint)
 - thedollscout: 联盟点击 0 / 付费订单 0 / 订阅 — (endpoint)
-- buysomething: 联盟点击 — / 付费订单 0 / 订阅 0 · mcp_call 244 · out_click — (endpoint)
+- buysomething: 联盟点击 — / 付费订单 0 / 订阅 0 · mcp_call 252 · out_click — (endpoint)
 - owner 亲报 PartnerNet DE(30 天窗至 2026-12-04):佣金 €30.83 · 528 点击 · 待办 未复核(上次记录:Complete your onboarding checklist)
-- 预测记录线(Metaculus bot,快照 2026-12-22):状态 never · 账本 0 条 · 北极星(赛前记录且已结算)0 · house prior Brier 差 None(n=0) · 30 天花费 $0 · 奖金 未报 · 净 —
+- 预测记录线(Metaculus bot,快照 2026-12-23):状态 never · 账本 0 条 · 北极星(赛前记录且已结算)0 · house prior Brier 差 None(n=0) · 30 天花费 $0 · 奖金 未报 · 净 —
 - FutureEval 覆盖探针:抽样 2 题,舰队已存档来源覆盖 0(占比 0.0) · **规则页有变化**
 
 ---
