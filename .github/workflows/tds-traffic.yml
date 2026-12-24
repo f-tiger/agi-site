@@ -21,6 +21,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: tds-traffic
+  cancel-in-progress: false
+
 jobs:
   record:
     runs-on: ubuntu-latest
@@ -156,7 +160,7 @@ jobs:
       - name: Commit the day's numbers
         run: |
           bash scripts/commit-generated.sh traffic-bot \
-            "chore: record daily edge and first-party metrics" \
+            "chore: record daily edge and first-party metrics [skip ci]" \
             content/traffic.json content/d1-snapshot.json content/document-metrics.json
 
       # Reuse one cached, indexed aggregate read. Public summary omits counts and inputs.

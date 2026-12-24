@@ -22,6 +22,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: eco-heat-alert
+  cancel-in-progress: false
+
 jobs:
   alert:
     runs-on: ubuntu-latest
@@ -48,7 +52,7 @@ jobs:
             git config user.name "Claude"
             git config user.email "noreply@anthropic.com"
             git add docs/heat-alert-state.json
-            git commit -m "chore: record heat alert sent"
+            git commit -m "chore: record heat alert sent [skip ci]"
             # Same as the other write-back pipelines: another job may have
             # pushed since checkout (trend radar, rising rail), so rebase first.
             git pull --rebase --autostash origin main

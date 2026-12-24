@@ -9,7 +9,22 @@ on:
     - cron: "0 4 * * 1"   # Weekly Monday 04:00 UTC: refresh CPSC recalls (<14d gate), USITC HTS, S301 ladder & weekly sample-2026-W*.csv GEO dataset
   push:
     branches: [main]
-    paths: ["tools/fleet/worker-budget-routing*", 'tools/fleet-analytics/**', 'tools/fleet-account/**', 'tools/fleet/mcp-liveness-optout*', '.github/scripts/deploy-main-guard*', "sites/buysomething/**", ".github/workflows/deploy-buysomething.yml"]
+    paths:
+      - "tools/fleet/worker-budget-routing*"
+      - "tools/fleet-analytics/**"
+      - "tools/fleet-account/**"
+      - "tools/fleet/mcp-liveness-optout*"
+      - ".github/scripts/deploy-main-guard*"
+      - "sites/buysomething/**"
+      - "!sites/buysomething/data/expansion-queue.json"
+      - "!ecoback_shorts/**"
+      - "!docs/opc-*.md"
+      - "!data/opc-*"
+      - "!data/opc-eval/**"
+      - "!data/rsi-company/**"
+      - "!data/cmo-monitor/**"
+      - "!data/fleet-*.json"
+      - ".github/workflows/deploy-buysomething.yml"
   workflow_dispatch:
     inputs:
       skip_trends:
@@ -109,7 +124,7 @@ jobs:
           git add sites/buysomething/site/hts/*.html 2>/dev/null || true
           git add sites/buysomething/site/packs/*-W*.json 2>/dev/null || true
           git add sites/buysomething/site/packs/sample-*.csv 2>/dev/null || true
-          git diff --cached --quiet || { git commit -m "chore(buysomething): daily trends + reader-popularity refresh $(date -u +%F)"; git pull --rebase origin main; git push origin HEAD:main; }
+          git diff --cached --quiet || { git commit -m "chore(buysomething): daily trends + reader-popularity refresh $(date -u +%F) [skip ci]"; git pull --rebase origin main; git push origin HEAD:main; }
       - name: Pin committed daily data before the build
         if: github.ref == 'refs/heads/main'
         working-directory: ${{ github.workspace }}

@@ -149,12 +149,27 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
 
-      - name: Commit updated published_history.json (skip if BPJ deploy active)
+      - name: Commit updated published_history.json (defer if site deploy active)
         if: ${{ github.event_name == 'schedule' || (inputs.dry_run != 'true' && inputs.count != '0' && inputs.scrub_only != 'true') }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          ACTIVE_DEPLOY=0
+          for wait_i in 1 2 3; do
+            ACTIVE_DEPLOY=0
+            for wf in deploy-baipiaoji.yml deploy-getecoback.yml deploy-agiscorecard.yml deploy-thedollscout.yml deploy-buysomething.yml; do
+              n=$(gh run list --workflow="$wf" --status=in_progress --json databaseId --jq 'length' 2>/dev/null || echo "0")
+              ACTIVE_DEPLOY=$((ACTIVE_DEPLOY + ${n:-0}))
+            done
+            [ "$ACTIVE_DEPLOY" -eq 0 ] && break
+            echo "Active site deploy detected ($ACTIVE_DEPLOY); waiting 20s before Shorts state push (check $wait_i/3)..."
+            sleep 20
+          done
+          if [ "$ACTIVE_DEPLOY" -ne 0 ]; then
+            echo "Skipping Shorts state push while a site deploy is in progress to avoid deploy-main-guard race."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp ecoback_shorts/published_history.json /tmp/published_history.next.json

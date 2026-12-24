@@ -17,7 +17,12 @@ on:
       - "tools/revenue-studio/**"
       - "tools/member-studio/**"
       - "tools/affiliate-growth/tds-*"
-      - "sites/baipiaoji/lib/**"
+      - "sites/baipiaoji/lib/membership.js"
+      - "sites/baipiaoji/lib/ad-commerce.js"
+      - "sites/baipiaoji/lib/ad-web3.js"
+      - "sites/baipiaoji/lib/free-account.js"
+      - "sites/baipiaoji/lib/startup-mcp-access.mjs"
+      - "sites/baipiaoji/lib/codex-efficiency.js"
       - "sites/baipiaoji/functions/api/member*.js"
       - "sites/baipiaoji/scripts/ad-runner-config.mjs"
       # 纯簿记文件(content/ 被 assemble-dist 排除,不发布)不触发部署。
@@ -28,8 +33,16 @@ on:
       - "!sites/thedollscout/content/trends-rising.json"
       - "!sites/thedollscout/content/trends-us.json"
       - "!sites/thedollscout/content/document-metrics.json"
+      - "!sites/thedollscout/content/us-asin-audit.json"
       # 簿记文件,不发布(assemble-dist 排除 *.md)——手册更新不该烧一次部署。
       - "!sites/thedollscout/CLAUDE.md"
+      - "!ecoback_shorts/**"
+      - "!docs/opc-*.md"
+      - "!data/opc-*"
+      - "!data/opc-eval/**"
+      - "!data/rsi-company/**"
+      - "!data/cmo-monitor/**"
+      - "!data/fleet-*.json"
       - ".github/workflows/deploy-thedollscout.yml"
   workflow_dispatch:
   # 每日兜底部署(2026-09-11)。**这是舰队冻结事故的直接修复**:2026-09-03 三条

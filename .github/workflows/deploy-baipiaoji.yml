@@ -26,6 +26,22 @@ on:
       - "tools/member-studio/**"
       - "tools/quote-page-lab/**"
       - "sites/baipiaoji/**"
+      - "!sites/baipiaoji/data/trends-us.json"
+      - "!sites/baipiaoji/data/trends-rising.json"
+      - "!sites/baipiaoji/data/traffic-snapshot.json"
+      - "!sites/baipiaoji/data/ai-crawler-probe.json"
+      - "!sites/baipiaoji/data/page-lastmod.json"
+      - "!sites/baipiaoji/data/limits-history.json"
+      - "!sites/baipiaoji/data/agenda.json"
+      - "!sites/baipiaoji/data/mcp-status.json"
+      - "!sites/baipiaoji/data/release-pilot-report.json"
+      - "!ecoback_shorts/**"
+      - "!docs/opc-*.md"
+      - "!data/opc-*"
+      - "!data/opc-eval/**"
+      - "!data/rsi-company/**"
+      - "!data/cmo-monitor/**"
+      - "!data/fleet-*.json"
       - ".github/workflows/deploy-baipiaoji.yml"
   workflow_dispatch:
     inputs:
@@ -222,7 +238,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet || { git commit -m "chore: daily data verification $(date -u +%F)"; git pull --rebase -q origin main; git push; }
+          git diff --cached --quiet || { git commit -m "chore: daily data verification $(date -u +%F) [skip ci]"; git pull --rebase -q origin main; git push; }
         continue-on-error: true
 
       # 复核队列：把「该重新核实谁」变成每日可见输出（不自动改写数字）
@@ -871,7 +887,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/traffic-snapshot.json 2>/dev/null || true
-          git diff --cached --quiet || { git commit -m "chore: traffic snapshot $(date -u +%F)"; git pull --rebase --autostash -q; git push; }
+          git diff --cached --quiet || { git commit -m "chore: traffic snapshot $(date -u +%F) [skip ci]"; git pull --rebase --autostash -q; git push; }
         continue-on-error: true
 
       # 部署后自测第一方打点：CI 网络可达生产域，打一发 /__selftest，
@@ -1314,7 +1330,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/ai-crawler-probe.json 2>/dev/null || true
-          git diff --cached --quiet || { git commit -m "chore: AI crawler probe $(date -u +%F)"; git pull --rebase --autostash -q; git push; }
+          git diff --cached --quiet || { git commit -m "chore: AI crawler probe $(date -u +%F) [skip ci]"; git pull --rebase --autostash -q; git push; }
         continue-on-error: true
 
       # 日常只推「近两天有实质变更」的 URL（协议本意）。
@@ -1346,7 +1362,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/page-lastmod.json data/limits-history.json data/agenda.json data/mcp-status.json 2>/dev/null || true
           if [ -f data/release-pilot-report.json ]; then git add data/release-pilot-report.json; fi
-          git diff --cached --quiet || { git commit -m "chore: page change manifest $(date -u +%F)"; git pull --rebase --autostash -q; git push; }
+          git diff --cached --quiet || { git commit -m "chore: page change manifest $(date -u +%F) [skip ci]"; git pull --rebase --autostash -q; git push; }
         continue-on-error: true
 
       # RSS ping：无需账号的聚合器分发——通知 Ping-O-Matic 站点 feed 有更新

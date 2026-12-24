@@ -15,12 +15,30 @@ on:
       - "tools/fleet/mcp-liveness-optout*"
       - "tools/revenue-studio/**"
       - "tools/member-studio/**"
-      - "sites/baipiaoji/lib/**"
+      - "sites/baipiaoji/lib/membership.js"
+      - "sites/baipiaoji/lib/ad-commerce.js"
+      - "sites/baipiaoji/lib/ad-web3.js"
+      - "sites/baipiaoji/lib/free-account.js"
+      - "sites/baipiaoji/lib/startup-mcp-access.mjs"
+      - "sites/baipiaoji/lib/codex-efficiency.js"
       - "sites/baipiaoji/functions/api/member*.js"
       - "sites/baipiaoji/scripts/ad-runner-config.mjs"
       - "sites/getecoback/src/mcp-protocol.mjs"
       - "sites/getecoback/src/mcp-client-signal.mjs"
       - "sites/agiscorecard/**"
+      - "!sites/agiscorecard/trends-us.json"
+      - "!sites/agiscorecard/trends-rising.json"
+      - "!sites/agiscorecard/ots/**"
+      - "!sites/agiscorecard/foresight-assets/discovery.json"
+      - "!sites/agiscorecard/futures-assets/snapshot.json"
+      - "!sites/agiscorecard/futures-assets/release-checks/*.json"
+      - "!ecoback_shorts/**"
+      - "!docs/opc-*.md"
+      - "!data/opc-*"
+      - "!data/opc-eval/**"
+      - "!data/rsi-company/**"
+      - "!data/cmo-monitor/**"
+      - "!data/fleet-*.json"
       - ".github/workflows/deploy-agiscorecard.yml"
       - ".github/scripts/deploy-main-guard*"
   workflow_dispatch:
@@ -86,7 +104,7 @@ jobs:
           git add sites/agiscorecard/foresight-assets/discovery.json sites/agiscorecard/futures-assets/snapshot.json
           git add sites/agiscorecard/futures-assets/release-checks/{releases,models,advisories}.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'chore(agi): refresh public interview and company source health'
+          git commit -m 'chore(agi): refresh public interview and company source health [skip ci]'
           git pull --rebase origin main
           git push origin HEAD:main
       - name: Report publisher availability without mislabelling the page release
