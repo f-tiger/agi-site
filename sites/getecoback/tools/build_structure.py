@@ -2903,11 +2903,12 @@ def heatenergy_box(compare_offers):
         # Werbekennzeichnung at the ad itself (check_adlabel.py, denylist since
         # 2026-09-04 — this block shipped 69 pages without one).
         f'<p style="margin:10px 0 0;font-size:11px;color:#8a99a6;">{AD_LABEL[False]}</p>'
-        '<p style="margin:4px 0 0;font-size:12.5px;color:#5a5340;">Vorkühlen automatisieren: eine '
-        '<a href="https://www.amazon.de/s?k=wlan+steckdose+zeitschaltuhr&amp;tag=getecoback-21" target="_blank" '
-        f'rel="sponsored nofollow noopener" style="color:#0f6ba8;font-weight:700;">WLAN-Steckdose mit Timer</a>{price_note} '
-        'schaltet das Gerät mittags ein — <strong>funktioniert nur, wenn dein Gerät nach Stromzufuhr von selbst '
-        'wieder anläuft</strong> (Auto-Restart, steht im Handbuch).</p>'
+        '<p style="margin:4px 0 0;font-size:12.5px;color:#5a5340;">Echten Kühl-Strombedarf zuerst messen: mit dem '
+        '<a href="https://www.amazon.de/dp/B007459MH6?tag=getecoback-21" target="_blank" '
+        'rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" '
+        'data-store-tag="getecoback-21" data-slot="card" style="color:#0f6ba8;font-weight:700;">'
+        'Brennenstuhl PM 231 E Strommessgerät *</a> siehst du sofort Watt, Taktung und Tages-kWh an der Steckdose '
+        '(für zeitgesteuertes Vorkühlen braucht dein Klimagerät zusätzlich eine <strong>Auto-Restart-Funktion</strong> laut Handbuch).</p>'
         '</div></div></section><!--/EB_HEATENERGY-->\n')
 
 
@@ -4795,7 +4796,7 @@ def sizer_block(en=False, prefill=20):
             'function calc(user){'
             'var qm=Math.max(4,Math.min(120,parseFloat(q.value)||20)),sun=parseFloat(s.value)||1;'
             # identical to /guide/btu-rechner.html at its own defaults
-            'var btu=Math.round(qm*340*sun/500)*500,model,term,url,test,label,big=false;'
+            'var btu=Math.round(qm*340*sun/500)*500,model,term,url,altModel="",altUrl="",test,label,big=false;'
             # url is resolved HERE, at build time, through amazon_url() — the same
             # helper the server-rendered cards use. Before 2026-08-29 this block
             # concatenated its own s?k= search URL in the browser, which is why the
@@ -4807,6 +4808,8 @@ def sizer_block(en=False, prefill=20):
             # not link a reader to a page they cannot read.
             'if(btu<=9000){model="Comfee MPPH-09CRN7";term="Comfee+MPPH-09CRN7";'
             'url=' + repr(amazon_url("Comfee+MPPH-09CRN7", "Comfee MPPH-09CRN7")) + ';'
+            'altModel="De\'Longhi PAC N90 ECO Silent";'
+            'altUrl=' + repr(amazon_url("De%27Longhi+PAC+N90+ECO+Silent", "De'Longhi PAC N90 ECO Silent")) + ';'
             + ('test="";' if en else 'test="/guide/comfee-mpph-09crn7-test.html";')
             + 'label=' + repr(b0) + ';}'
             # 9–11k slot: PAC N90 ECO Silent (9.800 BTU/h, same class as the EX105
@@ -4815,16 +4818,20 @@ def sizer_block(en=False, prefill=20):
             # button would land on a page with nothing to buy.
             'else if(btu<=11000){model="De\'Longhi PAC N90 ECO Silent";term="De%27Longhi+PAC+N90+ECO+Silent";'
             'url=' + repr(amazon_url("De%27Longhi+PAC+N90+ECO+Silent", "De'Longhi PAC N90 ECO Silent")) + ';'
+            'altModel="Comfee MPPH-09CRN7";'
+            'altUrl=' + repr(amazon_url("Comfee+MPPH-09CRN7", "Comfee MPPH-09CRN7")) + ';'
             + ('test="";' if en else 'test="/guide/delonghi-pac-n90-test.html";')
             + 'label=' + repr(b1) + ';}'
             'else if(btu<=13500){model="Klarstein Kraftwerk Smart 12K";'
             'term="Klarstein+Kraftwerk+Smart+12K";'
             'url=' + repr(amazon_url("Klarstein+Kraftwerk+Smart+12K", "Klarstein Kraftwerk Smart 12K")) + ';'
+            'altModel="De\'Longhi PAC N90 ECO Silent";'
+            'altUrl=' + repr(amazon_url("De%27Longhi+PAC+N90+ECO+Silent", "De'Longhi PAC N90 ECO Silent")) + ';'
             + ('test="";' if en else 'test="/guide/klarstein-kraftwerk-smart-12k-test.html";')
             + 'label=' + repr(b2) + ';}'
             # Above the ladder we sell nothing. term="" switches the result panel
             # from an Amazon button to the honest sentence (+ a route, where one exists).
-            'else{model="";term="";url="";test="";big=true;label=' + repr(b3) + ';}'
+            'else{model="";term="";url="";altModel="";altUrl="";test="";big=true;label=' + repr(b3) + ';}'
             'var qp=qm<=12?10:qm<=17?15:qm<=22?20:qm<=27?25:qm<=35?30:40;'
             'var grid=document.getElementById("eb-models");'
             'var second=grid?\'<a href="#eb-models" style="background:#fff;color:#0a4d7a;border:1px solid '
@@ -4834,6 +4841,10 @@ def sizer_block(en=False, prefill=20):
              '\'<a href="/guide/klimaanlage-\'+qp+\'-qm.html" style="background:#fff;color:#0a4d7a;'
              'border:1px solid #cfe0ea;font-weight:700;padding:9px 14px;border-radius:8px;'
              'text-decoration:none;font-size:13.5px;">\'+' + repr(t["area"]) + '.replace("%d",qp)+\'</a>\'') + ';'
+            'var altBtn=(!big&&altUrl)?(\'<a href="\'+altUrl+\'" target="_blank" rel="sponsored nofollow noopener" '
+            'data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="hero_quickpick" '
+            'style="background:#fffbeb;color:#92400e;border:1px solid #f59e0b;font-weight:800;padding:9px 13px;'
+            'border-radius:8px;text-decoration:none;font-size:13px;">' + ("Alt: " if en else "Alternative: ") + '\'+altModel+\' *</a>\'):"";'
             'r.innerHTML=\'<div style="font-size:13px;color:#4a5a67;">\'+' + repr(t["for"]) + '+\' \'+qm+\' m²</div>\''
             '+\'<div style="font-size:26px;font-weight:800;color:#0a4d7a;line-height:1.2;">\'+' + APPROX
             + f'+btu.toLocaleString("{loc}")+\' BTU</div>\''
@@ -4842,10 +4853,11 @@ def sizer_block(en=False, prefill=20):
             ':(\'<div style="margin:7px 0 0;font-size:14px;">\'+' + repr(t["cls"]) + '+\' (\'+label+\'): <strong>\'+model+\'</strong>\''
             '+\' — \'+' + repr(t["nodrill"]) +
             '+(test?\' · <a href="\'+test+\'" style="font-size:13px;color:#0f6ba8;">Was sagen die Tests?</a>\':"")+\'</div>\'))'
-            '+\'<div style="margin:11px 0 0;display:flex;gap:8px;flex-wrap:wrap;">\''
+            '+\'<div class="eb-sizer-actions" style="margin:11px 0 0;display:flex;gap:8px;flex-wrap:wrap;">\''
             '+(big?' + repr(BIGCTA_HTML) + ':\'<a href="\'+url+\'" target="_blank" '
-            'rel="sponsored nofollow noopener" style="background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 15px;'
-            'border-radius:8px;text-decoration:none;font-size:13.5px;">\'+' + repr(t["amz"]) + '+\'</a>\')'
+            'rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" '
+            'data-slot="hero_quickpick" style="background:#f59e0b;color:#1a2733;font-weight:800;padding:9px 15px;'
+            'border-radius:8px;text-decoration:none;font-size:13.5px;">\'+' + repr(t["amz"]) + '+\' *</a>\'+altBtn)'
             '+second'
             f'+\'<a href="{full}" style="background:#fff;color:#0a4d7a;border:1px solid #cfe0ea;font-weight:700;'
             'padding:9px 14px;border-radius:8px;text-decoration:none;font-size:13.5px;">\'+' + repr(t["full"]) + '+\'</a></div>\''
@@ -4860,8 +4872,8 @@ def sizer_block(en=False, prefill=20):
             # sessions in 56 days, zero clicks on the same page the same day.
             # Done here rather than in the tracking layer so the change touches
             # the 65 sizer pages, not every page on the site.
-            'var az=r.querySelector(\'a[rel~="sponsored"]\');'
-            'if(az)az.addEventListener("click",function(){if(window.gtag)gtag("event","affiliate_click",{source:"sizer",link_url:az.href});});'
+            'r.querySelectorAll(\'a[rel~="sponsored"]\').forEach(function(az){'
+            'az.addEventListener("click",function(){if(window.gtag)gtag("event","affiliate_click",{source:"sizer",link_url:az.href});});});'
             # Telemetry only for a calculation the reader asked for. The block
             # renders one on load so the answer is simply there, and counting
             # that as a "tool use" would turn every page view into a fake one.

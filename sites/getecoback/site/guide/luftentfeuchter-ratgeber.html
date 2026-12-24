@@ -128,6 +128,10 @@
 
 
 
+
+
+
+
 <!--EB_SHARE--><script>(function(){window.ebShare=function(o){var url=o.url||location.href,text=o.text||"",title=o.title||document.title;function ev(m){if(window.gtag)gtag("event","share",{method:m,src:o.src||""});}function done(m){ev(m);if(o.done)o.done(m);}if(navigator.share){navigator.share({title:title,text:text,url:url}).then(function(){done("native");}).catch(function(){});return;}var full=text?(text+" "+url):url;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(full).then(function(){done("copy");}).catch(function(){legacy();});}else{legacy();}function legacy(){try{var t=document.createElement("textarea");t.value=full;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);done("copy");}catch(e){}}};})();</script><!--/EB_SHARE-->
 
 
@@ -138,6 +142,8 @@
 <header><div class="wrap"><a href="/">← EcoBack Raumklima-Ratgeber</a><h1>Luftentfeuchter kaufen: 10 oder 20 Liter für den kalten Keller?</h1><!--WINTER_PICKS--><section class="winter-picks" id="schnell-entscheidung" aria-labelledby="winter-pick-title"><h2 id="winter-pick-title">3-Sekunden-Entscheidungshilfe</h2><div class="winter-pick-grid"><div><h3>Kalter Keller um 10 °C</h3><strong>MeacoDry Arete One 20L</strong> <p>3,4 L/Tag · 180 W. Bei 60 % Luftfeuchte zieht die One mehr Wasser aus der Luft als die Two.</p><a class="winter-pick-cta cro-cta" data-eb-tp="1" aria-label="Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen * – MeacoDry Arete One 20L" href="https://www.amazon.de/dp/B093TK2M7F?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="hero" data-slug="meaco-one-20">Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *</a></div><div><h3>Wäsche im Wohnraum um 20 °C</h3><strong>MeacoDry Arete Two 12L</strong> <p>5,4 L/Tag · 136 W. Wenn dir beim Wäschetrocknen die niedrigere Leistungsaufnahme wichtiger ist, wähle die Two.</p><a class="winter-pick-cta cro-cta" data-eb-tp="1" aria-label="Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen * – MeacoDry Arete Two 12L" href="https://www.amazon.de/dp/B0D2Q8DF1M?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="hero" data-slug="meaco-two-12">Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *</a></div><div><h3>Noch unsicher? Erst messen</h3><p>Vor jedem Kauf Temperatur und Feuchte messen. Ein vorhandenes Hygrometer reicht.</p><a class="winter-pick-cta cro-cta" data-eb-tp="1" aria-label="Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen * – ThermoPro / TempPro TP50 Digitales Thermo-Hygrometer" href="https://www.amazon.de/dp/B0G1M6TKD4?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="hero" data-slug="tp50">Aktuellen Preis &amp; Verfügbarkeit auf Amazon.de prüfen *</a></div></div><p>Bei nassen Wänden erst die Ursache klären. Ohne Messwerte zuerst Temperatur und Feuchte messen. <a href="#winter-quellen">* Werbung · Quellen</a></p></section><!--/WINTER_PICKS--><!--CRO:entry--><small class="cro-transparency">Werbung · Einige Links sind Affiliate-Links (*). Für dich ändert sich der Preis nicht.</small><p class="cro-answer">Im kalten Keller zählt der Entzug bei deiner Raumtemperatur.</p><!--/CRO:entry--><p>10 oder 20 Liter pro Tag? Entscheidend sind die Bedingungen im Raum, nicht allein die Zahl auf dem Gerät.</p></div></header><!--EB_FEUCHTENOW--><div id="eb-feuchtenow" style="background:#f2f7fa;border-bottom:1px solid #cfe0ea;"><div style="max-width:1000px;margin:0 auto;padding:10px 20px;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;font-size:13.5px;"><strong data-outdoor-dew hidden style="color:#0a4d7a;"></strong><span style="color:#4a5a67;">Miss Temperatur und Luftfeuchte drinnen und draußen sowie die kälteste erreichbare Wandstelle.</span><a href="/guide/keller-lueften-sommer.html#taupunkt" data-eb-f="tool" style="color:#0f6ba8;font-weight:700;">Eigene Messwerte vergleichen →</a><span data-outdoor-source hidden style="color:#486572;font-size:12px;flex-basis:100%;">Open-Meteo · stündlicher Wetterwert, höchster verfügbarer Außentaupunkt aus Berlin, Frankfurt und München.</span></div></div>
 <script>(function(){var h=document.getElementById("eb-feuchtenow");if(!h)return;fetch("/api/feuchte").then(function(r){if(r.ok)return r.json();}).then(function(d){if(!d||!d.ok)return;var city=d.region,dew=d.dew;if(["Berlin","Frankfurt","München"].indexOf(city)<0||!Number.isFinite(dew))return;var heading=h.querySelector("[data-outdoor-dew]");heading.textContent="Außentaupunkt in "+city+" "+new Intl.NumberFormat("de-DE",{maximumFractionDigits:1}).format(dew)+" °C";heading.hidden=false;h.querySelector("[data-outdoor-source]").hidden=false;var q=new URLSearchParams(location.search);if(!window.gtag||window.__probe||navigator.webdriver||navigator.doNotTrack==="1"||navigator.globalPrivacyControl===true||["__probe","__ci","ci","qa","__qa"].some(function(k){return q.has(k);})||q.get("utm_source")==="verify")return;try{if(localStorage.getItem("fleet_ga4_choice_v1")==="denied")return;}catch(e){return;}gtag("event","feuchte_now",{level:d.level,dew:dew,region:city});}).catch(function(){});})();</script><!--/EB_FEUCHTENOW-->
 <div class="wrap"><article><!--EB_DEMAND_MARKET--><aside class="eb-demand-market"><strong>Shop und Modell prüfen</strong><p>Kauflinks im Artikel führen zu Amazon.de (Deutschland), sofern nicht anders beschriftet. Modell und Zubehörart bleiben erhalten; dein Standort ändert die Links nicht. Liefergebiet, genaue Variante und Rückgabe prüfen.</p></aside><!--/EB_DEMAND_MARKET-->
+
+
 
 
 
@@ -205,7 +211,10 @@
     </ol>
   </nav>
 <!--/EB_TOC-->
+
+
 <!--EB_CATALOG_READING--><div id="eb-catalog-reading" style="scroll-margin-top:180px" tabindex="-1"></div><!--/EB_CATALOG_READING-->
+
 
 
 
@@ -318,6 +327,8 @@
 
   <h2 id="pflege-tank-leeren-und-filter-reinigen">Pflege: Tank leeren und Filter reinigen</h2>
   <p>Leere den Tank nach Anleitung und lass den Tankalarm eingeschaltet. Für den Dauerablauf kommt es darauf an, wohin das Wasser fließen soll. Liegt der Abfluss höher als der Geräteauslass, sagt der Schlauchanschluss allein nichts über eine Pumpe aus. <a href="/guide/luftentfeuchter-keller.html#ablauf-vor-kauf">Gefälle oder Pumpe? Den Wasserweg für dein Modell prüfen</a>. Ist der Ablauf ungeklärt, nutze den vorgesehenen Tankbetrieb. Reinige außerdem alle paar Wochen den Luftfilter am Ansauggitter: Setzt er sich mit Staub zu, sinkt die Entzugsleistung und der Verbrauch steigt. Der gleiche Grundsatz gilt für mobile Klimaanlagen und Luftkühler — die Anleitung dazu findest du in unserem <a href="/guide/klimaanlage-reinigen.html">Ratgeber zum Reinigen</a>. Stelle das Gerät mit etwas Abstand zur Wand, damit die Luft frei zirkulieren kann.</p>
+
+
 
 
 
