@@ -12,6 +12,7 @@ import {
   deriveSiteReadyGtm,
   diagnoseNextBestAction,
   isMcpVersionAtLeastOne,
+  maybeDispatchSTierOutreach,
   parseComplaintRate14dPct,
   renderScoreboardMarkdown,
   runCmoLoop,
@@ -515,4 +516,40 @@ test('sitereadyGtm parses live DB_EU gtm_autonomy_state (1/147 -> 0.68%, 1/50 ->
   assert.equal(loopRes.report.sitereadyGtm.hardBounceRatePct, 2);
   assert.equal(loopRes.report.sitereadyGtm.complaintRate14dPct, 0.68);
 });
+
+test('maybeDispatchSTierOutreach permanently retires cold Resend outreach even when RESEND_API_KEY is set and emailS30Conversions > 0', async () => {
+  let resendCalls = 0;
+  const res = await maybeDispatchSTierOutreach({
+    cfApiToken: 'cf_mock_token',
+    resendApiKey: 're_live_mock',
+    fetchImpl: async (url, init = {}) => {
+      const u = String(url);
+      if (u === 'https://api.resend.com/emails') {
+        resendCalls += 1;
+        return new Response(JSON.stringify({ id: 'email_1' }), { status: 200 });
+      }
+      if (u.includes('/d1/database/')) {
+        const sql = JSON.parse(init.body || '{}').sql || '';
+        if (sql.includes('pilot_outreach_log')) {
+          return new Response(
+            JSON.stringify({
+              result: [{ results: Array.from({ length: 10 }, (_, i) => ({ email_sha256: `h${i}`, campaign: 'pilot_990_v2_fasttrack', status: 'sent', sent_at: '2026-12-10T00:00:00Z' })) }],
+            }),
+            { status: 200 }
+          );
+        }
+        if (sql.includes('email_s30')) {
+          return new Response(JSON.stringify({ result: [{ results: [{ n: 2 }] }] }), { status: 200 });
+        }
+        return new Response(JSON.stringify({ result: [{ results: [] }] }), { status: 200 });
+      }
+      throw new Error(`Unexpected URL: ${u}`);
+    },
+  });
+  assert.equal(res.mode, 'retired_in_flow_post_submit_only');
+  assert.equal(res.sent, 0);
+  assert.equal(res.circuitBreakerTripped, false);
+  assert.equal(resendCalls, 0);
+});
+
 

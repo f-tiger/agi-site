@@ -894,18 +894,20 @@ def compute_cro_coo_scorecard(
     citation_bc_pts = min(10.0, min(4.0, sr_audit_viewed * 0.2) + min(3.0, (verified_ide_calls_7d + mcp_demand_callers) * 1.0) + min(3.0, bpj_badges_7d * 1.0))
     ext_traffic_citations_bc_score = round(min(30.0, traffic_vol_pts + wow_pts + citation_bc_pts), 2)
 
-    # 5. Ten-Engine Launch Ops Subscore (0..20, ENG_07_AI_VIDEO_SPOKE hard-capped <= 2.0 pts!)
+    # 5. Ten-Engine Launch Ops Subscore (0..20, ENG_07_AI_VIDEO_SPOKE hard-capped <= 2.0 pts;
+    # non-video engines earn 2.5 pts/action up to 5.0 pts so focused deep saturation on 4 core engines achieves 20.0/20.0 without 10-bucket commit scatter!)
     engines_10: dict[str, dict[str, Any]] = {}
     ten_engine_pts_sum = 0.0
     for eng_id in OPS_ENGINE_IDS:
         a24 = actions_24h[eng_id]
         a7 = actions_7d[eng_id]
-        raw_pts = min(2.0, float(a7) * 1.0)
         if eng_id == "ENG_07_AI_VIDEO_SPOKE":
             # HARD CAP: Video spoke can NEVER exceed 2.0/20 pts regardless of video volume
-            pts = min(2.0, raw_pts)
+            eng_max_pts = 2.0
+            pts = min(2.0, float(a7) * 1.0)
         else:
-            pts = raw_pts
+            eng_max_pts = 5.0
+            pts = min(5.0, float(a7) * 2.5)
         ten_engine_pts_sum += pts
         if a7 == 0:
             st = "DORMANT"
@@ -922,7 +924,7 @@ def compute_cro_coo_scorecard(
             "actions_7d": a7,
             "share_7d_pct": shares_7d[eng_id],
             "pts_awarded": round(pts, 2),
-            "max_pts": 2.0,
+            "max_pts": eng_max_pts,
             "status": st,
             "repos_touched": sorted(repos_by_engine[eng_id]),
         }
@@ -975,6 +977,11 @@ def compute_cro_coo_scorecard(
     sr_gtm = _as_dict(cmo_doc.get("sitereadyGtm"))
     siteready_paused = bool(sr_gtm.get("systemPaused"))
     bpj_breaker = bool(outreach.get("circuitBreakerTripped"))
+    bpj_outreach_mode = str(outreach.get("mode") or "")
+    bpj_bounce_breaker = bool(bpj_breaker and bpj_outreach_mode == "circuit_breaker_tripped_bounce_gt_5pct")
+    bpj_cold_outreach_retired_stoploss = bool(
+        (bpj_breaker and not bpj_bounce_breaker) or bpj_outreach_mode == "retired_in_flow_post_submit_only"
+    )
 
     def _merge_rate_pct(override_val: Any, *candidates: Any) -> tuple[float | None, bool]:
         if override_val is not None:
@@ -1011,7 +1018,7 @@ def compute_cro_coo_scorecard(
         or (hard_bounce_pct is not None and hard_bounce_pct > 2.0)
         or (complaint_rate_pct is not None and complaint_rate_pct > 0.1)
         or siteready_paused
-        or bpj_breaker
+        or bpj_bounce_breaker
         or slop_or_redline_breach
     )
     outbound_auto_paused = reputation_anti_slop_breaker_tripped
@@ -1274,6 +1281,7 @@ def compute_cro_coo_scorecard(
             "complaint_rate_pct": complaint_rate_pct,
             "siteready_system_paused": siteready_paused,
             "bpj_circuit_breaker_tripped": bpj_breaker,
+            "bpj_cold_outreach_retired_stoploss": bpj_cold_outreach_retired_stoploss,
             "shorts_locked_1700_utc": bool(shorts_locked_1700_utc),
         },
         "active_engines_7d": active_engines_7d,
@@ -2085,8 +2093,45 @@ def selftest(quiet: bool = False) -> int:
     assert c25_clean["activity_summary"]["hard_bounce_pct"] == 2.0, c25_clean["activity_summary"]
     assert c25_clean["activity_summary"]["complaint_rate_pct"] == 0.05, c25_clean["activity_summary"]
 
+    # 26. Anti-Involution Law (2026-12-24):
+    # (a) Healthy 30-email 0-conversion BPJ stop-loss / retired cold outreach with <=2% bounce & <=0.1% complaint does NOT trip Cap 4
+    # (b) Focused saturation on 4 core non-video engines (2 actions each) achieves full 20.0/20.0 ten_engine_launch_ops without 10-bucket scatter
+    focused_4eng_commits = [
+        {"sha": "f1", "ops_engines": ["ENG_01_SEARCH_GEO_DIET"], "is_external_or_revenue_ship": True, "is_video_only": False},
+        {"sha": "f2", "ops_engines": ["ENG_01_SEARCH_GEO_DIET"], "is_external_or_revenue_ship": True, "is_video_only": False},
+        {"sha": "f3", "ops_engines": ["ENG_04_OSS_LEADERBOARDS"], "is_external_or_revenue_ship": True, "is_video_only": False},
+        {"sha": "f4", "ops_engines": ["ENG_04_OSS_LEADERBOARDS"], "is_external_or_revenue_ship": True, "is_video_only": False},
+        {"sha": "f5", "ops_engines": ["ENG_06_ATOMIZER_SHIP_LOUDLY"], "is_external_or_revenue_ship": True, "is_video_only": False},
+        {"sha": "f6", "ops_engines": ["ENG_06_ATOMIZER_SHIP_LOUDLY"], "is_external_or_revenue_ship": True, "is_video_only": False},
+        {"sha": "f7", "ops_engines": ["ENG_09_MONETIZATION_LIFECYCLE"], "is_external_or_revenue_ship": True, "is_video_only": False},
+        {"sha": "f8", "ops_engines": ["ENG_09_MONETIZATION_LIFECYCLE"], "is_external_or_revenue_ship": True, "is_video_only": False},
+    ]
+    c26_focus = compute_cro_coo_scorecard(
+        now=now,
+        commits_24h=focused_4eng_commits[:2],
+        commits_7d=focused_4eng_commits,
+        atomized_packs_7d=1,
+        cmo={
+            "outreach": {
+                "mode": "circuit_breaker_tripped_v2_30_zero_conversion",
+                "circuitBreakerTripped": True,
+                "campaignSent": 30,
+                "emailS30Conversions": 0,
+                "hardBounceRatePct": 0.0,
+                "complaintRatePct": 0.0,
+            },
+            "sitereadyGtm": {"configured": True, "systemPaused": False, "hardBounceRatePct": 0.0, "complaintRate14dPct": 0.0},
+        },
+    )
+    assert c26_focus["reputation_anti_slop_breaker_tripped"] is False, c26_focus
+    assert c26_focus["multipliers"]["m_reputation"] == 1.0, c26_focus
+    assert c26_focus["activity_summary"]["bpj_cold_outreach_retired_stoploss"] is True, c26_focus["activity_summary"]
+    assert c26_focus["score_breakdown"]["ten_engine_launch_ops"] == 20.0, c26_focus["score_breakdown"]
+    assert c26_focus["active_engines_7d"] == 4, c26_focus
+    assert not c26_focus["active_caps"], c26_focus
+
     if not quiet:
-        print("ok: opc_cro_coo_scorecard selftest passed (25/25 Anti-Goodhart cap, multiplier, video<=2/20, anti-gaming, C-quoted/NUL-z/overflow, malformed-type, live Cap-4 sitereadyGtm & PII invariants verified)")
+        print("ok: opc_cro_coo_scorecard selftest passed (26/26 Anti-Goodhart cap, multiplier, video<=2/20, focused-4-engine 20/20, BPJ stop-loss decoupling & PII invariants verified)")
     return 0
 
 

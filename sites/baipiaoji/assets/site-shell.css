@@ -260,11 +260,18 @@ body.bpj-drawer-open{overflow:hidden}
   .cat-stat-pill{flex:0 0 auto;white-space:nowrap;padding:5px 9px;font-size:12px}
   .cat-hero-actions{gap:8px;margin-bottom:8px}
   .cat-hero-actions a,.cat-filter-btn{flex:0 0 auto;white-space:nowrap}
-  .cat-guide-card{padding:12px 14px}
-  .cat-guide-card h2{font-size:15.5px;margin-bottom:4px}
-  .cat-guide-card .answer{font-size:12.5px;line-height:1.45;margin-bottom:8px}
-  .cat-guide-evidence{padding-top:8px;font-size:12px}
-  .cat-guide-evidence p{margin-bottom:4px}
+  .cat-guide-card{padding:10px 12px}
+  .cat-guide-card h2{font-size:15px;margin-bottom:4px}
+  .cat-guide-card .answer{font-size:12.5px;line-height:1.42;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cat-guide-links{margin-bottom:8px;gap:4px 12px}
+  .cat-guide-evidence{padding-top:6px;font-size:11.5px;line-height:1.42}
+  .cat-guide-evidence p{margin-bottom:3px}
+  .cat-hero-search{margin-top:4px}
+  .detail-stage>.crumb{margin-bottom:6px;font-size:12px}
+  .detail-stage>.gs{margin:0 0 8px}
+  .detail-stage .detail-head{gap:10px;margin-bottom:6px}
+  .detail-stage .detail-head h1{font-size:clamp(21px,5.8vw,26px);line-height:1.22}
+  .detail-stage .detail>.answer{font-size:13.5px;line-height:1.48;margin:6px 0 8px}
   .cat-tools-bar{padding:10px 0 8px;gap:8px;margin-bottom:10px}
   .bpj-shell .go-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 10px}
   .bpj-shell .go-top a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--tool);border-radius:9px;background:color-mix(in srgb,var(--tool) 8%,var(--card));text-decoration:none;max-width:100%;box-sizing:border-box}

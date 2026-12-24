@@ -1063,36 +1063,77 @@ def is_legacy_summer_guide(rel_path: str, slug: str) -> bool:
     )
 
 
+EN_LEAK_HERO_JUMP_HTML = (
+    '<!--EB_EN_LEAK_HERO--><div class="eb-en-leak-hero" style="margin:12px 0 4px;padding:10px 12px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.28);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">'
+    '<a href="#eb-en-leak-fix" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border-radius:8px;background:#ffffff;color:#0a4d7a;font-weight:800;font-size:13.5px;text-decoration:none;flex:1 1 170px;text-align:center;">↓ 60-Sec Leak Check &amp; Parts</a>'
+    '<a href="https://www.amazon.de/dp/B07KJYD1ZP?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="hero" data-slug="comfee-mpph-09crn7" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border-radius:8px;background:#f59e0b;color:#1a2733;font-weight:800;font-size:13.5px;text-decoration:none;flex:1 1 190px;text-align:center;">Self-Evaporating 9,000 BTU AC (Amazon.de) *</a>'
+    '<span style="flex:1 1 100%;font-size:11.5px;color:rgba(255,255,255,0.88);">Ad · * Affiliate link (same price for you)</span>'
+    '</div><!--/EB_EN_LEAK_HERO-->'
+)
+
 EN_LEAK_ACCESSORY_HTML = (
-    '<!--EB_EN_LEAK_ACC--><section class="eb-en-leak-acc" aria-label="3-Step Portable AC Leak Diagnostic & Replacement Parts" '
+    '<!--EB_EN_LEAK_ACC--><section id="eb-en-leak-fix" class="eb-en-leak-acc" aria-label="3-Step Portable AC Leak Diagnostic & Replacement Parts" '
     'style="background:#f8fbff;border:1.5px solid #bfdbfe;border-radius:12px;padding:14px 16px;margin:14px 0 18px;font-size:14px;line-height:1.5;">'
-    '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">'
-    '<div style="font-weight:800;color:#0a4d7a;font-size:15px;">Quick Fix Parts (Pick US or EU Storefront)</div>'
+    '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">'
+    '<div style="font-weight:800;color:#0a4d7a;font-size:15px;">Cracked Pan or Daily Tank Overflow? Verified Direct Models &amp; Fix Parts</div>'
     '<span style="font-size:11.5px;font-weight:700;color:#475569;background:#e2e8f0;padding:2px 8px;border-radius:999px;">Ad · Affiliate Links</span></div>'
-    '<p style="margin:0 0 10px;color:#334155;font-size:13px;">Check the floor tilt and lower rubber drain plug first. Replacement parts use exact-model searches (same price for you):</p>'
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:12px;">'
+    '<div style="background:#fff;border:1.5px solid #93c5fd;border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;">'
+    '<div><strong style="display:block;color:#0f172a;margin-bottom:3px;">Self-Evaporating 9,000 BTU · Comfee MPPH-09CRN7</strong>'
+    '<span style="display:block;color:#475569;font-size:12.5px;margin-bottom:8px;">Sling-evaporates condensate out the exhaust hose; direct EU model page.</span></div>'
+    '<a href="https://www.amazon.de/dp/B07KJYD1ZP?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="hero" data-slug="comfee-mpph-09crn7" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#d97706;color:#fff;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;">Check Comfee 9,000 BTU (Amazon.de) *</a></div>'
+    '<div style="background:#fff;border:1.5px solid #93c5fd;border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;">'
+    '<div><strong style="display:block;color:#0f172a;margin-bottom:3px;">Quiet Bedroom Pick · De&#x27;Longhi PAC N90 ECO Silent</strong>'
+    '<span style="display:block;color:#475569;font-size:12.5px;margin-bottom:8px;">9,800 BTU R290 monobloc with no-drip condensate recycling.</span></div>'
+    '<a href="https://www.amazon.de/dp/B07NC5CP6F?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="hero" data-slug="delonghi-n90" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#d97706;color:#fff;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;">Check De&#x27;Longhi N90 (Amazon.de) *</a></div>'
+    '<div style="background:#fff;border:1.5px solid #93c5fd;border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;">'
+    '<div><strong style="display:block;color:#0f172a;margin-bottom:3px;">High Humidity Only? 136 W MeacoDry Arete Two 12L</strong>'
+    '<span style="display:block;color:#475569;font-size:12.5px;margin-bottom:8px;">Dedicated dehumidifier with hose port uses ~80% less power than AC dry mode.</span></div>'
+    '<a href="https://www.amazon.de/dp/B0D2Q8DF1M?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="hero" data-slug="meaco-two-12" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#0a4d7a;color:#fff;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;">Check Meaco 12L Dehumidifier *</a></div>'
+    '</div>'
+    '<p style="margin:0 0 8px;color:#334155;font-size:13px;font-weight:700;">DIY Fix Parts (US &amp; EU Storefronts — check floor tilt &amp; rubber plug first):</p>'
     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">'
     '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;">'
     '<strong style="display:block;color:#0f172a;margin-bottom:3px;">1. Check 1–2° tilt: Pocket Spirit Level</strong>'
     '<span style="display:block;color:#475569;font-size:12.5px;margin-bottom:8px;">Stops condensation overflowing the internal pan edge.</span>'
-    '<a href="https://www.amazon.com/s?k=Stabila+29103+Pocket+Level&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="hero" data-slug="stabila-29103-us" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#d97706;color:#fff;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 6px 6px 0;">Amazon.com (US) *</a>'
-    '<a href="https://www.amazon.de/s?k=Stabila+Pocket+Electric+17775&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="hero" data-slug="stabila-pocket-electric-17775" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 0 6px 0;">Amazon.de (EU) *</a></div>'
+    '<a href="https://www.amazon.com/s?k=Stabila+29103+Pocket+Level&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="inline" data-slug="stabila-29103-us" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#d97706;color:#fff;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 6px 6px 0;">Amazon.com (US) *</a>'
+    '<a href="https://www.amazon.de/s?k=Stabila+Pocket+Electric+17775&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="inline" data-slug="stabila-pocket-electric-17775" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 0 6px 0;">Amazon.de (EU) *</a></div>'
     '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;">'
     '<strong style="display:block;color:#0f172a;margin-bottom:3px;">2. Continuous gravity drain: 1/2&quot; (12 mm) Hose</strong>'
     '<span style="display:block;color:#475569;font-size:12.5px;margin-bottom:8px;">Measure your upper dehumidifying port O.D. (commonly 12 mm / 1/2 in or 3/5 in).</span>'
-    '<a href="https://www.amazon.com/s?k=1%2F2+inch+ID+clear+vinyl+condensate+drain+tubing&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="hero" data-slug="condensate-hose-half-inch-us" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#d97706;color:#fff;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 6px 6px 0;">Amazon.com (US) *</a>'
-    '<a href="https://www.amazon.de/s?k=Trotec+Kondensatschlauch+12mm&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="hero" data-slug="trotec-kondensatschlauch-12mm" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 0 6px 0;">Amazon.de (EU) *</a></div>'
+    '<a href="https://www.amazon.com/s?k=1%2F2+inch+ID+clear+vinyl+condensate+drain+tubing&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="inline" data-slug="condensate-hose-half-inch-us" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#d97706;color:#fff;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 6px 6px 0;">Amazon.com (US) *</a>'
+    '<a href="https://www.amazon.de/s?k=Trotec+Kondensatschlauch+12mm&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="inline" data-slug="trotec-kondensatschlauch-12mm" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 0 6px 0;">Amazon.de (EU) *</a></div>'
     '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;">'
     '<strong style="display:block;color:#0f172a;margin-bottom:3px;">3. Upward drain only: Mini Condensate Pump</strong>'
     '<span style="display:block;color:#475569;font-size:12.5px;margin-bottom:8px;">Only needed when no floor drain sits lower than the portable AC port.</span>'
-    '<a href="https://www.amazon.com/s?k=Little+Giant+VCMA-15ULS+condensate+pump&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="hero" data-slug="little-giant-vcma-15uls-us" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#d97706;color:#fff;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 6px 6px 0;">Amazon.com (US) *</a>'
-    '<a href="https://www.amazon.de/s?k=Sauermann+Kondensatpumpe+SI-27&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="hero" data-slug="sauermann-kondensatpumpe-si-27" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 0 6px 0;">Amazon.de (EU) *</a></div>'
+    '<a href="https://www.amazon.com/s?k=Little+Giant+VCMA-15ULS+condensate+pump&amp;tag=ecoback0d-20" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="ecoback0d-20" data-slot="inline" data-slug="little-giant-vcma-15uls-us" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#d97706;color:#fff;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 6px 6px 0;">Amazon.com (US) *</a>'
+    '<a href="https://www.amazon.de/s?k=Sauermann+Kondensatpumpe+SI-27&amp;tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="inline" data-slug="sauermann-kondensatpumpe-si-27" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;background:#fff;color:#0a4d7a;border:1px solid #93c5fd;font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none;font-size:13px;margin:0 0 6px 0;">Amazon.de (EU) *</a></div>'
     '</div>'
-    '<p style="margin:10px 0 0;padding-top:8px;border-top:1px solid #dbeafe;font-size:12.5px;color:#334155;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;">'
-    '<span>Cracked drain pan or worn-out unit? Verified EU replacements (Amazon.de):</span>'
-    '<a href="https://www.amazon.de/dp/B07KJYD1ZP?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="inline" data-slug="comfee-mpph-09crn7" style="display:inline-flex;align-items:center;min-height:44px;color:#0a4d7a;font-weight:700;text-decoration:underline;">Comfee MPPH-09CRN7 (9,000 BTU) *</a>'
-    '<a href="https://www.amazon.de/dp/B07NC5CP6F?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="inline" data-slug="delonghi-n90" style="display:inline-flex;align-items:center;min-height:44px;color:#0a4d7a;font-weight:700;text-decoration:underline;">De&#x27;Longhi PAC N90 ECO Silent *</a>'
-    '<a href="/en/guide/how-many-btu-do-i-need.html" style="display:inline-flex;align-items:center;min-height:44px;color:#065f46;font-weight:700;text-decoration:none;">Size a replacement (BTU guide) →</a>'
+    '<p style="margin:10px 0 0;padding-top:8px;border-top:1px solid #dbeafe;font-size:12.5px;color:#334155;">'
+    '<a href="/en/guide/how-many-btu-do-i-need.html" style="display:inline-flex;align-items:center;min-height:44px;color:#065f46;font-weight:700;text-decoration:none;">Size a replacement unit by room m² (BTU calculator) →</a>'
     '</p></section><!--/EB_EN_LEAK_ACC-->'
+)
+
+BTU_TABLE_DP_STRIP_HTML = (
+    '<!--EB_BTU_TABLE_DP--><div class="eb-table-dp-strip" role="region" aria-label="Direkt zur geprüften BTU-Klasse">'
+    '<div class="eb-table-dp-head"><strong>Passendes Modell zur Tabelle direkt auf Amazon.de prüfen</strong>'
+    '<span class="eb-kurz-kicker">Anzeige · Affiliate-Links</span></div>'
+    '<div class="eb-table-dp-row">'
+    '<a class="eb-table-dp-btn" href="https://www.amazon.de/dp/B07KJYD1ZP?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="card" data-slug="comfee-mpph-09crn7">bis 26 m² (9.000 BTU · 2,6 kW): Comfee MPPH-09CRN7 *</a>'
+    '<a class="eb-table-dp-btn" href="https://www.amazon.de/dp/B07NC5CP6F?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="card" data-slug="delonghi-n90">Schlafzimmer Silent (9.800 BTU): De&#x27;Longhi N90 *</a>'
+    '<a class="eb-table-dp-btn" href="https://www.amazon.de/dp/B08VWSP8FW?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="card" data-slug="klarstein-12k">bis 35 m² (12.000 BTU · 3,5 kW): Klarstein 12K *</a>'
+    '</div><p class="eb-kurz-disc">* Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.</p></div><!--/EB_BTU_TABLE_DP-->'
+)
+
+HEIZUNG_20QM_TABLE_DP_HTML = (
+    '<!--EB_20QM_TABLE_DP--><div class="eb-table-dp-strip" role="region" aria-label="20-m²-Modelle direkt vergleichen">'
+    '<div class="eb-table-dp-head"><strong>20-m²-Auswahl: Zonenwärme, Kurzzeit-Heizlüfter &amp; Schlafzimmer-Entfeuchter</strong>'
+    '<span class="eb-kurz-kicker">Anzeige · Affiliate-Links</span></div>'
+    '<div class="eb-table-dp-row">'
+    '<a class="eb-table-dp-btn" href="https://www.amazon.de/dp/B0BWFPKH28?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="card" data-slug="ir600">Zonenwärme 600 W + Thermostat: Könighaus P600 Eco *</a>'
+    '<a class="eb-table-dp-btn" href="https://www.amazon.de/dp/B005HGD9J6?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="card" data-slug="stadler-anna">Kurzzeit 1,2/2 kW Keramik: Stadler Form Anna *</a>'
+    '<a class="eb-table-dp-btn" href="https://www.amazon.de/dp/B0D2Q8DF1M?tag=getecoback-21" target="_blank" rel="sponsored nofollow noopener" data-affiliate-event="affiliate_outbound_click" data-store-tag="getecoback-21" data-slot="card" data-slug="meaco-two-12">Schlafzimmer-Feuchte senken (136 W): Meaco 12L *</a>'
+    '</div><p class="eb-kurz-disc">* Affiliate-Links zu Amazon.de: Für dich ändert sich der Preis nicht.</p></div><!--/EB_20QM_TABLE_DP-->'
 )
 
 
@@ -1109,9 +1150,12 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
             html = html_head + html_tail
 
     if rel_path == "en/guide/portable-ac-leaking-water.html":
+        html = re.sub(r"<!--EB_EN_LEAK_HERO-->.*?<!--/EB_EN_LEAK_HERO-->", "", html, flags=re.S)
         html = re.sub(r"<!--EB_EN_LEAK_ACC-->.*?<!--/EB_EN_LEAK_ACC-->", "", html, flags=re.S)
         # Drop redundant DE-only EB_TOPPICK strip sitting directly beneath EN_LEAK_ACCESSORY_HTML
         html = re.sub(r"<!--EB_TOPPICK-->.*?<!--/EB_TOPPICK-->\s*", "", html, flags=re.S)
+        if "</header>" in html:
+            html = html.replace("</div>\n</header>", EN_LEAK_HERO_JUMP_HTML + "\n  </div>\n</header>", 1)
         if "<article>" in html:
             html = html.replace("<article>", "<article>" + EN_LEAK_ACCESSORY_HTML, 1)
         return html
@@ -1142,6 +1186,29 @@ def apply_spatial_cro(html: str, rel_path: str) -> str:
     html = re.sub(r"<!--EB_WINTER_BRIDGE-->.*?<!--/EB_WINTER_BRIDGE-->", "", html, flags=re.S)
     html = re.sub(r"<!--EB_CAT_MATRIX-->.*?<!--/EB_CAT_MATRIX-->", "", html, flags=re.S)
     html = re.sub(r"<!--EB_PLAN_C_BANNER-->.*?<!--/EB_PLAN_C_BANNER-->", "", html, flags=re.S)
+    html = re.sub(r"<!--EB_BTU_TABLE_DP-->.*?<!--/EB_BTU_TABLE_DP-->", "", html, flags=re.S)
+    html = re.sub(r"<!--EB_20QM_TABLE_DP-->.*?<!--/EB_20QM_TABLE_DP-->", "", html, flags=re.S)
+
+    if slug == "was-bedeutet-btu":
+        html = re.sub(
+            r'(<h2 id="btu-in-watt-umrechnen-die-tabelle">.*?</table>\s*</div>)',
+            r"\1" + BTU_TABLE_DP_STRIP_HTML,
+            html,
+            count=1,
+            flags=re.S,
+        )
+        html = html.replace(
+            'https://www.amazon.de/s?k=De%27Longhi+Pinguino+PAC+EX105&amp;tag=getecoback-21',
+            'https://www.amazon.de/dp/B07NC5CP6F?tag=getecoback-21',
+        )
+    elif slug == "heizung-20-qm":
+        html = re.sub(
+            r'(<h3>Watt nach Dämmstandard für 20 m²</h3>\s*<table[^>]*>.*?</table>)',
+            r"\1" + HEIZUNG_20QM_TABLE_DP_HTML,
+            html,
+            count=1,
+            flags=re.S,
+        )
 
     # Ensure winter-cro.css in <head> and winter-cro.js before </body>
     if "/assets/winter-cro.css" not in html and "</head>" in html:

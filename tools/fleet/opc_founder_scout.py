@@ -1680,6 +1680,30 @@ def build_v23_playbook(
         "relevant_casebook_reminders": _load_casebook_and_eval_memory()[0],
         "industry_gap_pull_signals": _load_casebook_and_eval_memory()[1],
         "rsi_company_os": _load_rsi_company_os_summary(),
+        "ga4_v2_conversion_focus_mandate": {
+            "max_daily_active_conversion_targets": 2,
+            "top_2_closest_to_cash_funnels": [
+                {
+                    "rank": 1,
+                    "engine": "E2_siteready_b2b",
+                    "bottleneck": "20 sr_audit_viewed -> 5 sr_audit_engaged -> 0 Creem checkout starts",
+                    "closing_lever": "1-click $79 Pre-CNY CMYK K100 QR & id.<domain> CNAME Lock directly inside /?url= preview and /scorecard/eu-audit/[domain]",
+                },
+                {
+                    "rank": 2,
+                    "engine": "E1_getecoback_de_au",
+                    "bottleneck": "58.0s mobile vs 164.0s desktop dwell gap + >=49s high-dwell 0-click guide leaks (was-bedeutet-btu, portable-ac-leaking-water, heizung-20-qm)",
+                    "closing_lever": "Compact <=600px first-fold + mid-table & pre-submit verified /dp/ comparison strips",
+                },
+            ],
+            "pa_api_survival_keepalive": "E3_thedollscout_us (#checklist & #brand-series verified US /dp/ strips -> >=3 orders/180d floor)",
+            "t_plus_3_verification_rule": "Review shipped URLs at T+3 in data/opc-ga4-truth.json (top_fleet_high_dwell_zero_action_leaks & commercial_events_28d) before opening new UI surgeries.",
+            "permanently_retired_low_roi_work": [
+                "F0_agiscorecard mismatched essay BOFU widgets (keep light authority bridge only)",
+                "E5_baipiaoji cold Resend email blasts (retired after 30/30 0-conversion cohort; monetize 100% in-flow post-submit)",
+                "10-bucket commit-spraying across dormant channels",
+            ],
+        },
     }
 
 

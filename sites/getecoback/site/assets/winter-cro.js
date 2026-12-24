@@ -342,11 +342,27 @@
       "#winter-stromkosten output",
     ];
     var containers = document.querySelectorAll(selectors.join(","));
-    if (!containers.length) return;
+    var heaterSection = document.getElementById("eb-heater-cost");
+    if (!containers.length && !heaterSection) return;
 
     var checkAll = function () {
       for (var i = 0; i < containers.length; i++) {
         mountCalcCardsInContainer(containers[i]);
+      }
+      if (
+        heaterSection &&
+        heaterSection.querySelector(".eb-demand-examples") &&
+        !heaterSection.querySelector('[data-calc-monetize="1"]')
+      ) {
+        var anchorEl =
+          heaterSection.querySelector("[data-result]") ||
+          heaterSection.querySelector("form");
+        var block = createCalcBlock(pickProfile());
+        if (anchorEl && anchorEl.parentNode === heaterSection) {
+          heaterSection.insertBefore(block, anchorEl.nextSibling);
+        } else {
+          heaterSection.appendChild(block);
+        }
       }
     };
 

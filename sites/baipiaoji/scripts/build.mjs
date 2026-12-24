@@ -2486,7 +2486,7 @@ function categoryPage(key, label) {
         <span class="cat-stat-pill"><b>${cnN}</b> ${UI('stat_cn', '国内直连')}</span>
       </div>
       <div class="cat-hero-actions">
-        ${boardInfo ? `<a class="cat-board-cta" href="${BASE}${boardInfo[0]}">${esc(zh ? boardInfo[1] : boardInfo[2])} →</a>` : `<a class="cat-board-cta" href="#tools">${zh ? '直接看工具' : 'Browse tools'} ↓</a>`}
+        ${boardInfo ? `<a class="cat-board-cta" href="${BASE}${boardInfo[0]}">${esc(zh ? boardInfo[1] : boardInfo[2])} →</a><a class="cat-ghost-cta" href="#tools">${zh ? `直达工具 (${list.length})` : `Browse tools (${list.length})`} ↓</a>` : `<a class="cat-board-cta" href="#tools">${zh ? '直接看工具' : 'Browse tools'} ↓</a>`}
         <a class="cat-ghost-cta" href="#choose">${zh ? '选型与核实范围' : 'Selection guide'}</a>
         ${limNn ? `<a class="cat-ghost-cta" href="#limits">${zh ? `官方额度表 (${limNn})` : `Official limits (${limNn})`} ↓</a>` : ''}
         ${extraLinks}

@@ -834,6 +834,7 @@ export async function maybeDispatchSTierOutreach({
   cfApiToken = '',
   resendApiKey = '',
   adsWatchSecret = '',
+  allowColdOutreach = false,
   maxBatch = MAX_BATCH_PER_CYCLE,
   fetchImpl = fetch,
 } = {}) {
@@ -989,6 +990,21 @@ export async function maybeDispatchSTierOutreach({
   if (!provider) {
     return {
       mode: 'standby_cloudflare_verified_only_zero_cost',
+      campaign: CAMPAIGN_ID,
+      sent: 0,
+      campaignSent: campaignSentBefore,
+      emailS30Conversions,
+      alreadySentTotal: totalSentAllCampaigns,
+    };
+  }
+
+  // Permanent cold-outreach retirement (2026-12-24): after 30 S-Tier cold emails produced 0 conversions,
+  // prevent automatic cold-email resumption even if RESEND_API_KEY is present and a delayed email_s30 click arrives.
+  // Monetization runs 100% in-flow on post-submit /submit#statusCheck, SVG reverse-badge, and $9.90/$29 Fast-Track.
+  if (String(process.env.BPJ_ENABLE_COLD_OUTREACH || '').toLowerCase() !== 'true' && !allowColdOutreach) {
+    return {
+      mode: 'retired_in_flow_post_submit_only',
+      circuitBreakerTripped: false,
       campaign: CAMPAIGN_ID,
       sent: 0,
       campaignSent: campaignSentBefore,
@@ -1455,6 +1471,7 @@ export async function runCmoLoop({
       cfApiToken,
       resendApiKey,
       adsWatchSecret,
+      allowColdOutreach: String(env.BPJ_ENABLE_COLD_OUTREACH || '').toLowerCase() === 'true',
       fetchImpl,
     }),
   ]);

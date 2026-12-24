@@ -150,34 +150,50 @@
     return list;
   }
 
+  const FREE_GRID_LIMIT = 5;
+
   function renderGrid() {
     const list = filtered();
     emptyState.hidden = list.length > 0;
     grid.innerHTML = "";
-    list.forEach((p) => {
+    list.forEach((p, idx) => {
       const lc = LIFECYCLE_LABELS[p.lifecycle];
       const tier = TIER_LABELS[p.tier];
+      const isGated = idx >= FREE_GRID_LIMIT;
       const card = document.createElement("article");
-      card.className = "card";
+      card.className = isGated ? "card card-pro-gated" : "card";
+      if (isGated) {
+        card.style.borderColor = "rgba(245,185,66,0.38)";
+      }
       card.innerHTML = `
         <div class="card-top">
           <div class="card-emoji">${p.emoji}</div>
           <div>
             <h3 class="card-title">${p.name}</h3>
-            <p class="card-track">${p.track} · MOQ ${p.moq}</p>
+            <p class="card-track">${p.track} · MOQ ${p.moq}${isGated ? " · 🔒 Pro Pack Dossier" : ""}</p>
           </div>
         </div>
         <div class="trend-row">
           <div class="trend-bar"><div class="trend-fill" style="width:${p.trendScore}%"></div></div>
           <span class="trend-num">🔥 ${p.trendScore}</span>
         </div>
-        <div class="card-prices">
+        ${
+          isGated
+            ? `<div class="card-prices">
+          <div class="price-block"><span class="price-label">1688 factory</span><span class="price-value tier1688">🔒 In $29 Pack</span></div>
+          <div class="price-block"><span class="price-label">USITC HTS 301</span><span class="price-value">🔒 Duty Audit</span></div>
+          <div class="price-block"><span class="price-label">US/EU retail</span><span class="price-value retail">${rangeStr(p.retailPrice)}</span></div>
+          <div class="price-block"><span class="price-label">Spread</span><span class="margin-value">×${spread(p).toFixed(1)}</span></div>
+          <div class="price-note" style="grid-column:1/-1;font-size:.76rem;color:var(--gold);font-weight:600">Tap card for instant US Section 301 landed-cost preview &amp; $29 full-pack unlock &rarr;</div>
+        </div>`
+            : `<div class="card-prices">
           <div class="price-block"><span class="price-label">1688 factory</span><span class="price-value tier1688">${rangeStr(p.price1688)}</span></div>
           <div class="price-block"><span class="price-label">Alibaba</span><span class="price-value">${rangeStr(p.priceAlibaba)}</span></div>
           <div class="price-block"><span class="price-label">US/EU retail</span><span class="price-value retail">${rangeStr(p.retailPrice)}</span></div>
           <div class="price-block"><span class="price-label">Spread</span><span class="margin-value">×${spread(p).toFixed(1)}</span></div>
           <div class="price-note" style="grid-column:1/-1;font-size:.72rem;opacity:.7">${(typeof DATA_PROVENANCE !== "undefined" && DATA_PROVENANCE.basis === "editorial-estimate" && !p.prov) ? "Editorial estimates as of " + DATA_PROVENANCE.asOf + " — not observed listings" : "Sourced figures; see item"}</div>
-        </div>
+        </div>`
+        }
         <div class="card-badges">
           <span class="badge ${lc.cls}">${lc.label}</span>
           ${momentumBadge(p)}
@@ -186,6 +202,29 @@
         </div>`;
       card.onclick = () => openModal(p);
       grid.appendChild(card);
+
+      if (idx === FREE_GRID_LIMIT - 1 && list.length > FREE_GRID_LIMIT) {
+        const remainingCount = list.length - FREE_GRID_LIMIT;
+        const gate = document.createElement("aside");
+        gate.className = "sr-grid-paywall";
+        if (typeof gate.setAttribute === "function") {
+          gate.setAttribute("data-sr-grid-paywall", "1");
+        }
+        gate.style.cssText =
+          "grid-column:1/-1;padding:18px 20px;border-radius:14px;border:1.5px solid rgba(255,90,60,0.65);background:linear-gradient(135deg,rgba(255,90,60,0.14),rgba(245,185,66,0.08));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;";
+        gate.innerHTML = `
+          <div style="flex:1 1 340px;min-width:0;">
+            <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--gold);margin-bottom:4px;">⚡ 5 Free Dossiers Shown · ${remainingCount}+ More High-Spread SKUs Gated Below</div>
+            <h3 style="margin:0 0 6px;font-size:1.05rem;color:var(--text);">Unlock Full 31-SKU 1688 Factory Keywords, USITC HTS + Section 301 Stack &amp; CPSC Recall CSV ($29)</h3>
+            <p style="margin:0;font-size:0.84rem;color:var(--text-dim);line-height:1.45;">Stop guessing 2026 US-China landed margins one SKU at a time. Instant Card / Apple Pay download — one-time $29, zero subscription.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <a href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-checkout-sku="pack" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:9px;background:var(--accent);color:#fff;font-weight:800;font-size:0.88rem;text-decoration:none;">Unlock Full 31-SKU Pack ($29) &rarr;</a>
+            <a href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-checkout-sku="tradetwin" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:9px;border:1px solid rgba(245,185,66,0.55);background:rgba(245,185,66,0.12);color:var(--gold);font-weight:700;font-size:0.84rem;text-decoration:none;">50-SKU Tariff Audit Pass ($39)</a>
+            <a href="/packs/sample-2026-W52.csv" download style="display:inline-flex;align-items:center;min-height:44px;padding:10px 13px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:0.82rem;text-decoration:none;">Free 10-SKU CSV Sample</a>
+          </div>`;
+        grid.appendChild(gate);
+      }
     });
   }
 
@@ -224,6 +263,20 @@
         <div class="fact"><div class="fact-label">Typical MOQ</div><div class="fact-value">${p.moq} units</div></div>
         <div class="fact"><div class="fact-label">Season window</div><div class="fact-value">${p.season}</div></div>
         <div class="fact"><div class="fact-label">Order by</div><div class="fact-value">${p.orderBy}</div></div>
+      </div>
+
+      <div class="modal-section modal-cta-box" data-sr-inline-checkout="1" style="margin-top:12px;margin-bottom:14px;padding:15px;border:1px solid rgba(255,90,60,0.5);border-radius:12px;background:rgba(255,90,60,0.09);">
+        <h4 style="margin-bottom:6px;">🚀 Instant Checkout &amp; Duty Proof — ${escHtml(p.name)}</h4>
+        <p class="modal-duty-proof" style="font-size:0.85rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:9px;line-height:1.5;">
+          <strong>Instant Duty &amp; Margin Proof (${escHtml(p.name)}):</strong> Midpoint EXW <strong>${money(midExwRaw)}</strong> + <strong>${tariffPct}%</strong> US tariff (${money(estDutyUnit)}/unit · ${escHtml(s301Note)}) + ${money(freightUnit)} freight &amp; 5% misc &rarr; est. landed <strong>${money(estLandedUnit)}/unit</strong> vs. <strong>${money(midRetailRaw)}</strong> midpoint retail (<strong>${estMarginPct}%</strong> est. gross margin).
+        </p>
+        <p style="font-size:0.83rem;color:var(--text-dim);margin-bottom:11px;">Unlocking delivers verified <strong>1688 factory keywords</strong>, <strong>USITC HTS &amp; Section 301 breakdown</strong>, CPSC 12-month recall radar &amp; the <strong>full 31-SKU CSV + JSON pack</strong> instantly via Card / Apple Pay (one-time, zero subscription).</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <a href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-modal-cta="creem_pack_direct" style="display:inline-block;padding:9px 14px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:0.85rem;text-decoration:none;">Instant Card Checkout — Full 31-SKU Pack ($29) →</a>
+          <a href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-modal-cta="creem_tradetwin_direct" style="display:inline-block;padding:9px 13px;border-radius:8px;border:1px solid rgba(245,185,66,0.55);background:rgba(245,185,66,0.1);color:var(--gold);font-weight:700;font-size:0.84rem;text-decoration:none;">50-SKU Tariff Audit Pass ($39)</a>
+          <a href="/packs/sample-2026-W52.csv" download data-sr-modal-cta="sample" style="display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:0.82rem;text-decoration:none;">Free 10-SKU CSV Sample</a>
+          <a href="/packs?pick=${encodeURIComponent(p.id)}#buyBtn" data-sr-modal-cta="pack" style="display:inline-block;padding:8px 11px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text-dim);font-weight:600;font-size:0.81rem;text-decoration:none;">Pack Overview &amp; Sample Dossier</a>
+        </div>
       </div>
 
       <div class="modal-section">
@@ -300,19 +353,6 @@
       <div class="modal-section">
         <h4>💡 Buyer tip</h4>
         <p>${p.buyerTip}</p>
-      </div>
-      <div class="modal-section modal-cta-box" data-sr-inline-checkout="1" style="margin-top:14px;padding:15px;border:1px solid rgba(255,90,60,0.5);border-radius:12px;background:rgba(255,90,60,0.09);">
-        <h4 style="margin-bottom:6px;">🚀 Instant Checkout &amp; Duty Proof — ${escHtml(p.name)}</h4>
-        <p class="modal-duty-proof" style="font-size:0.85rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:9px;line-height:1.5;">
-          <strong>Instant Duty &amp; Margin Proof (${escHtml(p.name)}):</strong> Midpoint EXW <strong>${money(midExwRaw)}</strong> + <strong>${tariffPct}%</strong> US tariff (${money(estDutyUnit)}/unit · ${escHtml(s301Note)}) + ${money(freightUnit)} freight &amp; 5% misc &rarr; est. landed <strong>${money(estLandedUnit)}/unit</strong> vs. <strong>${money(midRetailRaw)}</strong> midpoint retail (<strong>${estMarginPct}%</strong> est. gross margin).
-        </p>
-        <p style="font-size:0.83rem;color:var(--text-dim);margin-bottom:11px;">Unlocking delivers verified <strong>1688 factory keywords</strong>, <strong>USITC HTS &amp; Section 301 breakdown</strong>, CPSC 12-month recall radar &amp; the <strong>full 31-SKU CSV + JSON pack</strong> instantly via Card / Apple Pay (one-time, zero subscription).</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <a href="/api/creem/checkout?sku=pack" rel="nofollow" data-sr-modal-cta="creem_pack_direct" style="display:inline-block;padding:9px 14px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:0.85rem;text-decoration:none;">Instant Card Checkout — Full 31-SKU Pack ($29) →</a>
-          <a href="/api/creem/checkout?sku=tradetwin" rel="nofollow" data-sr-modal-cta="creem_tradetwin_direct" style="display:inline-block;padding:9px 13px;border-radius:8px;border:1px solid rgba(245,185,66,0.55);background:rgba(245,185,66,0.1);color:var(--gold);font-weight:700;font-size:0.84rem;text-decoration:none;">50-SKU Tariff Audit Pass ($39)</a>
-          <a href="/packs/sample-2026-W52.csv" download data-sr-modal-cta="sample" style="display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:0.82rem;text-decoration:none;">Free 10-SKU CSV Sample</a>
-          <a href="/packs?pick=${encodeURIComponent(p.id)}#buyBtn" data-sr-modal-cta="pack" style="display:inline-block;padding:8px 11px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text-dim);font-weight:600;font-size:0.81rem;text-decoration:none;">Pack Overview &amp; Sample Dossier</a>
-        </div>
       </div>`;
 
     modalBody.querySelectorAll("[data-sr-modal-cta]").forEach((el) => {
