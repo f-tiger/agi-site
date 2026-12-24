@@ -2,7 +2,7 @@
   "ok": true,
   "since": "2026-09-25",
   "days": 28,
-  "generated": "2026-12-23T13:23:03.103Z",
+  "generated": "2026-12-24T13:30:34.626Z",
   "cache_seconds": 1800,
   "unit": "Anonymous action counts, deduplicated per event per page load in the browser. Not unique users; not verified buyers. Bots, CI and samples are excluded from task completion. Open endpoint counts can be spoofed. Public aggregates may be cached for 30 minutes.",
   "events": {
@@ -10,7 +10,7 @@
     "doc_video_load_upscayl": 1
   },
   "excluded": {
-    "doc_ci": 77
+    "doc_ci": 81
   },
   "daily": [
     {
@@ -149,11 +149,11 @@
   "crawler_fetches": [
     {
       "path": "/document-sitemap.xml",
-      "n": 24
+      "n": 23
     },
     {
       "path": "/llms-full.txt",
-      "n": 9
+      "n": 8
     },
     {
       "path": "/de/delivery-evidence",
@@ -165,7 +165,7 @@
     },
     {
       "path": "/llms.txt",
-      "n": 6
+      "n": 7
     },
     {
       "path": "/zh/delivery-evidence",
@@ -174,19 +174,19 @@
   ],
   "crawler_agents": [
     {
-      "claimed_agent": "GPTBot",
+      "claimed_agent": "Amazonbot",
       "n": 16
     },
     {
-      "claimed_agent": "Amazonbot",
+      "claimed_agent": "GPTBot",
       "n": 15
     },
     {
-      "claimed_agent": "YandexBot",
-      "n": 9
+      "claimed_agent": "ClaudeBot",
+      "n": 8
     },
     {
-      "claimed_agent": "ClaudeBot",
+      "claimed_agent": "YandexBot",
       "n": 8
     },
     {
@@ -281,5 +281,5 @@
   "homepage_scope": "Homepage selections are fixed tool-link actions introduced on 2026-09-27, not completed tasks or unique visitors. Homepage views include historical document homepages and the current /document-tools directory; collector page views use a separate event stream. Legacy tool_views includes homepage views; dedicated_tool_views does not.",
   "attribution_scope": "Per-action observed referrer, not session attribution or a conversion rate. Missing referrers are unknown; Google AI search is not distinguishable from ordinary Google referrals. Crawler identities are user-agent claims, not verified IPs or citations.",
   "tool_views": 8,
-  "query_rows_read": 1462
+  "query_rows_read": 1434
 }
