@@ -429,6 +429,58 @@ class TestF16VideoSpoke(unittest.TestCase):
         self.assertNotIn("cf_api_secret_xyz", msg)
         self.assertIn("[REDACTED]", msg)
 
+    def test_stale_cloudflare_kv_token_recovers_from_env_seed_and_overwrites_kv(self):
+        cfg = {
+            "account_id": "acc12345678",
+            "api_token": "cf_api_secret_xyz",
+            "namespace_id": "ns12345678",
+            "key": "tiktok_refresh_token",
+        }
+        kv_state = {"val": "rft_stale_prod_in_kv", "puts": []}
+
+        class _KvSess:
+            def get(self, url, headers=None, timeout=15):
+                return _MockResp(200, {"refresh_token": kv_state["val"]})
+
+            def put(self, url, headers=None, data=None, timeout=15):
+                kv_state["puts"].append(data.decode("utf-8") if isinstance(data, bytes) else str(data))
+                return _MockResp(200, {"success": True})
+
+        calls = []
+
+        class _SandboxSwitchSess:
+            def post(self, url, headers=None, data=None, timeout=30):
+                calls.append(data["refresh_token"])
+                if data["refresh_token"] == "rft_stale_prod_in_kv":
+                    return _MockResp(400, {"error": "invalid_grant", "error_description": "wrong app"})
+                return _MockResp(
+                    200,
+                    {
+                        "access_token": "act_sandbox_ok",
+                        "refresh_token": "rft_new_sandbox_seed",
+                        "open_id": "oid_sandbox",
+                        "scope": "user.info.basic,video.upload,video.publish",
+                        "expires_in": 86400,
+                    },
+                )
+
+        with mock.patch.dict(os.environ, {"TIKTOK_REFRESH_TOKEN": "rft_new_sandbox_seed"}, clear=False):
+            res = refresh_tiktok_access_token(
+                "sbaw0q5d9t43026tgi",
+                "sandbox_secret",
+                "rft_stale_prod_in_kv",
+                session=_SandboxSwitchSess(),
+                local_env_path=None,
+                sync_github_secret=False,
+                sync_cloudflare_kv=True,
+                kv_config=cfg,
+                kv_session=_KvSess(),
+            )
+        self.assertEqual(calls, ["rft_stale_prod_in_kv", "rft_new_sandbox_seed"])
+        self.assertTrue(res["repaired_stale_cloudflare_kv"])
+        self.assertTrue(res["cloudflare_kv_synced"])
+        self.assertEqual(kv_state["puts"], ["rft_new_sandbox_seed"])
+
 
 if __name__ == "__main__":
     unittest.main()

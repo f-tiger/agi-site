@@ -619,6 +619,7 @@ def refresh_tiktok_access_token(
 
     active_refresh_token = str(refresh_token).strip()
     retried_from_kv = False
+    repaired_stale_kv = False
     try:
         payload = _post_oauth_refresh(
             client_key,
@@ -635,10 +636,22 @@ def refresh_tiktok_access_token(
                 opener=kv_opener,
             )
             kv_tok = str(kv_read.get("token") or "").strip()
+            env_seed_tok = str(os.environ.get("TIKTOK_REFRESH_TOKEN") or "").strip()
             if kv_read.get("ok") and kv_tok and kv_tok != active_refresh_token:
                 redact_pool.append(kv_tok)
                 active_refresh_token = kv_tok
                 retried_from_kv = True
+                payload = _post_oauth_refresh(
+                    client_key,
+                    client_secret,
+                    active_refresh_token,
+                    session=session,
+                    redact_values=redact_pool,
+                )
+            elif env_seed_tok and env_seed_tok != active_refresh_token:
+                redact_pool.append(env_seed_tok)
+                active_refresh_token = env_seed_tok
+                repaired_stale_kv = True
                 payload = _post_oauth_refresh(
                     client_key,
                     client_secret,
@@ -665,7 +678,7 @@ def refresh_tiktok_access_token(
         )
 
     kv_sync: dict[str, Any] = {"synced": False, "configured": bool(active_kv_cfg), "reason": "not_rotated"}
-    if rotated and sync_cloudflare_kv:
+    if (rotated or repaired_stale_kv) and sync_cloudflare_kv:
         kv_sync = write_refresh_token_to_cloudflare_kv(
             new_refresh,
             kv_config=active_kv_cfg,
@@ -684,6 +697,7 @@ def refresh_tiktok_access_token(
         "cloudflare_kv_synced": bool(kv_sync.get("synced")),
         "cloudflare_kv_sync_reason": str(kv_sync.get("reason") or ""),
         "retried_from_cloudflare_kv": bool(retried_from_kv),
+        "repaired_stale_cloudflare_kv": bool(repaired_stale_kv),
         "github_secret_synced": bool(gh_sync.get("synced")),
         "github_secret_sync_reason": str(gh_sync.get("reason") or ""),
         "open_id": str(payload.get("open_id") or ""),
@@ -910,6 +924,18 @@ def poll_publish_status(
     return last_data
 
 
+VALID_TIKTOK_PUBLISH_MODES = ("auto", "direct_post", "inbox")
+
+
+def resolve_tiktok_publish_mode(default: str = "auto", env: Mapping[str, str] | None = None) -> str:
+    """Resolve `TIKTOK_PUBLISH_MODE` from environment (`auto`, `direct_post`, or `inbox`)."""
+    src = env if env is not None else os.environ
+    raw = str(src.get("TIKTOK_PUBLISH_MODE") or "").strip().lower()
+    if raw in VALID_TIKTOK_PUBLISH_MODES:
+        return raw
+    return default if default in VALID_TIKTOK_PUBLISH_MODES else "auto"
+
+
 def publish_tiktok_video(
     *,
     video_path: Path,
@@ -1000,6 +1026,7 @@ def publish_tiktok_video(
 
     if mode == "inbox":
         selected_mode = "inbox_draft"
+        privacy_used = "INBOX_DRAFT"
         init_data = init_inbox_draft_upload(access_token, source_info=source_info, session=session)
     else:
         # Decide whether public Direct Post is currently permitted

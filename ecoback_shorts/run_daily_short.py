@@ -39,6 +39,7 @@ from ecoback_shorts.partner_spotlight import (
 from ecoback_shorts.tiktok_api_publisher import (
     has_tiktok_api_credentials,
     publish_tiktok_pack_dir,
+    resolve_tiktok_publish_mode,
 )
 from ecoback_shorts.tiktok_exporter import export_tiktok_bundle
 from ecoback_shorts.video_qa import verify_video_ready_for_publish
@@ -1637,7 +1638,8 @@ def main() -> None:
             and has_tiktok_api_credentials()
         ):
             try:
-                tiktok_pub_info = publish_tiktok_pack_dir(item_qa_dir / "tiktok_pack", mode="auto")
+                tk_mode = resolve_tiktok_publish_mode(default="auto")
+                tiktok_pub_info = publish_tiktok_pack_dir(item_qa_dir / "tiktok_pack", mode=tk_mode)
                 print(
                     f"TIKTOK API PUBLISHED (@ecobackde): mode={tiktok_pub_info.get('mode')} | "
                     f"status={tiktok_pub_info.get('status')} | publish_id={tiktok_pub_info.get('publish_id')}"

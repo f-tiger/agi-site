@@ -41,8 +41,11 @@ from ecoback_shorts.tiktok_api_publisher import (
     OAUTH_TOKEN_URL,
     TikTokApiError,
     publish_tiktok_pack_dir,
+    resolve_cloudflare_kv_config,
     resolve_tiktok_credentials,
+    resolve_tiktok_publish_mode,
     save_local_tiktok_env,
+    write_refresh_token_to_cloudflare_kv,
 )
 
 TIKTOK_AUTHORIZE_URL = "https://www.tiktok.com/v2/auth/authorize/"
@@ -210,17 +213,30 @@ def exchange_code_for_tokens(
     }
 
 
-def sync_refresh_token_to_github_secret(refresh_token: str, repo: str = "f-tiger/agi-site") -> bool:
-    """Encrypt `TIKTOK_REFRESH_TOKEN` directly into GitHub Actions Secrets via stdin (`gh secret set`)."""
-    if not refresh_token:
+def sync_secret_to_github(
+    secret_name: str,
+    secret_value: str,
+    repo: str = "f-tiger/agi-site",
+    *,
+    run_fn=subprocess.run,
+) -> bool:
+    """Encrypt a single secret directly into GitHub Actions Secrets via stdin (`gh secret set`)."""
+    name = str(secret_name or "").strip()
+    val = str(secret_value or "").strip()
+    if not name or not val:
         return False
-    proc = subprocess.run(
-        ["gh", "secret", "set", "TIKTOK_REFRESH_TOKEN", "-R", repo],
-        input=refresh_token.encode("utf-8"),
+    proc = run_fn(
+        ["gh", "secret", "set", name, "-R", repo],
+        input=val.encode("utf-8"),
         capture_output=True,
         check=False,
     )
-    return proc.returncode == 0
+    return getattr(proc, "returncode", 1) == 0
+
+
+def sync_refresh_token_to_github_secret(refresh_token: str, repo: str = "f-tiger/agi-site") -> bool:
+    """Encrypt `TIKTOK_REFRESH_TOKEN` directly into GitHub Actions Secrets via stdin (`gh secret set`)."""
+    return sync_secret_to_github("TIKTOK_REFRESH_TOKEN", refresh_token, repo=repo)
 
 
 def _mask(token: str) -> str:
@@ -238,12 +254,28 @@ def main() -> None:
     parser.add_argument("--exchange", type=str, default="", help="Paste redirected https://getecoback.com/?code=... URL or raw code")
     parser.add_argument("--no-state-check", action="store_true", help="Skip local state file match when exchanging code")
     parser.add_argument("--sync-gh-secret", action="store_true", help="Save TIKTOK_REFRESH_TOKEN to GitHub Actions Secrets")
+    parser.add_argument(
+        "--sync-all-gh-secrets",
+        action="store_true",
+        help="Save TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, and TIKTOK_REFRESH_TOKEN to GitHub Actions Secrets",
+    )
+    parser.add_argument(
+        "--sync-kv",
+        action="store_true",
+        help="Seed TIKTOK_REFRESH_TOKEN into Cloudflare Workers KV (requires CLOUDFLARE_* env vars)",
+    )
     parser.add_argument("--repo", default="f-tiger/agi-site", help="GitHub owner/repo for --sync-gh-secret")
     parser.add_argument("--test-pack", type=Path, help="Immediately test-upload an exported tiktok_pack/ directory after auth")
+    parser.add_argument(
+        "--mode",
+        choices=("auto", "direct_post", "inbox"),
+        default=resolve_tiktok_publish_mode(default="inbox"),
+        help="Publish mode for --test-pack (default: TIKTOK_PUBLISH_MODE or inbox)",
+    )
     parser.add_argument("--allow-self-only", action="store_true", help="Allow SELF_ONLY Direct Post fallback during test upload")
     args = parser.parse_args()
 
-    creds = resolve_tiktok_credentials(DEFAULT_LOCAL_ENV_PATH)
+    creds = resolve_tiktok_credentials(DEFAULT_LOCAL_ENV_PATH, prefer_kv=False)
     client_key = creds["client_key"]
     client_secret = creds["client_secret"]
 
@@ -295,15 +327,30 @@ def main() -> None:
     print(f"refresh_token(365d): {_mask(str(tokens['refresh_token']))}")
     print(f"saved local env    : {DEFAULT_LOCAL_ENV_PATH} (gitignored, chmod 600)")
 
-    if args.sync_gh_secret:
+    if args.sync_all_gh_secrets:
+        for sec_name, sec_val in (
+            ("TIKTOK_CLIENT_KEY", client_key),
+            ("TIKTOK_CLIENT_SECRET", client_secret),
+            ("TIKTOK_REFRESH_TOKEN", str(tokens["refresh_token"])),
+        ):
+            ok = sync_secret_to_github(sec_name, sec_val, repo=args.repo)
+            print(f"GitHub Secret sync : {sec_name} {'updated on ' + args.repo if ok else 'FAILED (check gh auth)'}")
+    elif args.sync_gh_secret:
         ok = sync_refresh_token_to_github_secret(str(tokens["refresh_token"]), repo=args.repo)
         print(f"GitHub Secret sync : {'TIKTOK_REFRESH_TOKEN updated on ' + args.repo if ok else 'FAILED (check gh auth)'}")
 
+    kv_cfg = resolve_cloudflare_kv_config()
+    if args.sync_kv or kv_cfg is not None:
+        kv_res = write_refresh_token_to_cloudflare_kv(str(tokens["refresh_token"]), kv_config=kv_cfg)
+        print(
+            f"Cloudflare KV sync : {'tiktok_refresh_token updated' if kv_res.get('synced') else 'SKIPPED/FAILED (' + str(kv_res.get('reason')) + ')'}"
+        )
+
     if args.test_pack:
-        print(f"\n=== Running immediate API test publish from {args.test_pack} ===")
+        print(f"\n=== Running immediate API test publish (mode={args.mode}) from {args.test_pack} ===")
         pub_res = publish_tiktok_pack_dir(
             args.test_pack,
-            mode="auto",
+            mode=args.mode,
             allow_self_only_fallback=args.allow_self_only,
             local_env_path=DEFAULT_LOCAL_ENV_PATH,
         )

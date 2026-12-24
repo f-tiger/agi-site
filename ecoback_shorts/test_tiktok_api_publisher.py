@@ -323,6 +323,58 @@ class TestTikTokApiPublisher(unittest.TestCase):
             self.assertEqual(report["creator_username"], "ecobackde")
             self.assertEqual(mock_gh.call_count, 3)
 
+    def test_explicit_inbox_mode_skips_direct_post_and_sets_inbox_draft_privacy(self) -> None:
+        from ecoback_shorts.tiktok_api_publisher import resolve_tiktok_publish_mode
+        from ecoback_shorts.tiktok_oauth_setup import sync_secret_to_github
+
+        self.assertEqual(resolve_tiktok_publish_mode(env={"TIKTOK_PUBLISH_MODE": "inbox"}), "inbox")
+        self.assertEqual(resolve_tiktok_publish_mode(env={"TIKTOK_PUBLISH_MODE": "INVALID"}, default="inbox"), "inbox")
+        self.assertEqual(resolve_tiktok_publish_mode(env={}, default="auto"), "auto")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            env_file = Path(tmp) / ".env.tiktok.local"
+            env_file.write_text(
+                "TIKTOK_CLIENT_KEY=sbaw0q5d9t43026tgi\n"
+                "TIKTOK_CLIENT_SECRET=sandbox_secret_demo\n"
+                "TIKTOK_REFRESH_TOKEN=rft_sandbox_001\n",
+                encoding="utf-8",
+            )
+            mp4 = Path(tmp) / "tiktok_final.mp4"
+            mp4.write_bytes(b"mp4data" * 500)
+
+            fake_session = _FakeTikTokSession(unaudited_direct_post=True)
+            res = publish_tiktok_video(
+                video_path=mp4,
+                caption="Werbung · Eigenes Portal | Sandbox Inbox Test 👉 getecoback.com/go #stromsparen",
+                target_url="https://getecoback.com/guide/luftentfeuchter-keller.html",
+                mode="inbox",
+                local_env_path=env_file,
+                session=fake_session,
+                sleep_fn=lambda _: None,
+            )
+
+            self.assertEqual(res["mode"], "inbox_draft")
+            self.assertEqual(res["privacy_level"], "INBOX_DRAFT")
+            self.assertEqual(res["status"], "SEND_TO_USER_INBOX")
+            self.assertEqual(res["publish_id"], "v_inbox_draft_002")
+            posted_urls = [u for u, _, _ in fake_session.posts]
+            self.assertIn(INBOX_UPLOAD_INIT_URL, posted_urls)
+            self.assertNotIn(DIRECT_POST_INIT_URL, posted_urls)
+            self.assertNotIn(CREATOR_INFO_URL, posted_urls)
+
+        captured: dict[str, object] = {}
+
+        def _fake_run(cmd, *, input=None, capture_output=None, check=None):
+            captured["cmd"] = cmd
+            captured["stdin"] = input
+            return type("P", (), {"returncode": 0})()
+
+        self.assertTrue(
+            sync_secret_to_github("TIKTOK_CLIENT_KEY", "sbaw0q5d9t43026tgi", repo="f-tiger/agi-site", run_fn=_fake_run)
+        )
+        self.assertEqual(captured["cmd"], ["gh", "secret", "set", "TIKTOK_CLIENT_KEY", "-R", "f-tiger/agi-site"])
+        self.assertEqual(captured["stdin"], b"sbaw0q5d9t43026tgi")
+
 
 if __name__ == "__main__":
     unittest.main()
