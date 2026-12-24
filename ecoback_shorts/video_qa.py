@@ -22,8 +22,9 @@ from PIL import Image, ImageDraw, ImageFont
 BOLD_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 REGULAR_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
-MIN_DURATION_SEC = 22.0
-MAX_DURATION_SEC = 38.0
+MIN_DURATION_SEC = 18.0
+MAX_DURATION_SEC = 27.0
+HARD_MAX_DURATION_SEC = 28.0
 
 
 def _load_font(path: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -92,10 +93,14 @@ def probe_media_streams(video_path: Path) -> dict:
     fps = float(num) / max(1.0, float(den or 1.0))
 
     issues: list[str] = []
+    if width >= height:
+        issues.append(f"non_vertical_orientation_{width}x{height}_width_gte_height")
     if (width, height) != (1080, 1920):
         issues.append(f"invalid_resolution_{width}x{height}_expected_1080x1920")
     if duration < MIN_DURATION_SEC or duration > MAX_DURATION_SEC:
         issues.append(f"duration_{duration:.2f}s_outside_{MIN_DURATION_SEC:.0f}_{MAX_DURATION_SEC:.0f}s")
+    if duration > HARD_MAX_DURATION_SEC:
+        issues.append(f"duration_{duration:.2f}s_exceeds_hard_max_{HARD_MAX_DURATION_SEC:.0f}s")
     if fps < 23.5:
         issues.append(f"low_fps_{fps:.2f}")
     if v_stream.get("codec_name") != "h264":

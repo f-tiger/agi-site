@@ -673,15 +673,30 @@ TOPIC_FAMILIES: dict[str, str] = {
 DOMAIN_COOLDOWN = 3
 SERIES_STEM_LOOKBACK = 12
 
-# Rotating title / cold-open formulas so consecutive titles never share one sentence pattern.
+# Rotating search-first German YouTube Shorts title formulas (concrete € number in first 40 chars).
 TITLE_FORMULAS: list[dict] = [
-    {"id": "viewer_question", "instruction": "Open the title AND hook_headline with a direct question to the viewer (\"Lohnt sich …?\", \"Wie viel kostet …?\"). No colon-label opening."},
-    {"id": "number_first", "instruction": "Start the title AND hook_headline with the single most surprising verified number + unit from the dossier (e.g. \"0,63 € pro Stunde: …\")."},
-    {"id": "duel", "instruction": "Frame the title AND hook_headline as a decision duel \"A oder B?\" / \"A vs. B\" between two concrete options from the dossier."},
-    {"id": "myth_check", "instruction": "Frame the title AND hook_headline as a myth check (\"Mythos …?\" / \"Stimmt das wirklich?\") about one common belief the dossier corrects."},
-    {"id": "how_to_check", "instruction": "Frame the title AND hook_headline as a practical self-check (\"So prüfst du … in 30 Sekunden\" / \"Erst messen, dann kaufen\")."},
-    {"id": "situation_scene", "instruction": "Start the title AND hook_headline with a concrete everyday situation (room, time, appliance — e.g. \"Altbau, 30 m², Januar: …\"), then the twist."},
+    {"id": "viewer_question", "instruction": "Target exact German YouTube Search query with a concrete Euro figure in the FIRST 40 chars (e.g. \"Luftentfeuchter frisst 0,37€/kWh? So sparst du 140€ im Winter #stromsparen\")."},
+    {"id": "number_first", "instruction": "Lead with the verified Euro figure + unit + search keyword inside the FIRST 40 chars (e.g. \"140€ im Winter sparen: Luftentfeuchter bei 0,37€/kWh #stromsparen\")."},
+    {"id": "duel", "instruction": "Frame as a high-intent search duel with Euro numbers inside the FIRST 40 chars (e.g. \"Heizlüfter 266€ vs. Infrarot 60€ bei 0,37€/kWh #stromsparen\")."},
+    {"id": "myth_check", "instruction": "Correct a costly search misconception with Euro contrast in the FIRST 40 chars (e.g. \"0,37€/kWh Trockner-Falle: 66€ vs. 37€ pro Winter #stromsparen\")."},
+    {"id": "how_to_check", "instruction": "Practical search-first check with Euro savings in the FIRST 40 chars (e.g. \"327€ Strom sparen als Mieter? Tarif-Check 2027 #stromsparen\")."},
+    {"id": "situation_scene", "instruction": "Concrete German room/appliance search query + Euro figure in the FIRST 40 chars (e.g. \"2 kWh Speicher ohne Förderung: 151€/Jahr bei 0,37€ #balkonkraftwerk\")."},
 ]
+
+
+def format_search_first_title(raw_title: str, euro_hook: str = "", hashtag: str = "#stromsparen") -> str:
+    """Ensure a German YouTube Shorts title places concrete Euro numbers within the first 40 chars."""
+    title = re.sub(r"\s+", " ", str(raw_title or "")).strip()
+    tag = hashtag if str(hashtag).startswith("#") else f"#{hashtag}"
+    if euro_hook and not re.search(r"€|eur", title[:40], re.I):
+        title = f"{euro_hook.strip()} — {title}"
+    # Remove trailing generic #Shorts if replacing with search-intent hashtag
+    if "#" not in title:
+        title = f"{title} {tag}"
+    if len(title) > 95:
+        head = title[: 95 - len(tag) - 1].rstrip(" ,.;:-")
+        title = f"{head} {tag}"
+    return title
 
 
 def series_stem(url: str) -> str:
@@ -1061,7 +1076,7 @@ Write EXACTLY 5 punchy spoken High German sentences ("beats"), each 9–13 words
 - Beat 5 (22.0–26.0s 1-Tap Bio Funnel & Short-Code CTA): Direct mobile viewers clearly to tap `@ecobackde` and open `Rechner Nummer {short_code or "01"}` via the profile link (e.g. "Tippe auf @ecobackde — Link im Profil, Rechner Nummer {short_code or "01"}, kostenlos mit eigenen Werten prüfen.").
 
 Return ONLY valid JSON with these exact keys:
-- "title": Search-optimized German YouTube Short title (front-load main keyword in first 42 chars, German comma decimals, end with "#Shorts", max 88 chars).
+- "title": Search-first German YouTube Short title targeting exact German search queries with concrete Euro numbers in the FIRST 40 characters (e.g. "Luftentfeuchter frisst 0,37€/kWh? So sparst du 140€ im Winter #stromsparen", max 92 chars).
 - "hook_headline": Crisp 5–8 word cold-open top headline (max 56 chars, e.g. "Trockner vs. Entfeuchter: Wer spart im Winter wirklich?").
 - "midpoint_badge_kicker": Short uppercase kicker for the 50% thumbnail focal badge (max 24 chars, e.g. "STROMKOSTEN JE LADUNG").
 - "midpoint_badge_hero": Giant 3–5 word mobile-legible hero number for YouTube's 50% auto-thumbnail (max 22 chars, e.g. "0,70 € statt 1,85 €" or "Ab 12,6 °C Schimmel").
@@ -1079,9 +1094,9 @@ Return ONLY valid JSON with these exact keys:
 - "beats": Array of EXACTLY 5 spoken German sentences (9–13 words each, max 95 chars per sentence, digits + units, zero clickbait ALL-CAPS).
 - "veo_prompt": Photorealistic silent 9:16 Shot A cinematography prompt tightly matching this episode's topic based on: "{shot_a_seed}" (no human faces, no text).
 - "veo_prompt_b": Photorealistic silent 9:16 Shot B macro cinematography prompt (DIFFERENT focal length & framing from Shot A, bright high-contrast subject for YouTube's 50% thumbnail) based on: "{shot_b_seed}" (no human faces, no text).
-- "description": Search-rich German YouTube description summarizing the Euro/bauphysik numbers + 1-tap hub {BIO_GO_YOUTUBE_URL} + canonical guide {target_url}.
-- "tags": Array of 10 precise German DACH search tags including "Shorts".
-- "pinned_comment": Helpful 2-sentence German note pointing mobile viewers to @ecobackde profile link {BIO_GO_URL} (Rechner #{short_code or "01"}) and desktop viewers to {target_url}.
+- "description": Search-rich German YouTube description summarizing the Euro/bauphysik numbers + clean direct link to the matching calculator {target_url} + 1-tap hub {BIO_GO_YOUTUBE_URL}.
+- "tags": Array of 10 precise German DACH search tags including "Shorts" and "stromsparen".
+- "pinned_comment": Helpful 2-sentence German note with clean direct link to the matching calculator {target_url} and mobile profile link {BIO_GO_URL} (Rechner #{short_code or "01"}).
 """
 
     last_err = None
@@ -1246,7 +1261,69 @@ def build_youtube_credentials() -> Credentials:
     return creds
 
 
+SHORT_MIN_DURATION_SEC = 18.0
+SHORT_TARGET_MAX_DURATION_SEC = 27.0
+SHORT_HARD_MAX_DURATION_SEC = 28.0
+SHORT_EXPECTED_WIDTH = 1080
+SHORT_EXPECTED_HEIGHT = 1920
+
+
+def assert_short_video_format(video_path: Path) -> dict:
+    """Physical ffprobe gate: abort upload if non-vertical (width >= height), wrong resolution, or duration outside 18.0-28.0s."""
+    vp = Path(video_path)
+    if not vp.is_file():
+        raise RuntimeError(f"SHORT_FORMAT_ABORT: video file not found: {vp}")
+    proc = subprocess.run(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-show_entries",
+            "stream=width,height:format=duration",
+            "-of",
+            "json",
+            str(vp),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"SHORT_FORMAT_ABORT: ffprobe failed ({proc.returncode}): {proc.stderr.strip()[:300]}")
+    data = json.loads(proc.stdout or "{}")
+    streams = data.get("streams") or []
+    if not streams:
+        raise RuntimeError(f"SHORT_FORMAT_ABORT: no video stream detected in {vp}")
+    width = int(streams[0].get("width") or 0)
+    height = int(streams[0].get("height") or 0)
+    duration = float((data.get("format") or {}).get("duration") or 0.0)
+
+    errors: list[str] = []
+    if width >= height:
+        errors.append(f"horizontal/square aspect ratio ({width}x{height}; width must be < height)")
+    if (width, height) != (SHORT_EXPECTED_WIDTH, SHORT_EXPECTED_HEIGHT):
+        errors.append(f"unexpected resolution ({width}x{height}; required {SHORT_EXPECTED_WIDTH}x{SHORT_EXPECTED_HEIGHT})")
+    if duration < SHORT_MIN_DURATION_SEC:
+        errors.append(f"duration too short ({duration:.2f}s < {SHORT_MIN_DURATION_SEC:.1f}s)")
+    if duration > SHORT_HARD_MAX_DURATION_SEC:
+        errors.append(f"duration too long ({duration:.2f}s > {SHORT_HARD_MAX_DURATION_SEC:.1f}s hard cap; target {SHORT_MIN_DURATION_SEC:.0f}-{SHORT_TARGET_MAX_DURATION_SEC:.0f}s)")
+
+    if errors:
+        raise RuntimeError(f"SHORT_FORMAT_ABORT for {vp.name}: " + "; ".join(errors))
+
+    return {
+        "passed": True,
+        "width": width,
+        "height": height,
+        "duration_sec": round(duration, 2),
+        "target_window": f"{SHORT_MIN_DURATION_SEC:.1f}-{SHORT_TARGET_MAX_DURATION_SEC:.1f}s",
+    }
+
+
 def upload_to_youtube(youtube, video_path: Path, meta: dict) -> tuple[str, str]:
+    # Physical pre-upload gate: NEVER upload horizontal or >28s Shorts
+    assert_short_video_format(video_path)
     body = {
         "snippet": {
             "title": str(meta["title"])[:100],
