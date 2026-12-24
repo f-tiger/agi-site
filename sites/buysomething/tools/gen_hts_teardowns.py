@@ -46,8 +46,8 @@ TRADETWIN_HTML_PATH = SITE_DIR / "tradetwin.html"
 ZH_TRADETWIN_HTML_PATH = SITE_DIR / "zh" / "tradetwin.html"
 PACKS_DIR = SITE_DIR / "packs"
 
-STATIC_LASTMOD = "2026-12-21"
-MAX_TEARDOWN_PAGES = 20
+STATIC_LASTMOD = "2026-12-24"
+MAX_TEARDOWN_PAGES = 31
 PRIORITY_BRIDGE_SLUGS = (
     "veg-chopper",
     "led-mask",

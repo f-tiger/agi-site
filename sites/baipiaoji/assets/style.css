@@ -1254,3 +1254,23 @@ a.aw-chip:hover { border-color: var(--ink-2); color: var(--ink); }
   .bpj-dev-cross { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Post-submit binary 2-card layout & collapsed secondary drawer (fixes 0/123 choice overload) */
+.badge-compare-grid[data-compact="1"] { padding: 8px 10px; gap: 8px; }
+.badge-compare-grid[data-compact="1"] ul { margin: 4px 0 0 16px; font-size: 12.2px; }
+.jtbd-binary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.jtbd-binary-grid > .jtbd-track { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.post-submit-more-options { margin-top: 12px; border: 1px dashed var(--line); border-radius: 10px; padding: 6px 12px; background: rgba(15, 23, 42, 0.02); }
+.post-submit-more-options > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 12.8px; font-weight: 700; color: var(--ink-2); }
+.post-submit-more-body { padding: 6px 0 8px; }
+
+/* Mobile <=640px fold tightening: surface directory & quota comparison inside first 375px screen */
+@media (max-width: 640px) {
+  .jtbd-binary-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-top: 14px; }
+  .hero h1 { font-size: clamp(24px, 6.8vw, 32px); letter-spacing: -0.8px; line-height: 1.15; }
+  .hero > .hero-inner > p,
+  .hero .answer { margin-top: 8px; font-size: 13.8px; line-height: 1.55; }
+  .ask { margin-top: 12px; }
+  .detail-head { gap: 10px; }
+  .detail-stage .answer { margin: 10px 0; font-size: 13.8px; line-height: 1.55; }
+}
