@@ -49,7 +49,7 @@ jobs:
           git config user.name 'Claude'
           git config user.email 'noreply@anthropic.com'
           git add sites/agiscorecard/odds-snapshot.json sites/agiscorecard/odds-history.json sites/agiscorecard/agi-odds-vs-evidence.html sites/agiscorecard/sitemap.xml
-          git diff --cached --quiet || { git commit -m "chore(odds): 预测市场赔率快照(runner 取,带 fetched 时间戳)"; for i in 1 2 3; do git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0; echo "push retry $i failed, backing off..."; sleep $((i*3)); done; exit 1; }
+          git diff --cached --quiet || { git commit -m "chore(odds): 预测市场赔率快照(runner 取,带 fetched 时间戳) [skip ci]"; for i in 1 2 3; do git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0; echo "push retry $i failed, backing off..."; sleep $((i*3)); done; exit 1; }
 
   board:
     # 与 odds 无依赖:两个 job 写不同的文件,各自 rebase 后推送;odds 红了不该拖掉共识板。
@@ -115,4 +115,4 @@ jobs:
           for f in market-board.json agi-consensus.json agi-prediction-markets.html sunwatch-track-record.json calibration.html sitemap.xml llms.txt; do
             [ -f "sites/agiscorecard/$f" ] && git add "sites/agiscorecard/$f" || true
           done
-          git diff --cached --quiet || { git commit -m "chore(odds): AGI 共识板 + 校准页快照(runner 取,带 fetched 时间戳)"; for i in 1 2 3; do git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0; echo "push retry $i failed, backing off..."; sleep $((i*3)); done; exit 1; }
+          git diff --cached --quiet || { git commit -m "chore(odds): AGI 共识板 + 校准页快照(runner 取,带 fetched 时间戳) [skip ci]"; for i in 1 2 3; do git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0; echo "push retry $i failed, backing off..."; sleep $((i*3)); done; exit 1; }

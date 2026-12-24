@@ -1464,7 +1464,7 @@ jobs:
             git config user.name "Claude"
             git config user.email "noreply@anthropic.com"
             git add docs/trend-radar.md
-            git commit -m "chore: daily trend radar"
+            git commit -m "chore: daily trend radar [skip ci]"
             # The injectors rewrote site files earlier in this same job, so the
             # tree is never clean here — autostash rebases around them instead of
             # refusing, and leaves them in place for the IndexNow diff below.

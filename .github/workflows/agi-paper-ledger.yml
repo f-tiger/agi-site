@@ -75,7 +75,7 @@ jobs:
           python3 tools/fleet/opc_git_ship.py \
             --repo . \
             --role agi-paper-ledger \
-            --message "chore(ledger): paper-trading ledger $(date -u +%F) (runner 取复权日线,确定性重算)" \
+            --message "chore(ledger): paper-trading ledger $(date -u +%F) (runner 取复权日线,确定性重算) [skip ci]" \
             --paths sites/agiscorecard/paper-ledger.json
 
       - name: Executor contract tests (mock broker, no order leaves the runner)
@@ -117,7 +117,7 @@ jobs:
           python3 tools/fleet/opc_git_ship.py \
             --repo . \
             --role agi-public-portfolio \
-            --message 'chore(agi): update registered portfolio observation' \
+            --message 'chore(agi): update registered portfolio observation [skip ci]' \
             --paths sites/agiscorecard/portfolio-assets/snapshot.json
           # GITHUB_TOKEN pushes do not start push workflows; explicitly dispatch once.
           gh workflow run deploy-agiscorecard.yml --ref main
