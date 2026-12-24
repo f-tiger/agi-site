@@ -240,7 +240,10 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         f"{btn_scan}</button>"
         "</form>"
         f'<nav aria-label="{nav_aria}" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">{pills}</nav>'
-        f'<p style="margin:0;font-size:11.5px;color:var(--muted,#94a3b8);">{disc}</p>'
+        f'<p style="margin:0;font-size:11.5px;color:var(--muted,#94a3b8);">{disc} · '
+        '<a href="https://x.com/Edison4Tp" target="_blank" rel="noopener noreferrer" '
+        'data-matrix-bridge="x_edison4tp" style="color:var(--accent,#8b5cf6);text-decoration:underline;font-weight:600;">'
+        f'{"关注 @Edison4Tp (X) 追踪每周评测更新 ↗" if lang == "zh" else "Follow @Edison4Tp on X for weekly benchmark drops ↗"}</a></p>'
         "</aside>"
         "<!-- agi-bofu-bridge:end -->\n"
     )

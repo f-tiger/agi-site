@@ -7414,6 +7414,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           <div id="livePreflightBox" class="receipt-diag-box" hidden></div>
           <div class="receipt-cta-row" style="margin-top:6px">
             <a id="postSubmitSiteReadyLink" class="receipt-btn-secondary" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit_post&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_submit">${zh ? '🔍 免费查看官网预检报告 ↗' : '🔍 View free site preflight report ↗'}</a>
+            <a id="postSubmitShareXLink" class="receipt-btn-secondary" href="https://x.com/intent/tweet?text=${encodeURIComponent(zh ? '刚把我们的 AI 工具提交到了白嫖计免费额度核实目录（via @Edison4Tp）— 免费查看官方额度与核实状态：' : 'Just submitted our AI tool to BaiPiaoJi’s verified free-tier directory (via @Edison4Tp) — check official free quotas & listing status:')}&amp;url=${encodeURIComponent(zh ? 'https://baipiaoji.com/' : 'https://baipiaoji.com/en/')}&amp;via=Edison4Tp" target="_blank" rel="noopener noreferrer" data-x-share-intent="bpj_submit">${zh ? '𝕏 分享收录进展到 X (@Edison4Tp) ↗' : '𝕏 Share on X (@Edison4Tp) ↗'}</a>
           </div>
           <div id="postSubmitAccountClaim" style="margin:10px 0 0;padding:10px 12px;border-radius:9px;background:rgba(15,23,42,.04);border:1px dashed rgba(37,99,235,.35);font-size:12.8px;line-height:1.55">
             <strong id="postSubmitAccountTitle">${zh ? '📌 绑定免费厂商账户（免重填邮箱）：' : '📌 Claim in your free Founder Console (no re-typing):'}</strong>
@@ -7489,6 +7490,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           <h3 id="submit-preflight-title">${zh ? '先测一下你的官网无障碍合规与 AI 搜索可发现性' : 'Check your site’s accessibility & AI search discoverability'}</h3>
           <p>${zh ? '免费秒级检测 DOM 无障碍项、llms.txt 与 JSON-LD 结构化元数据，不影响本站收录审核：' : 'Free instant scan for DOM accessibility, llms.txt & JSON-LD crawler readiness (independent of BPJ review):'}</p>
           <a class="maker-preflight-cta" id="submitPreflightCta" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=tool_submit&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_submit">${zh ? '🔍 免费查看官网预检报告 ↗' : '🔍 View free site preflight report ↗'}</a>
+          <p style="margin:10px 0 0;font-size:12px;color:var(--muted)">${zh ? '追踪每周 AI 免费额度核实与目录更新：' : 'Track weekly verified AI free-tier updates: '}<a href="https://x.com/Edison4Tp" target="_blank" rel="noopener noreferrer" data-x-follow-link="bpj_submit" style="font-weight:700;color:#2453d4">${zh ? '关注 @Edison4Tp (X) ↗' : 'Follow @Edison4Tp on X ↗'}</a></p>
         </aside>
       </div>
     </div>
@@ -7824,6 +7826,19 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           statusMsg.textContent=ZH
             ?('🎉 徽章核验通过'+svgNote+'（tier: badge_verified_fasttrack）！已自动转入 7 天优先人工核实队列（跳过 30 天常规排队）。')
             :('🎉 Badge verified'+svgNote+' (tier: badge_verified_fasttrack)! Upgraded to the 7-day priority editorial review queue.');
+          var xBadgeLink=document.createElement('a');
+          var xBadgeText=ZH
+            ?'我们刚通过了白嫖计官方免费额度目录的实时徽章核验（via @Edison4Tp），已进入 7 天优先收录通道：'
+            :'Just earned our verified self-hosted badge on BaiPiaoJi’s AI free-tier directory (via @Edison4Tp) for 7-day priority review:';
+          var xBadgeTarget=ZH?'https://baipiaoji.com/':'https://baipiaoji.com/en/';
+          xBadgeLink.href='https://x.com/intent/tweet?text='+encodeURIComponent(xBadgeText)+'&url='+encodeURIComponent(xBadgeTarget)+'&via=Edison4Tp';
+          xBadgeLink.target='_blank';
+          xBadgeLink.rel='noopener noreferrer';
+          xBadgeLink.setAttribute('data-x-share-intent','bpj_badge_verified');
+          xBadgeLink.style.cssText='display:inline-flex;align-items:center;margin-left:8px;font-weight:700;color:#1d4ed8;text-decoration:underline';
+          xBadgeLink.textContent=ZH?'𝕏 晒徽章到 X (@Edison4Tp) ↗':'𝕏 Share badge on X (@Edison4Tp) ↗';
+          xBadgeLink.addEventListener('click',function(){emitBiz('/biz/share-x/badge');});
+          statusMsg.appendChild(xBadgeLink);
           emitBiz('/biz/badge/verify-ok');
           if(window.bpjTrackKeyEvent)window.bpjTrackKeyEvent('badge_verified_fasttrack',{targetDomain:'baipiaoji.com',slotPosition:'submit_page'});
           return;
@@ -8297,6 +8312,19 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       }
       var srLink=document.getElementById('postSubmitSiteReadyLink'), liveBox=document.getElementById('livePreflightBox');
       if(srLink)srLink.textContent=ZH?'🔍 免费查看官网预检报告 ↗':'🔍 View free site preflight report ↗';
+      var shareXLink=document.getElementById('postSubmitShareXLink');
+      if(shareXLink){
+        var safeName=String((acceptedTool&&acceptedTool.name)||'').replace(/[\\r\\n]+/g,' ').replace(/https?:\\/\\/\\S+/gi,'').trim().slice(0,50);
+        var shareBody=ZH
+          ?(safeName?('刚把「'+safeName+'」提交到了白嫖计官方免费额度核实目录（via @Edison4Tp）— 免费查看官方额度与核实排期：'):'刚把我们的 AI 工具提交到了白嫖计免费额度核实目录（via @Edison4Tp）— 免费查看官方额度与核实状态：')
+          :(safeName?('Just submitted '+safeName+' to BaiPiaoJi’s verified AI free-tier directory (via @Edison4Tp) — check official free quotas & listing status:'):'Just submitted our AI tool to BaiPiaoJi’s verified free-tier directory (via @Edison4Tp) — check official free quotas & listing status:');
+        var shareUrl=ZH?'https://baipiaoji.com/':'https://baipiaoji.com/en/';
+        shareXLink.href='https://x.com/intent/tweet?text='+encodeURIComponent(shareBody)+'&url='+encodeURIComponent(shareUrl)+'&via=Edison4Tp';
+        if(!shareXLink.dataset.xBound){
+          shareXLink.dataset.xBound='1';
+          shareXLink.addEventListener('click',function(){emitBiz('/biz/share-x/submit');});
+        }
+      }
       var cleanOrigin=rsiPrefillSiteReady(acceptedTool?acceptedTool.url:'');
       if(cleanOrigin){
         runLivePreflight(cleanOrigin, liveBox, srLink);
