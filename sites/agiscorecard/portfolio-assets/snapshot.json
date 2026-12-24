@@ -1087,12 +1087,12 @@
       ]
     }
   ],
-  "attempted_at": "2026-12-23T02:51:15.922446+00:00",
+  "attempted_at": "2026-12-24T02:54:01.998816+00:00",
   "errors": [],
   "provider": "Yahoo Finance adjusted daily closes",
   "registered_date": "2026-10-03",
   "entry_session": "2026-10-02",
-  "status": "tracking",
+  "status": "stale",
   "last_success_at": "2026-12-23T02:51:15.922446+00:00",
   "entry_adjusted_close": {
     "AMD": 633.9099731445312,
@@ -1110,5 +1110,6 @@
     "SPY": 767.138916015625,
     "QQQ": 748.274169921875,
     "TQQQ": 81.01000213623047
-  }
+  },
+  "failure_reason": "incomplete_shared_window"
 }
