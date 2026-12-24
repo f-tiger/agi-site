@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-23T09:09:33Z",
+  "checkedAt": "2026-12-24T09:27:30Z",
   "sources": [
     {
       "id": "codex",
       "name": "Codex CLI",
       "repo": "openai/codex",
       "sourceUrl": "https://github.com/openai/codex/releases",
-      "checkedAt": "2026-12-23T09:09:33Z",
-      "lastSuccessAt": "2026-12-23T09:09:33Z",
+      "checkedAt": "2026-12-24T09:27:30Z",
+      "lastSuccessAt": "2026-12-24T09:27:30Z",
       "coverageSince": "2026-11-20T15:21:56Z",
       "releases": [
         {
@@ -205,7 +205,7 @@
         }
       ],
       "error": null,
-      "anchorId": 493867928,
+      "anchorId": 495574883,
       "status": "ok",
       "backlog": null
     },
@@ -214,10 +214,22 @@
       "name": "Claude Code",
       "repo": "anthropics/claude-code",
       "sourceUrl": "https://github.com/anthropics/claude-code/releases",
-      "checkedAt": "2026-12-23T09:09:33Z",
-      "lastSuccessAt": "2026-12-23T09:09:33Z",
+      "checkedAt": "2026-12-24T09:27:30Z",
+      "lastSuccessAt": "2026-12-24T09:27:30Z",
       "coverageSince": "2026-11-20T15:21:56Z",
       "releases": [
+        {
+          "id": 495551376,
+          "tag": "v2.1.358",
+          "version": "2.1.358",
+          "publishedAt": "2026-12-24T03:55:01Z",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+          "checks": {
+            "officialSource": true,
+            "stableRelease": true,
+            "publicationTime": true
+          }
+        },
         {
           "id": 493905807,
           "tag": "v2.1.357",
@@ -748,7 +760,7 @@
         }
       ],
       "error": null,
-      "anchorId": 493905807,
+      "anchorId": 495551376,
       "status": "ok",
       "backlog": null
     }
