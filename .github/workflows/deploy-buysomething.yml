@@ -9,7 +9,22 @@ on:
     - cron: "0 4 * * 1"   # Weekly Monday 04:00 UTC: refresh CPSC recalls (<14d gate), USITC HTS, S301 ladder & weekly sample-2026-W*.csv GEO dataset
   push:
     branches: [main]
-    paths: ["tools/fleet/worker-budget-routing*", 'tools/fleet-analytics/**', 'tools/fleet-account/**', 'tools/fleet/mcp-liveness-optout*', '.github/scripts/deploy-main-guard*', "sites/buysomething/**", ".github/workflows/deploy-buysomething.yml"]
+    paths:
+      - "tools/fleet/worker-budget-routing*"
+      - "tools/fleet-analytics/**"
+      - "tools/fleet-account/**"
+      - "tools/fleet/mcp-liveness-optout*"
+      - ".github/scripts/deploy-main-guard*"
+      - "sites/buysomething/**"
+      - "!sites/buysomething/data/expansion-queue.json"
+      - "!ecoback_shorts/**"
+      - "!docs/opc-*.md"
+      - "!data/opc-*"
+      - "!data/opc-eval/**"
+      - "!data/rsi-company/**"
+      - "!data/cmo-monitor/**"
+      - "!data/fleet-*.json"
+      - ".github/workflows/deploy-buysomething.yml"
   workflow_dispatch:
     inputs:
       skip_trends:

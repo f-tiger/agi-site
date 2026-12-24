@@ -21,6 +21,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: tds-traffic
+  cancel-in-progress: false
+
 jobs:
   record:
     runs-on: ubuntu-latest

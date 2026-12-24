@@ -21,7 +21,7 @@ on:
 
 concurrency:
   group: fleet-heartbeat
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
