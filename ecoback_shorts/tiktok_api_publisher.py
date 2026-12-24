@@ -717,7 +717,13 @@ def _safe_json(resp: Any) -> dict[str, Any]:
 
 TRUSTED_TIKTOK_UPLOAD_HOST_SUFFIXES: tuple[str, ...] = (
     "tiktokapis.com",
+    "tiktokapis.us",
+    "tiktokapis.eu",
     "tiktokv.com",
+    "tiktokv.us",
+    "tiktokv.eu",
+    "tiktokv-us.com",
+    "tiktokv-eu.com",
     "tiktokcdn.com",
     "tiktokcdn-us.com",
     "tiktokcdn-eu.com",

@@ -375,6 +375,21 @@ class TestTikTokApiPublisher(unittest.TestCase):
         self.assertEqual(captured["cmd"], ["gh", "secret", "set", "TIKTOK_CLIENT_KEY", "-R", "f-tiger/agi-site"])
         self.assertEqual(captured["stdin"], b"sbaw0q5d9t43026tgi")
 
+        from ecoback_shorts.tiktok_api_publisher import TikTokApiError, _validate_tiktok_upload_url
+
+        self.assertEqual(
+            _validate_tiktok_upload_url("https://open-upload.tiktokapis.us/upload?upload_id=abc"),
+            "https://open-upload.tiktokapis.us/upload?upload_id=abc",
+        )
+        self.assertEqual(
+            _validate_tiktok_upload_url("https://open-upload.tiktokapis.eu/upload?upload_id=xyz"),
+            "https://open-upload.tiktokapis.eu/upload?upload_id=xyz",
+        )
+        with self.assertRaises(TikTokApiError):
+            _validate_tiktok_upload_url("https://evil.example/upload")
+        with self.assertRaises(TikTokApiError):
+            _validate_tiktok_upload_url("http://open-upload.tiktokapis.us/upload")
+
 
 if __name__ == "__main__":
     unittest.main()
