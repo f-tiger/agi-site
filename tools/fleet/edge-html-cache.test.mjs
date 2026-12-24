@@ -54,6 +54,8 @@ test('bypasses private/auth/API/member/jarvis/DPP/analytics-assets paths', () =>
     '/01/04260000000012',
     '/p/demo',
     '/e',
+    '/mcp',
+    '/mcp/v1',
   ]) {
     assert.equal(isCacheablePublicHtmlRequest(req('https://agiscorecard.com' + path)), false, path);
   }

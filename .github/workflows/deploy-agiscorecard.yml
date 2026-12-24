@@ -58,8 +58,7 @@ on:
   # 本站最长可以 7 天不重建,只能等 heartbeat 的 7 天线来救。
   # 注入器与生成器都是幂等的:平静的一天重建出字节相同的产物,照常部署,不改变什么。
   schedule:
-    # Downgraded 2026-12-24: Mon/Thu fallback (push & manual dispatch unchanged).
-    - cron: "50 2 * * 1,4"
+    - cron: "50 2 * * *"
 
 concurrency:
   group: deploy-agiscorecard

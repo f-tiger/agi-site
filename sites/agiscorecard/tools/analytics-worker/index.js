@@ -21,7 +21,6 @@ import {mcpUsageResponse,mcpUsageSignal,recordMcpUsage} from './mcp-usage.mjs';
 import {skillshieldRoute} from '../skillshield/server.mjs';
 import {SHIELD_HEADER,markLoader,scannerResponse,shieldHtml,shieldReason} from '../../../../tools/fleet-analytics/shield.mjs';
 import {handleD1TtlRequest} from '../../../../tools/fleet/d1-ttl-worker.mjs';
-import {ACTIVE_HTML_CACHE_CONTROL,withEdgeHtmlCache} from '../../../../tools/fleet/edge-html-cache.mjs';
 // First-party analytics for agiscorecard.com. This runs ALONGSIDE GA4, never instead
 // of it (owner rule, 2026-08-05): two independent channels, so either one failing
 // leaves the other still recording. The beacon below wraps gtag() and forwards a copy
@@ -1529,16 +1528,4 @@ export function markdownCanonical(pathname) {
   return pathname === '/index.md' ? '/' : pathname.slice(0,-3);
 }
 
-const edgeCachedWorker = {
-  ...fleetWrappedWorker,
-  async fetch(request, env, ctx) {
-    return withEdgeHtmlCache(
-      request,
-      ctx,
-      () => fleetWrappedWorker.fetch(request, env, ctx),
-      {cacheControl: ACTIVE_HTML_CACHE_CONTROL, cacheKeyPrefix: 'agi-html-v1'},
-    );
-  },
-};
-
-export default withMonitorOptOut(withFleetAccount(edgeCachedWorker, agiMemberRequest));
+export default withMonitorOptOut(withFleetAccount(fleetWrappedWorker,agiMemberRequest));

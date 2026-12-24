@@ -1,10 +1,11 @@
 name: MOSS (L4 CEO) Deterministic Tri-Cameral Watchdog
 
 on:
-  schedule:
-    # Downgraded 2026-12-24: once daily off-peak (00:30 UTC) to cut 50% Playwright runner load;
-    # opc-ga4-daily-refresh.yml stays 2x/day (04:15 & 14:15 UTC) to keep <=18h GA4 SLA green.
-    - cron: '30 0 * * *'
+  # Suspended 2026-12-24 per owner directive: 4-house Automations are paused,
+  # so MOSS watchdog schedule is paused to stop Playwright runner & main commit churn.
+  # Re-enable schedule or run manually via workflow_dispatch when 4-house resumes.
+  # schedule:
+  #   - cron: '30 0 * * *'
   workflow_dispatch:
     inputs:
       force_telegram:

@@ -28,9 +28,10 @@ const PRIVATE_PREFIXES = [
   '/report',
   '/workspace',
   '/check/',
+  '/mcp/',
 ];
 
-const PRIVATE_EXACT = new Set(['/api', '/auth', '/e', '/__selftest']);
+const PRIVATE_EXACT = new Set(['/api', '/auth', '/e', '/mcp', '/__selftest']);
 
 const SESSION_COOKIE_RE = /(?:^|;\s*)(?:fleet_session|fleet_flow|bpj_session|bpj_account|member_session|member_key|sr_session|__Host-|__Secure-)/i;
 

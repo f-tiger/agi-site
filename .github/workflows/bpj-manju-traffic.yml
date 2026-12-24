@@ -1,8 +1,10 @@
 name: BPJ Manju homepage traffic
 on:
-  schedule:
-    # Downgraded 2026-12-24 (GA4 audit: 4 manju_official_open / 30d): daily instead of 24x/day.
-    - cron: '23 5 * * *'
+  # Suspended 2026-12-24: /manju/ and /manju/* are retired at the Cloudflare edge
+  # (HTTP 410 Gone, noindex; verified in deploy-baipiaoji.yml). Polling Cloudflare
+  # GraphQL for HTTP 200 on /manju/ has zero signal; keep workflow_dispatch only.
+  # schedule:
+  #   - cron: '23 5 * * *'
   workflow_dispatch:
 permissions:
   contents: read

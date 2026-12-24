@@ -2,8 +2,9 @@ name: OPC GA4-First Daily Page-Level Operator Refresh
 
 on:
   schedule:
-    # 04:15 UTC (45m before 21:00 PST Rainmaker/22:00 IC/23:00 MOSS) & 14:15 UTC (45m before 07:00 PST CRO)
-    - cron: '15 4,14 * * *'
+    # Downgraded 2026-12-24 while 4-house Automations & MOSS watchdog are paused:
+    # once daily (04:15 UTC) keeps fresh denoised GA4 truth with 50% fewer main commits.
+    - cron: '15 4 * * *'
   workflow_dispatch:
 
 permissions:
