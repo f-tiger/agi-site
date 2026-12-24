@@ -51,7 +51,8 @@ on:
   # 过滤显式排除、又被 assemble-dist.sh 排除,所以它们在结构上到不了线上。
   # 这条 cron 是本站唯一不经过任何 AI 会话的发布路径。
   schedule:
-    - cron: "20 7 * * *"
+    # Downgraded 2026-12-24: Mon/Thu fallback (push & manual dispatch unchanged).
+    - cron: "20 7 * * 1,4"
 
 permissions:
   contents: read

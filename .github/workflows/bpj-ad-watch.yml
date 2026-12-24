@@ -18,7 +18,8 @@ on:
     # health receipts stale. GitHub documents that schedules near the start of
     # an hour can be delayed or dropped under load. Move the unchanged 12/day
     # trigger away from that window; do not add a cron or relax health expiry.
-    - cron: '37 */2 * * *'
+    # Downgraded 2026-12-24: every 3h (8x/day vs 12x/day) while preserving the 4-hour readiness threshold.
+    - cron: '37 */3 * * *'
   workflow_dispatch:
     inputs:
       mode:

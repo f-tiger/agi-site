@@ -5,7 +5,8 @@ name: Fleet US trends trigger (daily)
 # 循环之前。外部副作用挂 schedule 不挂 push;一次外部抓取服务三站 = 最省礼貌。
 on:
   schedule:
-    - cron: '45 3 * * *'
+    # Downgraded 2026-12-24: Mon/Thu 2x/week instead of daily to cut main snapshot churn by 71%.
+    - cron: '45 3 * * 1,4'
   workflow_dispatch:
     inputs:
       full:

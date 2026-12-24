@@ -5,7 +5,8 @@ name: getecoback DE, GB, NL and AU trend evidence (daily)
 # receipts and technical audits without refreshing committed snapshots.
 on:
   schedule:
-    - cron: '30 4 * * *'
+    # Downgraded 2026-12-24: Mon/Thu 2x/week instead of daily to cut main snapshot churn by 71%.
+    - cron: '30 4 * * 1,4'
   workflow_dispatch:
     inputs:
       evidence_only:

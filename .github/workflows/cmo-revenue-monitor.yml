@@ -2,7 +2,8 @@ name: Autonomous CMO Revenue & Funnel Monitor (6h Loop)
 
 on:
   schedule:
-    - cron: '15 */6 * * *'
+    # Downgraded 2026-12-24 (GA4/Creem audit: $0 paid orders): daily instead of 4x/day main commits.
+    - cron: '15 5 * * *'
   workflow_dispatch:
 
 permissions:
