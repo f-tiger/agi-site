@@ -21,8 +21,11 @@ test('reviewed routing retains dynamic/auth/HTML boundaries and provider limits'
 });
 test('asset analytics protections match the existing Worker contract',()=>{
  const expected=protectAnalyticsResponse(new Response('fixture')).headers;
- for(const [name,value] of Object.entries(analyticsHeaders))assert.equal(value,expected.get(name),name);
- for(const site of Object.keys(policy.sites))if(analyticsBypassFor(site).length)assert(headerBlock(site,[]).includes('Cache-Control: public, max-age=0, must-revalidate, no-transform'));
+ for(const [name,value] of Object.entries(analyticsHeaders)){
+  if(name==='Cache-Control'){assert.match(value,/no-transform/);assert.match(value,/s-maxage=86400/);continue;}
+  assert.equal(value,expected.get(name),name);
+ }
+ for(const site of Object.keys(policy.sites))if(analyticsBypassFor(site).length)assert(headerBlock(site,[]).includes('Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400, no-transform'));
  assert.equal(analyticsBypassFor('localebatch').length,0,'Keep analytics behind Worker when existing global CSP/header rules overlap');
 });
 

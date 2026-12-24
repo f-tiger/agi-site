@@ -8,7 +8,9 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 export const policy=JSON.parse(readFileSync(new URL('./worker-budget-routing.json',import.meta.url),'utf8'));
 export function readConfig(site){return JSON.parse(readFileSync(resolve(root,'sites',site,'wrangler.jsonc'),'utf8').replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,(match,string)=>string||''));}
 export const analyticsHeaders={
- 'Cache-Control':'public, max-age=0, must-revalidate, no-transform',
+ // Versioned (?v=<hash>) static analytics modules/styles bypass the Worker and can safely
+ // cache at the edge for 24h while keeping no-transform; frame.html stays Worker-first at max-age=0.
+ 'Cache-Control':'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400, no-transform',
  'X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',
  'Content-Security-Policy':"default-src 'none'; script-src 'self' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; img-src https://*.google-analytics.com; frame-ancestors 'self'; base-uri 'none'; form-action 'none'",
  'X-Frame-Options':'SAMEORIGIN'

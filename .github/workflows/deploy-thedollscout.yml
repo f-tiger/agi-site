@@ -12,6 +12,7 @@ on:
       - "tools/fleet-analytics/**"
       - "tools/fleet-account/**"
       - "tools/fleet/pages-*"
+      - "tools/fleet/edge-html-cache.mjs"
       - "tools/fleet/mcp-liveness-optout*"
       - ".github/scripts/deploy-main-guard*"
       - "tools/revenue-studio/**"

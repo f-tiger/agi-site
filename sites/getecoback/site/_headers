@@ -1,81 +1,36 @@
 /assets/search-index.json
   X-Robots-Tag: noindex
 
+# FLEET-MEMBER-HEADERS
 /members.html*
   Cache-Control: no-store
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
-
 /en/members.html*
   Cache-Control: no-store
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
-
 /it/members.html*
   Cache-Control: no-store
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+# /FLEET-MEMBER-HEADERS
 
-/members.html*
-  Cache-Control: no-store
-  Referrer-Policy: no-referrer
-  X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
-
-/en/members.html*
-  Cache-Control: no-store
-  Referrer-Policy: no-referrer
-  X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
-
-/it/members.html*
-  Cache-Control: no-store
-  Referrer-Policy: no-referrer
-  X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
-
-/members.html*
-  Cache-Control: no-store
-  Referrer-Policy: no-referrer
-  X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
-
-/en/members.html*
-  Cache-Control: no-store
-  Referrer-Policy: no-referrer
-  X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
-
-/it/members.html*
-  Cache-Control: no-store
-  Referrer-Policy: no-referrer
-  X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
-
-/members.html*
-  Cache-Control: no-store
-  Referrer-Policy: no-referrer
-  X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
-
-/en/members.html*
-  Cache-Control: no-store
-  Referrer-Policy: no-referrer
-  X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
-
-/it/members.html*
-  Cache-Control: no-store
-  Referrer-Policy: no-referrer
-  X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+# FLEET-GA4-HEADERS
+/analytics-assets/frame.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  X-Robots-Tag: noindex, nofollow
+/analytics-assets/frame
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  X-Robots-Tag: noindex, nofollow
+# /FLEET-GA4-HEADERS
 
 # FLEET-WORKER-STATIC-HEADERS
 /analytics-assets/*
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400, no-transform
   X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
@@ -130,12 +85,3 @@
 /js/*.js
   Cache-Control: public, max-age=86400
 # /FLEET-WORKER-STATIC-HEADERS
-
-# FLEET-GA4-HEADERS
-/analytics-assets/frame.html
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-  X-Robots-Tag: noindex, nofollow
-/analytics-assets/frame
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-  X-Robots-Tag: noindex, nofollow
-# /FLEET-GA4-HEADERS

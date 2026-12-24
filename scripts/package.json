@@ -5,7 +5,10 @@
   "scripts": {
     "waf:dry-run": "node sync-cloudflare-waf.mjs --dry-run",
     "waf:sync": "node sync-cloudflare-waf.mjs",
-    "test:waf": "node --test sync-cloudflare-waf.test.mjs"
+    "test:waf": "node --test sync-cloudflare-waf.test.mjs",
+    "cache-rules:dry-run": "node sync-cloudflare-cache-rules.mjs --dry-run",
+    "cache-rules:sync": "node sync-cloudflare-cache-rules.mjs",
+    "test:cache-rules": "node --test sync-cloudflare-cache-rules.test.mjs"
   },
   "engines": {
     "node": ">=20"

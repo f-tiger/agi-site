@@ -143,3 +143,25 @@
   Access-Control-Allow-Origin: *
 /en/ai-tools.json
   Access-Control-Allow-Origin: *
+
+# Public static HTML edge caching (2026-12-24): public directory/tool pages bypass Pages Functions
+# via _routes.json; s-maxage=900 enables Cloudflare edge caching while /account*, /members*, /auth/*
+# and /api/* remain strictly no-store behind middleware.
+/
+  Cache-Control: public, max-age=60, s-maxage=900, stale-while-revalidate=3600
+/en/
+  Cache-Control: public, max-age=60, s-maxage=900, stale-while-revalidate=3600
+/tools/*
+  Cache-Control: public, max-age=60, s-maxage=900, stale-while-revalidate=3600
+/en/tools/*
+  Cache-Control: public, max-age=60, s-maxage=900, stale-while-revalidate=3600
+/c/*
+  Cache-Control: public, max-age=60, s-maxage=900, stale-while-revalidate=3600
+/en/c/*
+  Cache-Control: public, max-age=60, s-maxage=900, stale-while-revalidate=3600
+/compare/*
+  Cache-Control: public, max-age=60, s-maxage=900, stale-while-revalidate=3600
+/guides/*
+  Cache-Control: public, max-age=60, s-maxage=900, stale-while-revalidate=3600
+/alternatives/*
+  Cache-Control: public, max-age=60, s-maxage=900, stale-while-revalidate=3600
