@@ -8,11 +8,11 @@
 // Evaluation semantics in Cloudflare http_request_cache_settings:
 //   `set_cache_settings` rules do NOT short-circuit; later matching rules override
 //   earlier settings. Therefore:
-//     01-Cache-Static-And-Analytics-Assets   (24h Edge TTL on static & versioned analytics assets)
-//     02-Cache-Public-HTML-And-404-Edge      (15m Edge TTL + 10m 404 edge absorption on clean public HTML)
-//     03-Cache-Hibernated-Subsites-HTML      (1h Edge TTL on 26 frozen/hibernated *.agiscorecard.com hosts)
+//     01-Cache-Public-HTML-And-404-Edge      (15m Edge TTL + 10m 404 edge absorption on clean public HTML & catalogs)
+//     02-Cache-Hibernated-Subsites-HTML      (1h Edge TTL on 26 frozen/hibernated *.agiscorecard.com hosts)
+//     03-Cache-Static-And-Analytics-Assets   (24h Edge TTL on static & versioned analytics assets, overriding 01/02)
 //     04-Cache-Bypass-Private-Auth-API-SR    (LAST owned rule: hard `cache: false` bypass for all dynamic,
-//                                             auth, account, member, API, DPP, SiteReady, cookie & probe paths)
+//                                             auth, account, member, MCP, API, DPP, SiteReady/Compass/Gushen, cookie & probe paths)
 //
 // Zero dependencies (Node >= 20 global fetch). Preserves non-owned custom rules.
 // Missing token or 401/403 exits 0 as "blocked" (use --strict for non-zero exit).
@@ -65,7 +65,11 @@ export const STATIC_EXTENSIONS = [
   'css', 'js', 'mjs', 'svg', 'png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'ico', 'woff', 'woff2',
 ];
 
-export const BYPASS_HOSTS = ['siteready.agiscorecard.com'];
+export const BYPASS_HOSTS = [
+  'siteready.agiscorecard.com',
+  'compass.agiscorecard.com',
+  'gushen.agiscorecard.com',
+];
 
 export const BYPASS_PATH_PREFIXES = [
   '/api/',
@@ -87,6 +91,17 @@ export const BYPASS_PATH_PREFIXES = [
   '/report',
   '/workspace',
   '/check/',
+  '/mcp/',
+  '/claim',
+  '/en/claim',
+  '/checkout',
+  '/webhook',
+  '/submit',
+  '/en/submit',
+  '/watch',
+  '/for-vendors',
+  '/en/for-vendors',
+  '/go/',
 ];
 
 export const BYPASS_EXACT_PATHS = ['/api', '/auth', '/e', '/__selftest', '/mcp'];
@@ -129,27 +144,15 @@ export function buildZoneRuleSpecs(domain) {
     ...BYPASS_COOKIE_TOKENS.map(c => `(http.cookie contains ${q(c)})`),
   ];
 
+  // Order matters (last-match-wins in Cloudflare http_request_cache_settings):
+  //   01: 15m default public HTML & catalog cache
+  //   02: 1h hibernated subdomains (overrides 01 on agiscorecard.com frozen hosts)
+  //   03: 24h static & versioned analytics assets (overrides 01/02 for .css/.js/.mjs/img/fonts)
+  //   04: hard cache:false bypass (LAST -> ALWAYS wins for private/auth/API/MCP/SiteReady/Compass/Gushen/cookies/probes)
   const specs = [
     {
-      ref: 'fleet_cache_01_static_assets',
-      description: '01-Cache-Static-And-Analytics-Assets',
-      expression: `(http.request.method in {"GET" "HEAD"}) and ${joinOr(staticPathParts)} and not (starts_with(http.request.uri.path, "/analytics-assets/frame"))`,
-      action: 'set_cache_settings',
-      action_parameters: {
-        cache: true,
-        edge_ttl: {
-          mode: 'override_origin',
-          default: 86400,
-        },
-        browser_ttl: {
-          mode: 'respect_origin',
-        },
-      },
-      enabled: true,
-    },
-    {
-      ref: 'fleet_cache_02_public_html_and_404',
-      description: '02-Cache-Public-HTML-And-404-Edge',
+      ref: 'fleet_cache_01_public_html_and_404',
+      description: '01-Cache-Public-HTML-And-404-Edge',
       expression: `(http.request.method in {"GET" "HEAD"}) and (http.request.uri.query eq "") and (http.cookie eq "")`,
       action: 'set_cache_settings',
       action_parameters: {
@@ -174,8 +177,8 @@ export function buildZoneRuleSpecs(domain) {
 
   if (isAgiZone) {
     specs.push({
-      ref: 'fleet_cache_03_hibernated_subsites',
-      description: '03-Cache-Hibernated-Subsites-HTML',
+      ref: 'fleet_cache_02_hibernated_subsites',
+      description: '02-Cache-Hibernated-Subsites-HTML',
       expression: `(http.request.method in {"GET" "HEAD"}) and (http.host in {${HIBERNATED_HOSTS.map(q).join(' ')}}) and (http.request.uri.query eq "") and (http.cookie eq "")`,
       action: 'set_cache_settings',
       action_parameters: {
@@ -199,8 +202,26 @@ export function buildZoneRuleSpecs(domain) {
     });
   }
 
-  // Last owned rule: guarantees dynamic, auth, API, member, SiteReady, DPP, probe,
-  // and session-cookie traffic ALWAYS overrides earlier cache rules to cache: false.
+  specs.push({
+    ref: 'fleet_cache_03_static_assets',
+    description: '03-Cache-Static-And-Analytics-Assets',
+    expression: `(http.request.method in {"GET" "HEAD"}) and ${joinOr(staticPathParts)} and not (starts_with(http.request.uri.path, "/analytics-assets/frame"))`,
+    action: 'set_cache_settings',
+    action_parameters: {
+      cache: true,
+      edge_ttl: {
+        mode: 'override_origin',
+        default: 86400,
+      },
+      browser_ttl: {
+        mode: 'respect_origin',
+      },
+    },
+    enabled: true,
+  });
+
+  // Last owned rule: guarantees dynamic, auth, API, member, MCP, SiteReady, Compass, Gushen,
+  // DPP, probe, and session-cookie traffic ALWAYS overrides earlier cache rules to cache: false.
   specs.push({
     ref: 'fleet_cache_04_bypass_private',
     description: '04-Cache-Bypass-Private-Auth-API-SR',
@@ -224,23 +245,23 @@ export function evaluateCacheDecision(domain, {method = 'GET', host = domain, pa
 
   let decision = {rule: null, cache: null, edgeTtl: null};
 
-  // Rule 01: static & versioned analytics assets
+  // Rule 01: clean public HTML + catalogs + 404 absorption
+  if (isGetHead && query === '' && cookie === '') {
+    decision = {rule: '01-Cache-Public-HTML-And-404-Edge', cache: true, edgeTtl: 900};
+  }
+
+  // Rule 02: hibernated subdomains on agiscorecard.com zone
+  if (isAgiZone && isGetHead && HIBERNATED_HOSTS.includes(host) && query === '' && cookie === '') {
+    decision = {rule: '02-Cache-Hibernated-Subsites-HTML', cache: true, edgeTtl: 3600};
+  }
+
+  // Rule 03: static & versioned analytics assets (overrides 01/02)
   const isStatic =
     isGetHead &&
     !path.startsWith('/analytics-assets/frame') &&
     (STATIC_EXTENSIONS.includes(ext) ||
       ['/assets/', '/css/', '/js/', '/img/', '/share/', '/badge/'].some(p => path.startsWith(p)));
-  if (isStatic) decision = {rule: '01-Cache-Static-And-Analytics-Assets', cache: true, edgeTtl: 86400};
-
-  // Rule 02: clean public HTML + 404 absorption
-  if (isGetHead && query === '' && cookie === '') {
-    decision = {rule: '02-Cache-Public-HTML-And-404-Edge', cache: true, edgeTtl: 900};
-  }
-
-  // Rule 03: hibernated subdomains on agiscorecard.com zone
-  if (isAgiZone && isGetHead && HIBERNATED_HOSTS.includes(host) && query === '' && cookie === '') {
-    decision = {rule: '03-Cache-Hibernated-Subsites-HTML', cache: true, edgeTtl: 3600};
-  }
+  if (isStatic) decision = {rule: '03-Cache-Static-And-Analytics-Assets', cache: true, edgeTtl: 86400};
 
   // Rule 04: hard bypass (always last -> always wins)
   const isBypass =
