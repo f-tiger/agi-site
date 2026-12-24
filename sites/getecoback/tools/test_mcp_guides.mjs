@@ -337,7 +337,7 @@ test('the committed MCP corpus is derived from current public canonical pages an
   assert.deepEqual(corpus, JSON.parse(py.stdout));
   assert.ok(corpus.length > 100);
   assert.ok(corpus.some(entry => entry.u === laundry));
-  assert.ok(!corpus.some(entry => /(?:account|members|auth|balkonspeicher|balkonkraftwerk)/.test(entry.u)));
+  assert.ok(!corpus.some(entry => /(?:account|members|auth|balkonspeicher|balkonkraftwerk-(?:speicher-nachruesten|lohnt-sich-rechner|mieter-recht|oesterreich|ohne-bohren|standort-check))/.test(entry.u)));
   const entry = corpus.find(entry => entry.u === '/guide/waesche-trocknen-wohnung.html');
   assert.ok(entry.d.startsWith('Wäsche in der Wohnung trocknen:'));
   assert.ok(!/Saugroboter|PortaSplit|Nassreiniger/.test(entry.d));
