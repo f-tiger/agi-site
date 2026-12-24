@@ -49,11 +49,19 @@ test('quality classes stay observations; aggregate endpoint excludes partial tod
  const missing=await report({env:{},request:new Request('https://baipiaoji.com/api/traffic-quality')});assert.equal((await missing.json()).rows,null);
 });
 
-test('quality counter excludes CI, privacy signals and probe referrers',()=>{
+test('quality counter excludes CI, privacy signals and probe referrers',async()=>{
  assert.equal(qualityEligible(req(),'/__selftest','ci'),false);
  assert.equal(qualityEligible(req('/api/hit','{}',{dnt:'1'}),'/','zh'),false);
  assert.equal(qualityEligible(req('/api/hit','{}',{referer:'https://baipiaoji.com/?__probe=1'}),'/','zh'),false);
+ assert.equal(qualityEligible(req('/api/submit?__probe=1','{}'),'/api/submit','zh'),false);
  assert.equal(qualityEligible(req('/api/hit'),'/','zh'),true);
+ const browserUa='Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+ assert.equal(trafficClass(req('/api/submit','{}',{'user-agent':browserUa+' FleetAnalyticsProbe/1.0'})),'declared_automation');
+ const blocked=await submit({request:req('/api/submit',JSON.stringify({name:'x',url:'not a url'}),{'user-agent':browserUa+' FleetAnalyticsProbe/1.0'}),env:{HITS:db()}});
+ assert.equal(blocked.status,403);assert.equal((await blocked.json()).code,'bot_blocked');
+ assert.equal(trafficClass(req('/api/submit?__probe=1','{}',{'user-agent':browserUa})),'unclassified');
+ const badUrl=await submit({request:req('/api/submit?__probe=1',JSON.stringify({name:'x',url:'not a url'}),{'user-agent':browserUa}),env:{HITS:db()}});
+ assert.equal(badUrl.status,400);assert.equal((await badUrl.json()).code,'badurl');
 });
 
 test('views are never relabeled as meaningful interactions',()=>{

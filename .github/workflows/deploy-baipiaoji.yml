@@ -935,10 +935,13 @@ jobs:
           [ "$cfg_code" = "200" ] || { echo "::error::/api/submit?config=1 返回异常"; exit 1; }
           echo "$cfg_body" | grep -q '"turnstile_site_key":"0x' || { echo "::error::TURNSTILE_SITE_KEY 未在线注入"; exit 1; }
           echo "$cfg_body" | grep -q '"fast_track_checkout_url":"https://www.creem.io/product/' || { echo "::error::CREEM_FAST_TRACK_CHECKOUT_URL 未在线注入"; exit 1; }
-          c_bot=$(curl -s -o /tmp/bot.json -w "%{http_code}" -A 'curl/8.0 bpj-ci-selfcheck' -X POST "https://baipiaoji.com/api/submit" \
+          # Use ?__probe=1 (whitelisted by WAF 01-Allow-AI-Search-And-Probes and excluded from GA4/D1
+          # quality counters) so probe-curl-wrapper.py preserves the exact curl/browser User-Agent
+          # without appending FleetAnalyticsProbe/1.0 (which submit.js properly blocks as declared_automation).
+          c_bot=$(curl -s -o /tmp/bot.json -w "%{http_code}" -A 'curl/8.0 bpj-ci-selfcheck' -X POST "https://baipiaoji.com/api/submit?__probe=1" \
             -H 'Origin: https://baipiaoji.com' -H 'Content-Type: application/json' -d '{"name":"bot","url":"https://example.com"}' --max-time 20)
           b_bot=$(cat /tmp/bot.json)
-          api() { curl -s -o /tmp/r.json -w "%{http_code}" -A "$BROWSER_UA" -X POST "https://baipiaoji.com/api/submit" \
+          api() { curl -s -o /tmp/r.json -w "%{http_code}" -A "$BROWSER_UA" -X POST "https://baipiaoji.com/api/submit?__probe=1" \
             -H 'Origin: https://baipiaoji.com' -H 'Content-Type: application/json' -d "$1" --max-time 20; }
           c_bad=$(api '{"name":"x","url":"not a url"}')
           b_bad=$(cat /tmp/r.json)
