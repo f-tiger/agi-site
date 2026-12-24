@@ -1,9 +1,11 @@
 name: MOSS (L4 CEO) Deterministic Tri-Cameral Watchdog
 
 on:
-  schedule:
-    # Twice daily off-peak UTC: 00:30 UTC (post-CRO window) & 16:30 UTC (post-Rainmaker/IC window)
-    - cron: '30 0,16 * * *'
+  # Suspended 2026-12-24 per owner directive: 4-house Automations are paused,
+  # so MOSS watchdog schedule is paused to stop Playwright runner & main commit churn.
+  # Re-enable schedule or run manually via workflow_dispatch when 4-house resumes.
+  # schedule:
+  #   - cron: '30 0 * * *'
   workflow_dispatch:
     inputs:
       force_telegram:

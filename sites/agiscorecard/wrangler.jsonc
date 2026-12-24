@@ -12,7 +12,7 @@
   // Jarvis reuses the existing two-hourly maintenance workflow: the account's
   // five free Worker cron slots are already occupied. No new paid plan or cron.
   "name": "agiscorecard",
-  "main": "tools/analytics-worker/index.js",
+  "main": "tools/analytics-worker/cached-worker.mjs",
   "compatibility_date": "2026-08-01",
   "assets": {
     "directory": "./",

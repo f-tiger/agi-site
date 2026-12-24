@@ -6,6 +6,7 @@ import {laundrySignupIntentRoute} from './laundry-signup-intent.mjs';
 import {createPulseCache} from './pulse-cache.mjs';
 import {scannerResponse, shieldHtml} from '../../../tools/fleet-analytics/shield.mjs';
 import {handleD1TtlRequest} from '../../../tools/fleet/d1-ttl-worker.mjs';
+import {ACTIVE_HTML_CACHE_CONTROL, withEdgeHtmlCache} from '../../../tools/fleet/edge-html-cache.mjs';
 const pulseCache = createPulseCache();
 async function route(request, env, ctx) {
   if (new URL(request.url).pathname === '/api/d1-ttl') {
@@ -28,4 +29,16 @@ const fleetWrappedWorker = {
   }
 };
 
-export default withMonitorOptOut(withFleetAccount(fleetWrappedWorker));
+const edgeCachedWorker = {
+  ...fleetWrappedWorker,
+  async fetch(request, env, ctx) {
+    return withEdgeHtmlCache(
+      request,
+      ctx,
+      () => fleetWrappedWorker.fetch(request, env, ctx),
+      {cacheControl: ACTIVE_HTML_CACHE_CONTROL, cacheKeyPrefix: 'eco-html-v1'},
+    );
+  },
+};
+
+export default withMonitorOptOut(withFleetAccount(edgeCachedWorker));

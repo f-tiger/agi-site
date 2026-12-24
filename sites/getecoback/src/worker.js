@@ -261,7 +261,7 @@ const ONE_YEAR = 31536000;
 // a Core Web Vitals win with no staleness risk for content pages.
 function cacheControlFor(pathname) {
   if (pathname === "/" || pathname === "/en/" || pathname.endsWith("/") || pathname.endsWith(".html")) {
-    return "public, max-age=0, must-revalidate";
+    return "public, max-age=60, s-maxage=900, stale-while-revalidate=3600";
   }
   if (/\.(svg|ico|png|jpe?g|webp|gif|woff2?)$/.test(pathname)) {
     return `public, max-age=${ONE_YEAR}, immutable`;

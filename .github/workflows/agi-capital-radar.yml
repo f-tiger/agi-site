@@ -4,7 +4,8 @@ name: AGI capital radar
 # no public artifacts, no paid APIs. ~1 minute/day on this public repository.
 on:
   schedule:
-    - cron: '35 6 * * *'
+    # Downgraded 2026-12-24: weekly Monday instead of daily.
+    - cron: '35 6 * * 1'
   workflow_dispatch:
     inputs:
       dry_run:

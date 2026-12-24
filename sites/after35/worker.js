@@ -1,5 +1,6 @@
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
+import {HIBERNATED_HTML_CACHE_CONTROL, withEdgeHtmlCache} from '../../tools/fleet/edge-html-cache.mjs';
 // 三十五后 worker — 经验卡 API + 事件白名单 + 服务端 page_view。
 // 舰队铁律:每一次统计类 D1 写都 try/catch + waitUntil,统计永远不能 500 站点;
 // 唯一例外是发卡/撤卡两个写接口,它们的失败要如实返回给用户。
@@ -475,9 +476,11 @@ const fleetWrappedWorker = {
       let card = null;
       try { if (env.EV) { await ensureSchema(env.EV); card = await env.EV.prepare("SELECT * FROM cards WHERE id=? AND status='live'").bind(cm[1]).first(); } } catch (e) { card = null; }
       const h = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-      const ua = request.headers.get("user-agent") || ""; const cls = uaClass(ua);
-      if (!ci) auditUa(env, ctx, ua, cls);
-      logRow(env, ctx, { ci, name: "page_view", path: ("/c/" + cm[1]).slice(0, 80), ref: (request.headers.get("referer") || "").slice(0, 120), ua_class: cls, country: (request.cf && request.cf.country) || "" });
+      if (env?.HIBERNATE_PV !== "1") {
+        const ua = request.headers.get("user-agent") || ""; const cls = uaClass(ua);
+        if (!ci) auditUa(env, ctx, ua, cls);
+        logRow(env, ctx, { ci, name: "page_view", path: ("/c/" + cm[1]).slice(0, 80), ref: (request.headers.get("referer") || "").slice(0, 120), ua_class: cls, country: (request.cf && request.cf.country) || "" });
+      }
       const nav = '<header class="top"><div class="wrap"><a class="brand" href="/">三十五<b>后</b></a><nav class="main"><a href="/cards">经验卡</a><a href="/post">发一张</a><a href="/team">组队</a><a href="/paths">变现路径</a><a href="/ai-leverage">经验×AI</a><a href="/restart">二次启动</a><a href="/checklist">失业第一周</a><a href="/about">关于</a></nav></div></header>';
       const foot = '<footer><div class="wrap"><div class="links"><a href="/">首页</a><a href="/cards">经验卡</a><a href="/post">发一张</a><a href="/about">关于与撤卡</a></div><div>三十五后 · <a href="https://agiscorecard.com/">AGI Scorecard</a> 网络的中文子站 · 不做中介、不抽成</div></div></footer>';
       if (!card) {
@@ -495,7 +498,7 @@ const fleetWrappedWorker = {
     }
 
     const res = await env.ASSETS.fetch(request);
-    if (request.method === "GET" && res.status === 200) {
+    if (env?.HIBERNATE_PV !== "1" && request.method === "GET" && res.status === 200) {
       const type = res.headers.get("content-type") || "";
       if (type.includes("text/html") || ["/llms.txt", "/sitemap.xml"].includes(p)) {
         const ua = request.headers.get("user-agent") || "";
@@ -508,4 +511,15 @@ const fleetWrappedWorker = {
   },
 };
 
-export default withFleetAccount(fleetWrappedWorker);
+const accountWrappedWorker = withFleetAccount(fleetWrappedWorker);
+export default {
+  ...accountWrappedWorker,
+  async fetch(request, env, ctx) {
+    return withEdgeHtmlCache(
+      request,
+      ctx,
+      () => accountWrappedWorker.fetch(request, env, ctx),
+      {cacheControl: HIBERNATED_HTML_CACHE_CONTROL, cacheKeyPrefix: 'after35-hib-v1'},
+    );
+  },
+};

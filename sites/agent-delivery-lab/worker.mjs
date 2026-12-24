@@ -1,5 +1,6 @@
 import {withAggregateCache} from '../../tools/fleet-reporting/cache.mjs';
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
+import {HIBERNATED_HTML_CACHE_CONTROL, withEdgeHtmlCache} from '../../tools/fleet/edge-html-cache.mjs';
 import {isAnalyticsPath,analyticsResponse} from '../../tools/fleet-analytics/edge.mjs';
 import { release } from './release.generated.mjs';
 const security={'Content-Security-Policy':"default-src 'none'; script-src 'self'; frame-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Strict-Transport-Security':'max-age=31536000'};
@@ -63,4 +64,15 @@ const fleetWrappedWorker = {async fetch(request,env){
   return out;
 }};
 
-export default withFleetAccount(fleetWrappedWorker);
+const accountWrappedWorker = withFleetAccount(fleetWrappedWorker);
+export default {
+  ...accountWrappedWorker,
+  async fetch(request, env, ctx) {
+    return withEdgeHtmlCache(
+      request,
+      ctx,
+      () => accountWrappedWorker.fetch(request, env, ctx),
+      {cacheControl: HIBERNATED_HTML_CACHE_CONTROL, cacheKeyPrefix: 'adl-hib-v1'},
+    );
+  },
+};

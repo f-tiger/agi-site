@@ -15,6 +15,7 @@ on:
       - main
     paths:
       - "tools/fleet/worker-budget-routing*"
+      - "tools/fleet/edge-html-cache.mjs"
       - "tools/fleet-analytics/**"
       - "tools/fleet-account/**"
       - "tools/fleet/mcp-liveness-optout*"

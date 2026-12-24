@@ -1,4 +1,5 @@
 import {withMonitorOptOut} from '../../tools/fleet/mcp-liveness-optout.mjs';
+import {HIBERNATED_HTML_CACHE_CONTROL, withEdgeHtmlCache} from '../../tools/fleet/edge-html-cache.mjs';
 import {sharedAssets,staticSecurity} from './asset-routing.mjs';
 import {withFleetAccount} from '../../tools/fleet-account/edge.mjs';
 import {withAggregateCache} from '../../tools/fleet-reporting/cache.mjs';
@@ -94,4 +95,16 @@ if(u.pathname==='/api/health')return request.method==='GET'||request.method==='H
 const fleetWrappedWorker = {async fetch(request,env){const u=new URL(request.url);if(hosts.has(u.hostname)&&isAnalyticsPath(u.pathname))return analyticsResponse(request,env);const scanned=scannerResponse(request);if(scanned)return scanned;let response;try{response=await handle(request,env);}catch{response=json({error:'Service temporarily unavailable'},503);}const headers=new Headers(response.headers);for(const[k,v]of Object.entries(security))headers.set(k,v);if(!['/api/growth','/api/stats'].includes(u.pathname))headers.set('Cache-Control',(request.url.includes('/api/')||['/mcp','/market.html','/briefs.html','/updates.xml'].includes(new URL(request.url).pathname))?'no-store':'public, max-age=0, must-revalidate');return shieldHtml(request,new Response(request.method==='HEAD'?null:response.body,{status:response.status,headers}));}};
 
 
-export default withMonitorOptOut(withFleetAccount(fleetWrappedWorker));
+const edgeCachedWorker = {
+  ...fleetWrappedWorker,
+  async fetch(request, env, ctx) {
+    return withEdgeHtmlCache(
+      request,
+      ctx,
+      () => fleetWrappedWorker.fetch(request, env, ctx),
+      {cacheControl: HIBERNATED_HTML_CACHE_CONTROL, cacheKeyPrefix: 'web3-studio-hib-v1'},
+    );
+  },
+};
+
+export default withMonitorOptOut(withFleetAccount(edgeCachedWorker));

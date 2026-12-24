@@ -1,4 +1,5 @@
 import {withAggregateCache} from '../../../tools/fleet-reporting/cache.mjs';
+import {HIBERNATED_HTML_CACHE_CONTROL, withEdgeHtmlCache} from '../../../tools/fleet/edge-html-cache.mjs';
 import {publicPulse} from './public-pulse.mjs';
 import {withFleetAccount} from '../../../tools/fleet-account/edge.mjs';
 import {isAnalyticsPath, analyticsResponse} from '../../../tools/fleet-analytics/edge.mjs';
@@ -201,4 +202,15 @@ const fleetWrappedWorker = {
   }
 };
 
-export default withFleetAccount(fleetWrappedWorker);
+const accountWrappedWorker = withFleetAccount(fleetWrappedWorker);
+export default {
+  ...accountWrappedWorker,
+  async fetch(request, env, ctx) {
+    return withEdgeHtmlCache(
+      request,
+      ctx,
+      () => accountWrappedWorker.fetch(request, env, ctx),
+      {cacheControl: HIBERNATED_HTML_CACHE_CONTROL, cacheKeyPrefix: 'localebatch-hib-v1'},
+    );
+  },
+};

@@ -7,6 +7,7 @@ import {scannerResponse,shieldHtml} from '../../../tools/fleet-analytics/shield.
 import {isRetiredPath} from './retired-paths.mjs';
 import {canonicalHostRedirect} from './canonical-host.mjs';
 import {memberPage,secureMemberPage} from '../../../tools/member-studio/server.mjs';
+import {ACTIVE_HTML_CACHE_CONTROL,isCacheablePublicHtmlRequest,isCacheablePublicHtmlResponse} from '../../../tools/fleet/edge-html-cache.mjs';
 // Server-side crawler visibility (added 2026-08-19, pattern proven on
 // baipiaoji 08-11 and agiscorecard 08-05): AI retrieval crawlers — GPTBot,
 // ClaudeBot, PerplexityBot and friends — do not execute JavaScript, so the
@@ -120,6 +121,9 @@ async function handleRequest(ctx) {
 export async function onRequest(ctx) {
   const response=monitorOptOut(ctx.request)||scannerResponse(ctx.request)||await shieldHtml(ctx.request,await handleRequest(ctx));
   const result=new Response(response.body,response);
+  if(isCacheablePublicHtmlRequest(ctx.request)&&isCacheablePublicHtmlResponse(result)){
+    result.headers.set('Cache-Control',ACTIVE_HTML_CACHE_CONTROL);
+  }
   result.headers.set('X-Fleet-Delivery','pages-function');
   return result;
 }
