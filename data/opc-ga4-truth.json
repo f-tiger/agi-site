@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-24T06:34:03Z",
+  "generated_at": "2026-12-24T11:25:52Z",
   "status": "success",
   "window": {
     "yesterday": "yesterday..yesterday",
@@ -11,7 +11,7 @@
   },
   "governance_mandate": "Owner directives 2026-12-20 & 2026-12-21: All 4 OPC houses (21:00 Rainmaker, 22:00 IC, 23:00 MOSS-CEO, 07:00 CRO) MUST perform a DAILY PAGE-LEVEL GA4 operator deep-dive (D-1 yesterday delta, 7d WoW sprouting URLs, high-dwell zero-action leak URLs, and mobile vs desktop gaps) BEFORE choosing priorities, scoring bets, or allocating compute.",
   "fleet_diagnostics": {
-    "yesterday_fleet_external_users": 12,
+    "yesterday_fleet_external_users": 9,
     "yesterday_fleet_external_engaged": 2,
     "curr_7d_fleet_external_engaged": 38,
     "prev_7d_fleet_external_engaged": 46,
@@ -40,7 +40,7 @@
       },
       {
         "engine_id": "E5_baipiaoji",
-        "yesterday_ext_users": 7,
+        "yesterday_ext_users": 4,
         "ext_engaged_7d": 16,
         "ext_engaged_28d": 118,
         "google_organic_users": 4,
@@ -116,14 +116,14 @@
       {
         "engine_id": "E5_baipiaoji",
         "page_path": "/",
-        "ext_users_28d": 8,
-        "ext_engaged_28d": 4,
-        "ext_pv_28d": 7,
+        "ext_users_28d": 9,
+        "ext_engaged_28d": 5,
+        "ext_pv_28d": 8,
         "ext_users_7d": 4,
         "ext_engaged_7d": 2,
-        "avg_dwell_sec": 14.2,
-        "attention_sec_28d": 114.0,
-        "recent_7d_share": 0.5,
+        "avg_dwell_sec": 17.8,
+        "attention_sec_28d": 160.0,
+        "recent_7d_share": 0.44,
         "top_sources_28d": [
           "cn.bing.com / referral (3u)",
           "(not set) (2u)",
@@ -137,29 +137,6 @@
         "primary_source": "cn.bing.com / referral",
         "commercial_events_28d": {},
         "commercial_action_count_28d": 0
-      },
-      {
-        "engine_id": "E5_baipiaoji",
-        "page_path": "/submit",
-        "ext_users_28d": 3,
-        "ext_engaged_28d": 0,
-        "ext_pv_28d": 3,
-        "ext_users_7d": 3,
-        "ext_engaged_7d": 0,
-        "avg_dwell_sec": 308.7,
-        "attention_sec_28d": 926.0,
-        "recent_7d_share": 1.0,
-        "top_sources_28d": [
-          "(not set) (3u)"
-        ],
-        "top_sources_7d": [
-          "(not set) (3u)"
-        ],
-        "primary_source": "(not set)",
-        "commercial_events_28d": {
-          "tool_submit_verified": 7
-        },
-        "commercial_action_count_28d": 7
       },
       {
         "engine_id": "E3_thedollscout_us",
@@ -386,6 +363,27 @@
       {
         "engine_id": "E2_siteready_b2b",
         "page_path": "/check/[domain]",
+        "ext_users_28d": 2,
+        "ext_engaged_28d": 0,
+        "ext_pv_28d": 2,
+        "ext_users_7d": 2,
+        "ext_engaged_7d": 0,
+        "avg_dwell_sec": 0.0,
+        "attention_sec_28d": 0.0,
+        "recent_7d_share": 1.0,
+        "top_sources_28d": [
+          "(unassigned imported) / (unassigned imported) (2u)"
+        ],
+        "top_sources_7d": [
+          "(unassigned imported) / (unassigned imported) (2u)"
+        ],
+        "primary_source": "(unassigned imported) / (unassigned imported)",
+        "commercial_events_28d": {},
+        "commercial_action_count_28d": 0
+      },
+      {
+        "engine_id": "E2_siteready_b2b",
+        "page_path": "/pricing",
         "ext_users_28d": 2,
         "ext_engaged_28d": 0,
         "ext_pv_28d": 2,
@@ -3002,26 +3000,26 @@
       ],
       "cookieless_consent_mode": false,
       "raw_28d_users": 6768,
-      "strict_28d_users": 1016,
+      "strict_28d_users": 1014,
       "external_yesterday": {
-        "activeUsers": 7,
+        "activeUsers": 4,
         "engagedSessions": 1,
-        "screenPageViews": 8,
-        "avgEngagementSeconds": 149.1,
-        "vs_7d_daily_avg_ratio": 1.58
+        "screenPageViews": 3,
+        "avgEngagementSeconds": 27.0,
+        "vs_7d_daily_avg_ratio": 1.0
       },
       "external_7d": {
-        "activeUsers": 31,
+        "activeUsers": 28,
         "engagedSessions": 16,
-        "screenPageViews": 59,
-        "avgEngagementSeconds": 62.9
+        "screenPageViews": 54,
+        "avgEngagementSeconds": 36.2
       },
       "external_prev7d": {
         "activeUsers": 35,
         "engagedSessions": 18
       },
       "wow_delta_pct": {
-        "external_users": -11.4,
+        "external_users": -20.0,
         "external_engaged_sessions": -11.1
       },
       "daily_trend_7d": [
@@ -3069,25 +3067,25 @@
         },
         {
           "date": "2026-12-23",
-          "activeUsers": 7,
+          "activeUsers": 4,
           "engagedSessions": 1,
-          "screenPageViews": 8,
-          "avgEngagementSeconds": 149.1
+          "screenPageViews": 3,
+          "avgEngagementSeconds": 27.0
         }
       ],
       "external_28d": {
-        "activeUsers": 202,
-        "sessions": 299,
+        "activeUsers": 199,
+        "sessions": 296,
         "engagedSessions": 118,
-        "avgEngagementSeconds": 45.8,
-        "screenPageViews": 337
+        "avgEngagementSeconds": 41.8,
+        "screenPageViews": 332
       },
       "external_prev28d": {
         "activeUsers": 230,
         "engagedSessions": 158
       },
       "mom_delta_pct": {
-        "external_users": -12.2,
+        "external_users": -13.5,
         "external_engaged_sessions": -25.3
       },
       "google_organic_28d": {
@@ -3137,26 +3135,26 @@
         },
         {
           "sessionSourceMedium": "(not set)",
-          "activeUsers": 12,
+          "activeUsers": 9,
           "engagedSessions": 0,
-          "userEngagementDuration": 1256.0,
-          "avgEngagementSeconds": 104.7
+          "userEngagementDuration": 320.0,
+          "avgEngagementSeconds": 35.6
         }
       ],
       "top_external_countries_28d": [
         {
           "country": "China",
-          "activeUsers": 153,
+          "activeUsers": 152,
           "engagedSessions": 74,
-          "userEngagementDuration": 4983.0,
-          "avgEngagementSeconds": 32.6
+          "userEngagementDuration": 4124.0,
+          "avgEngagementSeconds": 27.1
         },
         {
           "country": "United States",
-          "activeUsers": 19,
+          "activeUsers": 17,
           "engagedSessions": 17,
-          "userEngagementDuration": 3249.0,
-          "avgEngagementSeconds": 171.0
+          "userEngagementDuration": 3172.0,
+          "avgEngagementSeconds": 186.6
         },
         {
           "country": "Taiwan",
@@ -3203,14 +3201,14 @@
         {
           "engine_id": "E5_baipiaoji",
           "page_path": "/",
-          "ext_users_28d": 8,
-          "ext_engaged_28d": 4,
-          "ext_pv_28d": 7,
+          "ext_users_28d": 9,
+          "ext_engaged_28d": 5,
+          "ext_pv_28d": 8,
           "ext_users_7d": 4,
           "ext_engaged_7d": 2,
-          "avg_dwell_sec": 14.2,
-          "attention_sec_28d": 114.0,
-          "recent_7d_share": 0.5,
+          "avg_dwell_sec": 17.8,
+          "attention_sec_28d": 160.0,
+          "recent_7d_share": 0.44,
           "top_sources_28d": [
             "cn.bing.com / referral (3u)",
             "(not set) (2u)",
@@ -3434,14 +3432,14 @@
         {
           "engine_id": "E5_baipiaoji",
           "page_path": "/",
-          "ext_users_28d": 8,
-          "ext_engaged_28d": 4,
-          "ext_pv_28d": 7,
+          "ext_users_28d": 9,
+          "ext_engaged_28d": 5,
+          "ext_pv_28d": 8,
           "ext_users_7d": 4,
           "ext_engaged_7d": 2,
-          "avg_dwell_sec": 14.2,
-          "attention_sec_28d": 114.0,
-          "recent_7d_share": 0.5,
+          "avg_dwell_sec": 17.8,
+          "attention_sec_28d": 160.0,
+          "recent_7d_share": 0.44,
           "top_sources_28d": [
             "cn.bing.com / referral (3u)",
             "(not set) (2u)",
@@ -3455,29 +3453,6 @@
           "primary_source": "cn.bing.com / referral",
           "commercial_events_28d": {},
           "commercial_action_count_28d": 0
-        },
-        {
-          "engine_id": "E5_baipiaoji",
-          "page_path": "/submit",
-          "ext_users_28d": 3,
-          "ext_engaged_28d": 0,
-          "ext_pv_28d": 3,
-          "ext_users_7d": 3,
-          "ext_engaged_7d": 0,
-          "avg_dwell_sec": 308.7,
-          "attention_sec_28d": 926.0,
-          "recent_7d_share": 1.0,
-          "top_sources_28d": [
-            "(not set) (3u)"
-          ],
-          "top_sources_7d": [
-            "(not set) (3u)"
-          ],
-          "primary_source": "(not set)",
-          "commercial_events_28d": {
-            "tool_submit_verified": 7
-          },
-          "commercial_action_count_28d": 7
         },
         {
           "engine_id": "E5_baipiaoji",
@@ -3546,24 +3521,22 @@
         },
         {
           "engine_id": "E5_baipiaoji",
-          "page_path": "/en/submit",
+          "page_path": "/studio/ai/trade-export-quote",
           "ext_users_28d": 0,
           "ext_engaged_28d": 0,
           "ext_pv_28d": 0,
           "ext_users_7d": 1,
-          "ext_engaged_7d": 0,
-          "avg_dwell_sec": 77.0,
+          "ext_engaged_7d": 1,
+          "avg_dwell_sec": 122.0,
           "attention_sec_28d": 0.0,
           "recent_7d_share": 1.0,
           "top_sources_28d": [],
           "top_sources_7d": [
-            "(not set) (1u)"
+            "bing / organic (1u)"
           ],
-          "primary_source": "(not set)",
-          "commercial_events_28d": {
-            "tool_submit_verified": 27
-          },
-          "commercial_action_count_28d": 27
+          "primary_source": "bing / organic",
+          "commercial_events_28d": {},
+          "commercial_action_count_28d": 0
         },
         {
           "engine_id": "E5_baipiaoji",
@@ -3602,6 +3575,27 @@
           "primary_source": "(not set)",
           "commercial_events_28d": {},
           "commercial_action_count_28d": 0
+        },
+        {
+          "engine_id": "E5_baipiaoji",
+          "page_path": "/c/chat",
+          "ext_users_28d": 0,
+          "ext_engaged_28d": 0,
+          "ext_pv_28d": 0,
+          "ext_users_7d": 1,
+          "ext_engaged_7d": 1,
+          "avg_dwell_sec": 11.0,
+          "attention_sec_28d": 0.0,
+          "recent_7d_share": 1.0,
+          "top_sources_28d": [],
+          "top_sources_7d": [
+            "doubao.com / referral (1u)"
+          ],
+          "primary_source": "doubao.com / referral",
+          "commercial_events_28d": {
+            "click_tool": 2
+          },
+          "commercial_action_count_28d": 2
         }
       ],
       "high_dwell_zero_action_pages": [
@@ -3628,11 +3622,11 @@
       "device_breakdown_28d": {
         "by_device": {
           "desktop": {
-            "activeUsers": 116,
+            "activeUsers": 113,
             "engagedSessions": 86,
-            "avgEngagementSeconds": 71.8,
-            "engagementRatePct": 74.1,
-            "screenPageViews": 232
+            "avgEngagementSeconds": 65.5,
+            "engagementRatePct": 76.1,
+            "screenPageViews": 227
           },
           "mobile": {
             "activeUsers": 83,
@@ -3649,7 +3643,7 @@
             "screenPageViews": 3
           }
         },
-        "mobile_user_share_pct": 41.1,
+        "mobile_user_share_pct": 41.7,
         "mobile_engagement_drop_flagged": true
       },
       "commercial_events_28d": {
