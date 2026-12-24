@@ -144,6 +144,8 @@ export async function bindCloudflarePagesSecrets({
   creemWebhookSecret,
   currency = 'USD',
   fetchImpl = fetch,
+  verifyAttempts = 4,
+  verifyRetryDelayMs = 500,
 }) {
   validateLiveInputs({ creemApiKey, creemWebhookSecret, requireWebhookSecret: true, allowTestDryRun: false });
   if (!/^prod_[A-Za-z0-9]+$/.test(String(creemProductId || ''))) {
@@ -184,22 +186,31 @@ export async function bindCloudflarePagesSecrets({
   if (!res.ok || !body?.success) {
     throw new Error(`Cloudflare Pages PATCH failed (HTTP ${res.status})`);
   }
-  const afterRes = await fetchImpl(url, { method: 'GET', headers: authHeaders });
-  const afterBody = await afterRes.json().catch(() => ({}));
-  if (!afterRes.ok || !afterBody?.success) {
-    throw new Error(`Cloudflare Pages post-verify GET failed (HTTP ${afterRes.status})`);
-  }
-  const afterProd = afterBody.result?.deployment_configs?.production || {};
-  const afterVars = afterProd.env_vars || {};
-  for (const name of [...Object.keys(beforeProd.env_vars || {}), ...Object.keys(updates)]) {
-    if (!(name in afterVars)) {
-      throw new Error(`Cloudflare Pages configuration key was not preserved: ${name}`);
+  const expectedKeys = [...new Set([...Object.keys(beforeProd.env_vars || {}), ...Object.keys(updates)])];
+  const maxAttempts = Math.max(1, Number(verifyAttempts) || 1);
+  let lastVerifyError = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const afterRes = await fetchImpl(url, { method: 'GET', headers: authHeaders });
+    const afterBody = await afterRes.json().catch(() => ({}));
+    if (!afterRes.ok || !afterBody?.success) {
+      lastVerifyError = new Error(`Cloudflare Pages post-verify GET failed (HTTP ${afterRes.status})`);
+    } else {
+      const afterProd = afterBody.result?.deployment_configs?.production || {};
+      const afterVars = afterProd.env_vars || {};
+      const missingKey = expectedKeys.find((name) => !(name in afterVars));
+      if (missingKey) {
+        lastVerifyError = new Error(`Cloudflare Pages configuration key was not preserved: ${missingKey}`);
+      } else if (JSON.stringify(beforeProd.d1_databases) !== JSON.stringify(afterProd.d1_databases)) {
+        lastVerifyError = new Error('Cloudflare Pages D1 bindings changed unexpectedly');
+      } else {
+        return { ok: true, project, productId: creemProductId, currency: String(currency).toUpperCase() };
+      }
+    }
+    if (attempt < maxAttempts && verifyRetryDelayMs > 0) {
+      await new Promise((resolve) => setTimeout(resolve, verifyRetryDelayMs * attempt));
     }
   }
-  if (JSON.stringify(beforeProd.d1_databases) !== JSON.stringify(afterProd.d1_databases)) {
-    throw new Error('Cloudflare Pages D1 bindings changed unexpectedly');
-  }
-  return { ok: true, project, productId: creemProductId, currency: String(currency).toUpperCase() };
+  throw lastVerifyError || new Error('Cloudflare Pages post-verify failed');
 }
 
 async function runSelftest() {
@@ -215,12 +226,14 @@ async function runSelftest() {
   assert.ok(valid.key.startsWith('creem_') && !valid.key.startsWith('creem_test_'));
 
   let patchedBody = null;
+  let postPatchGets = 0;
   const mockProjectState = {
     name: 'aiyangmao',
     deployment_configs: {
       production: {
         d1_databases: { HITS: { id: '1ee08cb8-a174-4ec3-8dbc-89ef5d28aa05' } },
         env_vars: {
+          ACCOUNT_MAIL_FROM: { type: 'plain_text', value: 'BaiPiaoJi <verify@baipiaoji.com>' },
           ADS_WALLET: { type: 'secret_text' },
           ADS_WATCH_SECRET: { type: 'secret_text' },
         },
@@ -245,6 +258,22 @@ async function runSelftest() {
       );
       return new Response(JSON.stringify({ success: true, result: mockProjectState }), { status: 200 });
     }
+    // Simulate one transient Cloudflare Pages read-after-write replica lag missing env_vars
+    if (patchedBody) {
+      postPatchGets += 1;
+      if (postPatchGets === 1) {
+        return new Response(
+          JSON.stringify({
+            success: true,
+            result: {
+              name: 'aiyangmao',
+              deployment_configs: { production: { d1_databases: mockProjectState.deployment_configs.production.d1_databases, env_vars: {} } },
+            },
+          }),
+          { status: 200 }
+        );
+      }
+    }
     return new Response(JSON.stringify({ success: true, result: mockProjectState }), { status: 200 });
   };
 
@@ -261,12 +290,56 @@ async function runSelftest() {
     creemProductId: prod.id,
     creemWebhookSecret: wh.secret,
     fetchImpl: mockFetch,
+    verifyRetryDelayMs: 0,
   });
   assert.equal(bound.ok, true);
+  assert.equal(postPatchGets, 2, 'must retry transient stale post-verify GET and succeed on attempt 2');
   assert.equal(patchedBody.deployment_configs.production.env_vars.CREEM_PRODUCT_ID.value, 'prod_liveBPJ990');
   assert.equal(patchedBody.deployment_configs.production.env_vars.CREEM_API_KEY.type, 'secret_text');
   assert.equal(patchedBody.deployment_configs.production.env_vars.ADS_CURRENCY.value, 'USD');
-  console.log('PASS provision-creem-live --selftest (live creem_ prefix + idempotent product + webhook + safe Pages secret merge)');
+
+  // Verify permanent key loss still fails closed after bounded retries
+  let failGets = 0;
+  await assert.rejects(
+    () =>
+      bindCloudflarePagesSecrets({
+        accountId: 'acc_test',
+        cfApiToken: 'tok_test',
+        creemApiKey: mockKey,
+        creemProductId: prod.id,
+        creemWebhookSecret: wh.secret,
+        verifyAttempts: 2,
+        verifyRetryDelayMs: 0,
+        fetchImpl: async (_url, init = {}) => {
+          if (init.method === 'PATCH') {
+            return new Response(JSON.stringify({ success: true, result: mockProjectState }), { status: 200 });
+          }
+          failGets += 1;
+          const copy = structuredClone(mockProjectState);
+          return new Response(
+            JSON.stringify({
+              success: true,
+              result:
+                failGets === 1
+                  ? copy
+                  : {
+                      name: 'aiyangmao',
+                      deployment_configs: {
+                        production: {
+                          d1_databases: copy.deployment_configs.production.d1_databases,
+                          env_vars: {},
+                        },
+                      },
+                    },
+            }),
+            { status: 200 }
+          );
+        },
+      }),
+    /configuration key was not preserved: ACCOUNT_MAIL_FROM/
+  );
+  assert.equal(failGets, 3, 'must issue 1 pre-GET + 2 post-verify GET attempts before failing closed');
+  console.log('PASS provision-creem-live --selftest (live creem_ prefix + idempotent product + webhook + safe Pages secret merge + read-lag retry)');
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
