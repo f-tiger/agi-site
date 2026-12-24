@@ -1,13 +1,13 @@
 {
   "generated": "2026-12-24",
-  "source_generated_at": "2026-12-24T06:39:58.970Z",
-  "exported_at": "2026-12-24T06:39:59.033Z",
+  "source_generated_at": "2026-12-24T15:43:50.278Z",
+  "exported_at": "2026-12-24T15:43:50.397Z",
   "source": "/api/reach",
   "window_days": 28,
   "since": "2026-11-26",
   "until": "2026-12-24",
   "definition": "ev='' AND ref != '' — client-reported external-referrer page-view events; not verified humans, unique visitors, search-engine clicks or conversions. Direct/no-referrer visits and /__ self-test paths excluded. Historical rows can contain automated visits or repeated loads; no row-level data.",
-  "humans_referred": 458,
+  "humans_referred": 463,
   "referred_pageviews_complete_utc": {
     "count": 454,
     "window": {
@@ -18,11 +18,11 @@
     },
     "definition": "Client-reported external-referrer page-view events from complete UTC days, excluding marked CI, preview hosts and common loopback or local test referrers. Browser automation and repeated loads may remain. No direct arrivals, user identities, verified search clicks or conversions."
   },
-  "per_day": 16.4,
+  "per_day": 16.5,
   "by_kind": {
-    "page": 160,
+    "page": 164,
     "judgement": 53,
-    "tool": 152,
+    "tool": 153,
     "plans": 17,
     "upgrade": 21,
     "vs": 22,
@@ -45,7 +45,7 @@
     },
     {
       "cat": "api",
-      "n": 28
+      "n": 29
     },
     {
       "cat": "writing",
@@ -141,6 +141,11 @@
       "n": 3
     },
     {
+      "slug": "google-ai-studio",
+      "cat": "api",
+      "n": 3
+    },
+    {
       "slug": "immersive-translate",
       "cat": "writing",
       "n": 3
@@ -198,11 +203,6 @@
     {
       "slug": "feishu-miaoji",
       "cat": "office",
-      "n": 2
-    },
-    {
-      "slug": "google-ai-studio",
-      "cat": "api",
       "n": 2
     },
     {
@@ -402,6 +402,10 @@
       "n": 5
     },
     {
+      "path": "/agents/for/coders",
+      "n": 4
+    },
+    {
       "path": "haiper",
       "n": 4
     },
@@ -447,6 +451,10 @@
     },
     {
       "path": "deepl",
+      "n": 3
+    },
+    {
+      "path": "google-ai-studio",
       "n": 3
     },
     {
@@ -542,10 +550,6 @@
       "n": 2
     },
     {
-      "path": "google-ai-studio",
-      "n": 2
-    },
-    {
       "path": "google-flow",
       "n": 2
     },
@@ -559,10 +563,6 @@
     },
     {
       "path": "/wall/siliconflow",
-      "n": 2
-    },
-    {
-      "path": "/why-did-my-ai-free-tier-stop-working",
       "n": 2
     }
   ],
@@ -600,11 +600,11 @@
       "n": 6
     },
     {
-      "ref": "github.com",
-      "n": 3
+      "ref": "www.youtube.com",
+      "n": 4
     },
     {
-      "ref": "www.youtube.com",
+      "ref": "github.com",
       "n": 3
     },
     {
@@ -707,14 +707,14 @@
   ],
   "events": {
     "manju": 7092,
-    "biz": 1720,
+    "biz": 1734,
     "ai_solo": 1161,
-    "github_tools": 572,
-    "sub_view": 207,
+    "github_tools": 574,
+    "sub_view": 209,
     "gs": 171,
-    "home": 139,
-    "go": 102,
-    "quote": 82,
+    "home": 143,
+    "go": 103,
+    "quote": 86,
     "calc": 59,
     "star": 36,
     "earn": 20,
@@ -726,8 +726,8 @@
     "depth": 1
   },
   "submissions": {
-    "new": 994,
-    "total": 994
+    "new": 998,
+    "total": 998
   },
   "ads": {},
   "commercial_triggers": {
@@ -739,7 +739,7 @@
       "video_post_export": "2026-10-29"
     },
     "counts": {
-      "vendor-view": 443,
+      "vendor-view": 445,
       "vendor-sponsor": 0,
       "vendor-wait": 81,
       "ad-view": 20,
@@ -1141,8 +1141,8 @@
     "accounts": {
       "created": 45,
       "new_accounts_currently_email_verified": 24,
-      "total_non_test": 67,
-      "total_currently_email_verified": 36
+      "total_non_test": 69,
+      "total_currently_email_verified": 37
     },
     "accounts_daily": [
       {
@@ -1337,21 +1337,21 @@
       "date_basis": "UTC",
       "includes_current_partial_day": true
     },
-    "clicks": 134,
+    "clicks": 138,
     "unclassified_records": 0,
     "by_language": {
-      "zh": 128,
+      "zh": 132,
       "en": 6,
       "other": 0
     },
     "by_block": [
       {
-        "id": "site-header",
-        "n": 42
+        "id": "directory",
+        "n": 43
       },
       {
-        "id": "directory",
-        "n": 39
+        "id": "site-header",
+        "n": 42
       },
       {
         "id": "hero",
@@ -1389,7 +1389,7 @@
     "by_destination": [
       {
         "id": "tool-category",
-        "n": 32
+        "n": 36
       },
       {
         "id": "toolbox",
@@ -1712,8 +1712,8 @@
       {
         "date": "2026-12-24",
         "complete": false,
-        "clicks": 0,
-        "zh": 0,
+        "clicks": 4,
+        "zh": 4,
         "en": 0,
         "other": 0
       }
@@ -1723,7 +1723,7 @@
         "language": "zh",
         "block": "directory",
         "destination": "tool-category",
-        "n": 29
+        "n": 33
       },
       {
         "language": "zh",
@@ -2736,6 +2736,14 @@
         "block": "site-header",
         "destination": "submit-tool",
         "n": 1
+      },
+      {
+        "date": "2026-12-24",
+        "complete": false,
+        "language": "zh",
+        "block": "directory",
+        "destination": "tool-category",
+        "n": 4
       }
     ],
     "definitions": {
@@ -2751,8 +2759,8 @@
     "since": "2026-11-26",
     "includes_current_partial_utc_day": true,
     "actions": {
-      "entry_open": 41,
-      "builder_open": 29,
+      "entry_open": 43,
+      "builder_open": 31,
       "client_open": 0,
       "demo_preview": 12,
       "demo_start": 0,
@@ -2769,11 +2777,11 @@
       "proposal_open": 0
     },
     "builder_entries": {
-      "direct": 27,
+      "direct": 29,
       "video-guide": 2
     },
     "entry_sources": {
-      "direct": 27,
+      "direct": 29,
       "home": 3,
       "video-category": 2,
       "video-guide": 4,
@@ -2790,7 +2798,7 @@
   "manju_signals": {
     "schema_version": 1,
     "measurement_version": "manju-cloud-actions-v4",
-    "source_generated_at": "2026-12-24T06:39:58.970Z",
+    "source_generated_at": "2026-12-24T15:43:50.278Z",
     "window": {
       "requested_days": 28,
       "since": "2026-11-26",
@@ -2863,7 +2871,7 @@
     "viewer_depth": {
       "schema_version": 1,
       "source": "depth_signals",
-      "source_generated_at": "2026-12-24T06:39:58.970Z",
+      "source_generated_at": "2026-12-24T15:43:50.278Z",
       "measurement_start": "2026-10-31",
       "first_complete_utc_day": "2026-11-01",
       "window": {

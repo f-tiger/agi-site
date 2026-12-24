@@ -589,7 +589,7 @@
   "siliconflow": {
    "url": "https://siliconflow.cn",
    "fetched": "2026-12-24",
-   "status": 0,
+   "status": 200,
    "hash": "2a4f0c3bb7ca6b60",
    "facts": [
     "20251201s",
@@ -605,8 +605,7 @@
      "4k"
     ],
     "checked_then": "2026-08-03"
-   },
-   "note": "ETIMEDOUT"
+   }
   },
   "wps-ai": {
    "url": "https://wps.cn",
@@ -1059,7 +1058,7 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-24",
-    "hash": "ee70bab1aba22888",
+    "hash": "3a52d021cea81b8a",
     "added": [
      "$0",
      "$2,000",
@@ -1834,11 +1833,12 @@
    "baseline": "2026-09-12",
    "pending": {
     "seen": "2026-12-24",
-    "hash": "2fcb6d053bd45497",
+    "hash": "5d7702660e3272e6",
     "added": [
-     "1.0天",
      "1.4k",
-     "2k",
+     "1.7k",
+     "3.6k",
+     "3image",
      "8.3k"
     ],
     "removed": [
@@ -2209,9 +2209,28 @@
    },
    "pending": {
     "seen": "2026-12-24",
-    "hash": "c47bac6790ea4c02",
-    "added": [],
+    "hash": "331f46e83e6330e7",
+    "added": [
+     "$0.056",
+     "$0.10",
+     "$0.221",
+     "$0.225",
+     "$1.19",
+     "$2.20",
+     "$3.74",
+     "20%",
+     "550b",
+     "55b",
+     "976k"
+    ],
     "removed": [
+     "$0.07",
+     "$0.105",
+     "$0.125",
+     "$0.281",
+     "$0.563",
+     "$1.80",
+     "$2.50",
      "10%",
      "25%",
      "30%",
@@ -2617,7 +2636,7 @@
   "framer": {
    "url": "https://framer.com/pricing",
    "fetched": "2026-12-24",
-   "status": 0,
+   "status": 200,
    "hash": "837f8e8d02c31993",
    "facts": [
     "$0",
@@ -2656,8 +2675,7 @@
      "50,000credits"
     ],
     "checked_then": "2026-08-06"
-   },
-   "note": "UND_ERR_CONNECT_TIMEOUT"
+   }
   },
   "ollama": {
    "url": "https://github.com/ollama/ollama",
@@ -2688,11 +2706,13 @@
    },
    "pending": {
     "seen": "2026-12-24",
-    "hash": "e7b7da2c90183200",
+    "hash": "27562d8b7bf3d7d3",
     "added": [
-     "191.2k"
+     "19.9k",
+     "191.3k"
     ],
     "removed": [
+     "19.8k",
      "191.1k"
     ]
    }
@@ -3043,8 +3063,10 @@
    },
    "pending": {
     "seen": "2026-12-24",
-    "hash": "d10a9a1bd2d8a1ff",
-    "added": [],
+    "hash": "9b94ff3f9a7d801c",
+    "added": [
+     "21b"
+    ],
     "removed": [
      "1mb"
     ]

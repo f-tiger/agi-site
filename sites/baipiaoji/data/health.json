@@ -90,8 +90,7 @@
       "slug": "canva",
       "url": "https://www.canva.cn",
       "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "status": 403,
       "checked_at": "2026-12-24"
     },
     {
@@ -350,9 +349,8 @@
     {
       "slug": "zhiwen",
       "url": "https://zhiwen.xfyun.cn",
-      "ok": false,
-      "status": 0,
-      "error": "ETIMEDOUT",
+      "ok": true,
+      "status": 200,
       "checked_at": "2026-12-24"
     },
     {
@@ -443,8 +441,7 @@
       "slug": "tme-studio",
       "url": "https://y.qq.com/opens/tme-studio",
       "ok": false,
-      "status": 0,
-      "error": "UND_ERR_CONNECT_TIMEOUT",
+      "status": 404,
       "checked_at": "2026-12-24"
     },
     {
@@ -908,7 +905,7 @@
       "url": "https://qianfan.cloud.baidu.com",
       "ok": false,
       "status": 0,
-      "error": "ETIMEDOUT",
+      "error": "UND_ERR_SOCKET",
       "checked_at": "2026-12-24"
     },
     {
@@ -2263,8 +2260,7 @@
       "slug": "prems-ai",
       "url": "https://prems.ai/",
       "ok": false,
-      "status": 0,
-      "error": "ECONNRESET",
+      "status": 404,
       "checked_at": "2026-12-24"
     },
     {

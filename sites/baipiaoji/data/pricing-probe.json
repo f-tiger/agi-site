@@ -4,16 +4,16 @@
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "aippt",
-  "ante",
-  "canva",
-  "cerebras",
-  "character-ai",
-  "codebuddy",
-  "cody",
-  "cohere"
+  "comate",
+  "continue",
+  "coze",
+  "d-id",
+  "devv",
+  "dify",
+  "doubao-aixue",
+  "duckduckgo-ai"
  ],
- "cursor": "cohere",
+ "cursor": "duckduckgo-ai",
  "summary": {
   "ready": 47,
   "empty": 30,
@@ -1080,7 +1080,7 @@
    "name": "文心快码 Comate（百度）",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-24",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -1114,7 +1114,7 @@
    "name": "Continue",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-24",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -1144,7 +1144,7 @@
    "name": "扣子 Coze（字节）",
    "cat": "agent",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-24",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -1178,20 +1178,20 @@
    "name": "D-ID",
    "cat": "video",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-24",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://d-id.com/pricing/studio",
      "status": 200,
-     "bytes": 158493,
+     "bytes": 158653,
      "tokens": 0
     },
     {
      "url": "https://www.d-id.com/pricing",
      "status": 200,
-     "bytes": 158493,
+     "bytes": 158653,
      "tokens": 0
     },
     {
@@ -1212,21 +1212,21 @@
    "name": "Devv AI",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-24",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://devv.ai/pricing",
      "status": 200,
-     "bytes": 390075,
-     "tokens": 4
+     "bytes": 394806,
+     "tokens": 6
     }
    ],
    "best": {
     "url": "https://devv.ai/pricing",
-    "tokens": 4,
-    "excerpt": "ed on every plan. Start free with up to 2 members (or try Business free for 14 days with no card), then upgrade to Pro ($15/member/month) or Business ($30/member/month) for unlimited members, higher automation pools, and team access controls. Yearly billing saves 20%. Self-hosting inside your own organization remains free. See the pricing page for full details. Can I use Multica commercially? Yes. Using Multica inside your own organization is free, including self-hosting the official Docker images for your whole team. For now, that covers every feature in the images. You need a commercial license only to offer Multica to people outside your organization, such as running it as a hosted or man"
+    "tokens": 6,
+    "excerpt": "ion. Your data, your choice. How does Multica Cloud pricing work? Multica Cloud is priced per human team member on Pro ($12/member/month billed yearly) and Business ($24/member/month billed yearly), or flat-rate with unlimited members on Scale ($299/month billed yearly) — agents, runtimes, squads, and skills are unlimited on every plan. Start free with up to 2 members (or try Business free for 14 days with no card). Self-hosting inside your own organization remains free. See the pricing page for full details. Can I use Multica commercially? Yes. Using Multica inside your own organization is free, including self-hosting the official Docker images for your whole team. For now, that covers ever"
    }
   },
   "dify": {
@@ -1234,14 +1234,14 @@
    "name": "Dify",
    "cat": "agent",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-24",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://dify.ai/pricing",
      "status": 200,
-     "bytes": 149461,
+     "bytes": 149395,
      "tokens": 8
     }
    ],
@@ -1256,26 +1256,26 @@
    "name": "豆包爱学",
    "cat": "study",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-24",
    "env": "runner",
    "state": "empty",
    "tried": [
     {
      "url": "https://www.doubao.com/pricing",
      "status": 200,
-     "bytes": 201318,
+     "bytes": 203373,
      "tokens": 0
     },
     {
      "url": "https://www.doubao.com/price",
      "status": 200,
-     "bytes": 201318,
+     "bytes": 203373,
      "tokens": 0
     },
     {
      "url": "https://www.doubao.com/plans",
      "status": 200,
-     "bytes": 201318,
+     "bytes": 203373,
      "tokens": 0
     }
    ],
@@ -1290,7 +1290,7 @@
    "name": "DuckDuckGo AI Chat",
    "cat": "chat",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-24",
    "env": "runner",
    "state": "empty",
    "tried": [
