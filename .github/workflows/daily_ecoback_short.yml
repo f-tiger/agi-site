@@ -64,20 +64,20 @@ jobs:
           python3 ecoback_shorts/scrub_youtube_short_description.py --video-id "$SCRUB_VIDEO_ID"
 
       - name: Authenticate to Google Cloud
-        if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true' && inputs.build_related_hub != 'true') }}
+        if: ${{ github.event_name == 'schedule' || inputs.build_related_hub == 'true' || (inputs.count != '0' && inputs.scrub_only != 'true') }}
         uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: 'projects/724581859627/locations/global/workloadIdentityPools/github-pool/providers/github-oidc'
           service_account: 'ecoback-vertex@bpj-website-510603.iam.gserviceaccount.com'
 
-      - name: Set up Node.js 22 & Playwright Chromium (for Scene 3 live UI demo)
-        if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true' && inputs.build_related_hub != 'true') }}
+      - name: Set up Node.js 22 & Playwright Chromium (for Scene 3 & 16:9 Hub live UI demos)
+        if: ${{ github.event_name == 'schedule' || inputs.build_related_hub == 'true' || (inputs.count != '0' && inputs.scrub_only != 'true') }}
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Install Playwright runtime for Scene 3 real UI recording
-        if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true' && inputs.build_related_hub != 'true') }}
+      - name: Install Playwright runtime for real UI recording
+        if: ${{ github.event_name == 'schedule' || inputs.build_related_hub == 'true' || (inputs.count != '0' && inputs.scrub_only != 'true') }}
         run: |
           npm ci --prefix tools/revenue-studio --ignore-scripts
           DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a node tools/revenue-studio/node_modules/playwright/cli.js install --with-deps chromium --only-shell
@@ -101,10 +101,11 @@ jobs:
           PYTHONPATH=. python ecoback_shorts/youtube_public_metrics.py --selftest
           PYTHONPATH=. python ecoback_shorts/youtube_public_metrics.py --write || echo "Non-fatal: keeping last-good data/ecoback-shorts-metrics.json"
 
-      - name: Build (and optionally upload) 16:9 Landscape Related-Video Hub (manual only)
+      - name: Build (and optionally upload) v2 16:9 Veo + Live-Browser Related-Video Hub (manual only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_related_hub == 'true' }}
         env:
           PYTHONPATH: .
+          GOOGLE_CLOUD_PROJECT: bpj-website-510603
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
@@ -144,7 +145,7 @@ jobs:
         run: python ecoback_shorts/run_daily_short.py
 
       - name: Upload 8-Frame QA Contact Sheet, 50% Midpoint Thumbnail & QA Report Artifacts
-        if: ${{ always() && (github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true')) }}
+        if: ${{ always() && (github.event_name == 'schedule' || inputs.build_related_hub == 'true' || (inputs.count != '0' && inputs.scrub_only != 'true')) }}
         uses: actions/upload-artifact@v4
         with:
           name: ecoback-short-qa-evidence-${{ github.run_id }}
@@ -152,7 +153,9 @@ jobs:
             /tmp/ecoback-short-qa/**/qa_contact_sheet.jpg
             /tmp/ecoback-short-qa/**/qa_midpoint_thumb.jpg
             /tmp/ecoback-short-qa/**/qa_report.json
-            /tmp/ecoback-short-qa/hub_video/*
+            /tmp/ecoback-short-qa/hub_video/hub_qa_contact_sheet.jpg
+            /tmp/ecoback-short-qa/hub_video/hub_thumb.jpg
+            /tmp/ecoback-short-qa/hub_video/hub_video_meta.json
           retention-days: 14
           if-no-files-found: warn
 

@@ -135,7 +135,9 @@ class TestV4RadicalUpgrade(unittest.TestCase):
         self.assertLess(s_calc, s_prose, "Interactive calculator must beat non-calculator article")
         self.assertLess(s_calc, s_penny, "High-Euro winter duel must crush penny-stakes rack")
 
-    def test_related_video_bridge_in_above_fold_description_and_hub_slides(self):
+    def test_related_video_bridge_in_above_fold_description_and_hub_overlays(self):
+        from ecoback_shorts.build_hub_video import CAPTURE_DESKTOP_JS, HUB_SCENES, STAGE_H, STAGE_W, STAGE_X, STAGE_Y
+
         desc = rds.ensure_above_fold_description(
             "Vergleich der Stromkosten.",
             "https://getecoback.com/guide/heizkosten-vergleich-rechner.html",
@@ -144,22 +146,41 @@ class TestV4RadicalUpgrade(unittest.TestCase):
             related_video_id="AbCdEf12345",
         )
         self.assertIn("https://www.youtube.com/watch?v=AbCdEf12345", desc)
+        self.assertTrue(CAPTURE_DESKTOP_JS.is_file(), "16:9 Playwright desktop recorder script must exist")
+        js_src = CAPTURE_DESKTOP_JS.read_text(encoding="utf-8")
+        for dom_id in ("#hk-res", "#fw-dew-verdict", "#go-code-input"):
+            self.assertIn(dom_id, js_src, f"Desktop recorder must target verified DOM id {dom_id}")
+
+        self.assertEqual(len(HUB_SCENES), 4)
+        self.assertEqual(HUB_SCENES[0]["mode"], "veo_cinema")
+        self.assertEqual(sum(1 for s in HUB_SCENES if s["mode"] == "live_browser"), 3)
+
         with tempfile.TemporaryDirectory() as tmp:
-            bg = np.array([15, 23, 42], dtype=np.int16)
-            for idx, slide in enumerate(HUB_SLIDES):
-                slide_png = Path(tmp) / f"hub_{idx}.png"
-                render_hub_slide_png(slide, idx, slide_png)
-                with Image.open(slide_png) as im:
+            for idx, scene in enumerate(HUB_SCENES):
+                ov_png = Path(tmp) / f"hub_ov_{idx}.png"
+                render_hub_slide_png(scene, idx, ov_png)
+                with Image.open(ov_png) as im:
                     self.assertEqual(im.size, (1920, 1080))
-                    arr = np.asarray(im.convert("RGB"), dtype=np.int16)
-                # Zero text spill into center card gutter (x=932..988), right margin (x=1842..1919), or kicker-brand gap (x=1438..1474)
-                for label, region in (
-                    ("center_gutter", arr[336:860, 932:988]),
-                    ("right_margin", arr[336:860, 1842:1919]),
-                    ("kicker_gap", arr[64:122, 1438:1474]),
-                ):
-                    max_diff = int(np.max(np.abs(region - bg)))
-                    self.assertLessEqual(max_diff, 2, f"Slide {idx} overflowed into {label} (max_diff={max_diff})")
+                    rgba = np.asarray(im.convert("RGBA"))
+                alpha = rgba[:, :, 3]
+                if scene["mode"] == "veo_cinema":
+                    # >65% center Veo footage band must stay 100% transparent
+                    self.assertEqual(int(alpha[115:770, :].max()), 0, "Scene 1 Veo window must remain 100% open")
+                    # Zero collision between top-left badge and top-right brand pill
+                    self.assertEqual(int(alpha[38:94, 1450:1510].max()), 0, "Scene 1 top badge/brand collision")
+                    # Zero spill past right margin
+                    self.assertEqual(int(alpha[30:1040, 1864:1919].max()), 0, "Scene 1 spilled into right margin")
+                else:
+                    # Exact 1664x870 live Playwright browser interior must have ZERO alpha occlusion
+                    stage_interior = alpha[STAGE_Y : STAGE_Y + STAGE_H, STAGE_X : STAGE_X + STAGE_W]
+                    self.assertEqual(int(stage_interior.max()), 0, f"Scene {idx} covered live browser stage!")
+                    # Clean gap between top chapter badge and URL bar pill
+                    self.assertEqual(int(alpha[20:74, 1060:1088].max()), 0, f"Scene {idx} badge/URL collision")
+                    # Clean separation between browser bottom (y=964) and caption dock (y=980)
+                    self.assertEqual(int(alpha[970:977, STAGE_X : STAGE_X + STAGE_W].max()), 0, f"Scene {idx} dock touched browser")
+                    # Zero spill into outer side margins
+                    self.assertEqual(int(alpha[20:1060, 0:118].max()), 0, f"Scene {idx} spilled into left margin")
+                    self.assertEqual(int(alpha[20:1060, 1802:1919].max()), 0, f"Scene {idx} spilled into right margin")
 
     def test_workflow_cron_avoids_top_of_hour_and_backfill_present(self):
         wf_text = (rds.REPO_ROOT / ".github" / "workflows" / "daily_ecoback_short.yml").read_text(encoding="utf-8")
