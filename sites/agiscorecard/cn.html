@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261224-v1">
+<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="实证级 AI Agent 用例库、可复制 Prompt 与避坑指南 | AGI 记分牌">
 <meta name="twitter:description" content="40 条带一手出处与翻车边界的 Claude Code / Codex / Gemini CLI / MCP / n8n 真实工作流，附免费每周 5 条周刊与 AGI-2027 记分卡。">
 <link rel="alternate" type="application/rss+xml" title="AGI Scorecard Verified AI Agent Use Cases" href="https://agiscorecard.com/use-cases-feed.xml">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://agiscorecard.com/#website", "name": "AGI Scorecard", "url": "https://agiscorecard.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "真实世界用 AI Agent 跑通的 40 个工作流 — 以及它们在哪翻车。", "item": "https://agiscorecard.com/cn"}]}, {"@type": "ItemList", "name": "实证级 AI Agent 用例库、可复制 Prompt 与避坑指南 | AGI 记分牌", "numberOfItems": 40, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "在 GitHub Actions 里自动排查 PR 报错并生成最小修复补丁", "url": "https://agiscorecard.com/zh/use-cases/software-devops#claude-code-ci-pr-triage"}, {"@type": "ListItem", "position": 2, "name": "用 Codex CLI 分批迁移废弃 SDK 接口并沙盒回归测试", "url": "https://agiscorecard.com/zh/use-cases/software-devops#codex-cli-legacy-migration"}, {"@type": "ListItem", "position": 3, "name": "用 Playwright MCP 自动巡检 375px 移动端溢出与控制台报错", "url": "https://agiscorecard.com/zh/use-cases/software-devops#playwright-mcp-visual-regression"}, {"@type": "ListItem", "position": 4, "name": "通过 Sentry MCP 将线上堆栈直连 IDE 复现并编写回归测试", "url": "https://agiscorecard.com/zh/use-cases/software-devops#sentry-mcp-incident-triage"}, {"@type": "ListItem", "position": 5, "name": "用 Aider 架构师/编辑双模型分工大幅压低代码修改 Token 成本", "url": "https://agiscorecard.com/zh/use-cases/software-devops#aider-architect-editor-split"}, {"@type": "ListItem", "position": 6, "name": "用 n8n 自动分诊 GitHub Issue、打标签并生成复现追问草稿", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#n8n-github-issue-triage"}, {"@type": "ListItem", "position": 7, "name": "基于 Cloudflare Agents SDK 构建有状态的接口与证书巡检守卫", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#cloudflare-agents-scheduled-monitor"}, {"@type": "ListItem", "position": 8, "name": "通过 GitHub MCP 从合并 PR 自动生成面向用户的发布日志", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#github-mcp-release-notes"}, {"@type": "ListItem", "position": 9, "name": "通过邮件 Webhook 自动抑制硬退信与投诉地址保护域名信誉", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#n8n-bounce-hygiene-sync"}, {"@type": "ListItem", "position": 10, "name": "用 Gemini CLI 非交互模式每天早上一句话汇总夜间失败任务", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#gemini-cli-cron-log-digest"}, {"@type": "ListItem", "position": 11, "name": "用 Stripe Agent Toolkit 排查逾期账单并草拟收款恢复清单", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#stripe-agent-toolkit-billing-ops"}, {"@type": "ListItem", "position": 12, "name": "让 Agent 写 DuckDB SQL 本地归类全年银行流水（彻底杜绝大模型算错账）", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#duckdb-agent-bank-csv-categorizer"}, {"@type": "ListItem", "position": 13, "name": "直连 SEC EDGAR XBRL 接口精确比对科技巨头季度资本开支与研发投入", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#sec-edgar-companyfacts-diff"}, {"@type": "ListItem", "position": 14, "name": "用确定性脚本自动核对采购单（PO）与供应商商业发票差异", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#po-vs-invoice-two-way-match"}, {"@type": "ListItem", "position": 15, "name": "本地扫描全年 SaaS 与 AI 账单收据，揪出重复订阅与即将自动续费项", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#saas-subscription-audit-agent"}, {"@type": "ListItem", "position": 16, "name": "从最近 7 天 Obsidian 日记与提交记录自动生成带双向链接的周报", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#obsidian-vault-weekly-synthesis"}, {"@type": "ListItem", "position": 17, "name": "每周自动对比 15 家 AI 厂商官方定价与更新日志的真实变动", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#firecrawl-changelog-competitor-watch"}, {"@type": "ListItem", "position": 18, "name": "用“撰写-核验分离”双节点流程自动踢除研究报告里的无出处幻觉句", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#langgraph-citation-research-pipeline"}, {"@type": "ListItem", "position": 19, "name": "限定官方域名检索，生成带核实日期和「未公开」标注的竞品对比矩阵", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#perplexity-deep-briefing-matrix"}, {"@type": "ListItem", "position": 20, "name": "把新 arXiv 论文快速拆成 1 页可复现性与基准漏洞审计单", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#paper-to-repro-checklist"}]}, {"@type": "Dataset", "name": "Verified AI Agent Use Cases & Failure Modes Ledger", "description": "Every entry links to a real public repository, official workflow reference, or reproducible open-source pattern. No fabricated user metrics or invented revenue numbers. Every card states an explicit failure mode and the human verification boundary required before production use.", "url": "https://agiscorecard.com/use-cases.json", "dateModified": "2026-12-24", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://agiscorecard.com/use-cases.json"}]}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "AGI 记分牌上的 AI Agent 用例如何核实？", "acceptedAnswer": {"@type": "Answer", "text": "每条用例必须绑定真实公开的 GitHub 仓库、官方文档或可复现工程指南，并强制写出「翻车边界与人工复核点」。我们严禁编造虚构收益或匿名爽文案例。"}}, {"@type": "Question", "name": "原来的 AGI-2027 记分卡与倒计时去哪了？", "acceptedAnswer": {"@type": "Answer", "text": "全部内容 100% 无损保留在专属页 /zh/scorecard（英文 /scorecard），包括 62.5/100 命题指数、2027 倒计时、5 选投票与 8 项预测打分；原有 /data.json、/progress-index、/mcp 等接口与深度文章路径完全不变。"}}, {"@type": "Question", "name": "「每周 5 条实证用例」周刊怎么发？", "acceptedAnswer": {"@type": "Answer", "text": "填写邮箱后会立刻通过 mail.agiscorecard.com 收到一封含 5 条入门 Prompt 与确认链接的欢迎信；确认后每周一收到精选 5 条用例，支持邮件客户端 1 键退订与硬退信自动清理。"}}, {"@type": "Question", "name": "AI 编程助手能通过 MCP 直接检索这个用例库吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。直接连接 https://agiscorecard.com/mcp 调用只读工具 search_agent_use_cases，或免鉴权拉取 https://agiscorecard.com/use-cases.json 与 /use-cases.md。"}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -103,6 +103,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="claude-code-ci-pr-triage">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · 一手出处 ↗</a>
@@ -126,6 +127,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="codex-cli-legacy-migration">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · 一手出处 ↗</a>
@@ -149,6 +151,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="playwright-mcp-visual-regression">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · 一手出处 ↗</a>
@@ -172,6 +175,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="sentry-mcp-incident-triage">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · 一手出处 ↗</a>
@@ -195,6 +199,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="aider-architect-editor-split">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · 一手出处 ↗</a>
@@ -218,6 +223,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-github-issue-triage">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · 一手出处 ↗</a>
@@ -241,6 +247,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="cloudflare-agents-scheduled-monitor">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · 一手出处 ↗</a>
@@ -264,6 +271,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="github-mcp-release-notes">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · 一手出处 ↗</a>
@@ -287,6 +295,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-bounce-hygiene-sync">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · 一手出处 ↗</a>
@@ -310,6 +319,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="gemini-cli-cron-log-digest">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · 一手出处 ↗</a>
@@ -333,6 +343,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="stripe-agent-toolkit-billing-ops">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="stripe-agent-toolkit-billing-ops">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="stripe-agent-toolkit-billing-ops" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/stripe/agent-toolkit" target="_blank" rel="noopener noreferrer">stripe/agent-toolkit · 一手出处 ↗</a>
@@ -356,6 +367,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="duckdb-agent-bank-csv-categorizer">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="duckdb-agent-bank-csv-categorizer">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="duckdb-agent-bank-csv-categorizer" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener noreferrer">duckdb/duckdb · 一手出处 ↗</a>
@@ -379,6 +391,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="sec-edgar-companyfacts-diff">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="sec-edgar-companyfacts-diff">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="sec-edgar-companyfacts-diff" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener noreferrer">SEC EDGAR XBRL API / FilingLens · 一手出处 ↗</a>
@@ -402,6 +415,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="po-vs-invoice-two-way-match">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="po-vs-invoice-two-way-match">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="po-vs-invoice-two-way-match" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://rfqdesk.agiscorecard.com/agent" target="_blank" rel="noopener noreferrer">AGI Scorecard TradeCheck / PO-Invoice Verification · 一手出处 ↗</a>
@@ -425,6 +439,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="saas-subscription-audit-agent">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="saas-subscription-audit-agent">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="saas-subscription-audit-agent" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">Anthropic Claude Code Best Practices · 一手出处 ↗</a>
@@ -448,6 +463,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="obsidian-vault-weekly-synthesis">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="obsidian-vault-weekly-synthesis">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="obsidian-vault-weekly-synthesis" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian Local Markdown Vault Pattern · 一手出处 ↗</a>
@@ -471,6 +487,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="firecrawl-changelog-competitor-watch">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="firecrawl-changelog-competitor-watch">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="firecrawl-changelog-competitor-watch" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/mendableai/firecrawl" target="_blank" rel="noopener noreferrer">mendableai/firecrawl · 一手出处 ↗</a>
@@ -494,6 +511,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="langgraph-citation-research-pipeline">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="langgraph-citation-research-pipeline">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="langgraph-citation-research-pipeline" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener noreferrer">langchain-ai/langgraph · 一手出处 ↗</a>
@@ -517,6 +535,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="perplexity-deep-briefing-matrix">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="perplexity-deep-briefing-matrix">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="perplexity-deep-briefing-matrix" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://docs.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity Sonar API Docs · 一手出处 ↗</a>
@@ -540,6 +559,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="paper-to-repro-checklist">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="paper-to-repro-checklist">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="paper-to-repro-checklist" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener noreferrer">arXiv API &amp; Open Research Workflows · 一手出处 ↗</a>
@@ -563,6 +583,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="llms-txt-schema-parity-gate">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="llms-txt-schema-parity-gate">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="llms-txt-schema-parity-gate" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llmstxt.org Specification · 一手出处 ↗</a>
@@ -586,6 +607,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="ga4-denoised-funnel-audit">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="ga4-denoised-funnel-audit">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="ga4-denoised-funnel-audit" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://developers.google.com/analytics/devguides/reporting/data/v1" target="_blank" rel="noopener noreferrer">Google Analytics Data API v1 · 一手出处 ↗</a>
@@ -609,6 +631,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="indexnow-delta-submitter">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="indexnow-delta-submitter">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="indexnow-delta-submitter" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://www.indexnow.org/documentation" target="_blank" rel="noopener noreferrer">IndexNow Protocol Docs · 一手出处 ↗</a>
@@ -632,6 +655,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="programmatic-crawl-budget-diet">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="programmatic-crawl-budget-diet">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="programmatic-crawl-budget-diet" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener noreferrer">Google Search Central — Spam Policies · 一手出处 ↗</a>
@@ -655,6 +679,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="short-video-script-from-data">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="short-video-script-from-data">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="short-video-script-from-data" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://ffmpeg.org/documentation.html" target="_blank" rel="noopener noreferrer">FFmpeg &amp; Programmatic Media Pipelines · 一手出处 ↗</a>
@@ -678,6 +703,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="usitc-hts-section301-landed-cost">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="usitc-hts-section301-landed-cost">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="usitc-hts-section301-landed-cost" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://source.agiscorecard.com/mcp" target="_blank" rel="noopener noreferrer">USITC HTS REST API / SourceRadar MCP · 一手出处 ↗</a>
@@ -701,6 +727,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="cpsc-recall-pre-po-screen">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="cpsc-recall-pre-po-screen">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="cpsc-recall-pre-po-screen" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://www.saferproducts.gov/RestWebServices" target="_blank" rel="noopener noreferrer">CPSC SaferProducts Open API · 一手出处 ↗</a>
@@ -724,6 +751,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="oem-catalog-to-llms-txt">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="oem-catalog-to-llms-txt">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="oem-catalog-to-llms-txt" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://source.agiscorecard.com/tradetwin" target="_blank" rel="noopener noreferrer">SourceRadar TradeTwin Exporter Compiler · 一手出处 ↗</a>
@@ -747,6 +775,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="supplier-vetting-red-flag-sweep">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="supplier-vetting-red-flag-sweep">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="supplier-vetting-red-flag-sweep" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use/browser-use · 一手出处 ↗</a>
@@ -770,6 +799,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="ecommerce-weekly-kpi-reconciler">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="ecommerce-weekly-kpi-reconciler">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="ecommerce-weekly-kpi-reconciler" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://agiscorecard.com/ai-weekly-report" target="_blank" rel="noopener noreferrer">Shopify Sales Report Definitions / AGI Reporting Checklist · 一手出处 ↗</a>
@@ -793,6 +823,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="gmail-triage-draft-only-agent">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="gmail-triage-draft-only-agent">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="gmail-triage-draft-only-agent" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://n8n.io/workflows/" target="_blank" rel="noopener noreferrer">n8n Gmail AI Agent Workflow Templates · 一手出处 ↗</a>
@@ -816,6 +847,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="pdf-contract-redline-checklist">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="pdf-contract-redline-checklist">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="pdf-contract-redline-checklist" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/long-context-tips" target="_blank" rel="noopener noreferrer">Anthropic Long-Context Document Review Guide · 一手出处 ↗</a>
@@ -839,6 +871,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="local-file-renamer-dryrun">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="local-file-renamer-dryrun">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="local-file-renamer-dryrun" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">POSIX Dry-Run File Automation Pattern · 一手出处 ↗</a>
@@ -862,6 +895,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="meeting-transcript-action-tracker">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="meeting-transcript-action-tracker">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="meeting-transcript-action-tracker" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">Google Gemini CLI Documentation · 一手出处 ↗</a>
@@ -885,6 +919,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="travel-claim-checklist-prep">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="travel-claim-checklist-prep">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="travel-claim-checklist-prep" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm" target="_blank" rel="noopener noreferrer">EU Regulation (EC) No 261/2004 Official Summary · 一手出处 ↗</a>
@@ -908,6 +943,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="wcag-axe-accessibility-sweep">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="wcag-axe-accessibility-sweep">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="wcag-axe-accessibility-sweep" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core · 一手出处 ↗</a>
@@ -931,6 +967,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="agent-skill-supply-chain-audit">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="agent-skill-supply-chain-audit">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="agent-skill-supply-chain-audit" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://agiscorecard.com/skillshield" target="_blank" rel="noopener noreferrer">AGI Scorecard SkillShield Auditor · 一手出处 ↗</a>
@@ -954,6 +991,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="license-and-secret-precommit-gate">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="license-and-secret-precommit-gate">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="license-and-secret-precommit-gate" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">gitleaks/gitleaks · 一手出处 ↗</a>
@@ -977,6 +1015,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="ssrf-url-guard-fuzz-suite">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="ssrf-url-guard-fuzz-suite">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="ssrf-url-guard-fuzz-suite" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SSRF Prevention Cheat Sheet · 一手出处 ↗</a>
@@ -1000,6 +1039,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="privacy-optout-telemetry-verifier">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="privacy-optout-telemetry-verifier">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="privacy-optout-telemetry-verifier" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://globalprivacycontrol.org/" target="_blank" rel="noopener noreferrer">Global Privacy Control (GPC) Spec · 一手出处 ↗</a>
@@ -1074,6 +1114,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/cn" data-ga4-title="实证级 AI Agent 用例库、可复制 Prompt 与避坑指南 | AGI 记分牌"></script></body>
 </html>

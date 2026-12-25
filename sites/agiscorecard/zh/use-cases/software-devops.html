@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261224-v1">
+<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="带确定性测试门禁的 PR 审查、不稳定测试排查、依赖迁移与故障复盘自动化。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/zh/use-cases/software-devops">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI 记分牌", "item": "https://agiscorecard.com/cn"}, {"@type": "ListItem", "position": 2, "name": "场景分类", "item": "https://agiscorecard.com/zh/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "研发与 DevOps", "item": "https://agiscorecard.com/zh/use-cases/software-devops"}]}, {"@type": "ItemList", "name": "研发与 DevOps AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "在 GitHub Actions 里自动排查 PR 报错并生成最小修复补丁", "url": "https://agiscorecard.com/zh/use-cases/software-devops#claude-code-ci-pr-triage"}, {"@type": "ListItem", "position": 2, "name": "用 Codex CLI 分批迁移废弃 SDK 接口并沙盒回归测试", "url": "https://agiscorecard.com/zh/use-cases/software-devops#codex-cli-legacy-migration"}, {"@type": "ListItem", "position": 3, "name": "用 Playwright MCP 自动巡检 375px 移动端溢出与控制台报错", "url": "https://agiscorecard.com/zh/use-cases/software-devops#playwright-mcp-visual-regression"}, {"@type": "ListItem", "position": 4, "name": "通过 Sentry MCP 将线上堆栈直连 IDE 复现并编写回归测试", "url": "https://agiscorecard.com/zh/use-cases/software-devops#sentry-mcp-incident-triage"}, {"@type": "ListItem", "position": 5, "name": "用 Aider 架构师/编辑双模型分工大幅压低代码修改 Token 成本", "url": "https://agiscorecard.com/zh/use-cases/software-devops#aider-architect-editor-split"}]}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "研发与 DevOps场景目前哪些 AI Agent 用法最稳？", "acceptedAnswer": {"@type": "Answer", "text": "本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：在 GitHub Actions 里自动排查 PR 报错并生成最小修复补丁；用 Codex CLI 分批迁移废弃 SDK 接口并沙盒回归测试；用 Playwright MCP 自动巡检 375px 移动端溢出与控制台报错。"}}, {"@type": "Question", "name": "研发与 DevOps AI Agent 上线最常见翻车点是什么？", "acceptedAnswer": {"@type": "Answer", "text": "Agent 常为了跑绿测试而偷偷改松断言或加假 mock。务必对测试文件变更保留人工 Review，并限制只在非 main 分支拥有写权限。"}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -85,6 +85,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="claude-code-ci-pr-triage">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · 一手出处 ↗</a>
@@ -108,6 +109,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="codex-cli-legacy-migration">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · 一手出处 ↗</a>
@@ -131,6 +133,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="playwright-mcp-visual-regression">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · 一手出处 ↗</a>
@@ -154,6 +157,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="sentry-mcp-incident-triage">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · 一手出处 ↗</a>
@@ -177,6 +181,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="aider-architect-editor-split">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · 一手出处 ↗</a>
@@ -247,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/zh/use-cases/software-devops" data-ga4-title="研发与 DevOps AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌"></script></body>
 </html>

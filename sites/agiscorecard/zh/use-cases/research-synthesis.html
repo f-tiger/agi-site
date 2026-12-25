@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261224-v1">
+<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="带原文引用的文献综述、版本变更追踪、竞品拆解与本地知识库整理。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/zh/use-cases/research-synthesis">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI 记分牌", "item": "https://agiscorecard.com/cn"}, {"@type": "ListItem", "position": 2, "name": "场景分类", "item": "https://agiscorecard.com/zh/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "调研与知识库", "item": "https://agiscorecard.com/zh/use-cases/research-synthesis"}]}, {"@type": "ItemList", "name": "调研与知识库 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "从最近 7 天 Obsidian 日记与提交记录自动生成带双向链接的周报", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#obsidian-vault-weekly-synthesis"}, {"@type": "ListItem", "position": 2, "name": "每周自动对比 15 家 AI 厂商官方定价与更新日志的真实变动", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#firecrawl-changelog-competitor-watch"}, {"@type": "ListItem", "position": 3, "name": "用“撰写-核验分离”双节点流程自动踢除研究报告里的无出处幻觉句", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#langgraph-citation-research-pipeline"}, {"@type": "ListItem", "position": 4, "name": "限定官方域名检索，生成带核实日期和「未公开」标注的竞品对比矩阵", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#perplexity-deep-briefing-matrix"}, {"@type": "ListItem", "position": 5, "name": "把新 arXiv 论文快速拆成 1 页可复现性与基准漏洞审计单", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#paper-to-repro-checklist"}]}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "调研与知识库场景目前哪些 AI Agent 用法最稳？", "acceptedAnswer": {"@type": "Answer", "text": "本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：从最近 7 天 Obsidian 日记与提交记录自动生成带双向链接的周报；每周自动对比 15 家 AI 厂商官方定价与更新日志的真实变动；用“撰写-核验分离”双节点流程自动踢除研究报告里的无出处幻觉句。"}}, {"@type": "Question", "name": "调研与知识库 AI Agent 上线最常见翻车点是什么？", "acceptedAnswer": {"@type": "Answer", "text": "给 Agent 全库写权限有误覆写历史归档笔记的风险。务必把写入范围锁死在 `./Weekly/` 目录并用 Git 托管整个 Vault。"}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -85,6 +85,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="obsidian-vault-weekly-synthesis">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="obsidian-vault-weekly-synthesis">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="obsidian-vault-weekly-synthesis" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian Local Markdown Vault Pattern · 一手出处 ↗</a>
@@ -108,6 +109,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="firecrawl-changelog-competitor-watch">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="firecrawl-changelog-competitor-watch">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="firecrawl-changelog-competitor-watch" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/mendableai/firecrawl" target="_blank" rel="noopener noreferrer">mendableai/firecrawl · 一手出处 ↗</a>
@@ -131,6 +133,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="langgraph-citation-research-pipeline">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="langgraph-citation-research-pipeline">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="langgraph-citation-research-pipeline" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener noreferrer">langchain-ai/langgraph · 一手出处 ↗</a>
@@ -154,6 +157,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="perplexity-deep-briefing-matrix">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="perplexity-deep-briefing-matrix">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="perplexity-deep-briefing-matrix" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://docs.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity Sonar API Docs · 一手出处 ↗</a>
@@ -177,6 +181,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="paper-to-repro-checklist">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="paper-to-repro-checklist">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="paper-to-repro-checklist" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener noreferrer">arXiv API &amp; Open Research Workflows · 一手出处 ↗</a>
@@ -247,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/zh/use-cases/research-synthesis" data-ga4-title="调研与知识库 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌"></script></body>
 </html>

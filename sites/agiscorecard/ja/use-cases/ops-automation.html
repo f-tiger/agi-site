@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261224-v1">
+<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="Webhook仕分け、チケット振分、定期ヘルスチェック、複数ツール同期パイプライン。 一次出典つきワークフロー5件と失敗境界を掲載。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/ja/use-cases/ops-automation">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "業務自動化・運用", "item": "https://agiscorecard.com/ja/use-cases/ops-automation"}]}, {"@type": "ItemList", "name": "業務自動化・運用 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#n8n-github-issue-triage"}, {"@type": "ListItem", "position": 2, "name": "Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#cloudflare-agents-scheduled-monitor"}, {"@type": "ListItem", "position": 3, "name": "GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#github-mcp-release-notes"}, {"@type": "ListItem", "position": 4, "name": "メールWebhookでハードバウンスと苦情アドレスを自動抑止し到達率を保護", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#n8n-bounce-hygiene-sync"}, {"@type": "ListItem", "position": 5, "name": "Gemini CLIのヘッドレス実行で夜間バッチ・CI障害を毎朝10行に要約", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#gemini-cli-cron-log-digest"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "業務自動化・運用分野で再現性の高いAIエージェント事例は？", "acceptedAnswer": {"@type": "Answer", "text": "本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成／Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築／GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成。"}}, {"@type": "Question", "name": "業務自動化・運用向けAIエージェントで最も多い失敗パターンは？", "acceptedAnswer": {"@type": "Answer", "text": "人間確認なしの自動公開コメントは誤判定時に開発者の反感を買う。ラベル精度90%超を確認するまではSlack/Telegram承認ゲートを挟むこと。"}}]}]}</script>
 </head>
 <body>
@@ -100,6 +100,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-github-issue-triage">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · 一次出典 ↗</a>
@@ -123,6 +124,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="cloudflare-agents-scheduled-monitor">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · 一次出典 ↗</a>
@@ -146,6 +148,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="github-mcp-release-notes">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · 一次出典 ↗</a>
@@ -169,6 +172,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-bounce-hygiene-sync">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · 一次出典 ↗</a>
@@ -192,6 +196,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="gemini-cli-cron-log-digest">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · 一次出典 ↗</a>
@@ -262,6 +267,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/ops-automation" data-ga4-title="業務自動化・運用 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
 </html>

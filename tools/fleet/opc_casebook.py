@@ -232,7 +232,7 @@ def selftest() -> int:
     cases = doc["cases"]
     ind = [c for c in cases if c["track"] == "industry"]
     intl = [c for c in cases if c["track"] == "internal"]
-    assert len(ind) >= 16, f"Expected >= 16 industry cases (incl. IND-XAI-001..006), got {len(ind)}"
+    assert len(ind) >= 20, f"Expected >= 20 industry cases (incl. IND-XAI-001..006 & IND-YTR-001..004), got {len(ind)}"
     assert len(intl) >= 13, f"Expected >= 13 internal cases, got {len(intl)}"
 
     rem = retrieve_casebook_reminders(engines=["E2_siteready"], tags=["bounce", "plg"], doc=doc)
@@ -240,6 +240,16 @@ def selftest() -> int:
     assert len(rem["internal_guardrail_reminders"]) == 2
     assert any("IND-" in r["case_id"] for r in rem["industry_pull_reminders"])
     assert any("CASE-" in r["case_id"] for r in rem["internal_guardrail_reminders"])
+
+    # Verify Reddit-First + YouTube BOFU cases retrieve deterministically when tagged
+    rem_ytr = retrieve_casebook_reminders(
+        engines=["E1_getecoback", "E2_siteready"],
+        tags=["reddit_zero_link", "youtube_bofu", "ranked_threads"],
+        max_industry=3,
+        doc=doc,
+    )
+    ytr_ids = [r["case_id"] for r in rem_ytr["industry_pull_reminders"]]
+    assert any(cid.startswith("IND-YTR-") for cid in ytr_ids), f"Expected IND-YTR-* in top-3 retrieval, got {ytr_ids}"
 
     # EVAL-C1-006 non-eviction guard: IND-REV-001 MUST remain in top-2 for E5_baipiaoji + [affiliate, recurring]!
     rem_e5 = retrieve_casebook_reminders(engines=["E5_baipiaoji"], tags=["affiliate", "recurring"], max_industry=2, doc=doc)

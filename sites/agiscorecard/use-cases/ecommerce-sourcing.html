@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261224-v1">
+<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="HTS/Section 301 landed-cost checks, PO-vs-invoice reconciliation, recall watch, and catalog cleanup. 5 primary-source workflows with copyable prompts and documented failure modes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/use-cases/ecommerce-sourcing">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "Topics", "item": "https://agiscorecard.com/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "E-Commerce & Sourcing", "item": "https://agiscorecard.com/use-cases/ecommerce-sourcing"}]}, {"@type": "ItemList", "name": "E-Commerce & Sourcing AI Agent Use Cases & Failure Modes (5 Verified) | AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Compute 2026 post-IEEPA China-to-US landed cost using live USITC HTS & Section 301 MCP tools", "url": "https://agiscorecard.com/use-cases/ecommerce-sourcing#usitc-hts-section301-landed-cost"}, {"@type": "ListItem", "position": 2, "name": "Screen candidate import SKUs against 365-day CPSC safety recalls before wiring a deposit", "url": "https://agiscorecard.com/use-cases/ecommerce-sourcing#cpsc-recall-pre-po-screen"}, {"@type": "ListItem", "position": 3, "name": "Convert PDF-locked OEM spec sheets into HTML tables, Product JSON-LD, and /llms.txt", "url": "https://agiscorecard.com/use-cases/ecommerce-sourcing#oem-catalog-to-llms-txt"}, {"@type": "ListItem", "position": 4, "name": "Cross-check supplier company names, registered addresses, and domain age before sampling", "url": "https://agiscorecard.com/use-cases/ecommerce-sourcing#supplier-vetting-red-flag-sweep"}, {"@type": "ListItem", "position": 5, "name": "Reconcile weekly gross orders, refunds, and channel net revenue with audit-trail formulas", "url": "https://agiscorecard.com/use-cases/ecommerce-sourcing#ecommerce-weekly-kpi-reconciler"}]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What are the most reliable E-Commerce & Sourcing AI agent workflows today?", "acceptedAnswer": {"@type": "Answer", "text": "All 5 workflows listed here pair a deterministic tool or verification gate with an agent prompt: Compute 2026 post-IEEPA China-to-US landed cost using live USITC HTS & Section 301 MCP tools; Screen candidate import SKUs against 365-day CPSC safety recalls before wiring a deposit; Convert PDF-locked OEM spec sheets into HTML tables, Product JSON-LD, and /llms.txt."}}, {"@type": "Question", "name": "Where do E-Commerce & Sourcing AI agents most commonly fail in production?", "acceptedAnswer": {"@type": "Answer", "text": "LLMs trained on 2025 data still cite struck-down IEEPA tariffs or expired `$800` de minimis rules. Never treat a 4–8 digit candidate HTS hint as a binding CBP 10-digit ruling."}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -85,6 +85,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="usitc-hts-section301-landed-cost">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="usitc-hts-section301-landed-cost">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="usitc-hts-section301-landed-cost" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://source.agiscorecard.com/mcp" target="_blank" rel="noopener noreferrer">USITC HTS REST API / SourceRadar MCP · Primary source ↗</a>
@@ -108,6 +109,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="cpsc-recall-pre-po-screen">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="cpsc-recall-pre-po-screen">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="cpsc-recall-pre-po-screen" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://www.saferproducts.gov/RestWebServices" target="_blank" rel="noopener noreferrer">CPSC SaferProducts Open API · Primary source ↗</a>
@@ -131,6 +133,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="oem-catalog-to-llms-txt">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="oem-catalog-to-llms-txt">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="oem-catalog-to-llms-txt" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://source.agiscorecard.com/tradetwin" target="_blank" rel="noopener noreferrer">SourceRadar TradeTwin Exporter Compiler · Primary source ↗</a>
@@ -154,6 +157,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="supplier-vetting-red-flag-sweep">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="supplier-vetting-red-flag-sweep">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="supplier-vetting-red-flag-sweep" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use/browser-use · Primary source ↗</a>
@@ -177,6 +181,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="ecommerce-weekly-kpi-reconciler">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="ecommerce-weekly-kpi-reconciler">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="ecommerce-weekly-kpi-reconciler" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://agiscorecard.com/ai-weekly-report" target="_blank" rel="noopener noreferrer">Shopify Sales Report Definitions / AGI Reporting Checklist · Primary source ↗</a>
@@ -247,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/use-cases/ecommerce-sourcing" data-ga4-title="E-Commerce &amp; Sourcing AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard"></script></body>
 </html>

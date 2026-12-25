@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261224-v1">
+<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="検証済 AI エージェント事例集・プロンプト＆失敗境界 | AGI Scorecard">
 <meta name="twitter:description" content="Claude Code・Codex・Gemini CLI・MCP・n8n の一次出典つき実戦ワークフロー40件。コピペ用プロンプトと本番前の失敗境界を網羅。">
 <link rel="alternate" type="application/rss+xml" title="AGI Scorecard Verified AI Agent Use Cases" href="https://agiscorecard.com/use-cases-feed.xml">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://agiscorecard.com/#website", "name": "AGI Scorecard", "url": "https://agiscorecard.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "AIエージェントで実際に動く40の業務ワークフロー — と失敗する境界線。", "item": "https://agiscorecard.com/ja/"}]}, {"@type": "ItemList", "name": "検証済 AI エージェント事例集・プロンプト＆失敗境界 | AGI Scorecard", "numberOfItems": 40, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成", "url": "https://agiscorecard.com/ja/use-cases/software-devops#claude-code-ci-pr-triage"}, {"@type": "ListItem", "position": 2, "name": "Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証", "url": "https://agiscorecard.com/ja/use-cases/software-devops#codex-cli-legacy-migration"}, {"@type": "ListItem", "position": 3, "name": "Playwright MCPで375pxモバイル崩れとJSエラーを自動検査", "url": "https://agiscorecard.com/ja/use-cases/software-devops#playwright-mcp-visual-regression"}, {"@type": "ListItem", "position": 4, "name": "Sentry MCPで本番スタックトレースをIDEへ直結し再現テスト作成", "url": "https://agiscorecard.com/ja/use-cases/software-devops#sentry-mcp-incident-triage"}, {"@type": "ListItem", "position": 5, "name": "AiderのArchitect/Editor二段構成でコード修正のトークンコストを削減", "url": "https://agiscorecard.com/ja/use-cases/software-devops#aider-architect-editor-split"}, {"@type": "ListItem", "position": 6, "name": "n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#n8n-github-issue-triage"}, {"@type": "ListItem", "position": 7, "name": "Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#cloudflare-agents-scheduled-monitor"}, {"@type": "ListItem", "position": 8, "name": "GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#github-mcp-release-notes"}, {"@type": "ListItem", "position": 9, "name": "メールWebhookでハードバウンスと苦情アドレスを自動抑止し到達率を保護", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#n8n-bounce-hygiene-sync"}, {"@type": "ListItem", "position": 10, "name": "Gemini CLIのヘッドレス実行で夜間バッチ・CI障害を毎朝10行に要約", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#gemini-cli-cron-log-digest"}, {"@type": "ListItem", "position": 11, "name": "Stripe Agent Toolkitで未回収請求書を抽出し回収アクションを起案", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#stripe-agent-toolkit-billing-ops"}, {"@type": "ListItem", "position": 12, "name": "LLM暗算を禁止しDuckDB SQL生成で1年分の明細CSVをローカル集計", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#duckdb-agent-bank-csv-categorizer"}, {"@type": "ListItem", "position": 13, "name": "SEC EDGAR XBRL JSONから企業の四半期CapEx・R&Dを無誤差比較", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#sec-edgar-companyfacts-diff"}, {"@type": "ListItem", "position": 14, "name": "発注書（PO）とサプライヤー請求書の2ウェイ突合を決定論的に自動化", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#po-vs-invoice-two-way-match"}, {"@type": "ListItem", "position": 15, "name": "ローカル領収書からSaaS・AI APIの重複課金と年間更新予定を自動棚卸し", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#saas-subscription-audit-agent"}, {"@type": "ListItem", "position": 16, "name": "Obsidianの過去7日分の日報とGit差分から週次まとめノートを自動生成", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#obsidian-vault-weekly-synthesis"}, {"@type": "ListItem", "position": 17, "name": "15社のAIベンダー価格・変更履歴の差分を毎週Markdown比較で自動監視", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#firecrawl-changelog-competitor-watch"}, {"@type": "ListItem", "position": 18, "name": "執筆と出典検証を2ノード分離し根拠のない数値文を自動排除する調査パイプライン", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#langgraph-citation-research-pipeline"}, {"@type": "ListItem", "position": 19, "name": "公式ドメイン限定検索で日付付き・推測ゼロのベンダー比較表を作成", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#perplexity-deep-briefing-matrix"}, {"@type": "ListItem", "position": 20, "name": "arXiv論文を1枚の再現性・ベンチマーク欠陥チェックシートへ変換", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#paper-to-repro-checklist"}]}, {"@type": "Dataset", "name": "Verified AI Agent Use Cases & Failure Modes Ledger", "description": "Every entry links to a real public repository, official workflow reference, or reproducible open-source pattern. No fabricated user metrics or invented revenue numbers. Every card states an explicit failure mode and the human verification boundary required before production use.", "url": "https://agiscorecard.com/use-cases.json", "dateModified": "2026-12-24", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://agiscorecard.com/use-cases.json"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "掲載されているAIエージェント事例はどのように検証されていますか？", "acceptedAnswer": {"@type": "Answer", "text": "すべての事例は公開GitHubリポジトリ・公式ドキュメント等の一次出典URLを必須とし、本番導入前に人間が確認すべき失敗境界を明記しています。架空の収益や未確認の体験談は掲載しません。"}}, {"@type": "Question", "name": "従来のAGI-2027スコアカードとカウントダウンはどこにありますか？", "acceptedAnswer": {"@type": "Answer", "text": "すべてのデータと機能は /scorecard（中国語 /zh/scorecard）へ無損失で移行されており、/data.json や /mcp、既存の個別記事URLは一切変更されていません。"}}, {"@type": "Question", "name": "週刊「Weekly 5」メールはどのように配信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "登録直後に5つのスタータープロンプトと確認リンク付きメールを mail.agiscorecard.com から送信します。確認済み購読者のみへ毎週月曜に配信し、1クリック停止と自動バウンス除外に対応しています。"}}, {"@type": "Question", "name": "MCPクライアントから直接ユースケースを検索できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。https://agiscorecard.com/mcp の search_agent_use_cases ツール、または認証不要の /use-cases.json・/use-cases.md から直接取得できます。"}}]}]}</script>
 </head>
 <body>
@@ -118,6 +118,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="claude-code-ci-pr-triage">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · 一次出典 ↗</a>
@@ -141,6 +142,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="codex-cli-legacy-migration">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · 一次出典 ↗</a>
@@ -164,6 +166,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="playwright-mcp-visual-regression">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · 一次出典 ↗</a>
@@ -187,6 +190,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="sentry-mcp-incident-triage">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · 一次出典 ↗</a>
@@ -210,6 +214,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="aider-architect-editor-split">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · 一次出典 ↗</a>
@@ -233,6 +238,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-github-issue-triage">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · 一次出典 ↗</a>
@@ -256,6 +262,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="cloudflare-agents-scheduled-monitor">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · 一次出典 ↗</a>
@@ -279,6 +286,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="github-mcp-release-notes">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · 一次出典 ↗</a>
@@ -302,6 +310,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-bounce-hygiene-sync">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · 一次出典 ↗</a>
@@ -325,6 +334,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="gemini-cli-cron-log-digest">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · 一次出典 ↗</a>
@@ -348,6 +358,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="stripe-agent-toolkit-billing-ops">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="stripe-agent-toolkit-billing-ops">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="stripe-agent-toolkit-billing-ops" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/stripe/agent-toolkit" target="_blank" rel="noopener noreferrer">stripe/agent-toolkit · 一次出典 ↗</a>
@@ -371,6 +382,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="duckdb-agent-bank-csv-categorizer">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="duckdb-agent-bank-csv-categorizer">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="duckdb-agent-bank-csv-categorizer" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener noreferrer">duckdb/duckdb · 一次出典 ↗</a>
@@ -394,6 +406,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="sec-edgar-companyfacts-diff">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="sec-edgar-companyfacts-diff">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="sec-edgar-companyfacts-diff" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener noreferrer">SEC EDGAR XBRL API / FilingLens · 一次出典 ↗</a>
@@ -417,6 +430,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="po-vs-invoice-two-way-match">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="po-vs-invoice-two-way-match">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="po-vs-invoice-two-way-match" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://rfqdesk.agiscorecard.com/agent" target="_blank" rel="noopener noreferrer">AGI Scorecard TradeCheck / PO-Invoice Verification · 一次出典 ↗</a>
@@ -440,6 +454,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="saas-subscription-audit-agent">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="saas-subscription-audit-agent">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="saas-subscription-audit-agent" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">Anthropic Claude Code Best Practices · 一次出典 ↗</a>
@@ -463,6 +478,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="obsidian-vault-weekly-synthesis">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="obsidian-vault-weekly-synthesis">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="obsidian-vault-weekly-synthesis" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian Local Markdown Vault Pattern · 一次出典 ↗</a>
@@ -486,6 +502,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="firecrawl-changelog-competitor-watch">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="firecrawl-changelog-competitor-watch">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="firecrawl-changelog-competitor-watch" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/mendableai/firecrawl" target="_blank" rel="noopener noreferrer">mendableai/firecrawl · 一次出典 ↗</a>
@@ -509,6 +526,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="langgraph-citation-research-pipeline">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="langgraph-citation-research-pipeline">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="langgraph-citation-research-pipeline" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener noreferrer">langchain-ai/langgraph · 一次出典 ↗</a>
@@ -532,6 +550,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="perplexity-deep-briefing-matrix">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="perplexity-deep-briefing-matrix">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="perplexity-deep-briefing-matrix" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://docs.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity Sonar API Docs · 一次出典 ↗</a>
@@ -555,6 +574,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="paper-to-repro-checklist">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="paper-to-repro-checklist">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="paper-to-repro-checklist" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener noreferrer">arXiv API &amp; Open Research Workflows · 一次出典 ↗</a>
@@ -578,6 +598,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="llms-txt-schema-parity-gate">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="llms-txt-schema-parity-gate">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="llms-txt-schema-parity-gate" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llmstxt.org Specification · 一次出典 ↗</a>
@@ -601,6 +622,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="ga4-denoised-funnel-audit">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="ga4-denoised-funnel-audit">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="ga4-denoised-funnel-audit" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://developers.google.com/analytics/devguides/reporting/data/v1" target="_blank" rel="noopener noreferrer">Google Analytics Data API v1 · 一次出典 ↗</a>
@@ -624,6 +646,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="indexnow-delta-submitter">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="indexnow-delta-submitter">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="indexnow-delta-submitter" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://www.indexnow.org/documentation" target="_blank" rel="noopener noreferrer">IndexNow Protocol Docs · 一次出典 ↗</a>
@@ -647,6 +670,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="programmatic-crawl-budget-diet">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="programmatic-crawl-budget-diet">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="programmatic-crawl-budget-diet" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener noreferrer">Google Search Central — Spam Policies · 一次出典 ↗</a>
@@ -670,6 +694,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="short-video-script-from-data">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="short-video-script-from-data">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="short-video-script-from-data" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://ffmpeg.org/documentation.html" target="_blank" rel="noopener noreferrer">FFmpeg &amp; Programmatic Media Pipelines · 一次出典 ↗</a>
@@ -693,6 +718,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="usitc-hts-section301-landed-cost">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="usitc-hts-section301-landed-cost">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="usitc-hts-section301-landed-cost" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://source.agiscorecard.com/mcp" target="_blank" rel="noopener noreferrer">USITC HTS REST API / SourceRadar MCP · 一次出典 ↗</a>
@@ -716,6 +742,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="cpsc-recall-pre-po-screen">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="cpsc-recall-pre-po-screen">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="cpsc-recall-pre-po-screen" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://www.saferproducts.gov/RestWebServices" target="_blank" rel="noopener noreferrer">CPSC SaferProducts Open API · 一次出典 ↗</a>
@@ -739,6 +766,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="oem-catalog-to-llms-txt">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="oem-catalog-to-llms-txt">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="oem-catalog-to-llms-txt" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://source.agiscorecard.com/tradetwin" target="_blank" rel="noopener noreferrer">SourceRadar TradeTwin Exporter Compiler · 一次出典 ↗</a>
@@ -762,6 +790,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="supplier-vetting-red-flag-sweep">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="supplier-vetting-red-flag-sweep">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="supplier-vetting-red-flag-sweep" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use/browser-use · 一次出典 ↗</a>
@@ -785,6 +814,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="ecommerce-weekly-kpi-reconciler">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="ecommerce-weekly-kpi-reconciler">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="ecommerce-weekly-kpi-reconciler" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://agiscorecard.com/ai-weekly-report" target="_blank" rel="noopener noreferrer">Shopify Sales Report Definitions / AGI Reporting Checklist · 一次出典 ↗</a>
@@ -808,6 +838,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="gmail-triage-draft-only-agent">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="gmail-triage-draft-only-agent">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="gmail-triage-draft-only-agent" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://n8n.io/workflows/" target="_blank" rel="noopener noreferrer">n8n Gmail AI Agent Workflow Templates · 一次出典 ↗</a>
@@ -831,6 +862,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="pdf-contract-redline-checklist">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="pdf-contract-redline-checklist">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="pdf-contract-redline-checklist" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/long-context-tips" target="_blank" rel="noopener noreferrer">Anthropic Long-Context Document Review Guide · 一次出典 ↗</a>
@@ -854,6 +886,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="local-file-renamer-dryrun">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="local-file-renamer-dryrun">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="local-file-renamer-dryrun" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">POSIX Dry-Run File Automation Pattern · 一次出典 ↗</a>
@@ -877,6 +910,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="meeting-transcript-action-tracker">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="meeting-transcript-action-tracker">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="meeting-transcript-action-tracker" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">Google Gemini CLI Documentation · 一次出典 ↗</a>
@@ -900,6 +934,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="travel-claim-checklist-prep">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="travel-claim-checklist-prep">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="travel-claim-checklist-prep" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm" target="_blank" rel="noopener noreferrer">EU Regulation (EC) No 261/2004 Official Summary · 一次出典 ↗</a>
@@ -923,6 +958,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="wcag-axe-accessibility-sweep">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="wcag-axe-accessibility-sweep">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="wcag-axe-accessibility-sweep" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core · 一次出典 ↗</a>
@@ -946,6 +982,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="agent-skill-supply-chain-audit">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="agent-skill-supply-chain-audit">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="agent-skill-supply-chain-audit" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://agiscorecard.com/skillshield" target="_blank" rel="noopener noreferrer">AGI Scorecard SkillShield Auditor · 一次出典 ↗</a>
@@ -969,6 +1006,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="license-and-secret-precommit-gate">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="license-and-secret-precommit-gate">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="license-and-secret-precommit-gate" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">gitleaks/gitleaks · 一次出典 ↗</a>
@@ -992,6 +1030,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="ssrf-url-guard-fuzz-suite">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="ssrf-url-guard-fuzz-suite">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="ssrf-url-guard-fuzz-suite" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SSRF Prevention Cheat Sheet · 一次出典 ↗</a>
@@ -1015,6 +1054,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="privacy-optout-telemetry-verifier">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="privacy-optout-telemetry-verifier">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="privacy-optout-telemetry-verifier" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://globalprivacycontrol.org/" target="_blank" rel="noopener noreferrer">Global Privacy Control (GPC) Spec · 一次出典 ↗</a>
@@ -1089,6 +1129,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/" data-ga4-title="検証済 AI エージェント事例集・プロンプト＆失敗境界 | AGI Scorecard"></script></body>
 </html>

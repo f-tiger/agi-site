@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261224-v1">
+<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="Webhook 分诊、工单路由、定时健康巡检与跨系统状态同步流水线。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/zh/use-cases/ops-automation">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI 记分牌", "item": "https://agiscorecard.com/cn"}, {"@type": "ListItem", "position": 2, "name": "场景分类", "item": "https://agiscorecard.com/zh/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "运营与自动化", "item": "https://agiscorecard.com/zh/use-cases/ops-automation"}]}, {"@type": "ItemList", "name": "运营与自动化 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "用 n8n 自动分诊 GitHub Issue、打标签并生成复现追问草稿", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#n8n-github-issue-triage"}, {"@type": "ListItem", "position": 2, "name": "基于 Cloudflare Agents SDK 构建有状态的接口与证书巡检守卫", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#cloudflare-agents-scheduled-monitor"}, {"@type": "ListItem", "position": 3, "name": "通过 GitHub MCP 从合并 PR 自动生成面向用户的发布日志", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#github-mcp-release-notes"}, {"@type": "ListItem", "position": 4, "name": "通过邮件 Webhook 自动抑制硬退信与投诉地址保护域名信誉", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#n8n-bounce-hygiene-sync"}, {"@type": "ListItem", "position": 5, "name": "用 Gemini CLI 非交互模式每天早上一句话汇总夜间失败任务", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#gemini-cli-cron-log-digest"}]}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "运营与自动化场景目前哪些 AI Agent 用法最稳？", "acceptedAnswer": {"@type": "Answer", "text": "本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：用 n8n 自动分诊 GitHub Issue、打标签并生成复现追问草稿；基于 Cloudflare Agents SDK 构建有状态的接口与证书巡检守卫；通过 GitHub MCP 从合并 PR 自动生成面向用户的发布日志。"}}, {"@type": "Question", "name": "运营与自动化 AI Agent 上线最常见翻车点是什么？", "acceptedAnswer": {"@type": "Answer", "text": "不经审核直接自动公开回复容易激怒遇到真实边界 Bug 的用户。建议先推 Telegram/Slack 人工点同意，待分类准确率 >90% 再放开自动标签。"}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -85,6 +85,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-github-issue-triage">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · 一手出处 ↗</a>
@@ -108,6 +109,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="cloudflare-agents-scheduled-monitor">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · 一手出处 ↗</a>
@@ -131,6 +133,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="github-mcp-release-notes">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · 一手出处 ↗</a>
@@ -154,6 +157,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-bounce-hygiene-sync">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · 一手出处 ↗</a>
@@ -177,6 +181,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="gemini-cli-cron-log-digest">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · 一手出处 ↗</a>
@@ -247,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/zh/use-cases/ops-automation" data-ga4-title="运营与自动化 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌"></script></body>
 </html>

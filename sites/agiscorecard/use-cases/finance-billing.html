@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261224-v1">
+<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="Invoice reconciliation, CSV statement categorization, subscription audits, and SEC filing lookups. 5 primary-source workflows with copyable prompts and documented failure modes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/use-cases/finance-billing">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "Topics", "item": "https://agiscorecard.com/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Finance, Tax & Billing", "item": "https://agiscorecard.com/use-cases/finance-billing"}]}, {"@type": "ItemList", "name": "Finance, Tax & Billing AI Agent Use Cases & Failure Modes (5 Verified) | AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Reconcile failed invoices and draft payment links via Stripe Agent Toolkit", "url": "https://agiscorecard.com/use-cases/finance-billing#stripe-agent-toolkit-billing-ops"}, {"@type": "ListItem", "position": 2, "name": "Categorize 12 months of bank CSV statements locally using SQL + DuckDB instead of LLM arithmetic", "url": "https://agiscorecard.com/use-cases/finance-billing#duckdb-agent-bank-csv-categorizer"}, {"@type": "ListItem", "position": 3, "name": "Compare quarter-over-quarter CapEx and R&D straight from SEC EDGAR XBRL JSON", "url": "https://agiscorecard.com/use-cases/finance-billing#sec-edgar-companyfacts-diff"}, {"@type": "ListItem", "position": 4, "name": "Run deterministic two-way Purchase Order vs supplier invoice line checks", "url": "https://agiscorecard.com/use-cases/finance-billing#po-vs-invoice-two-way-match"}, {"@type": "ListItem", "position": 5, "name": "Audit recurring SaaS and AI API bills from exported receipts to cut idle seats", "url": "https://agiscorecard.com/use-cases/finance-billing#saas-subscription-audit-agent"}]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What are the most reliable Finance, Tax & Billing AI agent workflows today?", "acceptedAnswer": {"@type": "Answer", "text": "All 5 workflows listed here pair a deterministic tool or verification gate with an agent prompt: Reconcile failed invoices and draft payment links via Stripe Agent Toolkit; Categorize 12 months of bank CSV statements locally using SQL + DuckDB instead of LLM arithmetic; Compare quarter-over-quarter CapEx and R&D straight from SEC EDGAR XBRL JSON."}}, {"@type": "Question", "name": "Where do Finance, Tax & Billing AI agents most commonly fail in production?", "acceptedAnswer": {"@type": "Answer", "text": "Never grant an autonomous agent unrestricted `refunds.create` or `charges.create` permissions. Keep write actions behind explicit human confirmation or test-mode keys."}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -85,6 +85,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="stripe-agent-toolkit-billing-ops">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="stripe-agent-toolkit-billing-ops">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="stripe-agent-toolkit-billing-ops" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/stripe/agent-toolkit" target="_blank" rel="noopener noreferrer">stripe/agent-toolkit · Primary source ↗</a>
@@ -108,6 +109,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="duckdb-agent-bank-csv-categorizer">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="duckdb-agent-bank-csv-categorizer">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="duckdb-agent-bank-csv-categorizer" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener noreferrer">duckdb/duckdb · Primary source ↗</a>
@@ -131,6 +133,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="sec-edgar-companyfacts-diff">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="sec-edgar-companyfacts-diff">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="sec-edgar-companyfacts-diff" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener noreferrer">SEC EDGAR XBRL API / FilingLens · Primary source ↗</a>
@@ -154,6 +157,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="po-vs-invoice-two-way-match">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="po-vs-invoice-two-way-match">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="po-vs-invoice-two-way-match" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://rfqdesk.agiscorecard.com/agent" target="_blank" rel="noopener noreferrer">AGI Scorecard TradeCheck / PO-Invoice Verification · Primary source ↗</a>
@@ -177,6 +181,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="saas-subscription-audit-agent">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="saas-subscription-audit-agent">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="saas-subscription-audit-agent" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">Anthropic Claude Code Best Practices · Primary source ↗</a>
@@ -247,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/use-cases/finance-billing" data-ga4-title="Finance, Tax &amp; Billing AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard"></script></body>
 </html>

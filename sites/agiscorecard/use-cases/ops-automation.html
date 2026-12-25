@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261224-v1">
+<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="Webhook triage, ticket routing, cron health checks, and multi-system sync pipelines. 5 primary-source workflows with copyable prompts and documented failure modes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/use-cases/ops-automation">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "Topics", "item": "https://agiscorecard.com/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Ops & Automation", "item": "https://agiscorecard.com/use-cases/ops-automation"}]}, {"@type": "ItemList", "name": "Ops & Automation AI Agent Use Cases & Failure Modes (5 Verified) | AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Auto-classify incoming GitHub issues and draft repro checklists in n8n", "url": "https://agiscorecard.com/use-cases/ops-automation#n8n-github-issue-triage"}, {"@type": "ListItem", "position": 2, "name": "Run stateful URL, SSL, and API health monitors inside Cloudflare Agents SDK", "url": "https://agiscorecard.com/use-cases/ops-automation#cloudflare-agents-scheduled-monitor"}, {"@type": "ListItem", "position": 3, "name": "Generate customer-readable release notes from merged PRs via GitHub MCP", "url": "https://agiscorecard.com/use-cases/ops-automation#github-mcp-release-notes"}, {"@type": "ListItem", "position": 4, "name": "Auto-suppress hard-bounced and complained email addresses before every send", "url": "https://agiscorecard.com/use-cases/ops-automation#n8n-bounce-hygiene-sync"}, {"@type": "ListItem", "position": 5, "name": "Summarize overnight cron logs and GitHub Action failures in one terminal command", "url": "https://agiscorecard.com/use-cases/ops-automation#gemini-cli-cron-log-digest"}]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What are the most reliable Ops & Automation AI agent workflows today?", "acceptedAnswer": {"@type": "Answer", "text": "All 5 workflows listed here pair a deterministic tool or verification gate with an agent prompt: Auto-classify incoming GitHub issues and draft repro checklists in n8n; Run stateful URL, SSL, and API health monitors inside Cloudflare Agents SDK; Generate customer-readable release notes from merged PRs via GitHub MCP."}}, {"@type": "Question", "name": "Where do Ops & Automation AI agents most commonly fail in production?", "acceptedAnswer": {"@type": "Answer", "text": "Auto-posting public comments without human approval irritates users on edge-case bug reports. Route drafts to Slack/Telegram approval first until label accuracy exceeds 90%."}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -85,6 +85,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-github-issue-triage">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · Primary source ↗</a>
@@ -108,6 +109,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="cloudflare-agents-scheduled-monitor">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · Primary source ↗</a>
@@ -131,6 +133,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="github-mcp-release-notes">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · Primary source ↗</a>
@@ -154,6 +157,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-bounce-hygiene-sync">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · Primary source ↗</a>
@@ -177,6 +181,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="gemini-cli-cron-log-digest">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · Primary source ↗</a>
@@ -247,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/use-cases/ops-automation" data-ga4-title="Ops &amp; Automation AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard"></script></body>
 </html>

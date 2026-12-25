@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261224-v1">
+<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="Source-cited literature reviews, changelog digests, competitive tracking, and local vault synthesis. 5 primary-source workflows with copyable prompts and documented failure modes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/use-cases/research-synthesis">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "Topics", "item": "https://agiscorecard.com/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Research & Knowledge", "item": "https://agiscorecard.com/use-cases/research-synthesis"}]}, {"@type": "ItemList", "name": "Research & Knowledge AI Agent Use Cases & Failure Modes (5 Verified) | AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Generate a weekly synthesis note from Obsidian daily notes and git diffs", "url": "https://agiscorecard.com/use-cases/research-synthesis#obsidian-vault-weekly-synthesis"}, {"@type": "ListItem", "position": 2, "name": "Track official pricing and changelog diffs across 15 AI vendors weekly", "url": "https://agiscorecard.com/use-cases/research-synthesis#firecrawl-changelog-competitor-watch"}, {"@type": "ListItem", "position": 3, "name": "Build a claim-to-citation verification graph that rejects unsupported sentences", "url": "https://agiscorecard.com/use-cases/research-synthesis#langgraph-citation-research-pipeline"}, {"@type": "ListItem", "position": 4, "name": "Compile primary-source vendor comparison matrices with dated citations", "url": "https://agiscorecard.com/use-cases/research-synthesis#perplexity-deep-briefing-matrix"}, {"@type": "ListItem", "position": 5, "name": "Turn a new arXiv paper into a 1-page reproducibility and evaluation-gap audit", "url": "https://agiscorecard.com/use-cases/research-synthesis#paper-to-repro-checklist"}]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What are the most reliable Research & Knowledge AI agent workflows today?", "acceptedAnswer": {"@type": "Answer", "text": "All 5 workflows listed here pair a deterministic tool or verification gate with an agent prompt: Generate a weekly synthesis note from Obsidian daily notes and git diffs; Track official pricing and changelog diffs across 15 AI vendors weekly; Build a claim-to-citation verification graph that rejects unsupported sentences."}}, {"@type": "Question", "name": "Where do Research & Knowledge AI agents most commonly fail in production?", "acceptedAnswer": {"@type": "Answer", "text": "Allowing write access across the entire vault risks accidentally overwriting archival notes. Restrict write permission strictly to the `./Weekly/` folder and keep the vault under git."}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -85,6 +85,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="obsidian-vault-weekly-synthesis">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="obsidian-vault-weekly-synthesis">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="obsidian-vault-weekly-synthesis" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian Local Markdown Vault Pattern · Primary source ↗</a>
@@ -108,6 +109,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="firecrawl-changelog-competitor-watch">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="firecrawl-changelog-competitor-watch">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="firecrawl-changelog-competitor-watch" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/mendableai/firecrawl" target="_blank" rel="noopener noreferrer">mendableai/firecrawl · Primary source ↗</a>
@@ -131,6 +133,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="langgraph-citation-research-pipeline">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="langgraph-citation-research-pipeline">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="langgraph-citation-research-pipeline" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener noreferrer">langchain-ai/langgraph · Primary source ↗</a>
@@ -154,6 +157,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="perplexity-deep-briefing-matrix">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="perplexity-deep-briefing-matrix">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="perplexity-deep-briefing-matrix" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://docs.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity Sonar API Docs · Primary source ↗</a>
@@ -177,6 +181,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="paper-to-repro-checklist">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="paper-to-repro-checklist">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="paper-to-repro-checklist" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener noreferrer">arXiv API &amp; Open Research Workflows · Primary source ↗</a>
@@ -247,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/use-cases/research-synthesis" data-ga4-title="Research &amp; Knowledge AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard"></script></body>
 </html>

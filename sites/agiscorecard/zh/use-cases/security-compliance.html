@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261224-v1">
+<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="开源协议与依赖审计、WCAG 无障碍 DOM 扫描、密钥防泄露检查与 Agent Skill 供应链审查。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/zh/use-cases/security-compliance">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI 记分牌", "item": "https://agiscorecard.com/cn"}, {"@type": "ListItem", "position": 2, "name": "场景分类", "item": "https://agiscorecard.com/zh/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "安全与合规审计", "item": "https://agiscorecard.com/zh/use-cases/security-compliance"}]}, {"@type": "ItemList", "name": "安全与合规审计 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "用 axe-core + Playwright 自动扫描 WCAG 2.2 AA DOM 缺陷并闭环修复", "url": "https://agiscorecard.com/zh/use-cases/security-compliance#wcag-axe-accessibility-sweep"}, {"@type": "ListItem", "position": 2, "name": "安装第三方 SKILL.md 或 MCP 前自动扫描提示词注入与密钥外泄风险", "url": "https://agiscorecard.com/zh/use-cases/security-compliance#agent-skill-supply-chain-audit"}, {"@type": "ListItem", "position": 3, "name": "每次 PR 前自动扫密钥泄露与 GPL/AGPL 传染性依赖，防高速编码埋雷", "url": "https://agiscorecard.com/zh/use-cases/security-compliance#license-and-secret-precommit-gate"}, {"@type": "ListItem", "position": 4, "name": "为任何网页抓取/体检接口自动生成 SSRF 与 302 绕过对抗单测集", "url": "https://agiscorecard.com/zh/use-cases/security-compliance#ssrf-url-guard-fuzz-suite"}, {"@type": "ListItem", "position": 5, "name": "在 CI 中自动验证 DNT / GPC / 隐私退出与零 PII 埋点合规边界", "url": "https://agiscorecard.com/zh/use-cases/security-compliance#privacy-optout-telemetry-verifier"}]}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "安全与合规审计场景目前哪些 AI Agent 用法最稳？", "acceptedAnswer": {"@type": "Answer", "text": "本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：用 axe-core + Playwright 自动扫描 WCAG 2.2 AA DOM 缺陷并闭环修复；安装第三方 SKILL.md 或 MCP 前自动扫描提示词注入与密钥外泄风险；每次 PR 前自动扫密钥泄露与 GPL/AGPL 传染性依赖，防高速编码埋雷。"}}, {"@type": "Question", "name": "安全与合规审计 AI Agent 上线最常见翻车点是什么？", "acceptedAnswer": {"@type": "Answer", "text": "自动 DOM 扫描仅覆盖约 35% 机器可测项（无法判断图片 alt 是否准确或逻辑读序是否通顺）。绝不可将自动化 0 报错宣传成法律合规认证。"}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -85,6 +85,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="wcag-axe-accessibility-sweep">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="wcag-axe-accessibility-sweep">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="wcag-axe-accessibility-sweep" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core · 一手出处 ↗</a>
@@ -108,6 +109,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="agent-skill-supply-chain-audit">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="agent-skill-supply-chain-audit">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="agent-skill-supply-chain-audit" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://agiscorecard.com/skillshield" target="_blank" rel="noopener noreferrer">AGI Scorecard SkillShield Auditor · 一手出处 ↗</a>
@@ -131,6 +133,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="license-and-secret-precommit-gate">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="license-and-secret-precommit-gate">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="license-and-secret-precommit-gate" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">gitleaks/gitleaks · 一手出处 ↗</a>
@@ -154,6 +157,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="ssrf-url-guard-fuzz-suite">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="ssrf-url-guard-fuzz-suite">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="ssrf-url-guard-fuzz-suite" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SSRF Prevention Cheat Sheet · 一手出处 ↗</a>
@@ -177,6 +181,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="privacy-optout-telemetry-verifier">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="privacy-optout-telemetry-verifier">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="privacy-optout-telemetry-verifier" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://globalprivacycontrol.org/" target="_blank" rel="noopener noreferrer">Global Privacy Control (GPC) Spec · 一手出处 ↗</a>
@@ -247,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/zh/use-cases/security-compliance" data-ga4-title="安全与合规审计 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌"></script></body>
 </html>

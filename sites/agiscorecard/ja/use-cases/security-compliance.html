@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261224-v1">
+<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="依存・ライセンス監査、WCAG DOMスキャン、秘密鍵漏洩検査、Agent Skillサプライチェーン検証。 一次出典つきワークフロー5件と失敗境界を掲載。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/ja/use-cases/security-compliance">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "セキュリティ・コンプライアンス", "item": "https://agiscorecard.com/ja/use-cases/security-compliance"}]}, {"@type": "ItemList", "name": "セキュリティ・コンプライアンス AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "axe-core＋PlaywrightでWCAG 2.2 AAのDOM違反を自動検出し最小修正", "url": "https://agiscorecard.com/ja/use-cases/security-compliance#wcag-axe-accessibility-sweep"}, {"@type": "ListItem", "position": 2, "name": "外部SKILL.mdやMCP導入前にプロンプト注入・秘密鍵流出を静的監査", "url": "https://agiscorecard.com/ja/use-cases/security-compliance#agent-skill-supply-chain-audit"}, {"@type": "ListItem", "position": 3, "name": "PR前にAPI鍵漏洩とGPL/AGPL依存混入を自動検査しAI高速開発の事故を防ぐ", "url": "https://agiscorecard.com/ja/use-cases/security-compliance#license-and-secret-precommit-gate"}, {"@type": "ListItem", "position": 4, "name": "URL取得API向けにSSRF・302リダイレクト回避の敵対的テスト群を自動生成", "url": "https://agiscorecard.com/ja/use-cases/security-compliance#ssrf-url-guard-fuzz-suite"}, {"@type": "ListItem", "position": 5, "name": "DNT・GPC・オプトアウトとPII非収集をブラウザ＋エッジ両面でCI自動検証", "url": "https://agiscorecard.com/ja/use-cases/security-compliance#privacy-optout-telemetry-verifier"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "セキュリティ・コンプライアンス分野で再現性の高いAIエージェント事例は？", "acceptedAnswer": {"@type": "Answer", "text": "本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：axe-core＋PlaywrightでWCAG 2.2 AAのDOM違反を自動検出し最小修正／外部SKILL.mdやMCP導入前にプロンプト注入・秘密鍵流出を静的監査／PR前にAPI鍵漏洩とGPL/AGPL依存混入を自動検査しAI高速開発の事故を防ぐ。"}}, {"@type": "Question", "name": "セキュリティ・コンプライアンス向けAIエージェントで最も多い失敗パターンは？", "acceptedAnswer": {"@type": "Answer", "text": "自動DOM検査はWCAG要件の約35%しか網羅できない。自動スコア0違反を法的コンプライアンス完了と誤認・宣伝してはならない。"}}]}]}</script>
 </head>
 <body>
@@ -100,6 +100,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="wcag-axe-accessibility-sweep">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="wcag-axe-accessibility-sweep">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="wcag-axe-accessibility-sweep" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core · 一次出典 ↗</a>
@@ -123,6 +124,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="agent-skill-supply-chain-audit">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="agent-skill-supply-chain-audit">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="agent-skill-supply-chain-audit" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://agiscorecard.com/skillshield" target="_blank" rel="noopener noreferrer">AGI Scorecard SkillShield Auditor · 一次出典 ↗</a>
@@ -146,6 +148,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="license-and-secret-precommit-gate">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="license-and-secret-precommit-gate">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="license-and-secret-precommit-gate" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">gitleaks/gitleaks · 一次出典 ↗</a>
@@ -169,6 +172,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="ssrf-url-guard-fuzz-suite">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="ssrf-url-guard-fuzz-suite">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="ssrf-url-guard-fuzz-suite" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SSRF Prevention Cheat Sheet · 一次出典 ↗</a>
@@ -192,6 +196,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="privacy-optout-telemetry-verifier">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="privacy-optout-telemetry-verifier">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="privacy-optout-telemetry-verifier" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://globalprivacycontrol.org/" target="_blank" rel="noopener noreferrer">Global Privacy Control (GPC) Spec · 一次出典 ↗</a>
@@ -262,6 +267,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/security-compliance" data-ga4-title="セキュリティ・コンプライアンス AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
 </html>

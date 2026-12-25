@@ -193,8 +193,8 @@ def render_html() -> str:
     .kpi-card {{ border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 0.9rem 1rem; }}
     .kpi-num {{ font-size: 1.5rem; font-weight: 700; color: #f5b942; display: block; }}
     .cta-row {{ display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.1rem 0 0; }}
-    .cta-primary {{ background: #f5b942; color: #0b0f17 !important; padding: 0.65rem 1.15rem; border-radius: 10px; font-weight: 700; text-decoration: none; }}
-    .cta-secondary {{ border: 1px solid rgba(255,255,255,.26); background: var(--card); color: #f3f4f6 !important; padding: 0.65rem 1.15rem; border-radius: 10px; font-weight: 600; text-decoration: none; }}
+    .cta-primary {{ display: inline-flex; align-items: center; min-height: 44px; background: #f5b942; color: #0b0f17 !important; padding: 0.65rem 1.15rem; border-radius: 10px; font-weight: 700; text-decoration: none; }}
+    .cta-secondary {{ display: inline-flex; align-items: center; min-height: 44px; border: 1px solid rgba(255,255,255,.26); background: var(--card); color: #f3f4f6 !important; padding: 0.65rem 1.15rem; border-radius: 10px; font-weight: 600; text-decoration: none; cursor: pointer; font-family: inherit; font-size: inherit; }}
     .tbl-wrap {{ overflow-x: auto; }}
   </style>
 </head>
@@ -236,15 +236,17 @@ def render_html() -> str:
       <div class="cta-row">
         <a class="cta-primary" href="/packs">Get Full 31-SKU Dossier Pack ($29 Card / Apple Pay)</a>
         <a class="cta-secondary" href="/tradetwin">TradeTwin 50-SKU Exporter Pass ($39 Creem / 39 USDT)</a>
+        <button type="button" id="copy-reddit-tariff-md" class="cta-secondary">Copy Reddit [OC] Tariff Table (Markdown)</button>
         <a class="cta-secondary" href="/packs/sample-{_esc(latest_week)}.csv">Download Free 10-SKU CSV ({_esc(latest_week)})</a>
         <a class="cta-secondary" href="https://github.com/f-tiger/agi-site/tree/main/datasets/us-china-hts-section-301" rel="noopener">Open CC-BY-4.0 GitHub Dataset + n8n Template</a>
       </div>
+      <p id="copy-reddit-tariff-status" role="status" aria-live="polite" style="margin-top:0.55rem;font-size:0.9rem;color:#f5b942;min-height:1.2em;"></p>
     </section>
 
     <section class="container" style="padding:0 0 1.5rem">
       <h2>1. Section 301 Chapter 99 Rate Tier Distribution ({len(entries)} Headings)</h2>
       <p class="calc-note">Source: <code>/s301-ladder.json</code> (generated {_esc(ladder.get('generated'))}). Every Chapter 99 heading stacks on top of the product's Column 1 General MFN HTS base rate; confirm exact classification with a licensed customs broker or CBP CROSS.</p>
-      <div class="tbl-wrap"><table class="s301">
+      <div class="tbl-wrap"><table class="s301" id="s301-tier-table">
         <thead><tr><th>Additional Section 301 Rate Tier</th><th>Chapter 99 Heading Count</th></tr></thead>
         <tbody>
 {tier_rows}
@@ -263,7 +265,7 @@ def render_html() -> str:
     <section class="container" style="padding:0 0 1.5rem">
       <h2>2. 365-Day CPSC Category Recall Risk Ranking ({len(ranked_recalls)} Categories)</h2>
       <p class="calc-note">Source: <code>/recalls.json</code> (window since {_esc(recalls.get('since'))}, generated {_esc(recalls.get('generated'))}). Honesty note: counts reflect CPSC keyword-matched recalls in each product category — a risk screening signal, not a product-specific defect audit.</p>
-      <div class="tbl-wrap"><table class="s301">
+      <div class="tbl-wrap"><table class="s301" id="cpsc-recall-table">
         <thead><tr><th>Rank</th><th>Category Slug</th><th>365d Recall Matches</th><th>Latest Recall</th><th>Query Keywords</th></tr></thead>
         <tbody>
 {recall_rows}
@@ -303,6 +305,38 @@ def render_html() -> str:
       <p class="muted">Informational sourcing and tariff dataset only; not legal, financial, or customs-brokerage advice.</p>
     </div>
   </footer>
+  <script>
+  (function () {{
+    var btn = document.getElementById('copy-reddit-tariff-md');
+    var st = document.getElementById('copy-reddit-tariff-status');
+    if (!btn) return;
+    btn.addEventListener('click', function () {{
+      var tierRows = Array.prototype.slice.call(document.querySelectorAll('#s301-tier-table tbody tr'));
+      var lines = [
+        '**2026 US-China Section 301 Chapter 99 Tariff Stack (USITC HTS · MPF {_esc(mpf_rate)}% · $800 De Minimis Suspended 2026-06-24)**',
+        '',
+        '| Additional Section 301 Tier | Chapter 99 Heading Count |',
+        '| :--- | ---: |'
+      ];
+      tierRows.forEach(function (tr) {{
+        var tds = tr.querySelectorAll('td');
+        if (tds.length >= 2) {{
+          lines.push('| **' + tds[0].textContent.trim() + '** | ' + tds[1].textContent.trim() + ' |');
+        }}
+      }});
+      lines.push('');
+      lines.push('_Formula: Worst Landed = high_FOB × (1 + MFN + Section 301 + Section 232) + MPF/HMF + unit freight (SourceRadar CC BY 4.0 Public Dataset, {_esc(date_modified)})_');
+      var md = lines.join('\\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {{
+        navigator.clipboard.writeText(md).then(function () {{
+          if (st) st.textContent = 'Copied Reddit [OC] Section 301 Markdown table to clipboard!';
+        }}).catch(function () {{
+          if (st) st.textContent = 'Clipboard permission blocked — copy from /s301-ladder.json.';
+        }});
+      }}
+    }});
+  }})();
+  </script>
 </body>
 </html>
 """
@@ -317,6 +351,7 @@ def selftest() -> None:
         assert bad not in rendered, f"superseded figure leaked: {bad}"
     assert "n8n-tariff-recall-alert.json" in rendered
     assert "$29" in rendered and "$39" in rendered
+    assert 'id="copy-reddit-tariff-md"' in rendered
     print("gen_tariff_shock_index selftest: OK")
 
 

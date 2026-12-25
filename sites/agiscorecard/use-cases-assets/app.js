@@ -14,6 +14,7 @@
 
   var LEGACY_GA_MAP = {
     usecase_copy_prompt: "legacy:result_copy",
+    usecase_copy_reddit_md: "legacy:result_copy",
     usecase_filter: "legacy:task_start",
     usecase_submit: "legacy:task_complete",
     sub_submit: "legacy:sub_submit",
@@ -137,7 +138,7 @@
     });
   }
 
-  // Copy Prompt & Save buttons
+  // Copy Prompt, Copy Reddit MD & Save buttons
   document.addEventListener("click", function (e) {
     var copyBtn = e.target.closest("[data-uc-copy]");
     if (copyBtn) {
@@ -156,6 +157,43 @@
         navigator.clipboard.writeText(text).then(done).catch(function () {});
       }
       track("usecase_copy_prompt", "card", id);
+      return;
+    }
+
+    var mdBtn = e.target.closest("[data-uc-copy-md]");
+    if (mdBtn) {
+      var mid = mdBtn.getAttribute("data-uc-copy-md") || "";
+      var mcard = mdBtn.closest("[data-uc-card]");
+      if (!mcard) return;
+      var hEl = mcard.querySelector("h2, h3");
+      var sumEl = mcard.querySelector(".uc-summary");
+      var failEl = mcard.querySelector(".uc-failure");
+      var preEl = mcard.querySelector(".uc-prompt-pre");
+      var srcEl = mcard.querySelector(".uc-source-link");
+      var mdLines = [
+        "**" + ((hEl && hEl.textContent) || "").trim() + "**",
+        "",
+        "- **Workflow**: " + ((sumEl && sumEl.textContent) || "").trim(),
+        "- **" + ((failEl && failEl.textContent) || "").trim().replace(/:/, "**:"),
+        "- **Starter Prompt**:",
+        "```text",
+        ((preEl && preEl.textContent) || "").trim(),
+        "```"
+      ];
+      if (srcEl && srcEl.href) {
+        mdLines.push("- **Primary Source**: " + srcEl.href);
+      }
+      var mdText = mdLines.join("\n");
+      var origMd = mdBtn.textContent;
+      function doneMd() {
+        mdBtn.classList.add("is-copied");
+        mdBtn.textContent = lang === "zh" ? "✓ 已复制 Markdown" : (lang === "ja" ? "✓ MDコピー完了" : "✓ Reddit MD copied");
+        setTimeout(function () { mdBtn.classList.remove("is-copied"); mdBtn.textContent = origMd; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mdText).then(doneMd).catch(function () {});
+      }
+      track("usecase_copy_reddit_md", "card", mid);
       return;
     }
 

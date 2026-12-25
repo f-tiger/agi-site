@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261224-v1">
+<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="Inbox triage, PDF form prep, Obsidian/Markdown cleanup, and travel/appointment checklists. 5 primary-source workflows with copyable prompts and documented failure modes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/use-cases/personal-admin">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "Topics", "item": "https://agiscorecard.com/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Personal Admin & Docs", "item": "https://agiscorecard.com/use-cases/personal-admin"}]}, {"@type": "ItemList", "name": "Personal Admin & Docs AI Agent Use Cases & Failure Modes (5 Verified) | AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Triage unread inbox into Action / Waiting / Newsletter buckets and save draft replies only", "url": "https://agiscorecard.com/use-cases/personal-admin#gmail-triage-draft-only-agent"}, {"@type": "ListItem", "position": 2, "name": "Extract auto-renewal, IP ownership, and termination clauses from PDF leases or vendor MSAs", "url": "https://agiscorecard.com/use-cases/personal-admin#pdf-contract-redline-checklist"}, {"@type": "ListItem", "position": 3, "name": "Normalize thousands of messy Downloads, receipts, and screenshots with a mandatory dry-run map", "url": "https://agiscorecard.com/use-cases/personal-admin#local-file-renamer-dryrun"}, {"@type": "ListItem", "position": 4, "name": "Turn raw meeting transcripts into owner-assigned action items and unresolved blockers", "url": "https://agiscorecard.com/use-cases/personal-admin#meeting-transcript-action-tracker"}, {"@type": "ListItem", "position": 5, "name": "Assemble EU261 / DOT flight delay compensation evidence packets and formal appeal drafts", "url": "https://agiscorecard.com/use-cases/personal-admin#travel-claim-checklist-prep"}]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What are the most reliable Personal Admin & Docs AI agent workflows today?", "acceptedAnswer": {"@type": "Answer", "text": "All 5 workflows listed here pair a deterministic tool or verification gate with an agent prompt: Triage unread inbox into Action / Waiting / Newsletter buckets and save draft replies only; Extract auto-renewal, IP ownership, and termination clauses from PDF leases or vendor MSAs; Normalize thousands of messy Downloads, receipts, and screenshots with a mandatory dry-run map."}}, {"@type": "Question", "name": "Where do Personal Admin & Docs AI agents most commonly fail in production?", "acceptedAnswer": {"@type": "Answer", "text": "Prompt injection hidden inside incoming spam emails can hijack agents that have send/delete permissions. Restrict inbox agents strictly to label + create-draft scopes."}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -85,6 +85,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="gmail-triage-draft-only-agent">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="gmail-triage-draft-only-agent">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="gmail-triage-draft-only-agent" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://n8n.io/workflows/" target="_blank" rel="noopener noreferrer">n8n Gmail AI Agent Workflow Templates · Primary source ↗</a>
@@ -108,6 +109,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="pdf-contract-redline-checklist">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="pdf-contract-redline-checklist">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="pdf-contract-redline-checklist" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/long-context-tips" target="_blank" rel="noopener noreferrer">Anthropic Long-Context Document Review Guide · Primary source ↗</a>
@@ -131,6 +133,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="local-file-renamer-dryrun">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="local-file-renamer-dryrun">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="local-file-renamer-dryrun" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">POSIX Dry-Run File Automation Pattern · Primary source ↗</a>
@@ -154,6 +157,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="meeting-transcript-action-tracker">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="meeting-transcript-action-tracker">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="meeting-transcript-action-tracker" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">Google Gemini CLI Documentation · Primary source ↗</a>
@@ -177,6 +181,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="travel-claim-checklist-prep">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="travel-claim-checklist-prep">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="travel-claim-checklist-prep" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm" target="_blank" rel="noopener noreferrer">EU Regulation (EC) No 261/2004 Official Summary · Primary source ↗</a>
@@ -247,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/use-cases/personal-admin" data-ga4-title="Personal Admin &amp; Docs AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard"></script></body>
 </html>

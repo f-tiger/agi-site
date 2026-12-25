@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261224-v1">
+<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="Technical SEO audits, llms.txt &amp; Schema parity, landing-page QA, and structured release distribution. 5 primary-source workflows with copyable prompts and documented failure modes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/use-cases/marketing-growth">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "Topics", "item": "https://agiscorecard.com/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "SEO, GEO & Growth", "item": "https://agiscorecard.com/use-cases/marketing-growth"}]}, {"@type": "ItemList", "name": "SEO, GEO & Growth AI Agent Use Cases & Failure Modes (5 Verified) | AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Enforce CI parity between HTML pages, FAQPage JSON-LD, sitemap.xml, and /llms.txt", "url": "https://agiscorecard.com/use-cases/marketing-growth#llms-txt-schema-parity-gate"}, {"@type": "ListItem", "position": 2, "name": "Strip datacenter bots and fake viewports from GA4 Data API to find real conversion leaks", "url": "https://agiscorecard.com/use-cases/marketing-growth#ga4-denoised-funnel-audit"}, {"@type": "ListItem", "position": 3, "name": "Push only genuinely modified canonical URLs to Bing and Yandex via IndexNow", "url": "https://agiscorecard.com/use-cases/marketing-growth#indexnow-delta-submitter"}, {"@type": "ListItem", "position": 4, "name": "Apply a Google crawl-budget diet by noindexing zero-impression combinatoric pages", "url": "https://agiscorecard.com/use-cases/marketing-growth#programmatic-crawl-budget-diet"}, {"@type": "ListItem", "position": 5, "name": "Weight daily short-video topics toward empirical 2x view winners with cooldown guards", "url": "https://agiscorecard.com/use-cases/marketing-growth#short-video-script-from-data"}]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What are the most reliable SEO, GEO & Growth AI agent workflows today?", "acceptedAnswer": {"@type": "Answer", "text": "All 5 workflows listed here pair a deterministic tool or verification gate with an agent prompt: Enforce CI parity between HTML pages, FAQPage JSON-LD, sitemap.xml, and /llms.txt; Strip datacenter bots and fake viewports from GA4 Data API to find real conversion leaks; Push only genuinely modified canonical URLs to Bing and Yandex via IndexNow."}}, {"@type": "Question", "name": "Where do SEO, GEO & Growth AI agents most commonly fail in production?", "acceptedAnswer": {"@type": "Answer", "text": "Letting LLMs hand-edit `llms.txt` or `sitemap.xml` introduces stale prices and 404 links. Always generate discovery files deterministically from the same source-of-truth data."}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -85,6 +85,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="llms-txt-schema-parity-gate">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="llms-txt-schema-parity-gate">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="llms-txt-schema-parity-gate" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llmstxt.org Specification · Primary source ↗</a>
@@ -108,6 +109,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="ga4-denoised-funnel-audit">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="ga4-denoised-funnel-audit">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="ga4-denoised-funnel-audit" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://developers.google.com/analytics/devguides/reporting/data/v1" target="_blank" rel="noopener noreferrer">Google Analytics Data API v1 · Primary source ↗</a>
@@ -131,6 +133,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="indexnow-delta-submitter">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="indexnow-delta-submitter">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="indexnow-delta-submitter" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://www.indexnow.org/documentation" target="_blank" rel="noopener noreferrer">IndexNow Protocol Docs · Primary source ↗</a>
@@ -154,6 +157,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="programmatic-crawl-budget-diet">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="programmatic-crawl-budget-diet">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="programmatic-crawl-budget-diet" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener noreferrer">Google Search Central — Spam Policies · Primary source ↗</a>
@@ -177,6 +181,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="short-video-script-from-data">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="short-video-script-from-data">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="short-video-script-from-data" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://ffmpeg.org/documentation.html" target="_blank" rel="noopener noreferrer">FFmpeg &amp; Programmatic Media Pipelines · Primary source ↗</a>
@@ -247,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/use-cases/marketing-growth" data-ga4-title="SEO, GEO &amp; Growth AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard"></script></body>
 </html>

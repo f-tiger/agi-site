@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261224-v1">
+<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="收件箱分诊、PDF 表单预处理、Obsidian/Markdown 笔记归档与出行日程核对。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/zh/use-cases/personal-admin">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI 记分牌", "item": "https://agiscorecard.com/cn"}, {"@type": "ListItem", "position": 2, "name": "场景分类", "item": "https://agiscorecard.com/zh/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "个人行政与文档", "item": "https://agiscorecard.com/zh/use-cases/personal-admin"}]}, {"@type": "ItemList", "name": "个人行政与文档 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "每天早间把未读邮件分成“待办/等待/订阅”三桶，仅存草稿绝不自动发送", "url": "https://agiscorecard.com/zh/use-cases/personal-admin#gmail-triage-draft-only-agent"}, {"@type": "ListItem", "position": 2, "name": "签约前自动提取 PDF 合同/租约里的自动续约、知识产权归属与违约上限条款", "url": "https://agiscorecard.com/zh/use-cases/personal-admin#pdf-contract-redline-checklist"}, {"@type": "ListItem", "position": 3, "name": "本地批量规整杂乱下载目录与发票截图（强制 Dry-Run 预览 + 可逆回滚脚本）", "url": "https://agiscorecard.com/zh/use-cases/personal-admin#local-file-renamer-dryrun"}, {"@type": "ListItem", "position": 4, "name": "把冗长会议逐字稿压成带负责人、截止日与未决阻塞项的执行清单", "url": "https://agiscorecard.com/zh/use-cases/personal-admin#meeting-transcript-action-tracker"}, {"@type": "ListItem", "position": 5, "name": "对照 EU261 与美国 DOT 官方航延法规，一键整理索赔证据包与申诉函草稿", "url": "https://agiscorecard.com/zh/use-cases/personal-admin#travel-claim-checklist-prep"}]}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "个人行政与文档场景目前哪些 AI Agent 用法最稳？", "acceptedAnswer": {"@type": "Answer", "text": "本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：每天早间把未读邮件分成“待办/等待/订阅”三桶，仅存草稿绝不自动发送；签约前自动提取 PDF 合同/租约里的自动续约、知识产权归属与违约上限条款；本地批量规整杂乱下载目录与发票截图（强制 Dry-Run 预览 + 可逆回滚脚本）。"}}, {"@type": "Question", "name": "个人行政与文档 AI Agent 上线最常见翻车点是什么？", "acceptedAnswer": {"@type": "Answer", "text": "陌生来信里可能藏着针对 AI 的提示词注入攻击。绝不要给收件箱 Agent 开放自动发送或永久删除邮件的权限。"}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -85,6 +85,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="gmail-triage-draft-only-agent">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="gmail-triage-draft-only-agent">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="gmail-triage-draft-only-agent" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://n8n.io/workflows/" target="_blank" rel="noopener noreferrer">n8n Gmail AI Agent Workflow Templates · 一手出处 ↗</a>
@@ -108,6 +109,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="pdf-contract-redline-checklist">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="pdf-contract-redline-checklist">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="pdf-contract-redline-checklist" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/long-context-tips" target="_blank" rel="noopener noreferrer">Anthropic Long-Context Document Review Guide · 一手出处 ↗</a>
@@ -131,6 +133,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="local-file-renamer-dryrun">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="local-file-renamer-dryrun">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="local-file-renamer-dryrun" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">POSIX Dry-Run File Automation Pattern · 一手出处 ↗</a>
@@ -154,6 +157,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="meeting-transcript-action-tracker">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="meeting-transcript-action-tracker">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="meeting-transcript-action-tracker" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">Google Gemini CLI Documentation · 一手出处 ↗</a>
@@ -177,6 +181,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="travel-claim-checklist-prep">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="travel-claim-checklist-prep">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="travel-claim-checklist-prep" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm" target="_blank" rel="noopener noreferrer">EU Regulation (EC) No 261/2004 Official Summary · 一手出处 ↗</a>
@@ -247,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/zh/use-cases/personal-admin" data-ga4-title="个人行政与文档 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌"></script></body>
 </html>

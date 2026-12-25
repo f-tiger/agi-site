@@ -87,6 +87,22 @@ test('root static pages serve 200 directly and /go, /go-youtube, /go-tiktok rout
     goTk.headers.get('location'),
     'https://getecoback.com/go.html?utm_source=tiktok&utm_medium=social&utm_campaign=eco-dach-catalog-01&__probe=1'
   );
+
+  const goRd = await worker.fetch(new Request('https://getecoback.com/go-reddit?__ci=1'), env, ctx);
+  assert.equal(goRd.status, 302);
+  assert.equal(goRd.headers.get('x-robots-tag'), 'noindex');
+  assert.equal(
+    goRd.headers.get('location'),
+    'https://getecoback.com/leaderboard/tco-entfeuchter-2026.html?utm_source=reddit&utm_medium=organic_social&utm_campaign=eco-reddit-tco-w52&__probe=1'
+  );
+
+  const tcoYt = await worker.fetch(new Request('https://getecoback.com/tco-youtube'), env, ctx);
+  assert.equal(tcoYt.status, 302);
+  assert.equal(tcoYt.headers.get('x-robots-tag'), 'noindex');
+  assert.equal(
+    tcoYt.headers.get('location'),
+    'https://getecoback.com/leaderboard/tco-entfeuchter-2026.html?utm_source=youtube&utm_medium=organic_video&utm_campaign=eco-youtube-tco-w52'
+  );
 });
 
 test('all 14 gone_pages.txt routes return 410 Gone and never redirect from /guide/ or root', async () => {

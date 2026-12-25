@@ -620,6 +620,12 @@ def _build_05_video_short_hook(m: dict[str, Any]) -> str:
             ],
         }
     )
+    try:
+        from youtube_bofu_packager import synthesize_bofu_pack_for_manifest
+
+        payload["youtube_bofu_16x9_hub"] = synthesize_bofu_pack_for_manifest(m)
+    except Exception:
+        pass
     return json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
 
 
@@ -758,15 +764,43 @@ def _build_08_community_brief_readonly(m: dict[str, Any]) -> str:
     if _parse_iso_utc(fm_published) is None:
         raise ValueError("Frontmatter 'published_utc' must be a valid ISO-8601 UTC timestamp")
     safe_title = re.sub(r"[\r\n\u0085\u2028\u2029]+", " ", str(m.get("title") or "")).strip()
+    safe_summary = re.sub(r"https?://\S+", "", re.sub(r"[\r\n\u0085\u2028\u2029]+", " ", str(m.get("summary") or ""))).strip()
+    safe_host = re.sub(r"[\r\n\u0085\u2028\u2029]+", " ", str(m.get("host") or "agiscorecard.com")).strip()
 
     angles = []
-    for idx, tgt in enumerate(m["community_targets"], start=1):
+    for idx, tgt in enumerate(m.get("community_targets") or [], start=1):
         if isinstance(tgt, dict):
             ch = str(tgt.get("channel") or f"Community #{idx}")
-            ang = str(tgt.get("angle") or m["summary"])
+            ang = str(tgt.get("angle") or m.get("summary") or "")
             angles.append(f"{idx}. **{ch}**: {ang}")
         else:
             angles.append(f"{idx}. {tgt}")
+
+    metrics_list = m.get("metrics") or []
+    zero_link_bits = [
+        f"{re.sub(r'https?://\\S+', '', str(x['label'])).strip()}: {x['value']:g}{(' ' + str(x.get('unit') or '').strip()) if x.get('unit') else ''}"
+        for x in metrics_list[:4]
+        if isinstance(x, dict) and x.get("label") is not None and isinstance(x.get("value"), (int, float))
+    ]
+    zero_link_draft = (
+        f"Empirical breakdown from {safe_title} ({'; '.join(zero_link_bits)}). "
+        f"{safe_summary} Full reproducible methodology and CC-BY-4.0 dataset are published openly under {safe_host.split('.')[0]}."
+    ).strip()
+
+    md_table_rows = [
+        "| Verified Metric | Measured Value | License |",
+        "| :--- | ---: | :--- |",
+        *[
+            f"| {re.sub(r'[|\\r\\n]+', ' ', str(x['label'])).strip()} | `{x['value']:g}{(' ' + str(x.get('unit') or '').strip()) if x.get('unit') else ''}` | `{m.get('license', 'CC-BY-4.0')}` |"
+            for x in metrics_list[:6]
+            if isinstance(x, dict) and x.get("label") is not None and isinstance(x.get("value"), (int, float))
+        ],
+    ]
+    clean_query_seed = re.sub(r"[^A-Za-z0-9äöüßÄÖÜ\s-]+", " ", safe_title).strip()
+    clean_query_words = " ".join(clean_query_seed.split()[:5]) or "benchmark"
+    serp_q = f'site:reddit.com "{clean_query_words}"'
+    serp_url = f"https://www.google.com/search?q={urllib.parse.quote_plus(serp_q)}"
+
     lines = [
         "---",
         f"launch_id: {fm_launch_id}",
@@ -783,12 +817,22 @@ def _build_08_community_brief_readonly(m: dict[str, Any]) -> str:
         "> NEVER send cold emails to `DE_EU` (`UWG § 7`) or unauthenticated `baipiaoji.com/submit` rows.",
         "",
         "## Verified Proof Points",
-        f"- **Canonical URL**: {m['canonical_url']}",
-        f"- **CC-BY-4.0 Dataset**: {m['dataset_url']}",
+        f"- **Canonical URL**: {m.get('canonical_url', '')}",
+        f"- **CC-BY-4.0 Dataset**: {m.get('dataset_url', '')}",
         *[
-            f"- **{x['label']}**: `{x['value']:g}{(' ' + x['unit']) if x['unit'] else ''}`"
-            for x in m["metrics"]
+            f"- **{x['label']}**: `{x['value']:g}{(' ' + x['unit']) if x.get('unit') else ''}`"
+            for x in metrics_list
+            if isinstance(x, dict) and x.get("label") is not None and isinstance(x.get("value"), (int, float))
         ],
+        "",
+        "## Zero-Link Proof-First Reddit Draft (AutoMod-Safe · IND-YTR-001)",
+        zero_link_draft,
+        "",
+        "## Native Reddit [OC] Markdown Data Table",
+        *md_table_rows,
+        "",
+        "## 1-Hour Ranked-Thread Google Audit Link (site:reddit.com · IND-YTR-002)",
+        f"- `{serp_q}` → [Open Google Ranked-Thread SERP Audit]({serp_url})",
         "",
         "## Suggested Human-Review Discussion Angles",
         *angles,

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261224-v1">
+<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="发票对账、银行流水归类、订阅浪费核查与 SEC 财报结构化核对。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/zh/use-cases/finance-billing">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI 记分牌", "item": "https://agiscorecard.com/cn"}, {"@type": "ListItem", "position": 2, "name": "场景分类", "item": "https://agiscorecard.com/zh/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "财务、税务与账单", "item": "https://agiscorecard.com/zh/use-cases/finance-billing"}]}, {"@type": "ItemList", "name": "财务、税务与账单 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "用 Stripe Agent Toolkit 排查逾期账单并草拟收款恢复清单", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#stripe-agent-toolkit-billing-ops"}, {"@type": "ListItem", "position": 2, "name": "让 Agent 写 DuckDB SQL 本地归类全年银行流水（彻底杜绝大模型算错账）", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#duckdb-agent-bank-csv-categorizer"}, {"@type": "ListItem", "position": 3, "name": "直连 SEC EDGAR XBRL 接口精确比对科技巨头季度资本开支与研发投入", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#sec-edgar-companyfacts-diff"}, {"@type": "ListItem", "position": 4, "name": "用确定性脚本自动核对采购单（PO）与供应商商业发票差异", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#po-vs-invoice-two-way-match"}, {"@type": "ListItem", "position": 5, "name": "本地扫描全年 SaaS 与 AI 账单收据，揪出重复订阅与即将自动续费项", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#saas-subscription-audit-agent"}]}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "财务、税务与账单场景目前哪些 AI Agent 用法最稳？", "acceptedAnswer": {"@type": "Answer", "text": "本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：用 Stripe Agent Toolkit 排查逾期账单并草拟收款恢复清单；让 Agent 写 DuckDB SQL 本地归类全年银行流水（彻底杜绝大模型算错账）；直连 SEC EDGAR XBRL 接口精确比对科技巨头季度资本开支与研发投入。"}}, {"@type": "Question", "name": "财务、税务与账单 AI Agent 上线最常见翻车点是什么？", "acceptedAnswer": {"@type": "Answer", "text": "绝不要给自动 Agent 直接开退款（`refunds.create`）或扣款写权限。涉及资金变动一律保留人工二次确认。"}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -85,6 +85,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="stripe-agent-toolkit-billing-ops">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="stripe-agent-toolkit-billing-ops">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="stripe-agent-toolkit-billing-ops" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/stripe/agent-toolkit" target="_blank" rel="noopener noreferrer">stripe/agent-toolkit · 一手出处 ↗</a>
@@ -108,6 +109,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="duckdb-agent-bank-csv-categorizer">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="duckdb-agent-bank-csv-categorizer">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="duckdb-agent-bank-csv-categorizer" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener noreferrer">duckdb/duckdb · 一手出处 ↗</a>
@@ -131,6 +133,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="sec-edgar-companyfacts-diff">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="sec-edgar-companyfacts-diff">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="sec-edgar-companyfacts-diff" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener noreferrer">SEC EDGAR XBRL API / FilingLens · 一手出处 ↗</a>
@@ -154,6 +157,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="po-vs-invoice-two-way-match">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="po-vs-invoice-two-way-match">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="po-vs-invoice-two-way-match" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://rfqdesk.agiscorecard.com/agent" target="_blank" rel="noopener noreferrer">AGI Scorecard TradeCheck / PO-Invoice Verification · 一手出处 ↗</a>
@@ -177,6 +181,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="saas-subscription-audit-agent">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="saas-subscription-audit-agent">复制 Markdown 卡</button>
       <button type="button" class="uc-mini-btn" data-uc-save="saas-subscription-audit-agent" aria-pressed="false">☆ 收藏</button>
     </div>
     <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">Anthropic Claude Code Best Practices · 一手出处 ↗</a>
@@ -247,6 +252,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/zh/use-cases/finance-billing" data-ga4-title="财务、税务与账单 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌"></script></body>
 </html>

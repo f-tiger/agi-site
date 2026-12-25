@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261224-v1">
+<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="Verified AI Agent Use Cases, Prompts &amp; Failure Modes | AGI Scorecard">
 <meta name="twitter:description" content="40 source-verified AI agent workflows for Claude Code, Codex, Gemini CLI, MCP &amp; n8n — with copyable prompts, failure modes, and the AGI-2027 Scorecard.">
 <link rel="alternate" type="application/rss+xml" title="AGI Scorecard Verified AI Agent Use Cases" href="https://agiscorecard.com/use-cases-feed.xml">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://agiscorecard.com/#website", "name": "AGI Scorecard", "url": "https://agiscorecard.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "Real things people actually ship with AI agents — and where they break.", "item": "https://agiscorecard.com/"}]}, {"@type": "ItemList", "name": "Verified AI Agent Use Cases, Prompts & Failure Modes | AGI Scorecard", "numberOfItems": 40, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Run automated PR diff review and failing-test fixes inside GitHub Actions", "url": "https://agiscorecard.com/use-cases/software-devops#claude-code-ci-pr-triage"}, {"@type": "ListItem", "position": 2, "name": "Batch-migrate deprecated SDK calls and run sandboxed verification with Codex CLI", "url": "https://agiscorecard.com/use-cases/software-devops#codex-cli-legacy-migration"}, {"@type": "ListItem", "position": 3, "name": "Audit mobile 375px overflow, broken buttons, and console errors via Playwright MCP", "url": "https://agiscorecard.com/use-cases/software-devops#playwright-mcp-visual-regression"}, {"@type": "ListItem", "position": 4, "name": "Pull live Sentry stack traces straight into Cursor to draft root-cause fixes", "url": "https://agiscorecard.com/use-cases/software-devops#sentry-mcp-incident-triage"}, {"@type": "ListItem", "position": 5, "name": "Cut coding-agent token costs by splitting Architect planning and Editor diffs in Aider", "url": "https://agiscorecard.com/use-cases/software-devops#aider-architect-editor-split"}, {"@type": "ListItem", "position": 6, "name": "Auto-classify incoming GitHub issues and draft repro checklists in n8n", "url": "https://agiscorecard.com/use-cases/ops-automation#n8n-github-issue-triage"}, {"@type": "ListItem", "position": 7, "name": "Run stateful URL, SSL, and API health monitors inside Cloudflare Agents SDK", "url": "https://agiscorecard.com/use-cases/ops-automation#cloudflare-agents-scheduled-monitor"}, {"@type": "ListItem", "position": 8, "name": "Generate customer-readable release notes from merged PRs via GitHub MCP", "url": "https://agiscorecard.com/use-cases/ops-automation#github-mcp-release-notes"}, {"@type": "ListItem", "position": 9, "name": "Auto-suppress hard-bounced and complained email addresses before every send", "url": "https://agiscorecard.com/use-cases/ops-automation#n8n-bounce-hygiene-sync"}, {"@type": "ListItem", "position": 10, "name": "Summarize overnight cron logs and GitHub Action failures in one terminal command", "url": "https://agiscorecard.com/use-cases/ops-automation#gemini-cli-cron-log-digest"}, {"@type": "ListItem", "position": 11, "name": "Reconcile failed invoices and draft payment links via Stripe Agent Toolkit", "url": "https://agiscorecard.com/use-cases/finance-billing#stripe-agent-toolkit-billing-ops"}, {"@type": "ListItem", "position": 12, "name": "Categorize 12 months of bank CSV statements locally using SQL + DuckDB instead of LLM arithmetic", "url": "https://agiscorecard.com/use-cases/finance-billing#duckdb-agent-bank-csv-categorizer"}, {"@type": "ListItem", "position": 13, "name": "Compare quarter-over-quarter CapEx and R&D straight from SEC EDGAR XBRL JSON", "url": "https://agiscorecard.com/use-cases/finance-billing#sec-edgar-companyfacts-diff"}, {"@type": "ListItem", "position": 14, "name": "Run deterministic two-way Purchase Order vs supplier invoice line checks", "url": "https://agiscorecard.com/use-cases/finance-billing#po-vs-invoice-two-way-match"}, {"@type": "ListItem", "position": 15, "name": "Audit recurring SaaS and AI API bills from exported receipts to cut idle seats", "url": "https://agiscorecard.com/use-cases/finance-billing#saas-subscription-audit-agent"}, {"@type": "ListItem", "position": 16, "name": "Generate a weekly synthesis note from Obsidian daily notes and git diffs", "url": "https://agiscorecard.com/use-cases/research-synthesis#obsidian-vault-weekly-synthesis"}, {"@type": "ListItem", "position": 17, "name": "Track official pricing and changelog diffs across 15 AI vendors weekly", "url": "https://agiscorecard.com/use-cases/research-synthesis#firecrawl-changelog-competitor-watch"}, {"@type": "ListItem", "position": 18, "name": "Build a claim-to-citation verification graph that rejects unsupported sentences", "url": "https://agiscorecard.com/use-cases/research-synthesis#langgraph-citation-research-pipeline"}, {"@type": "ListItem", "position": 19, "name": "Compile primary-source vendor comparison matrices with dated citations", "url": "https://agiscorecard.com/use-cases/research-synthesis#perplexity-deep-briefing-matrix"}, {"@type": "ListItem", "position": 20, "name": "Turn a new arXiv paper into a 1-page reproducibility and evaluation-gap audit", "url": "https://agiscorecard.com/use-cases/research-synthesis#paper-to-repro-checklist"}]}, {"@type": "Dataset", "name": "Verified AI Agent Use Cases & Failure Modes Ledger", "description": "Every entry links to a real public repository, official workflow reference, or reproducible open-source pattern. No fabricated user metrics or invented revenue numbers. Every card states an explicit failure mode and the human verification boundary required before production use.", "url": "https://agiscorecard.com/use-cases.json", "dateModified": "2026-12-24", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://agiscorecard.com/use-cases.json"}]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How are use cases verified on AGI Scorecard?", "acceptedAnswer": {"@type": "Answer", "text": "Every entry must link to a real public repository, official engineering guide, or reproducible workflow and disclose an explicit failure mode plus the human verification step needed before production. We never invent user revenue or fabricated benchmarks."}}, {"@type": "Question", "name": "What happens to the AGI-2027 Scorecard and countdown?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing was deleted. The complete AGI-2027 Thesis Tracker (62.5/100), live countdown, 5-window poll, 8 graded predictions, and self-assessment live permanently at /scorecard (/zh/scorecard), and all machine-readable files (/data.json, /mcp, /progress-index) remain unchanged."}}, {"@type": "Question", "name": "How does the Weekly 5 Verified AI Agent Use Cases digest work?", "acceptedAnswer": {"@type": "Answer", "text": "Subscribing sends an immediate welcome email with 5 starter prompts and a double-opt-in confirmation link via mail.agiscorecard.com. Confirmed readers receive 5 curated workflows every Monday with 1-click unsubscribe and automatic bounce suppression."}}, {"@type": "Question", "name": "Can AI coding agents query these use cases over MCP?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Connect any MCP client to https://agiscorecard.com/mcp and call search_agent_use_cases (or fetch https://agiscorecard.com/use-cases.json and /use-cases.md directly with zero authentication)."}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
@@ -103,6 +103,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="claude-code-ci-pr-triage">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · Primary source ↗</a>
@@ -126,6 +127,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="codex-cli-legacy-migration">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · Primary source ↗</a>
@@ -149,6 +151,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="playwright-mcp-visual-regression">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · Primary source ↗</a>
@@ -172,6 +175,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="sentry-mcp-incident-triage">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · Primary source ↗</a>
@@ -195,6 +199,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="aider-architect-editor-split">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · Primary source ↗</a>
@@ -218,6 +223,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-github-issue-triage">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · Primary source ↗</a>
@@ -241,6 +247,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="cloudflare-agents-scheduled-monitor">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · Primary source ↗</a>
@@ -264,6 +271,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="github-mcp-release-notes">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · Primary source ↗</a>
@@ -287,6 +295,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-bounce-hygiene-sync">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · Primary source ↗</a>
@@ -310,6 +319,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="gemini-cli-cron-log-digest">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · Primary source ↗</a>
@@ -333,6 +343,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="stripe-agent-toolkit-billing-ops">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="stripe-agent-toolkit-billing-ops">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="stripe-agent-toolkit-billing-ops" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/stripe/agent-toolkit" target="_blank" rel="noopener noreferrer">stripe/agent-toolkit · Primary source ↗</a>
@@ -356,6 +367,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="duckdb-agent-bank-csv-categorizer">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="duckdb-agent-bank-csv-categorizer">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="duckdb-agent-bank-csv-categorizer" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener noreferrer">duckdb/duckdb · Primary source ↗</a>
@@ -379,6 +391,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="sec-edgar-companyfacts-diff">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="sec-edgar-companyfacts-diff">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="sec-edgar-companyfacts-diff" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener noreferrer">SEC EDGAR XBRL API / FilingLens · Primary source ↗</a>
@@ -402,6 +415,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="po-vs-invoice-two-way-match">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="po-vs-invoice-two-way-match">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="po-vs-invoice-two-way-match" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://rfqdesk.agiscorecard.com/agent" target="_blank" rel="noopener noreferrer">AGI Scorecard TradeCheck / PO-Invoice Verification · Primary source ↗</a>
@@ -425,6 +439,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="saas-subscription-audit-agent">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="saas-subscription-audit-agent">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="saas-subscription-audit-agent" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">Anthropic Claude Code Best Practices · Primary source ↗</a>
@@ -448,6 +463,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="obsidian-vault-weekly-synthesis">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="obsidian-vault-weekly-synthesis">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="obsidian-vault-weekly-synthesis" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian Local Markdown Vault Pattern · Primary source ↗</a>
@@ -471,6 +487,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="firecrawl-changelog-competitor-watch">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="firecrawl-changelog-competitor-watch">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="firecrawl-changelog-competitor-watch" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/mendableai/firecrawl" target="_blank" rel="noopener noreferrer">mendableai/firecrawl · Primary source ↗</a>
@@ -494,6 +511,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="langgraph-citation-research-pipeline">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="langgraph-citation-research-pipeline">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="langgraph-citation-research-pipeline" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener noreferrer">langchain-ai/langgraph · Primary source ↗</a>
@@ -517,6 +535,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="perplexity-deep-briefing-matrix">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="perplexity-deep-briefing-matrix">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="perplexity-deep-briefing-matrix" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://docs.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity Sonar API Docs · Primary source ↗</a>
@@ -540,6 +559,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="paper-to-repro-checklist">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="paper-to-repro-checklist">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="paper-to-repro-checklist" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener noreferrer">arXiv API &amp; Open Research Workflows · Primary source ↗</a>
@@ -563,6 +583,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="llms-txt-schema-parity-gate">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="llms-txt-schema-parity-gate">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="llms-txt-schema-parity-gate" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llmstxt.org Specification · Primary source ↗</a>
@@ -586,6 +607,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="ga4-denoised-funnel-audit">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="ga4-denoised-funnel-audit">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="ga4-denoised-funnel-audit" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://developers.google.com/analytics/devguides/reporting/data/v1" target="_blank" rel="noopener noreferrer">Google Analytics Data API v1 · Primary source ↗</a>
@@ -609,6 +631,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="indexnow-delta-submitter">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="indexnow-delta-submitter">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="indexnow-delta-submitter" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://www.indexnow.org/documentation" target="_blank" rel="noopener noreferrer">IndexNow Protocol Docs · Primary source ↗</a>
@@ -632,6 +655,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="programmatic-crawl-budget-diet">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="programmatic-crawl-budget-diet">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="programmatic-crawl-budget-diet" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener noreferrer">Google Search Central — Spam Policies · Primary source ↗</a>
@@ -655,6 +679,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="short-video-script-from-data">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="short-video-script-from-data">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="short-video-script-from-data" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://ffmpeg.org/documentation.html" target="_blank" rel="noopener noreferrer">FFmpeg &amp; Programmatic Media Pipelines · Primary source ↗</a>
@@ -678,6 +703,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="usitc-hts-section301-landed-cost">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="usitc-hts-section301-landed-cost">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="usitc-hts-section301-landed-cost" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://source.agiscorecard.com/mcp" target="_blank" rel="noopener noreferrer">USITC HTS REST API / SourceRadar MCP · Primary source ↗</a>
@@ -701,6 +727,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="cpsc-recall-pre-po-screen">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="cpsc-recall-pre-po-screen">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="cpsc-recall-pre-po-screen" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://www.saferproducts.gov/RestWebServices" target="_blank" rel="noopener noreferrer">CPSC SaferProducts Open API · Primary source ↗</a>
@@ -724,6 +751,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="oem-catalog-to-llms-txt">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="oem-catalog-to-llms-txt">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="oem-catalog-to-llms-txt" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://source.agiscorecard.com/tradetwin" target="_blank" rel="noopener noreferrer">SourceRadar TradeTwin Exporter Compiler · Primary source ↗</a>
@@ -747,6 +775,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="supplier-vetting-red-flag-sweep">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="supplier-vetting-red-flag-sweep">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="supplier-vetting-red-flag-sweep" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use/browser-use · Primary source ↗</a>
@@ -770,6 +799,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="ecommerce-weekly-kpi-reconciler">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="ecommerce-weekly-kpi-reconciler">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="ecommerce-weekly-kpi-reconciler" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://agiscorecard.com/ai-weekly-report" target="_blank" rel="noopener noreferrer">Shopify Sales Report Definitions / AGI Reporting Checklist · Primary source ↗</a>
@@ -793,6 +823,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="gmail-triage-draft-only-agent">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="gmail-triage-draft-only-agent">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="gmail-triage-draft-only-agent" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://n8n.io/workflows/" target="_blank" rel="noopener noreferrer">n8n Gmail AI Agent Workflow Templates · Primary source ↗</a>
@@ -816,6 +847,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="pdf-contract-redline-checklist">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="pdf-contract-redline-checklist">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="pdf-contract-redline-checklist" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/long-context-tips" target="_blank" rel="noopener noreferrer">Anthropic Long-Context Document Review Guide · Primary source ↗</a>
@@ -839,6 +871,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="local-file-renamer-dryrun">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="local-file-renamer-dryrun">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="local-file-renamer-dryrun" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">POSIX Dry-Run File Automation Pattern · Primary source ↗</a>
@@ -862,6 +895,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="meeting-transcript-action-tracker">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="meeting-transcript-action-tracker">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="meeting-transcript-action-tracker" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">Google Gemini CLI Documentation · Primary source ↗</a>
@@ -885,6 +919,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="travel-claim-checklist-prep">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="travel-claim-checklist-prep">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="travel-claim-checklist-prep" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm" target="_blank" rel="noopener noreferrer">EU Regulation (EC) No 261/2004 Official Summary · Primary source ↗</a>
@@ -908,6 +943,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="wcag-axe-accessibility-sweep">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="wcag-axe-accessibility-sweep">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="wcag-axe-accessibility-sweep" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core · Primary source ↗</a>
@@ -931,6 +967,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="agent-skill-supply-chain-audit">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="agent-skill-supply-chain-audit">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="agent-skill-supply-chain-audit" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://agiscorecard.com/skillshield" target="_blank" rel="noopener noreferrer">AGI Scorecard SkillShield Auditor · Primary source ↗</a>
@@ -954,6 +991,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="license-and-secret-precommit-gate">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="license-and-secret-precommit-gate">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="license-and-secret-precommit-gate" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">gitleaks/gitleaks · Primary source ↗</a>
@@ -977,6 +1015,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="ssrf-url-guard-fuzz-suite">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="ssrf-url-guard-fuzz-suite">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="ssrf-url-guard-fuzz-suite" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SSRF Prevention Cheat Sheet · Primary source ↗</a>
@@ -1000,6 +1039,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="privacy-optout-telemetry-verifier">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="privacy-optout-telemetry-verifier">Copy Reddit MD</button>
       <button type="button" class="uc-mini-btn" data-uc-save="privacy-optout-telemetry-verifier" aria-pressed="false">☆ Save</button>
     </div>
     <a class="uc-source-link" href="https://globalprivacycontrol.org/" target="_blank" rel="noopener noreferrer">Global Privacy Control (GPC) Spec · Primary source ↗</a>
@@ -1074,6 +1114,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/" data-ga4-title="Verified AI Agent Use Cases, Prompts &amp; Failure Modes | AGI Scorecard"></script></body>
 </html>

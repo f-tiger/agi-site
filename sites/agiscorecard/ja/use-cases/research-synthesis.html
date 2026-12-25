@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261224-v1">
+<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="出典付き文献レビュー、変更履歴要約、競合定点観測、ローカルノート統合。 一次出典つきワークフロー5件と失敗境界を掲載。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/ja/use-cases/research-synthesis">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "リサーチ・知識管理", "item": "https://agiscorecard.com/ja/use-cases/research-synthesis"}]}, {"@type": "ItemList", "name": "リサーチ・知識管理 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Obsidianの過去7日分の日報とGit差分から週次まとめノートを自動生成", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#obsidian-vault-weekly-synthesis"}, {"@type": "ListItem", "position": 2, "name": "15社のAIベンダー価格・変更履歴の差分を毎週Markdown比較で自動監視", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#firecrawl-changelog-competitor-watch"}, {"@type": "ListItem", "position": 3, "name": "執筆と出典検証を2ノード分離し根拠のない数値文を自動排除する調査パイプライン", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#langgraph-citation-research-pipeline"}, {"@type": "ListItem", "position": 4, "name": "公式ドメイン限定検索で日付付き・推測ゼロのベンダー比較表を作成", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#perplexity-deep-briefing-matrix"}, {"@type": "ListItem", "position": 5, "name": "arXiv論文を1枚の再現性・ベンチマーク欠陥チェックシートへ変換", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#paper-to-repro-checklist"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "リサーチ・知識管理分野で再現性の高いAIエージェント事例は？", "acceptedAnswer": {"@type": "Answer", "text": "本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：Obsidianの過去7日分の日報とGit差分から週次まとめノートを自動生成／15社のAIベンダー価格・変更履歴の差分を毎週Markdown比較で自動監視／執筆と出典検証を2ノード分離し根拠のない数値文を自動排除する調査パイプライン。"}}, {"@type": "Question", "name": "リサーチ・知識管理向けAIエージェントで最も多い失敗パターンは？", "acceptedAnswer": {"@type": "Answer", "text": "Vault全体への書き込み許可は過去ノート誤上書きの原因になる。出力先を`./Weekly/`に限定しVaultをGit管理下に置くこと。"}}]}]}</script>
 </head>
 <body>
@@ -100,6 +100,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="obsidian-vault-weekly-synthesis">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="obsidian-vault-weekly-synthesis">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="obsidian-vault-weekly-synthesis" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian Local Markdown Vault Pattern · 一次出典 ↗</a>
@@ -123,6 +124,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="firecrawl-changelog-competitor-watch">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="firecrawl-changelog-competitor-watch">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="firecrawl-changelog-competitor-watch" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/mendableai/firecrawl" target="_blank" rel="noopener noreferrer">mendableai/firecrawl · 一次出典 ↗</a>
@@ -146,6 +148,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="langgraph-citation-research-pipeline">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="langgraph-citation-research-pipeline">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="langgraph-citation-research-pipeline" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener noreferrer">langchain-ai/langgraph · 一次出典 ↗</a>
@@ -169,6 +172,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="perplexity-deep-briefing-matrix">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="perplexity-deep-briefing-matrix">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="perplexity-deep-briefing-matrix" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://docs.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity Sonar API Docs · 一次出典 ↗</a>
@@ -192,6 +196,7 @@
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="paper-to-repro-checklist">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="paper-to-repro-checklist">Reddit MD コピー</button>
       <button type="button" class="uc-mini-btn" data-uc-save="paper-to-repro-checklist" aria-pressed="false">☆ 保存</button>
     </div>
     <a class="uc-source-link" href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener noreferrer">arXiv API &amp; Open Research Workflows · 一次出典 ↗</a>
@@ -262,6 +267,6 @@
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
 <link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/research-synthesis" data-ga4-title="リサーチ・知識管理 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
 </html>

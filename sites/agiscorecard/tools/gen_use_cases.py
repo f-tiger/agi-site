@@ -35,7 +35,7 @@ SITEMAP_PATH = ROOT / "sitemap.xml"
 LLMS_PATH = ROOT / "llms.txt"
 
 HOST = "https://agiscorecard.com"
-ASSET_VER = "20261224-v1"
+ASSET_VER = "20261225-v2"
 
 GRADE_LABELS = {
     "reproducible_repo": {
@@ -90,6 +90,7 @@ UI = {
         "failure_lbl": "Where it breaks:",
         "prompt_summary": "View stealable prompt / workflow blueprint",
         "copy_btn": "Copy prompt",
+        "copy_md_btn": "Copy Reddit MD",
         "save_btn": "☆ Save",
         "source_lbl": "Primary source ↗",
         "topics_h2": "Browse by job category",
@@ -143,6 +144,7 @@ UI = {
         "failure_lbl": "翻车边界与人工复核点：",
         "prompt_summary": "展开可复制 Prompt / 执行模板",
         "copy_btn": "复制 Prompt",
+        "copy_md_btn": "复制 Markdown 卡",
         "save_btn": "☆ 收藏",
         "source_lbl": "一手出处 ↗",
         "topics_h2": "按工作场景浏览专题页",
@@ -196,6 +198,7 @@ UI = {
         "failure_lbl": "失敗しやすい箇所・人間確認点：",
         "prompt_summary": "そのまま使えるプロンプト / 手順を表示",
         "copy_btn": "プロンプトをコピー",
+        "copy_md_btn": "Reddit MD コピー",
         "save_btn": "☆ 保存",
         "source_lbl": "一次出典 ↗",
         "topics_h2": "業務カテゴリ別ハブ",
@@ -388,6 +391,7 @@ def render_card(
   <div class="uc-card-foot">
     <div class="uc-card-actions">
       <button type="button" class="uc-mini-btn" data-uc-copy="{escape(case['id'])}">{escape(u['copy_btn'])}</button>
+      <button type="button" class="uc-mini-btn" data-uc-copy-md="{escape(case['id'])}">{escape(u['copy_md_btn'])}</button>
       <button type="button" class="uc-mini-btn" data-uc-save="{escape(case['id'])}" aria-pressed="false">{escape(u['save_btn'])}</button>
     </div>
     <a class="uc-source-link" href="{escape(case['source_url'])}" target="_blank" rel="noopener noreferrer">{escape(case['source_name'])} · {escape(u['source_lbl'])}</a>
@@ -1107,6 +1111,7 @@ def selftest() -> int:
     en_home = outputs[ROOT / "index.html"]
     assert len(en_home) < 110000, f"EN home should be lean, got {len(en_home)} bytes"
     assert 'data-uc-sub-form="1"' in en_home
+    assert 'data-uc-copy-md="' in en_home, "Missing Copy Reddit MD button on use-case cards"
     assert 'href="/scorecard"' in en_home
     assert 'hreflang="zh-Hans"' in en_home and 'hreflang="ja"' in en_home
     assert en_home.count("<div") == en_home.count("</div>"), "Unbalanced <div> in index.html"
