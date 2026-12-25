@@ -1,0 +1,41 @@
+name: AGI Weekly 5 Digest (Resend Confirmed-Only)
+
+on:
+  schedule:
+    - cron: "30 13 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run preflight + confirmed subscriber count without sending emails"
+        type: boolean
+        default: true
+
+concurrency:
+  group: agi-digest-weekly
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify weekly digest builder & run preflight
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          D1_TTL_CRON_SECRET: ${{ secrets.D1_TTL_CRON_SECRET }}
+          CREEM_WEBHOOK_SECRET: ${{ secrets.CREEM_WEBHOOK_SECRET }}
+        run: |
+          python3 sites/agiscorecard/tools/send_weekly_digest.py --selftest
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" != "false" ]; then
+            python3 sites/agiscorecard/tools/send_weekly_digest.py --dry-run
+          else
+            python3 sites/agiscorecard/tools/send_weekly_digest.py --send
+          fi
