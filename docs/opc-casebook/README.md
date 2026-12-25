@@ -1,10 +1,10 @@
 # OPC Dual-Anchor Casebook (业界标杆牵引 + 内部实盘避坑库)
 
-- **Updated (UTC)**: `2026-12-22T12:00:00Z`
-- **Total Cases**: `29` (`16` Industry Commercialization Pull + `13` Internal Anti-Regression Floor)
+- **Updated (UTC)**: `2026-12-25T15:00:00Z`
+- **Total Cases**: `34` (`20` Industry Commercialization Pull + `14` Internal Anti-Regression Floor)
 - **Auto-Injection**: Automatically queried by `tools/fleet/opc_founder_scout.py` and `tools/fleet/opc_ic_audit_pack.py` so stateless scheduled tri-cameral runs inherit both industry winning patterns and internal guardrail memory.
 
-## Track A: Industry Commercialization Pull Benchmarks (16 Cases · 60% Ceiling Anchor)
+## Track A: Industry Commercialization Pull Benchmarks (20 Cases · 60% Ceiling Anchor)
 
 | Case ID | Engines | Title | Quantified Benchmark | Eval Links |
 | --- | --- | --- | --- | --- |
@@ -24,8 +24,12 @@
 | [`IND-XAI-004`](industry/IND-XAI-004.md) | `E2_siteready, E4_buysomething, E5_baipiaoji, E1_getecoback` | n8n, Clay & Supabase Workflow Template Ecosystem: Embedded Default Distribution | n8n EUR 100M+ ARR (14,431+ templates, 6.7M workflows/mo); Clay $100M->~$200M ARR (>200% NRR via Claybooks + Claude/Codex plugins); Supabase >60% AI-launched DBs (+600% YoY). | `EVAL-C2-003`, `EVAL-C2-005` |
 | [`IND-XAI-005`](industry/IND-XAI-005.md) | `E2_siteready` | Profound Self-Serve Exit Vacuum & Bolt.new Try-First Asymmetric Price Ladder | Profound retired $399 Starter & $499 Growth self-serve plans in Sep 2026 (Enterprise custom-quote only); Bolt.new $0->$40M+ ARR in 5mo ($0 ads, ~50% paying users upgraded tiers); $500 tier needs 10x fewer buyers than $50 for $1M ARR. | `EVAL-C1-003`, `EVAL-C1-004` |
 | [`IND-XAI-006`](industry/IND-XAI-006.md) | `FLEET` | Doomers AI 1,066-Launch Study, RB2B 1-FTE $10M ARR & Avoiding the Curiosity Trap | 1,066 X launches: 102x median views/followers (27x+ for <10K accounts with visual proof); RB2B $10M ARR / 1 FTE; HeyGen $205M ARR Jun 2026; Curiosity Trap warning: 1.8M viral views -> $35 without recurring paid utility. | `EVAL-C3-001`, `EVAL-F2-001` |
+| [`IND-ZERO-001`](industry/IND-ZERO-001.md) | `E2_siteready` | Senja.io Zero-to-$83K/mo Breakout: 500 Pre-Built Personalized Teardowns Before Viral Badges Work | 6 months stuck at $0 MRR -> 500 personalized landing-page audits -> $10K MRR in 7 months -> $83K MRR ($1M ARR) with a 4-person bootstrapped team. | `EVAL-C2-002`, `EVAL-C2-007` |
+| [`IND-ZERO-002`](industry/IND-ZERO-002.md) | `E2_siteready, FLEET` | Starter Story & Plausible Analytics Breakout: 95%-Value-In-Post Native Empirical Investigations | Starter Story single HN/Reddit empirical post drove up to 35,000 visitors in 1 day -> 1.6M monthly visits & $1.1M+/yr; Plausible HN front-page empirical posts lifted DR from ~10 to 70+ -> $1M+ ARR. | `EVAL-C2-007`, `EVAL-F3-006` |
+| [`IND-ZERO-003`](industry/IND-ZERO-003.md) | `E2_siteready` | Insites (Silktide Prospect) & AccessGO Agency Multiplier: 1 Web Agency = 30 Merchant Audits | 1 agency partner ($99-$299 multi-client pack) replaces 10-30 single-merchant cold sales while shifting the framing from 'unsolicited vendor pitch' to 'billable retainer revenue generator for the agency'. | `EVAL-C1-004`, `EVAL-F3-007` |
+| [`IND-ZERO-004`](industry/IND-ZERO-004.md) | `E2_siteready, FLEET` | Bannerbear (Jon Yongfook) & Pieter Levels Rule: Sequential Single-Wedge Concentration Over Multi-Site Dilution | 7 failed $0 launches -> 100% single-product B2B focus on Bannerbear -> $10K MRR Year 2 -> ~$630K ARR bootstrapped (180 customers at $249/mo vs needing 5,000 customers at $9/mo). | `EVAL-C3-001`, `EVAL-C3-006` |
 
-## Track B: Internal Anti-Regression & Guardrail Cases (13 Cases · 40% Floor Anchor)
+## Track B: Internal Anti-Regression & Guardrail Cases (14 Cases · 40% Floor Anchor)
 
 | Case ID | Archetype | Engines | Title | Eval Links |
 | --- | --- | --- | --- | --- |
@@ -42,3 +46,4 @@
 | [`CASE-UX-001`](internal/CASE-UX-001.md) | `SILENT_FAILURE` | `E1_getecoback, E2_siteready, E3_thedollscout, E5_baipiaoji, FEEDER_agi` | Chairman Visual Audit Blind Spot: Static Regex Tests Passed While Real Buyers Hit 30 Red Buttons, 3-Line Headers & 360px Mobile Breakage | `EVAL-F1-005`, `EVAL-F3-004` |
 | [`CASE-OPS-001`](internal/CASE-OPS-001.md) | `GOVERNANCE_ANTIPATTERN` | `E5_baipiaoji, E2_siteready, FLEET` | Autonomous Cloud Provisioning & Live SKU Parity: Never Leave Turnstile/Pages Env Vars or $19 vs $29 Mismatches for the Chairman | `EVAL-F2-006` |
 | [`CASE-OPS-002`](internal/CASE-OPS-002.md) | `SILENT_FAILURE` | `E2_siteready, E5_baipiaoji, E1_getecoback, FLEET` | D1 158.9% Write Burst, OSS/Private Split Breaking RATCHET-024 & Unscheduled Recall Radar | `EVAL-F3-001`, `EVAL-F3-004` |
+| [`CASE-FAMINE-001`](internal/CASE-FAMINE-001.md) | `INTERNAL_TRAFFIC_FAMINE_TRAP` | `FLEET, E2_siteready` | 733-PR Internal Repo Churn & DR-90 Unicorn Casebook Mismatch Trap (274 Ext Engaged / 28d) | `EVAL-F2-001`, `EVAL-C3-001` |

@@ -17,7 +17,7 @@ concurrency:
 jobs:
   refresh-ga4-truth:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 8
     steps:
       - name: Checkout agi-site
         uses: actions/checkout@v4
@@ -39,17 +39,27 @@ jobs:
           python3 tools/fleet/opc_ga4_truth.py --write
           python3 tools/fleet/opc_ga4_truth.py --check-fresh --max-age-hours 2
 
-      - name: Commit refreshed GA4-First v2 daily operator truth [skip ci]
+      - name: Refresh read-only community digest & SiteReady daily 20-minute Chairman ammo pack
         run: |
-          TRACKED="data/opc-ga4-truth.json docs/opc-ga4-truth.md"
+          python3 tools/fleet/community_combat_desk.py --selftest
+          python3 tools/fleet/community_combat_desk.py \
+            --fetch-live \
+            --write-digest data/community-combat-digest.json \
+            --write-markdown docs/opc-community-combat-card.md || echo "Non-fatal: keeping last-good community-combat-digest.json"
+          python3 tools/fleet/opc_chairman_20min_ammo.py --selftest
+          python3 tools/fleet/opc_chairman_20min_ammo.py --live-scan --write || python3 tools/fleet/opc_chairman_20min_ammo.py --offline --write
+
+      - name: Commit refreshed GA4-First v2 daily operator truth & 20-min ammo pack [skip ci]
+        run: |
+          TRACKED="data/opc-ga4-truth.json docs/opc-ga4-truth.md data/community-combat-digest.json docs/opc-community-combat-card.md data/opc-chairman-20min-ammo.json docs/opc-chairman-daily-20min-ammo.md"
           if [ -z "$(git status --porcelain -- $TRACKED)" ]; then
-            echo "No GA4 truth diff to commit."
+            echo "No GA4 truth or ammo diff to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add $TRACKED
-          git commit -m "chore(ga4-truth): refresh daily v2 page-level GA4 operator snapshot [skip ci]" || exit 0
+          git commit -m "chore(ga4-truth): refresh daily v2 GA4 truth & SiteReady 20m breakout ammo [skip ci]" || exit 0
           for attempt in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && break
             sleep 3
