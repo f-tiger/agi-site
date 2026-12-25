@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T13:42:54.595Z",
+  "generatedAt": "2026-12-25T12:16:07.393Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -38,24 +38,24 @@
     "configured": true,
     "source": "bpj_edge_runtime_aggregates",
     "error": null,
-    "windowStart7d": "2026-12-17",
+    "windowStart7d": "2026-12-18",
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 998,
+      "totalReal": 1004,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 125,
+      "submitPostViews": 86,
       "statusLookupViews": 0,
-      "vendorCardViews": 125,
+      "vendorCardViews": 86,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
       "emailS30Clicks": 0,
       "sponsorCtaClicks": 0,
-      "vendorWaitDismissals": 23,
-      "adPageViews": 2,
+      "vendorWaitDismissals": 15,
+      "adPageViews": 1,
       "postSubmitActionCtrPct": 0
     },
     "checkoutIntentAndOrders": {
@@ -65,28 +65,28 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 2055,
-      "handshakeAndListCalls": 1840,
-      "actualAuditToolCalls": 71,
-      "unsupportedMethodCalls": 144,
-      "ciProbeCallsExcluded": 2825,
+      "externalUnverifiedCalls": 2003,
+      "handshakeAndListCalls": 1783,
+      "actualAuditToolCalls": 68,
+      "unsupportedMethodCalls": 152,
+      "ciProbeCallsExcluded": 2751,
       "byTool": {
-        "initialize": 982,
-        "tools/list": 858,
-        "unsupported_method": 144,
-        "verify_eu_battery_gs1_dpp": 7,
+        "initialize": 975,
+        "tools/list": 808,
+        "unsupported_method": 152,
         "get_fix_pack_options": 20,
-        "audit_site_readiness": 19,
-        "generate_german_bfsg_accessibility_statement": 5,
+        "audit_site_readiness": 16,
+        "verify_eu_battery_gs1_dpp": 7,
         "query_agentic_hardware_catalog": 10,
-        "preview_llms_txt": 10
+        "preview_llms_txt": 10,
+        "generate_german_bfsg_accessibility_statement": 5
       },
       "byClientSignal": {
-        "unknown": 1824,
-        "user_agent:python_runtime": 141,
-        "user_agent:node_runtime": 78,
+        "unknown": 1771,
+        "user_agent:python_runtime": 139,
+        "user_agent:node_runtime": 80,
+        "client_info:mcp_sdk": 4,
         "user_agent:browser_runtime": 7,
-        "client_info:mcp_sdk": 3,
         "user_agent:mcp_sdk": 2
       }
     },
@@ -146,7 +146,7 @@
     "campaignSent": 30,
     "emailS30Conversions": 0,
     "alreadySentTotal": 105,
-    "remainingSTier": 16
+    "remainingSTier": 19
   },
   "actionsExecuted": [
     "auto_healed_bpj_web3_watch_heartbeat"
