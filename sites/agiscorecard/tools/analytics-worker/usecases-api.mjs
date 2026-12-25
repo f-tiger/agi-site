@@ -476,3 +476,58 @@ export function searchAgentUseCases(ledger, args = {}) {
     }),
   };
 }
+
+function isAuthorizedInternal(request, env) {
+  const secret = String(env?.D1_TTL_CRON_SECRET || '').trim();
+  if (!secret) return false;
+  const auth = String(request.headers.get('authorization') || '').trim();
+  if (!auth.startsWith('Bearer ')) return false;
+  return timingSafeEqualStr(auth.slice(7).trim(), secret);
+}
+
+const PRIVATE_JSON_HEADERS = {
+  'content-type': 'application/json',
+  'cache-control': 'no-store',
+  'x-robots-tag': 'noindex, nofollow',
+};
+
+export async function handleInternalConfirmedSubscribers(request, env) {
+  if (request.method !== 'GET') return new Response('method', { status: 405 });
+  if (!isAuthorizedInternal(request, env)) {
+    return new Response(JSON.stringify({ ok: false, error: 'unauthorized' }), { status: 401, headers: PRIVATE_JSON_HEADERS });
+  }
+  if (!env?.EVENTS) {
+    return new Response(JSON.stringify({ ok: false, error: 'no_db' }), { status: 503, headers: PRIVATE_JSON_HEADERS });
+  }
+  try {
+    const { results } = await env.EVENTS.prepare(
+      "SELECT email, lang, created_ts FROM subscribers WHERE status='confirmed' ORDER BY created_ts ASC LIMIT 50"
+    ).all();
+    const rows = results || [];
+    return new Response(JSON.stringify({ ok: true, count: rows.length, subscribers: rows }), { status: 200, headers: PRIVATE_JSON_HEADERS });
+  } catch {
+    return new Response(JSON.stringify({ ok: false, error: 'db_error' }), { status: 500, headers: PRIVATE_JSON_HEADERS });
+  }
+}
+
+export async function handleInternalPendingUseCases(request, env) {
+  if (request.method !== 'GET') return new Response('method', { status: 405 });
+  if (!isAuthorizedInternal(request, env)) {
+    return new Response(JSON.stringify({ ok: false, error: 'unauthorized' }), { status: 401, headers: PRIVATE_JSON_HEADERS });
+  }
+  if (!env?.EVENTS) {
+    return new Response(JSON.stringify({ ok: false, error: 'no_db' }), { status: 503, headers: PRIVATE_JSON_HEADERS });
+  }
+  try {
+    await env.EVENTS.prepare(
+      "CREATE TABLE IF NOT EXISTS usecase_submissions (id INTEGER PRIMARY KEY AUTOINCREMENT, created_ts INTEGER NOT NULL, day TEXT NOT NULL, title TEXT NOT NULL, agent TEXT NOT NULL, category TEXT NOT NULL, source_url TEXT NOT NULL, prompt TEXT NOT NULL, failure_mode TEXT NOT NULL, lang TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending_review')"
+    ).run();
+    const { results } = await env.EVENTS.prepare(
+      "SELECT id, day, title, agent, category, source_url, prompt, failure_mode, lang FROM usecase_submissions WHERE status='pending_review' ORDER BY created_ts DESC LIMIT 20"
+    ).all();
+    const rows = results || [];
+    return new Response(JSON.stringify({ ok: true, count: rows.length, submissions: rows }), { status: 200, headers: PRIVATE_JSON_HEADERS });
+  } catch {
+    return new Response(JSON.stringify({ ok: false, error: 'db_error' }), { status: 500, headers: PRIVATE_JSON_HEADERS });
+  }
+}

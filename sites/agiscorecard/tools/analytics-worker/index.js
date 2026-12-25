@@ -29,6 +29,8 @@ import {
   handleCreemCheckout,
   handleCreemWebhook,
   searchAgentUseCases,
+  handleInternalConfirmedSubscribers,
+  handleInternalPendingUseCases,
 } from './usecases-api.mjs';
 // First-party analytics for agiscorecard.com. This runs ALONGSIDE GA4, never instead
 // of it (owner rule, 2026-08-05): two independent channels, so either one failing
@@ -951,6 +953,12 @@ const fleetWrappedWorker = {
     }
     if (url.pathname === '/api/creem/webhook') {
       return handleCreemWebhook(request, env);
+    }
+    if (url.pathname === '/api/internal/confirmed-subscribers') {
+      return handleInternalConfirmedSubscribers(request, env);
+    }
+    if (url.pathname === '/api/internal/pending-usecases') {
+      return handleInternalPendingUseCases(request, env);
     }
 
     if (url.pathname === '/api/sub') {

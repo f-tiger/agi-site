@@ -180,24 +180,21 @@ def fetch_hn_candidates(existing_urls: set[str], days: int = 14, min_points: int
 
 
 def fetch_d1_submissions(existing_urls: set[str]) -> list[dict[str, Any]]:
-    account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
-    token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
-    if not account_id or not token:
+    secret = os.environ.get("D1_TTL_CRON_SECRET", "").strip()
+    if not secret:
         return []
-    api_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/d1/database/{D1_DB_ID}/query"
-    payload = json.dumps({
-        "sql": "SELECT id, day, title, agent, category, source_url, prompt, failure_mode, lang FROM usecase_submissions WHERE status='pending_review' ORDER BY created_ts DESC LIMIT 20"
-    }).encode("utf-8")
     req = urllib.request.Request(
-        api_url,
-        data=payload,
-        method="POST",
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        "https://agiscorecard.com/api/internal/pending-usecases",
+        method="GET",
+        headers={
+            "Authorization": f"Bearer {secret}",
+            "User-Agent": "FleetAnalyticsProbe/1.0 (agi-usecases-scout)",
+        },
     )
     try:
         with urllib.request.urlopen(req, timeout=15) as r:
             res = json.loads(r.read().decode("utf-8"))
-        rows = res.get("result", [{}])[0].get("results", [])
+        rows = list(res.get("submissions") or []) if res.get("ok") else []
     except Exception:
         return []
     out: list[dict[str, Any]] = []

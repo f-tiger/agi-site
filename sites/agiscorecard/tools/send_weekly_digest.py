@@ -172,23 +172,22 @@ def preflight_urls(cases: list[dict[str, Any]]) -> list[str]:
 
 
 def fetch_confirmed_subscribers() -> list[dict[str, Any]]:
-    account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
-    token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
-    if not account_id or not token:
+    secret = os.environ.get("D1_TTL_CRON_SECRET", "").strip()
+    if not secret:
         return []
-    api_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/d1/database/{D1_DB_ID}/query"
-    payload = json.dumps({
-        "sql": f"SELECT email, lang, created_ts FROM subscribers WHERE status='confirmed' ORDER BY created_ts ASC LIMIT {MAX_PER_RUN}"
-    }).encode("utf-8")
     req = urllib.request.Request(
-        api_url,
-        data=payload,
-        method="POST",
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        f"{ORIGIN}/api/internal/confirmed-subscribers",
+        method="GET",
+        headers={
+            "Authorization": f"Bearer {secret}",
+            "User-Agent": "FleetAnalyticsProbe/1.0 (agi-digest-weekly)",
+        },
     )
     with urllib.request.urlopen(req, timeout=15) as r:
         res = json.loads(r.read().decode("utf-8"))
-    return res.get("result", [{}])[0].get("results", [])
+    if not res.get("ok"):
+        raise RuntimeError(f"Worker subscriber read failed: {res}")
+    return list(res.get("subscribers") or [])
 
 
 def send_via_resend(api_key: str, to_email: str, subject: str, body_html: str, body_text: str, unsub_url: str, issue_tag: str, variant: str) -> bool:
