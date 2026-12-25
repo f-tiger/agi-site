@@ -1,12 +1,12 @@
 """Regression & contract tests for EcoBack Shorts v4 Radical Overhaul (`hybrid-retention-loop-v4`)."""
 import json
+import re
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 import numpy as np
-import yaml
 from PIL import Image
 
 from ecoback_shorts import run_daily_short as rds
@@ -89,7 +89,7 @@ class TestV4RadicalUpgrade(unittest.TestCase):
             out_mp4 = Path(tmp) / "proof.mp4"
             render_scene3_animated_proof_mp4(meta, angle_index=1, dur_sec=4.2, out_mp4=out_mp4)
             self.assertTrue(out_mp4.is_file() and out_mp4.stat().st_size > 20_000)
-            # Verify animation produces genuine motion between t=0.3s and t=2.5s
+            # Verify animation produces genuine motion between t=0.2s and t=2.4s
             f1 = Path(tmp) / "f1.png"
             f2 = Path(tmp) / "f2.png"
             for ts, fp in ((0.2, f1), (2.4, f2)):
@@ -97,8 +97,9 @@ class TestV4RadicalUpgrade(unittest.TestCase):
                     ["ffmpeg", "-v", "error", "-y", "-ss", str(ts), "-i", str(out_mp4), "-frames:v", "1", str(fp)],
                     check=True,
                 )
-            a1 = np.asarray(Image.open(f1).convert("RGB"), dtype=np.float32)
-            a2 = np.asarray(Image.open(f2).convert("RGB"), dtype=np.float32)
+            with Image.open(f1) as im1, Image.open(f2) as im2:
+                a1 = np.asarray(im1.convert("RGB"), dtype=np.float32)
+                a2 = np.asarray(im2.convert("RGB"), dtype=np.float32)
             self.assertGreater(float(np.mean(np.abs(a1 - a2))), 2.0, "S3 animated proof bars must visually animate")
 
     def test_s4_debate_loop_leaves_upper_footage_open_and_stays_in_safe_zone(self):
@@ -115,7 +116,8 @@ class TestV4RadicalUpgrade(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "s4.png"
             render_scene4_endcard_overlay(meta, angle_index=1, out_png=out, cta_text=CTA_LINES["comment"])
-            rgba = np.asarray(Image.open(out).convert("RGBA"))
+            with Image.open(out) as im:
+                rgba = np.asarray(im.convert("RGBA"))
             # Open-footage band y=270..450 must remain transparent so live Veo footage shines through
             open_band_alpha = float(np.mean(rgba[270:450, :, 3]))
             self.assertLess(open_band_alpha, 5.0, f"Upper S4 band must stay open footage, got alpha={open_band_alpha}")
@@ -145,12 +147,13 @@ class TestV4RadicalUpgrade(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             slide_png = Path(tmp) / "hub_0.png"
             render_hub_slide_png(HUB_SLIDES[0], 0, slide_png)
-            im = Image.open(slide_png)
-            self.assertEqual(im.size, (1920, 1080))
+            with Image.open(slide_png) as im:
+                self.assertEqual(im.size, (1920, 1080))
 
     def test_workflow_cron_avoids_top_of_hour_and_backfill_present(self):
-        wf = yaml.safe_load((rds.REPO_ROOT / ".github" / "workflows" / "daily_ecoback_short.yml").read_text(encoding="utf-8"))
-        crons = [item["cron"] for item in wf[True]["schedule"]]
+        wf_text = (rds.REPO_ROOT / ".github" / "workflows" / "daily_ecoback_short.yml").read_text(encoding="utf-8")
+        crons = re.findall(r"^\s*-\s*cron:\s*['\"]([^'\"]+)['\"]", wf_text, re.M)
+        self.assertGreaterEqual(len(crons), 1, "daily_ecoback_short.yml must define a schedule cron")
         for expr in crons:
             minute = expr.split()[0]
             self.assertNotEqual(minute, "0", f"Cron '{expr}' must avoid :00 GitHub congestion rush hour")
