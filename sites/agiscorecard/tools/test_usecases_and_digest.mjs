@@ -321,3 +321,42 @@ test('searchAgentUseCases filters accurately across EN/ZH/JA without leaking ext
   assert.equal(r.results[0].url, 'https://agiscorecard.com/zh/use-cases/finance-billing#uc-1');
   assert.match(r.results[0].failure_mode, /禁止模型口算/);
 });
+
+test('/api/internal/confirmed-subscribers and /api/internal/pending-usecases enforce Bearer auth and strict status filtering', async () => {
+  const { sql, EVENTS } = makeDb();
+  const { ctx } = makeCtx();
+  const env = { EVENTS, D1_TTL_CRON_SECRET: 'cron-secret-999' };
+
+  sql.prepare("INSERT INTO subscribers (email, created_ts, day, lang, status) VALUES ('yes@example.org', 1, '2026-12-24', 'en', 'confirmed')").run();
+  sql.prepare("INSERT INTO subscribers (email, created_ts, day, lang, status) VALUES ('legacy@example.org', 2, '2026-12-24', 'en', 'stored')").run();
+  sql.prepare("INSERT INTO subscribers (email, created_ts, day, lang, status) VALUES ('pend@example.org', 3, '2026-12-24', 'zh', 'pending_confirm')").run();
+  sql.prepare("INSERT INTO subscribers (email, created_ts, day, lang, status) VALUES ('bad@example.org', 4, '2026-12-24', 'en', 'bounced')").run();
+
+  // Unauthenticated -> 401
+  const noAuth = await worker.fetch(new Request('https://agiscorecard.com/api/internal/confirmed-subscribers'), env, ctx);
+  assert.equal(noAuth.status, 401);
+  const badAuth = await worker.fetch(new Request('https://agiscorecard.com/api/internal/confirmed-subscribers', {
+    headers: { authorization: 'Bearer wrong' },
+  }), env, ctx);
+  assert.equal(badAuth.status, 401);
+
+  // Authorized -> 200 with ONLY status='confirmed'
+  const okSub = await worker.fetch(new Request('https://agiscorecard.com/api/internal/confirmed-subscribers', {
+    headers: { authorization: 'Bearer cron-secret-999' },
+  }), env, ctx);
+  assert.equal(okSub.status, 200);
+  assert.match(okSub.headers.get('cache-control') || '', /no-store/);
+  const body = await okSub.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.count, 1);
+  assert.equal(body.subscribers[0].email, 'yes@example.org');
+
+  // Pending use cases -> 401 without auth, 200 with auth
+  const noAuthUc = await worker.fetch(new Request('https://agiscorecard.com/api/internal/pending-usecases'), env, ctx);
+  assert.equal(noAuthUc.status, 401);
+  const okUc = await worker.fetch(new Request('https://agiscorecard.com/api/internal/pending-usecases', {
+    headers: { authorization: 'Bearer cron-secret-999' },
+  }), env, ctx);
+  assert.equal(okUc.status, 200);
+  assert.equal((await okUc.json()).ok, true);
+});

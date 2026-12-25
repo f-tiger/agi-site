@@ -23,8 +23,7 @@ jobs:
           ref: main
       - name: Run deterministic use-case candidate scout (zero LLM cost)
         env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          D1_TTL_CRON_SECRET: ${{ secrets.D1_TTL_CRON_SECRET }}
         run: |
           python3 sites/agiscorecard/tools/scout_use_cases.py --selftest
           python3 sites/agiscorecard/tools/scout_use_cases.py --write
