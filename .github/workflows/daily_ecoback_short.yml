@@ -2,9 +2,9 @@ name: Daily EcoBack Short
 
 on:
   schedule:
-    # Single high-retention 30-36s broadcast Short per day at German evening prime time (18:00 CET)
-    # Replaces old 3x/day 8-second clip spam that triggered YouTube seed-impression throttling.
-    - cron: '0 17 * * *'
+    # 4x/week high-impact German evening prime-time cadence (Tue/Thu/Sat/Sun at 15:23 UTC = 16:23 CET).
+    # Non-:00 minute avoids GitHub Actions top-of-hour 3-6.5h queue delays that pushed uploads past midnight CET.
+    - cron: '23 15 * * 2,4,6,0'
   workflow_dispatch:
     inputs:
       count:
@@ -21,6 +21,10 @@ on:
         default: ''
       scrub_only:
         description: 'Skip daily video generation and run only scrub_video_id metadata cleanup'
+        required: false
+        default: 'false'
+      build_related_hub:
+        description: '仅手动：渲染（配合 dry_run=false 则上传）16:9 横屏可点击链接桥接视频（Related Video Hub）'
         required: false
         default: 'false'
 
@@ -60,26 +64,26 @@ jobs:
           python3 ecoback_shorts/scrub_youtube_short_description.py --video-id "$SCRUB_VIDEO_ID"
 
       - name: Authenticate to Google Cloud
-        if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true') }}
+        if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true' && inputs.build_related_hub != 'true') }}
         uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: 'projects/724581859627/locations/global/workloadIdentityPools/github-pool/providers/github-oidc'
           service_account: 'ecoback-vertex@bpj-website-510603.iam.gserviceaccount.com'
 
       - name: Set up Node.js 22 & Playwright Chromium (for Scene 3 live UI demo)
-        if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true') }}
+        if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true' && inputs.build_related_hub != 'true') }}
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Install Playwright runtime for Scene 3 real UI recording
-        if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true') }}
+        if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true' && inputs.build_related_hub != 'true') }}
         run: |
           npm ci --prefix tools/revenue-studio --ignore-scripts
           DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a node tools/revenue-studio/node_modules/playwright/cli.js install --with-deps chromium --only-shell
 
       - name: Ensure ffmpeg & DejaVu fonts (fast-skip if preinstalled on ubuntu-24.04)
-        if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true') }}
+        if: ${{ github.event_name == 'schedule' || inputs.build_related_hub == 'true' || (inputs.count != '0' && inputs.scrub_only != 'true') }}
         run: |
           if ! command -v ffmpeg >/dev/null || [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ]; then
             sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get update
@@ -88,17 +92,31 @@ jobs:
           ffmpeg -version | head -n 1
 
       - name: Install Python dependencies & run 6-Gate QA + Topic Footer + TikTok Safe-Zone unit tests
-        if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true') }}
+        if: ${{ github.event_name == 'schedule' || inputs.build_related_hub == 'true' || (inputs.count != '0' && inputs.scrub_only != 'true') }}
         run: |
           python -m pip install --upgrade pip
           pip install -r ecoback_shorts/requirements.txt
-          PYTHONPATH=. python -m unittest ecoback_shorts/test_video_pipeline.py ecoback_shorts/test_tiktok_exporter.py ecoback_shorts/test_tiktok_api_publisher.py ecoback_shorts/test_f16_video_spoke.py ecoback_shorts/test_creative_packs.py ecoback_shorts/test_topic_diversity.py ecoback_shorts/test_topic_footer_gating.py
+          PYTHONPATH=. python -m unittest ecoback_shorts/test_video_pipeline.py ecoback_shorts/test_v4_radical_upgrade.py ecoback_shorts/test_tiktok_exporter.py ecoback_shorts/test_tiktok_api_publisher.py ecoback_shorts/test_f16_video_spoke.py ecoback_shorts/test_creative_packs.py ecoback_shorts/test_topic_diversity.py ecoback_shorts/test_topic_footer_gating.py
           PYTHONPATH=. python ecoback_shorts/scrub_youtube_short_description.py --selftest
           PYTHONPATH=. python ecoback_shorts/youtube_public_metrics.py --selftest
           PYTHONPATH=. python ecoback_shorts/youtube_public_metrics.py --write || echo "Non-fatal: keeping last-good data/ecoback-shorts-metrics.json"
 
+      - name: Build (and optionally upload) 16:9 Landscape Related-Video Hub (manual only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_related_hub == 'true' }}
+        env:
+          PYTHONPATH: .
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python ecoback_shorts/build_hub_video.py --dry-run --out-dir /tmp/ecoback-short-qa/hub_video
+          else
+            python ecoback_shorts/build_hub_video.py --upload --out-dir /tmp/ecoback-short-qa/hub_video
+          fi
+
       - name: Generate, run 6-Gate Anti-Clone QA, upload YouTube Short & publish/export TikTok DE
-        if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true') }}
+        if: ${{ github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true' && inputs.build_related_hub != 'true') }}
         env:
           PYTHONPATH: .
           GOOGLE_CLOUD_PROJECT: bpj-website-510603
@@ -106,6 +124,7 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
           QA_ARTIFACT_DIR: /tmp/ecoback-short-qa
           ENABLE_AUTO_COMMENT: 'true'
+          YOUTUBE_RELATED_VIDEO_ID: ${{ vars.YOUTUBE_RELATED_VIDEO_ID || '' }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
@@ -133,11 +152,12 @@ jobs:
             /tmp/ecoback-short-qa/**/qa_contact_sheet.jpg
             /tmp/ecoback-short-qa/**/qa_midpoint_thumb.jpg
             /tmp/ecoback-short-qa/**/qa_report.json
+            /tmp/ecoback-short-qa/hub_video/*
           retention-days: 14
           if-no-files-found: warn
 
       - name: Upload TikTok Germany (@ecobackde) Ready-to-Post Pack (No Datacenter Auto-Post)
-        if: ${{ always() && (github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true')) }}
+        if: ${{ always() && (github.event_name == 'schedule' || (inputs.count != '0' && inputs.scrub_only != 'true' && inputs.build_related_hub != 'true')) }}
         uses: actions/upload-artifact@v4
         with:
           name: ecoback-tiktok-de-ready-pack-${{ github.run_id }}
@@ -149,44 +169,41 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
 
-      - name: Commit updated published_history.json (defer if site deploy active)
-        if: ${{ github.event_name == 'schedule' || (inputs.dry_run != 'true' && inputs.count != '0' && inputs.scrub_only != 'true') }}
+      - name: Commit updated published_history.json & /go.html (zero-drop persistence with [skip ci])
+        if: ${{ github.event_name == 'schedule' || (inputs.dry_run != 'true' && inputs.count != '0' && inputs.scrub_only != 'true' && inputs.build_related_hub != 'true') }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          ACTIVE_DEPLOY=0
-          for wait_i in 1 2 3; do
-            ACTIVE_DEPLOY=0
-            for wf in deploy-baipiaoji.yml deploy-getecoback.yml deploy-agiscorecard.yml deploy-thedollscout.yml deploy-buysomething.yml; do
-              n=$(gh run list --workflow="$wf" --status=in_progress --json databaseId --jq 'length' 2>/dev/null || echo "0")
-              ACTIVE_DEPLOY=$((ACTIVE_DEPLOY + ${n:-0}))
-            done
-            [ "$ACTIVE_DEPLOY" -eq 0 ] && break
-            echo "Active site deploy detected ($ACTIVE_DEPLOY); waiting 20s before Shorts state push (check $wait_i/3)..."
-            sleep 20
+          # Wait briefly only for deploy-getecoback.yml (other site deploys are path/concurrency isolated).
+          # NEVER exit 0 without saving published_history.json, or the next run uploads a duplicate video.
+          for wait_i in 1 2 3 4; do
+            n=$(gh run list --workflow="deploy-getecoback.yml" --status=in_progress --json databaseId --jq 'length' 2>/dev/null || echo "0")
+            [ "${n:-0}" -eq 0 ] && break
+            echo "deploy-getecoback.yml in progress ($n); waiting 15s (check $wait_i/4)..."
+            sleep 15
           done
-          if [ "$ACTIVE_DEPLOY" -ne 0 ]; then
-            echo "Skipping Shorts state push while a site deploy is in progress to avoid deploy-main-guard race."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp ecoback_shorts/published_history.json /tmp/published_history.next.json
           cp data/ecoback-shorts-metrics.json /tmp/ecoback-shorts-metrics.next.json
-          for attempt in 1 2 3 4; do
+          for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
             cp /tmp/published_history.next.json ecoback_shorts/published_history.json
             cp /tmp/ecoback-shorts-metrics.next.json data/ecoback-shorts-metrics.json
             if [ -f sites/getecoback/tools/build_go_hub.py ]; then
               python3 sites/getecoback/tools/build_go_hub.py
+              if [ -f tools/fleet-analytics/coverage.py ]; then
+                python3 tools/fleet-analytics/coverage.py --site eco --out sites/getecoback/site --write || true
+              fi
             fi
             git add ecoback_shorts/published_history.json data/ecoback-shorts-metrics.json sites/getecoback/site/go.html
+            git add sites/getecoback/site/[0-9]*/index.html 2>/dev/null || true
             if git diff --cached --quiet; then
               exit 0
             fi
-            git commit -m "chore(shorts): record verified Dual-Veo Cinema Short & sync /go.html [skip ci]"
+            git commit -m "chore(shorts): record verified v4 Retention-Loop Short & sync /go.html [skip ci]"
             if git push origin HEAD:main; then
               gh workflow run deploy-getecoback.yml --ref main || echo "Non-fatal: deploy-getecoback dispatch skipped"
               exit 0

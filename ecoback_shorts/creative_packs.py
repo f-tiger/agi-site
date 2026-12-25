@@ -70,11 +70,11 @@ CREATIVE_PACKS: list[dict] = [
 ]
 
 CTA_LINES: dict[str, str] = {
-    "save": "★ Speichern & vor der Stromrechnung nachrechnen",
-    "share": "↗ Schick das deiner WG oder deinen Eltern",
-    "comment": "✎ Dein Tarif in ct/kWh? Ab in die Kommentare",
-    "rewatch": "↻ Nochmal ansehen: Achte auf die erste Zahl",
-    "follow": "♥ Folgen für den nächsten 30-Sek-Check",
+    "save": "★ Speichern bevor die Heizrechnung kommt",
+    "share": "↗ Schick das jemandem mit zu hoher Rechnung",
+    "comment": "✎ 1 oder 2? Schreib deine Wahl unten rein!",
+    "rewatch": "↻ Nochmal schauen: Achte auf die Euro-Zahl",
+    "follow": "♥ Folgen für echte Zahlen statt Prospekt-Hype",
 }
 
 # Entrances that never move pixels down/up out of the TikTok safe zone.

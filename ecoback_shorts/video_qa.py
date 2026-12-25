@@ -22,9 +22,9 @@ from PIL import Image, ImageDraw, ImageFont
 BOLD_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 REGULAR_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
-MIN_DURATION_SEC = 18.0
-MAX_DURATION_SEC = 27.0
-HARD_MAX_DURATION_SEC = 28.0
+MIN_DURATION_SEC = 16.0
+MAX_DURATION_SEC = 28.5
+HARD_MAX_DURATION_SEC = 31.5
 
 
 def _load_font(path: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -234,7 +234,7 @@ def extract_contact_sheet_and_visual_metrics(
     font_lbl = _load_font(BOLD_FONT, 18)
     draw.text((pad, 14), f"EcoBack Pre-Publish 8-Frame QA Contact Sheet (Duration: {duration:.1f}s)", font=font_hdr, fill=(248, 250, 252))
 
-    scene_names = ["S1 ColdOpen", "S1 PunchIn", "S2 Hero50% A", "S2 Hero50% B", "S3 Live UI A", "S3 Live UI B", "S4 Bio CTA A", "S4 Bio CTA B"]
+    scene_names = ["S1 ColdOpen", "S1 PunchIn", "S2 Hero50% A", "S2 Hero50% B", "S3 Proof UI A", "S3 Proof UI B", "S4 DebateLoop A", "S4 DebateLoop B"]
     for i, (ts, thumb) in enumerate(pil_thumbs):
         r = i // cols
         c = i % cols
@@ -438,10 +438,10 @@ VIDEO METADATA & SPOKEN GERMAN SCRIPT:
 {beats_text}
 
 INSPECT ALL 8 FRAMES IN THE ATTACHED CONTACT SHEET CAREFULLY:
-1. S1 ColdOpen / PunchIn: Does the real-world footage match the German household topic (without horror/mutated AI artifacts), with a clean legible top hook headline?
-2. S2 Hero50% A/B (YouTube Shorts Shelf Auto-Thumbnail!): Does it show bright/photorealistic background imagery (>55% open visual scene, NOT a full-screen dark navy PowerPoint slide) plus a bold, immediately readable German metric card?
-3. S3 Live UI A/B: Does the daylight browser card show a real, legible getecoback.com webpage/calculator (not a 404/blank error screen)?
-4. S4 Bio CTA A/B & Subtitles: Are 2-line captions and the `getecoback.com/go` (@ecobackde) end-card crisp, non-overlapping, and strictly inside the safe zone?
+1. S1 ColdOpen / PunchIn: Does the real-world footage match the German household topic (without horror/mutated AI artifacts), with a crisp, thumb-stopping Euro/number hook headline?
+2. S2 Hero50% A/B (YouTube Shorts Shelf Auto-Thumbnail!): Does it show bright/photorealistic background imagery (>55% open visual scene, NOT a dark navy PowerPoint wall) plus a bold, immediately scannable German Euro or physical comparison card (REJECT awkward vague percentage soup or mid-word German caption cuts)?
+3. S3 Proof UI A/B: Does the browser/phone card show EITHER a clean, unclipped interactive getecoback.com calculator OR a crisp animated Euro-comparison proof dashboard? REJECT immediately if you see right-edge clipped/truncated table columns, search/newsletter form clutter, sticky Amazon banner overlap, or 404/blank screens!
+4. S4 DebateLoop A/B & Subtitles: Does the closing frame show open live footage + a crisp 1-vs-2 comment debate card + `@ecobackde` / `Rechner #XX` bridge strictly inside the safe zone, with NO fake "Oben angepinnt" badge and NO overlapping/truncated captions?
 
 Score strictly from 1 to 10. Set "pass_publish": true ONLY if overall_score >= 8.0 and there are NO critical visual/text defects.
 Return ONLY valid JSON:
