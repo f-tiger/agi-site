@@ -145,10 +145,21 @@ class TestV4RadicalUpgrade(unittest.TestCase):
         )
         self.assertIn("https://www.youtube.com/watch?v=AbCdEf12345", desc)
         with tempfile.TemporaryDirectory() as tmp:
-            slide_png = Path(tmp) / "hub_0.png"
-            render_hub_slide_png(HUB_SLIDES[0], 0, slide_png)
-            with Image.open(slide_png) as im:
-                self.assertEqual(im.size, (1920, 1080))
+            bg = np.array([15, 23, 42], dtype=np.int16)
+            for idx, slide in enumerate(HUB_SLIDES):
+                slide_png = Path(tmp) / f"hub_{idx}.png"
+                render_hub_slide_png(slide, idx, slide_png)
+                with Image.open(slide_png) as im:
+                    self.assertEqual(im.size, (1920, 1080))
+                    arr = np.asarray(im.convert("RGB"), dtype=np.int16)
+                # Zero text spill into center card gutter (x=932..988), right margin (x=1842..1919), or kicker-brand gap (x=1438..1474)
+                for label, region in (
+                    ("center_gutter", arr[336:860, 932:988]),
+                    ("right_margin", arr[336:860, 1842:1919]),
+                    ("kicker_gap", arr[64:122, 1438:1474]),
+                ):
+                    max_diff = int(np.max(np.abs(region - bg)))
+                    self.assertLessEqual(max_diff, 2, f"Slide {idx} overflowed into {label} (max_diff={max_diff})")
 
     def test_workflow_cron_avoids_top_of_hour_and_backfill_present(self):
         wf_text = (rds.REPO_ROOT / ".github" / "workflows" / "daily_ecoback_short.yml").read_text(encoding="utf-8")

@@ -111,49 +111,85 @@ HUB_SLIDES = [
 ]
 
 
+def _fit_bold_font(
+    d: ImageDraw.ImageDraw,
+    text: str,
+    max_width: int,
+    max_size: int,
+    min_size: int = 20,
+) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    size = max_size
+    font = _font(BOLD_FONT, size)
+    while size > min_size and d.textlength(text, font=font) > max_width:
+        size -= 2
+        font = _font(BOLD_FONT, size)
+    return font
+
+
 def render_hub_slide_png(slide: dict, idx: int, out_png: Path) -> None:
-    """Render crisp 1920x1080 broadcast slide for the evergreen Related Video bridge."""
+    """Render crisp 1920x1080 broadcast slide with dynamic pill widths & auto-fit fonts (zero overflow)."""
     im = Image.new("RGB", (W, H), (15, 23, 42))
     d = ImageDraw.Draw(im)
 
-    # Soft architectural gradient header accent
+    # Top bar & dynamically sized kicker pill (strictly clear of right brand badge at x=1480)
     d.rectangle((0, 0, W, 16), fill=(16, 185, 129))
-    d.rounded_rectangle((84, 64, 780, 122), radius=29, fill=(250, 204, 21))
-    d.text((116, 79), slide["kicker"], font=_font(BOLD_FONT, 24), fill=(15, 23, 42))
+    kicker_txt = str(slide["kicker"]).strip()
+    f_kicker = _fit_bold_font(d, kicker_txt, max_width=1280, max_size=24, min_size=18)
+    kicker_w = min(1348, int(d.textlength(kicker_txt, font=f_kicker)) + 64)
+    d.rounded_rectangle((84, 64, 84 + kicker_w, 122), radius=29, fill=(250, 204, 21))
+    d.text((116, 79), kicker_txt, font=f_kicker, fill=(15, 23, 42))
+
+    brand_txt = "getecoback.com/go"
+    f_brand = _font(BOLD_FONT, 26)
     d.rounded_rectangle((1480, 64, 1836, 122), radius=29, fill=(10, 77, 122))
-    d.text((1520, 79), "getecoback.com/go", font=_font(BOLD_FONT, 26), fill=(255, 255, 255))
+    bw = d.textlength(brand_txt, font=f_brand)
+    d.text((1480 + (356 - bw) / 2, 78), brand_txt, font=f_brand, fill=(255, 255, 255))
 
     y = 156
-    f_h = _font(BOLD_FONT, 58)
+    f_h = _font(BOLD_FONT, 56)
     for ln in _wrap_lines(d, slide["headline"], f_h, max_width=1750, max_lines=2):
         d.text((84, y), ln, font=f_h, fill=(255, 255, 255))
-        y += 72
+        y += 70
 
-    # Two bold side-by-side comparison cards
+    # Two bold side-by-side comparison cards (inner content width 756px with >=46px right padding)
     top = 336
     bot = 860
+    card_inner_w = 756
     d.rounded_rectangle((84, top, 926, bot), radius=32, fill=(255, 241, 242), outline=(244, 63, 94), width=5)
     d.rounded_rectangle((994, top, 1836, bot), radius=32, fill=(236, 253, 245), outline=(16, 185, 129), width=6)
 
-    d.rounded_rectangle((124, top + 36, 620, top + 90), radius=18, fill=(225, 29, 72))
-    d.text((148, top + 49), slide["left_label"], font=_font(BOLD_FONT, 24), fill=(255, 255, 255))
-    d.text((124, top + 132), slide["left_val"], font=_font(BOLD_FONT, 62), fill=(136, 19, 55))
+    f_lbl = _font(BOLD_FONT, 24)
+    l_lbl = str(slide["left_label"]).strip()
+    l_lbl_w = min(card_inner_w, int(d.textlength(l_lbl, font=f_lbl)) + 52)
+    d.rounded_rectangle((124, top + 36, 124 + l_lbl_w, top + 90), radius=18, fill=(225, 29, 72))
+    d.text((150, top + 49), l_lbl, font=f_lbl, fill=(255, 255, 255))
+
+    l_val = str(slide["left_val"]).strip()
+    f_lval = _fit_bold_font(d, l_val, max_width=card_inner_w, max_size=60, min_size=34)
+    d.text((124, top + 134), l_val, font=f_lval, fill=(136, 19, 55))
     yl = top + 240
-    for ln in _wrap_lines(d, slide["left_sub"], _font(REGULAR_FONT, 34), max_width=760, max_lines=3):
+    for ln in _wrap_lines(d, slide["left_sub"], _font(REGULAR_FONT, 34), max_width=card_inner_w, max_lines=3):
         d.text((124, yl), ln, font=_font(REGULAR_FONT, 34), fill=(51, 65, 85))
         yl += 48
 
-    d.rounded_rectangle((1034, top + 36, 1540, top + 90), radius=18, fill=(5, 150, 105))
-    d.text((1058, top + 49), slide["right_label"], font=_font(BOLD_FONT, 24), fill=(255, 255, 255))
-    d.text((1034, top + 132), slide["right_val"], font=_font(BOLD_FONT, 62), fill=(6, 78, 59))
+    r_lbl = str(slide["right_label"]).strip()
+    r_lbl_w = min(card_inner_w, int(d.textlength(r_lbl, font=f_lbl)) + 52)
+    d.rounded_rectangle((1034, top + 36, 1034 + r_lbl_w, top + 90), radius=18, fill=(5, 150, 105))
+    d.text((1060, top + 49), r_lbl, font=f_lbl, fill=(255, 255, 255))
+
+    r_val = str(slide["right_val"]).strip()
+    f_rval = _fit_bold_font(d, r_val, max_width=card_inner_w, max_size=60, min_size=34)
+    d.text((1034, top + 134), r_val, font=f_rval, fill=(6, 78, 59))
     yr = top + 240
-    for ln in _wrap_lines(d, slide["right_sub"], _font(REGULAR_FONT, 34), max_width=760, max_lines=3):
+    for ln in _wrap_lines(d, slide["right_sub"], _font(REGULAR_FONT, 34), max_width=card_inner_w, max_lines=3):
         d.text((1034, yr), ln, font=_font(REGULAR_FONT, 34), fill=(30, 41, 59))
         yr += 48
 
-    # Progress dots + bottom clickable-link reminder bar
+    # Progress dots + bottom clickable-link reminder bar (auto-fit safely clear of dots at x=1660)
     d.rounded_rectangle((84, 912, 1836, 1018), radius=26, fill=(6, 78, 59), outline=(16, 185, 129), width=4)
-    d.text((124, 944), slide["footer"], font=_font(BOLD_FONT, 34), fill=(255, 255, 255))
+    footer_txt = str(slide["footer"]).strip()
+    f_foot = _fit_bold_font(d, footer_txt, max_width=1490, max_size=34, min_size=22)
+    d.text((124, 944), footer_txt, font=f_foot, fill=(255, 255, 255))
     for i in range(len(HUB_SLIDES)):
         cx = 1660 + i * 38
         fill = (250, 204, 21) if i == idx else (100, 116, 139)
