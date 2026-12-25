@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-24T15:17:44+00:00",
+ "generated": "2026-12-25T15:22:50+00:00",
  "definition": "share of sampled open FutureEval/MiniBench questions whose resolution text names a host the fleet archives on a schedule (tools/fleet/archived_sources.txt); unknown = not covered",
  "tournaments": [
   "33121"
  ],
  "sampled": 2,
- "covered": 1,
- "coverage_share": 0.5,
+ "covered": 0,
+ "coverage_share": 0.0,
  "stale": false,
  "sample": [
   {
-   "post_id": 47252,
-   "title": "What will be the closing price of Praxis Precision Medicines (NASDAQ: PRAX) stock on December 29, 2026?",
+   "post_id": 47257,
+   "title": "What will Turkey's annual core CPI inflation (special CPI aggregate indicator C) be for December 2026, as published by TURKSTAT?",
    "hosts": [
-    "finance.yahoo.com",
+    "trbase.net",
     "www.metaculus.com"
    ],
-   "covered_by": "finance.yahoo.com",
+   "covered_by": null,
    "tournament": "33121"
   },
   {
@@ -30,8 +30,8 @@
  "rules": [
   {
    "url": "https://www.metaculus.com/futureeval/participate/",
-   "sha256": "9558a1e7e93af639fbc7787575d39e27c3c22e2aade914da523084c12a400cd8",
-   "retrieved": "2026-12-24",
+   "sha256": "b0ada06513ecf432de57d137cdc8ec336597dc28c063a6376a3f796fd0b6ccbc",
+   "retrieved": "2026-12-25",
    "iso_dates_on_page": [
     "2023-11-08",
     "2024-05-13",
@@ -57,8 +57,8 @@
   },
   {
    "url": "https://www.metaculus.com/futureeval/",
-   "sha256": "3903beebf23c69daa8a8114a61adc94c3ef9126a03de24dd9734ef3e92b5d900",
-   "retrieved": "2026-12-24",
+   "sha256": "4065adcaf76d66f61f8590bf31469d21e0028cbb84857cda1dd96cf12e20009c",
+   "retrieved": "2026-12-25",
    "iso_dates_on_page": [
     "2023-11-08",
     "2024-05-13",
