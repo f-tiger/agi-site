@@ -322,6 +322,8 @@ def build_html(c, ig, data):
 def _strip_analytics_wrapper(html_text):
     out = re.sub(r'<script async src="https://www\.googletagmanager\.com/gtag/js[^"]*"></script>', '', html_text)
     out = re.sub(r'<link[^>]+/analytics-assets/consent\.css[^>]*>\s*<script[^>]+/analytics-assets/consent\.mjs[^>]*></script>', '', out)
+    out = re.sub(r'\n?<link rel="stylesheet" href="/home-focus/nav\.css[^"]*"><script type="module" src="/site-nav/app\.mjs[^"]*"></script>', '', out)
+    out = re.sub(r'<header\b[^>]*>.*?</header>', '<header></header>', out, count=1, flags=re.S)
     return out
 
 
