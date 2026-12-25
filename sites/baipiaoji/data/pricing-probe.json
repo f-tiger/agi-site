@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "env": "runner",
  "note": "付费档缺口的抓取探针。只做发现与取证，绝不写事实：任何数字仍须经 scripts/limits-edit.mjs 两步核实后才进 tools.json。state=ready 表示该 URL 当天 200 且页面上有像价目表的价格段，不表示数字已被核实。每行的 env 是抓取时的网络环境：sandbox 行的 blocked 很可能只是会话沙箱出网被拒，不能当作「这家没有定价页」，只有 runner 行的 blocked 才值得当结论。",
  "gap_total": 101,
  "batch": [
-  "elevenlabs",
-  "elicit",
-  "felo",
-  "figma",
-  "fish-audio",
-  "framer",
-  "gamma",
-  "gaoding"
+  "gemini",
+  "gemini-cli",
+  "gezhe",
+  "github-models",
+  "gptzero",
+  "grammarly",
+  "groq",
+  "guojia-fanzha"
  ],
- "cursor": "gaoding",
+ "cursor": "guojia-fanzha",
  "summary": {
   "ready": 47,
   "empty": 30,
@@ -611,7 +611,7 @@
    "name": "GitHub Models",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-25",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -633,7 +633,7 @@
    "name": "Groq",
    "cat": "api",
    "reach": 0,
-   "probed": "2026-12-20",
+   "probed": "2026-12-25",
    "env": "runner",
    "state": "empty",
    "tried": [
@@ -667,7 +667,7 @@
    "name": "国家反诈中心",
    "cat": "safety",
    "reach": 0,
-   "probed": "2026-12-20",
+   "probed": "2026-12-25",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -1520,7 +1520,7 @@
    "name": "Google Gemini",
    "cat": "chat",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-25",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -1550,14 +1550,14 @@
    "name": "Gemini CLI",
    "cat": "coding",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-25",
    "env": "runner",
    "state": "ready",
    "tried": [
     {
      "url": "https://github.com/google-gemini/gemini-cli/blob/main/docs/resources/quota-and-pricing.md",
      "status": 200,
-     "bytes": 253055,
+     "bytes": 252652,
      "tokens": 0
     },
     {
@@ -1584,7 +1584,7 @@
    "name": "歌者 PPT",
    "cat": "office",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-25",
    "env": "runner",
    "state": "blocked",
    "tried": [
@@ -1614,7 +1614,7 @@
    "name": "GPTZero",
    "cat": "safety",
    "reach": 0,
-   "probed": "2026-12-19",
+   "probed": "2026-12-25",
    "env": "runner",
    "state": "ready",
    "tried": [
@@ -1636,7 +1636,7 @@
    "name": "Grammarly",
    "cat": "writing",
    "reach": 0,
-   "probed": "2026-12-20",
+   "probed": "2026-12-25",
    "env": "runner",
    "state": "ready",
    "tried": [

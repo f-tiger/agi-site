@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -7479,321 +7479,81 @@
    "source_http": 525,
    "repo_http": null,
    "reason": "source HTTP 525"
+  },
+  "wizerapi-review-intelligence": {
+   "attempts": 1,
+   "first_attempt": "2026-12-25",
+   "last_attempt": "2026-12-25",
+   "attemptedAt": "2026-12-25T06:54:11.202Z",
+   "source_http": 502,
+   "repo_http": 404,
+   "reason": "source HTTP 502"
+  },
+  "yantrakit-blueprint-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-25",
+   "last_attempt": "2026-12-25",
+   "attemptedAt": "2026-12-25T06:54:11.202Z",
+   "source_http": 500,
+   "repo_http": null,
+   "reason": "source HTTP 500"
+  },
+  "youtubestudiomcp-youtube-studio": {
+   "attempts": 1,
+   "first_attempt": "2026-12-25",
+   "last_attempt": "2026-12-25",
+   "attemptedAt": "2026-12-25T06:54:11.202Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "zalize-qr-honestqr": {
+   "attempts": 1,
+   "first_attempt": "2026-12-25",
+   "last_attempt": "2026-12-25",
+   "attemptedAt": "2026-12-25T06:54:11.202Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
+  },
+  "zeroheight-zeroheight": {
+   "attempts": 1,
+   "first_attempt": "2026-12-25",
+   "last_attempt": "2026-12-25",
+   "attemptedAt": "2026-12-25T06:54:11.202Z",
+   "source_http": 403,
+   "repo_http": null,
+   "reason": "source HTTP 403"
+  },
+  "zfinia-api-intelligence": {
+   "attempts": 1,
+   "first_attempt": "2026-12-25",
+   "last_attempt": "2026-12-25",
+   "attemptedAt": "2026-12-25T06:54:11.202Z",
+   "source_http": 402,
+   "repo_http": null,
+   "reason": "source HTTP 402"
+  },
+  "zonrival-zonrival": {
+   "attempts": 1,
+   "first_attempt": "2026-12-25",
+   "last_attempt": "2026-12-25",
+   "attemptedAt": "2026-12-25T06:54:11.202Z",
+   "source_http": 403,
+   "repo_http": null,
+   "reason": "source HTTP 403"
+  },
+  "zype-mcp-server": {
+   "attempts": 1,
+   "first_attempt": "2026-12-25",
+   "last_attempt": "2026-12-25",
+   "attemptedAt": "2026-12-25T06:54:11.202Z",
+   "source_http": 404,
+   "repo_http": 404,
+   "reason": "source HTTP 404"
   }
  },
  "admitted": [
-  {
-   "slug": "entrida-mcp",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "entroute-entroute",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "entsoemcp-entsoe-mcp",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "entyrax-entyrax",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "envelopebudget-mcp",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "envloped-mcp",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "eobify-site",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "eorcompass-site",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "epidemicsound-mcp-server",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "epochcalc-epochcalc",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "eposvo-site",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "epovest-ai-visibility",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "epublys-epublys",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "eqiqs-eqiqs",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "equipmentrentalcompare-site",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "equity-rank-api-equity-rank",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "erikbethke-blog",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "erppartnerfinder-partner-finder",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "eruditepay-blockchain-intelligence",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "erzycall-erzycall",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "esimeagle-plans",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "esimker-esim",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "esimoa-esim",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "esimtabby-esimtabby",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "espressosteals-catalog",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "esti-maite-construction-takeoff-estimating",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "etfiq-etfiq",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "euearth-euearth",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "eurc402-eu-compliance",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "eurocollis-eurocollis",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "eurogpsr-eu-ai-act",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "europebeachmap-beachmap",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "eurorackref-eurorack",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "evaboot-evaboot",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "eventescapes-event-escapes",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "eventmatey-mcp-event-discovery",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "eventship-mcp",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "eventsynoptic-go-event-synoptic",
-   "date": "2026-11-19",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "evergesture-evergesture",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "everlange-mcp",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "evermuse-evermuse",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "everstake-mcp",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "everyhourdeal-shopping",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "evidentagents-reviews",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "exactpdf-mcp",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "examova-mcp",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "excaliclaw-excaliclaw",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "excurvo-site",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "exitcleanly-dissolution",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "exittaxestimator-site",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "exitvaluecalculator-site",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "exitvo-site",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "expandingweb-agentic-commerce-readiness",
    "date": "2026-11-20",
@@ -25481,6 +25241,318 @@
    "date": "2026-12-24",
    "source_http": 200,
    "repo_http": 200
+  },
+  {
+   "slug": "xrade-xrade",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "xrpldashboard-mcp",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "xtracticle-xtracticle",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "yatmo-yatmo",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "yaybird-yaybird",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "yehangshe-nightwatch",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "yesmcp-connector",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "yetanotherbrowser-yab",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "yieldprobe-defi-intel",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "yogaausbildungen-yogalehrer-ausbildungen",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "yourmatflow-matflow",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "youth4work-mcp",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "youth4work-public",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "youtubetranscriptdownload-transcripts",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "yowayow-heart-decision",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "yuletidemarkets-yuletide-markets",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zabihah-halal-places",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zahabprice-gold-prices",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zaimhub-catalog",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "zaleso-tools",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zalize-leads-leadsleuth",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "zapier-mcp-2",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "zeamprism-prism-mcp",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zelesia-zelesia",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "zeltser-website-search",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "zennolab-android-pm",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "zenofirm-quickbooks-desktop",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "zenovay-analytics",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zensched-zensched",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zernio-zernio",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "zernote-zernote",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zeroacquire-zeroacquire",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zetadeck-zetadeck",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zhedor-agents-door",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zhijipaipan-zhiji-bazi",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "zigpoll-mcp",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "zillapi-zillow-mcp",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "zinvyl-marketplace",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zippfeed-zipp",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "zomato-mcp",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "zoninga-finance",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zoningsignal-observatory",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zoningverdict-mcp",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zoxron-mcp",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "zuegle-zugle",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "zurelay-mcp",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zyberno-zyberno",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zylalabs-api-hub",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zyntaflow-zynta-flow",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "zyphe-mcp",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "company-lemma-telepath",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "consulting-sequel-agent-tools",
+   "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
   }
  ],
  "note": "Written by scripts/agent-watch-admit.mjs. A slug listed under rejected was NOT admitted (reason + last HTTP status); it is retried on later runs. Candidates that were admitted appear in data/agent-watch.json."

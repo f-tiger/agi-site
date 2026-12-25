@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-24T18:27:59.290Z",
+  "lastRun": "2026-12-25T06:55:29.759Z",
   "status": "degraded",
   "checkedSources": 8,
   "queue": [
@@ -235,19 +235,19 @@
       "caseId": "cruise-robotaxi",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm",
-      "lastChecked": "2026-12-19T14:14:26.454Z"
+      "lastChecked": "2026-12-25T06:55:29.759Z"
     },
     {
       "caseId": "poppy",
       "reason": "source-unreachable",
       "sourceUrl": "https://getpoppy.app/blog/sunset",
-      "lastChecked": "2026-12-19T14:14:26.454Z"
+      "lastChecked": "2026-12-25T06:55:29.759Z"
     },
     {
       "caseId": "yara-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.linkedin.com/posts/joebraidwood_after-a-year-of-building-yara-ai-its-time-activity-7394436184648736769-T_Z1/",
-      "lastChecked": "2026-12-19T23:18:42.172Z"
+      "lastChecked": "2026-12-25T06:55:29.759Z"
     },
     {
       "caseId": "windsurf",
@@ -352,12 +352,6 @@
       "lastChecked": "2026-12-22T21:39:36.945Z"
     },
     {
-      "caseId": "cruise-robotaxi",
-      "reason": "source-unreachable",
-      "sourceUrl": "https://investor.gm.com/news-releases/news-release-details/gm-refocus-autonomous-driving-development-personal-vehicles/",
-      "lastChecked": "2026-12-19T14:14:26.454Z"
-    },
-    {
       "caseId": "ross-intelligence",
       "reason": "source-unreachable",
       "sourceUrl": "https://blog.rossintelligence.com/post/announcement",
@@ -373,7 +367,7 @@
       "caseId": "yara-ai",
       "reason": "source-unreachable",
       "sourceUrl": "https://www.meetyara.com/privacy",
-      "lastChecked": "2026-12-19T23:18:42.172Z"
+      "lastChecked": "2026-12-25T06:55:29.759Z"
     },
     {
       "caseId": "glowly-ai",
@@ -859,11 +853,11 @@
     "cruise-robotaxi|https://investor.gm.com/news-releases/news-release-details/gm-refocus-autonomous-driving-development-personal-vehicles/": {
       "caseId": "cruise-robotaxi",
       "sourceUrl": "https://investor.gm.com/news-releases/news-release-details/gm-refocus-autonomous-driving-development-personal-vehicles/",
-      "lastAttempt": "2026-12-19T14:14:26.454Z",
-      "status": "unreachable",
-      "http": 403,
+      "lastAttempt": "2026-12-25T06:55:29.759Z",
+      "status": "available",
+      "http": 200,
       "consecutiveChange": 0,
-      "lastSuccess": "2026-11-21T07:42:45.361Z",
+      "lastSuccess": "2026-12-25T06:55:29.759Z",
       "lastHash": "caa3b14260b461030b9fb85bbe3b5b2bd409f17f67a173f0b860ad759c618a17",
       "hash": "caa3b14260b461030b9fb85bbe3b5b2bd409f17f67a173f0b860ad759c618a17",
       "simhash": "a4d2915ff7f4a504",
@@ -872,7 +866,7 @@
     "cruise-robotaxi|https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm": {
       "caseId": "cruise-robotaxi",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm",
-      "lastAttempt": "2026-12-19T14:14:26.454Z",
+      "lastAttempt": "2026-12-25T06:55:29.759Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -880,7 +874,7 @@
     "poppy|https://getpoppy.app/blog/sunset": {
       "caseId": "poppy",
       "sourceUrl": "https://getpoppy.app/blog/sunset",
-      "lastAttempt": "2026-12-19T14:14:26.454Z",
+      "lastAttempt": "2026-12-25T06:55:29.759Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -888,10 +882,10 @@
     "poppy|https://www.juyoungkim.net/posts/poppy-second-nature": {
       "caseId": "poppy",
       "sourceUrl": "https://www.juyoungkim.net/posts/poppy-second-nature",
-      "lastAttempt": "2026-12-19T14:14:26.454Z",
+      "lastAttempt": "2026-12-25T06:55:29.759Z",
       "status": "available",
       "http": 200,
-      "lastSuccess": "2026-12-19T14:14:26.454Z",
+      "lastSuccess": "2026-12-25T06:55:29.759Z",
       "lastHash": "f884c00e6ca3bd46dbd438b37dc5225c3b8129fd79c2bfb25c7818bb6d9897d0",
       "hash": "f884c00e6ca3bd46dbd438b37dc5225c3b8129fd79c2bfb25c7818bb6d9897d0",
       "simhash": "227630541f4ce077",
@@ -901,33 +895,33 @@
     "super-ai|https://gravity.fast/blog/super-ai-postmortem/": {
       "caseId": "super-ai",
       "sourceUrl": "https://gravity.fast/blog/super-ai-postmortem/",
-      "lastAttempt": "2026-12-19T23:18:42.172Z",
-      "status": "review-required",
+      "lastAttempt": "2026-12-25T06:55:29.759Z",
+      "status": "change-pending",
       "http": 200,
-      "lastSuccess": "2026-12-19T23:18:42.172Z",
-      "lastHash": "b3d63f2430f00e888f5127bc596a01fad47ee4483ceb4c92addb05ae12478a9a",
+      "lastSuccess": "2026-12-25T06:55:29.759Z",
+      "lastHash": "c96b5ad8c1e1cfbc5605365701332a53ecbc3ac6a8b9726ce6a5c0f575e036de",
       "hash": "2a038809a3773a17c88b265e3b0d112c42444aaf22ee824a9bfdd71fb8e87fe4",
       "simhash": "be02d0295cfd039f",
       "words": 1873,
-      "consecutiveChange": 2
+      "consecutiveChange": 1
     },
     "vibe-ai|https://gravity.fast/blog/vibe-ai-postmortem/": {
       "caseId": "vibe-ai",
       "sourceUrl": "https://gravity.fast/blog/vibe-ai-postmortem/",
-      "lastAttempt": "2026-12-19T23:18:42.172Z",
-      "status": "available",
+      "lastAttempt": "2026-12-25T06:55:29.759Z",
+      "status": "change-pending",
       "http": 200,
-      "lastSuccess": "2026-12-19T23:18:42.172Z",
-      "lastHash": "c464d834ef75b0014f7353ac8e4d9c9721abed8c2ad13ea1110eae251e6d1ac7",
+      "lastSuccess": "2026-12-25T06:55:29.759Z",
+      "lastHash": "29536b24578551b4c3bf4d6c2bffbead926e4a0c788605d719452d0992808462",
       "hash": "b93f7e1d5d4ee6b40b12ba45c3dfac55ef74a68d2359db423d84b11bcc8d6174",
       "simhash": "a412d97a8edc039e",
       "words": 1817,
-      "consecutiveChange": 0
+      "consecutiveChange": 1
     },
     "yara-ai|https://www.meetyara.com/privacy": {
       "caseId": "yara-ai",
       "sourceUrl": "https://www.meetyara.com/privacy",
-      "lastAttempt": "2026-12-19T23:18:42.172Z",
+      "lastAttempt": "2026-12-25T06:55:29.759Z",
       "status": "unreachable",
       "http": null,
       "lastSuccess": "2026-12-15T19:50:54.002Z",
@@ -940,7 +934,7 @@
     "yara-ai|https://www.linkedin.com/posts/joebraidwood_after-a-year-of-building-yara-ai-its-time-activity-7394436184648736769-T_Z1/": {
       "caseId": "yara-ai",
       "sourceUrl": "https://www.linkedin.com/posts/joebraidwood_after-a-year-of-building-yara-ai-its-time-activity-7394436184648736769-T_Z1/",
-      "lastAttempt": "2026-12-19T23:18:42.172Z",
+      "lastAttempt": "2026-12-25T06:55:29.759Z",
       "status": "unreachable",
       "http": null,
       "consecutiveChange": 0
@@ -1191,31 +1185,26 @@
       "consecutiveChange": 0
     }
   },
-  "cursor": 41,
+  "cursor": 46,
   "errors": [
     {
-      "caseId": "olive-ai",
-      "sourceUrl": "https://www.fiercehealthcare.com/health-tech/once-high-flying-unicorn-olive-ai-sells-two-key-businesses-winds-down-operations",
+      "caseId": "cruise-robotaxi",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm",
       "reason": "body-limit"
     },
     {
-      "caseId": "builder-ai",
-      "sourceUrl": "https://www.computerworld.com/article/3991362/microsoft-backed-no-code-ai-startup-files-for-bankruptcy.html",
-      "reason": "unsafe-source"
+      "caseId": "poppy",
+      "sourceUrl": "https://getpoppy.app/blog/sunset",
+      "reason": "network-error"
     },
     {
-      "caseId": "embodied",
-      "sourceUrl": "https://www.businessinsider.com/moxie-robot-toy-shutting-down-kids-embodied-goodbye-2024-12",
-      "reason": "body-limit"
+      "caseId": "yara-ai",
+      "sourceUrl": "https://www.meetyara.com/privacy",
+      "reason": "network-error"
     },
     {
-      "caseId": "ghost-autonomy",
-      "sourceUrl": "https://autotechinsight.ihsmarkit.com/main/news/view/printer-friendly?id=5275319",
-      "reason": "unsafe-source"
-    },
-    {
-      "caseId": "argo-ai",
-      "sourceUrl": "https://www.euronews.com/next/2022/11/01/ford-motor-autonomous-argo",
+      "caseId": "yara-ai",
+      "sourceUrl": "https://www.linkedin.com/posts/joebraidwood_after-a-year-of-building-yara-ai-its-time-activity-7394436184648736769-T_Z1/",
       "reason": "body-limit"
     }
   ]

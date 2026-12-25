@@ -3,7 +3,7 @@
  "items": {
   "chatgpt": {
    "url": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "9e5c44efe12f9db7",
    "facts": [
@@ -15,7 +15,7 @@
   },
   "github-copilot": {
    "url": "https://docs.github.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -23,7 +23,7 @@
   },
   "gemini": {
    "url": "https://support.google.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "5cafd12b2eef3b24",
    "facts": [
@@ -52,7 +52,7 @@
   },
   "deepseek": {
    "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-terms-of-use.html",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "eaf9493ba817987e",
    "facts": [
@@ -64,7 +64,7 @@
   },
   "tongyi": {
    "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "5dd51150c8ad6ae3",
    "facts": [
@@ -107,7 +107,7 @@
   },
   "kimi": {
    "url": "https://kimi.com/zh-cn/help/membership",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -124,9 +124,9 @@
   },
   "windsurf": {
    "url": "https://windsurf.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
-   "hash": "54c02bd8ad3b40c5",
+   "hash": "f92b61693144eb45",
    "facts": [
     "$0",
     "$1",
@@ -169,43 +169,33 @@
     "50%",
     "5b",
     "6b",
+    "75m",
     "7b",
     "8b",
+    "8k",
     "97k"
    ],
    "baseline": "2026-09-17",
    "drift": {
-    "confirmed": "2026-12-19",
-    "first_seen": "2026-12-18",
-    "added": [
-     "$43",
-     "50%"
-    ],
-    "removed": [
-     "0m",
-     "7m"
-    ],
-    "checked_then": "2026-08-03"
-   },
-   "pending": {
-    "seen": "2026-12-24",
-    "hash": "f92b61693144eb45",
+    "confirmed": "2026-12-25",
+    "first_seen": "2026-12-24",
     "added": [
      "75m",
      "8k"
     ],
-    "removed": []
+    "removed": [],
+    "checked_then": "2026-08-03"
    }
   },
   "canva": {
    "url": "https://canva.com/policies/content-license-agreement",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 403,
    "note": "HTTP 403"
   },
   "trae": {
    "url": "https://trae.ai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -213,13 +203,13 @@
   },
   "jimeng": {
    "url": "https://lf9-cdn-tos.draftstatic.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 404,
    "note": "HTTP 404"
   },
   "tongyi-lingma": {
    "url": "https://help.aliyun.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "b35a53268168a3fc",
    "facts": [
@@ -229,13 +219,13 @@
   },
   "liblib": {
    "url": "https://liblib.art/activities/",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 404,
    "note": "HTTP 404"
   },
   "recraft": {
    "url": "https://recraft.ai/blog/ownership-and-commercial-use-faq",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "8493096d684a3cfe",
    "facts": [
@@ -256,13 +246,13 @@
   },
   "runway": {
    "url": "https://help.runwayml.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 403,
    "note": "HTTP 403"
   },
   "gamma": {
    "url": "https://help.gamma.app",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -270,7 +260,7 @@
   },
   "hailuo": {
    "url": "https://hailuoai.com/doc/zh/user-agreement.html",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "7f3cbcc37e0f1d64",
    "facts": [
@@ -292,7 +282,7 @@
   },
   "kling": {
    "url": "https://klingai.com/global/docs/user-policy",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "f0761d0de7f360bd",
    "facts": [
@@ -304,7 +294,7 @@
   },
   "xinghuo": {
    "url": "https://xfyun.cn",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -312,21 +302,21 @@
   },
   "cloudflare-workers-ai": {
    "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
-   "hash": "c18283521f4ffbb4",
+   "hash": "20eed3ea0a38d8f6",
    "facts": [
     "$0.0000528",
-    "$0.000059",
     "$0.0001056",
     "$0.000110",
     "$0.000132",
     "$0.0002",
     "$0.00021",
-    "$0.000287",
+    "$0.000236",
     "$0.00033795",
     "$0.00041",
     "$0.0005",
+    "$0.001146",
     "$0.0017",
     "$0.002",
     "$0.003",
@@ -432,17 +422,8 @@
    ],
    "baseline": "2026-09-12",
    "drift": {
-    "confirmed": "2026-12-11",
-    "first_seen": "2026-12-10",
-    "added": [],
-    "removed": [
-     "58%"
-    ],
-    "checked_then": "2026-09-16"
-   },
-   "pending": {
-    "seen": "2026-12-24",
-    "hash": "20eed3ea0a38d8f6",
+    "confirmed": "2026-12-25",
+    "first_seen": "2026-12-24",
     "added": [
      "$0.000236",
      "$0.001146"
@@ -450,12 +431,13 @@
     "removed": [
      "$0.000059",
      "$0.000287"
-    ]
+    ],
+    "checked_then": "2026-09-16"
    }
   },
   "groq": {
    "url": "https://console.groq.com/docs/rate-limits",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "0ac9fe6cff80c889",
    "facts": [
@@ -496,7 +478,7 @@
   },
   "google-ai-studio": {
    "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "cfb99d521bcc9da1",
    "facts": [
@@ -531,7 +513,7 @@
   },
   "zhipu-glm": {
    "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e1512925f45b5445",
    "facts": [
@@ -584,11 +566,19 @@
      "78b"
     ],
     "checked_then": "2026-08-01"
+   },
+   "pending": {
+    "seen": "2026-12-25",
+    "hash": "ff27152cdc05db27",
+    "added": [
+     "7b"
+    ],
+    "removed": []
    }
   },
   "siliconflow": {
    "url": "https://siliconflow.cn",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "2a4f0c3bb7ca6b60",
    "facts": [
@@ -609,7 +599,7 @@
   },
   "wps-ai": {
    "url": "https://wps.cn",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -617,7 +607,7 @@
   },
   "cursor": {
    "url": "https://cursor.com/pricing",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "3c8259cdb345eadb",
    "facts": [
@@ -664,7 +654,7 @@
   },
   "claude": {
    "url": "https://support.claude.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -672,7 +662,7 @@
   },
   "cline": {
    "url": "https://cline.bot",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e77a818a577212e5",
    "facts": [
@@ -698,13 +688,13 @@
   },
   "doubao": {
    "url": "https://doubao.com/legal/",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 404,
    "note": "HTTP 404"
   },
   "comate": {
    "url": "https://comate.baidu.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -712,21 +702,21 @@
   },
   "wenxin": {
    "url": "https://news.cn/tech/20250213",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 403,
    "note": "HTTP 403"
   },
   "leonardo": {
    "url": "https://leonardo.ai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 403,
    "note": "HTTP 403"
   },
   "ideogram": {
    "url": "https://ideogram.ai/licensing",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
-   "hash": "1ff8407314e642b9",
+   "hash": "0189cd881386395f",
    "facts": [
     "$300/mo",
     "$720",
@@ -741,22 +731,24 @@
     "50,000images",
     "60,000images",
     "70,000images",
+    "78images",
     "80,000images",
     "90,000images"
    ],
    "baseline": "2026-09-12",
-   "pending": {
-    "seen": "2026-12-24",
-    "hash": "0189cd881386395f",
+   "drift": {
+    "confirmed": "2026-12-25",
+    "first_seen": "2026-12-24",
     "added": [
      "78images"
     ],
-    "removed": []
+    "removed": [],
+    "checked_then": "2026-08-06"
    }
   },
   "pixverse": {
    "url": "https://pixverse.ai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "fe065f997e995db7",
    "facts": [
@@ -793,7 +785,7 @@
   },
   "krea": {
    "url": "https://krea.ai/pricing",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "dadd048476ac97cd",
    "facts": [
@@ -900,7 +892,7 @@
   },
   "tongyi-wanxiang": {
    "url": "https://help.aliyun.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "b35a53268168a3fc",
    "facts": [
@@ -910,7 +902,7 @@
   },
   "vidu": {
    "url": "https://platform.vidu.com/docs/terms-of-use",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "ca712b5d59e1153e",
    "facts": [
@@ -929,7 +921,7 @@
   },
   "google-flow": {
    "url": "https://support.google.com/flow/answer/16526234",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "d72619f7dad3a0aa",
    "facts": [
@@ -968,7 +960,7 @@
   },
   "luma": {
    "url": "https://lumalabs.ai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -976,7 +968,7 @@
   },
   "notion-ai": {
    "url": "https://notion.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "f2c4c11fc3f9dae2",
    "facts": [
@@ -995,7 +987,7 @@
   },
   "qingying": {
    "url": "https://chatglm.cn/agreement",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -1003,7 +995,7 @@
   },
   "feishu-miaoji": {
    "url": "https://feishu.cn",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -1011,7 +1003,7 @@
   },
   "aippt": {
    "url": "https://aippt.cn",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "1aecc4d5a1e00329",
    "facts": [
@@ -1042,7 +1034,7 @@
   },
   "openrouter": {
    "url": "https://openrouter.ai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "c1b2860f020fdb5b",
    "facts": [
@@ -1057,8 +1049,8 @@
    ],
    "baseline": "2026-09-12",
    "pending": {
-    "seen": "2026-12-24",
-    "hash": "3a52d021cea81b8a",
+    "seen": "2026-12-25",
+    "hash": "6b57bd5f1325f76c",
     "added": [
      "$0",
      "$2,000",
@@ -1069,9 +1061,9 @@
      "1017tokens",
      "12%",
      "1214tokens",
+     "13%",
      "14days",
-     "15m",
-     "25%"
+     "15m"
     ],
     "removed": [
      "$10",
@@ -1085,7 +1077,7 @@
   },
   "cohere": {
    "url": "https://docs.cohere.com/docs/rate-limits",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "6f2ebddf07cbae7c",
    "facts": [
@@ -1103,7 +1095,7 @@
   },
   "huggingface": {
    "url": "https://huggingface.co/docs/inference-providers/pricing",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "269fb2900937818b",
    "facts": [
@@ -1130,7 +1122,7 @@
   },
   "nvidia-nim": {
    "url": "https://developer.nvidia.com/nim",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -1138,7 +1130,7 @@
   },
   "cerebras": {
    "url": "https://cerebras.ai/pricing",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "ecc165b4e4e4bf78",
    "facts": [
@@ -1158,7 +1150,7 @@
   },
   "mistral": {
    "url": "https://docs.mistral.ai/deployment/ai-studio/tier",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -1166,7 +1158,7 @@
   },
   "suno": {
    "url": "https://help.suno.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -1183,7 +1175,7 @@
   },
   "elevenlabs": {
    "url": "https://elevenlabs.io/pricing",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "304941479ccddb4d",
    "facts": [
@@ -1280,11 +1272,9 @@
     "checked_then": "2026-08-02"
    },
    "pending": {
-    "seen": "2026-12-24",
-    "hash": "21fc4ff370928757",
-    "added": [
-     "$21"
-    ],
+    "seen": "2026-12-25",
+    "hash": "206eb1e6d2645616",
+    "added": [],
     "removed": [
      "10minutes",
      "250seconds",
@@ -1294,7 +1284,7 @@
   },
   "fish-audio": {
    "url": "https://fish.audio",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "732403a9b0886ab6",
    "facts": [
@@ -1320,13 +1310,13 @@
   },
   "quillbot": {
    "url": "https://help.quillbot.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 403,
    "note": "HTTP 403"
   },
   "grammarly": {
    "url": "https://support.grammarly.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -1334,30 +1324,30 @@
   },
   "caiyun": {
    "url": "https://docs.caiyunapp.com",
-   "fetched": "2026-12-24",
-   "status": 0,
+   "fetched": "2026-12-25",
+   "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-09-12",
-   "note": "UND_ERR_CONNECT_TIMEOUT"
+   "baseline": "2026-09-12"
   },
   "consensus": {
    "url": "https://help.consensus.app",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 403,
    "note": "HTTP 403"
   },
   "perplexity": {
    "url": "https://perplexity.ai",
-   "fetched": "2026-12-24",
-   "status": 200,
+   "fetched": "2026-12-25",
+   "status": 403,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
-   "baseline": "2026-10-13"
+   "baseline": "2026-10-13",
+   "note": "HTTP 403"
   },
   "grok": {
    "url": "https://docs.x.ai/grok/faq",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "b252ec9115b6cb05",
    "facts": [
@@ -1386,7 +1376,7 @@
   },
   "notebooklm": {
    "url": "https://support.google.com/gemininotebook",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "5cafd12b2eef3b24",
    "facts": [
@@ -1416,7 +1406,7 @@
   },
   "felo": {
    "url": "https://felo.ai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -1424,7 +1414,7 @@
   },
   "metaso": {
    "url": "https://metaso.cn/meta-user-policy",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "c25f0f612ca04781",
    "facts": [
@@ -1458,7 +1448,7 @@
   },
   "aider": {
    "url": "https://aider.chat",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "66819e1f78e5f35d",
    "facts": [
@@ -1471,7 +1461,7 @@
   },
   "github-models": {
    "url": "https://docs.github.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -1479,7 +1469,7 @@
   },
   "ms-copilot": {
    "url": "https://support.microsoft.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -1487,7 +1477,7 @@
   },
   "continue": {
    "url": "https://github.com/continuedev/continue",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "8c79551ab3bbe058",
    "facts": [
@@ -1509,13 +1499,13 @@
   },
   "poe": {
    "url": "https://help.poe.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 403,
    "note": "HTTP 403"
   },
   "v0": {
    "url": "https://v0.app",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 403,
    "hash": "f3bbe261e29be681",
    "facts": [
@@ -1557,7 +1547,7 @@
   },
   "bolt": {
    "url": "https://support.bolt.new",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "7d65d5dc52a2a4c8",
    "facts": [
@@ -1582,11 +1572,19 @@
     ],
     "removed": [],
     "checked_then": "2026-09-21"
+   },
+   "pending": {
+    "seen": "2026-12-25",
+    "hash": "7c64e4cdbf30747d",
+    "added": [
+     "7b"
+    ],
+    "removed": []
    }
   },
   "replit": {
    "url": "https://docs.replit.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "306f3bf6941902cd",
    "facts": [
@@ -1624,11 +1622,19 @@
      "5m"
     ],
     "checked_then": "2026-08-03"
+   },
+   "pending": {
+    "seen": "2026-12-25",
+    "hash": "d36576e99989832c",
+    "added": [
+     "7b"
+    ],
+    "removed": []
    }
   },
   "bing-image": {
    "url": "https://bing.com/new/termsofuseimagecreator",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -1636,7 +1642,7 @@
   },
   "lovable": {
    "url": "https://docs.lovable.dev",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "9fb18eff604f598b",
    "facts": [
@@ -1692,17 +1698,19 @@
     "checked_then": "2026-08-03"
    },
    "pending": {
-    "seen": "2026-12-24",
-    "hash": "281acdab532c90e0",
+    "seen": "2026-12-25",
+    "hash": "0255c11a1e99cc2c",
     "added": [
-     "15seconds"
+     "15seconds",
+     "6497b",
+     "7b"
     ],
     "removed": []
    }
   },
   "wujie": {
    "url": "https://wujiebantu.com/us/ai-use",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "ffa42000daca287e",
    "facts": [
@@ -1712,7 +1720,7 @@
   },
   "codebuddy": {
    "url": "https://codebuddy.ai/docs/zh/ide/Account/pricing",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 0,
    "hash": "fa4c0daf1a530867",
    "facts": [
@@ -1749,7 +1757,7 @@
   },
   "upscayl": {
    "url": "https://upscayl.org",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "aeb68d516bbfaaf2",
    "facts": [
@@ -1760,7 +1768,7 @@
   },
   "pixlr": {
    "url": "https://pixlr.com/license-and-services-agreement",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "296a5097ccd76a9d",
    "facts": [
@@ -1772,7 +1780,7 @@
   },
   "playground-ai": {
    "url": "https://help.playgroundai.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -1780,7 +1788,7 @@
   },
   "civitai": {
    "url": "https://education.civitai.com/guide-to-licensing-options-on-civitai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "5d9ec3f2ac433c99",
    "facts": [
@@ -1802,7 +1810,7 @@
   },
   "removebg": {
    "url": "https://remove.bg",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 403,
    "hash": "c4204617afd15da2",
    "facts": [
@@ -1815,7 +1823,7 @@
   },
   "tusiart": {
    "url": "https://tusiart.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "1a77278f17099840",
    "facts": [
@@ -1835,14 +1843,14 @@
    ],
    "baseline": "2026-09-12",
    "pending": {
-    "seen": "2026-12-24",
-    "hash": "67c52ca00af754aa",
+    "seen": "2026-12-25",
+    "hash": "58391f6746c16360",
     "added": [
-     "1.0天",
      "1.4k",
-     "1千",
-     "3.6k",
-     "7k"
+     "1k",
+     "48k",
+     "59k",
+     "7.5k"
     ],
     "removed": [
      "1.1k",
@@ -1862,13 +1870,13 @@
   },
   "haiper": {
    "url": "https://static2.haiper.ai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 0,
    "note": "ENOTFOUND"
   },
   "heygen": {
    "url": "https://heygen.com/terms",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "03766c8a72d1be73",
    "facts": [
@@ -1881,7 +1889,7 @@
   },
   "opusclip": {
    "url": "https://opus.pro/terms-of-service",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "480a44c153195129",
    "facts": [
@@ -1900,7 +1908,7 @@
   },
   "udio": {
    "url": "https://help.udio.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -1908,13 +1916,13 @@
   },
   "d-id": {
    "url": "https://help.d-id.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 403,
    "note": "HTTP 403"
   },
   "pika": {
    "url": "https://pika.art/terms-of-service",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "5b39682c4ef9b9d2",
    "facts": [
@@ -1943,13 +1951,13 @@
   },
   "ttsmaker": {
    "url": "https://ttsmaker.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 403,
    "note": "HTTP 403"
   },
   "napkin": {
    "url": "https://napkin.ai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "eee7b03d291548a9",
    "facts": [
@@ -1959,7 +1967,7 @@
   },
   "immersive-translate": {
    "url": "https://immersivetranslate.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "2e597b67ed637fa3",
    "facts": [
@@ -1992,7 +2000,7 @@
   },
   "ima": {
    "url": "https://ima.qq.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -2000,7 +2008,7 @@
   },
   "gezhe": {
    "url": "https://gezhe.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -2008,7 +2016,7 @@
   },
   "processon": {
    "url": "https://processon.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "b71da31ecd1046f6",
    "facts": [
@@ -2019,35 +2027,23 @@
   },
   "devv": {
    "url": "https://devv.ai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
-   "hash": "73424771135f8b93",
+   "hash": "f870786e4b969f9b",
    "facts": [
-    "$15",
-    "$30",
+    "$12",
+    "$24",
+    "$299/mo",
     "10k",
     "14days",
-    "20%",
     "2m",
     "40m",
     "4hours"
    ],
    "baseline": "2026-09-12",
    "drift": {
-    "confirmed": "2026-12-16",
-    "first_seen": "2026-12-15",
-    "added": [
-     "$15",
-     "$30",
-     "14days",
-     "20%"
-    ],
-    "removed": [],
-    "checked_then": "2026-08-04"
-   },
-   "pending": {
-    "seen": "2026-12-24",
-    "hash": "f870786e4b969f9b",
+    "confirmed": "2026-12-25",
+    "first_seen": "2026-12-24",
     "added": [
      "$12",
      "$24",
@@ -2057,18 +2053,19 @@
      "$15",
      "$30",
      "20%"
-    ]
+    ],
+    "checked_then": "2026-08-04"
    }
   },
   "ai360": {
    "url": "https://pop.vip.360.cn",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "note": "HTTP 200"
   },
   "zhihu-zhida": {
    "url": "https://zhida.zhihu.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -2076,7 +2073,7 @@
   },
   "wordvice": {
    "url": "https://wordvice.ai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "72a421c6890383cc",
    "facts": [
@@ -2088,7 +2085,7 @@
   },
   "quark-ai": {
    "url": "https://quark.cn",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "d08dca2355438ee7",
    "facts": [
@@ -2115,7 +2112,7 @@
   },
   "youdao": {
    "url": "https://ai.youdao.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "49d2f2820cfea10a",
    "facts": [
@@ -2125,15 +2122,15 @@
   },
   "phind": {
    "url": "https://phind.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 403,
    "note": "HTTP 403"
   },
   "deepinfra": {
    "url": "https://deepinfra.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
-   "hash": "f451c55baf967166",
+   "hash": "331f46e83e6330e7",
    "facts": [
     "$0",
     "$0.003",
@@ -2143,76 +2140,65 @@
     "$0.042",
     "$0.05",
     "$0.054",
+    "$0.056",
     "$0.06",
-    "$0.07",
     "$0.09",
     "$0.098",
-    "$0.105",
-    "$0.125",
+    "$0.10",
     "$0.14",
     "$0.15",
     "$0.19",
-    "$0.281",
+    "$0.221",
+    "$0.225",
     "$0.294",
     "$0.34",
     "$0.36",
     "$0.387",
     "$0.42",
     "$0.50",
-    "$0.563",
     "$0.783",
     "$0.834",
+    "$1.19",
     "$1.30",
-    "$1.80",
     "$1.90",
-    "$2.50",
+    "$2.20",
     "$2.501",
     "$2.60",
     "$2.77",
     "$20.00",
+    "$3.74",
     "$5.89",
     "$6.50",
     "$9.50",
     "0.00m",
     "0requests",
     "1.7b",
-    "10%",
     "1024k",
     "120b",
     "12b",
     "1m",
-    "25%",
+    "20%",
     "256k",
     "288gb",
-    "30%",
     "30b",
     "31b",
     "35b",
-    "38%",
     "3b",
     "42b",
     "49b",
     "5%",
-    "51%",
+    "550b",
+    "55b",
     "57%",
     "770b",
-    "8b",
+    "976k",
     "99.982%",
     "9b"
    ],
    "baseline": "2026-09-12",
    "drift": {
-    "confirmed": "2026-12-21",
-    "first_seen": "2026-12-20",
-    "added": [
-     "30b"
-    ],
-    "removed": [],
-    "checked_then": "2026-08-04"
-   },
-   "pending": {
-    "seen": "2026-12-24",
-    "hash": "331f46e83e6330e7",
+    "confirmed": "2026-12-25",
+    "first_seen": "2026-12-24",
     "added": [
      "$0.056",
      "$0.10",
@@ -2239,12 +2225,13 @@
      "30%",
      "38%",
      "51%"
-    ]
+    ],
+    "checked_then": "2026-08-04"
    }
   },
   "dify": {
    "url": "https://dify.ai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "c8d761f2a280e4aa",
    "facts": [
@@ -2265,7 +2252,7 @@
   },
   "fireworks": {
    "url": "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "df1aa5f9a1877d2b",
    "facts": [
@@ -2310,18 +2297,17 @@
     "checked_then": "2026-09-12"
    },
    "pending": {
-    "seen": "2026-12-24",
-    "hash": "5fa0b1ca7b1282a1",
+    "seen": "2026-12-25",
+    "hash": "18d28d7b446263c2",
     "added": [
-     "409425b",
-     "991b"
+     "297819b"
     ],
     "removed": []
    }
   },
   "coze": {
    "url": "https://docs.coze.cn",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -2329,7 +2315,7 @@
   },
   "bailian": {
    "url": "https://aliyun.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "60084db857ebe85a",
    "facts": [
@@ -2372,7 +2358,7 @@
   },
   "ragflow": {
    "url": "https://ragflow.io/docs/faq",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "fc9f42e5451bf563",
    "facts": [
@@ -2400,7 +2386,7 @@
   },
   "n8n": {
    "url": "https://docs.n8n.io",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "1d21f00e3df2b847",
    "facts": [
@@ -2419,10 +2405,10 @@
     "checked_then": "2026-08-04"
    },
    "pending": {
-    "seen": "2026-12-24",
-    "hash": "3d5b48889d360ae0",
+    "seen": "2026-12-25",
+    "hash": "48c8a3b690d06a94",
     "added": [
-     "8days"
+     "9days"
     ],
     "removed": [
      "7days"
@@ -2431,7 +2417,7 @@
   },
   "figma": {
    "url": "https://figma.com/legal/tos",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "c947b28a6285e336",
    "facts": [
@@ -2446,7 +2432,7 @@
   },
   "jsdesign": {
    "url": "https://js.design",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -2454,7 +2440,7 @@
   },
   "fastgpt": {
    "url": "https://fastgpt.cn/price",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "857eeff8a2680734",
    "facts": [
@@ -2492,7 +2478,7 @@
   },
   "motiff": {
    "url": "https://miaoduo.com/help/others/489912186378811",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "ac4100a1b806a458",
    "facts": [
@@ -2507,7 +2493,7 @@
   },
   "elicit": {
    "url": "https://elicit.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "ac3de3b2917a7928",
    "facts": [
@@ -2627,7 +2613,7 @@
   },
   "scispace": {
    "url": "https://scispace.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 202,
    "hash": "d67839f653b54481",
    "facts": [
@@ -2638,7 +2624,7 @@
   },
   "framer": {
    "url": "https://framer.com/pricing",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "837f8e8d02c31993",
    "facts": [
@@ -2682,34 +2668,21 @@
   },
   "ollama": {
    "url": "https://github.com/ollama/ollama",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
-   "hash": "1c063043a8c75ea0",
+   "hash": "27562d8b7bf3d7d3",
    "facts": [
     "1.1k",
-    "19.8k",
-    "191.1k",
+    "19.9k",
+    "191.3k",
     "191k",
     "2.5k",
     "2.8k"
    ],
    "baseline": "2026-09-12",
    "drift": {
-    "confirmed": "2026-12-23",
-    "first_seen": "2026-12-22",
-    "added": [
-     "19.8k",
-     "191.1k"
-    ],
-    "removed": [
-     "19.7k",
-     "190.8k"
-    ],
-    "checked_then": "2026-08-04"
-   },
-   "pending": {
-    "seen": "2026-12-24",
-    "hash": "27562d8b7bf3d7d3",
+    "confirmed": "2026-12-25",
+    "first_seen": "2026-12-24",
     "added": [
      "19.9k",
      "191.3k"
@@ -2717,12 +2690,13 @@
     "removed": [
      "19.8k",
      "191.1k"
-    ]
+    ],
+    "checked_then": "2026-08-04"
    }
   },
   "doubao-aixue": {
    "url": "https://doubao.com/legal/instructions",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -2730,7 +2704,7 @@
   },
   "gaoding": {
    "url": "https://gaoding.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -2758,13 +2732,13 @@
   },
   "character-ai": {
    "url": "https://character.ai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 403,
    "note": "HTTP 403"
   },
   "duckduckgo-ai": {
    "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai/usage-limits",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -2772,7 +2746,7 @@
   },
   "cody": {
    "url": "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "1e0ef8f7f6ec3378",
    "facts": [
@@ -2783,7 +2757,7 @@
   },
   "anythingllm": {
    "url": "https://anythingllm.com",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "8bdc9ba7b73f2830",
    "facts": [
@@ -2823,7 +2797,7 @@
   },
   "gemini-cli": {
    "url": "https://github.com/google-gemini/gemini-cli/blob/main/docs/resources/quota-and-pricing.md",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "5d72c5038e2d23da",
    "facts": [
@@ -2837,7 +2811,7 @@
   },
   "lm-studio": {
    "url": "https://lmstudio.ai",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -2845,7 +2819,7 @@
   },
   "exa": {
    "url": "https://exa.ai/pricing",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "530a1a5adf969432",
    "facts": [
@@ -2888,7 +2862,7 @@
   },
   "ante": {
    "url": "https://ante.run",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -2896,7 +2870,7 @@
   },
   "gptzero": {
    "url": "https://gptzero.me",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "f408145f3499e922",
    "facts": [
@@ -2929,7 +2903,7 @@
   },
   "languagetool": {
    "url": "https://languagetool.org/http-api/",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "e3b0c44298fc1c14",
    "facts": [],
@@ -2937,7 +2911,7 @@
   },
   "deepl": {
    "url": "https://www.deepl.com/pricing",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "f2aca9df416795ae",
    "facts": [
@@ -3065,9 +3039,11 @@
     "checked_then": "2026-09-21"
    },
    "pending": {
-    "seen": "2026-12-24",
-    "hash": "d10a9a1bd2d8a1ff",
-    "added": [],
+    "seen": "2026-12-25",
+    "hash": "9b94ff3f9a7d801c",
+    "added": [
+     "21b"
+    ],
     "removed": [
      "1mb"
     ]
@@ -3075,7 +3051,7 @@
   },
   "kiro": {
    "url": "https://kiro.dev/pricing/",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "7867eef41adec86f",
    "facts": [
@@ -3127,7 +3103,7 @@
   },
   "codex": {
    "url": "https://developers.openai.com/codex/pricing",
-   "fetched": "2026-12-24",
+   "fetched": "2026-12-25",
    "status": 200,
    "hash": "06b497b272ca6598",
    "facts": [
@@ -3184,5 +3160,5 @@
    }
   }
  },
- "generated": "2026-12-24"
+ "generated": "2026-12-25"
 }

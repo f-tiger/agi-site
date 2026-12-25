@@ -1,10 +1,114 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
   "fetched_ok": 106,
   "fetched_fail": 21,
-  "pending": 14,
+  "pending": 11,
   "items": [
+    {
+      "slug": "ollama",
+      "url": "https://github.com/ollama/ollama",
+      "confirmed": "2026-12-25",
+      "first_seen": "2026-12-24",
+      "added": [
+        "19.9k",
+        "191.3k"
+      ],
+      "removed": [
+        "19.8k",
+        "191.1k"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "deepinfra",
+      "url": "https://deepinfra.com",
+      "confirmed": "2026-12-25",
+      "first_seen": "2026-12-24",
+      "added": [
+        "$0.056",
+        "$0.10",
+        "$0.221",
+        "$0.225",
+        "$1.19",
+        "$2.20",
+        "$3.74",
+        "20%",
+        "550b",
+        "55b",
+        "976k"
+      ],
+      "removed": [
+        "$0.07",
+        "$0.105",
+        "$0.125",
+        "$0.281",
+        "$0.563",
+        "$1.80",
+        "$2.50",
+        "10%",
+        "25%",
+        "30%",
+        "38%",
+        "51%"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "devv",
+      "url": "https://devv.ai",
+      "confirmed": "2026-12-25",
+      "first_seen": "2026-12-24",
+      "added": [
+        "$12",
+        "$24",
+        "$299/mo"
+      ],
+      "removed": [
+        "$15",
+        "$30",
+        "20%"
+      ],
+      "checked_then": "2026-08-04"
+    },
+    {
+      "slug": "ideogram",
+      "url": "https://ideogram.ai/licensing",
+      "confirmed": "2026-12-25",
+      "first_seen": "2026-12-24",
+      "added": [
+        "78images"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-06"
+    },
+    {
+      "slug": "cloudflare-workers-ai",
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
+      "confirmed": "2026-12-25",
+      "first_seen": "2026-12-24",
+      "added": [
+        "$0.000236",
+        "$0.001146"
+      ],
+      "removed": [
+        "$0.000059",
+        "$0.000287"
+      ],
+      "checked_then": "2026-09-16"
+    },
+    {
+      "slug": "windsurf",
+      "url": "https://windsurf.com",
+      "confirmed": "2026-12-25",
+      "first_seen": "2026-12-24",
+      "added": [
+        "75m",
+        "8k"
+      ],
+      "removed": [],
+      "checked_then": "2026-08-03"
+    },
     {
       "slug": "exa",
       "url": "https://exa.ai/pricing",
@@ -46,21 +150,6 @@
         "86b"
       ],
       "checked_then": "2026-09-21"
-    },
-    {
-      "slug": "ollama",
-      "url": "https://github.com/ollama/ollama",
-      "confirmed": "2026-12-23",
-      "first_seen": "2026-12-22",
-      "added": [
-        "19.8k",
-        "191.1k"
-      ],
-      "removed": [
-        "19.7k",
-        "190.8k"
-      ],
-      "checked_then": "2026-08-04"
     },
     {
       "slug": "framer",
@@ -200,17 +289,6 @@
       "checked_then": "2026-08-13"
     },
     {
-      "slug": "deepinfra",
-      "url": "https://deepinfra.com",
-      "confirmed": "2026-12-21",
-      "first_seen": "2026-12-20",
-      "added": [
-        "30b"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-04"
-    },
-    {
       "slug": "krea",
       "url": "https://krea.ai/pricing",
       "confirmed": "2026-12-20",
@@ -304,21 +382,6 @@
       "checked_then": "2026-08-06"
     },
     {
-      "slug": "windsurf",
-      "url": "https://windsurf.com",
-      "confirmed": "2026-12-19",
-      "first_seen": "2026-12-18",
-      "added": [
-        "$43",
-        "50%"
-      ],
-      "removed": [
-        "0m",
-        "7m"
-      ],
-      "checked_then": "2026-08-03"
-    },
-    {
       "slug": "bolt",
       "url": "https://support.bolt.new",
       "confirmed": "2026-12-17",
@@ -358,20 +421,6 @@
         "90b"
       ],
       "checked_then": "2026-09-12"
-    },
-    {
-      "slug": "devv",
-      "url": "https://devv.ai",
-      "confirmed": "2026-12-16",
-      "first_seen": "2026-12-15",
-      "added": [
-        "$15",
-        "$30",
-        "14days",
-        "20%"
-      ],
-      "removed": [],
-      "checked_then": "2026-08-04"
     },
     {
       "slug": "civitai",
@@ -470,17 +519,6 @@
         "23,802messages"
       ],
       "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "cloudflare-workers-ai",
-      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
-      "confirmed": "2026-12-11",
-      "first_seen": "2026-12-10",
-      "added": [],
-      "removed": [
-        "58%"
-      ],
-      "checked_then": "2026-09-16"
     },
     {
       "slug": "google-flow",
