@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261224-v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>開発・DevOps AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard</title>
+<meta name="description" content="決定論的テストゲート付きのPRレビュー、不安定テスト調査、依存移行、障害対応。 一次出典つきワークフロー5件と失敗境界を掲載。">
+<link rel="canonical" href="https://agiscorecard.com/ja/use-cases/software-devops">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/use-cases/software-devops">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/use-cases/software-devops">
+<link rel="alternate" hreflang="ja" href="https://agiscorecard.com/ja/use-cases/software-devops">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/use-cases/software-devops">
+<meta property="og:site_name" content="AGI Scorecard">
+<meta property="og:title" content="開発・DevOps AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard">
+<meta property="og:description" content="決定論的テストゲート付きのPRレビュー、不安定テスト調査、依存移行、障害対応。 一次出典つきワークフロー5件と失敗境界を掲載。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agiscorecard.com/ja/use-cases/software-devops">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "開発・DevOps", "item": "https://agiscorecard.com/ja/use-cases/software-devops"}]}, {"@type": "ItemList", "name": "開発・DevOps AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成", "url": "https://agiscorecard.com/ja/use-cases/software-devops#claude-code-ci-pr-triage"}, {"@type": "ListItem", "position": 2, "name": "Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証", "url": "https://agiscorecard.com/ja/use-cases/software-devops#codex-cli-legacy-migration"}, {"@type": "ListItem", "position": 3, "name": "Playwright MCPで375pxモバイル崩れとJSエラーを自動検査", "url": "https://agiscorecard.com/ja/use-cases/software-devops#playwright-mcp-visual-regression"}, {"@type": "ListItem", "position": 4, "name": "Sentry MCPで本番スタックトレースをIDEへ直結し再現テスト作成", "url": "https://agiscorecard.com/ja/use-cases/software-devops#sentry-mcp-incident-triage"}, {"@type": "ListItem", "position": 5, "name": "AiderのArchitect/Editor二段構成でコード修正のトークンコストを削減", "url": "https://agiscorecard.com/ja/use-cases/software-devops#aider-architect-editor-split"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "開発・DevOps分野で再現性の高いAIエージェント事例は？", "acceptedAnswer": {"@type": "Answer", "text": "本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成／Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証／Playwright MCPで375pxモバイル崩れとJSエラーを自動検査。"}}, {"@type": "Question", "name": "開発・DevOps向けAIエージェントで最も多い失敗パターンは？", "acceptedAnswer": {"@type": "Answer", "text": "テストを緑にするためにアサーションを緩める事故が起きやすい。テストファイルの変更は必ず人間がレビューし、main直push権限は付与しないこと。"}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="uc-header">
+  <div class="wrap uc-header-inner">
+    <a class="uc-brand" href="/ja/"><span class="uc-dot" aria-hidden="true"></span>AGI Scorecard</a>
+    <nav class="uc-nav" aria-label="Primary navigation">
+      <a href="/ja/">ユースケース</a>
+      <a href="/ja/use-cases/" aria-current="page">カテゴリ</a>
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/agents/">MCP ディレクトリ</a>
+      <a href="/advertise">スポンサー</a>
+      <span class="uc-lang-switch" aria-label="Language">
+        <a href="/use-cases/software-devops" class="" hreflang="en">EN</a>
+        <a href="/zh/use-cases/software-devops" class="" hreflang="zh-Hans">中文</a>
+        <a href="/ja/use-cases/software-devops" class="is-active" hreflang="ja">日本語</a>
+      </span>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="uc-hero">
+    <div class="wrap">
+      <div class="uc-kicker-row">
+        <p class="uc-kicker"><a href="/ja/" style="color:var(--green)">← 全40件の検証済事例へ戻る</a> · <time datetime="2026-12-24">2026-12-24</time></p>
+        <span class="uc-lang-switch" aria-label="Language"><a href="/use-cases/software-devops" class="" hreflang="en">EN</a><a href="/zh/use-cases/software-devops" class="" hreflang="zh-Hans">中文</a><a href="/ja/use-cases/software-devops" class="is-active" hreflang="ja">日本語</a></span>
+      </div>
+      <h1>開発・DevOps — ユースケース</h1>
+      <p class="uc-hero-lead capsule">決定論的テストゲート付きのPRレビュー、不安定テスト調査、依存移行、障害対応。</p>
+      <div class="uc-hero-bar">
+        <div class="uc-sub-box">
+          <div class="uc-sub-title">毎週月曜に「検証済 AI エージェント事例5選」をお届け（無料）</div>
+          <p class="uc-sub-copy">使えるプロンプト＋落とし穴だけを厳選。ダブルオプトイン＆1クリック配信停止。</p>
+          <form class="uc-sub-form" data-uc-sub-form="1" data-sub-loc="uc_topic_software-devops_ja">
+            <input type="email" name="email" required autocomplete="email" placeholder="you@company.com" aria-label="you@company.com">
+            <button type="submit" class="uc-btn uc-btn-green">毎週5件を受け取る</button>
+          </form>
+          <p class="uc-sub-status" data-uc-sub-status="1" role="status" aria-live="polite"></p>
+        </div>
+        <div class="uc-action-box">
+          <div class="uc-stats-row">
+            <span><strong>5</strong> 件の検証済事例</span>
+          </div>
+          <div class="uc-action-links">
+            <button type="button" class="uc-btn uc-btn-primary" data-open-submit="1">+ 事例を投稿</button>
+            <a class="uc-btn" href="/ja/use-cases/">カテゴリ</a>
+          </div>
+        </div>
+      </div>
+      <aside class="uc-sponsor-bar" aria-label="Sponsor and companion tool">
+  <div class="uc-sponsor-copy">
+    <span class="uc-sponsor-badge">姉妹ツール</span>
+    <span class="uc-sponsor-text">BaiPiaoJi — Claude Code・Cursor・LLM API の公式無料枠比較</span>
+  </div>
+  <div class="uc-sponsor-actions">
+    <a class="uc-btn uc-btn-primary" href="https://baipiaoji.com/en/coding-access/?utm_source=agiscorecard&amp;utm_medium=usecases_bar" target="_blank" rel="noopener">無料枠を比較 ↗</a>
+    <a class="uc-btn" href="/advertise">スポンサー掲載（$49/週）→</a>
+  </div>
+</aside>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="uc-grid">
+<article class="uc-card" id="claude-code-ci-pr-triage" data-uc-card="1" data-uc-id="claude-code-ci-pr-triage" data-uc-cat="software-devops" data-uc-agents="claude-code,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成</h2>
+  <p class="uc-summary">PRやコメントを契機にClaude CodeがCIログを解析し、最小限の修正案を作成してテストスイートを再実行する再現性の高い開発ワークフロー。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> テストを緑にするためにアサーションを緩める事故が起きやすい。テストファイルの変更は必ず人間がレビューし、main直push権限は付与しないこと。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">失敗したGitHub Actionsログと `git diff origin/main...HEAD` を読み、原因を3文以内で特定。テストのアサーションを一切弱めずに最小パッチを適用し、全テストを実行して変更ファイルと行番号を報告せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="codex-cli-legacy-migration" data-uc-card="1" data-uc-id="codex-cli-legacy-migration" data-uc-cat="software-devops" data-uc-agents="codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証</h2>
+  <p class="uc-summary">隔離環境で旧API呼び出しを洗い出し、5ファイル単位で書き換えと型チェック・ユニットテストを繰り返す安全な一括マイグレーション手順。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 一括書き換えでは新SDKのデフォルト引数やエラー型を誤認しやすい。バッチ上限と結合テスト必須ゲートを外さないこと。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`rg`で`&lt;OLD_API&gt;`の呼び出し箇所を一覧化し、1バッチ最大5ファイルずつ移行せよ。各バッチ後に`&lt;TYPECHECK_AND_TEST_CMD&gt;`を実行し、1件でも失敗したら即停止して原因を報告せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="playwright-mcp-visual-regression" data-uc-card="1" data-uc-id="playwright-mcp-visual-regression" data-uc-cat="software-devops" data-uc-agents="playwright-mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>Playwright MCPで375pxモバイル崩れとJSエラーを自動検査</h2>
+  <p class="uc-summary">座標クリックではなくアクセシビリティツリー経由でPlaywright MCPを操作し、横スクロール漏れ・タップ領域不足・コンソールエラーを自動検出する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 本番URLへ直接実行するとGA4計測汚染やWAF遮断を招く。必ずローカルサーバーか計測除外パラメータ付きステージングで実行すること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`&lt;LOCAL_URL&gt;`を`1440x900`と`375x812`で開き、(1)横はみ出し有無、(2)consoleエラー・4xx/5xx通信、(3)主要ボタン高さ44px未満を検査し、確認できた不具合のみ最小CSS修正案を提示せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="sentry-mcp-incident-triage" data-uc-card="1" data-uc-id="sentry-mcp-incident-triage" data-uc-cat="software-devops" data-uc-agents="mcp,cursor">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Cursor</span>
+      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
+    </div>
+    <span class="uc-grade">公式ワークフロー</span>
+  </div>
+  <h2>Sentry MCPで本番スタックトレースをIDEへ直結し再現テスト作成</h2>
+  <p class="uc-summary">MCP経由で直近24時間の未解決エラーとリリース差分を取得し、ローカルソースへ対応付けて再現テスト→修正の順で安全に障害対応を行う。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> Source Map欠落やminify済みバンドルでは別関数を誤修正しがち。修正前にSource Map整合性を必ず確認すること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">Sentry MCPから直近24時間の上位3件の未解決エラーを取得し、最多発生の1件についてローカル該当行を特定。先に失敗する再現ユニットテストを書いてから修正を実装せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="aider-architect-editor-split" data-uc-card="1" data-uc-id="aider-architect-editor-split" data-uc-cat="software-devops" data-uc-agents="aider">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Aider</span>
+      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>AiderのArchitect/Editor二段構成でコード修正のトークンコストを削減</h2>
+  <p class="uc-summary">設計判断のみ推論モデルに任せ、機械的な差分適用と自動コミットを軽量モデルへ分離することで精度とコストを両立する定番パターン。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 300行超のファイルでは軽量編集モデルが例外処理を取りこぼす場合がある。自動コミット後は必ず`git diff`を目視確認すること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`aider --architect --model &lt;REASONING_MODEL&gt; --editor-model &lt;FAST_MODEL&gt; --test-cmd &#x27;&lt;TEST_CMD&gt;&#x27;`で起動し「明示追加ファイルのみ最小差分で修正、新規依存追加禁止」と指示する。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · 一次出典 ↗</a>
+  </div>
+</article>
+    </div>
+  </section>
+
+  <section class="uc-section" id="faq">
+    <div class="wrap">
+      <h2>選定基準・よくある質問</h2>
+      <div class="uc-faq-list">
+<div class="uc-faq-item"><h3 class="faq-q">開発・DevOps分野で再現性の高いAIエージェント事例は？</h3><p>本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成／Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証／Playwright MCPで375pxモバイル崩れとJSエラーを自動検査。</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">開発・DevOps向けAIエージェントで最も多い失敗パターンは？</h3><p>テストを緑にするためにアサーションを緩める事故が起きやすい。テストファイルの変更は必ず人間がレビューし、main直push権限は付与しないこと。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>業務カテゴリ別ハブ</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/ja/use-cases/ops-automation"><strong>業務自動化・運用</strong><span>Webhook仕分け、チケット振分、定期ヘルスチェック、複数ツール同期パイプライン。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/finance-billing"><strong>財務・税務・請求</strong><span>請求書突合、明細カテゴリ分類、不要サブスク監査、SEC開示データ照合。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/research-synthesis"><strong>リサーチ・知識管理</strong><span>出典付き文献レビュー、変更履歴要約、競合定点観測、ローカルノート統合。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/marketing-growth"><strong>SEO・GEO・グロース</strong><span>テクニカルSEO監査、llms.txt/Schema整合性検証、LP品質検査、構造化配信。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/ecommerce-sourcing"><strong>EC・調達・貿易</strong><span>HTS/301条ランデッドコスト試算、PO・請求書照合、リコール監視、商品カタログ整備。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/personal-admin"><strong>個人業務・文書整理</strong><span>受信箱トリアージ、PDF書類の下準備、Obsidian/Markdown整理、旅行・予定チェック。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/security-compliance"><strong>セキュリティ・コンプライアンス</strong><span>依存・ライセンス監査、WCAG DOMスキャン、秘密鍵漏洩検査、Agent Skillサプライチェーン検証。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="uc-modal-bg" id="ucSubmitModal" hidden>
+  <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="ucModalTitle">
+    <button type="button" class="uc-modal-close" id="ucModalClose" aria-label="Close">×</button>
+    <h2 id="ucModalTitle">検証済 AI エージェント事例を投稿</h2>
+    <p class="uc-sub-copy" style="margin-top:6px">公開一次URLと実際の失敗境界の記載が必須です。スパム防止のためレビューキュー経由で掲載します。</p>
+    <form id="ucSubmitForm">
+      <div class="uc-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="uc-field"><label for="ucInTitle">ワークフロータイトル</label><input id="ucInTitle" name="title" required maxlength="140"></div>
+      <div class="uc-field"><label for="ucInAgent">使用エージェント</label><select id="ucInAgent" name="agent"><option value="claude-code">Claude Code</option><option value="codex">Codex CLI</option><option value="gemini-cli">Gemini CLI</option><option value="cursor">Cursor</option><option value="mcp">MCP Servers</option><option value="n8n">n8n Agents</option><option value="chatgpt-agent">ChatGPT / Operator</option><option value="playwright-mcp">Playwright MCP</option><option value="aider">Aider</option><option value="cline">Cline</option><option value="browser-use">Browser-Use</option><option value="cloudflare-agents">Cloudflare Agents</option><option value="perplexity">Perplexity</option><option value="other">Other</option></select></div>
+      <div class="uc-field"><label for="ucInCat">カテゴリ</label><select id="ucInCat" name="category"><option value="software-devops">開発・DevOps</option><option value="ops-automation">業務自動化・運用</option><option value="finance-billing">財務・税務・請求</option><option value="research-synthesis">リサーチ・知識管理</option><option value="marketing-growth">SEO・GEO・グロース</option><option value="ecommerce-sourcing">EC・調達・貿易</option><option value="personal-admin">個人業務・文書整理</option><option value="security-compliance">セキュリティ・コンプライアンス</option></select></div>
+      <div class="uc-field"><label for="ucInSrc">一次出典URL（https:// GitHub・公式ドキュメント等）</label><input id="ucInSrc" name="source_url" type="url" required placeholder="https://github.com/..."></div>
+      <div class="uc-field"><label for="ucInPrompt">再現用プロンプトまたはコマンド</label><textarea id="ucInPrompt" name="prompt" required maxlength="900"></textarea></div>
+      <div class="uc-field"><label for="ucInFail">どこで失敗しやすいか・人間が確認すべき点</label><textarea id="ucInFail" name="failure_mode" required maxlength="500"></textarea></div>
+      <div style="margin-top:14px"><button type="submit" class="uc-btn uc-btn-primary" style="width:100%">検証キューへ送信</button></div>
+      <p class="uc-sub-status" id="ucSubmitStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<footer class="uc-footer">
+  <div class="wrap uc-footer-inner">
+    <span>一次出典に基づくAIエージェント実戦事例集＆AGI-2027スコアカード。</span>
+    <nav class="uc-footer-links" aria-label="Footer links">
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/progress-index">Thesis Tracker</a>
+      <a href="/capital-radar-about">Capital Radar</a>
+      <a href="/agents/">MCP</a>
+      <a href="/use-cases.json">JSON</a>
+      <a href="/use-cases.md">Markdown</a>
+      <a href="/use-cases-feed.xml">RSS</a>
+      <a href="/pricing.md">Pricing (.md)</a>
+      <a href="/advertise">スポンサー</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/software-devops" data-ga4-title="開発・DevOps AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
+</html>

@@ -4,12 +4,12 @@ const home=JSON.parse(fs.readFileSync(new URL('foresight-assets/home.json',root)
 const hash=b=>createHash('sha256').update(b).digest('hex');
 for(let attempt=1;attempt<=4;attempt++){
   try{
-    for(const [route,marker] of [['/','agi-focus-20261001'],['/cn','agi-focus-20261001'],['/progress-index','evidence-context:start'],['/zh/progress-index','evidence-context:start'],['/ai-and-your-job','evidence-context:start'],['/zh/ai-and-your-job','evidence-context:start']]){
+    for(const [route,marker] of [['/scorecard','agi-focus-20261001'],['/zh/scorecard','agi-focus-20261001'],['/','agi-usecases-'],['/cn','agi-usecases-'],['/ja/','agi-usecases-'],['/progress-index','evidence-context:start'],['/zh/progress-index','evidence-context:start'],['/ai-and-your-job','evidence-context:start'],['/zh/ai-and-your-job','evidence-context:start']]){
       const r=await fetch(base+route+'?ci=1',{signal:AbortSignal.timeout(20000)});assert.equal(r.status,200,route);const body=await r.text();assert.ok(body.includes(marker),route+' release marker');
-      if(route==='/'||route==='/cn'){
-        assert.ok(body.includes('agi-home-library-20261003'),route+' content-led homepage');
+      if(route==='/scorecard'||route==='/zh/scorecard'){
+        assert.ok(body.includes('agi-home-library-20261003'),route+' content-led scorecard');
         assert.ok(body.includes('data-home-video='),route+' watchable perspective');
-        const expectedFeature=home.locales[route==='/cn'?'zh':'en'].feature.match(/data-home-feature="([^"]+)"/)[1];
+        const expectedFeature=home.locales[route==='/zh/scorecard'?'zh':'en'].feature.match(/data-home-feature="([^"]+)"/)[1];
         assert.ok(body.includes('data-home-feature="'+expectedFeature+'"'),route+' prominent video matches the latest source snapshot');
         assert.equal((body.match(/class="home-latest-card"/g)||[]).length,4);
         assert.ok(body.includes('data-home-edition="'+home.editionDay+'"'),route+' static daily edition');

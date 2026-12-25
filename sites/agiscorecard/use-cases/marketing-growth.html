@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261224-v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>SEO, GEO &amp; Growth AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard</title>
+<meta name="description" content="Technical SEO audits, llms.txt &amp; Schema parity, landing-page QA, and structured release distribution. 5 primary-source workflows with copyable prompts and documented failure modes.">
+<link rel="canonical" href="https://agiscorecard.com/use-cases/marketing-growth">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/use-cases/marketing-growth">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/use-cases/marketing-growth">
+<link rel="alternate" hreflang="ja" href="https://agiscorecard.com/ja/use-cases/marketing-growth">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/use-cases/marketing-growth">
+<meta property="og:site_name" content="AGI Scorecard">
+<meta property="og:title" content="SEO, GEO &amp; Growth AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard">
+<meta property="og:description" content="Technical SEO audits, llms.txt &amp; Schema parity, landing-page QA, and structured release distribution. 5 primary-source workflows with copyable prompts and documented failure modes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agiscorecard.com/use-cases/marketing-growth">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "Topics", "item": "https://agiscorecard.com/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "SEO, GEO & Growth", "item": "https://agiscorecard.com/use-cases/marketing-growth"}]}, {"@type": "ItemList", "name": "SEO, GEO & Growth AI Agent Use Cases & Failure Modes (5 Verified) | AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Enforce CI parity between HTML pages, FAQPage JSON-LD, sitemap.xml, and /llms.txt", "url": "https://agiscorecard.com/use-cases/marketing-growth#llms-txt-schema-parity-gate"}, {"@type": "ListItem", "position": 2, "name": "Strip datacenter bots and fake viewports from GA4 Data API to find real conversion leaks", "url": "https://agiscorecard.com/use-cases/marketing-growth#ga4-denoised-funnel-audit"}, {"@type": "ListItem", "position": 3, "name": "Push only genuinely modified canonical URLs to Bing and Yandex via IndexNow", "url": "https://agiscorecard.com/use-cases/marketing-growth#indexnow-delta-submitter"}, {"@type": "ListItem", "position": 4, "name": "Apply a Google crawl-budget diet by noindexing zero-impression combinatoric pages", "url": "https://agiscorecard.com/use-cases/marketing-growth#programmatic-crawl-budget-diet"}, {"@type": "ListItem", "position": 5, "name": "Weight daily short-video topics toward empirical 2x view winners with cooldown guards", "url": "https://agiscorecard.com/use-cases/marketing-growth#short-video-script-from-data"}]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What are the most reliable SEO, GEO & Growth AI agent workflows today?", "acceptedAnswer": {"@type": "Answer", "text": "All 5 workflows listed here pair a deterministic tool or verification gate with an agent prompt: Enforce CI parity between HTML pages, FAQPage JSON-LD, sitemap.xml, and /llms.txt; Strip datacenter bots and fake viewports from GA4 Data API to find real conversion leaks; Push only genuinely modified canonical URLs to Bing and Yandex via IndexNow."}}, {"@type": "Question", "name": "Where do SEO, GEO & Growth AI agents most commonly fail in production?", "acceptedAnswer": {"@type": "Answer", "text": "Letting LLMs hand-edit `llms.txt` or `sitemap.xml` introduces stale prices and 404 links. Always generate discovery files deterministically from the same source-of-truth data."}}]}]}</script>
+<link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
+</head>
+<body>
+<header class="agi-header" id="agi-nav" data-nav-version="20261120-mcp" data-nav-language="en"><div class="agi-header-inner"><a class="agi-brand" href="/" aria-label="AGI Scorecard home" data-nav-destination="home"><span aria-hidden="true">A</span>AGI Scorecard</a><nav class="agi-primary-nav" aria-label="Main navigation"><a href="/" data-nav-destination="home" class="" aria-current="page">Home</a><a href="/future-guide" data-nav-destination="videos" class="" >Videos & ideas</a><a href="/progress-index" data-nav-destination="evidence" class="" >Evidence</a><a href="/jarvis" data-nav-destination="jarvis" class="" >Jarvis</a><a href="/ai-tools" data-nav-destination="tools" class="agi-nav-extra" >Tools</a><a href="/invest" data-nav-destination="invest" class="agi-nav-extra" >Invest</a></nav><a class="agi-language" id="language" href="/zh/use-cases/marketing-growth" lang="zh-Hans" aria-label="切换到中文" title="切换到中文" data-nav-language-link="translation">中文</a><details class="agi-menu" id="agi-site-menu"><summary aria-controls="agi-menu-panel"><span class="agi-menu-icon" aria-hidden="true">☰</span><span>All sections</span></summary><div class="agi-menu-panel" id="agi-menu-panel"><div class="agi-menu-groups"><section><h2>Explore AI</h2><nav aria-label="Explore AI"><a href="/use-cases/" data-nav-destination="usecases" >Agent use cases</a><a href="/scorecard" data-nav-destination="scorecard" >AGI-2027 Scorecard</a><a href="/future-guide" data-nav-destination="videos" >Videos & ideas</a><a href="/progress-index" data-nav-destination="evidence" >Prediction evidence</a><a href="/jarvis" data-nav-destination="jarvis" >Jarvis research</a><a href="/discuss" data-nav-destination="discuss" >Discussions</a><a href="/search" data-nav-destination="search" >Search the site</a></nav></section><section><h2>Tools & work</h2><nav aria-label="Tools & work"><a href="/ai-tools" data-nav-destination="tools" >AI tools</a><a href="/ai-futures" data-nav-destination="futures" >AI future simulator</a><a href="/tianya" data-nav-destination="tianya" >Tianya validation</a><a href="/workbench" data-nav-destination="workbench" >Practical workbench</a><a href="/earn" data-nav-destination="earn" >Earn with AI</a><a href="/mentor" data-nav-destination="mentor" >Work mentor</a><a href="/create" data-nav-destination="create" >Create & share</a><a href="/agents/" data-nav-destination="agents" >MCP directory</a><a href="https://baipiaoji.com/en/?utm_source=agiscorecard&amp;utm_medium=agi_nav" data-nav-destination="bpj" >BPJ Free-Tier & Quota Directory</a></nav></section><section><h2>Invest & follow</h2><nav aria-label="Invest & follow"><a href="/invest" data-nav-destination="invest" >Investment research</a><a href="/portfolio-tracker" data-nav-destination="portfolio" >12-stock tracker</a><a href="/ai-infrastructure" data-nav-destination="infrastructure" >AI infrastructure</a><a href="/ai-stock-exposure" data-nav-destination="exposure" >Stock exposure tool</a></nav></section><section><h2>Your space</h2><nav aria-label="Your space"><a href="/future-guide#notebook" data-nav-destination="notebook" >Saved views & actions</a><a href="/discuss/account" data-nav-destination="account" >My discussions / join</a><a href="/members" data-nav-destination="members" >Membership workspace</a><a href="/#weekly-digest" data-nav-destination="newsletter" >Weekly 5 digest</a></nav></section></div></div></details></div></header>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main">
+  <section class="uc-hero">
+    <div class="wrap">
+      <div class="uc-kicker-row">
+        <p class="uc-kicker"><a href="/" style="color:var(--green)">← All 40 verified use cases</a> · <time datetime="2026-12-24">2026-12-24</time></p>
+        <span class="uc-lang-switch" aria-label="Language"><a href="/use-cases/marketing-growth" class="is-active" hreflang="en">EN</a><a href="/zh/use-cases/marketing-growth" class="" hreflang="zh-Hans">中文</a><a href="/ja/use-cases/marketing-growth" class="" hreflang="ja">日本語</a></span>
+      </div>
+      <h1>SEO, GEO &amp; Growth — Use Cases</h1>
+      <p class="uc-hero-lead capsule">Technical SEO audits, llms.txt &amp; Schema parity, landing-page QA, and structured release distribution.</p>
+      <div class="uc-hero-bar">
+        <div class="uc-sub-box">
+          <div class="uc-sub-title">Get the Weekly 5 Verified AI Agent Use Cases (Every Monday)</div>
+          <p class="uc-sub-copy">5 source-backed workflows + copyable prompts + failure modes. Email only — double opt-in, 1-click unsubscribe.</p>
+          <form class="uc-sub-form" data-uc-sub-form="1" data-sub-loc="uc_topic_marketing-growth_en">
+            <input type="email" name="email" required autocomplete="email" placeholder="you@company.com" aria-label="you@company.com">
+            <button type="submit" class="uc-btn uc-btn-green">Send me the 5</button>
+          </form>
+          <p class="uc-sub-status" data-uc-sub-status="1" role="status" aria-live="polite"></p>
+        </div>
+        <div class="uc-action-box">
+          <div class="uc-stats-row">
+            <span><strong>5</strong> verified cases</span>
+          </div>
+          <div class="uc-action-links">
+            <button type="button" class="uc-btn uc-btn-primary" data-open-submit="1">+ Submit a use case</button>
+            <a class="uc-btn" href="/use-cases/">Topics</a>
+          </div>
+        </div>
+      </div>
+      <aside class="uc-sponsor-bar" aria-label="Sponsor and companion tool">
+  <div class="uc-sponsor-copy">
+    <span class="uc-sponsor-badge">Sister Tool</span>
+    <span class="uc-sponsor-text">SiteReady AI — Deterministic WCAG 2.2 AA DOM (~35% automated) &amp; llms.txt Readiness Scanner</span>
+  </div>
+  <div class="uc-sponsor-actions">
+    <a class="uc-btn uc-btn-primary" href="https://siteready.agiscorecard.com/?utm_source=agiscorecard&amp;utm_medium=usecases_bar" target="_blank" rel="noopener">Run free scan ↗</a>
+    <a class="uc-btn" href="/advertise">Sponsor this slot ($49/wk) →</a>
+  </div>
+</aside>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="uc-grid">
+<article class="uc-card" id="llms-txt-schema-parity-gate" data-uc-card="1" data-uc-id="llms-txt-schema-parity-gate" data-uc-cat="marketing-growth" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/use-cases/marketing-growth">SEO, GEO &amp; Growth</a>
+    </div>
+    <span class="uc-grade">Reproducible Repo</span>
+  </div>
+  <h2>Enforce CI parity between HTML pages, FAQPage JSON-LD, sitemap.xml, and /llms.txt</h2>
+  <p class="uc-summary">Runs a deterministic pre-deploy script that checks every visible FAQ question matches JSON-LD verbatim, confirms every sitemap URL returns 200 without redirects, and keeps `/llms.txt` synced with live pricing.</p>
+  <div class="uc-failure"><strong>Where it breaks:</strong> Letting LLMs hand-edit `llms.txt` or `sitemap.xml` introduces stale prices and 404 links. Always generate discovery files deterministically from the same source-of-truth data.</div>
+  <details class="uc-prompt-details">
+    <summary>View stealable prompt / workflow blueprint</summary>
+    <pre class="uc-prompt-pre">Write a zero-dependency validator script that: (1) parses all `&lt;script type=&#x27;application/ld+json&#x27;&gt;` blocks, (2) verifies visible FAQ questions equal `FAQPage.mainEntity` count, (3) verifies every `&lt;loc&gt;` in `sitemap.xml` maps to a built file, and exits 1 on drift.</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="llms-txt-schema-parity-gate">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="llms-txt-schema-parity-gate" aria-pressed="false">☆ Save</button>
+    </div>
+    <a class="uc-source-link" href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llmstxt.org Specification · Primary source ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="ga4-denoised-funnel-audit" data-uc-card="1" data-uc-id="ga4-denoised-funnel-audit" data-uc-cat="marketing-growth" data-uc-agents="claude-code,gemini-cli">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span>
+      <a class="uc-tag" href="/use-cases/marketing-growth">SEO, GEO &amp; Growth</a>
+    </div>
+    <span class="uc-grade">Reproducible Repo</span>
+  </div>
+  <h2>Strip datacenter bots and fake viewports from GA4 Data API to find real conversion leaks</h2>
+  <p class="uc-summary">Queries GA4 Data API over closed UTC windows, filters out datacenter cities and synthetic square viewports, and surfaces exact high-dwell (&gt;30s) URLs that suffer zero conversion clicks.</p>
+  <div class="uc-failure"><strong>Where it breaks:</strong> Reading raw GA4 totals without bot denoising tricks teams into optimizing pages visited only by headless scrapers. Always separate external search/AI sessions from direct datacenter spikes.</div>
+  <details class="uc-prompt-details">
+    <summary>View stealable prompt / workflow blueprint</summary>
+    <pre class="uc-prompt-pre">Query GA4 Data API for closed 28d and 7d windows ending yesterday. Exclude datacenter cities and fake square viewports (`800x600`, `1024x1024`, `1280x1280`). Rank top landing pages by `engagedSessions` and flag pages with `avgEngagementSeconds &gt;= 30` and `0` key events.</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="ga4-denoised-funnel-audit">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="ga4-denoised-funnel-audit" aria-pressed="false">☆ Save</button>
+    </div>
+    <a class="uc-source-link" href="https://developers.google.com/analytics/devguides/reporting/data/v1" target="_blank" rel="noopener noreferrer">Google Analytics Data API v1 · Primary source ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="indexnow-delta-submitter" data-uc-card="1" data-uc-id="indexnow-delta-submitter" data-uc-cat="marketing-growth" data-uc-agents="claude-code,n8n">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
+      <a class="uc-tag" href="/use-cases/marketing-growth">SEO, GEO &amp; Growth</a>
+    </div>
+    <span class="uc-grade">Reproducible Repo</span>
+  </div>
+  <h2>Push only genuinely modified canonical URLs to Bing and Yandex via IndexNow</h2>
+  <p class="uc-summary">Diffs built HTML content hashes (ignoring template chrome timestamps) after deployment and submits strictly the changed canonical 200-OK URLs to IndexNow for faster Bing and ChatGPT discovery.</p>
+  <div class="uc-failure"><strong>Where it breaks:</strong> Submitting every URL on every deploy or pushing 301/307 redirect URLs trains Bing to ignore your IndexNow pings. Always hash main content only and assert zero redirects.</div>
+  <details class="uc-prompt-details">
+    <summary>View stealable prompt / workflow blueprint</summary>
+    <pre class="uc-prompt-pre">Compare the newly built `sitemap.xml` and content hashes (excluding nav/footer timestamps) against the previous release receipt. Verify each candidate URL returns HTTP 200 with zero redirects, then POST strictly the changed batch to `https://api.indexnow.org/IndexNow`.</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="indexnow-delta-submitter">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="indexnow-delta-submitter" aria-pressed="false">☆ Save</button>
+    </div>
+    <a class="uc-source-link" href="https://www.indexnow.org/documentation" target="_blank" rel="noopener noreferrer">IndexNow Protocol Docs · Primary source ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="programmatic-crawl-budget-diet" data-uc-card="1" data-uc-id="programmatic-crawl-budget-diet" data-uc-cat="marketing-growth" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/use-cases/marketing-growth">SEO, GEO &amp; Growth</a>
+    </div>
+    <span class="uc-grade">Verified Field Pattern</span>
+  </div>
+  <h2>Apply a Google crawl-budget diet by noindexing zero-impression combinatoric pages</h2>
+  <p class="uc-summary">Audits Search Console &amp; sitemap URLs to stamp `noindex, follow` on thin or zero-impression combinatoric stubs while concentrating internal links and static `&lt;lastmod&gt;` on high-information-gain hubs.</p>
+  <div class="uc-failure"><strong>Where it breaks:</strong> Deleting pages outright with 404 breaks existing inbound links and user bookmarks. Use `noindex, follow` (or 301 to the parent hub) unless a section is genuinely retired (410).</div>
+  <details class="uc-prompt-details">
+    <summary>View stealable prompt / workflow blueprint</summary>
+    <pre class="uc-prompt-pre">Join `sitemap.xml` with 90-day Search Console impressions. Flag programmatic pages with `&lt; 300` unique words and `0` impressions over 90 days. Move them to `noindex, follow`, remove them from `sitemap.xml`, and keep internal link equity flowing to pillar hubs.</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="programmatic-crawl-budget-diet">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="programmatic-crawl-budget-diet" aria-pressed="false">☆ Save</button>
+    </div>
+    <a class="uc-source-link" href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener noreferrer">Google Search Central — Spam Policies · Primary source ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="short-video-script-from-data" data-uc-card="1" data-uc-id="short-video-script-from-data" data-uc-cat="marketing-growth" data-uc-agents="claude-code,n8n">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
+      <a class="uc-tag" href="/use-cases/marketing-growth">SEO, GEO &amp; Growth</a>
+    </div>
+    <span class="uc-grade">Reproducible Repo</span>
+  </div>
+  <h2>Weight daily short-video topics toward empirical 2x view winners with cooldown guards</h2>
+  <p class="uc-summary">Reads trailing 28-day video analytics, boosts topic families that beat median views by &gt;=1.5x, enforces topic cooldowns to avoid repetitive spam, and embeds a clean search-question hook in the description.</p>
+  <div class="uc-failure"><strong>Where it breaks:</strong> Over-optimizing on 1 viral outlier causes repetitive topics that tank subscriber retention. Cap any single topic family at &lt;=35% of weekly uploads.</div>
+  <details class="uc-prompt-details">
+    <summary>View stealable prompt / workflow blueprint</summary>
+    <pre class="uc-prompt-pre">Read `video_metrics.json` (last 28d). Compute median views per topic family. Increase selection weight for families &gt;=1.5x median, suppress families &lt;0.35x median, enforce a 4-day family cooldown, and emit a 40-word factual answer in line 1 of the video description.</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="short-video-script-from-data">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="short-video-script-from-data" aria-pressed="false">☆ Save</button>
+    </div>
+    <a class="uc-source-link" href="https://ffmpeg.org/documentation.html" target="_blank" rel="noopener noreferrer">FFmpeg &amp; Programmatic Media Pipelines · Primary source ↗</a>
+  </div>
+</article>
+    </div>
+  </section>
+
+  <section class="uc-section" id="faq">
+    <div class="wrap">
+      <h2>Methodology &amp; FAQ</h2>
+      <div class="uc-faq-list">
+<div class="uc-faq-item"><h3 class="faq-q">What are the most reliable SEO, GEO &amp; Growth AI agent workflows today?</h3><p>All 5 workflows listed here pair a deterministic tool or verification gate with an agent prompt: Enforce CI parity between HTML pages, FAQPage JSON-LD, sitemap.xml, and /llms.txt; Strip datacenter bots and fake viewports from GA4 Data API to find real conversion leaks; Push only genuinely modified canonical URLs to Bing and Yandex via IndexNow.</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">Where do SEO, GEO &amp; Growth AI agents most commonly fail in production?</h3><p>Letting LLMs hand-edit `llms.txt` or `sitemap.xml` introduces stale prices and 404 links. Always generate discovery files deterministically from the same source-of-truth data.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>Browse by job category</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/use-cases/software-devops"><strong>Software &amp; DevOps</strong><span>Automated PR reviews, flaky-test triage, migrations, and incident runbooks with deterministic test gates.</span></a>
+<a class="uc-topic-card" href="/use-cases/ops-automation"><strong>Ops &amp; Automation</strong><span>Webhook triage, ticket routing, cron health checks, and multi-system sync pipelines.</span></a>
+<a class="uc-topic-card" href="/use-cases/finance-billing"><strong>Finance, Tax &amp; Billing</strong><span>Invoice reconciliation, CSV statement categorization, subscription audits, and SEC filing lookups.</span></a>
+<a class="uc-topic-card" href="/use-cases/research-synthesis"><strong>Research &amp; Knowledge</strong><span>Source-cited literature reviews, changelog digests, competitive tracking, and local vault synthesis.</span></a>
+<a class="uc-topic-card" href="/use-cases/ecommerce-sourcing"><strong>E-Commerce &amp; Sourcing</strong><span>HTS/Section 301 landed-cost checks, PO-vs-invoice reconciliation, recall watch, and catalog cleanup.</span></a>
+<a class="uc-topic-card" href="/use-cases/personal-admin"><strong>Personal Admin &amp; Docs</strong><span>Inbox triage, PDF form prep, Obsidian/Markdown cleanup, and travel/appointment checklists.</span></a>
+<a class="uc-topic-card" href="/use-cases/security-compliance"><strong>Security &amp; Compliance</strong><span>Dependency/license audits, WCAG DOM scanning, secret leak sweeps, and agent skill supply-chain checks.</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="uc-modal-bg" id="ucSubmitModal" hidden>
+  <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="ucModalTitle">
+    <button type="button" class="uc-modal-close" id="ucModalClose" aria-label="Close">×</button>
+    <h2 id="ucModalTitle">Submit a verified AI agent use case</h2>
+    <p class="uc-sub-copy" style="margin-top:6px">Every submission requires a real public source URL and an honest failure mode. Entries go to our review queue (never auto-published).</p>
+    <form id="ucSubmitForm">
+      <div class="uc-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="uc-field"><label for="ucInTitle">Workflow title</label><input id="ucInTitle" name="title" required maxlength="140"></div>
+      <div class="uc-field"><label for="ucInAgent">Primary agent / stack</label><select id="ucInAgent" name="agent"><option value="claude-code">Claude Code</option><option value="codex">Codex CLI</option><option value="gemini-cli">Gemini CLI</option><option value="cursor">Cursor</option><option value="mcp">MCP Servers</option><option value="n8n">n8n Agents</option><option value="chatgpt-agent">ChatGPT / Operator</option><option value="playwright-mcp">Playwright MCP</option><option value="aider">Aider</option><option value="cline">Cline</option><option value="browser-use">Browser-Use</option><option value="cloudflare-agents">Cloudflare Agents</option><option value="perplexity">Perplexity</option><option value="other">Other</option></select></div>
+      <div class="uc-field"><label for="ucInCat">Category</label><select id="ucInCat" name="category"><option value="software-devops">Software &amp; DevOps</option><option value="ops-automation">Ops &amp; Automation</option><option value="finance-billing">Finance, Tax &amp; Billing</option><option value="research-synthesis">Research &amp; Knowledge</option><option value="marketing-growth">SEO, GEO &amp; Growth</option><option value="ecommerce-sourcing">E-Commerce &amp; Sourcing</option><option value="personal-admin">Personal Admin &amp; Docs</option><option value="security-compliance">Security &amp; Compliance</option></select></div>
+      <div class="uc-field"><label for="ucInSrc">Primary source URL (https:// GitHub, HN, blog, or docs)</label><input id="ucInSrc" name="source_url" type="url" required placeholder="https://github.com/..."></div>
+      <div class="uc-field"><label for="ucInPrompt">Stealable starter prompt or exact command</label><textarea id="ucInPrompt" name="prompt" required maxlength="900"></textarea></div>
+      <div class="uc-field"><label for="ucInFail">Where does it break / what needs human review?</label><textarea id="ucInFail" name="failure_mode" required maxlength="500"></textarea></div>
+      <div style="margin-top:14px"><button type="submit" class="uc-btn uc-btn-primary" style="width:100%">Submit for verification</button></div>
+      <p class="uc-sub-status" id="ucSubmitStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<footer class="uc-footer">
+  <div class="wrap uc-footer-inner">
+    <span>Independent, source-verified AI agent directory &amp; AGI-2027 Scorecard. Zero fabricated benchmarks.</span>
+    <nav class="uc-footer-links" aria-label="Footer links">
+      <a href="/scorecard">AGI 2027 Scorecard</a>
+      <a href="/progress-index">Thesis Tracker</a>
+      <a href="/capital-radar-about">Capital Radar</a>
+      <a href="/agents/">MCP</a>
+      <a href="/use-cases.json">JSON</a>
+      <a href="/use-cases.md">Markdown</a>
+      <a href="/use-cases-feed.xml">RSS</a>
+      <a href="/pricing.md">Pricing (.md)</a>
+      <a href="/advertise">Sponsor</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/use-cases/marketing-growth" data-ga4-title="SEO, GEO &amp; Growth AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard"></script></body>
+</html>

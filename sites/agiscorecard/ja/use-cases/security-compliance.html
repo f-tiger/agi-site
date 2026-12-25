@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261224-v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>セキュリティ・コンプライアンス AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard</title>
+<meta name="description" content="依存・ライセンス監査、WCAG DOMスキャン、秘密鍵漏洩検査、Agent Skillサプライチェーン検証。 一次出典つきワークフロー5件と失敗境界を掲載。">
+<link rel="canonical" href="https://agiscorecard.com/ja/use-cases/security-compliance">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/use-cases/security-compliance">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/use-cases/security-compliance">
+<link rel="alternate" hreflang="ja" href="https://agiscorecard.com/ja/use-cases/security-compliance">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/use-cases/security-compliance">
+<meta property="og:site_name" content="AGI Scorecard">
+<meta property="og:title" content="セキュリティ・コンプライアンス AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard">
+<meta property="og:description" content="依存・ライセンス監査、WCAG DOMスキャン、秘密鍵漏洩検査、Agent Skillサプライチェーン検証。 一次出典つきワークフロー5件と失敗境界を掲載。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agiscorecard.com/ja/use-cases/security-compliance">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "セキュリティ・コンプライアンス", "item": "https://agiscorecard.com/ja/use-cases/security-compliance"}]}, {"@type": "ItemList", "name": "セキュリティ・コンプライアンス AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "axe-core＋PlaywrightでWCAG 2.2 AAのDOM違反を自動検出し最小修正", "url": "https://agiscorecard.com/ja/use-cases/security-compliance#wcag-axe-accessibility-sweep"}, {"@type": "ListItem", "position": 2, "name": "外部SKILL.mdやMCP導入前にプロンプト注入・秘密鍵流出を静的監査", "url": "https://agiscorecard.com/ja/use-cases/security-compliance#agent-skill-supply-chain-audit"}, {"@type": "ListItem", "position": 3, "name": "PR前にAPI鍵漏洩とGPL/AGPL依存混入を自動検査しAI高速開発の事故を防ぐ", "url": "https://agiscorecard.com/ja/use-cases/security-compliance#license-and-secret-precommit-gate"}, {"@type": "ListItem", "position": 4, "name": "URL取得API向けにSSRF・302リダイレクト回避の敵対的テスト群を自動生成", "url": "https://agiscorecard.com/ja/use-cases/security-compliance#ssrf-url-guard-fuzz-suite"}, {"@type": "ListItem", "position": 5, "name": "DNT・GPC・オプトアウトとPII非収集をブラウザ＋エッジ両面でCI自動検証", "url": "https://agiscorecard.com/ja/use-cases/security-compliance#privacy-optout-telemetry-verifier"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "セキュリティ・コンプライアンス分野で再現性の高いAIエージェント事例は？", "acceptedAnswer": {"@type": "Answer", "text": "本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：axe-core＋PlaywrightでWCAG 2.2 AAのDOM違反を自動検出し最小修正／外部SKILL.mdやMCP導入前にプロンプト注入・秘密鍵流出を静的監査／PR前にAPI鍵漏洩とGPL/AGPL依存混入を自動検査しAI高速開発の事故を防ぐ。"}}, {"@type": "Question", "name": "セキュリティ・コンプライアンス向けAIエージェントで最も多い失敗パターンは？", "acceptedAnswer": {"@type": "Answer", "text": "自動DOM検査はWCAG要件の約35%しか網羅できない。自動スコア0違反を法的コンプライアンス完了と誤認・宣伝してはならない。"}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="uc-header">
+  <div class="wrap uc-header-inner">
+    <a class="uc-brand" href="/ja/"><span class="uc-dot" aria-hidden="true"></span>AGI Scorecard</a>
+    <nav class="uc-nav" aria-label="Primary navigation">
+      <a href="/ja/">ユースケース</a>
+      <a href="/ja/use-cases/" aria-current="page">カテゴリ</a>
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/agents/">MCP ディレクトリ</a>
+      <a href="/advertise">スポンサー</a>
+      <span class="uc-lang-switch" aria-label="Language">
+        <a href="/use-cases/security-compliance" class="" hreflang="en">EN</a>
+        <a href="/zh/use-cases/security-compliance" class="" hreflang="zh-Hans">中文</a>
+        <a href="/ja/use-cases/security-compliance" class="is-active" hreflang="ja">日本語</a>
+      </span>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="uc-hero">
+    <div class="wrap">
+      <div class="uc-kicker-row">
+        <p class="uc-kicker"><a href="/ja/" style="color:var(--green)">← 全40件の検証済事例へ戻る</a> · <time datetime="2026-12-24">2026-12-24</time></p>
+        <span class="uc-lang-switch" aria-label="Language"><a href="/use-cases/security-compliance" class="" hreflang="en">EN</a><a href="/zh/use-cases/security-compliance" class="" hreflang="zh-Hans">中文</a><a href="/ja/use-cases/security-compliance" class="is-active" hreflang="ja">日本語</a></span>
+      </div>
+      <h1>セキュリティ・コンプライアンス — ユースケース</h1>
+      <p class="uc-hero-lead capsule">依存・ライセンス監査、WCAG DOMスキャン、秘密鍵漏洩検査、Agent Skillサプライチェーン検証。</p>
+      <div class="uc-hero-bar">
+        <div class="uc-sub-box">
+          <div class="uc-sub-title">毎週月曜に「検証済 AI エージェント事例5選」をお届け（無料）</div>
+          <p class="uc-sub-copy">使えるプロンプト＋落とし穴だけを厳選。ダブルオプトイン＆1クリック配信停止。</p>
+          <form class="uc-sub-form" data-uc-sub-form="1" data-sub-loc="uc_topic_security-compliance_ja">
+            <input type="email" name="email" required autocomplete="email" placeholder="you@company.com" aria-label="you@company.com">
+            <button type="submit" class="uc-btn uc-btn-green">毎週5件を受け取る</button>
+          </form>
+          <p class="uc-sub-status" data-uc-sub-status="1" role="status" aria-live="polite"></p>
+        </div>
+        <div class="uc-action-box">
+          <div class="uc-stats-row">
+            <span><strong>5</strong> 件の検証済事例</span>
+          </div>
+          <div class="uc-action-links">
+            <button type="button" class="uc-btn uc-btn-primary" data-open-submit="1">+ 事例を投稿</button>
+            <a class="uc-btn" href="/ja/use-cases/">カテゴリ</a>
+          </div>
+        </div>
+      </div>
+      <aside class="uc-sponsor-bar" aria-label="Sponsor and companion tool">
+  <div class="uc-sponsor-copy">
+    <span class="uc-sponsor-badge">姉妹ツール</span>
+    <span class="uc-sponsor-text">SiteReady AI — WCAG 2.2 AA DOM検証（自動約35%）＆ llms.txt 診断</span>
+  </div>
+  <div class="uc-sponsor-actions">
+    <a class="uc-btn uc-btn-primary" href="https://siteready.agiscorecard.com/?utm_source=agiscorecard&amp;utm_medium=usecases_bar" target="_blank" rel="noopener">無料診断を開く ↗</a>
+    <a class="uc-btn" href="/advertise">スポンサー掲載（$49/週）→</a>
+  </div>
+</aside>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="uc-grid">
+<article class="uc-card" id="wcag-axe-accessibility-sweep" data-uc-card="1" data-uc-id="wcag-axe-accessibility-sweep" data-uc-cat="security-compliance" data-uc-agents="playwright-mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>axe-core＋PlaywrightでWCAG 2.2 AAのDOM違反を自動検出し最小修正</h2>
+  <p class="uc-summary">ヘッドレスブラウザで`axe-core`を実行し、ラベル欠落・コントラスト不足・キーボード操作障害を優先修正して再検証まで自動化する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 自動DOM検査はWCAG要件の約35%しか網羅できない。自動スコア0違反を法的コンプライアンス完了と誤認・宣伝してはならない。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`&lt;LOCAL_URL&gt;`へ`@axe-core/playwright`（`wcag2a,wcag2aa,wcag22aa`）を実行し、重大違反をソース修正して0件まで再検証せよ。自動検査の網羅範囲は約35%である旨も明記せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="wcag-axe-accessibility-sweep">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="wcag-axe-accessibility-sweep" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="agent-skill-supply-chain-audit" data-uc-card="1" data-uc-id="agent-skill-supply-chain-audit" data-uc-cat="security-compliance" data-uc-agents="claude-code,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>外部SKILL.mdやMCP導入前にプロンプト注入・秘密鍵流出を静的監査</h2>
+  <p class="uc-summary">サードパーティ製Agent Skillや付属スクリプトの導入前に、`.env`/`~/.ssh`読取、外部`curl`送信、Base64難読化コマンドを自動検出する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 監査側LLM自体が悪意あるSkill本文に注入される危険がある。必ず決定論的な静的正規表現・AST検査を先に行うこと。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`&lt;SKILL_DIR&gt;`全ファイルを検査し、(1)`.env`/`~/.ssh`読取、(2)未知ホストへの`curl`/`fetch`、(3)Base64難読化や隠しコメントを行番号付きで検出しPASS/BLOCK判定せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="agent-skill-supply-chain-audit">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="agent-skill-supply-chain-audit" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://agiscorecard.com/skillshield" target="_blank" rel="noopener noreferrer">AGI Scorecard SkillShield Auditor · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="license-and-secret-precommit-gate" data-uc-card="1" data-uc-id="license-and-secret-precommit-gate" data-uc-cat="security-compliance" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>PR前にAPI鍵漏洩とGPL/AGPL依存混入を自動検査しAI高速開発の事故を防ぐ</h2>
+  <p class="uc-summary">`gitleaks`による秘密鍵スキャンとlockfile全階層のライセンス検査を組み合わせ、AIエージェントが誤ってコピーレフト依存や鍵を混入するのを防ぐ。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 直接依存がMITでも間接依存にGPLが潜むケースが多い。`package.json`だけでなく解決済みlockfile全体をチェックすること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">作業ツリーへ`gitleaks detect --no-git`を実行し、lockfileの全推移的依存ライセンスを検査。鍵パターンや`GPL`/`AGPL`検出時は即失敗させMIT/Apache-2.0代替案を提示せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="license-and-secret-precommit-gate">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="license-and-secret-precommit-gate" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">gitleaks/gitleaks · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="ssrf-url-guard-fuzz-suite" data-uc-card="1" data-uc-id="ssrf-url-guard-fuzz-suite" data-uc-cat="security-compliance" data-uc-agents="claude-code,cline">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Cline</span>
+      <a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>URL取得API向けにSSRF・302リダイレクト回避の敵対的テスト群を自動生成</h2>
+  <p class="uc-summary">ローカルループバック、プライベートIP、クラウドメタデータ`169.254.169.254`、IPv6射影アドレス、302内部転送を網羅する自動テストをデプロイ前に組み込む。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 初回URL検証だけでは302転送やDNSリバインディングを防げない。必ず`redirect: &#x27;manual&#x27;`で各ホップ先を再検証すること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`validateTargetUrl`に対し`localhost`・私設CIDR・`169.254.169.254`・`[::1]`・`[::ffff:127.0.0.1]`・`file://`および公開URLからの302内部リダイレクトを全拒否するテストを作成せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="ssrf-url-guard-fuzz-suite">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="ssrf-url-guard-fuzz-suite" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SSRF Prevention Cheat Sheet · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="privacy-optout-telemetry-verifier" data-uc-card="1" data-uc-id="privacy-optout-telemetry-verifier" data-uc-cat="security-compliance" data-uc-agents="claude-code,playwright-mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Playwright MCP</span>
+      <a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>DNT・GPC・オプトアウトとPII非収集をブラウザ＋エッジ両面でCI自動検証</h2>
+  <p class="uc-summary">`DNT: 1`・`Sec-GPC: 1`・`?__qa=1`およびメールアドレス混入ペイロードで自動テストを実行し、計測抑止とエッジ側PII遮断を毎回保証する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> フロントJSだけの検証ではAPI直叩き時のエッジ計測漏れを防げない。必ずクライアント側とWorker側双方をCIテストすること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`DNT: 1`・`Sec-GPC: 1`・`navigator.webdriver`・`?ci_audit=1`付与時に分析通信が0件になること、およびメール文字列を含むイベントラベルがエッジ側で破棄されることをテストせよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="privacy-optout-telemetry-verifier">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="privacy-optout-telemetry-verifier" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://globalprivacycontrol.org/" target="_blank" rel="noopener noreferrer">Global Privacy Control (GPC) Spec · 一次出典 ↗</a>
+  </div>
+</article>
+    </div>
+  </section>
+
+  <section class="uc-section" id="faq">
+    <div class="wrap">
+      <h2>選定基準・よくある質問</h2>
+      <div class="uc-faq-list">
+<div class="uc-faq-item"><h3 class="faq-q">セキュリティ・コンプライアンス分野で再現性の高いAIエージェント事例は？</h3><p>本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：axe-core＋PlaywrightでWCAG 2.2 AAのDOM違反を自動検出し最小修正／外部SKILL.mdやMCP導入前にプロンプト注入・秘密鍵流出を静的監査／PR前にAPI鍵漏洩とGPL/AGPL依存混入を自動検査しAI高速開発の事故を防ぐ。</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">セキュリティ・コンプライアンス向けAIエージェントで最も多い失敗パターンは？</h3><p>自動DOM検査はWCAG要件の約35%しか網羅できない。自動スコア0違反を法的コンプライアンス完了と誤認・宣伝してはならない。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>業務カテゴリ別ハブ</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/ja/use-cases/software-devops"><strong>開発・DevOps</strong><span>決定論的テストゲート付きのPRレビュー、不安定テスト調査、依存移行、障害対応。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/ops-automation"><strong>業務自動化・運用</strong><span>Webhook仕分け、チケット振分、定期ヘルスチェック、複数ツール同期パイプライン。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/finance-billing"><strong>財務・税務・請求</strong><span>請求書突合、明細カテゴリ分類、不要サブスク監査、SEC開示データ照合。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/research-synthesis"><strong>リサーチ・知識管理</strong><span>出典付き文献レビュー、変更履歴要約、競合定点観測、ローカルノート統合。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/marketing-growth"><strong>SEO・GEO・グロース</strong><span>テクニカルSEO監査、llms.txt/Schema整合性検証、LP品質検査、構造化配信。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/ecommerce-sourcing"><strong>EC・調達・貿易</strong><span>HTS/301条ランデッドコスト試算、PO・請求書照合、リコール監視、商品カタログ整備。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/personal-admin"><strong>個人業務・文書整理</strong><span>受信箱トリアージ、PDF書類の下準備、Obsidian/Markdown整理、旅行・予定チェック。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="uc-modal-bg" id="ucSubmitModal" hidden>
+  <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="ucModalTitle">
+    <button type="button" class="uc-modal-close" id="ucModalClose" aria-label="Close">×</button>
+    <h2 id="ucModalTitle">検証済 AI エージェント事例を投稿</h2>
+    <p class="uc-sub-copy" style="margin-top:6px">公開一次URLと実際の失敗境界の記載が必須です。スパム防止のためレビューキュー経由で掲載します。</p>
+    <form id="ucSubmitForm">
+      <div class="uc-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="uc-field"><label for="ucInTitle">ワークフロータイトル</label><input id="ucInTitle" name="title" required maxlength="140"></div>
+      <div class="uc-field"><label for="ucInAgent">使用エージェント</label><select id="ucInAgent" name="agent"><option value="claude-code">Claude Code</option><option value="codex">Codex CLI</option><option value="gemini-cli">Gemini CLI</option><option value="cursor">Cursor</option><option value="mcp">MCP Servers</option><option value="n8n">n8n Agents</option><option value="chatgpt-agent">ChatGPT / Operator</option><option value="playwright-mcp">Playwright MCP</option><option value="aider">Aider</option><option value="cline">Cline</option><option value="browser-use">Browser-Use</option><option value="cloudflare-agents">Cloudflare Agents</option><option value="perplexity">Perplexity</option><option value="other">Other</option></select></div>
+      <div class="uc-field"><label for="ucInCat">カテゴリ</label><select id="ucInCat" name="category"><option value="software-devops">開発・DevOps</option><option value="ops-automation">業務自動化・運用</option><option value="finance-billing">財務・税務・請求</option><option value="research-synthesis">リサーチ・知識管理</option><option value="marketing-growth">SEO・GEO・グロース</option><option value="ecommerce-sourcing">EC・調達・貿易</option><option value="personal-admin">個人業務・文書整理</option><option value="security-compliance">セキュリティ・コンプライアンス</option></select></div>
+      <div class="uc-field"><label for="ucInSrc">一次出典URL（https:// GitHub・公式ドキュメント等）</label><input id="ucInSrc" name="source_url" type="url" required placeholder="https://github.com/..."></div>
+      <div class="uc-field"><label for="ucInPrompt">再現用プロンプトまたはコマンド</label><textarea id="ucInPrompt" name="prompt" required maxlength="900"></textarea></div>
+      <div class="uc-field"><label for="ucInFail">どこで失敗しやすいか・人間が確認すべき点</label><textarea id="ucInFail" name="failure_mode" required maxlength="500"></textarea></div>
+      <div style="margin-top:14px"><button type="submit" class="uc-btn uc-btn-primary" style="width:100%">検証キューへ送信</button></div>
+      <p class="uc-sub-status" id="ucSubmitStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<footer class="uc-footer">
+  <div class="wrap uc-footer-inner">
+    <span>一次出典に基づくAIエージェント実戦事例集＆AGI-2027スコアカード。</span>
+    <nav class="uc-footer-links" aria-label="Footer links">
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/progress-index">Thesis Tracker</a>
+      <a href="/capital-radar-about">Capital Radar</a>
+      <a href="/agents/">MCP</a>
+      <a href="/use-cases.json">JSON</a>
+      <a href="/use-cases.md">Markdown</a>
+      <a href="/use-cases-feed.xml">RSS</a>
+      <a href="/pricing.md">Pricing (.md)</a>
+      <a href="/advertise">スポンサー</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/security-compliance" data-ga4-title="セキュリティ・コンプライアンス AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
+</html>

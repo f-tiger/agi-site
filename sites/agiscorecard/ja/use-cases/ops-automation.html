@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261224-v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>業務自動化・運用 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard</title>
+<meta name="description" content="Webhook仕分け、チケット振分、定期ヘルスチェック、複数ツール同期パイプライン。 一次出典つきワークフロー5件と失敗境界を掲載。">
+<link rel="canonical" href="https://agiscorecard.com/ja/use-cases/ops-automation">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/use-cases/ops-automation">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/use-cases/ops-automation">
+<link rel="alternate" hreflang="ja" href="https://agiscorecard.com/ja/use-cases/ops-automation">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/use-cases/ops-automation">
+<meta property="og:site_name" content="AGI Scorecard">
+<meta property="og:title" content="業務自動化・運用 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard">
+<meta property="og:description" content="Webhook仕分け、チケット振分、定期ヘルスチェック、複数ツール同期パイプライン。 一次出典つきワークフロー5件と失敗境界を掲載。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agiscorecard.com/ja/use-cases/ops-automation">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "業務自動化・運用", "item": "https://agiscorecard.com/ja/use-cases/ops-automation"}]}, {"@type": "ItemList", "name": "業務自動化・運用 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#n8n-github-issue-triage"}, {"@type": "ListItem", "position": 2, "name": "Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#cloudflare-agents-scheduled-monitor"}, {"@type": "ListItem", "position": 3, "name": "GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#github-mcp-release-notes"}, {"@type": "ListItem", "position": 4, "name": "メールWebhookでハードバウンスと苦情アドレスを自動抑止し到達率を保護", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#n8n-bounce-hygiene-sync"}, {"@type": "ListItem", "position": 5, "name": "Gemini CLIのヘッドレス実行で夜間バッチ・CI障害を毎朝10行に要約", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#gemini-cli-cron-log-digest"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "業務自動化・運用分野で再現性の高いAIエージェント事例は？", "acceptedAnswer": {"@type": "Answer", "text": "本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成／Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築／GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成。"}}, {"@type": "Question", "name": "業務自動化・運用向けAIエージェントで最も多い失敗パターンは？", "acceptedAnswer": {"@type": "Answer", "text": "人間確認なしの自動公開コメントは誤判定時に開発者の反感を買う。ラベル精度90%超を確認するまではSlack/Telegram承認ゲートを挟むこと。"}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="uc-header">
+  <div class="wrap uc-header-inner">
+    <a class="uc-brand" href="/ja/"><span class="uc-dot" aria-hidden="true"></span>AGI Scorecard</a>
+    <nav class="uc-nav" aria-label="Primary navigation">
+      <a href="/ja/">ユースケース</a>
+      <a href="/ja/use-cases/" aria-current="page">カテゴリ</a>
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/agents/">MCP ディレクトリ</a>
+      <a href="/advertise">スポンサー</a>
+      <span class="uc-lang-switch" aria-label="Language">
+        <a href="/use-cases/ops-automation" class="" hreflang="en">EN</a>
+        <a href="/zh/use-cases/ops-automation" class="" hreflang="zh-Hans">中文</a>
+        <a href="/ja/use-cases/ops-automation" class="is-active" hreflang="ja">日本語</a>
+      </span>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="uc-hero">
+    <div class="wrap">
+      <div class="uc-kicker-row">
+        <p class="uc-kicker"><a href="/ja/" style="color:var(--green)">← 全40件の検証済事例へ戻る</a> · <time datetime="2026-12-24">2026-12-24</time></p>
+        <span class="uc-lang-switch" aria-label="Language"><a href="/use-cases/ops-automation" class="" hreflang="en">EN</a><a href="/zh/use-cases/ops-automation" class="" hreflang="zh-Hans">中文</a><a href="/ja/use-cases/ops-automation" class="is-active" hreflang="ja">日本語</a></span>
+      </div>
+      <h1>業務自動化・運用 — ユースケース</h1>
+      <p class="uc-hero-lead capsule">Webhook仕分け、チケット振分、定期ヘルスチェック、複数ツール同期パイプライン。</p>
+      <div class="uc-hero-bar">
+        <div class="uc-sub-box">
+          <div class="uc-sub-title">毎週月曜に「検証済 AI エージェント事例5選」をお届け（無料）</div>
+          <p class="uc-sub-copy">使えるプロンプト＋落とし穴だけを厳選。ダブルオプトイン＆1クリック配信停止。</p>
+          <form class="uc-sub-form" data-uc-sub-form="1" data-sub-loc="uc_topic_ops-automation_ja">
+            <input type="email" name="email" required autocomplete="email" placeholder="you@company.com" aria-label="you@company.com">
+            <button type="submit" class="uc-btn uc-btn-green">毎週5件を受け取る</button>
+          </form>
+          <p class="uc-sub-status" data-uc-sub-status="1" role="status" aria-live="polite"></p>
+        </div>
+        <div class="uc-action-box">
+          <div class="uc-stats-row">
+            <span><strong>5</strong> 件の検証済事例</span>
+          </div>
+          <div class="uc-action-links">
+            <button type="button" class="uc-btn uc-btn-primary" data-open-submit="1">+ 事例を投稿</button>
+            <a class="uc-btn" href="/ja/use-cases/">カテゴリ</a>
+          </div>
+        </div>
+      </div>
+      <aside class="uc-sponsor-bar" aria-label="Sponsor and companion tool">
+  <div class="uc-sponsor-copy">
+    <span class="uc-sponsor-badge">姉妹ツール</span>
+    <span class="uc-sponsor-text">SourceRadar — 2026年 米国301条関税・HTS ランデッドコスト計算と無料MCP</span>
+  </div>
+  <div class="uc-sponsor-actions">
+    <a class="uc-btn uc-btn-primary" href="https://source.agiscorecard.com/landed-cost?utm_source=agiscorecard&amp;utm_medium=usecases_bar" target="_blank" rel="noopener">計算ツールを開く ↗</a>
+    <a class="uc-btn" href="/advertise">スポンサー掲載（$49/週）→</a>
+  </div>
+</aside>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="uc-grid">
+<article class="uc-card" id="n8n-github-issue-triage" data-uc-card="1" data-uc-id="n8n-github-issue-triage" data-uc-cat="ops-automation" data-uc-agents="n8n,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">n8n Agents</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成</h2>
+  <p class="uc-summary">Issue作成Webhookをn8nで受け取り、既存オープンIssueと照合してラベル付与と不足再現情報の確認ドラフトをメンテナー承認待ちへ送る。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 人間確認なしの自動公開コメントは誤判定時に開発者の反感を買う。ラベル精度90%超を確認するまではSlack/Telegram承認ゲートを挟むこと。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">Issue本文と類似オープンIssue5件から厳格JSON `{category, duplicate_of, missing_repro_fields, draft_reply}` を出力。未確認の修正時期やバージョン番号は一切推測するな。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="cloudflare-agents-scheduled-monitor" data-uc-card="1" data-uc-id="cloudflare-agents-scheduled-monitor" data-uc-cat="ops-automation" data-uc-agents="cloudflare-agents">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Cloudflare Agents</span>
+      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築</h2>
+  <p class="uc-summary">Durable Objectのスケジュールと内蔵SQLiteで連続失敗回数を保持し、2回連続障害時のみ重複排除アラートを送ることで通知嵐を防ぐ。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> タイムアウト未設定やクールダウン欠落は課金増と通知嵐の原因。必ず`AbortSignal.timeout(8000)`と再通知間隔の上限を設けること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">Cloudflare Agentsの`this.schedule`とSQLiteテーブル`checks(target, status, consecutive_failures, last_alert_ts)`を使い、`consecutive_failures === 2`でのみWebhook通知し復旧時にリセットする実装を書け。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="github-mcp-release-notes" data-uc-card="1" data-uc-id="github-mcp-release-notes" data-uc-cat="ops-automation" data-uc-agents="mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成</h2>
+  <p class="uc-summary">前回タグ以降のPR一覧をMCPで取得し、内部CI変更を除外して破壊的変更・新機能・修正に整理、全項目にPR番号リンクを付与する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> Feature Flag裏の未公開機能まで公開済みと誤記しがち。公開前にフラグのデフォルト有効状態を確認すること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">GitHub MCPで`&lt;LAST_TAG&gt;`以降に`main`へマージされたPRを取得し、`[skip ci]`と`chore(deps)`を除外して`Breaking`/`Features`/`Fixes`のMarkdownをPR番号付きで生成せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="n8n-bounce-hygiene-sync" data-uc-card="1" data-uc-id="n8n-bounce-hygiene-sync" data-uc-cat="ops-automation" data-uc-agents="n8n">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">n8n Agents</span>
+      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
+    </div>
+    <span class="uc-grade">検証済パターン</span>
+  </div>
+  <h2>メールWebhookでハードバウンスと苦情アドレスを自動抑止し到達率を保護</h2>
+  <p class="uc-summary">配信サービスのバウンス・苦情イベントをリアルタイムに購読DBへ反映し、送信前クリーニングを完全自動化してドメイン評価の劣化を防ぐ。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 署名検証を省略すると偽造POSTで全購読者を退会させられるリスクがある。無検証の更新エンドポイントは厳禁。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">Svix HMACヘッダー（`svix-id`/`svix-timestamp`/`svix-signature`）を検証し5分超のリプレイを拒否、バウンス・苦情受信時に購読ステータスを原子更新するハンドラを実装せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="gemini-cli-cron-log-digest" data-uc-card="1" data-uc-id="gemini-cli-cron-log-digest" data-uc-cat="ops-automation" data-uc-agents="gemini-cli">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Gemini CLI</span>
+      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>Gemini CLIのヘッドレス実行で夜間バッチ・CI障害を毎朝10行に要約</h2>
+  <p class="uc-summary">`gh run list`のJSON出力をパイプ入力し、直近24時間の失敗のみをワークフロー別に整理、即実行できるログ確認コマンド付きで出力する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 数MBの生ログをそのまま渡すとコンテキスト溢れと誤要約が起きる。必ず事前に`jq`/`grep`で異常行だけ抽出してから渡すこと。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`gh run list --limit 25 --json workflowName,conclusion,createdAt,databaseId`を渡し「直近24時間の非successのみ抽出しワークフロー別に集約、調査用`gh run view`コマンドを出力せよ」と指示。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · 一次出典 ↗</a>
+  </div>
+</article>
+    </div>
+  </section>
+
+  <section class="uc-section" id="faq">
+    <div class="wrap">
+      <h2>選定基準・よくある質問</h2>
+      <div class="uc-faq-list">
+<div class="uc-faq-item"><h3 class="faq-q">業務自動化・運用分野で再現性の高いAIエージェント事例は？</h3><p>本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成／Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築／GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成。</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">業務自動化・運用向けAIエージェントで最も多い失敗パターンは？</h3><p>人間確認なしの自動公開コメントは誤判定時に開発者の反感を買う。ラベル精度90%超を確認するまではSlack/Telegram承認ゲートを挟むこと。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>業務カテゴリ別ハブ</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/ja/use-cases/software-devops"><strong>開発・DevOps</strong><span>決定論的テストゲート付きのPRレビュー、不安定テスト調査、依存移行、障害対応。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/finance-billing"><strong>財務・税務・請求</strong><span>請求書突合、明細カテゴリ分類、不要サブスク監査、SEC開示データ照合。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/research-synthesis"><strong>リサーチ・知識管理</strong><span>出典付き文献レビュー、変更履歴要約、競合定点観測、ローカルノート統合。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/marketing-growth"><strong>SEO・GEO・グロース</strong><span>テクニカルSEO監査、llms.txt/Schema整合性検証、LP品質検査、構造化配信。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/ecommerce-sourcing"><strong>EC・調達・貿易</strong><span>HTS/301条ランデッドコスト試算、PO・請求書照合、リコール監視、商品カタログ整備。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/personal-admin"><strong>個人業務・文書整理</strong><span>受信箱トリアージ、PDF書類の下準備、Obsidian/Markdown整理、旅行・予定チェック。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/security-compliance"><strong>セキュリティ・コンプライアンス</strong><span>依存・ライセンス監査、WCAG DOMスキャン、秘密鍵漏洩検査、Agent Skillサプライチェーン検証。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="uc-modal-bg" id="ucSubmitModal" hidden>
+  <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="ucModalTitle">
+    <button type="button" class="uc-modal-close" id="ucModalClose" aria-label="Close">×</button>
+    <h2 id="ucModalTitle">検証済 AI エージェント事例を投稿</h2>
+    <p class="uc-sub-copy" style="margin-top:6px">公開一次URLと実際の失敗境界の記載が必須です。スパム防止のためレビューキュー経由で掲載します。</p>
+    <form id="ucSubmitForm">
+      <div class="uc-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="uc-field"><label for="ucInTitle">ワークフロータイトル</label><input id="ucInTitle" name="title" required maxlength="140"></div>
+      <div class="uc-field"><label for="ucInAgent">使用エージェント</label><select id="ucInAgent" name="agent"><option value="claude-code">Claude Code</option><option value="codex">Codex CLI</option><option value="gemini-cli">Gemini CLI</option><option value="cursor">Cursor</option><option value="mcp">MCP Servers</option><option value="n8n">n8n Agents</option><option value="chatgpt-agent">ChatGPT / Operator</option><option value="playwright-mcp">Playwright MCP</option><option value="aider">Aider</option><option value="cline">Cline</option><option value="browser-use">Browser-Use</option><option value="cloudflare-agents">Cloudflare Agents</option><option value="perplexity">Perplexity</option><option value="other">Other</option></select></div>
+      <div class="uc-field"><label for="ucInCat">カテゴリ</label><select id="ucInCat" name="category"><option value="software-devops">開発・DevOps</option><option value="ops-automation">業務自動化・運用</option><option value="finance-billing">財務・税務・請求</option><option value="research-synthesis">リサーチ・知識管理</option><option value="marketing-growth">SEO・GEO・グロース</option><option value="ecommerce-sourcing">EC・調達・貿易</option><option value="personal-admin">個人業務・文書整理</option><option value="security-compliance">セキュリティ・コンプライアンス</option></select></div>
+      <div class="uc-field"><label for="ucInSrc">一次出典URL（https:// GitHub・公式ドキュメント等）</label><input id="ucInSrc" name="source_url" type="url" required placeholder="https://github.com/..."></div>
+      <div class="uc-field"><label for="ucInPrompt">再現用プロンプトまたはコマンド</label><textarea id="ucInPrompt" name="prompt" required maxlength="900"></textarea></div>
+      <div class="uc-field"><label for="ucInFail">どこで失敗しやすいか・人間が確認すべき点</label><textarea id="ucInFail" name="failure_mode" required maxlength="500"></textarea></div>
+      <div style="margin-top:14px"><button type="submit" class="uc-btn uc-btn-primary" style="width:100%">検証キューへ送信</button></div>
+      <p class="uc-sub-status" id="ucSubmitStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<footer class="uc-footer">
+  <div class="wrap uc-footer-inner">
+    <span>一次出典に基づくAIエージェント実戦事例集＆AGI-2027スコアカード。</span>
+    <nav class="uc-footer-links" aria-label="Footer links">
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/progress-index">Thesis Tracker</a>
+      <a href="/capital-radar-about">Capital Radar</a>
+      <a href="/agents/">MCP</a>
+      <a href="/use-cases.json">JSON</a>
+      <a href="/use-cases.md">Markdown</a>
+      <a href="/use-cases-feed.xml">RSS</a>
+      <a href="/pricing.md">Pricing (.md)</a>
+      <a href="/advertise">スポンサー</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/ops-automation" data-ga4-title="業務自動化・運用 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
+</html>

@@ -9,7 +9,7 @@ from build_discovery import ROOT, answers, render
 class Discovery(unittest.TestCase):
     def test_visible_answers_and_schema_match_source(self):
         data=json.loads((ROOT/'data.json').read_text())
-        for name,zh in [('index.html',False),('cn.html',True)]:
+        for name,zh in [('scorecard.html',False),('zh/scorecard.html',True)]:
             s=(ROOT/name).read_text();self.assertEqual(s.count('<h1 ')+s.count('<h1>'),1)
             blocks=re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S)
             graph=[o for b in blocks for o in json.loads(b).get('@graph',[])]

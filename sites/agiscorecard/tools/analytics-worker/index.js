@@ -21,6 +21,15 @@ import {mcpUsageResponse,mcpUsageSignal,recordMcpUsage} from './mcp-usage.mjs';
 import {skillshieldRoute} from '../skillshield/server.mjs';
 import {SHIELD_HEADER,markLoader,scannerResponse,shieldHtml,shieldReason} from '../../../../tools/fleet-analytics/shield.mjs';
 import {handleD1TtlRequest} from '../../../../tools/fleet/d1-ttl-worker.mjs';
+import {
+  sendWelcomeDigestEmail,
+  handleConfirmOrUnsub,
+  handleResendWebhook,
+  handleUseCaseSubmit,
+  handleCreemCheckout,
+  handleCreemWebhook,
+  searchAgentUseCases,
+} from './usecases-api.mjs';
 // First-party analytics for agiscorecard.com. This runs ALONGSIDE GA4, never instead
 // of it (owner rule, 2026-08-05): two independent channels, so either one failing
 // leaves the other still recording. The beacon below wraps gtag() and forwards a copy
@@ -96,6 +105,8 @@ const ALLOWED_EVENTS = new Set([
   // fleet:funnel event only after a trusted pointer/key/touch interaction on a
   // non-webdriver page. location = source tool/target; never revenue.
   'tool_use_verified', 'scan_submit', 'checkout_quote_click', 'fiat_demand_click', 'matrix_bridge_click',
+  // Verified AI Agent Use-Case Directory + Resend Weekly 5 + Creem self-serve sponsor funnel (2026-12-24).
+  'usecase_copy_prompt', 'usecase_filter', 'usecase_submit', 'digest_signup', 'digest_confirm', 'digest_unsub', 'sponsor_checkout_click',
 ]);
 
 // Campaign tags are the one part of a query string worth keeping: GA4 attributed
@@ -277,6 +288,16 @@ export const MCP_TOOLS = [
     description: 'Search every page and tool on agiscorecard.com and its invest/compass sub-sites (English and Chinese). Returns titles, descriptions and URLs.',
     annotations: boundedRead,
     inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Search query' } }, required: ['query'] } },
+  { name: 'search_agent_use_cases',
+    description: 'Search 40+ primary-source AI agent use cases across Claude Code, Codex CLI, Gemini CLI, MCP, and n8n with copyable prompts and explicit production failure modes (EN/ZH/JA). Read-only.',
+    annotations: boundedRead,
+    inputSchema: { type: 'object', additionalProperties: false, properties: {
+      query: { type: 'string', maxLength: 120 },
+      category: { type: 'string', enum: ['software-devops','ops-automation','finance-billing','research-synthesis','marketing-growth','ecommerce-sourcing','personal-admin','security-compliance'] },
+      agent: { type: 'string', maxLength: 40 },
+      lang: { type: 'string', enum: ['en','zh','ja'], default: 'en' },
+      limit: { type: 'integer', minimum: 1, maximum: 20, default: 8 }
+    } } },
 ];
 const mcpToolNames = new Set(MCP_TOOLS.map(tool => tool.name));
 const mcpRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -551,6 +572,10 @@ const fleetWrappedWorker = {
             return resultText({ results: scored.slice(0, 8).map(function (x) {
               return { title: x[1].t, description: x[1].d, url: x[1].u.startsWith('http') ? x[1].u : 'https://agiscorecard.com' + x[1].u };
             }) });
+          }
+          if (tool === 'search_agent_use_cases') {
+            const ledger = await asset('/use-cases.json');
+            return resultText(searchAgentUseCases(ledger, args || {}));
           }
         }
         return errorResponse(id, -32601, 'Method not found', protocol.modern ? 404 : 200);
@@ -909,6 +934,25 @@ const fleetWrappedWorker = {
       return jsonRes({ ok: true, synced, failed, remaining });
     }
 
+    if (url.pathname === '/api/sub/confirm' && (request.method === 'GET' || request.method === 'POST')) {
+      return handleConfirmOrUnsub(request, env, 'confirm');
+    }
+    if (url.pathname === '/api/unsub' && (request.method === 'GET' || request.method === 'POST')) {
+      return handleConfirmOrUnsub(request, env, 'unsub');
+    }
+    if (url.pathname === '/api/resend/webhook') {
+      return handleResendWebhook(request, env);
+    }
+    if (url.pathname === '/api/usecases/submit') {
+      return handleUseCaseSubmit(request, env, corsFor(request));
+    }
+    if (url.pathname === '/api/creem/checkout') {
+      return handleCreemCheckout(request, env);
+    }
+    if (url.pathname === '/api/creem/webhook') {
+      return handleCreemWebhook(request, env);
+    }
+
     if (url.pathname === '/api/sub') {
       const subCors = corsFor(request);
       if (request.method === 'OPTIONS') {
@@ -926,8 +970,6 @@ const fleetWrappedWorker = {
       const splitEntry = /^([^\s@]+@[^\s@.]+\.[^\s@]{2,})\s+([\s\S]+)$/.exec(rawEntry);
       const email = (splitEntry ? splitEntry[1] : rawEntry).toLowerCase().slice(0, 120);
       const scopeNote = cleanText(String(body.n || (splitEntry ? splitEntry[2] : '') || ''), 120);
-      // Deliberately permissive but structural: enough to reject typos and junk without
-      // rejecting valid addresses that a stricter pattern would wrongly refuse.
       if (!/^[^\s@]+@[^\s@.]+\.[^\s@]{2,}$/.test(email)) {
         return jsonRes({ ok: false, error: 'invalid_email' }, 400, subCors);
       }
@@ -936,59 +978,61 @@ const fleetWrappedWorker = {
       let params = new URLSearchParams();
       try { params = new URLSearchParams(String(body.u || '')); } catch (e) {}
       const [src, med, camp] = utmFrom(params);
+      const lang = clean(body.g, 12) || 'en';
+
+      // Respect hard bounces & spam complaints: never re-mail suppressed addresses.
+      let suppressed = false;
+      let existingStatus = '';
+      if (env.EVENTS) {
+        try {
+          const prev = await env.EVENTS.prepare('SELECT status FROM subscribers WHERE email=?').bind(email).first();
+          existingStatus = String(prev?.status || '');
+          if (existingStatus === 'bounced' || existingStatus === 'complained') suppressed = true;
+        } catch (e) {}
+      }
+      if (suppressed) {
+        return jsonRes({ ok: true, synced: false, welcome_sent: false, suppressed: true }, 200, subCors);
+      }
 
       let stored = false;
-      try {
-        await env.EVENTS.prepare(
-          'INSERT INTO subscribers (email, created_ts, day, location, topic, path, lang, country,' +
-          ' utm_source, utm_medium, utm_campaign, ref_host, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)' +
-          ' ON CONFLICT(email) DO UPDATE SET topic = COALESCE(subscribers.topic, excluded.topic)'
-        ).bind(
-          email, now, new Date(now).toISOString().slice(0, 10),
-          clean(body.l, 48), clean(body.t, 48), clean(body.p, 120), clean(body.g, 12),
-          (request.headers.get('cf-ipcountry') || '').slice(0, 2) || null,
-          src, med, camp, refHost(body.r), 'stored'
-        ).run();
-        stored = true;
-        if (scopeNote && ctx && typeof ctx.waitUntil === 'function') {
-          ctx.waitUntil(env.EVENTS.prepare(
-            'UPDATE subscribers SET sync_note=? WHERE email=?'
-          ).bind('scope: ' + scopeNote, email).run().catch(function () {}));
-        }
-      } catch (e) { /* fall through — a storage failure must not swallow the signup */ }
-
-      // Forward to beehiiv when credentials exist. Runs after the row is written, so a
-      // beehiiv outage costs a sync, never the address.
-      let synced = false;
-      if (env.BEEHIIV_API_KEY && env.BEEHIIV_PUBLICATION_ID) {
-        const suffix = scopeNote ? ' | scope: ' + scopeNote : '';
+      if (env.EVENTS) {
         try {
-          const r = await fetch(
-            `https://api.beehiiv.com/v2/publications/${env.BEEHIIV_PUBLICATION_ID}/subscriptions`,
-            { method: 'POST',
-              headers: { 'content-type': 'application/json',
-                         authorization: `Bearer ${env.BEEHIIV_API_KEY}` },
-              body: JSON.stringify({
-                email,
-                reactivate_existing: false,
-                send_welcome_email: true,
-                utm_source: src || 'agiscorecard',
-                utm_medium: med || clean(body.l, 48) || 'onsite',
-              }) });
-          synced = r.ok;
-          ctx.waitUntil(env.EVENTS.prepare(
-            'UPDATE subscribers SET status=?, synced_ts=?, sync_note=? WHERE email=?'
-          ).bind(r.ok ? 'synced' : 'sync_failed', Date.now(), 'http ' + r.status + suffix, email).run().catch(function () {}));
-        } catch (e) {
-          ctx.waitUntil(env.EVENTS.prepare(
-            'UPDATE subscribers SET status=?, sync_note=? WHERE email=?'
-          ).bind('sync_failed', 'fetch_error' + suffix, email).run().catch(function () {}));
+          await env.EVENTS.prepare(
+            'INSERT INTO subscribers (email, created_ts, day, location, topic, path, lang, country,' +
+            ' utm_source, utm_medium, utm_campaign, ref_host, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)' +
+            " ON CONFLICT(email) DO UPDATE SET topic = COALESCE(subscribers.topic, excluded.topic), lang = COALESCE(excluded.lang, subscribers.lang), status = CASE WHEN subscribers.status IN ('confirmed','bounced','complained') THEN subscribers.status ELSE 'pending_confirm' END"
+          ).bind(
+            email, now, new Date(now).toISOString().slice(0, 10),
+            clean(body.l, 48), clean(body.t, 48), clean(body.p, 120), lang,
+            (request.headers.get('cf-ipcountry') || '').slice(0, 2) || null,
+            src, med, camp, refHost(body.r), 'pending_confirm'
+          ).run();
+          stored = true;
+          if (scopeNote && ctx && typeof ctx.waitUntil === 'function') {
+            ctx.waitUntil(env.EVENTS.prepare(
+              'UPDATE subscribers SET sync_note=? WHERE email=?'
+            ).bind('scope: ' + scopeNote, email).run().catch(function () {}));
+          }
+        } catch (e) { /* fall through — a storage failure must not swallow the signup */ }
+      }
+
+      // Send double-opt-in welcome email (+ 5 starter prompts) via Resend (mail.agiscorecard.com).
+      let synced = false;
+      let welcomeSent = false;
+      if (env.RESEND_API_KEY) {
+        const welcome = await sendWelcomeDigestEmail(env, email, lang);
+        welcomeSent = Boolean(welcome.sent);
+        synced = welcomeSent;
+        const note = (welcomeSent ? 'resend_welcome_sent' : String(welcome.reason || 'resend_err')) + (scopeNote ? ' | scope: ' + scopeNote : '');
+        if (env.EVENTS) {
+          const upd = env.EVENTS.prepare('UPDATE subscribers SET synced_ts=?, sync_note=? WHERE email=?')
+            .bind(Date.now(), note.slice(0, 160), email).run().catch(function () {});
+          if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(upd);
+          else await upd;
         }
       }
 
-      // `synced` tells the page which promise it may honestly make: a welcome email is
-      // only claimed when beehiiv actually accepted the address.
-      return jsonRes({ ok: stored || synced, synced }, 200, subCors);
+      return jsonRes({ ok: stored || synced, synced, welcome_sent: welcomeSent }, 200, subCors);
     }
 
     // Everything else is the static site. Serving must never depend on analytics
@@ -1046,6 +1090,13 @@ const fleetWrappedWorker = {
         try {
           const h = new Headers(res.headers);
           h.set('cache-control', 'public, max-age=604800');
+          return new Response(res.body, { status: res.status, headers: h });
+        } catch (e) {}
+      }
+      if (res.status === 200 && (url.pathname.startsWith('/use-cases-assets/') || url.pathname === '/use-cases.json' || url.pathname === '/use-cases-feed.xml')) {
+        try {
+          const h = new Headers(res.headers);
+          h.set('cache-control', url.pathname.startsWith('/use-cases-assets/') ? 'public, max-age=86400' : 'public, max-age=3600');
           return new Response(res.body, { status: res.status, headers: h });
         } catch (e) {}
       }
@@ -1400,7 +1451,7 @@ export async function crowdResponse(env) {
   const H = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' };
   try {
     const { results } = await env.EVENTS.prepare(
-      "SELECT label, COUNT(*) AS n FROM events WHERE name = 'vote_cast' AND path IN ('/', '/cn', '/agi-test', '/zh/agi-test')" +
+      "SELECT label, COUNT(*) AS n FROM events WHERE name = 'vote_cast' AND path IN ('/', '/cn', '/scorecard', '/zh/scorecard', '/agi-test', '/zh/agi-test')" +
       " AND (ua_class = 'human' OR ua_class IS NULL) GROUP BY label"
     ).all();
     const buckets = Object.fromEntries(CROWD_BUCKETS.map((b) => [b, 0]));

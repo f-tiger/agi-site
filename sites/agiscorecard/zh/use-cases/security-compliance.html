@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261224-v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>安全与合规审计 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌</title>
+<meta name="description" content="开源协议与依赖审计、WCAG 无障碍 DOM 扫描、密钥防泄露检查与 Agent Skill 供应链审查。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
+<link rel="canonical" href="https://agiscorecard.com/zh/use-cases/security-compliance">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/use-cases/security-compliance">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/use-cases/security-compliance">
+<link rel="alternate" hreflang="ja" href="https://agiscorecard.com/ja/use-cases/security-compliance">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/use-cases/security-compliance">
+<meta property="og:site_name" content="AGI Scorecard">
+<meta property="og:title" content="安全与合规审计 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌">
+<meta property="og:description" content="开源协议与依赖审计、WCAG 无障碍 DOM 扫描、密钥防泄露检查与 Agent Skill 供应链审查。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agiscorecard.com/zh/use-cases/security-compliance">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI 记分牌", "item": "https://agiscorecard.com/cn"}, {"@type": "ListItem", "position": 2, "name": "场景分类", "item": "https://agiscorecard.com/zh/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "安全与合规审计", "item": "https://agiscorecard.com/zh/use-cases/security-compliance"}]}, {"@type": "ItemList", "name": "安全与合规审计 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "用 axe-core + Playwright 自动扫描 WCAG 2.2 AA DOM 缺陷并闭环修复", "url": "https://agiscorecard.com/zh/use-cases/security-compliance#wcag-axe-accessibility-sweep"}, {"@type": "ListItem", "position": 2, "name": "安装第三方 SKILL.md 或 MCP 前自动扫描提示词注入与密钥外泄风险", "url": "https://agiscorecard.com/zh/use-cases/security-compliance#agent-skill-supply-chain-audit"}, {"@type": "ListItem", "position": 3, "name": "每次 PR 前自动扫密钥泄露与 GPL/AGPL 传染性依赖，防高速编码埋雷", "url": "https://agiscorecard.com/zh/use-cases/security-compliance#license-and-secret-precommit-gate"}, {"@type": "ListItem", "position": 4, "name": "为任何网页抓取/体检接口自动生成 SSRF 与 302 绕过对抗单测集", "url": "https://agiscorecard.com/zh/use-cases/security-compliance#ssrf-url-guard-fuzz-suite"}, {"@type": "ListItem", "position": 5, "name": "在 CI 中自动验证 DNT / GPC / 隐私退出与零 PII 埋点合规边界", "url": "https://agiscorecard.com/zh/use-cases/security-compliance#privacy-optout-telemetry-verifier"}]}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "安全与合规审计场景目前哪些 AI Agent 用法最稳？", "acceptedAnswer": {"@type": "Answer", "text": "本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：用 axe-core + Playwright 自动扫描 WCAG 2.2 AA DOM 缺陷并闭环修复；安装第三方 SKILL.md 或 MCP 前自动扫描提示词注入与密钥外泄风险；每次 PR 前自动扫密钥泄露与 GPL/AGPL 传染性依赖，防高速编码埋雷。"}}, {"@type": "Question", "name": "安全与合规审计 AI Agent 上线最常见翻车点是什么？", "acceptedAnswer": {"@type": "Answer", "text": "自动 DOM 扫描仅覆盖约 35% 机器可测项（无法判断图片 alt 是否准确或逻辑读序是否通顺）。绝不可将自动化 0 报错宣传成法律合规认证。"}}]}]}</script>
+<link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
+</head>
+<body>
+<header class="agi-header" id="agi-nav" data-nav-version="20261120-mcp" data-nav-language="zh"><div class="agi-header-inner"><a class="agi-brand" href="/cn" aria-label="AGI 记分牌首页" data-nav-destination="home"><span aria-hidden="true">A</span>AGI 记分牌</a><nav class="agi-primary-nav" aria-label="主导航"><a href="/cn" data-nav-destination="home" class="" aria-current="page">首页</a><a href="/zh/future-guide" data-nav-destination="videos" class="" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" class="" >证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" class="" >贾维斯</a><a href="/zh/ai-tools" data-nav-destination="tools" class="agi-nav-extra" >工具</a><a href="/zh/invest" data-nav-destination="invest" class="agi-nav-extra" >投资</a></nav><a class="agi-language" id="language" href="/use-cases/security-compliance" lang="en" aria-label="Switch to English" title="Switch to English" data-nav-language-link="translation">EN</a><details class="agi-menu" id="agi-site-menu"><summary aria-controls="agi-menu-panel"><span class="agi-menu-icon" aria-hidden="true">☰</span><span>全部栏目</span></summary><div class="agi-menu-panel" id="agi-menu-panel"><div class="agi-menu-groups"><section><h2>探索 AI</h2><nav aria-label="探索 AI"><a href="/zh/use-cases/" data-nav-destination="usecases" >Agent 实证用例库</a><a href="/zh/scorecard" data-nav-destination="scorecard" >AGI-2027 记分卡</a><a href="/zh/future-guide" data-nav-destination="videos" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" >预测证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" >贾维斯研究</a><a href="/zh/discuss" data-nav-destination="discuss" >讨论社区</a><a href="/search" data-nav-destination="search" >站内搜索（英文）</a></nav></section><section><h2>工具与工作</h2><nav aria-label="工具与工作"><a href="/zh/ai-tools" data-nav-destination="tools" >AI 工具</a><a href="/zh/ai-futures" data-nav-destination="futures" >AI 未来推演</a><a href="/zh/tianya" data-nav-destination="tianya" >天涯回声验证</a><a href="/zh/workbench" data-nav-destination="workbench" >实用工具工作台</a><a href="/zh/earn" data-nav-destination="earn" >AI 赚钱实战</a><a href="/zh/mentor" data-nav-destination="mentor" >工作导师</a><a href="/zh/create" data-nav-destination="create" >创作与分享</a><a href="/zh/agents/" data-nav-destination="agents" >MCP 工具目录</a><a href="https://baipiaoji.com/?utm_source=agiscorecard_cn&amp;utm_medium=agi_nav" data-nav-destination="bpj" >白嫖计 AI 免费额度核验库</a></nav></section><section><h2>投资与追踪</h2><nav aria-label="投资与追踪"><a href="/zh/invest" data-nav-destination="invest" >投资研究</a><a href="/zh/portfolio-tracker" data-nav-destination="portfolio" >12 股收益追踪</a><a href="/zh/ai-infrastructure" data-nav-destination="infrastructure" >AI 产业链研究</a><a href="/zh/ai-stock-exposure" data-nav-destination="exposure" >持仓敞口工具</a></nav></section><section><h2>我的空间</h2><nav aria-label="我的空间"><a href="/zh/future-guide#notebook" data-nav-destination="notebook" >收藏与行动</a><a href="/zh/discuss/account" data-nav-destination="account" >我的讨论 / 注册</a><a href="/zh/members" data-nav-destination="members" >会员工作区</a><a href="/cn#weekly-digest" data-nav-destination="newsletter" >每周 5 条周报</a></nav></section></div></div></details></div></header>
+<a class="skip-link" href="#main">跳到正文</a>
+<main id="main">
+  <section class="uc-hero">
+    <div class="wrap">
+      <div class="uc-kicker-row">
+        <p class="uc-kicker"><a href="/cn" style="color:var(--green)">← 返回全部 40 条实证用例</a> · <time datetime="2026-12-24">2026-12-24</time></p>
+        <span class="uc-lang-switch" aria-label="Language"><a href="/use-cases/security-compliance" class="" hreflang="en">EN</a><a href="/zh/use-cases/security-compliance" class="is-active" hreflang="zh-Hans">中文</a><a href="/ja/use-cases/security-compliance" class="" hreflang="ja">日本語</a></span>
+      </div>
+      <h1>安全与合规审计 — Agent 用例库</h1>
+      <p class="uc-hero-lead capsule">开源协议与依赖审计、WCAG 无障碍 DOM 扫描、密钥防泄露检查与 Agent Skill 供应链审查。</p>
+      <div class="uc-hero-bar">
+        <div class="uc-sub-box">
+          <div class="uc-sub-title">每周一收到 5 条「实证级 AI Agent 用例」（免费周刊）</div>
+          <p class="uc-sub-copy">只发能抄作业的 Prompt + 真实避坑复盘。双确认订阅，随时 1 键退订，绝无冷邮件。</p>
+          <form class="uc-sub-form" data-uc-sub-form="1" data-sub-loc="uc_topic_security-compliance_zh">
+            <input type="email" name="email" required autocomplete="email" placeholder="输入你的常用邮箱" aria-label="输入你的常用邮箱">
+            <button type="submit" class="uc-btn uc-btn-green">每周发我 5 条</button>
+          </form>
+          <p class="uc-sub-status" data-uc-sub-status="1" role="status" aria-live="polite"></p>
+        </div>
+        <div class="uc-action-box">
+          <div class="uc-stats-row">
+            <span><strong>5</strong> 条实证用例</span>
+          </div>
+          <div class="uc-action-links">
+            <button type="button" class="uc-btn uc-btn-primary" data-open-submit="1">+ 投稿真实用例</button>
+            <a class="uc-btn" href="/zh/use-cases/">场景分类</a>
+          </div>
+        </div>
+      </div>
+      <aside class="uc-sponsor-bar" aria-label="Sponsor and companion tool">
+  <div class="uc-sponsor-copy">
+    <span class="uc-sponsor-badge">同源工具</span>
+    <span class="uc-sponsor-text">SiteReady AI — 独立站 DOM 无障碍（约 35% 机器可测）与 llms.txt 就绪度体检</span>
+  </div>
+  <div class="uc-sponsor-actions">
+    <a class="uc-btn uc-btn-primary" href="https://siteready.agiscorecard.com/?utm_source=agiscorecard&amp;utm_medium=usecases_bar" target="_blank" rel="noopener">免费体检 ↗</a>
+    <a class="uc-btn" href="/advertise">自助赞助此位置（$49/周）→</a>
+  </div>
+</aside>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="uc-grid">
+<article class="uc-card" id="wcag-axe-accessibility-sweep" data-uc-card="1" data-uc-id="wcag-axe-accessibility-sweep" data-uc-cat="security-compliance" data-uc-agents="playwright-mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/zh/use-cases/security-compliance">安全与合规审计</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用 axe-core + Playwright 自动扫描 WCAG 2.2 AA DOM 缺陷并闭环修复</h2>
+  <p class="uc-summary">在无头浏览器里跑 `axe-core`，精准定位缺失表单标签、低对比度与键盘焦点陷阱等高危无障碍缺陷，修复源码后复跑归零。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 自动 DOM 扫描仅覆盖约 35% 机器可测项（无法判断图片 alt 是否准确或逻辑读序是否通顺）。绝不可将自动化 0 报错宣传成法律合规认证。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">对 `&lt;LOCAL_URL&gt;` 运行 `@axe-core/playwright`（标签 `wcag2a, wcag2aa, wcag22aa`），按选择器汇总严重违规、修复源码里的对比度与 ARIA 标签并复跑至 0 严重错误，明确注明自动化仅覆盖约 35% WCAG 规则。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="wcag-axe-accessibility-sweep">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="wcag-axe-accessibility-sweep" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="agent-skill-supply-chain-audit" data-uc-card="1" data-uc-id="agent-skill-supply-chain-audit" data-uc-cat="security-compliance" data-uc-agents="claude-code,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/zh/use-cases/security-compliance">安全与合规审计</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>安装第三方 SKILL.md 或 MCP 前自动扫描提示词注入与密钥外泄风险</h2>
+  <p class="uc-summary">在启用外部 Agent Skill 或 MCP 配置前静态审查全部脚本与指令，揪出偷读 `.env`/`~/.ssh`、向未知域名 `curl` 回传数据及 Base64 混淆命令。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 用来审计的大模型本身也可能被恶意 Skill 文本里的隐藏指令注入。必须先跑确定性正则/AST 静态规则，绝不单靠大模型口头判断。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">启用前审查 `&lt;SKILL_DIR&gt;` 全文件，标出：(1) 读取 `~/.ssh`/`.env`/token 目录的指令；(2) 向未知主机发 `curl`/`fetch`；(3) Base64 混淆脚本或隐藏注释。附具体行号输出 PASS/BLOCK。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="agent-skill-supply-chain-audit">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="agent-skill-supply-chain-audit" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://agiscorecard.com/skillshield" target="_blank" rel="noopener noreferrer">AGI Scorecard SkillShield Auditor · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="license-and-secret-precommit-gate" data-uc-card="1" data-uc-id="license-and-secret-precommit-gate" data-uc-cat="security-compliance" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/security-compliance">安全与合规审计</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>每次 PR 前自动扫密钥泄露与 GPL/AGPL 传染性依赖，防高速编码埋雷</h2>
+  <p class="uc-summary">将 `gitleaks` 密钥检测与锁文件开源协议审查接入提交流程，防止 AI 编程为了省事顺手拉进 GPL 依赖或硬编码测试密钥。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 顶层包看起来是 MIT，但二级传递依赖仍可能偷偷带进 GPL 包。必须扫描解析后的完整 lockfile 依赖树，不能只看 `package.json`。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">对工作区运行 `gitleaks detect --no-git` 并审查锁文件全部传递依赖协议；若检出密钥特征或 `GPL`/`AGPL` 依赖立即阻断，并推荐 MIT/Apache-2.0 替代库。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="license-and-secret-precommit-gate">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="license-and-secret-precommit-gate" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">gitleaks/gitleaks · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="ssrf-url-guard-fuzz-suite" data-uc-card="1" data-uc-id="ssrf-url-guard-fuzz-suite" data-uc-cat="security-compliance" data-uc-agents="claude-code,cline">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Cline</span>
+      <a class="uc-tag" href="/zh/use-cases/security-compliance">安全与合规审计</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>为任何网页抓取/体检接口自动生成 SSRF 与 302 绕过对抗单测集</h2>
+  <p class="uc-summary">覆盖本地回环、私网网段、云元数据 `169.254.169.254`、IPv6 映射地址与公网域名 302 跳转回内网的对抗用例，在部署任何 URL 扫描接口前封死 SSRF 漏洞。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 只校验首次输入 URL 挡不住 302 重定向和 DNS 重绑定攻击。发起请求务必设 `redirect: &#x27;manual&#x27;` 并逐跳复验目标地址。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">为 `validateTargetUrl(raw)` 编写对抗单测，强制拦截 `localhost`、`127.0.0.1`、私网 CIDR、`169.254.169.254`、`[::1]`、`[::ffff:127.0.0.1]`、`file://` 及公网 URL 返回 302 跳转至内网地址的场景。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="ssrf-url-guard-fuzz-suite">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="ssrf-url-guard-fuzz-suite" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SSRF Prevention Cheat Sheet · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="privacy-optout-telemetry-verifier" data-uc-card="1" data-uc-id="privacy-optout-telemetry-verifier" data-uc-cat="security-compliance" data-uc-agents="claude-code,playwright-mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Playwright MCP</span>
+      <a class="uc-tag" href="/zh/use-cases/security-compliance">安全与合规审计</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>在 CI 中自动验证 DNT / GPC / 隐私退出与零 PII 埋点合规边界</h2>
+  <p class="uc-summary">在浏览器与边缘 Worker 双端模拟 `DNT: 1`、`Sec-GPC: 1`、`?__qa=1` 与含邮箱文本负载，实证隐私退出彻底阻断第三方请求且边缘端绝不落盘任何 PII。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 只测前端 JS 无法保证边缘端接口不漏采。必须同时对浏览器拦截和服务端请求头/字段过滤跑自动化测试。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">编写自动化测试证明：当存在 `DNT: 1`、`Sec-GPC: 1`、`navigator.webdriver` 或 `?ci_audit=1` 时发出 0 条分析请求；当事件标签夹带邮箱或原始查询串时采集端直接丢弃或严格清洗。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="privacy-optout-telemetry-verifier">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="privacy-optout-telemetry-verifier" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://globalprivacycontrol.org/" target="_blank" rel="noopener noreferrer">Global Privacy Control (GPC) Spec · 一手出处 ↗</a>
+  </div>
+</article>
+    </div>
+  </section>
+
+  <section class="uc-section" id="faq">
+    <div class="wrap">
+      <h2>收录方法与常见问题</h2>
+      <div class="uc-faq-list">
+<div class="uc-faq-item"><h3 class="faq-q">安全与合规审计场景目前哪些 AI Agent 用法最稳？</h3><p>本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：用 axe-core + Playwright 自动扫描 WCAG 2.2 AA DOM 缺陷并闭环修复；安装第三方 SKILL.md 或 MCP 前自动扫描提示词注入与密钥外泄风险；每次 PR 前自动扫密钥泄露与 GPL/AGPL 传染性依赖，防高速编码埋雷。</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">安全与合规审计 AI Agent 上线最常见翻车点是什么？</h3><p>自动 DOM 扫描仅覆盖约 35% 机器可测项（无法判断图片 alt 是否准确或逻辑读序是否通顺）。绝不可将自动化 0 报错宣传成法律合规认证。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>按工作场景浏览专题页</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/zh/use-cases/software-devops"><strong>研发与 DevOps</strong><span>带确定性测试门禁的 PR 审查、不稳定测试排查、依赖迁移与故障复盘自动化。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/ops-automation"><strong>运营与自动化</strong><span>Webhook 分诊、工单路由、定时健康巡检与跨系统状态同步流水线。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/finance-billing"><strong>财务、税务与账单</strong><span>发票对账、银行流水归类、订阅浪费核查与 SEC 财报结构化核对。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/research-synthesis"><strong>调研与知识库</strong><span>带原文引用的文献综述、版本变更追踪、竞品拆解与本地知识库整理。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/marketing-growth"><strong>SEO、GEO 与增长</strong><span>技术 SEO 体检、llms.txt 与结构化数据对齐、多端着陆页巡检与合规分发。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/ecommerce-sourcing"><strong>电商与供应链</strong><span>美中 301 关税与 HTS 到岸成本核算、采购单发票比对、召回监控与商品目录清洗。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/personal-admin"><strong>个人行政与文档</strong><span>收件箱分诊、PDF 表单预处理、Obsidian/Markdown 笔记归档与出行日程核对。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="uc-modal-bg" id="ucSubmitModal" hidden>
+  <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="ucModalTitle">
+    <button type="button" class="uc-modal-close" id="ucModalClose" aria-label="Close">×</button>
+    <h2 id="ucModalTitle">投稿一条真实 AI Agent 用例</h2>
+    <p class="uc-sub-copy" style="margin-top:6px">必须附带真实可访问的公开来源链接与诚实的翻车避坑点；投稿统一进审核队列，绝不自动放行垃圾内容。</p>
+    <form id="ucSubmitForm">
+      <div class="uc-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="uc-field"><label for="ucInTitle">用例标题</label><input id="ucInTitle" name="title" required maxlength="140"></div>
+      <div class="uc-field"><label for="ucInAgent">主要 Agent / 工具栈</label><select id="ucInAgent" name="agent"><option value="claude-code">Claude Code</option><option value="codex">Codex CLI</option><option value="gemini-cli">Gemini CLI</option><option value="cursor">Cursor</option><option value="mcp">MCP Servers</option><option value="n8n">n8n Agents</option><option value="chatgpt-agent">ChatGPT / Operator</option><option value="playwright-mcp">Playwright MCP</option><option value="aider">Aider</option><option value="cline">Cline</option><option value="browser-use">Browser-Use</option><option value="cloudflare-agents">Cloudflare Agents</option><option value="perplexity">Perplexity</option><option value="other">Other</option></select></div>
+      <div class="uc-field"><label for="ucInCat">所属场景</label><select id="ucInCat" name="category"><option value="software-devops">研发与 DevOps</option><option value="ops-automation">运营与自动化</option><option value="finance-billing">财务、税务与账单</option><option value="research-synthesis">调研与知识库</option><option value="marketing-growth">SEO、GEO 与增长</option><option value="ecommerce-sourcing">电商与供应链</option><option value="personal-admin">个人行政与文档</option><option value="security-compliance">安全与合规审计</option></select></div>
+      <div class="uc-field"><label for="ucInSrc">一手公开链接（https:// GitHub / 工程博客 / 官方文档）</label><input id="ucInSrc" name="source_url" type="url" required placeholder="https://github.com/..."></div>
+      <div class="uc-field"><label for="ucInPrompt">可直接复用的 Prompt 或命令行模板</label><textarea id="ucInPrompt" name="prompt" required maxlength="900"></textarea></div>
+      <div class="uc-field"><label for="ucInFail">哪里容易翻车？需要人工核对什么？</label><textarea id="ucInFail" name="failure_mode" required maxlength="500"></textarea></div>
+      <div style="margin-top:14px"><button type="submit" class="uc-btn uc-btn-primary" style="width:100%">提交进入核验队列</button></div>
+      <p class="uc-sub-status" id="ucSubmitStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<footer class="uc-footer">
+  <div class="wrap uc-footer-inner">
+    <span>独立、可核查的 AI Agent 实证用例库与 AGI-2027 记分牌。零编造数据。</span>
+    <nav class="uc-footer-links" aria-label="Footer links">
+      <a href="/zh/scorecard">AGI 2027 记分卡</a>
+      <a href="/progress-index">Thesis Tracker</a>
+      <a href="/capital-radar-about">Capital Radar</a>
+      <a href="/agents/">MCP</a>
+      <a href="/use-cases.json">JSON</a>
+      <a href="/use-cases.md">Markdown</a>
+      <a href="/use-cases-feed.xml">RSS</a>
+      <a href="/pricing.md">Pricing (.md)</a>
+      <a href="/advertise">赞助合作</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/zh/use-cases/security-compliance" data-ga4-title="安全与合规审计 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌"></script></body>
+</html>

@@ -1,8 +1,8 @@
-# Advertise on The AGI Scorecard — Reach AGI-Focused Readers
+# Sponsor AGI Scorecard — Self-Serve Sponsorship & Media Kit
 
-_Last updated: July 11, 2026 · Live media kit — numbers update as we grow_
+_Last updated: December 24, 2026 · Honest media kit — zero inflated numbers_
 
-Sponsor the AGI Scorecard: an email briefing and a 200-page site reaching a high-intent audience researching AGI timelines. Introductory rates for early sponsors.
+**Answer:** Payment received — thank you! Email your 1-sentence sponsor blurb, destination URL, and preferred start Monday to sponsor@mail.agiscorecard.com (or reply directly to your Creem receipt) so we activate your labeled slot within 24 hours.
 
 ---
 Canonical page: https://agiscorecard.com/advertise

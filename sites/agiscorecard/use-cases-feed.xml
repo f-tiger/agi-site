@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>AGI Scorecard — Verified AI Agent Use Cases</title>
+  <link>https://agiscorecard.com/</link>
+  <description>Every entry links to a real public repository, official workflow reference, or reproducible open-source pattern. No fabricated user metrics or invented revenue numbers. Every card states an explicit failure mode and the human verification boundary required before production use.</description>
+  <language>en-us</language>
+  <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Run automated PR diff review and failing-test fixes inside GitHub Actions</title>
+    <link>https://agiscorecard.com/use-cases/software-devops#claude-code-ci-pr-triage</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/software-devops#claude-code-ci-pr-triage</guid>
+    <description>Triggers Claude Code on pull requests or issue comments to inspect failing CI logs, propose minimal patches, and run the repository test suite before opening a commit suggestion. Failure mode: Agents frequently weaken assertions or mock failing code to get a green build. Require a human diff review on test files and pin read-only permissions unless explicitly invoked on a non-main branch.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Batch-migrate deprecated SDK calls and run sandboxed verification with Codex CLI</title>
+    <link>https://agiscorecard.com/use-cases/software-devops#codex-cli-legacy-migration</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/software-devops#codex-cli-legacy-migration</guid>
+    <description>Uses Codex CLI in an isolated workspace to locate deprecated API signatures across dozens of modules, rewrite call sites, and verify typecheck and unit tests after each batch. Failure mode: Large one-shot migrations hallucinate subtle parameter defaults or error shapes. Cap each batch to 5 files and require passing integration tests before committing.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Audit mobile 375px overflow, broken buttons, and console errors via Playwright MCP</title>
+    <link>https://agiscorecard.com/use-cases/software-devops#playwright-mcp-visual-regression</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/software-devops#playwright-mcp-visual-regression</guid>
+    <description>Connects a coding agent to Playwright MCP using structured accessibility snapshots instead of fragile pixel coordinates to catch horizontal overflow, clipped CTAs, and JS exceptions. Failure mode: Pointing browser agents at live production pages can pollute analytics or trigger WAF blocks. Always target localhost or staging URLs with a QA opt-out query parameter.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Pull live Sentry stack traces straight into Cursor to draft root-cause fixes</title>
+    <link>https://agiscorecard.com/use-cases/software-devops#sentry-mcp-incident-triage</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/software-devops#sentry-mcp-incident-triage</guid>
+    <description>Queries Sentry issues and release diffs over MCP so the IDE agent maps production stack frames directly to local source files and writes a regression test reproducing the exception. Failure mode: Stack traces with minified bundles or missing source maps mislead the agent into editing the wrong helper. Verify source-map upload status before trusting line-number attribution.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Cut coding-agent token costs by splitting Architect planning and Editor diffs in Aider</title>
+    <link>https://agiscorecard.com/use-cases/software-devops#aider-architect-editor-split</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/software-devops#aider-architect-editor-split</guid>
+    <description>Uses a reasoning model strictly to design the multi-file edit plan while delegating mechanical diff application to a fast, lower-cost editor model with automatic git commits. Failure mode: The editor model can drop edge-case instructions from long architect plans when touching &gt;300-line files. Review every auto-commit via `git show --stat` and `git diff`.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Auto-classify incoming GitHub issues and draft repro checklists in n8n</title>
+    <link>https://agiscorecard.com/use-cases/ops-automation#n8n-github-issue-triage</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/ops-automation#n8n-github-issue-triage</guid>
+    <description>Listens to GitHub issue webhooks in n8n, classifies bug vs feature vs duplicate against open issues, applies structured labels, and queues a draft maintainer reply for approval. Failure mode: Auto-posting public comments without human approval irritates users on edge-case bug reports. Route drafts to Slack/Telegram approval first until label accuracy exceeds 90%.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Run stateful URL, SSL, and API health monitors inside Cloudflare Agents SDK</title>
+    <link>https://agiscorecard.com/use-cases/ops-automation#cloudflare-agents-scheduled-monitor</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/ops-automation#cloudflare-agents-scheduled-monitor</guid>
+    <description>Uses Durable Object alarms in Cloudflare Agents to check critical endpoints on schedule, persist failure streaks in embedded SQLite, and emit one deduplicated alert instead of alert storms. Failure mode: Unbounded alarm loops or missing fetch timeouts can burn Worker duration and create notification storms. Always set `AbortSignal.timeout(8000)` and cooldown windows.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Generate customer-readable release notes from merged PRs via GitHub MCP</title>
+    <link>https://agiscorecard.com/use-cases/ops-automation#github-mcp-release-notes</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/ops-automation#github-mcp-release-notes</guid>
+    <description>Reads merged PR titles, labels, and diffs since the previous git tag via GitHub MCP, grouping breaking changes, user-facing features, and bug fixes while filtering out internal CI chores. Failure mode: Commit messages often exaggerate unfinished or feature-flagged work. Verify feature-flag defaults in code before announcing a capability as live to customers.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Auto-suppress hard-bounced and complained email addresses before every send</title>
+    <link>https://agiscorecard.com/use-cases/ops-automation#n8n-bounce-hygiene-sync</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/ops-automation#n8n-bounce-hygiene-sync</guid>
+    <description>Consumes transactional email bounce and complaint webhooks, immediately marks affected rows in your subscriber database, and blocks future campaigns from hurting domain reputation. Failure mode: Skipping webhook signature verification allows attackers to unsubscribe your entire mailing list via forged POSTs. Never accept unsigned status mutations.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Summarize overnight cron logs and GitHub Action failures in one terminal command</title>
+    <link>https://agiscorecard.com/use-cases/ops-automation#gemini-cli-cron-log-digest</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/ops-automation#gemini-cli-cron-log-digest</guid>
+    <description>Pipes structured nightly job outputs and exit codes into Gemini CLI headless mode to produce a 10-line morning exception digest instead of reading every green run manually. Failure mode: Feeding raw megabyte logs directly blows through context limits and obscures actual exit codes. Pre-filter with `jq` or `grep` before calling the LLM.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Reconcile failed invoices and draft payment links via Stripe Agent Toolkit</title>
+    <link>https://agiscorecard.com/use-cases/finance-billing#stripe-agent-toolkit-billing-ops</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/finance-billing#stripe-agent-toolkit-billing-ops</guid>
+    <description>Grants an agent scoped read-only access to Stripe invoices and payment intents to spot past-due subscriptions, summarize churn risk, and prepare draft recovery payment links for approval. Failure mode: Never grant an autonomous agent unrestricted `refunds.create` or `charges.create` permissions. Keep write actions behind explicit human confirmation or test-mode keys.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Categorize 12 months of bank CSV statements locally using SQL + DuckDB instead of LLM arithmetic</title>
+    <link>https://agiscorecard.com/use-cases/finance-billing#duckdb-agent-bank-csv-categorizer</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/finance-billing#duckdb-agent-bank-csv-categorizer</guid>
+    <description>Has the coding agent write deterministic DuckDB SQL queries over local CSV exports to group recurring subscriptions, sum deductible categories, and flag duplicate charges with zero floating-point hallucination. Failure mode: Asking an LLM to sum numbers directly in prose causes silent arithmetic errors. Always delegate math to SQL/Python and manually inspect every row in `unclassified.csv`.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Compare quarter-over-quarter CapEx and R&amp;D straight from SEC EDGAR XBRL JSON</title>
+    <link>https://agiscorecard.com/use-cases/finance-billing#sec-edgar-companyfacts-diff</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/finance-billing#sec-edgar-companyfacts-diff</guid>
+    <description>Queries official SEC `companyfacts` JSON by exact CIK and US-GAAP XBRL tag so financial analysis scripts compare identical fiscal periods and units without PDF table OCR distortion. Failure mode: Companies change XBRL taxonomy tags across fiscal years or report YTD cumulative figures in Q2/Q3 10-Qs. Always check period `start` and `end` dates before computing quarterly deltas.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Run deterministic two-way Purchase Order vs supplier invoice line checks</title>
+    <link>https://agiscorecard.com/use-cases/finance-billing#po-vs-invoice-two-way-match</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/finance-billing#po-vs-invoice-two-way-match</guid>
+    <description>Extracts line items from a purchase order and supplier commercial invoice into normalized JSON, then runs deterministic code to flag unit-price creep, quantity overages, and unexpected freight surcharges. Failure mode: LLM PDF extraction can misread `0.85` vs `8.50` on low-DPI scans. Always cross-verify extracted line totals against the invoice grand total before approving a wire transfer.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Audit recurring SaaS and AI API bills from exported receipts to cut idle seats</title>
+    <link>https://agiscorecard.com/use-cases/finance-billing#saas-subscription-audit-agent</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/finance-billing#saas-subscription-audit-agent</guid>
+    <description>Parses a local folder of monthly SaaS/API PDF receipts into a vendor ledger, computes trailing 90-day spend per tool, and highlights overlapping subscriptions and upcoming annual renewals. Failure mode: Annual plans billed 10 months ago won&#x27;t appear in a 90-day export. Pull a full 12-month statement window and never give agents stored card credentials to click cancel unsupervised.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Generate a weekly synthesis note from Obsidian daily notes and git diffs</title>
+    <link>https://agiscorecard.com/use-cases/research-synthesis#obsidian-vault-weekly-synthesis</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/research-synthesis#obsidian-vault-weekly-synthesis</guid>
+    <description>Scans the last 7 days of local Markdown notes and project commits inside a read-only pass, clustering unfinished TODOs, decisions made, and open research questions with wikilinks. Failure mode: Allowing write access across the entire vault risks accidentally overwriting archival notes. Restrict write permission strictly to the `./Weekly/` folder and keep the vault under git.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Track official pricing and changelog diffs across 15 AI vendors weekly</title>
+    <link>https://agiscorecard.com/use-cases/research-synthesis#firecrawl-changelog-competitor-watch</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/research-synthesis#firecrawl-changelog-competitor-watch</guid>
+    <description>Fetches public pricing and changelog pages as clean Markdown via Firecrawl, diffs against last week&#x27;s git snapshot, and surfaces only verified quota, rate-limit, or price movements. Failure mode: Dynamic JS pricing toggles (monthly vs annual) can flip between crawls and create false price-drop alerts. Always record the exact toggle label and inspect before publishing.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Build a claim-to-citation verification graph that rejects unsupported sentences</title>
+    <link>https://agiscorecard.com/use-cases/research-synthesis#langgraph-citation-research-pipeline</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/research-synthesis#langgraph-citation-research-pipeline</guid>
+    <description>Separates drafting from verification in a two-node graph: the verifier node checks every numerical claim against fetched primary sources and strips or flags any sentence lacking a matching source quote. Failure mode: A single-pass LLM asked to &#x27;cite accurately&#x27; still fabricates plausible URLs. Force a separate deterministic verification pass checking URL reachability and exact substring quotes.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Compile primary-source vendor comparison matrices with dated citations</title>
+    <link>https://agiscorecard.com/use-cases/research-synthesis#perplexity-deep-briefing-matrix</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/research-synthesis#perplexity-deep-briefing-matrix</guid>
+    <description>Runs structured domain-filtered queries restricted to official vendor docs and GitHub repos to build side-by-side comparison tables with explicit `as_of` dates and `not_published` markers. Failure mode: Search-grounded models still absorb outdated third-party SEO listicles if domain filters are omitted. Restrict searches to vendor primary domains and check publication timestamps.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Turn a new arXiv paper into a 1-page reproducibility and evaluation-gap audit</title>
+    <link>https://agiscorecard.com/use-cases/research-synthesis#paper-to-repro-checklist</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/research-synthesis#paper-to-repro-checklist</guid>
+    <description>Extracts datasets, hyperparameters, compute cost, baseline selection, and missing code links from a paper PDF/LaTeX source so engineering teams spot benchmark cherry-picking in 3 minutes. Failure mode: Summaries often repeat abstract hype uncritically. Explicitly instruct the agent to cross-check abstract claims against the Limitations and Appendix tables.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Enforce CI parity between HTML pages, FAQPage JSON-LD, sitemap.xml, and /llms.txt</title>
+    <link>https://agiscorecard.com/use-cases/marketing-growth#llms-txt-schema-parity-gate</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/marketing-growth#llms-txt-schema-parity-gate</guid>
+    <description>Runs a deterministic pre-deploy script that checks every visible FAQ question matches JSON-LD verbatim, confirms every sitemap URL returns 200 without redirects, and keeps `/llms.txt` synced with live pricing. Failure mode: Letting LLMs hand-edit `llms.txt` or `sitemap.xml` introduces stale prices and 404 links. Always generate discovery files deterministically from the same source-of-truth data.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Strip datacenter bots and fake viewports from GA4 Data API to find real conversion leaks</title>
+    <link>https://agiscorecard.com/use-cases/marketing-growth#ga4-denoised-funnel-audit</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/marketing-growth#ga4-denoised-funnel-audit</guid>
+    <description>Queries GA4 Data API over closed UTC windows, filters out datacenter cities and synthetic square viewports, and surfaces exact high-dwell (&gt;30s) URLs that suffer zero conversion clicks. Failure mode: Reading raw GA4 totals without bot denoising tricks teams into optimizing pages visited only by headless scrapers. Always separate external search/AI sessions from direct datacenter spikes.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Push only genuinely modified canonical URLs to Bing and Yandex via IndexNow</title>
+    <link>https://agiscorecard.com/use-cases/marketing-growth#indexnow-delta-submitter</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/marketing-growth#indexnow-delta-submitter</guid>
+    <description>Diffs built HTML content hashes (ignoring template chrome timestamps) after deployment and submits strictly the changed canonical 200-OK URLs to IndexNow for faster Bing and ChatGPT discovery. Failure mode: Submitting every URL on every deploy or pushing 301/307 redirect URLs trains Bing to ignore your IndexNow pings. Always hash main content only and assert zero redirects.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Apply a Google crawl-budget diet by noindexing zero-impression combinatoric pages</title>
+    <link>https://agiscorecard.com/use-cases/marketing-growth#programmatic-crawl-budget-diet</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/marketing-growth#programmatic-crawl-budget-diet</guid>
+    <description>Audits Search Console &amp; sitemap URLs to stamp `noindex, follow` on thin or zero-impression combinatoric stubs while concentrating internal links and static `&lt;lastmod&gt;` on high-information-gain hubs. Failure mode: Deleting pages outright with 404 breaks existing inbound links and user bookmarks. Use `noindex, follow` (or 301 to the parent hub) unless a section is genuinely retired (410).</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Weight daily short-video topics toward empirical 2x view winners with cooldown guards</title>
+    <link>https://agiscorecard.com/use-cases/marketing-growth#short-video-script-from-data</link>
+    <guid isPermaLink="true">https://agiscorecard.com/use-cases/marketing-growth#short-video-script-from-data</guid>
+    <description>Reads trailing 28-day video analytics, boosts topic families that beat median views by &gt;=1.5x, enforces topic cooldowns to avoid repetitive spam, and embeds a clean search-question hook in the description. Failure mode: Over-optimizing on 1 viral outlier causes repetitive topics that tank subscriber retention. Cap any single topic family at &lt;=35% of weekly uploads.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>

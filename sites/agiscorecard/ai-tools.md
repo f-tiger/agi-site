@@ -13,8 +13,8 @@ This Markdown mirror is generated from the page; the HTML page is canonical.
 
 Check which published security advisories apply to Codex CLI and Claude Code, then test a model response using a fictional task.
 
-Codex CLI Newest stable version in snapshot 0.179.0 (https://github.com/openai/codex/releases/tag/rust-v0.179.0) · 2026-12-17 22:51:58 UTC Release source checked · 2026-12-21 09:44:10 UTC Publisher security advisories (https://github.com/openai/codex/security/advisories) · last read succeeded · 2026-12-21 09:44:13 UTC Official releases (https://github.com/openai/codex/releases)
+Codex CLI Newest stable version in snapshot 0.180.0 (https://github.com/openai/codex/releases/tag/rust-v0.180.0) · 2026-12-23 01:47:07 UTC Release source checked · 2026-12-24 09:27:30 UTC Publisher security advisories (https://github.com/openai/codex/security/advisories) · last read succeeded · 2026-12-24 09:27:33 UTC Official releases (https://github.com/openai/codex/releases)
 
-Claude Code Newest stable version in snapshot 2.1.353 (https://github.com/anthropics/claude-code/releases/tag/v2.1.353) · 2026-12-18 20:34:55 UTC Release source checked · 2026-12-21 09:44:10 UTC Publisher security advisories (https://github.com/anthropics/claude-code/security/advisories) · last read succeeded · 2026-12-21 09:44:13 UTC Official releases (https://github.com/anthropics/claude-code/releases)
+Claude Code Newest stable version in snapshot 2.1.358 (https://github.com/anthropics/claude-code/releases/tag/v2.1.358) · 2026-12-24 03:55:01 UTC Release source checked · 2026-12-24 09:27:30 UTC Publisher security advisories (https://github.com/anthropics/claude-code/security/advisories) · last read succeeded · 2026-12-24 09:27:33 UTC Official releases (https://github.com/anthropics/claude-code/releases)
 
 Source records: stable releases (https://agiscorecard.com/futures-assets/release-checks/releases.json), package advisories (https://agiscorecard.com/futures-assets/release-checks/advisories.json), model announcements (https://agiscorecard.com/futures-assets/release-checks/models.json) and public run evidence (https://agiscorecard.com/futures-assets/release-checks/runs.json).

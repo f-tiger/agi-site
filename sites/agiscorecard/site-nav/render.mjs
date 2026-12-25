@@ -3,14 +3,14 @@ export const VERSION='20261120-mcp';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const primary=[['home','Home','首页',''],['videos','Videos & ideas','视频与观点','future-guide'],['evidence','Evidence','证据','progress-index'],['jarvis','Jarvis','贾维斯','jarvis'],['tools','Tools','工具','ai-tools'],['invest','Invest','投资','invest']];
 export const groups=[
- {en:'Explore AI',zh:'探索 AI',links:[['videos','Videos & ideas','视频与观点','future-guide'],['evidence','Prediction evidence','预测证据','progress-index'],['jarvis','Jarvis research','贾维斯研究','jarvis'],['discuss','Discussions','讨论社区','discuss'],['search','Search the site','站内搜索（英文）','/search']]},
+ {en:'Explore AI',zh:'探索 AI',links:[['usecases','Agent use cases','Agent 实证用例库','use-cases/'],['scorecard','AGI-2027 Scorecard','AGI-2027 记分卡','scorecard'],['videos','Videos & ideas','视频与观点','future-guide'],['evidence','Prediction evidence','预测证据','progress-index'],['jarvis','Jarvis research','贾维斯研究','jarvis'],['discuss','Discussions','讨论社区','discuss'],['search','Search the site','站内搜索（英文）','/search']]},
  {en:'Tools & work',zh:'工具与工作',links:[['tools','AI tools','AI 工具','ai-tools'],['futures','AI future simulator','AI 未来推演','ai-futures'],['tianya','Tianya validation','天涯回声验证','tianya'],['workbench','Practical workbench','实用工具工作台','workbench'],['earn','Earn with AI','AI 赚钱实战','earn'],['mentor','Work mentor','工作导师','mentor'],['create','Create & share','创作与分享','create'],['agents','MCP directory','MCP 工具目录','agents/'],['bpj','BPJ Free-Tier & Quota Directory','白嫖计 AI 免费额度核验库','https://baipiaoji.com/en/?utm_source=agiscorecard&utm_medium=agi_nav','https://baipiaoji.com/?utm_source=agiscorecard_cn&utm_medium=agi_nav']]},
  {en:'Invest & follow',zh:'投资与追踪',links:[['invest','Investment research','投资研究','invest'],['portfolio','12-stock tracker','12 股收益追踪','portfolio-tracker'],['infrastructure','AI infrastructure','AI 产业链研究','ai-infrastructure'],['exposure','Stock exposure tool','持仓敞口工具','ai-stock-exposure']]},
- {en:'Your space',zh:'我的空间',links:[['notebook','Saved views & actions','收藏与行动','future-guide#notebook'],['account','My discussions / join','我的讨论 / 注册','discuss/account'],['members','Membership workspace','会员工作区','members'],['newsletter','Free newsletter','免费周报（英文）','https://agiscorecard.beehiiv.com/subscribe']]}
+ {en:'Your space',zh:'我的空间',links:[['notebook','Saved views & actions','收藏与行动','future-guide#notebook'],['account','My discussions / join','我的讨论 / 注册','discuss/account'],['members','Membership workspace','会员工作区','members'],['newsletter','Weekly 5 digest','每周 5 条周报','/#weekly-digest','/cn#weekly-digest']]}
 ];
 export function sectionFor(pathname){
  const route=pathname.replace(/^\/zh(?=\/)/,'').replace(/\.html$/,'').replace(/\/$/,'')||'/';
- if(route==='/'||route==='/cn')return 'home';
+ if(route==='/'||route==='/cn'||route.startsWith('/use-cases'))return 'home';
  if(route.startsWith('/future-guide'))return 'videos';
  if(route==='/jarvis')return 'jarvis';
  if(/^\/(invest|portfolio-tracker|ai-infrastructure|ai-stock-exposure)/.test(route))return 'invest';

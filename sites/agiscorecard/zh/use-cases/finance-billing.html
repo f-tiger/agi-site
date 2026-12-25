@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261224-v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>财务、税务与账单 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌</title>
+<meta name="description" content="发票对账、银行流水归类、订阅浪费核查与 SEC 财报结构化核对。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
+<link rel="canonical" href="https://agiscorecard.com/zh/use-cases/finance-billing">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/use-cases/finance-billing">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/use-cases/finance-billing">
+<link rel="alternate" hreflang="ja" href="https://agiscorecard.com/ja/use-cases/finance-billing">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/use-cases/finance-billing">
+<meta property="og:site_name" content="AGI Scorecard">
+<meta property="og:title" content="财务、税务与账单 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌">
+<meta property="og:description" content="发票对账、银行流水归类、订阅浪费核查与 SEC 财报结构化核对。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agiscorecard.com/zh/use-cases/finance-billing">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI 记分牌", "item": "https://agiscorecard.com/cn"}, {"@type": "ListItem", "position": 2, "name": "场景分类", "item": "https://agiscorecard.com/zh/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "财务、税务与账单", "item": "https://agiscorecard.com/zh/use-cases/finance-billing"}]}, {"@type": "ItemList", "name": "财务、税务与账单 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "用 Stripe Agent Toolkit 排查逾期账单并草拟收款恢复清单", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#stripe-agent-toolkit-billing-ops"}, {"@type": "ListItem", "position": 2, "name": "让 Agent 写 DuckDB SQL 本地归类全年银行流水（彻底杜绝大模型算错账）", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#duckdb-agent-bank-csv-categorizer"}, {"@type": "ListItem", "position": 3, "name": "直连 SEC EDGAR XBRL 接口精确比对科技巨头季度资本开支与研发投入", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#sec-edgar-companyfacts-diff"}, {"@type": "ListItem", "position": 4, "name": "用确定性脚本自动核对采购单（PO）与供应商商业发票差异", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#po-vs-invoice-two-way-match"}, {"@type": "ListItem", "position": 5, "name": "本地扫描全年 SaaS 与 AI 账单收据，揪出重复订阅与即将自动续费项", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#saas-subscription-audit-agent"}]}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "财务、税务与账单场景目前哪些 AI Agent 用法最稳？", "acceptedAnswer": {"@type": "Answer", "text": "本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：用 Stripe Agent Toolkit 排查逾期账单并草拟收款恢复清单；让 Agent 写 DuckDB SQL 本地归类全年银行流水（彻底杜绝大模型算错账）；直连 SEC EDGAR XBRL 接口精确比对科技巨头季度资本开支与研发投入。"}}, {"@type": "Question", "name": "财务、税务与账单 AI Agent 上线最常见翻车点是什么？", "acceptedAnswer": {"@type": "Answer", "text": "绝不要给自动 Agent 直接开退款（`refunds.create`）或扣款写权限。涉及资金变动一律保留人工二次确认。"}}]}]}</script>
+<link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
+</head>
+<body>
+<header class="agi-header" id="agi-nav" data-nav-version="20261120-mcp" data-nav-language="zh"><div class="agi-header-inner"><a class="agi-brand" href="/cn" aria-label="AGI 记分牌首页" data-nav-destination="home"><span aria-hidden="true">A</span>AGI 记分牌</a><nav class="agi-primary-nav" aria-label="主导航"><a href="/cn" data-nav-destination="home" class="" aria-current="page">首页</a><a href="/zh/future-guide" data-nav-destination="videos" class="" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" class="" >证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" class="" >贾维斯</a><a href="/zh/ai-tools" data-nav-destination="tools" class="agi-nav-extra" >工具</a><a href="/zh/invest" data-nav-destination="invest" class="agi-nav-extra" >投资</a></nav><a class="agi-language" id="language" href="/use-cases/finance-billing" lang="en" aria-label="Switch to English" title="Switch to English" data-nav-language-link="translation">EN</a><details class="agi-menu" id="agi-site-menu"><summary aria-controls="agi-menu-panel"><span class="agi-menu-icon" aria-hidden="true">☰</span><span>全部栏目</span></summary><div class="agi-menu-panel" id="agi-menu-panel"><div class="agi-menu-groups"><section><h2>探索 AI</h2><nav aria-label="探索 AI"><a href="/zh/use-cases/" data-nav-destination="usecases" >Agent 实证用例库</a><a href="/zh/scorecard" data-nav-destination="scorecard" >AGI-2027 记分卡</a><a href="/zh/future-guide" data-nav-destination="videos" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" >预测证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" >贾维斯研究</a><a href="/zh/discuss" data-nav-destination="discuss" >讨论社区</a><a href="/search" data-nav-destination="search" >站内搜索（英文）</a></nav></section><section><h2>工具与工作</h2><nav aria-label="工具与工作"><a href="/zh/ai-tools" data-nav-destination="tools" >AI 工具</a><a href="/zh/ai-futures" data-nav-destination="futures" >AI 未来推演</a><a href="/zh/tianya" data-nav-destination="tianya" >天涯回声验证</a><a href="/zh/workbench" data-nav-destination="workbench" >实用工具工作台</a><a href="/zh/earn" data-nav-destination="earn" >AI 赚钱实战</a><a href="/zh/mentor" data-nav-destination="mentor" >工作导师</a><a href="/zh/create" data-nav-destination="create" >创作与分享</a><a href="/zh/agents/" data-nav-destination="agents" >MCP 工具目录</a><a href="https://baipiaoji.com/?utm_source=agiscorecard_cn&amp;utm_medium=agi_nav" data-nav-destination="bpj" >白嫖计 AI 免费额度核验库</a></nav></section><section><h2>投资与追踪</h2><nav aria-label="投资与追踪"><a href="/zh/invest" data-nav-destination="invest" >投资研究</a><a href="/zh/portfolio-tracker" data-nav-destination="portfolio" >12 股收益追踪</a><a href="/zh/ai-infrastructure" data-nav-destination="infrastructure" >AI 产业链研究</a><a href="/zh/ai-stock-exposure" data-nav-destination="exposure" >持仓敞口工具</a></nav></section><section><h2>我的空间</h2><nav aria-label="我的空间"><a href="/zh/future-guide#notebook" data-nav-destination="notebook" >收藏与行动</a><a href="/zh/discuss/account" data-nav-destination="account" >我的讨论 / 注册</a><a href="/zh/members" data-nav-destination="members" >会员工作区</a><a href="/cn#weekly-digest" data-nav-destination="newsletter" >每周 5 条周报</a></nav></section></div></div></details></div></header>
+<a class="skip-link" href="#main">跳到正文</a>
+<main id="main">
+  <section class="uc-hero">
+    <div class="wrap">
+      <div class="uc-kicker-row">
+        <p class="uc-kicker"><a href="/cn" style="color:var(--green)">← 返回全部 40 条实证用例</a> · <time datetime="2026-12-24">2026-12-24</time></p>
+        <span class="uc-lang-switch" aria-label="Language"><a href="/use-cases/finance-billing" class="" hreflang="en">EN</a><a href="/zh/use-cases/finance-billing" class="is-active" hreflang="zh-Hans">中文</a><a href="/ja/use-cases/finance-billing" class="" hreflang="ja">日本語</a></span>
+      </div>
+      <h1>财务、税务与账单 — Agent 用例库</h1>
+      <p class="uc-hero-lead capsule">发票对账、银行流水归类、订阅浪费核查与 SEC 财报结构化核对。</p>
+      <div class="uc-hero-bar">
+        <div class="uc-sub-box">
+          <div class="uc-sub-title">每周一收到 5 条「实证级 AI Agent 用例」（免费周刊）</div>
+          <p class="uc-sub-copy">只发能抄作业的 Prompt + 真实避坑复盘。双确认订阅，随时 1 键退订，绝无冷邮件。</p>
+          <form class="uc-sub-form" data-uc-sub-form="1" data-sub-loc="uc_topic_finance-billing_zh">
+            <input type="email" name="email" required autocomplete="email" placeholder="输入你的常用邮箱" aria-label="输入你的常用邮箱">
+            <button type="submit" class="uc-btn uc-btn-green">每周发我 5 条</button>
+          </form>
+          <p class="uc-sub-status" data-uc-sub-status="1" role="status" aria-live="polite"></p>
+        </div>
+        <div class="uc-action-box">
+          <div class="uc-stats-row">
+            <span><strong>5</strong> 条实证用例</span>
+          </div>
+          <div class="uc-action-links">
+            <button type="button" class="uc-btn uc-btn-primary" data-open-submit="1">+ 投稿真实用例</button>
+            <a class="uc-btn" href="/zh/use-cases/">场景分类</a>
+          </div>
+        </div>
+      </div>
+      <aside class="uc-sponsor-bar" aria-label="Sponsor and companion tool">
+  <div class="uc-sponsor-copy">
+    <span class="uc-sponsor-badge">同源工具</span>
+    <span class="uc-sponsor-text">SourceRadar — 2026 美中 301 关税/HTS 到岸成本计算与 TradeTwin 出口 AI 体检</span>
+  </div>
+  <div class="uc-sponsor-actions">
+    <a class="uc-btn uc-btn-primary" href="https://source.agiscorecard.com/zh/tradetwin?utm_source=agiscorecard&amp;utm_medium=usecases_bar" target="_blank" rel="noopener">打开计算器 ↗</a>
+    <a class="uc-btn" href="/advertise">自助赞助此位置（$49/周）→</a>
+  </div>
+</aside>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="uc-grid">
+<article class="uc-card" id="stripe-agent-toolkit-billing-ops" data-uc-card="1" data-uc-id="stripe-agent-toolkit-billing-ops" data-uc-cat="finance-billing" data-uc-agents="mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/zh/use-cases/finance-billing">财务、税务与账单</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用 Stripe Agent Toolkit 排查逾期账单并草拟收款恢复清单</h2>
+  <p class="uc-summary">为 Agent 仅开放只读账单权限，自动扫描超 72 小时未付或扣款失败的发票，按失败原因码归类流失风险并供人工复核跟进。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 绝不要给自动 Agent 直接开退款（`refunds.create`）或扣款写权限。涉及资金变动一律保留人工二次确认。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">使用只读 Stripe MCP 工具列出超过 72 小时处于 `open` 或 `past_due` 状态的账单。输出包含客户 ID（日志脱敏）、金额、拒付原因码与建议跟进动作的表格。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="stripe-agent-toolkit-billing-ops">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="stripe-agent-toolkit-billing-ops" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/stripe/agent-toolkit" target="_blank" rel="noopener noreferrer">stripe/agent-toolkit · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="duckdb-agent-bank-csv-categorizer" data-uc-card="1" data-uc-id="duckdb-agent-bank-csv-categorizer" data-uc-cat="finance-billing" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/finance-billing">财务、税务与账单</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>让 Agent 写 DuckDB SQL 本地归类全年银行流水（彻底杜绝大模型算错账）</h2>
+  <p class="uc-summary">不让大模型直接心算金额，而是由 Agent 编写确定性 DuckDB SQL 规则脚本在本地离线处理 CSV 账单，精准汇总重复订阅与可抵扣支出。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 让大模型直接用自然语言加总金额几乎必然出现静默算术错误。所有金额计算必须下沉到 SQL/Python，并人工核查未匹配明细。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">仅查看 `./statements/*.csv` 表头和前 5 行，编写可复用的 DuckDB SQL 脚本 `categorize.sql`，用明确商户正则和 `DECIMAL(12,2)` 求和，输出按类汇总表及待人工确认的 `unclassified.csv`。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="duckdb-agent-bank-csv-categorizer">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="duckdb-agent-bank-csv-categorizer" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener noreferrer">duckdb/duckdb · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="sec-edgar-companyfacts-diff" data-uc-card="1" data-uc-id="sec-edgar-companyfacts-diff" data-uc-cat="finance-billing" data-uc-agents="mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/zh/use-cases/finance-billing">财务、税务与账单</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>直连 SEC EDGAR XBRL 接口精确比对科技巨头季度资本开支与研发投入</h2>
+  <p class="uc-summary">绕过容易识别错列的 PDF 财报，直接按 CIK 与精确 US-GAAP 标签拉取官方 `companyfacts` JSON，核对同口径季度同比与原始备案号。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 上市公司可能跨年切换 XBRL 标签，且 Q2/Q3 的 10-Q 常为年初至今累计数。算单季环比前必须严格校验 `start` 和 `end` 区间天数。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">携带规范 User-Agent 请求 SEC EDGAR `&lt;CIK&gt;` 的 `companyfacts` 接口，提取 `us-gaap` 下资本开支与研发费用标签，按相同财季对齐并导出含备案号（accession）的 CSV。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="sec-edgar-companyfacts-diff">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="sec-edgar-companyfacts-diff" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener noreferrer">SEC EDGAR XBRL API / FilingLens · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="po-vs-invoice-two-way-match" data-uc-card="1" data-uc-id="po-vs-invoice-two-way-match" data-uc-cat="finance-billing" data-uc-agents="mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/zh/use-cases/finance-billing">财务、税务与账单</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用确定性脚本自动核对采购单（PO）与供应商商业发票差异</h2>
+  <p class="uc-summary">将采购单与供应商发票拆成标准 SKU JSON 后交由确定性程序做双联校验，立刻抓出单价偷涨、数量超发与计划外杂费。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 低清晰度扫描件易被大模型把 `0.85` 误读成 `8.50`。付款前必须自动校验「各行小计之和 == 发票总额」再放行电汇。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">按 SKU 比对 `po.json` 与 `invoice.json`，标出所有单价高于 PO、数量超发、币种不一致或新增杂费的行项，输出逐行差异金额与通过/阻断结论。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="po-vs-invoice-two-way-match">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="po-vs-invoice-two-way-match" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://rfqdesk.agiscorecard.com/agent" target="_blank" rel="noopener noreferrer">AGI Scorecard TradeCheck / PO-Invoice Verification · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="saas-subscription-audit-agent" data-uc-card="1" data-uc-id="saas-subscription-audit-agent" data-uc-cat="finance-billing" data-uc-agents="claude-code,chatgpt-agent">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
+      <a class="uc-tag" href="/zh/use-cases/finance-billing">财务、税务与账单</a>
+    </div>
+    <span class="uc-grade">实证实操模式</span>
+  </div>
+  <h2>本地扫描全年 SaaS 与 AI 账单收据，揪出重复订阅与即将自动续费项</h2>
+  <p class="uc-summary">读取本地导出的月度收据文本，自动生成厂商台账、计算近 90 天及年度开销，标出同类重复订阅和 21 天内即将扣款的年付项。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 只看近 90 天流水会漏掉 10 个月前扣款的年付大单。务必拉满 12 个月账单，且绝不要把信用卡/登录态交给 Agent 无人值守点取消。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">读取 `./receipts/` 中已提取的文本收据，生成 `saas_ledger.csv`（含厂商、计费周期、金额、续费日、分类），高亮同类重叠工具及 21 天内将自动续费的账单。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="saas-subscription-audit-agent">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="saas-subscription-audit-agent" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">Anthropic Claude Code Best Practices · 一手出处 ↗</a>
+  </div>
+</article>
+    </div>
+  </section>
+
+  <section class="uc-section" id="faq">
+    <div class="wrap">
+      <h2>收录方法与常见问题</h2>
+      <div class="uc-faq-list">
+<div class="uc-faq-item"><h3 class="faq-q">财务、税务与账单场景目前哪些 AI Agent 用法最稳？</h3><p>本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：用 Stripe Agent Toolkit 排查逾期账单并草拟收款恢复清单；让 Agent 写 DuckDB SQL 本地归类全年银行流水（彻底杜绝大模型算错账）；直连 SEC EDGAR XBRL 接口精确比对科技巨头季度资本开支与研发投入。</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">财务、税务与账单 AI Agent 上线最常见翻车点是什么？</h3><p>绝不要给自动 Agent 直接开退款（`refunds.create`）或扣款写权限。涉及资金变动一律保留人工二次确认。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>按工作场景浏览专题页</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/zh/use-cases/software-devops"><strong>研发与 DevOps</strong><span>带确定性测试门禁的 PR 审查、不稳定测试排查、依赖迁移与故障复盘自动化。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/ops-automation"><strong>运营与自动化</strong><span>Webhook 分诊、工单路由、定时健康巡检与跨系统状态同步流水线。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/research-synthesis"><strong>调研与知识库</strong><span>带原文引用的文献综述、版本变更追踪、竞品拆解与本地知识库整理。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/marketing-growth"><strong>SEO、GEO 与增长</strong><span>技术 SEO 体检、llms.txt 与结构化数据对齐、多端着陆页巡检与合规分发。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/ecommerce-sourcing"><strong>电商与供应链</strong><span>美中 301 关税与 HTS 到岸成本核算、采购单发票比对、召回监控与商品目录清洗。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/personal-admin"><strong>个人行政与文档</strong><span>收件箱分诊、PDF 表单预处理、Obsidian/Markdown 笔记归档与出行日程核对。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/security-compliance"><strong>安全与合规审计</strong><span>开源协议与依赖审计、WCAG 无障碍 DOM 扫描、密钥防泄露检查与 Agent Skill 供应链审查。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="uc-modal-bg" id="ucSubmitModal" hidden>
+  <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="ucModalTitle">
+    <button type="button" class="uc-modal-close" id="ucModalClose" aria-label="Close">×</button>
+    <h2 id="ucModalTitle">投稿一条真实 AI Agent 用例</h2>
+    <p class="uc-sub-copy" style="margin-top:6px">必须附带真实可访问的公开来源链接与诚实的翻车避坑点；投稿统一进审核队列，绝不自动放行垃圾内容。</p>
+    <form id="ucSubmitForm">
+      <div class="uc-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="uc-field"><label for="ucInTitle">用例标题</label><input id="ucInTitle" name="title" required maxlength="140"></div>
+      <div class="uc-field"><label for="ucInAgent">主要 Agent / 工具栈</label><select id="ucInAgent" name="agent"><option value="claude-code">Claude Code</option><option value="codex">Codex CLI</option><option value="gemini-cli">Gemini CLI</option><option value="cursor">Cursor</option><option value="mcp">MCP Servers</option><option value="n8n">n8n Agents</option><option value="chatgpt-agent">ChatGPT / Operator</option><option value="playwright-mcp">Playwright MCP</option><option value="aider">Aider</option><option value="cline">Cline</option><option value="browser-use">Browser-Use</option><option value="cloudflare-agents">Cloudflare Agents</option><option value="perplexity">Perplexity</option><option value="other">Other</option></select></div>
+      <div class="uc-field"><label for="ucInCat">所属场景</label><select id="ucInCat" name="category"><option value="software-devops">研发与 DevOps</option><option value="ops-automation">运营与自动化</option><option value="finance-billing">财务、税务与账单</option><option value="research-synthesis">调研与知识库</option><option value="marketing-growth">SEO、GEO 与增长</option><option value="ecommerce-sourcing">电商与供应链</option><option value="personal-admin">个人行政与文档</option><option value="security-compliance">安全与合规审计</option></select></div>
+      <div class="uc-field"><label for="ucInSrc">一手公开链接（https:// GitHub / 工程博客 / 官方文档）</label><input id="ucInSrc" name="source_url" type="url" required placeholder="https://github.com/..."></div>
+      <div class="uc-field"><label for="ucInPrompt">可直接复用的 Prompt 或命令行模板</label><textarea id="ucInPrompt" name="prompt" required maxlength="900"></textarea></div>
+      <div class="uc-field"><label for="ucInFail">哪里容易翻车？需要人工核对什么？</label><textarea id="ucInFail" name="failure_mode" required maxlength="500"></textarea></div>
+      <div style="margin-top:14px"><button type="submit" class="uc-btn uc-btn-primary" style="width:100%">提交进入核验队列</button></div>
+      <p class="uc-sub-status" id="ucSubmitStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<footer class="uc-footer">
+  <div class="wrap uc-footer-inner">
+    <span>独立、可核查的 AI Agent 实证用例库与 AGI-2027 记分牌。零编造数据。</span>
+    <nav class="uc-footer-links" aria-label="Footer links">
+      <a href="/zh/scorecard">AGI 2027 记分卡</a>
+      <a href="/progress-index">Thesis Tracker</a>
+      <a href="/capital-radar-about">Capital Radar</a>
+      <a href="/agents/">MCP</a>
+      <a href="/use-cases.json">JSON</a>
+      <a href="/use-cases.md">Markdown</a>
+      <a href="/use-cases-feed.xml">RSS</a>
+      <a href="/pricing.md">Pricing (.md)</a>
+      <a href="/advertise">赞助合作</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/zh/use-cases/finance-billing" data-ga4-title="财务、税务与账单 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌"></script></body>
+</html>

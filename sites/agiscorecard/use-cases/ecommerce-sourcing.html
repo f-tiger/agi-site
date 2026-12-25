@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261224-v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>E-Commerce &amp; Sourcing AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard</title>
+<meta name="description" content="HTS/Section 301 landed-cost checks, PO-vs-invoice reconciliation, recall watch, and catalog cleanup. 5 primary-source workflows with copyable prompts and documented failure modes.">
+<link rel="canonical" href="https://agiscorecard.com/use-cases/ecommerce-sourcing">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/use-cases/ecommerce-sourcing">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/use-cases/ecommerce-sourcing">
+<link rel="alternate" hreflang="ja" href="https://agiscorecard.com/ja/use-cases/ecommerce-sourcing">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/use-cases/ecommerce-sourcing">
+<meta property="og:site_name" content="AGI Scorecard">
+<meta property="og:title" content="E-Commerce &amp; Sourcing AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard">
+<meta property="og:description" content="HTS/Section 301 landed-cost checks, PO-vs-invoice reconciliation, recall watch, and catalog cleanup. 5 primary-source workflows with copyable prompts and documented failure modes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agiscorecard.com/use-cases/ecommerce-sourcing">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "Topics", "item": "https://agiscorecard.com/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "E-Commerce & Sourcing", "item": "https://agiscorecard.com/use-cases/ecommerce-sourcing"}]}, {"@type": "ItemList", "name": "E-Commerce & Sourcing AI Agent Use Cases & Failure Modes (5 Verified) | AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Compute 2026 post-IEEPA China-to-US landed cost using live USITC HTS & Section 301 MCP tools", "url": "https://agiscorecard.com/use-cases/ecommerce-sourcing#usitc-hts-section301-landed-cost"}, {"@type": "ListItem", "position": 2, "name": "Screen candidate import SKUs against 365-day CPSC safety recalls before wiring a deposit", "url": "https://agiscorecard.com/use-cases/ecommerce-sourcing#cpsc-recall-pre-po-screen"}, {"@type": "ListItem", "position": 3, "name": "Convert PDF-locked OEM spec sheets into HTML tables, Product JSON-LD, and /llms.txt", "url": "https://agiscorecard.com/use-cases/ecommerce-sourcing#oem-catalog-to-llms-txt"}, {"@type": "ListItem", "position": 4, "name": "Cross-check supplier company names, registered addresses, and domain age before sampling", "url": "https://agiscorecard.com/use-cases/ecommerce-sourcing#supplier-vetting-red-flag-sweep"}, {"@type": "ListItem", "position": 5, "name": "Reconcile weekly gross orders, refunds, and channel net revenue with audit-trail formulas", "url": "https://agiscorecard.com/use-cases/ecommerce-sourcing#ecommerce-weekly-kpi-reconciler"}]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What are the most reliable E-Commerce & Sourcing AI agent workflows today?", "acceptedAnswer": {"@type": "Answer", "text": "All 5 workflows listed here pair a deterministic tool or verification gate with an agent prompt: Compute 2026 post-IEEPA China-to-US landed cost using live USITC HTS & Section 301 MCP tools; Screen candidate import SKUs against 365-day CPSC safety recalls before wiring a deposit; Convert PDF-locked OEM spec sheets into HTML tables, Product JSON-LD, and /llms.txt."}}, {"@type": "Question", "name": "Where do E-Commerce & Sourcing AI agents most commonly fail in production?", "acceptedAnswer": {"@type": "Answer", "text": "LLMs trained on 2025 data still cite struck-down IEEPA tariffs or expired `$800` de minimis rules. Never treat a 4–8 digit candidate HTS hint as a binding CBP 10-digit ruling."}}]}]}</script>
+<link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
+</head>
+<body>
+<header class="agi-header" id="agi-nav" data-nav-version="20261120-mcp" data-nav-language="en"><div class="agi-header-inner"><a class="agi-brand" href="/" aria-label="AGI Scorecard home" data-nav-destination="home"><span aria-hidden="true">A</span>AGI Scorecard</a><nav class="agi-primary-nav" aria-label="Main navigation"><a href="/" data-nav-destination="home" class="" aria-current="page">Home</a><a href="/future-guide" data-nav-destination="videos" class="" >Videos & ideas</a><a href="/progress-index" data-nav-destination="evidence" class="" >Evidence</a><a href="/jarvis" data-nav-destination="jarvis" class="" >Jarvis</a><a href="/ai-tools" data-nav-destination="tools" class="agi-nav-extra" >Tools</a><a href="/invest" data-nav-destination="invest" class="agi-nav-extra" >Invest</a></nav><a class="agi-language" id="language" href="/zh/use-cases/ecommerce-sourcing" lang="zh-Hans" aria-label="切换到中文" title="切换到中文" data-nav-language-link="translation">中文</a><details class="agi-menu" id="agi-site-menu"><summary aria-controls="agi-menu-panel"><span class="agi-menu-icon" aria-hidden="true">☰</span><span>All sections</span></summary><div class="agi-menu-panel" id="agi-menu-panel"><div class="agi-menu-groups"><section><h2>Explore AI</h2><nav aria-label="Explore AI"><a href="/use-cases/" data-nav-destination="usecases" >Agent use cases</a><a href="/scorecard" data-nav-destination="scorecard" >AGI-2027 Scorecard</a><a href="/future-guide" data-nav-destination="videos" >Videos & ideas</a><a href="/progress-index" data-nav-destination="evidence" >Prediction evidence</a><a href="/jarvis" data-nav-destination="jarvis" >Jarvis research</a><a href="/discuss" data-nav-destination="discuss" >Discussions</a><a href="/search" data-nav-destination="search" >Search the site</a></nav></section><section><h2>Tools & work</h2><nav aria-label="Tools & work"><a href="/ai-tools" data-nav-destination="tools" >AI tools</a><a href="/ai-futures" data-nav-destination="futures" >AI future simulator</a><a href="/tianya" data-nav-destination="tianya" >Tianya validation</a><a href="/workbench" data-nav-destination="workbench" >Practical workbench</a><a href="/earn" data-nav-destination="earn" >Earn with AI</a><a href="/mentor" data-nav-destination="mentor" >Work mentor</a><a href="/create" data-nav-destination="create" >Create & share</a><a href="/agents/" data-nav-destination="agents" >MCP directory</a><a href="https://baipiaoji.com/en/?utm_source=agiscorecard&amp;utm_medium=agi_nav" data-nav-destination="bpj" >BPJ Free-Tier & Quota Directory</a></nav></section><section><h2>Invest & follow</h2><nav aria-label="Invest & follow"><a href="/invest" data-nav-destination="invest" >Investment research</a><a href="/portfolio-tracker" data-nav-destination="portfolio" >12-stock tracker</a><a href="/ai-infrastructure" data-nav-destination="infrastructure" >AI infrastructure</a><a href="/ai-stock-exposure" data-nav-destination="exposure" >Stock exposure tool</a></nav></section><section><h2>Your space</h2><nav aria-label="Your space"><a href="/future-guide#notebook" data-nav-destination="notebook" >Saved views & actions</a><a href="/discuss/account" data-nav-destination="account" >My discussions / join</a><a href="/members" data-nav-destination="members" >Membership workspace</a><a href="/#weekly-digest" data-nav-destination="newsletter" >Weekly 5 digest</a></nav></section></div></div></details></div></header>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main">
+  <section class="uc-hero">
+    <div class="wrap">
+      <div class="uc-kicker-row">
+        <p class="uc-kicker"><a href="/" style="color:var(--green)">← All 40 verified use cases</a> · <time datetime="2026-12-24">2026-12-24</time></p>
+        <span class="uc-lang-switch" aria-label="Language"><a href="/use-cases/ecommerce-sourcing" class="is-active" hreflang="en">EN</a><a href="/zh/use-cases/ecommerce-sourcing" class="" hreflang="zh-Hans">中文</a><a href="/ja/use-cases/ecommerce-sourcing" class="" hreflang="ja">日本語</a></span>
+      </div>
+      <h1>E-Commerce &amp; Sourcing — Use Cases</h1>
+      <p class="uc-hero-lead capsule">HTS/Section 301 landed-cost checks, PO-vs-invoice reconciliation, recall watch, and catalog cleanup.</p>
+      <div class="uc-hero-bar">
+        <div class="uc-sub-box">
+          <div class="uc-sub-title">Get the Weekly 5 Verified AI Agent Use Cases (Every Monday)</div>
+          <p class="uc-sub-copy">5 source-backed workflows + copyable prompts + failure modes. Email only — double opt-in, 1-click unsubscribe.</p>
+          <form class="uc-sub-form" data-uc-sub-form="1" data-sub-loc="uc_topic_ecommerce-sourcing_en">
+            <input type="email" name="email" required autocomplete="email" placeholder="you@company.com" aria-label="you@company.com">
+            <button type="submit" class="uc-btn uc-btn-green">Send me the 5</button>
+          </form>
+          <p class="uc-sub-status" data-uc-sub-status="1" role="status" aria-live="polite"></p>
+        </div>
+        <div class="uc-action-box">
+          <div class="uc-stats-row">
+            <span><strong>5</strong> verified cases</span>
+          </div>
+          <div class="uc-action-links">
+            <button type="button" class="uc-btn uc-btn-primary" data-open-submit="1">+ Submit a use case</button>
+            <a class="uc-btn" href="/use-cases/">Topics</a>
+          </div>
+        </div>
+      </div>
+      <aside class="uc-sponsor-bar" aria-label="Sponsor and companion tool">
+  <div class="uc-sponsor-copy">
+    <span class="uc-sponsor-badge">Sister Tool</span>
+    <span class="uc-sponsor-text">SourceRadar — 2026 Post-IEEPA US-China Section 301 / HTS Landed-Cost &amp; 12-Tool MCP</span>
+  </div>
+  <div class="uc-sponsor-actions">
+    <a class="uc-btn uc-btn-primary" href="https://source.agiscorecard.com/landed-cost?utm_source=agiscorecard&amp;utm_medium=usecases_bar" target="_blank" rel="noopener">Open calculator ↗</a>
+    <a class="uc-btn" href="/advertise">Sponsor this slot ($49/wk) →</a>
+  </div>
+</aside>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="uc-grid">
+<article class="uc-card" id="usitc-hts-section301-landed-cost" data-uc-card="1" data-uc-id="usitc-hts-section301-landed-cost" data-uc-cat="ecommerce-sourcing" data-uc-agents="mcp,chatgpt-agent">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
+      <a class="uc-tag" href="/use-cases/ecommerce-sourcing">E-Commerce &amp; Sourcing</a>
+    </div>
+    <span class="uc-grade">Reproducible Repo</span>
+  </div>
+  <h2>Compute 2026 post-IEEPA China-to-US landed cost using live USITC HTS &amp; Section 301 MCP tools</h2>
+  <p class="uc-summary">Calls keyless MCP endpoints backed by USITC HTS candidate headings, USTR Chapter 99 Section 301 additions (7.5%–100%), and CBP MPF/HMF rules instead of trusting outdated 2025 blog formulas.</p>
+  <div class="uc-failure"><strong>Where it breaks:</strong> LLMs trained on 2025 data still cite struck-down IEEPA tariffs or expired `$800` de minimis rules. Never treat a 4–8 digit candidate HTS hint as a binding CBP 10-digit ruling.</div>
+  <details class="uc-prompt-details">
+    <summary>View stealable prompt / workflow blueprint</summary>
+    <pre class="uc-prompt-pre">Call `duty_stack_rules` and `duty_passport` on `https://source.agiscorecard.com/api/mcp` for `&lt;PRODUCT&gt;`. Confirm whether `$800` de minimis is suspended, compute landed unit cost for 500 units ocean freight, and flag if a licensed customs broker binding ruling is required.</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="usitc-hts-section301-landed-cost">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="usitc-hts-section301-landed-cost" aria-pressed="false">☆ Save</button>
+    </div>
+    <a class="uc-source-link" href="https://source.agiscorecard.com/mcp" target="_blank" rel="noopener noreferrer">USITC HTS REST API / SourceRadar MCP · Primary source ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="cpsc-recall-pre-po-screen" data-uc-card="1" data-uc-id="cpsc-recall-pre-po-screen" data-uc-cat="ecommerce-sourcing" data-uc-agents="mcp,n8n">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
+      <a class="uc-tag" href="/use-cases/ecommerce-sourcing">E-Commerce &amp; Sourcing</a>
+    </div>
+    <span class="uc-grade">Reproducible Repo</span>
+  </div>
+  <h2>Screen candidate import SKUs against 365-day CPSC safety recalls before wiring a deposit</h2>
+  <p class="uc-summary">Queries the official CPSC SaferProducts API for matching product categories and hazard types (lithium batteries, choking, burn hazards) so buyers budget lab testing (UL/ASTM/EN71) before ordering.</p>
+  <div class="uc-failure"><strong>Where it breaks:</strong> Zero CPSC recalls in 12 months does not mean a category is unregulated—kids&#x27; products, cosmetics, and lithium cells still carry mandatory lab-testing rules on Amazon and EU GPSR.</div>
+  <details class="uc-prompt-details">
+    <summary>View stealable prompt / workflow blueprint</summary>
+    <pre class="uc-prompt-pre">Query CPSC SaferProducts API for `&lt;PRODUCT_CATEGORY&gt;` recalls in the last 365 days. List top 5 recall hazard mechanisms, affected age/power classes, and required pre-shipment safety certifications to request from the OEM.</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="cpsc-recall-pre-po-screen">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="cpsc-recall-pre-po-screen" aria-pressed="false">☆ Save</button>
+    </div>
+    <a class="uc-source-link" href="https://www.saferproducts.gov/RestWebServices" target="_blank" rel="noopener noreferrer">CPSC SaferProducts Open API · Primary source ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="oem-catalog-to-llms-txt" data-uc-card="1" data-uc-id="oem-catalog-to-llms-txt" data-uc-cat="ecommerce-sourcing" data-uc-agents="claude-code,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/use-cases/ecommerce-sourcing">E-Commerce &amp; Sourcing</a>
+    </div>
+    <span class="uc-grade">Reproducible Repo</span>
+  </div>
+  <h2>Convert PDF-locked OEM spec sheets into HTML tables, Product JSON-LD, and /llms.txt</h2>
+  <p class="uc-summary">Extracts tolerances, materials, certifications, MOQ tiers, and carton dimensions from factory CSV/BOM files into crawlable HTML tables and schema.org `ItemList` JSON-LD so AI procurement bots can cite your factory.</p>
+  <div class="uc-failure"><strong>Where it breaks:</strong> Publishing unverified UL/CE/ISO numbers creates severe B2B legal liability. Leave unverified compliance fields blank rather than letting the agent autofill standard codes.</div>
+  <details class="uc-prompt-details">
+    <summary>View stealable prompt / workflow blueprint</summary>
+    <pre class="uc-prompt-pre">Read `sku_bom.csv`. For each SKU, emit: (1) a clean semantic HTML engineering spec table (zero PDF-only traps), (2) schema.org `Product` + `AggregateOffer` JSON-LD using explicit FOB bands, and (3) a `/llms.txt` catalog index with zero invented certifications.</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="oem-catalog-to-llms-txt">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="oem-catalog-to-llms-txt" aria-pressed="false">☆ Save</button>
+    </div>
+    <a class="uc-source-link" href="https://source.agiscorecard.com/tradetwin" target="_blank" rel="noopener noreferrer">SourceRadar TradeTwin Exporter Compiler · Primary source ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="supplier-vetting-red-flag-sweep" data-uc-card="1" data-uc-id="supplier-vetting-red-flag-sweep" data-uc-cat="ecommerce-sourcing" data-uc-agents="browser-use,chatgpt-agent">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Browser-Use</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
+      <a class="uc-tag" href="/use-cases/ecommerce-sourcing">E-Commerce &amp; Sourcing</a>
+    </div>
+    <span class="uc-grade">Verified Field Pattern</span>
+  </div>
+  <h2>Cross-check supplier company names, registered addresses, and domain age before sampling</h2>
+  <p class="uc-summary">Automates initial supplier desk research by checking WHOIS/domain age, comparing claimed factory addresses against industrial parks, and listing concrete verification questions for a video factory tour.</p>
+  <div class="uc-failure"><strong>Where it breaks:</strong> Desk checks alone cannot detect cloned Gold Supplier storefronts or virtual offices. Always pair pre-screening with a live video walkthrough and third-party pre-shipment inspection before paying the 70% balance.</div>
+  <details class="uc-prompt-details">
+    <summary>View stealable prompt / workflow blueprint</summary>
+    <pre class="uc-prompt-pre">Given supplier domain `&lt;DOMAIN&gt;` and claimed company name `&lt;NAME&gt;`: check domain registration age, extract contact email domain mismatch (free Gmail vs corporate), list all product lines offered (flag trading-company sprawl &gt;5 unrelated verticals), and output a 5-point live video audit script.</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="supplier-vetting-red-flag-sweep">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="supplier-vetting-red-flag-sweep" aria-pressed="false">☆ Save</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use/browser-use · Primary source ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="ecommerce-weekly-kpi-reconciler" data-uc-card="1" data-uc-id="ecommerce-weekly-kpi-reconciler" data-uc-cat="ecommerce-sourcing" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/use-cases/ecommerce-sourcing">E-Commerce &amp; Sourcing</a>
+    </div>
+    <span class="uc-grade">Reproducible Repo</span>
+  </div>
+  <h2>Reconcile weekly gross orders, refunds, and channel net revenue with audit-trail formulas</h2>
+  <p class="uc-summary">Processes exported store order CSVs via Python so cancelled orders are excluded, refunds are subtracted consistently, and causal claims (&#x27;ads drove growth&#x27;) are kept strictly separate from raw observations.</p>
+  <div class="uc-failure"><strong>Where it breaks:</strong> Mixing gross order counts with net revenue across channels or ignoring cross-week refunds silently inflates ROAS. Lock the accounting window boundary before computing WoW deltas.</div>
+  <details class="uc-prompt-details">
+    <summary>View stealable prompt / workflow blueprint</summary>
+    <pre class="uc-prompt-pre">Load `orders.csv` with Python `csv`/`decimal`. Filter strictly `financial_status == &#x27;paid&#x27;`, compute `net_revenue = gross_paid - refunds` by channel for current vs prior week, and output a Markdown table plus a list of excluded cancelled/pending row IDs.</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="ecommerce-weekly-kpi-reconciler">Copy prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="ecommerce-weekly-kpi-reconciler" aria-pressed="false">☆ Save</button>
+    </div>
+    <a class="uc-source-link" href="https://agiscorecard.com/ai-weekly-report" target="_blank" rel="noopener noreferrer">Shopify Sales Report Definitions / AGI Reporting Checklist · Primary source ↗</a>
+  </div>
+</article>
+    </div>
+  </section>
+
+  <section class="uc-section" id="faq">
+    <div class="wrap">
+      <h2>Methodology &amp; FAQ</h2>
+      <div class="uc-faq-list">
+<div class="uc-faq-item"><h3 class="faq-q">What are the most reliable E-Commerce &amp; Sourcing AI agent workflows today?</h3><p>All 5 workflows listed here pair a deterministic tool or verification gate with an agent prompt: Compute 2026 post-IEEPA China-to-US landed cost using live USITC HTS &amp; Section 301 MCP tools; Screen candidate import SKUs against 365-day CPSC safety recalls before wiring a deposit; Convert PDF-locked OEM spec sheets into HTML tables, Product JSON-LD, and /llms.txt.</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">Where do E-Commerce &amp; Sourcing AI agents most commonly fail in production?</h3><p>LLMs trained on 2025 data still cite struck-down IEEPA tariffs or expired `$800` de minimis rules. Never treat a 4–8 digit candidate HTS hint as a binding CBP 10-digit ruling.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>Browse by job category</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/use-cases/software-devops"><strong>Software &amp; DevOps</strong><span>Automated PR reviews, flaky-test triage, migrations, and incident runbooks with deterministic test gates.</span></a>
+<a class="uc-topic-card" href="/use-cases/ops-automation"><strong>Ops &amp; Automation</strong><span>Webhook triage, ticket routing, cron health checks, and multi-system sync pipelines.</span></a>
+<a class="uc-topic-card" href="/use-cases/finance-billing"><strong>Finance, Tax &amp; Billing</strong><span>Invoice reconciliation, CSV statement categorization, subscription audits, and SEC filing lookups.</span></a>
+<a class="uc-topic-card" href="/use-cases/research-synthesis"><strong>Research &amp; Knowledge</strong><span>Source-cited literature reviews, changelog digests, competitive tracking, and local vault synthesis.</span></a>
+<a class="uc-topic-card" href="/use-cases/marketing-growth"><strong>SEO, GEO &amp; Growth</strong><span>Technical SEO audits, llms.txt &amp; Schema parity, landing-page QA, and structured release distribution.</span></a>
+<a class="uc-topic-card" href="/use-cases/personal-admin"><strong>Personal Admin &amp; Docs</strong><span>Inbox triage, PDF form prep, Obsidian/Markdown cleanup, and travel/appointment checklists.</span></a>
+<a class="uc-topic-card" href="/use-cases/security-compliance"><strong>Security &amp; Compliance</strong><span>Dependency/license audits, WCAG DOM scanning, secret leak sweeps, and agent skill supply-chain checks.</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="uc-modal-bg" id="ucSubmitModal" hidden>
+  <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="ucModalTitle">
+    <button type="button" class="uc-modal-close" id="ucModalClose" aria-label="Close">×</button>
+    <h2 id="ucModalTitle">Submit a verified AI agent use case</h2>
+    <p class="uc-sub-copy" style="margin-top:6px">Every submission requires a real public source URL and an honest failure mode. Entries go to our review queue (never auto-published).</p>
+    <form id="ucSubmitForm">
+      <div class="uc-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="uc-field"><label for="ucInTitle">Workflow title</label><input id="ucInTitle" name="title" required maxlength="140"></div>
+      <div class="uc-field"><label for="ucInAgent">Primary agent / stack</label><select id="ucInAgent" name="agent"><option value="claude-code">Claude Code</option><option value="codex">Codex CLI</option><option value="gemini-cli">Gemini CLI</option><option value="cursor">Cursor</option><option value="mcp">MCP Servers</option><option value="n8n">n8n Agents</option><option value="chatgpt-agent">ChatGPT / Operator</option><option value="playwright-mcp">Playwright MCP</option><option value="aider">Aider</option><option value="cline">Cline</option><option value="browser-use">Browser-Use</option><option value="cloudflare-agents">Cloudflare Agents</option><option value="perplexity">Perplexity</option><option value="other">Other</option></select></div>
+      <div class="uc-field"><label for="ucInCat">Category</label><select id="ucInCat" name="category"><option value="software-devops">Software &amp; DevOps</option><option value="ops-automation">Ops &amp; Automation</option><option value="finance-billing">Finance, Tax &amp; Billing</option><option value="research-synthesis">Research &amp; Knowledge</option><option value="marketing-growth">SEO, GEO &amp; Growth</option><option value="ecommerce-sourcing">E-Commerce &amp; Sourcing</option><option value="personal-admin">Personal Admin &amp; Docs</option><option value="security-compliance">Security &amp; Compliance</option></select></div>
+      <div class="uc-field"><label for="ucInSrc">Primary source URL (https:// GitHub, HN, blog, or docs)</label><input id="ucInSrc" name="source_url" type="url" required placeholder="https://github.com/..."></div>
+      <div class="uc-field"><label for="ucInPrompt">Stealable starter prompt or exact command</label><textarea id="ucInPrompt" name="prompt" required maxlength="900"></textarea></div>
+      <div class="uc-field"><label for="ucInFail">Where does it break / what needs human review?</label><textarea id="ucInFail" name="failure_mode" required maxlength="500"></textarea></div>
+      <div style="margin-top:14px"><button type="submit" class="uc-btn uc-btn-primary" style="width:100%">Submit for verification</button></div>
+      <p class="uc-sub-status" id="ucSubmitStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<footer class="uc-footer">
+  <div class="wrap uc-footer-inner">
+    <span>Independent, source-verified AI agent directory &amp; AGI-2027 Scorecard. Zero fabricated benchmarks.</span>
+    <nav class="uc-footer-links" aria-label="Footer links">
+      <a href="/scorecard">AGI 2027 Scorecard</a>
+      <a href="/progress-index">Thesis Tracker</a>
+      <a href="/capital-radar-about">Capital Radar</a>
+      <a href="/agents/">MCP</a>
+      <a href="/use-cases.json">JSON</a>
+      <a href="/use-cases.md">Markdown</a>
+      <a href="/use-cases-feed.xml">RSS</a>
+      <a href="/pricing.md">Pricing (.md)</a>
+      <a href="/advertise">Sponsor</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/use-cases/ecommerce-sourcing" data-ga4-title="E-Commerce &amp; Sourcing AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard"></script></body>
+</html>
