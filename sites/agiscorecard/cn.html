@@ -1,659 +1,1079 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261224-v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Google tag (gtag.js) -->
-
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-FZXLMBB5QB');
-</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2316a06a'/%3E%3C/svg%3E">
-<title>AI 视频、观点与 AGI 倒计时 | AGI 记分牌</title>
-<meta name="description" content="按工作、学习、商业与未来预判浏览 AI 访谈和博主视频。阅读观点总结、直接观看原片，追踪 AGI 倒计时与预测证据。">
-<meta property="og:title" content="AI 视频、观点与 AGI 倒计时 | AGI 记分牌">
-<meta property="og:description" content="按工作、学习、商业与未来预判浏览 AI 访谈和博主视频。阅读观点总结、直接观看原片，追踪 AGI 倒计时与预测证据。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>实证级 AI Agent 用例库、可复制 Prompt 与避坑指南 | AGI 记分牌</title>
+<meta name="description" content="40 条带一手出处与翻车边界的 Claude Code / Codex / Gemini CLI / MCP / n8n 真实工作流，附免费每周 5 条周刊与 AGI-2027 记分卡。">
+<link rel="canonical" href="https://agiscorecard.com/cn">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/cn">
+<link rel="alternate" hreflang="ja" href="https://agiscorecard.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/">
+<meta property="og:site_name" content="AGI Scorecard">
+<meta property="og:title" content="实证级 AI Agent 用例库、可复制 Prompt 与避坑指南 | AGI 记分牌">
+<meta property="og:description" content="40 条带一手出处与翻车边界的 Claude Code / Codex / Gemini CLI / MCP / n8n 真实工作流，附免费每周 5 条周刊与 AGI-2027 记分卡。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/cn">
-<link rel="canonical" href="https://agiscorecard.com/cn">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="dns-prefetch" href="https://www.googletagmanager.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #fafbfd; --bg2: #ffffff; --bg3: #f2f4f9;
-    --border: #e8ebf1; --border2: #d8dde7;
-    --text: #1c1f26; --muted: #6b7280; --dim: #9aa0ab;
-    --long: #0f9d63; --long-bg: #ecf8f2;
-    --short: #e0483e; --short-bg: #fdf0ef;
-    --gold: #b8801f; --gold-bg: #fbf5e8;
-    --serif: 'Noto Serif SC', serif;
-    --sans: 'Noto Sans SC', sans-serif;
-    --mono: 'JetBrains Mono', monospace;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: linear-gradient(180deg, #f4f6fb 0%, #fafbfd 320px); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.85; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
-  header { border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(250,251,253,.92); backdrop-filter: blur(12px); z-index: 50; }
-  .header-inner { max-width: 720px; margin: 0 auto; padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; }
-  .logo { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; }
-  .logo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--long); }
-  .lang-switch { font-size: 12px; color: var(--muted); border: 1px solid var(--border2); border-radius: 6px; padding: 4px 10px; }
-  .hero { padding: 54px 0 40px; text-align: center; }
-  .eyebrow { font-size: 13px; letter-spacing: 0.12em; color: var(--gold); font-weight: 700; margin-bottom: 20px; }
-  .hero h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(1.9rem, 5.5vw, 2.9rem); line-height: 1.32; }
-  .hero h1 .long-t { color: var(--long); }
-  .hero h1 .short-t { color: var(--short); }
-  .hero-sub { margin-top: 22px; font-size: 15.5px; color: var(--muted); line-height: 1.95; }
-  .hero-sub strong { color: var(--text); font-weight: 700; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 40px 0; }
-  .split-side { padding: 24px 20px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(28,34,52,.05); }
-  .split-side.long { background: var(--long-bg); border-color: #cdeadd; }
-  .split-side.short { background: var(--short-bg); border-color: #f6d3d0; }
-  .split-label { font-size: 12px; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 8px; }
-  .split-side.long .split-label { color: var(--long); }
-  .split-side.short .split-label { color: var(--short); }
-  .split-headline { font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.5; margin-bottom: 12px; color: var(--text); }
-  .split-detail { font-size: 13.5px; color: #4b5563; line-height: 1.8; }
-  .split-detail strong { color: var(--text); }
-  @media (max-width: 540px) { .split { grid-template-columns: 1fr; } }
-  section { padding: 32px 0; border-top: 1px solid var(--border); }
-  h2 { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; margin-bottom: 18px; }
-  p { margin-bottom: 16px; color: #374151; }
-  .lead { font-size: 17px; color: var(--text); }
-  strong { color: var(--text); font-weight: 700; }
-  .hl-long { color: var(--long); font-weight: 700; }
-  .hl-short { color: var(--short); font-weight: 700; }
-  .htable { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0 6px; }
-  .htable th { text-align: left; padding: 10px 12px; font-size: 12px; color: var(--muted); font-weight: 500; border-bottom: 2px solid var(--border2); }
-  .htable th.r, .htable td.r { text-align: right; font-family: var(--mono); }
-  .htable td { padding: 12px; border-bottom: 1px solid var(--border); }
-  .htable tr:last-child td { border-bottom: none; }
-  .tag { font-size: 11px; padding: 3px 9px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
-  .tag.long { color: var(--long); background: var(--long-bg); }
-  .tag.short { color: var(--short); background: var(--short-bg); }
-  .src-note { font-size: 12px; color: var(--dim); margin-top: 12px; line-height: 1.7; }
-  .score-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin: 8px 0 4px; }
-  .score-cell { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 18px 10px; text-align: center; box-shadow: 0 2px 8px rgba(28,34,52,.04); }
-  .score-num { font-family: var(--mono); font-size: 1.9rem; font-weight: 700; line-height: 1; }
-  .score-cell.ok .score-num { color: var(--long); }
-  .score-cell.wrong .score-num { color: var(--short); }
-  .score-cell.open .score-num { color: var(--gold); }
-  .score-cell.pend .score-num { color: var(--muted); }
-  .score-lbl { font-size: 12px; color: var(--muted); margin-top: 7px; }
-  @media (max-width: 540px) { .score-grid { grid-template-columns: repeat(2,1fr); } }
-  .more { margin: 30px 0 8px; padding: 22px; background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; text-align: center; }
-  .more p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
-  .more-link { display: inline-block; font-size: 14px; color: var(--long); font-weight: 700; border-bottom: 1.5px solid var(--long); padding-bottom: 1px; }
-  .disclaimer { font-size: 12px; color: var(--dim); line-height: 1.85; border-top: 1px solid var(--border); padding: 22px 0 44px; }
-  footer { border-top: 1px solid var(--border); padding: 24px 0; font-size: 12px; color: var(--dim); text-align: center; }
-
-  /* chain map */
-  .chain { margin: 8px 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-  .chain-row { border-bottom: 1px solid var(--border); }
-  .chain-row:last-child { border-bottom: none; }
-  .chain-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; cursor: pointer; transition: background .15s; user-select: none; }
-  .chain-head:hover { background: var(--bg2); }
-  .chain-idx { font-family: var(--mono); font-size: 13px; color: var(--dim); font-weight: 700; }
-  .chain-name { font-family: var(--serif); font-size: 16px; font-weight: 700; flex: 1; }
-  .chain-toggle { font-family: var(--mono); font-size: 20px; color: var(--muted); width: 20px; text-align: center; }
-  .chain-body { max-height: 0; overflow: hidden; transition: max-height .3s ease; padding: 0 18px; }
-  .chain-row.open .chain-body { max-height: 240px; padding-bottom: 16px; }
-  .chain-desc { font-size: 14px; color: #4b5563; margin-bottom: 10px; }
-  .chain-cos { font-size: 13px; color: var(--muted); background: var(--bg2); border-radius: 8px; padding: 10px 12px; line-height: 1.7; }
-
-  /* holdings viz */
-  .viz-tabs { display: flex; gap: 8px; margin: 4px 0 18px; }
-  .viz-tab { font-family: var(--sans); font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 8px; border: 1px solid var(--border2); background: var(--bg); color: var(--muted); cursor: pointer; transition: all .15s; }
-  .viz-tab.active[data-side="long"] { background: var(--long-bg); color: var(--long); border-color: var(--long); }
-  .viz-tab.active[data-side="short"] { background: var(--short-bg); color: var(--short); border-color: var(--short); }
-  .viz-bars { display: flex; flex-direction: column; gap: 12px; }
-  .viz-row { display: grid; grid-template-columns: 140px 1fr 64px; align-items: center; gap: 12px; }
-  .viz-name { font-size: 13px; color: var(--text); }
-  .viz-track { height: 22px; background: var(--bg3); border-radius: 5px; overflow: hidden; }
-  .viz-fill { height: 100%; border-radius: 5px; transition: width .6s cubic-bezier(.2,.8,.2,1); }
-  .viz-val { font-family: var(--mono); font-size: 13px; font-weight: 700; text-align: right; }
-  @media (max-width: 540px) { .viz-row { grid-template-columns: 90px 1fr 56px; gap: 8px; } .viz-name { font-size: 12px; } }
-
-  /* calculator */
-  .calc { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-  .calc-input label { font-size: 13px; color: var(--muted); }
-  .calc-amount { font-family: var(--mono); font-size: 2rem; font-weight: 700; color: var(--text); margin: 6px 0 16px; }
-  .calc input[type=range] { width: 100%; accent-color: var(--long); height: 6px; cursor: pointer; }
-  .calc-results { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
-  .calc-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; }
-  .calc-label { font-size: 13px; color: #4b5563; }
-  .calc-val { font-family: var(--mono); font-size: 17px; font-weight: 700; }
-  .calc-note { font-size: 12px; color: var(--dim); line-height: 1.7; margin-top: 16px; margin-bottom: 0; }
-
-  /* timeline */
-  .timeline { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-  .tl-nav { display: flex; border-bottom: 1px solid var(--border); }
-  .tl-dot { flex: 1; font-family: var(--mono); font-size: 13px; font-weight: 700; padding: 14px 6px; border: none; background: var(--bg2); color: var(--muted); cursor: pointer; border-right: 1px solid var(--border); transition: all .15s; }
-  .tl-dot:last-child { border-right: none; }
-  .tl-dot.active { background: var(--text); color: #fff; }
-  .tl-content { padding: 22px; }
-  .tl-size { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--long); margin-bottom: 10px; }
-  .tl-text { font-size: 14px; color: #374151; margin: 0; line-height: 1.8; }
-@media(max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}table td,table th{white-space:normal;min-width:92px}}
-</style>
-<link rel="stylesheet" href="/community-assets/home.css?v=1">
-<script type="module" src="/community-assets/home.mjs?v=1"></script>
-<link rel="stylesheet" href="/home-focus/focus.css?v=20261220-r1">
-<script type="module" src="/home-focus/focus.js?v=1"></script>
-<!-- discovery-schema:start -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://agiscorecard.com/#publisher", "name": "The AGI Scorecard", "url": "https://agiscorecard.com/", "logo": "https://agiscorecard.com/og-image.png"}, {"@type": "WebSite", "@id": "https://agiscorecard.com/#website", "name": "The AGI Scorecard", "url": "https://agiscorecard.com/", "publisher": {"@id": "https://agiscorecard.com/#publisher"}}, {"@type": "WebPage", "@id": "https://agiscorecard.com/cn#webpage", "url": "https://agiscorecard.com/cn", "name": "AI 视频、观点与 AGI 倒计时 | AGI 记分牌", "description": "按工作、学习、商业与未来预判浏览 AI 访谈和博主视频。阅读观点总结、直接观看原片，追踪 AGI 倒计时与预测证据。", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://agiscorecard.com/#website"}, "mainEntity": {"@id": "https://agiscorecard.com/#dataset"}}, {"@type": "Dataset", "@id": "https://agiscorecard.com/#dataset", "name": "AGI-2027 Thesis Tracker", "description": "It summarizes 8 Situational Awareness predictions in our published ledger. The 2026-09-06 reading is 62.5/100: 3 supportive, 4 unresolved and 1 refuted. It is not a general benchmark of all AI capabilities.", "url": "https://agiscorecard.com/", "dateModified": "2026-09-06", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@id": "https://agiscorecard.com/#publisher"}, "isAccessibleForFree": true, "measurementTechnique": "Mean of the 8 verdict weights (supportive=1, unresolved/open/pending=0.5, refuted=0) x100. An editorial composite of the published verdicts, not a probability.", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://agiscorecard.com/data.json"}]}, {"@type": "FAQPage", "@id": "https://agiscorecard.com/cn#faq", "inLanguage": "zh-CN", "mainEntity": [{"@type": "Question", "name": "AGI 命题追踪指数衡量什么？", "acceptedAnswer": {"@type": "Answer", "text": "它汇总《态势感知》的 8 项预测在本站公开台账中的判定。2026-09-06 的记录为 62.5/100：3 项支持、4 项未决、1 项反驳。它不是衡量所有 AI 能力的通用基准。"}}, {"@type": "Question", "name": "62.5 分代表 AGI 有 62.5% 的发生概率吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。每项判定等权计算：支持取 1、未决取 0.5、反驳取 0，平均值乘以 100。这是编辑判定的综合分数，不是概率预测，也不表示 AGI 已经实现。"}}, {"@type": "Question", "name": "怎样复算或引用这个分数？", "acceptedAnswer": {"@type": "Answer", "text": "读取 data.json 中的 predictions 与 thesisTracker，按公开权重复算；用 index-history.json 核对历史。引用时写明 AGI Scorecard、台账日期 2026-09-06 和原始数据链接。数据采用 CC BY 4.0；网站改版日期不能替代证据日期。"}}, {"@type": "Question", "name": "AGI 倒计时到零就代表 AGI 实现了吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。倒计时指向 2027 年 1 月 1 日 00:00 UTC，即观察窗口的开始，不是 AGI 到来的保证。本站对“2027 年底前实现”预测的判定截止为 2028 年 1 月 1 日，仍需核对公开证据。"}}, {"@type": "Question", "name": "怎样参与 AGI 时间投票？", "acceptedAnswer": {"@type": "Answer", "text": "在首页倒计时下方选择一个时间段，即可查看预测类型与历史作答分布，并复制、分享或在本机保存判断。无需注册。分布统计的是作答次数，可能重复，不代表独立人数或民意调查。"}}]}]}</script>
-<!-- discovery-schema:end -->
-<meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://agiscorecard.com/og-image.png">
-<meta name="twitter:image" content="https://agiscorecard.com/og-image.png">
-<meta name="twitter:title" content="AI 视频、观点与 AGI 倒计时 | AGI 记分牌">
-<meta name="twitter:description" content="按工作、学习、商业与未来预判浏览 AI 访谈和博主视频。阅读观点总结、直接观看原片，追踪 AGI 倒计时与预测证据。">
-<script type="module" src="/evidence-assets/evidence.js"></script>
-<script type="module" src="/home-focus/countdown.js"></script>
-<script type="module" src="/home-focus/vote.js"></script>
-<script type="module" src="/home-focus/media.mjs?v=20261003-daily1"></script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="实证级 AI Agent 用例库、可复制 Prompt 与避坑指南 | AGI 记分牌">
+<meta name="twitter:description" content="40 条带一手出处与翻车边界的 Claude Code / Codex / Gemini CLI / MCP / n8n 真实工作流，附免费每周 5 条周刊与 AGI-2027 记分卡。">
+<link rel="alternate" type="application/rss+xml" title="AGI Scorecard Verified AI Agent Use Cases" href="https://agiscorecard.com/use-cases-feed.xml">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://agiscorecard.com/#website", "name": "AGI Scorecard", "url": "https://agiscorecard.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "真实世界用 AI Agent 跑通的 40 个工作流 — 以及它们在哪翻车。", "item": "https://agiscorecard.com/cn"}]}, {"@type": "ItemList", "name": "实证级 AI Agent 用例库、可复制 Prompt 与避坑指南 | AGI 记分牌", "numberOfItems": 40, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "在 GitHub Actions 里自动排查 PR 报错并生成最小修复补丁", "url": "https://agiscorecard.com/zh/use-cases/software-devops#claude-code-ci-pr-triage"}, {"@type": "ListItem", "position": 2, "name": "用 Codex CLI 分批迁移废弃 SDK 接口并沙盒回归测试", "url": "https://agiscorecard.com/zh/use-cases/software-devops#codex-cli-legacy-migration"}, {"@type": "ListItem", "position": 3, "name": "用 Playwright MCP 自动巡检 375px 移动端溢出与控制台报错", "url": "https://agiscorecard.com/zh/use-cases/software-devops#playwright-mcp-visual-regression"}, {"@type": "ListItem", "position": 4, "name": "通过 Sentry MCP 将线上堆栈直连 IDE 复现并编写回归测试", "url": "https://agiscorecard.com/zh/use-cases/software-devops#sentry-mcp-incident-triage"}, {"@type": "ListItem", "position": 5, "name": "用 Aider 架构师/编辑双模型分工大幅压低代码修改 Token 成本", "url": "https://agiscorecard.com/zh/use-cases/software-devops#aider-architect-editor-split"}, {"@type": "ListItem", "position": 6, "name": "用 n8n 自动分诊 GitHub Issue、打标签并生成复现追问草稿", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#n8n-github-issue-triage"}, {"@type": "ListItem", "position": 7, "name": "基于 Cloudflare Agents SDK 构建有状态的接口与证书巡检守卫", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#cloudflare-agents-scheduled-monitor"}, {"@type": "ListItem", "position": 8, "name": "通过 GitHub MCP 从合并 PR 自动生成面向用户的发布日志", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#github-mcp-release-notes"}, {"@type": "ListItem", "position": 9, "name": "通过邮件 Webhook 自动抑制硬退信与投诉地址保护域名信誉", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#n8n-bounce-hygiene-sync"}, {"@type": "ListItem", "position": 10, "name": "用 Gemini CLI 非交互模式每天早上一句话汇总夜间失败任务", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#gemini-cli-cron-log-digest"}, {"@type": "ListItem", "position": 11, "name": "用 Stripe Agent Toolkit 排查逾期账单并草拟收款恢复清单", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#stripe-agent-toolkit-billing-ops"}, {"@type": "ListItem", "position": 12, "name": "让 Agent 写 DuckDB SQL 本地归类全年银行流水（彻底杜绝大模型算错账）", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#duckdb-agent-bank-csv-categorizer"}, {"@type": "ListItem", "position": 13, "name": "直连 SEC EDGAR XBRL 接口精确比对科技巨头季度资本开支与研发投入", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#sec-edgar-companyfacts-diff"}, {"@type": "ListItem", "position": 14, "name": "用确定性脚本自动核对采购单（PO）与供应商商业发票差异", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#po-vs-invoice-two-way-match"}, {"@type": "ListItem", "position": 15, "name": "本地扫描全年 SaaS 与 AI 账单收据，揪出重复订阅与即将自动续费项", "url": "https://agiscorecard.com/zh/use-cases/finance-billing#saas-subscription-audit-agent"}, {"@type": "ListItem", "position": 16, "name": "从最近 7 天 Obsidian 日记与提交记录自动生成带双向链接的周报", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#obsidian-vault-weekly-synthesis"}, {"@type": "ListItem", "position": 17, "name": "每周自动对比 15 家 AI 厂商官方定价与更新日志的真实变动", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#firecrawl-changelog-competitor-watch"}, {"@type": "ListItem", "position": 18, "name": "用“撰写-核验分离”双节点流程自动踢除研究报告里的无出处幻觉句", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#langgraph-citation-research-pipeline"}, {"@type": "ListItem", "position": 19, "name": "限定官方域名检索，生成带核实日期和「未公开」标注的竞品对比矩阵", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#perplexity-deep-briefing-matrix"}, {"@type": "ListItem", "position": 20, "name": "把新 arXiv 论文快速拆成 1 页可复现性与基准漏洞审计单", "url": "https://agiscorecard.com/zh/use-cases/research-synthesis#paper-to-repro-checklist"}]}, {"@type": "Dataset", "name": "Verified AI Agent Use Cases & Failure Modes Ledger", "description": "Every entry links to a real public repository, official workflow reference, or reproducible open-source pattern. No fabricated user metrics or invented revenue numbers. Every card states an explicit failure mode and the human verification boundary required before production use.", "url": "https://agiscorecard.com/use-cases.json", "dateModified": "2026-12-24", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://agiscorecard.com/use-cases.json"}]}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "AGI 记分牌上的 AI Agent 用例如何核实？", "acceptedAnswer": {"@type": "Answer", "text": "每条用例必须绑定真实公开的 GitHub 仓库、官方文档或可复现工程指南，并强制写出「翻车边界与人工复核点」。我们严禁编造虚构收益或匿名爽文案例。"}}, {"@type": "Question", "name": "原来的 AGI-2027 记分卡与倒计时去哪了？", "acceptedAnswer": {"@type": "Answer", "text": "全部内容 100% 无损保留在专属页 /zh/scorecard（英文 /scorecard），包括 62.5/100 命题指数、2027 倒计时、5 选投票与 8 项预测打分；原有 /data.json、/progress-index、/mcp 等接口与深度文章路径完全不变。"}}, {"@type": "Question", "name": "「每周 5 条实证用例」周刊怎么发？", "acceptedAnswer": {"@type": "Answer", "text": "填写邮箱后会立刻通过 mail.agiscorecard.com 收到一封含 5 条入门 Prompt 与确认链接的欢迎信；确认后每周一收到精选 5 条用例，支持邮件客户端 1 键退订与硬退信自动清理。"}}, {"@type": "Question", "name": "AI 编程助手能通过 MCP 直接检索这个用例库吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。直接连接 https://agiscorecard.com/mcp 调用只读工具 search_agent_use_cases，或免鉴权拉取 https://agiscorecard.com/use-cases.json 与 /use-cases.md。"}}]}]}</script>
 <link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
-<body class="focus-home focus-zh">
-<header class="agi-header" id="agi-nav" data-nav-version="20261120-mcp" data-nav-language="zh"><div class="agi-header-inner"><a class="agi-brand" href="/cn" aria-label="AGI 记分牌首页" data-nav-destination="home"><span aria-hidden="true">A</span>AGI 记分牌</a><nav class="agi-primary-nav" aria-label="主导航"><a href="/cn" data-nav-destination="home" class="" aria-current="page">首页</a><a href="/zh/future-guide" data-nav-destination="videos" class="" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" class="" >证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" class="" >贾维斯</a><a href="/zh/ai-tools" data-nav-destination="tools" class="agi-nav-extra" >工具</a><a href="/zh/invest" data-nav-destination="invest" class="agi-nav-extra" >投资</a></nav><a class="agi-language" id="language" href="/" lang="en" aria-label="Switch to English" title="Switch to English" data-nav-language-link="translation">EN</a><details class="agi-menu" id="agi-site-menu"><summary aria-controls="agi-menu-panel"><span class="agi-menu-icon" aria-hidden="true">☰</span><span>全部栏目</span></summary><div class="agi-menu-panel" id="agi-menu-panel"><div class="agi-menu-groups"><section><h2>探索 AI</h2><nav aria-label="探索 AI"><a href="/zh/future-guide" data-nav-destination="videos" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" >预测证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" >贾维斯研究</a><a href="/zh/discuss" data-nav-destination="discuss" >讨论社区</a><a href="/search" data-nav-destination="search" >站内搜索（英文）</a></nav></section><section><h2>工具与工作</h2><nav aria-label="工具与工作"><a href="/zh/ai-tools" data-nav-destination="tools" >AI 工具</a><a href="/zh/ai-futures" data-nav-destination="futures" >AI 未来推演</a><a href="/zh/tianya" data-nav-destination="tianya" >天涯回声验证</a><a href="/zh/workbench" data-nav-destination="workbench" >实用工具工作台</a><a href="/zh/earn" data-nav-destination="earn" >AI 赚钱实战</a><a href="/zh/mentor" data-nav-destination="mentor" >工作导师</a><a href="/zh/create" data-nav-destination="create" >创作与分享</a><a href="/zh/agents/" data-nav-destination="agents" >MCP 工具目录</a><a href="https://baipiaoji.com/?utm_source=agiscorecard_cn&amp;utm_medium=agi_nav" data-nav-destination="bpj" >白嫖计 AI 免费额度核验库</a></nav></section><section><h2>投资与追踪</h2><nav aria-label="投资与追踪"><a href="/zh/invest" data-nav-destination="invest" >投资研究</a><a href="/zh/portfolio-tracker" data-nav-destination="portfolio" >12 股收益追踪</a><a href="/zh/ai-infrastructure" data-nav-destination="infrastructure" >AI 产业链研究</a><a href="/zh/ai-stock-exposure" data-nav-destination="exposure" >持仓敞口工具</a></nav></section><section><h2>我的空间</h2><nav aria-label="我的空间"><a href="/zh/future-guide#notebook" data-nav-destination="notebook" >收藏与行动</a><a href="/zh/discuss/account" data-nav-destination="account" >我的讨论 / 注册</a><a href="/zh/members" data-nav-destination="members" >会员工作区</a><a href="https://agiscorecard.beehiiv.com/subscribe" data-nav-destination="newsletter" >免费周报（英文）</a></nav></section></div></div></details></div></header>
-<div class="wrap">
-<!-- home-focus:start -->
-<section class="focus-intro home-editorial" aria-labelledby="focus-title" data-release="agi-focus-20261001">
-<div class="home-opening"><div><h1 id="focus-title">看懂 AI 的变化，找到你的下一步。</h1><p class="home-lead">从一条值得看的观点开始，了解工作、学习与未来正在发生什么。</p></div><a class="focus-primary" href="/zh/future-guide" data-home-action="library">探索视频与观点 ↗</a></div>
-<div class="home-stats" id="home-stats"><span><strong>1190</strong> 条视频</span><a href="/zh/future-guide?media=audio#fresh" data-home-action="audio"><strong>342</strong> 条音频</a><span><strong>30</strong> 条已核对观点</span></div>
-<div class="home-hero-grid"><div class="home-feature-column"><section class="home-siteready home-builder-strip" id="siteready-entry" aria-labelledby="home-siteready-title">
-<article class="home-builder-card home-builder-primary">
-<p class="home-siteready-label">SiteReady AI · 独立站无障碍与 AI 搜索秒级预检</p>
-<h2 id="home-siteready-title">输入网址，秒查 DOM 无障碍与 llms.txt 就绪度</h2>
-<form class="home-builder-form" action="https://siteready.agiscorecard.com/" method="get" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home" data-slot-position="agi_cn_home" onsubmit="var i=this.querySelector('[name=url]');if(i&&i.value.trim()&&!/^https?:\/\//i.test(i.value.trim()))i.value='https://'+i.value.trim();">
-<label class="home-builder-label" for="agi-siteready-url-zh">待检测的公开网址</label>
-<div class="home-builder-row"><input id="agi-siteready-url-zh" type="text" inputmode="url" name="url" required placeholder="yourdomain.com（自动补全 https://）" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false"><input type="hidden" name="utm_source" value="agiscorecard_cn"><input type="hidden" name="utm_medium" value="cn_home"><input type="hidden" name="utm_campaign" value="builder_strip"><button type="submit" class="focus-primary">免费秒检网站 ↗</button></div>
-</form>
-<nav class="home-bofu-strip" data-rsi-sr-bofu-bridge="1" aria-label="出海合规与 AI 搜索专项直检"><span class="home-bofu-kicker">专项直检：</span><a href="https://siteready.agiscorecard.com/woocommerce-ai-shopping-rescue" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">WooCommerce AI 购物搜索救援 ↗</a><a href="https://siteready.agiscorecard.com/benchmarks" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">独立站 AI 就绪度实测基准 ↗</a><a href="https://siteready.agiscorecard.com/eu-battery" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">欧盟电池护照 DPP 二维码 (2027-02-18) ↗</a><a href="https://siteready.agiscorecard.com/eu-battery-passport-qr-generator" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">电池护照 GS1 二维码生成器 ↗</a><a href="https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">GS1 Digital Link 扫码校验 ↗</a><a href="https://siteready.agiscorecard.com/de/lieferanten-batteriepass-check" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">德语供应商电池护照自检 ↗</a><a href="https://siteready.agiscorecard.com/bfsg-accessibility-checker" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">BFSG / WCAG 2.2 AA 无障碍检测 ↗</a><a href="https://siteready.agiscorecard.com/eu-battery/tools/bfsg-statement-generator" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">BFSG 无障碍声明生成器 ↗</a><a href="https://siteready.agiscorecard.com/ai-agent-readiness-checker" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">AI Agent 就绪度与 CI 检测 ↗</a><a href="https://siteready.agiscorecard.com/llms-txt-generator" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">2026.11 llms.txt v2.1 生成器 ↗</a></nav>
-<p class="home-builder-note">覆盖约 35% 可机器自动检测的 WCAG 2.2 AA DOM 项与脱敏 llms.txt v2.1 预览；属工程自检工具，非法律意见。<a href="https://siteready.agiscorecard.com/?utm_source=agiscorecard_cn&amp;utm_medium=cn_home&amp;utm_campaign=builder_strip" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">打开扫描台 ↗</a></p>
-</article>
-<article class="home-builder-card home-builder-companion">
-<p class="home-siteready-label">白嫖计 BPJ · AI 编程订阅与免费额度核验库</p>
-<h3>官方出处核验：Codex、Claude Code 与 API 免费上限</h3>
-<p>按任务对比 AI 工具免费额度、撞墙限制、商用条款与 API 防爆表预算计算器，每条记录附厂商出处与核查日期。</p>
-<div class="home-builder-links"><a class="focus-secondary" href="https://baipiaoji.com/coding-access/?utm_source=agiscorecard_cn&amp;utm_medium=cn_home" target="_blank" rel="noopener">AI 编程订阅与中转对比 ↗</a><a class="home-builder-textlink" href="https://baipiaoji.com/?utm_source=agiscorecard_cn&amp;utm_medium=cn_home" target="_blank" rel="noopener">进入白嫖计免费额度库 ↗</a></div>
-</article>
-<nav class="home-bofu-strip home-e4-bridge" data-rsi-e4-geo-bridge="1" aria-label="SourceRadar 2026 跨境关税与选品毛利数据"><span class="home-bofu-kicker">SourceRadar 跨境选品与美国关税：</span><a href="https://source.agiscorecard.com/hts" target="_blank" rel="noopener">HTS 与 301 条款拆解矩阵 ↗</a><a href="https://source.agiscorecard.com/packs" target="_blank" rel="noopener">31 款选品与关税情报包 ↗</a><a href="https://source.agiscorecard.com/sourcing-margins" target="_blank" rel="noopener">31 款毛利与头程测算基线 ↗</a><a href="https://source.agiscorecard.com/landed-cost" target="_blank" rel="noopener" data-matrix-bridge="sourceradar">2026 美国到岸成本计算器 ↗</a></nav>
-</section><section class="focus-evidence-desk" id="evidence-desk" aria-labelledby="desk-heading"><h2 id="desk-heading">最新证据核对</h2><p><time datetime="2026-11-25">2026-11-25</time> · <a href="/zh/will-agi-arrive-2027#review-2026-11-25" data-focus-action="asset_agi2027" class="">2027 年预测仍未决。查阅 11 月的自主研发证据。</a></p><p><time datetime="2026-11-25">2026-11-25</time> · <a href="/zh/did-open-source-ai-fade#review-2026-11-25" data-focus-action="asset_open" class="">开放权重差距：区分 5 月测量和 11 月方法更新。</a></p><p class="focus-boundary">判定与分数沿用台账 2026-09-06。</p><nav aria-label="更多证据"><a href="/zh/progress-index#cite-evidence" data-focus-action="asset_progress" class="">分数与历史</a><a href="/zh/ai-and-your-job#cite-evidence" data-focus-action="asset_work" class="">工作变化的证据</a></nav></section><div id="home-feature"><article class="home-feature" data-home-feature="ueLPr_YjAnY" data-home-edition="2026-12-08"><div class="home-poster"><div class="home-poster-fallback" aria-hidden="true"><span>IBM Technology</span><strong>IBM Technology</strong><small></small></div><img src="https://i.ytimg.com/vi/ueLPr_YjAnY/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"><button type="button" data-home-video="ueLPr_YjAnY" data-player-title="DevSecOps for AI Coding Agents: Why Scanning Isn’t Enough" aria-label="观看：DevSecOps for AI Coding Agents: Why Scanning Isn’t Enough"><span aria-hidden="true">▶</span>直接观看</button></div><div class="home-feature-copy"><p class="home-eyebrow">最新视频 <span>英文原片 · <time datetime="2026-12-07">2026-12-07</time></span></p><h2><a href="/zh/future-guide?watch=ueLPr_YjAnY#fresh" data-home-action="latest">DevSecOps for AI Coding Agents: Why Scanning Isn’t Enough</a></h2><p class="home-review-label">IBM Technology · 出版方简介 · 观点总结待核对</p><p lang="en">Learn more about DevSecOps here → Secure code is only part of securing AI development. Jeff Crume explains how DevSecOps governs AI coding agents…</p><div class="home-feature-actions"><a href="/zh/future-guide?watch=ueLPr_YjAnY#fresh" data-home-action="latest">打开这期视频 ↗</a><a href="https://www.youtube.com/watch?v=ueLPr_YjAnY" target="_blank" rel="noopener">原视频 ↗</a></div></div></article></div></div><aside class="home-outlook" aria-label="AGI 倒计时与投票"><section class="focus-countdown" id="milestones" aria-labelledby="countdown-title" data-release="agi-countdown-20261002" data-countdown-target="2027-01-01T00:00:00Z" data-countdown-lang="zh">
-<h2 id="countdown-title">AGI 2027 倒计时</h2>
-<div class="focus-clock" role="timer" aria-live="off" aria-label="距离 2027 年元旦的剩余时间"><div class="focus-clock-unit"><span id="cd-days" class="focus-clock-number">—</span><span class="focus-clock-unit-label">天</span></div><div class="focus-clock-unit"><span id="cd-hours" class="focus-clock-number">—</span><span class="focus-clock-unit-label">时</span></div><div class="focus-clock-unit"><span id="cd-min" class="focus-clock-number">—</span><span class="focus-clock-unit-label">分</span></div><div class="focus-clock-unit"><span id="cd-sec" class="focus-clock-number">—</span><span class="focus-clock-unit-label">秒</span></div></div>
-<p class="focus-clock-date">观察节点：<time datetime="2027-01-01T00:00:00Z">2027-01-01 00:00 UTC</time></p>
-<p class="focus-clock-note">追踪 2027 年窗口的开启，不代表 AGI 会在当天到来。本站对“2027 年底前实现”预测的判定截止为 2028-01-01。</p>
-<div class="focus-clock-links"><a href="#vote">你认为哪年实现？参与投票</a><button type="button" id="cd-pause" aria-pressed="false" hidden>暂停计时</button></div>
-<details class="focus-clock-embed"><summary>把倒计时或实时 SVG 徽章嵌入你的网站 / README</summary><p><a href="/widget.html">预览倒计时组件</a> · <a href="/badge">全部 3 款实时 SVG 徽章</a></p><p style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><img src="/badge/agi-2027.svg" alt="AGI by 2027" height="20" loading="lazy"><img src="/badge/scorecard.svg" alt="Scorecard tally" height="20" loading="lazy"><img src="/badge/thesis-tracker.svg" alt="Thesis Tracker" height="20" loading="lazy"></p><code id="home-embed-iframe">&lt;iframe src="https://agiscorecard.com/widget" width="360" height="200" style="border:0;border-radius:12px" title="AGI 2027 countdown" loading="lazy"&gt;&lt;/iframe&gt;</code><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"><button type="button" style="min-height:44px;padding:6px 12px;cursor:pointer;" onclick="var c=this.closest('details').querySelector('code');if(c&&navigator.clipboard){navigator.clipboard.writeText(c.textContent);this.textContent='已复制 ✓';}">复制 iframe 代码</button><button type="button" style="min-height:44px;padding:6px 12px;cursor:pointer;" onclick="if(navigator.clipboard){navigator.clipboard.writeText('[![AGI-2027 Thesis Tracker](https://agiscorecard.com/badge/thesis-tracker.svg)](https://agiscorecard.com/progress-index?utm_source=badge)');this.textContent='已复制 ✓';}">复制 README 徽章 Markdown</button></div></details>
-<noscript><p class="focus-clock-note">启用 JavaScript 可显示实时倒计时；观察节点如上。</p></noscript>
-</section><section class="focus-poll" id="vote" aria-labelledby="vote-title" data-home-vote="zh" data-release="agi-vote-20261002">
-<h2 id="vote-title">你认为 AGI 会在哪年到来？</h2>
-<p>投下一票，看看你的 AGI 类型与大家的选择。无需注册。</p>
-<div class="focus-vote-options" role="group" aria-label="选择时间"><button type="button" data-vote="accelerationist" aria-pressed="false">2025–26</button><button type="button" data-vote="true-believer" aria-pressed="false">2027</button><button type="button" data-vote="realist" aria-pressed="false">2028–30</button><button type="button" data-vote="skeptic" aria-pressed="false">2030 年代</button><button type="button" data-vote="contrarian" aria-pressed="false">永不 / 2040+</button></div>
-<div id="vote-result" hidden><h3 id="vote-verdict" aria-live="polite"></h3><div id="vote-crowd" aria-live="polite"></div>
-<div class="focus-vote-actions"><button type="button" id="vote-share">邀请朋友投票</button><button type="button" id="vote-copy">复制我的判断</button><button type="button" id="vote-lock">保存判断（本机）</button></div>
-<p id="vote-status" role="status"></p><textarea id="vote-copy-fallback" readonly hidden aria-label="手动复制的分享内容"></textarea>
-<p><a href="https://agiscorecard.beehiiv.com/subscribe?utm_source=agiscorecard&amp;utm_medium=post_vote" id="vote-subscribe">关注预测是否兑现</a> · <a href="/zh/will-agi-arrive-2027#cite-evidence">核对判定条件</a></p></div>
-<p id="vote-saved" hidden></p><p class="focus-vote-note">统计为已记录的匿名作答次数，可能包含重复，不代表独立人数或民意调查。</p>
-<noscript><p>请启用 JavaScript 参与投票。</p></noscript>
-</section></aside></div>
-<section class="home-capital" aria-labelledby="home-capital-title" data-capital-radar-entry>
-<div class="home-capital-copy"><p class="home-capital-label">硅谷 AI 资本雷达</p><h2 id="home-capital-title">沿着资本，观察 AI 的下一步。</h2><p>融资与创业线索、时序变化、经过回测的预测。注册 AGI 免费账号后进入你的资本观察台。</p><nav class="home-capital-sectors" aria-label="选择关注赛道"><a href="/capital-radar?sector=agents" data-focus-action="capital_agents" class="">AI Agent</a><a href="/capital-radar?sector=models" data-focus-action="capital_models" class="">基础模型</a><a href="/capital-radar?sector=robotics" data-focus-action="capital_robotics" class="">机器人</a><a href="/capital-radar?sector=infrastructure" data-focus-action="capital_infrastructure" class="">基础设施</a></nav></div>
-<div class="home-capital-entry"><a href="/capital-radar" data-focus-action="capital_open" class="focus-primary">进入资本雷达</a><a href="/capital-radar-about" data-focus-action="capital_method" class="">了解来源与预测方法</a><small>每条回到来源；历史不足，不发布预测。</small></div>
-</section>
-<div id="home-feed"><section class="focus-future" id="home-videos" data-release="agi-home-library-20261003" aria-labelledby="home-videos-heading"><div class="home-section-heading"><div><h2 id="home-videos-heading">从你关心的问题，看见下一步。</h2><p>访谈、博主视频与研究解说，按观点主题持续整理。</p></div><a href="/zh/future-guide" data-home-action="library">浏览全部视频 ↗</a></div><nav class="home-topics" aria-label="按观点主题浏览视频"><a href="/zh/future-guide?topic=work#fresh" data-home-action="topic">工作与智能体<span>687</span></a><a href="/zh/future-guide?topic=learn#fresh" data-home-action="topic">学习与能力<span>492</span></a><a href="/zh/future-guide?topic=earn#fresh" data-home-action="topic">商业与创作<span>389</span></a><a href="/zh/future-guide?topic=family#fresh" data-home-action="topic">教育与家庭<span>49</span></a><a href="/zh/future-guide?topic=understand#fresh" data-home-action="topic">AI 进展<span>716</span></a><a href="/zh/future-guide?topic=forecast#fresh" data-home-action="topic">未来预判<span>211</span></a></nav><div class="home-section-heading home-latest-heading"><h3>最新中文视频</h3><a href="/zh/future-guide?lang=zh&order=newest#fresh" data-home-action="latest">查看更多 ↗</a></div><div class="home-latest-grid" data-home-picks-day="2026-12-08"><article class="home-latest-card" data-home-pick="M9jLT8Q0dXM"><a class="home-thumb" href="/zh/future-guide?watch=M9jLT8Q0dXM#fresh" data-home-action="latest"><span class="home-thumb-fallback">硅谷 101</span><img src="https://i.ytimg.com/vi/M9jLT8Q0dXM/hqdefault.jpg" loading="lazy" width="480" height="360" alt="" referrerpolicy="no-referrer"><span class="home-thumb-play" aria-hidden="true">▶</span></a><p class="home-video-meta">硅谷 101 <time datetime="2026-12-04">2026-12-04</time></p><h3><a href="/zh/future-guide?watch=M9jLT8Q0dXM#fresh" data-home-action="latest">硅谷疯狂且失灵的估值体系，与Neolabs的未来｜对话Menlo Ventures合伙人Deedy Das 【101视频播客】</a></h3><p class="home-review-label">观点总结待核对</p></article><article class="home-latest-card" data-home-pick="YRm4UuK-_tY"><a class="home-thumb" href="/zh/future-guide?watch=YRm4UuK-_tY#fresh" data-home-action="latest"><span class="home-thumb-fallback">硅谷 101</span><img src="https://i.ytimg.com/vi/YRm4UuK-_tY/hqdefault.jpg" loading="lazy" width="480" height="360" alt="" referrerpolicy="no-referrer"><span class="home-thumb-play" aria-hidden="true">▶</span></a><p class="home-video-meta">硅谷 101 <time datetime="2026-12-03">2026-12-03</time></p><h3><a href="/zh/future-guide?watch=YRm4UuK-_tY#fresh" data-home-action="latest">“世界模型may work、WAM不work”？硅谷聊机器人的下一步｜硅谷101年度线下大会</a></h3><p class="home-review-label">观点总结待核对</p></article><article class="home-latest-card" data-home-pick="1Ogy04Rv7Wg"><a class="home-thumb" href="/zh/future-guide?watch=1Ogy04Rv7Wg#fresh" data-home-action="latest"><span class="home-thumb-fallback">硅谷 101</span><img src="https://i.ytimg.com/vi/1Ogy04Rv7Wg/hqdefault.jpg" loading="lazy" width="480" height="360" alt="" referrerpolicy="no-referrer"><span class="home-thumb-play" aria-hidden="true">▶</span></a><p class="home-video-meta">硅谷 101 <time datetime="2026-11-28">2026-11-28</time></p><h3><a href="/zh/future-guide?watch=1Ogy04Rv7Wg#fresh" data-home-action="latest">个人智能体，究竟是一门好生意吗？｜对话Grokbot、Harvey、Creao AI及Pokee AI【Alignment 2026】</a></h3><p class="home-review-label">观点总结待核对</p></article><article class="home-latest-card" data-home-pick="yvV2svDKAEA"><a class="home-thumb" href="/zh/future-guide?watch=yvV2svDKAEA#fresh" data-home-action="latest"><span class="home-thumb-fallback">硅谷 101 播客</span><img src="https://i.ytimg.com/vi/yvV2svDKAEA/hqdefault.jpg" loading="lazy" width="480" height="360" alt="" referrerpolicy="no-referrer"><span class="home-thumb-play" aria-hidden="true">▶</span></a><p class="home-video-meta">硅谷 101 播客 <time datetime="2026-11-23">2026-11-23</time></p><h3><a href="/zh/future-guide?watch=yvV2svDKAEA#fresh" data-home-action="latest">E259｜机械神教与反人性策略：华尔街量化巨头的AI之路</a></h3><p class="home-review-label">观点总结待核对</p></article></div><p class="home-rotation-note">本期内容 · <time data-home-edition-date datetime="2026-12-08">2026-12-08</time> · 按原始发布时间排序 · 来源检查后更新</p><p class="home-sync-note">最近检查 <time datetime="2026-12-07T12:10:08Z">2026-12-07 12:10:08 UTC</time> · 每日检查来源；观点总结经核对后另行发布。</p></section></div>
-<section class="home-next"><div><h2>看完之后，继续追问。</h2><p>收藏观点、核对证据，或让贾维斯围绕你的问题继续研究。</p></div><nav><a href="/zh/future-guide#notebook" data-home-action="notebook">我的收藏与行动</a><a href="/zh/jarvis" data-home-action="jarvis">让贾维斯继续研究</a></nav></section>
-<div class="home-evidence"><div><h2>用证据检验未来。</h2><p>追踪《态势感知》的 8 项预测，了解哪些已兑现、哪些仍有待观察。</p><div class="focus-actions"><a href="/zh/progress-index" data-focus-action="hero_evidence" class="focus-secondary">查看预测证据</a><a href="#grade-game" data-focus-action="hero_grade" class="focus-secondary">给出我的判断</a></div></div><aside class="focus-reading"><p>AGI-2027 命题追踪指数</p><div class="focus-score">62.5<span>/100</span></div><p>判定综合分数，不是 AGI 发生概率。</p><p class="focus-date">台账日期 <time datetime="2026-09-06">2026-09-06</time></p></aside></div>
-</section>
-<!-- home-focus:end -->
-<!-- discovery-citation:start -->
-<section class="focus-citation" id="evidence-summary" data-release="agi-discovery-20261001" aria-label="证据摘要与引用"><p class="capsule">它汇总《态势感知》的 8 项预测在本站公开台账中的判定。2026-09-06 的记录为 62.5/100：3 项支持、4 项未决、1 项反驳。它不是衡量所有 AI 能力的通用基准。</p><details><summary>引用这份台账</summary><p>AGI 记分牌，《AGI-2027 命题追踪指数》，台账日期 2026-09-06，62.5/100。 <a href="/data.json">https://agiscorecard.com/data.json</a></p><p>按 CC BY 4.0 署名引用；保留记录日期与判定的不确定性。</p></details><nav><a href="/zh/progress-index">方法与历史</a><a href="/data.json">原始数据 JSON</a><a href="/calibration">核验记录（英文）</a><a href="/about">编辑方法与独立性（英文）</a></nav></section>
-<!-- discovery-citation:end -->
-<!-- agi-bofu-bridge:start --><aside class="agi-article-bofu-bridge" data-agi-bofu-bridge="1" data-rsi-sr-bofu-bridge="1" aria-label="AI 搜索时代生存自检 · 零注册免登录" style="margin:1.35rem auto 1.75rem;max-width:960px;padding:1.1rem 1.25rem;border-radius:12px;background:var(--bg2,rgba(15,23,42,.65));border:1px solid var(--border,rgba(124,106,245,.38));color:var(--text,#f8fafc);line-height:1.5;box-sizing:border-box;"><div style="font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent,#8b5cf6);margin-bottom:4px;">AI 搜索时代生存自检 · 零注册免登录</div><div style="font-size:16px;font-weight:700;color:var(--text,#f8fafc);margin-bottom:6px;">AI 能力加速迭代：ChatGPT 与 Claude 能抓取并推荐你的网站吗？</div><p style="margin:0 0 11px;font-size:13.5px;color:var(--muted,#94a3b8);">实测 273 个站点中 0% 通过最新 Nov 2026 <code>llms.txt</code> v2.1 规范。输入网址秒级检测 AI 代理可读性与无障碍 DOM 合规度：</p><form action="https://siteready.agiscorecard.com/ai-agent-readiness-checker" method="get" target="_blank" data-siteready-cta="agi_banner" onsubmit="var i=this.querySelector('[name=url]');if(i&amp;&amp;i.value.trim()&amp;&amp;!/^https?:\/\//i.test(i.value.trim()))i.value='https://'+i.value.trim();" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;"><label for="agi-bofu-url" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">输入要检测的公开网址</label><input id="agi-bofu-url" name="url" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="url" required placeholder="https://your-site.example" style="flex:1 1 210px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--border,rgba(148,163,184,.35));background:var(--bg,#0b0f19);color:var(--text,#f8fafc);font-size:16px;box-sizing:border-box;"><input type="hidden" name="utm_source" value="agiscorecard"><input type="hidden" name="utm_medium" value="article_bofu"><button type="submit" style="min-height:44px;padding:8px 16px;border-radius:8px;border:none;background:var(--accent,#7c6af5);color:#ffffff;font-weight:700;font-size:13.5px;cursor:pointer;">免费运行 SiteReady 体检 ↗</button></form><nav aria-label="相关自检工具与可嵌入徽章" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;"><a href="https://siteready.agiscorecard.com/vs/profound" target="_blank" rel="noopener" data-siteready-cta="inline" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:8px;background:rgba(124,106,245,.16);border:1px solid rgba(124,106,245,.45);color:var(--text,#f8fafc);font-size:13px;font-weight:600;text-decoration:none;box-sizing:border-box;">Profound 自助替代方案 ($9.90+) ↗</a><a href="https://siteready.agiscorecard.com/woocommerce-ai-shopping-rescue" target="_blank" rel="noopener" data-siteready-cta="inline" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:8px;background:transparent;border:1px solid var(--border,rgba(148,163,184,.35));color:var(--text,#f8fafc);font-size:13px;font-weight:600;text-decoration:none;box-sizing:border-box;">独立站 AI 导购（UCP/ACP）体检 ↗</a><a href="https://siteready.agiscorecard.com/benchmarks" target="_blank" rel="noopener" data-siteready-cta="inline" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:8px;background:transparent;border:1px solid var(--border,rgba(148,163,184,.35));color:var(--text,#f8fafc);font-size:13px;font-weight:600;text-decoration:none;box-sizing:border-box;">273 站 AI 搜索实测基准 ↗</a><a href="https://source.agiscorecard.com/tariff-shock-index" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:8px;background:transparent;border:1px solid var(--border,rgba(148,163,184,.35));color:var(--text,#f8fafc);font-size:13px;font-weight:600;text-decoration:none;box-sizing:border-box;">2026 美中关税冲击与召回榜 ↗</a><a href="https://source.agiscorecard.com/hts" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:8px;background:transparent;border:1px solid var(--border,rgba(148,163,184,.35));color:var(--text,#f8fafc);font-size:13px;font-weight:600;text-decoration:none;box-sizing:border-box;">SourceRadar HTS 与关税矩阵 ↗</a><a href="https://baipiaoji.com/" target="_blank" rel="noopener" data-matrix-bridge="baipiaoji" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:8px;background:transparent;border:1px solid var(--border,rgba(148,163,184,.35));color:var(--text,#f8fafc);font-size:13px;font-weight:600;text-decoration:none;box-sizing:border-box;">白嫖计：实测免费 AI 视频与 API 额度看板 ↗</a><a href="/badge" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:8px;background:transparent;border:1px solid var(--border,rgba(148,163,184,.35));color:var(--text,#f8fafc);font-size:13px;font-weight:600;text-decoration:none;box-sizing:border-box;">嵌入实时 AGI 徽章与倒计时组件 →</a><a href="/widget.html" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:8px;background:transparent;border:1px solid var(--border,rgba(148,163,184,.35));color:var(--text,#f8fafc);font-size:13px;font-weight:600;text-decoration:none;box-sizing:border-box;">AGI 2027 倒计时 Widget →</a></nav><p style="margin:0;font-size:11.5px;color:var(--muted,#94a3b8);">注：自动化 DOM 检测覆盖约 35% 机器可测 WCAG 2.2 AA DOM 规则，非法律意见。 · <a href="https://x.com/Edison4Tp" target="_blank" rel="noopener noreferrer" data-matrix-bridge="x_edison4tp" style="color:var(--accent,#8b5cf6);text-decoration:underline;font-weight:600;">关注 @Edison4Tp (X) 追踪每周评测更新 ↗</a></p></aside><!-- agi-bofu-bridge:end -->
-
-<!-- home-grade:start -->
-<section class="focus-grade section" id="grade-game" aria-labelledby="grade-title" data-grade-lang="zh">
-<h2 id="grade-title">你会给这 8 项预测打几分？</h2>
-<p>逐项选择已兑现、未决或落空，得到你的分数与台账的分歧。无需注册。</p>
-<p class="focus-boundary">权重：已兑现 1、未决 0.5、落空 0；各项等权取平均。</p>
-<button type="button" id="gg-start" class="focus-secondary">开始逐项判断</button>
-<div id="gg-wrap" hidden><p id="gg-status" role="status"></p><div id="gg-rows"></div><p id="gg-live" aria-live="polite"></p>
-<div id="gg-result" hidden><h3>我的分数 <span id="gg-score"></span>/100</h3><p id="gg-verdict-line"></p><div id="gg-diffs"></div>
-<div class="focus-actions"><button type="button" id="gg-copy" class="focus-primary">复制判断摘要</button><a href="/zh/progress-index" data-focus-action="grade_evidence" class="focus-secondary">核对台账</a><button type="button" id="gg-reset" class="focus-secondary">重新判断</button></div>
-<p id="gg-copy-status" role="status"></p><textarea id="gg-copy-fallback" readonly hidden aria-label="可手动复制的结果"></textarea>
-<p class="focus-boundary">每项选择与分数仅在本页计算；统计只记录开始、完成及复制成功，不包含你的评分。复制内容是文字摘要与页面链接，不会生成公开个人档案。</p><p><a href="https://agiscorecard.beehiiv.com/subscribe" onclick="gtag('event','subscribe_click',{location:'grade_result'});">登记邮箱，关注判定变化</a></p></div></div>
-<noscript><p>请启用 JavaScript 使用评分；你仍可阅读 <a href="/zh/progress-index">完整台账与方法</a>。</p></noscript>
-</section>
-<!-- home-grade:end -->
-<section id="community-home" class="community-home community-zh" data-lang="zh" aria-labelledby="community-home-title"><h2 id="community-home-title">AI 到底改变了什么？一起讨论。</h2><p>分享工具实测，讨论 AGI 的未来，交流工作变化。公开阅读，免费注册后发言与关注。</p><div class="community-topics"><a href="/zh/discuss/tool-evidence"><small>AI 工具实测</small>哪个 AI 工作流经得起真实任务？</a><a href="/zh/discuss/agi-flip-condition"><small>AI 的未来</small>什么证据会改变你的 AGI 时间判断？</a><a href="/zh/discuss/work-changed"><small>AI 与工作</small>你的工作里，哪一部分真的改变了？</a></div><p>社区刚开放，以上为编辑开场话题。用户投稿审核后公开。</p><div class="community-actions"><a class="community-primary" href="/zh/discuss">进入讨论区</a><a href="/zh/discuss/account">免费注册 / 我的讨论</a></div></section>
-<div id="directory">  <!-- 赚钱工具（站长 2026-08-16「这个赚钱工具应该是在首页凸显」）:全站唯一一个
-       输出结果是「多少钱」的工具，所以给整块，不是目录里的一行。 -->
-  <a href="https://compass.agiscorecard.com/zh/track-record" target="_blank" rel="noopener"
-     onclick="gtag('event','invest_tool_click',{location:'cn_home_trackrecord'});"
-     style="display:block; background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--long); border-radius:0 14px 14px 0; padding:15px 18px; margin:10px 0 14px; text-decoration:none;"><div style="font-size:12px;color:var(--muted);">2026-09-28 · 历史毛收益模拟</div><div style="font-weight:700;font-size:19px;margin:6px 0;">公开持仓的历史模拟：收益与风险要一起看</div><p style="font-size:14px;color:var(--muted);">申报日后的首个交易日收盘计价，排除期权，完整价格覆盖。历史毛收益未扣成本，不是实盘盈利或未来收益证明。</p><div style="font-size:26px;font-weight:800;">+179.5%</div><div style="font-size:13px;color:var(--muted);">德鲁肯米勒 AI 切片 / 同窗 QQQ +55.5% / 巴菲特 +34.6%<br>2024-08-15 → 2026-08-17</div><div style="margin-top:10px;font-weight:600;">核对方法与逐期记录 →</div></a>
-
-<!-- earn-discovery:start --><aside aria-label="用 AI 赚钱：视频实战库" style="max-width:960px;margin:28px auto;padding:24px;border:1px solid #d9dce3;background:#f7f7f8;color:#1b2030;border-radius:12px"><h2 style="font-size:24px;margin:0 0 10px"><a href="/zh/earn" style="color:#002fa7">用 AI 赚钱：视频实战库</a></h2><p style="margin:0">精选教程、项目方案、含人工与返工的成本测算。免费观看，免费导出交付计划。</p></aside><!-- earn-discovery:end -->
-  <!-- 中文区目录（镜像 EN #directory：默认收进语义折叠面板，防 360px 移动端链接墙过长） -->
-  <details class="agi-fold-wall">
-    <summary>展开全站导航目录（研究、免费工具与 13F 持仓追踪）</summary>
-    <div class="agi-fold-body">
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:0;">
-    <div style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:12px 14px;">
-      <div style="font-weight:700; font-size:13.5px; margin-bottom:6px;">📊 研究</div>
-      <div style="display:flex; flex-direction:column; gap:4px; font-size:13px;">
-        <a href="/zh/progress-index" style="color:var(--long); font-weight:600;" onclick="gtag('event','index_click',{location:'cn_directory'});">AGI 真实进度：62.5 分</a>
-        <a href="/zh/was-aschenbrenner-right" style="color:#4b5563;">他的预言兑现了几条</a>
-        <a href="/zh/will-agi-arrive-2027" style="color:#4b5563;">AGI 2027 会来吗</a>
+<body>
+<header class="agi-header" id="agi-nav" data-nav-version="20261120-mcp" data-nav-language="zh"><div class="agi-header-inner"><a class="agi-brand" href="/cn" aria-label="AGI 记分牌首页" data-nav-destination="home"><span aria-hidden="true">A</span>AGI 记分牌</a><nav class="agi-primary-nav" aria-label="主导航"><a href="/cn" data-nav-destination="home" class="" aria-current="page">首页</a><a href="/zh/future-guide" data-nav-destination="videos" class="" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" class="" >证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" class="" >贾维斯</a><a href="/zh/ai-tools" data-nav-destination="tools" class="agi-nav-extra" >工具</a><a href="/zh/invest" data-nav-destination="invest" class="agi-nav-extra" >投资</a></nav><a class="agi-language" id="language" href="/" lang="en" aria-label="Switch to English" title="Switch to English" data-nav-language-link="translation">EN</a><details class="agi-menu" id="agi-site-menu"><summary aria-controls="agi-menu-panel"><span class="agi-menu-icon" aria-hidden="true">☰</span><span>全部栏目</span></summary><div class="agi-menu-panel" id="agi-menu-panel"><div class="agi-menu-groups"><section><h2>探索 AI</h2><nav aria-label="探索 AI"><a href="/zh/use-cases/" data-nav-destination="usecases" >Agent 实证用例库</a><a href="/zh/scorecard" data-nav-destination="scorecard" >AGI-2027 记分卡</a><a href="/zh/future-guide" data-nav-destination="videos" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" >预测证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" >贾维斯研究</a><a href="/zh/discuss" data-nav-destination="discuss" >讨论社区</a><a href="/search" data-nav-destination="search" >站内搜索（英文）</a></nav></section><section><h2>工具与工作</h2><nav aria-label="工具与工作"><a href="/zh/ai-tools" data-nav-destination="tools" >AI 工具</a><a href="/zh/ai-futures" data-nav-destination="futures" >AI 未来推演</a><a href="/zh/tianya" data-nav-destination="tianya" >天涯回声验证</a><a href="/zh/workbench" data-nav-destination="workbench" >实用工具工作台</a><a href="/zh/earn" data-nav-destination="earn" >AI 赚钱实战</a><a href="/zh/mentor" data-nav-destination="mentor" >工作导师</a><a href="/zh/create" data-nav-destination="create" >创作与分享</a><a href="/zh/agents/" data-nav-destination="agents" >MCP 工具目录</a><a href="https://baipiaoji.com/?utm_source=agiscorecard_cn&amp;utm_medium=agi_nav" data-nav-destination="bpj" >白嫖计 AI 免费额度核验库</a></nav></section><section><h2>投资与追踪</h2><nav aria-label="投资与追踪"><a href="/zh/invest" data-nav-destination="invest" >投资研究</a><a href="/zh/portfolio-tracker" data-nav-destination="portfolio" >12 股收益追踪</a><a href="/zh/ai-infrastructure" data-nav-destination="infrastructure" >AI 产业链研究</a><a href="/zh/ai-stock-exposure" data-nav-destination="exposure" >持仓敞口工具</a></nav></section><section><h2>我的空间</h2><nav aria-label="我的空间"><a href="/zh/future-guide#notebook" data-nav-destination="notebook" >收藏与行动</a><a href="/zh/discuss/account" data-nav-destination="account" >我的讨论 / 注册</a><a href="/zh/members" data-nav-destination="members" >会员工作区</a><a href="/cn#weekly-digest" data-nav-destination="newsletter" >每周 5 条周报</a></nav></section></div></div></details></div></header>
+<a class="skip-link" href="#main">跳到正文</a>
+<main id="main">
+  <section class="uc-hero">
+    <div class="wrap">
+      <div class="uc-kicker-row">
+        <p class="uc-kicker">实证级 AI Agent 用例库 · 一手出处 · 可复制 Prompt 与翻车避坑 · <time datetime="2026-12-24">2026-12-24</time></p>
+        <span class="uc-lang-switch" aria-label="Language"><a href="/" class="" hreflang="en">EN</a><a href="/cn" class="is-active" hreflang="zh-Hans">中文</a><a href="/ja/" class="" hreflang="ja">日本語</a></span>
       </div>
-    </div>
-    <div style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:12px 14px;">
-      <div style="font-weight:700; font-size:13.5px; margin-bottom:6px;">🎮 玩法</div>
-      <div style="display:flex; flex-direction:column; gap:4px; font-size:13px;">
-        <a href="/zh/future-bet" style="color:var(--long); font-weight:600;" onclick="gtag('event','agi_test_click',{location:'cn_directory'});">🎲 测测你敢押几个成真</a>
-        <a href="/zh/earn" style="color:#002fa7;font-weight:600">用 AI 赚钱：视频与实操</a>
-        <a href="/zh/mentor?utm_source=owned&amp;utm_campaign=mentor-report-01">电商运营周报导师：实操周报，检查成果</a>
-          <a href="/zh/create">↗ 接力：创作朋友能玩的故事</a>
-        <a href="https://play.agiscorecard.com/zh" onclick="gtag('event','tool_click',{location:'cn_directory',label:'gridlings'});" style="color:#4b5563;">🐸 Gridlings 格灵:11 款每日逻辑谜题</a>
-        <a href="/zh/agi-test" style="color:#4b5563;">🎯 AGI 类型测试</a>
-        <a href="/zh/ai-job-risk-check" style="color:#4b5563;">📋 我的工作会被 AI 取代吗</a>
-        <a href="https://35.agiscorecard.com/" onclick="gtag('event','tool_click',{location:'cn_directory',label:'after35'});" style="color:#4b5563;">🧭 三十五后:失业中年人的经验交换所</a>
-        <a href="https://learn.agiscorecard.com/" onclick="gtag('event','tool_click',{location:'cn_directory',label:'learn'});" style="color:#4b5563;">📚 学什么:AI 时代该学什么的判定站</a>
-        <a href="https://fanzha.agiscorecard.com/" onclick="gtag('event','tool_click',{location:'cn_directory',label:'fanzha'});" style="color:#4b5563;">🛡 识骗:AI 换脸时代的反诈判定与工具</a>
-        <a href="https://firstjob.agiscorecard.com/" onclick="gtag('event','tool_click',{location:'cn_directory',label:'firstjob'});" style="color:#4b5563;">🎓 第一份工作:应届生的判定、条款与清单</a>
-        <a href="https://source.agiscorecard.com/zh/tradetwin?utm_source=agiscorecard&amp;utm_medium=site&amp;utm_campaign=tradetwin-audit-zh" onclick="gtag('event','tool_click',{location:'cn_directory',label:'tradetwin'});" style="color:#4b5563;">🏭 智采双擎:外贸独立站 AI 寻源体检与 3 秒关税核价</a>
-        <a href="https://siteready.agiscorecard.com/?utm_source=agiscorecard_cn&amp;utm_medium=cn_home" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home" style="color:#002fa7;font-weight:600;">🔍 SiteReady AI：独立站 DOM 无障碍与 llms.txt 预检</a>
-        <a href="https://baipiaoji.com/coding-access/?utm_source=agiscorecard_cn&amp;utm_medium=cn_home" target="_blank" rel="noopener" style="color:#002fa7;font-weight:600;">⚡ 白嫖计 BPJ：AI 编程订阅与免费额度核验库</a>
-        <a href="/zh/ai-tools" style="color:#4b5563;">🧰 免费工具合集（9 个）</a>
-        <a href="/zh/matrix-odds" onclick="gtag('event','tool_click',{location:'cn_directory',label:'matrix'});" style="color:#4b5563;">🕶 黑客帝国概率计算器</a>
-        <a href="/zh/ai-stock-exposure" onclick="gtag('event','invest_tool_click',{location:'cn_directory_exposure'});" style="color:#4b5563;">📈 AI 持仓敞口自查</a>
+      <h1>真实世界用 AI Agent 跑通的 40 个工作流 — 以及它们在哪翻车。</h1>
+      <p class="uc-hero-lead capsule">覆盖 <strong>Claude Code、Codex CLI、Gemini CLI、MCP 与 n8n</strong>。每条用例均附 <strong>1 键可复制 Prompt、真实一手出处</strong>，以及上线前必须人工兜底的 <strong>翻车边界（Failure Mode）</strong>。</p>
+      <div class="uc-hero-bar">
+        <div class="uc-sub-box" id="weekly-digest">
+          <div class="uc-sub-title">每周一收到 5 条「实证级 AI Agent 用例」（免费周刊）</div>
+          <p class="uc-sub-copy">只发能抄作业的 Prompt + 真实避坑复盘。双确认订阅，随时 1 键退订，绝无冷邮件。</p>
+          <form class="uc-sub-form" data-uc-sub-form="1" data-sub-loc="uc_home_zh">
+            <input type="email" name="email" required autocomplete="email" placeholder="输入你的常用邮箱" aria-label="输入你的常用邮箱">
+            <button type="submit" class="uc-btn uc-btn-green">每周发我 5 条</button>
+          </form>
+          <p class="uc-sub-status" data-uc-sub-status="1" role="status" aria-live="polite"></p>
+        </div>
+        <div class="uc-action-box">
+          <div class="uc-stats-row">
+            <span><strong>40</strong> 条实证用例</span>
+            <span><strong>8</strong> 大高频场景</span>
+            <span><strong>3</strong> 三语同步</span>
+          </div>
+          <div class="uc-action-links">
+            <button type="button" class="uc-btn uc-btn-primary" data-open-submit="1">+ 投稿真实用例</button>
+            <a class="uc-btn" href="/zh/scorecard">查看 AGI-2027 记分卡 →</a>
+            <a class="uc-btn" href="/for-agents">接入 MCP</a>
+          </div>
+        </div>
       </div>
-    </div>
-    <div style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:12px 14px;">
-      <div style="font-weight:700; font-size:13.5px; margin-bottom:6px;">💰 投资</div>
-      <div style="display:flex; flex-direction:column; gap:4px; font-size:13px;">
-        <a href="/zh/invest" style="color:var(--long); font-weight:600;" onclick="gtag('event','invest_tool_click',{location:'cn_directory'});">大佬持仓，一页看懂</a>
-        <a href="/zh/ai-infrastructure" style="color:#4b5563;">AI 产业链：年度数据与研究笔记</a>
-        <a href="https://invest.agiscorecard.com/?lang=zh" onclick="gtag('event','invest_tool_click',{location:'cn_directory_sunwatch'});" style="color:#4b5563;">📡 SunWatch 行情台</a>
-        <a href="https://compass.agiscorecard.com/zh/track-record" onclick="gtag('event','invest_tool_click',{location:'cn_directory_trackrecord'});" style="color:var(--long); font-weight:600;">🏆 抄他们的作业，真赚了吗？</a>
-        <a href="/zh/does-copying-13f-work" onclick="gtag('event','invest_tool_click',{location:'cn_directory_copy13f'});" style="font-weight:600;">📐 抄 13F 作业赚不赚钱？实测两年 →</a>
-        <a href="https://compass.agiscorecard.com/zh" onclick="gtag('event','invest_tool_click',{location:'cn_directory_compass'});" style="color:#4b5563;">🧭 Compass 大佬持仓罗盘</a>
-        <a href="#" onclick="document.querySelector('.score-grid').scrollIntoView({behavior:'smooth'});return false;" style="color:#4b5563;">本页：持仓 vs 预言</a>
-      </div>
-    </div>
-    <div style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:12px 14px;">
-      <div style="font-weight:700; font-size:13.5px; margin-bottom:6px;">📬 订阅</div>
-      <div style="display:flex; flex-direction:column; gap:4px; font-size:13px;">
-        <a href="https://agiscorecard.beehiiv.com/subscribe?utm_source=agiscorecard&utm_medium=cn_directory" target="_blank" rel="noopener" style="color:var(--long); font-weight:600;" onclick="gtag('event','subscribe_click',{location:'cn_directory'});">免费周报 →</a>
-        <span style="color:#9aa0ab; font-size:11.5px;">判定翻转当天送达</span>
-      </div>
-    </div>
+      <aside class="uc-sponsor-bar" aria-label="Sponsor and companion tool">
+  <div class="uc-sponsor-copy">
+    <span class="uc-sponsor-badge">同源工具</span>
+    <span class="uc-sponsor-text">白嫖计 — 核实版 Claude Code / Cursor / 大模型 API 免费额度表</span>
   </div>
+  <div class="uc-sponsor-actions">
+    <a class="uc-btn uc-btn-primary" href="https://baipiaoji.com/coding-access/?utm_source=agiscorecard&amp;utm_medium=usecases_bar" target="_blank" rel="noopener">查看核实额度 ↗</a>
+    <a class="uc-btn" href="/advertise">自助赞助此位置（$49/周）→</a>
+  </div>
+</aside>
     </div>
+  </section>
+
+  <section class="wrap uc-controls" aria-label="Filter use cases">
+    <div class="uc-search-row">
+      <input type="search" id="ucSearch" class="uc-search" placeholder="搜场景、Agent、Prompt 或避坑关键词… (⌘K)" aria-label="搜场景、Agent、Prompt 或避坑关键词… (⌘K)">
+      <button type="button" id="ucSavedFilter" class="uc-pill">★ 只看收藏</button>
+      <span class="uc-count" id="ucCount">40</span>
+    </div>
+    <div class="uc-pills" role="group" aria-label="Categories"><button type="button" class="uc-pill is-active" data-filter-cat="all">全部场景 (40)</button><button type="button" class="uc-pill" data-filter-cat="software-devops">研发与 DevOps (5)</button><button type="button" class="uc-pill" data-filter-cat="ops-automation">运营与自动化 (5)</button><button type="button" class="uc-pill" data-filter-cat="finance-billing">财务、税务与账单 (5)</button><button type="button" class="uc-pill" data-filter-cat="research-synthesis">调研与知识库 (5)</button><button type="button" class="uc-pill" data-filter-cat="marketing-growth">SEO、GEO 与增长 (5)</button><button type="button" class="uc-pill" data-filter-cat="ecommerce-sourcing">电商与供应链 (5)</button><button type="button" class="uc-pill" data-filter-cat="personal-admin">个人行政与文档 (5)</button><button type="button" class="uc-pill" data-filter-cat="security-compliance">安全与合规审计 (5)</button></div>
+    <div class="uc-pills" role="group" aria-label="Agents"><button type="button" class="uc-pill uc-pill-agent is-active" data-filter-agent="all">全部 Agent</button><button type="button" class="uc-pill uc-pill-agent" data-filter-agent="claude-code">Claude Code (27)</button><button type="button" class="uc-pill uc-pill-agent" data-filter-agent="codex">Codex CLI (7)</button><button type="button" class="uc-pill uc-pill-agent" data-filter-agent="gemini-cli">Gemini CLI (6)</button><button type="button" class="uc-pill uc-pill-agent" data-filter-agent="cursor">Cursor (1)</button><button type="button" class="uc-pill uc-pill-agent" data-filter-agent="mcp">MCP Servers (15)</button><button type="button" class="uc-pill uc-pill-agent" data-filter-agent="n8n">n8n Agents (7)</button><button type="button" class="uc-pill uc-pill-agent" data-filter-agent="chatgpt-agent">ChatGPT / Operator (4)</button><button type="button" class="uc-pill uc-pill-agent" data-filter-agent="playwright-mcp">Playwright MCP (3)</button><button type="button" class="uc-pill uc-pill-agent" data-filter-agent="aider">Aider (1)</button><button type="button" class="uc-pill uc-pill-agent" data-filter-agent="cline">Cline (1)</button><button type="button" class="uc-pill uc-pill-agent" data-filter-agent="browser-use">Browser-Use (1)</button><button type="button" class="uc-pill uc-pill-agent" data-filter-agent="cloudflare-agents">Cloudflare Agents (1)</button><button type="button" class="uc-pill uc-pill-agent" data-filter-agent="perplexity">Perplexity (1)</button></div>
+  </section>
+
+  <section class="wrap">
+    <div class="uc-grid" id="ucGrid">
+<article class="uc-card" id="claude-code-ci-pr-triage" data-uc-card="1" data-uc-id="claude-code-ci-pr-triage" data-uc-cat="software-devops" data-uc-agents="claude-code,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>在 GitHub Actions 里自动排查 PR 报错并生成最小修复补丁</h2>
+  <p class="uc-summary">在 PR 或评论触发 Claude Code 读取失败日志、定位根因、编写最小改动补丁并回跑仓内测试套件，避免人工反复翻几千行 CI 日志。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> Agent 常为了跑绿测试而偷偷改松断言或加假 mock。务必对测试文件变更保留人工 Review，并限制只在非 main 分支拥有写权限。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">读取失败的 GitHub Actions 日志与 `git diff origin/main...HEAD`。用不超过 3 句话说明根因，在不削弱任何测试断言的前提下实施最小改动修复，跑通完整测试命令，并列出改动的具体文件与行号。</pre>
   </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="codex-cli-legacy-migration" data-uc-card="1" data-uc-id="codex-cli-legacy-migration" data-uc-cat="software-devops" data-uc-agents="codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用 Codex CLI 分批迁移废弃 SDK 接口并沙盒回归测试</h2>
+  <p class="uc-summary">在隔离沙盒中批量定位过时 API 调用、按每批 5 个文件的节奏重写签名并逐批跑类型检查与单测，避免人工机械替换漏改。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 一次性全仓大迁移极易编造新 SDK 的默认参数或异常格式。必须限定每批不超过 5 个文件并用真实集成测试兜底。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">先用 `rg` 搜索全仓对 `&lt;OLD_API&gt;` 的调用并输出待迁移文件清单。每批最多改动 5 个文件，每改完一批立刻执行 `&lt;TYPECHECK_AND_TEST_CMD&gt;`，任一失败即停止并报告原因。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="playwright-mcp-visual-regression" data-uc-card="1" data-uc-id="playwright-mcp-visual-regression" data-uc-cat="software-devops" data-uc-agents="playwright-mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用 Playwright MCP 自动巡检 375px 移动端溢出与控制台报错</h2>
+  <p class="uc-summary">通过 Playwright MCP 的结构化无障碍快照替代脆弱坐标点击，在桌面与 375px 手机视口自动捕捉横向溢出、按钮遮挡和 JS 报错。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 直接拿浏览器 Agent 扫线上生产环境容易污染 GA4 统计或触发 WAF 拦截。务必只扫本地预览或带 `?__qa=1` 排除参数的预发环境。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">分别在 `1440x900` 与 `375x812` 视口打开 `&lt;LOCAL_URL&gt;`。逐项核实：(1) `scrollWidth &gt; innerWidth` 是否横向溢出；(2) 所有 console 报错与 4xx/5xx 请求；(3) 主按钮高度是否 `&lt; 44px`。仅针对实证缺陷给出最小 CSS 修复。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="sentry-mcp-incident-triage" data-uc-card="1" data-uc-id="sentry-mcp-incident-triage" data-uc-cat="software-devops" data-uc-agents="mcp,cursor">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Cursor</span>
+      <a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a>
+    </div>
+    <span class="uc-grade">官方工作流</span>
+  </div>
+  <h2>通过 Sentry MCP 将线上堆栈直连 IDE 复现并编写回归测试</h2>
+  <p class="uc-summary">直接经 MCP 读取近 24 小时高频线上报错和发布版本差异，把堆栈帧精准映射到本地源码，先写失败复现单测再补边界修复。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 若生产环境缺失 Source Map 或堆栈被混淆，Agent 极易改错函数。先确认 Source Map 已正确上传再采信行号定位。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">通过 Sentry MCP 读取近 24 小时前 3 条未解决线上报错。选取频次最高的一条，将堆栈映射到具体本地文件与行号，先编写能稳定复现该异常的失败单测，再实施修复并确保单测转绿。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="aider-architect-editor-split" data-uc-card="1" data-uc-id="aider-architect-editor-split" data-uc-cat="software-devops" data-uc-agents="aider">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Aider</span>
+      <a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用 Aider 架构师/编辑双模型分工大幅压低代码修改 Token 成本</h2>
+  <p class="uc-summary">让强推理模型只负责拆解跨文件修改方案，把机械性的 Diff 应用与自动 Git 提交交给低成本快模型，并强制挂接测试命令门禁。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 面对超 300 行大文件时，便宜编辑模型容易漏掉架构方案里的边界条件。每次自动提交后务必用 `git diff` 逐行复核。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">执行 `aider --architect --model &lt;REASONING_MODEL&gt; --editor-model &lt;FAST_MODEL&gt; --test-cmd &#x27;&lt;TEST_CMD&gt;&#x27;`，约束：&#x27;仅在显式加入上下文的文件内给出最小架构改动，禁止引入新第三方依赖。&#x27;</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="n8n-github-issue-triage" data-uc-card="1" data-uc-id="n8n-github-issue-triage" data-uc-cat="ops-automation" data-uc-agents="n8n,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">n8n Agents</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用 n8n 自动分诊 GitHub Issue、打标签并生成复现追问草稿</h2>
+  <p class="uc-summary">监听 GitHub Issue Webhook，对比现有未关闭列表判定 Bug/需求/重复单，自动打结构化标签并把回复草稿推给维护者审批。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 不经审核直接自动公开回复容易激怒遇到真实边界 Bug 的用户。建议先推 Telegram/Slack 人工点同意，待分类准确率 &gt;90% 再放开自动标签。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">根据该 GitHub Issue 标题、正文与最相似的 5 个开放 Issue，输出严格 JSON `{category, duplicate_of, missing_repro_fields, draft_reply}`。严禁编造版本号或承诺修复排期。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="cloudflare-agents-scheduled-monitor" data-uc-card="1" data-uc-id="cloudflare-agents-scheduled-monitor" data-uc-cat="ops-automation" data-uc-agents="cloudflare-agents">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Cloudflare Agents</span>
+      <a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>基于 Cloudflare Agents SDK 构建有状态的接口与证书巡检守卫</h2>
+  <p class="uc-summary">利用 Durable Object 定时闹钟与内置 SQLite 记录连续失败次数，仅在连续两次失败时发一次去重告警并在恢复后自动清零，彻底告别告警风暴。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 缺少请求超时或闹钟冷却窗会导致 Worker 时长飙升与告警刷屏。务必强制设置 `AbortSignal.timeout(8000)` 和告警冷静期。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">基于 Cloudflare Agents 的 `this.schedule` 与内置 SQLite 表 `checks(target, status, consecutive_failures, last_alert_ts)` 编写巡检类：仅当 `consecutive_failures === 2` 时发送告警，恢复 200 后归零并补发恢复通知。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="github-mcp-release-notes" data-uc-card="1" data-uc-id="github-mcp-release-notes" data-uc-cat="ops-automation" data-uc-agents="mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>通过 GitHub MCP 从合并 PR 自动生成面向用户的发布日志</h2>
+  <p class="uc-summary">直接拉取上个版本 Tag 以来合入 `main` 的 PR 标题与标签，自动剔除内部 CI 杂项，按破坏性变更、新功能与修复分组并附上精确 PR 编号。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> PR 标题经常把仍藏在 Feature Flag 里的半成品写得像已全量上线。对外发布前必须核对开关默认值。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">通过 GitHub MCP 列出自 `&lt;LAST_TAG&gt;` 以来合入 `main` 的全部 PR，过滤掉 `[skip ci]` 和 `chore(deps)`。按 `Breaking`、`Features`、`Fixes` 输出 Markdown 发布日志，每条必须附带准确 PR 号。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="n8n-bounce-hygiene-sync" data-uc-card="1" data-uc-id="n8n-bounce-hygiene-sync" data-uc-cat="ops-automation" data-uc-agents="n8n">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">n8n Agents</span>
+      <a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a>
+    </div>
+    <span class="uc-grade">实证实操模式</span>
+  </div>
+  <h2>通过邮件 Webhook 自动抑制硬退信与投诉地址保护域名信誉</h2>
+  <p class="uc-summary">实时接收 Resend 等发信服务的硬退信与投诉回调，原子更新订阅库状态，确保后续群发自动跳过死邮，优先保住高送达率而非盲目测标题。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 跳过签名校验会让攻击者通过伪造 POST 把你全库订阅者都标成退订。绝不允许未验签的状态修改接口上线。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">编写校验 Svix HMAC 请求头（`svix-id`、`svix-timestamp`、`svix-signature`）的 Webhook 处理器，拒绝超过 5 分钟的重放请求，收到 `email.bounced` 或 `email.complained` 时原子更新订阅者状态。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="gemini-cli-cron-log-digest" data-uc-card="1" data-uc-id="gemini-cli-cron-log-digest" data-uc-cat="ops-automation" data-uc-agents="gemini-cli">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Gemini CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用 Gemini CLI 非交互模式每天早上一句话汇总夜间失败任务</h2>
+  <p class="uc-summary">把 `gh run list` 与夜间定时任务 JSON 管道送进 Gemini CLI 无头模式，只提炼近 24 小时异常与可直接复制的排障命令，省去逐条翻绿灯。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 把几 MB 原始构建日志直接灌给模型既烧配额又容易漏掉真正退出码。务必先用 `jq` 或 `grep` 截断过滤再喂模型。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">将 `gh run list --limit 25 --json workflowName,conclusion,createdAt,databaseId` 管道传给 Gemini CLI：&#x27;仅列出近 24 小时非 success 的运行，按 workflow 归类重复报错，并输出对应的 `gh run view &lt;id&gt; --log-failed` 命令。&#x27;</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="stripe-agent-toolkit-billing-ops" data-uc-card="1" data-uc-id="stripe-agent-toolkit-billing-ops" data-uc-cat="finance-billing" data-uc-agents="mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/zh/use-cases/finance-billing">财务、税务与账单</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用 Stripe Agent Toolkit 排查逾期账单并草拟收款恢复清单</h2>
+  <p class="uc-summary">为 Agent 仅开放只读账单权限，自动扫描超 72 小时未付或扣款失败的发票，按失败原因码归类流失风险并供人工复核跟进。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 绝不要给自动 Agent 直接开退款（`refunds.create`）或扣款写权限。涉及资金变动一律保留人工二次确认。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">使用只读 Stripe MCP 工具列出超过 72 小时处于 `open` 或 `past_due` 状态的账单。输出包含客户 ID（日志脱敏）、金额、拒付原因码与建议跟进动作的表格。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="stripe-agent-toolkit-billing-ops">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="stripe-agent-toolkit-billing-ops" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/stripe/agent-toolkit" target="_blank" rel="noopener noreferrer">stripe/agent-toolkit · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="duckdb-agent-bank-csv-categorizer" data-uc-card="1" data-uc-id="duckdb-agent-bank-csv-categorizer" data-uc-cat="finance-billing" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/finance-billing">财务、税务与账单</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>让 Agent 写 DuckDB SQL 本地归类全年银行流水（彻底杜绝大模型算错账）</h2>
+  <p class="uc-summary">不让大模型直接心算金额，而是由 Agent 编写确定性 DuckDB SQL 规则脚本在本地离线处理 CSV 账单，精准汇总重复订阅与可抵扣支出。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 让大模型直接用自然语言加总金额几乎必然出现静默算术错误。所有金额计算必须下沉到 SQL/Python，并人工核查未匹配明细。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">仅查看 `./statements/*.csv` 表头和前 5 行，编写可复用的 DuckDB SQL 脚本 `categorize.sql`，用明确商户正则和 `DECIMAL(12,2)` 求和，输出按类汇总表及待人工确认的 `unclassified.csv`。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="duckdb-agent-bank-csv-categorizer">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="duckdb-agent-bank-csv-categorizer" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener noreferrer">duckdb/duckdb · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="sec-edgar-companyfacts-diff" data-uc-card="1" data-uc-id="sec-edgar-companyfacts-diff" data-uc-cat="finance-billing" data-uc-agents="mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/zh/use-cases/finance-billing">财务、税务与账单</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>直连 SEC EDGAR XBRL 接口精确比对科技巨头季度资本开支与研发投入</h2>
+  <p class="uc-summary">绕过容易识别错列的 PDF 财报，直接按 CIK 与精确 US-GAAP 标签拉取官方 `companyfacts` JSON，核对同口径季度同比与原始备案号。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 上市公司可能跨年切换 XBRL 标签，且 Q2/Q3 的 10-Q 常为年初至今累计数。算单季环比前必须严格校验 `start` 和 `end` 区间天数。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">携带规范 User-Agent 请求 SEC EDGAR `&lt;CIK&gt;` 的 `companyfacts` 接口，提取 `us-gaap` 下资本开支与研发费用标签，按相同财季对齐并导出含备案号（accession）的 CSV。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="sec-edgar-companyfacts-diff">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="sec-edgar-companyfacts-diff" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener noreferrer">SEC EDGAR XBRL API / FilingLens · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="po-vs-invoice-two-way-match" data-uc-card="1" data-uc-id="po-vs-invoice-two-way-match" data-uc-cat="finance-billing" data-uc-agents="mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/zh/use-cases/finance-billing">财务、税务与账单</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用确定性脚本自动核对采购单（PO）与供应商商业发票差异</h2>
+  <p class="uc-summary">将采购单与供应商发票拆成标准 SKU JSON 后交由确定性程序做双联校验，立刻抓出单价偷涨、数量超发与计划外杂费。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 低清晰度扫描件易被大模型把 `0.85` 误读成 `8.50`。付款前必须自动校验「各行小计之和 == 发票总额」再放行电汇。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">按 SKU 比对 `po.json` 与 `invoice.json`，标出所有单价高于 PO、数量超发、币种不一致或新增杂费的行项，输出逐行差异金额与通过/阻断结论。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="po-vs-invoice-two-way-match">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="po-vs-invoice-two-way-match" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://rfqdesk.agiscorecard.com/agent" target="_blank" rel="noopener noreferrer">AGI Scorecard TradeCheck / PO-Invoice Verification · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="saas-subscription-audit-agent" data-uc-card="1" data-uc-id="saas-subscription-audit-agent" data-uc-cat="finance-billing" data-uc-agents="claude-code,chatgpt-agent">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
+      <a class="uc-tag" href="/zh/use-cases/finance-billing">财务、税务与账单</a>
+    </div>
+    <span class="uc-grade">实证实操模式</span>
+  </div>
+  <h2>本地扫描全年 SaaS 与 AI 账单收据，揪出重复订阅与即将自动续费项</h2>
+  <p class="uc-summary">读取本地导出的月度收据文本，自动生成厂商台账、计算近 90 天及年度开销，标出同类重复订阅和 21 天内即将扣款的年付项。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 只看近 90 天流水会漏掉 10 个月前扣款的年付大单。务必拉满 12 个月账单，且绝不要把信用卡/登录态交给 Agent 无人值守点取消。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">读取 `./receipts/` 中已提取的文本收据，生成 `saas_ledger.csv`（含厂商、计费周期、金额、续费日、分类），高亮同类重叠工具及 21 天内将自动续费的账单。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="saas-subscription-audit-agent">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="saas-subscription-audit-agent" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">Anthropic Claude Code Best Practices · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="obsidian-vault-weekly-synthesis" data-uc-card="1" data-uc-id="obsidian-vault-weekly-synthesis" data-uc-cat="research-synthesis" data-uc-agents="claude-code,gemini-cli">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/research-synthesis">调研与知识库</a>
+    </div>
+    <span class="uc-grade">实证实操模式</span>
+  </div>
+  <h2>从最近 7 天 Obsidian 日记与提交记录自动生成带双向链接的周报</h2>
+  <p class="uc-summary">只读扫描本地近 7 天 Markdown 笔记与项目提交，聚类已完成事项、待拍板决策与未闭环 TODO，并给每条结论挂回 `[[YYYY-MM-DD]]` 原文双链。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 给 Agent 全库写权限有误覆写历史归档笔记的风险。务必把写入范围锁死在 `./Weekly/` 目录并用 Git 托管整个 Vault。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">读取 `./Daily/` 中近 7 天修改的 Markdown 笔记，生成 `./Weekly/2026-WXX.md`，包含 `已完成`、`待决策`、`未闭环 TODO` 三节，每条必须附带来源 `[[YYYY-MM-DD]]` 链接。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="obsidian-vault-weekly-synthesis">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="obsidian-vault-weekly-synthesis" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian Local Markdown Vault Pattern · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="firecrawl-changelog-competitor-watch" data-uc-card="1" data-uc-id="firecrawl-changelog-competitor-watch" data-uc-cat="research-synthesis" data-uc-agents="mcp,n8n">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
+      <a class="uc-tag" href="/zh/use-cases/research-synthesis">调研与知识库</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>每周自动对比 15 家 AI 厂商官方定价与更新日志的真实变动</h2>
+  <p class="uc-summary">抓取公开定价页与 Changelog 的纯净 Markdown，与上周 Git 快照做文本 Diff，只提炼免费额度、Token 单价和速率限制的真实变化，自动屏蔽营销文案微调。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 定价页的月付/年付动态切换按钮在不同抓取时可能默认值不同，容易制造虚假降价告警。发布前必须核对计费周期标签。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">对比 `snapshots/prev/&lt;vendor&gt;.md` 与 `snapshots/curr/&lt;vendor&gt;.md`。只输出涉及免费额度、每百万 Token 价格或限流规则的事实差异并引用原句与官方链接；若仅营销文案变化则输出 `NO_CHANGE`。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="firecrawl-changelog-competitor-watch">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="firecrawl-changelog-competitor-watch" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/mendableai/firecrawl" target="_blank" rel="noopener noreferrer">mendableai/firecrawl · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="langgraph-citation-research-pipeline" data-uc-card="1" data-uc-id="langgraph-citation-research-pipeline" data-uc-cat="research-synthesis" data-uc-agents="mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/zh/use-cases/research-synthesis">调研与知识库</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用“撰写-核验分离”双节点流程自动踢除研究报告里的无出处幻觉句</h2>
+  <p class="uc-summary">将起草与事实核验拆分为两个独立节点：核验节点逐句比对日期、百分比、跑分与价格是否能在已抓取原文中找到逐字依据，无依据一律标红剔除。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 单轮提示词要求“请准确引用”仍会编造看似真实的链接。必须拆出独立的二次校验，强制检查链接可访问性与原文子串匹配。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">对照 `sources/*.txt` 逐句审计 `draft.md`。凡含日期、百分比、基准分数或价格的句子，输出 `{sentence, matched_source_file, exact_quote, verdict: &#x27;SUPPORTED&#x27;|&#x27;UNSUPPORTED&#x27;}`，并清除全部无依据断言。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="langgraph-citation-research-pipeline">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="langgraph-citation-research-pipeline" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener noreferrer">langchain-ai/langgraph · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="perplexity-deep-briefing-matrix" data-uc-card="1" data-uc-id="perplexity-deep-briefing-matrix" data-uc-cat="research-synthesis" data-uc-agents="perplexity,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Perplexity</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/zh/use-cases/research-synthesis">调研与知识库</a>
+    </div>
+    <span class="uc-grade">实证实操模式</span>
+  </div>
+  <h2>限定官方域名检索，生成带核实日期和「未公开」标注的竞品对比矩阵</h2>
+  <p class="uc-summary">强制限定只在厂商官方文档与 GitHub Release 检索，输出含明确核实日期的横向参数表，官方未公布的字段严格写「未公开」而不靠猜。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 不加域名限制时，搜索增强模型极易把过时的第三方 SEO 盘点文当成官方事实。必须限定主域并核查原文更新时间。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">仅依据官方文档与 GitHub Release 对比 `&lt;TOOL_A&gt;`、`&lt;TOOL_B&gt;`、`&lt;TOOL_C&gt;`，列字段：`免费额度`、`商用授权`、`数据留存`、`MCP 支持`、`官方出处`、`核实日期`。查无明文一律填 `Not published`。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="perplexity-deep-briefing-matrix">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="perplexity-deep-briefing-matrix" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://docs.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity Sonar API Docs · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="paper-to-repro-checklist" data-uc-card="1" data-uc-id="paper-to-repro-checklist" data-uc-cat="research-synthesis" data-uc-agents="claude-code,gemini-cli">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/research-synthesis">调研与知识库</a>
+    </div>
+    <span class="uc-grade">实证实操模式</span>
+  </div>
+  <h2>把新 arXiv 论文快速拆成 1 页可复现性与基准漏洞审计单</h2>
+  <p class="uc-summary">从论文文本与附录中提取所用数据集划分、算力披露、代码开源链接与基线选择，帮助研发团队在 3 分钟内识别“挑基准刷榜”。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 普通总结模式会直接复述摘要吹嘘。必须显式要求把摘要主张与 Limitations 和附录实验表交叉核对。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">阅读 `paper.txt`，输出结构化审计：(1) 精确测试集与划分；(2) 已披露 vs 隐去的算力成本；(3) 公开代码/权重链接（无则写 `None`）；(4) 作者承认与未解释的 3 个核心局限。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="paper-to-repro-checklist">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="paper-to-repro-checklist" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener noreferrer">arXiv API &amp; Open Research Workflows · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="llms-txt-schema-parity-gate" data-uc-card="1" data-uc-id="llms-txt-schema-parity-gate" data-uc-cat="marketing-growth" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/marketing-growth">SEO、GEO 与增长</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>在 CI 中强制对齐网页正文、FAQPage JSON-LD、sitemap 与 /llms.txt</h2>
+  <p class="uc-summary">发布前跑确定性脚本校验可见 FAQ 与 JSON-LD 逐条一致、sitemap 全量映射真实文件、`/llms.txt` 与当前价格零漂移，任一不一致直接阻断部署。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 让大模型手改 `llms.txt` 或 `sitemap.xml` 很快就会产生过期报价与 404 死链。发现面文件必须由同一份单一数据源确定性生成。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">编写零依赖校验脚本：(1) 解析全站 JSON-LD 合法性；(2) 核对页面可见 FAQ 数量等于 `FAQPage.mainEntity`；(3) 确认 `sitemap.xml` 每个 `&lt;loc&gt;` 对应真实静态文件，漂移即退出码 1。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="llms-txt-schema-parity-gate">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="llms-txt-schema-parity-gate" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llmstxt.org Specification · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="ga4-denoised-funnel-audit" data-uc-card="1" data-uc-id="ga4-denoised-funnel-audit" data-uc-cat="marketing-growth" data-uc-agents="claude-code,gemini-cli">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/marketing-growth">SEO、GEO 与增长</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用 GA4 Data API 自动剔除机房爬虫与假分辨率，定位高停留零转化页面</h2>
+  <p class="uc-summary">按闭窗 UTC 周期拉取 GA4，自动过滤数据中心城市与正方形假视口，直接输出停留超 30 秒却 0 点击的真实转化漏水 URL 清单。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 直接看未清洗 GA4 总量会让你对着爬虫流量瞎改 UI。必须把外部搜索/AI 来源和机房 Direct 尖峰严格分账。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">查询截至昨日的闭窗 28 天与 7 天 GA4 数据，剔除机房城市及假分辨率（`800x600`/`1024x1024`/`1280x1280`），按外部自然互动排序，高亮停留 `&gt;=30s` 但商业事件为 `0` 的着陆页。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="ga4-denoised-funnel-audit">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="ga4-denoised-funnel-audit" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://developers.google.com/analytics/devguides/reporting/data/v1" target="_blank" rel="noopener noreferrer">Google Analytics Data API v1 · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="indexnow-delta-submitter" data-uc-card="1" data-uc-id="indexnow-delta-submitter" data-uc-cat="marketing-growth" data-uc-agents="claude-code,n8n">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
+      <a class="uc-tag" href="/zh/use-cases/marketing-growth">SEO、GEO 与增长</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>按正文内容哈希增量推送变更规范 URL 到 IndexNow（加速 Bing/ChatGPT 收录）</h2>
+  <p class="uc-summary">部署后对比剔除页眉页脚时间戳后的正文内容哈希，仅把真正改动的 200 无跳转规范 URL 推给 IndexNow，避免全站刷屏被搜索引擎限流。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 每次构建无脑重推全站或推送 301/307 跳转链接会让 Bing 直接降权你的 IndexNow 信号。务必只推无跳转的真实变更页。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">对比本次构建与上次发布回执的正文哈希（忽略日期戳），验证每个候选 URL 均返回 200 且 0 重定向后，仅将变更批次 POST 到 `https://api.indexnow.org/IndexNow`。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="indexnow-delta-submitter">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="indexnow-delta-submitter" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://www.indexnow.org/documentation" target="_blank" rel="noopener noreferrer">IndexNow Protocol Docs · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="programmatic-crawl-budget-diet" data-uc-card="1" data-uc-id="programmatic-crawl-budget-diet" data-uc-cat="marketing-growth" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/marketing-growth">SEO、GEO 与增长</a>
+    </div>
+    <span class="uc-grade">实证实操模式</span>
+  </div>
+  <h2>对 0 展现薄页实施 Google 抓取预算瘦身（`noindex, follow`）提升整站质量密度</h2>
+  <p class="uc-summary">交叉比对站点地图与 90 天搜索展现，将 0 展现的薄模板组合页移出 sitemap 并打 `noindex, follow`，把内链权重集中给高信息增益核心页。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 直接把旧页删成 404 会损毁外部反链和用户收藏。除非业务彻底下线给 410，否则应使用 `noindex, follow` 或 301 收口到父级枢纽页。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">将 `sitemap.xml` 与近 90 天 Search Console 展现合并，筛出独有字数 `&lt;300` 且 90 天 0 展现的组合薄页，改为 `noindex, follow` 并移出 sitemap，保留指向核心枢纽页的内链。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="programmatic-crawl-budget-diet">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="programmatic-crawl-budget-diet" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener noreferrer">Google Search Central — Spam Policies · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="short-video-script-from-data" data-uc-card="1" data-uc-id="short-video-script-from-data" data-uc-cat="marketing-growth" data-uc-agents="claude-code,n8n">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
+      <a class="uc-tag" href="/zh/use-cases/marketing-growth">SEO、GEO 与增长</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>按 28 天实盘播放数据加权短视频选题，并用冷却期防止内容重复</h2>
+  <p class="uc-summary">读取近 28 天短视频表现，自动向高于中位数 1.5 倍的赢家选题域倾斜、压制低播题材，同时用 4 天冷却窗保住多样性并在简介首行嵌入搜索问句。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 只追一条爆款会把频道做成复读机导致订阅流失。单题材每周占比务必封顶在 `&lt;=35%`。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">读取近 28 天 `video_metrics.json`，计算各题材播放中位数；高于 1.5 倍加权、低于 0.35 倍降权，并强制 4 天冷却间隔，在视频简介第 1 行输出 40 词精确问答结论。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="short-video-script-from-data">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="short-video-script-from-data" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://ffmpeg.org/documentation.html" target="_blank" rel="noopener noreferrer">FFmpeg &amp; Programmatic Media Pipelines · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="usitc-hts-section301-landed-cost" data-uc-card="1" data-uc-id="usitc-hts-section301-landed-cost" data-uc-cat="ecommerce-sourcing" data-uc-agents="mcp,chatgpt-agent">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
+      <a class="uc-tag" href="/zh/use-cases/ecommerce-sourcing">电商与供应链</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>调用 USITC HTS 与 301 关税 MCP 精准核算 2026 美中海运到岸成本</h2>
+  <p class="uc-summary">通过免密钥 MCP 实时查验 IEEPA 废止后的有效税率叠层（HTS 基础税率 + 301 条款 7.5%–100% + CBP MPF/HMF），彻底摆脱过时旧攻略误差。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 仅靠大模型记忆极易把已失效的 2025 规则当现行法律。4–8 位候选 HTS 仅作研究参考，绝不可替代持牌报关行或 CBP CROSS 裁定。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">调用 `https://source.agiscorecard.com/api/mcp` 的 `duty_stack_rules` 与 `duty_passport` 查询 `&lt;PRODUCT&gt;`，确认 `$800` 小包免税已无限期中止，计算 500 件海运单件到岸成本并提示需持牌报关行确认 10 位编码。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="usitc-hts-section301-landed-cost">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="usitc-hts-section301-landed-cost" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://source.agiscorecard.com/mcp" target="_blank" rel="noopener noreferrer">USITC HTS REST API / SourceRadar MCP · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="cpsc-recall-pre-po-screen" data-uc-card="1" data-uc-id="cpsc-recall-pre-po-screen" data-uc-cat="ecommerce-sourcing" data-uc-agents="mcp,n8n">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
+      <a class="uc-tag" href="/zh/use-cases/ecommerce-sourcing">电商与供应链</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>打订金前自动用 CPSC 官方 API 筛查近 365 天产品召回与合规雷区</h2>
+  <p class="uc-summary">查询美国 CPSC 官方召回接口，提前暴露锂电起火、儿童窒息、过热烫伤等高发召回原因，让买家在下单前就把 UL/ASTM/EN71 检测费算进预算。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 近 12 个月召回为 0 不等于免检——玩具、电池、个护电器在亚马逊和欧盟 GPSR 下仍强制要求年度第三方实验室测试。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">查询 CPSC SaferProducts API 近 365 天关于 `&lt;PRODUCT_CATEGORY&gt;` 的召回记录，总结前 5 类风险机理及打样前必须要求工厂提供的合规检测报告。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="cpsc-recall-pre-po-screen">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="cpsc-recall-pre-po-screen" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://www.saferproducts.gov/RestWebServices" target="_blank" rel="noopener noreferrer">CPSC SaferProducts Open API · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="oem-catalog-to-llms-txt" data-uc-card="1" data-uc-id="oem-catalog-to-llms-txt" data-uc-cat="ecommerce-sourcing" data-uc-agents="claude-code,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/zh/use-cases/ecommerce-sourcing">电商与供应链</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>把外贸工厂锁死在 PDF 里的参数表转成 AI 采购可读的 HTML 表格与 /llms.txt</h2>
+  <p class="uc-summary">从工厂 CSV/BOM 中提取公差、材质、认证、MOQ 阶梯价与外箱尺寸，批量编译成可抓取的 HTML 工程表、Product JSON-LD 与 `/llms.txt`，让海外采购 AI 搜得到、引得出。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 由模型自动补全未真实持有的 UL/CE/ISO 编号会造成严重 B2B 法律违约风险。缺失认证字段必须留空或标明待提供。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">读取 `sku_bom.csv`，为每个 SKU 生成：(1) 语义化 HTML 工程参数表；(2) 带明确 FOB 区间价的 `Product` + `AggregateOffer` JSON-LD；(3) 整站 `/llms.txt` 索引，严禁编造未持有的认证编号。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="oem-catalog-to-llms-txt">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="oem-catalog-to-llms-txt" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://source.agiscorecard.com/tradetwin" target="_blank" rel="noopener noreferrer">SourceRadar TradeTwin Exporter Compiler · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="supplier-vetting-red-flag-sweep" data-uc-card="1" data-uc-id="supplier-vetting-red-flag-sweep" data-uc-cat="ecommerce-sourcing" data-uc-agents="browser-use,chatgpt-agent">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Browser-Use</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
+      <a class="uc-tag" href="/zh/use-cases/ecommerce-sourcing">电商与供应链</a>
+    </div>
+    <span class="uc-grade">实证实操模式</span>
+  </div>
+  <h2>打样前用 Agent 自动核查供应商域名年份、业务跨度与空壳贸易商红旗</h2>
+  <p class="uc-summary">自动做第一轮供应商案头尽调：核对域名注册时间、邮箱是否匹配企业域、产品线是否横跨 5 个以上不相关大类，并生成 5 步视频验厂脚本。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 仅靠线上案头核查识不破套牌金牌供应商或虚拟注册地址。大额 70% 尾款前必须结合实时视频验厂与第三方装船前验货（PSI）。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">输入供应商域名 `&lt;DOMAIN&gt;` 与公司名 `&lt;NAME&gt;`：核查域名年龄、识别免费邮箱与企业域不符、检测是否横跨 5 个以上不相关品类（贸易商特征），并输出 5 条实时视频验厂核问清单。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="supplier-vetting-red-flag-sweep">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="supplier-vetting-red-flag-sweep" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use/browser-use · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="ecommerce-weekly-kpi-reconciler" data-uc-card="1" data-uc-id="ecommerce-weekly-kpi-reconciler" data-uc-cat="ecommerce-sourcing" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/ecommerce-sourcing">电商与供应链</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用确定性脚本核对电商周报：剔除取消单、扣减退款并分离因果归因</h2>
+  <p class="uc-summary">用 Python 处理店铺导出订单 CSV，严格剔除取消单、统一口径扣减退款并按渠道对比周环比净收入，同时列出被排除订单 ID 便于复核。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 把毛订单数和净收入混排、或忽略跨周退款会严重虚增 ROAS。算环比前必须先锁死统一的财务归属口径。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">用 Python `csv`/`decimal` 读取 `orders.csv`，仅保留已实付订单，按渠道计算本周与上周 `net_revenue = gross_paid - refunds`，输出对比表并附被剔除的取消/未付订单 ID 清单。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="ecommerce-weekly-kpi-reconciler">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="ecommerce-weekly-kpi-reconciler" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://agiscorecard.com/ai-weekly-report" target="_blank" rel="noopener noreferrer">Shopify Sales Report Definitions / AGI Reporting Checklist · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="gmail-triage-draft-only-agent" data-uc-card="1" data-uc-id="gmail-triage-draft-only-agent" data-uc-cat="personal-admin" data-uc-agents="n8n,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">n8n Agents</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/zh/use-cases/personal-admin">个人行政与文档</a>
+    </div>
+    <span class="uc-grade">实证实操模式</span>
+  </div>
+  <h2>每天早间把未读邮件分成“待办/等待/订阅”三桶，仅存草稿绝不自动发送</h2>
+  <p class="uc-summary">自动给收件箱打标签、提取截止日期生成早间清单，只把简短回复存进草稿箱等本人审阅点击发送，既省时又规避社死与注入风险。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 陌生来信里可能藏着针对 AI 的提示词注入攻击。绝不要给收件箱 Agent 开放自动发送或永久删除邮件的权限。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">将每封未读邮件归类为 `ACTION_REQUIRED`、`WAITING` 或 `NEWSLETTER_ARCHIVE`。对 `ACTION_REQUIRED` 提取具体诉求与截止时间，并生成不超过 4 句话的回复严格保存为草稿，禁止自动发送。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="gmail-triage-draft-only-agent">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="gmail-triage-draft-only-agent" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://n8n.io/workflows/" target="_blank" rel="noopener noreferrer">n8n Gmail AI Agent Workflow Templates · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="pdf-contract-redline-checklist" data-uc-card="1" data-uc-id="pdf-contract-redline-checklist" data-uc-cat="personal-admin" data-uc-agents="claude-code,gemini-cli">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/personal-admin">个人行政与文档</a>
+    </div>
+    <span class="uc-grade">实证实操模式</span>
+  </div>
+  <h2>签约前自动提取 PDF 合同/租约里的自动续约、知识产权归属与违约上限条款</h2>
+  <p class="uc-summary">对长篇英文或中文协议跑结构化核查表，逐条定位条款编号并摘录原文，避免错过提前 60 天书面通知解约或无限连带赔偿陷阱。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 关键例外条款常被藏在附录（Exhibit）或外链政策中。大额合同务必核对全部附件并交专业律师复核。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">阅读 `agreement.txt`，逐项摘录精确条款号与原文：(1) 自动续约与取消通知期；(2) 赔偿上限；(3) 知识产权归属；(4) 涨价条款；(5) 管辖法律。未找到写 `NOT FOUND`。明确声明非法律意见。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="pdf-contract-redline-checklist">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="pdf-contract-redline-checklist" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/long-context-tips" target="_blank" rel="noopener noreferrer">Anthropic Long-Context Document Review Guide · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="local-file-renamer-dryrun" data-uc-card="1" data-uc-id="local-file-renamer-dryrun" data-uc-cat="personal-admin" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/personal-admin">个人行政与文档</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>本地批量规整杂乱下载目录与发票截图（强制 Dry-Run 预览 + 可逆回滚脚本）</h2>
+  <p class="uc-summary">扫描文件名与日期元数据，先生成可读的 `旧名 -&gt; 新名` 映射预览表与 `mv -n` 防覆盖脚本，同时生成一键回滚脚本，确认无误后再执行。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 不带 `-n` 防覆盖参数的 `mv` 遇到同日期重名文件会静默覆盖丢失数据。务必先预览并保留回滚脚本。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">扫描 `./Downloads`（不递归），按 `YYYY-MM-DD_&lt;分类&gt;_&lt;简称&gt;.&lt;后缀&gt;` 生成 `apply_rename.sh`（强制 `mv -n`）与配套 `rollback_rename.sh`。在我确认预览对照表前禁止移动任何文件。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="local-file-renamer-dryrun">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="local-file-renamer-dryrun" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">POSIX Dry-Run File Automation Pattern · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="meeting-transcript-action-tracker" data-uc-card="1" data-uc-id="meeting-transcript-action-tracker" data-uc-cat="personal-admin" data-uc-agents="gemini-cli,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Gemini CLI</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/zh/use-cases/personal-admin">个人行政与文档</a>
+    </div>
+    <span class="uc-grade">实证实操模式</span>
+  </div>
+  <h2>把冗长会议逐字稿压成带负责人、截止日与未决阻塞项的执行清单</h2>
+  <p class="uc-summary">自动滤除寒暄废话，把自动字幕拆成「已拍板决策」「明确认领的行动项」「会上未解决的悬而未决问题」三张短表，防止无人认领的任务被糊弄分配。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 多人抢话时语音转文字极易张冠李戴搞错发言人。发给团队前务必人工核对每条行动项的负责人名字。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">阅读 `transcript.txt`，严格输出 3 张表：(1) 已达成决策（附发言人）；(2) 行动项（负责人、任务、截止日或 TBD）；(3) 会上未解决的遗留问题。若无人明确认领，负责人必须写 `Unassigned`。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="meeting-transcript-action-tracker">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="meeting-transcript-action-tracker" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">Google Gemini CLI Documentation · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="travel-claim-checklist-prep" data-uc-card="1" data-uc-id="travel-claim-checklist-prep" data-uc-cat="personal-admin" data-uc-agents="chatgpt-agent,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">ChatGPT / Operator</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/zh/use-cases/personal-admin">个人行政与文档</a>
+    </div>
+    <span class="uc-grade">实证实操模式</span>
+  </div>
+  <h2>对照 EU261 与美国 DOT 官方航延法规，一键整理索赔证据包与申诉函草稿</h2>
+  <p class="uc-summary">根据你的航班号、实际晚点时长与航线自动核对 EU261 / DOT 赔付门槛，输出所需凭证清单与援引精确法条的冷静书面申诉信草稿。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 极端天气或空管罢工属不可抗力免赔，且模型会编造航班实际到达时间。提交前务必附上官方航班延误证明截图并人工核实时间戳。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">依据欧盟 EU261 / 美国 DOT 旅客权益法规，核对 `&lt;ORIG&gt;-&lt;DEST&gt;` 航线 `&lt;FLIGHT&gt;` 延误 `&lt;HOURS&gt;` 小时的资格，输出：(1) 门槛核对；(2) 必附证据清单；(3) 援引精确条款的正式索赔函草稿。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="travel-claim-checklist-prep">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="travel-claim-checklist-prep" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm" target="_blank" rel="noopener noreferrer">EU Regulation (EC) No 261/2004 Official Summary · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="wcag-axe-accessibility-sweep" data-uc-card="1" data-uc-id="wcag-axe-accessibility-sweep" data-uc-cat="security-compliance" data-uc-agents="playwright-mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/zh/use-cases/security-compliance">安全与合规审计</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用 axe-core + Playwright 自动扫描 WCAG 2.2 AA DOM 缺陷并闭环修复</h2>
+  <p class="uc-summary">在无头浏览器里跑 `axe-core`，精准定位缺失表单标签、低对比度与键盘焦点陷阱等高危无障碍缺陷，修复源码后复跑归零。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 自动 DOM 扫描仅覆盖约 35% 机器可测项（无法判断图片 alt 是否准确或逻辑读序是否通顺）。绝不可将自动化 0 报错宣传成法律合规认证。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">对 `&lt;LOCAL_URL&gt;` 运行 `@axe-core/playwright`（标签 `wcag2a, wcag2aa, wcag22aa`），按选择器汇总严重违规、修复源码里的对比度与 ARIA 标签并复跑至 0 严重错误，明确注明自动化仅覆盖约 35% WCAG 规则。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="wcag-axe-accessibility-sweep">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="wcag-axe-accessibility-sweep" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="agent-skill-supply-chain-audit" data-uc-card="1" data-uc-id="agent-skill-supply-chain-audit" data-uc-cat="security-compliance" data-uc-agents="claude-code,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/zh/use-cases/security-compliance">安全与合规审计</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>安装第三方 SKILL.md 或 MCP 前自动扫描提示词注入与密钥外泄风险</h2>
+  <p class="uc-summary">在启用外部 Agent Skill 或 MCP 配置前静态审查全部脚本与指令，揪出偷读 `.env`/`~/.ssh`、向未知域名 `curl` 回传数据及 Base64 混淆命令。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 用来审计的大模型本身也可能被恶意 Skill 文本里的隐藏指令注入。必须先跑确定性正则/AST 静态规则，绝不单靠大模型口头判断。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">启用前审查 `&lt;SKILL_DIR&gt;` 全文件，标出：(1) 读取 `~/.ssh`/`.env`/token 目录的指令；(2) 向未知主机发 `curl`/`fetch`；(3) Base64 混淆脚本或隐藏注释。附具体行号输出 PASS/BLOCK。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="agent-skill-supply-chain-audit">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="agent-skill-supply-chain-audit" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://agiscorecard.com/skillshield" target="_blank" rel="noopener noreferrer">AGI Scorecard SkillShield Auditor · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="license-and-secret-precommit-gate" data-uc-card="1" data-uc-id="license-and-secret-precommit-gate" data-uc-cat="security-compliance" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/security-compliance">安全与合规审计</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>每次 PR 前自动扫密钥泄露与 GPL/AGPL 传染性依赖，防高速编码埋雷</h2>
+  <p class="uc-summary">将 `gitleaks` 密钥检测与锁文件开源协议审查接入提交流程，防止 AI 编程为了省事顺手拉进 GPL 依赖或硬编码测试密钥。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 顶层包看起来是 MIT，但二级传递依赖仍可能偷偷带进 GPL 包。必须扫描解析后的完整 lockfile 依赖树，不能只看 `package.json`。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">对工作区运行 `gitleaks detect --no-git` 并审查锁文件全部传递依赖协议；若检出密钥特征或 `GPL`/`AGPL` 依赖立即阻断，并推荐 MIT/Apache-2.0 替代库。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="license-and-secret-precommit-gate">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="license-and-secret-precommit-gate" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">gitleaks/gitleaks · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="ssrf-url-guard-fuzz-suite" data-uc-card="1" data-uc-id="ssrf-url-guard-fuzz-suite" data-uc-cat="security-compliance" data-uc-agents="claude-code,cline">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Cline</span>
+      <a class="uc-tag" href="/zh/use-cases/security-compliance">安全与合规审计</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>为任何网页抓取/体检接口自动生成 SSRF 与 302 绕过对抗单测集</h2>
+  <p class="uc-summary">覆盖本地回环、私网网段、云元数据 `169.254.169.254`、IPv6 映射地址与公网域名 302 跳转回内网的对抗用例，在部署任何 URL 扫描接口前封死 SSRF 漏洞。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 只校验首次输入 URL 挡不住 302 重定向和 DNS 重绑定攻击。发起请求务必设 `redirect: &#x27;manual&#x27;` 并逐跳复验目标地址。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">为 `validateTargetUrl(raw)` 编写对抗单测，强制拦截 `localhost`、`127.0.0.1`、私网 CIDR、`169.254.169.254`、`[::1]`、`[::ffff:127.0.0.1]`、`file://` 及公网 URL 返回 302 跳转至内网地址的场景。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="ssrf-url-guard-fuzz-suite">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="ssrf-url-guard-fuzz-suite" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SSRF Prevention Cheat Sheet · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="privacy-optout-telemetry-verifier" data-uc-card="1" data-uc-id="privacy-optout-telemetry-verifier" data-uc-cat="security-compliance" data-uc-agents="claude-code,playwright-mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Playwright MCP</span>
+      <a class="uc-tag" href="/zh/use-cases/security-compliance">安全与合规审计</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>在 CI 中自动验证 DNT / GPC / 隐私退出与零 PII 埋点合规边界</h2>
+  <p class="uc-summary">在浏览器与边缘 Worker 双端模拟 `DNT: 1`、`Sec-GPC: 1`、`?__qa=1` 与含邮箱文本负载，实证隐私退出彻底阻断第三方请求且边缘端绝不落盘任何 PII。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 只测前端 JS 无法保证边缘端接口不漏采。必须同时对浏览器拦截和服务端请求头/字段过滤跑自动化测试。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">编写自动化测试证明：当存在 `DNT: 1`、`Sec-GPC: 1`、`navigator.webdriver` 或 `?ci_audit=1` 时发出 0 条分析请求；当事件标签夹带邮箱或原始查询串时采集端直接丢弃或严格清洗。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="privacy-optout-telemetry-verifier">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="privacy-optout-telemetry-verifier" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://globalprivacycontrol.org/" target="_blank" rel="noopener noreferrer">Global Privacy Control (GPC) Spec · 一手出处 ↗</a>
+  </div>
+</article>
+    </div>
+    <p id="ucEmpty" class="uc-sub-copy" style="padding:24px 0;text-align:center" hidden>没有匹配的用例，请清空筛选或更换关键词。</p>
+  </section>
+
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>按工作场景浏览专题页</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/zh/use-cases/software-devops"><strong>研发与 DevOps (5)</strong><span>带确定性测试门禁的 PR 审查、不稳定测试排查、依赖迁移与故障复盘自动化。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/ops-automation"><strong>运营与自动化 (5)</strong><span>Webhook 分诊、工单路由、定时健康巡检与跨系统状态同步流水线。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/finance-billing"><strong>财务、税务与账单 (5)</strong><span>发票对账、银行流水归类、订阅浪费核查与 SEC 财报结构化核对。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/research-synthesis"><strong>调研与知识库 (5)</strong><span>带原文引用的文献综述、版本变更追踪、竞品拆解与本地知识库整理。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/marketing-growth"><strong>SEO、GEO 与增长 (5)</strong><span>技术 SEO 体检、llms.txt 与结构化数据对齐、多端着陆页巡检与合规分发。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/ecommerce-sourcing"><strong>电商与供应链 (5)</strong><span>美中 301 关税与 HTS 到岸成本核算、采购单发票比对、召回监控与商品目录清洗。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/personal-admin"><strong>个人行政与文档 (5)</strong><span>收件箱分诊、PDF 表单预处理、Obsidian/Markdown 笔记归档与出行日程核对。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/security-compliance"><strong>安全与合规审计 (5)</strong><span>开源协议与依赖审计、WCAG 无障碍 DOM 扫描、密钥防泄露检查与 Agent Skill 供应链审查。</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-section" id="faq">
+    <div class="wrap">
+      <h2>收录方法与常见问题</h2>
+      <div class="uc-faq-list">
+<div class="uc-faq-item"><h3 class="faq-q">AGI 记分牌上的 AI Agent 用例如何核实？</h3><p>每条用例必须绑定真实公开的 GitHub 仓库、官方文档或可复现工程指南，并强制写出「翻车边界与人工复核点」。我们严禁编造虚构收益或匿名爽文案例。</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">原来的 AGI-2027 记分卡与倒计时去哪了？</h3><p>全部内容 100% 无损保留在专属页 /zh/scorecard（英文 /scorecard），包括 62.5/100 命题指数、2027 倒计时、5 选投票与 8 项预测打分；原有 /data.json、/progress-index、/mcp 等接口与深度文章路径完全不变。</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">「每周 5 条实证用例」周刊怎么发？</h3><p>填写邮箱后会立刻通过 mail.agiscorecard.com 收到一封含 5 条入门 Prompt 与确认链接的欢迎信；确认后每周一收到精选 5 条用例，支持邮件客户端 1 键退订与硬退信自动清理。</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">AI 编程助手能通过 MCP 直接检索这个用例库吗？</h3><p>可以。直接连接 https://agiscorecard.com/mcp 调用只读工具 search_agent_use_cases，或免鉴权拉取 https://agiscorecard.com/use-cases.json 与 /use-cases.md。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="uc-modal-bg" id="ucSubmitModal" hidden>
+  <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="ucModalTitle">
+    <button type="button" class="uc-modal-close" id="ucModalClose" aria-label="Close">×</button>
+    <h2 id="ucModalTitle">投稿一条真实 AI Agent 用例</h2>
+    <p class="uc-sub-copy" style="margin-top:6px">必须附带真实可访问的公开来源链接与诚实的翻车避坑点；投稿统一进审核队列，绝不自动放行垃圾内容。</p>
+    <form id="ucSubmitForm">
+      <div class="uc-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="uc-field"><label for="ucInTitle">用例标题</label><input id="ucInTitle" name="title" required maxlength="140"></div>
+      <div class="uc-field"><label for="ucInAgent">主要 Agent / 工具栈</label><select id="ucInAgent" name="agent"><option value="claude-code">Claude Code</option><option value="codex">Codex CLI</option><option value="gemini-cli">Gemini CLI</option><option value="cursor">Cursor</option><option value="mcp">MCP Servers</option><option value="n8n">n8n Agents</option><option value="chatgpt-agent">ChatGPT / Operator</option><option value="playwright-mcp">Playwright MCP</option><option value="aider">Aider</option><option value="cline">Cline</option><option value="browser-use">Browser-Use</option><option value="cloudflare-agents">Cloudflare Agents</option><option value="perplexity">Perplexity</option><option value="other">Other</option></select></div>
+      <div class="uc-field"><label for="ucInCat">所属场景</label><select id="ucInCat" name="category"><option value="software-devops">研发与 DevOps</option><option value="ops-automation">运营与自动化</option><option value="finance-billing">财务、税务与账单</option><option value="research-synthesis">调研与知识库</option><option value="marketing-growth">SEO、GEO 与增长</option><option value="ecommerce-sourcing">电商与供应链</option><option value="personal-admin">个人行政与文档</option><option value="security-compliance">安全与合规审计</option></select></div>
+      <div class="uc-field"><label for="ucInSrc">一手公开链接（https:// GitHub / 工程博客 / 官方文档）</label><input id="ucInSrc" name="source_url" type="url" required placeholder="https://github.com/..."></div>
+      <div class="uc-field"><label for="ucInPrompt">可直接复用的 Prompt 或命令行模板</label><textarea id="ucInPrompt" name="prompt" required maxlength="900"></textarea></div>
+      <div class="uc-field"><label for="ucInFail">哪里容易翻车？需要人工核对什么？</label><textarea id="ucInFail" name="failure_mode" required maxlength="500"></textarea></div>
+      <div style="margin-top:14px"><button type="submit" class="uc-btn uc-btn-primary" style="width:100%">提交进入核验队列</button></div>
+      <p class="uc-sub-status" id="ucSubmitStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
 </div>
-<section class="focus-grade" id="faq"><h2>常见问题</h2><!-- discovery-faq:start -->
-<div class="discovery-question"><h3 class="faq-q">AGI 命题追踪指数衡量什么？</h3><p>它汇总《态势感知》的 8 项预测在本站公开台账中的判定。2026-09-06 的记录为 62.5/100：3 项支持、4 项未决、1 项反驳。它不是衡量所有 AI 能力的通用基准。</p></div>
-<div class="discovery-question"><h3 class="faq-q">62.5 分代表 AGI 有 62.5% 的发生概率吗？</h3><p>不是。每项判定等权计算：支持取 1、未决取 0.5、反驳取 0，平均值乘以 100。这是编辑判定的综合分数，不是概率预测，也不表示 AGI 已经实现。</p></div>
-<div class="discovery-question"><h3 class="faq-q">怎样复算或引用这个分数？</h3><p>读取 data.json 中的 predictions 与 thesisTracker，按公开权重复算；用 index-history.json 核对历史。引用时写明 AGI Scorecard、台账日期 2026-09-06 和原始数据链接。数据采用 CC BY 4.0；网站改版日期不能替代证据日期。</p></div>
-<div class="discovery-question"><h3 class="faq-q">AGI 倒计时到零就代表 AGI 实现了吗？</h3><p>不是。倒计时指向 2027 年 1 月 1 日 00:00 UTC，即观察窗口的开始，不是 AGI 到来的保证。本站对“2027 年底前实现”预测的判定截止为 2028 年 1 月 1 日，仍需核对公开证据。</p></div>
-<div class="discovery-question"><h3 class="faq-q">怎样参与 AGI 时间投票？</h3><p>在首页倒计时下方选择一个时间段，即可查看预测类型与历史作答分布，并复制、分享或在本机保存判断。无需注册。分布统计的是作答次数，可能重复，不代表独立人数或民意调查。</p></div>
-<!-- discovery-faq:end --></section>
-<!-- home-changes:start -->
-<section class="focus-changes section" id="changelog"><h2>最近的网站更新</h2><p>这些是功能或证据展示的变更；判定日期见上方台账。</p><ol><li><time datetime="2026-12-03">2026-12-03</time><span>上线智盾 SkillShield：AI Agent 技能 (SKILL.md) 与 MCP 配置静态供应链体检台</span></li><li><time datetime="2026-10-03">2026-10-03</time><span>行动规划器改为联动下拉选择，即时生成计划，无需手写</span></li><li><time datetime="2026-10-03">2026-10-03</time><span>中英文首页直接呈现精选观点、近期视频与六类主题</span></li></ol><a href="/changelog" data-focus-action="changelog" class="">完整变更记录（英文）</a></section>
-<!-- home-changes:end -->
-<details class="history-record"><summary>历史专题：2026年7月，预言与持仓发生了什么？</summary>
-  <div class="hero">
-    <div class="eyebrow">他的预言 vs 他的持仓 · 基于公开 SEC 文件</div>
-    <h2>他<span class="long-t">看对了 AI</span><br>却在<span class="short-t">7 月输掉了仓位</span></h2>
-    <p class="hero-sub">
-      Leopold Aschenbrenner，前 OpenAI 研究员，24 岁，<br>
-      创立基金前没有任何职业投资经验。<br>
-      2024 年他写下 165 页的《态势感知》，预言 AGI 将在 2027 年到来。<br>
-      他靠这套逻辑创立对冲基金：截至 2026 年 6 月底，年内回报 <strong>439%</strong>、成立以来超 <strong>1000%</strong>。<br>
-      然后是 7 月——单月亏损约 <strong>67%</strong>，公开股票组合大部分转让给 Citadel。<br>
-      这一页保留着全部收据——
-    </p>
-    <p style="margin-top:16px; font-size:14.5px; color:var(--gold); font-weight:700;">看懂这场爆仓，就是看懂这轮 AI 行情里杠杆的真实位置。</p>
-    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:20px;">
-      <a href="/zh/future-bet" onclick="gtag('event','agi_test_click',{location:'cn_hero'});" style="background:linear-gradient(135deg,#7c6af5,#5a48d6); color:#fff; padding:12px 22px; border-radius:10px; font-size:14.5px; font-weight:700; box-shadow:0 4px 18px rgba(124,106,245,.35);">🎲 测你的预测风格</a>
-      <a href="#holdings" onclick="document.querySelector('.htable').scrollIntoView({behavior:'smooth'});return false;" style="background:#fff; border:1px solid var(--border2); color:var(--text); padding:12px 22px; border-radius:10px; font-size:14.5px; font-weight:700; box-shadow:0 2px 8px rgba(28,34,52,.06);">💰 看他的真实持仓</a>
-      <a href="/zh/invest" onclick="gtag('event','invest_tool_click',{location:'cn_hero'});" style="background:#fff; border:1px solid var(--border2); color:var(--text); padding:12px 22px; border-radius:10px; font-size:14.5px; font-weight:700; box-shadow:0 2px 8px rgba(28,34,52,.06);">📈 大佬们都在买什么</a>
-      <a href="https://compass.agiscorecard.com/zh" onclick="gtag('event','invest_tool_click',{location:'cn_top_compass'});">🧭 13F 持仓罗盘</a>
-    </div>
+<footer class="uc-footer">
+  <div class="wrap uc-footer-inner">
+    <span>独立、可核查的 AI Agent 实证用例库与 AGI-2027 记分牌。零编造数据。</span>
+    <nav class="uc-footer-links" aria-label="Footer links">
+      <a href="/zh/scorecard">AGI 2027 记分卡</a>
+      <a href="/progress-index">Thesis Tracker</a>
+      <a href="/capital-radar-about">Capital Radar</a>
+      <a href="/agents/">MCP</a>
+      <a href="/use-cases.json">JSON</a>
+      <a href="/use-cases.md">Markdown</a>
+      <a href="/use-cases-feed.xml">RSS</a>
+      <a href="/pricing.md">Pricing (.md)</a>
+      <a href="/advertise">赞助合作</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
   </div>
-  <div style="max-width:720px; margin:0 auto 8px; background:var(--short-bg); border:1px solid #f6d3d0; border-left:4px solid var(--short); border-radius:0 12px 12px 0; padding:16px 20px;">
-    <div style="font-size:12px; letter-spacing:.08em; font-weight:700; color:var(--short); margin-bottom:6px;">事件更新 · 2026-07-31</div>
-    <p style="margin:0 0 8px; font-size:14.5px;">据 <a href="https://www.cnbc.com/2026/07/30/leopold-aschenbrenners-hedge-fund-is-facing-steep-ai-losses.html" target="_blank" rel="noopener" style="color:var(--short); font-weight:700; text-decoration:underline;">CNBC</a>、<a href="https://www.bloomberg.com/news/articles/2026-07-30/situational-awareness-assets-fall-to-10-billion-after-losses" target="_blank" rel="noopener" style="color:var(--short); font-weight:700; text-decoration:underline;">彭博</a>、<a href="https://techcrunch.com/2026/07/30/ai-hedge-fund-situational-awareness-may-have-sold-its-public-portfolio-but-it-still-has-its-anthropic-shares/" target="_blank" rel="noopener" style="color:var(--short); font-weight:700; text-decoration:underline;">TechCrunch</a> 等多家报道：Situational Awareness 基金 <strong>7 月单月亏损约 67%</strong>（多头重挫的同时空头反向上涨，据报道杠杆约 4 倍），在高盛、摩根大通、美银等主经纪商追缴保证金后，将<strong>公开股票组合的大部分转让给 Citadel</strong>，管理规模从峰值约 450 亿美元降至<strong>约 100 亿美元</strong>，保留 Anthropic 等私募股权。</p>
-    <p style="margin:0; font-size:13px; color:var(--muted);">两个流传的说法并不准确：基金<strong>没有</strong>「归零」，Citadel 也<strong>没有</strong>「收购整个基金」——被摧毁的是其高杠杆公开市场策略。本页下方的持仓、业绩与时间线均为<strong>历史记录</strong>，保留原样，注明日期。这正是收据的意义。</p>
-    <p style="margin:8px 0 0; font-size:13px;"><a href="/zh/justin-sun-2013" onclick="gtag('event','hot_topic_click',{location:'cn_sun2013'});" style="color:var(--accent); font-weight:700; text-decoration:underline;">孙宇晨2013年买比特币的故事，有多少能被证实？（双栏审计）→</a> · <a href="/zh/what-is-b-ai" onclick="gtag('event','hot_topic_click',{location:'cn_whatisbai'});" style="color:var(--accent); font-weight:700; text-decoration:underline;">B.AI 是什么？孙宇晨的 AI 中转站逐项核实 →</a> · <a href="/zh/what-is-pandaai" onclick="gtag('event','hot_topic_click',{location:'cn_whatispandaai'});" style="color:var(--accent); font-weight:700; text-decoration:underline;">PandaAI 是什么？两月三轮融资逐项核实 →</a> · <a href="/zh/audits" onclick="gtag('event','hot_topic_click',{location:'cn_audits'});" style="color:var(--accent); font-weight:700; text-decoration:underline;">证据审计服务（一口价）→</a> · <a href="/zh/paradigm-experiment" onclick="gtag('event','hot_topic_click',{location:'cn_paradigm'});" style="color:var(--accent); font-weight:700; text-decoration:underline;">范式赌注公开实验台账 →</a></p>
-    <p style="margin:8px 0 0; font-size:13.5px; padding-top:8px; border-top:1px solid rgba(200,16,46,.18);"><strong>最新追踪 · 2026-11-24 第五封信（167页）：</strong>Situational Awareness LP 发出 <em>Letter 5: Q3 2026</em>，坦承 Q3 净亏 65%（截至 9 月 30 日 YTD 仍 +88.5%、累计 +477.6%），取消融资杠杆并转向 Anthropic、日韩存储与电力算力，同时声称 2027 单年将压缩 3 年 AI 进展。<a href="/zh/aschenbrenner-q3-2026-letter" onclick="gtag('event','hot_topic_click',{location:'cn_q3letter_block'});" style="color:var(--accent); font-weight:700; text-decoration:underline;">查看 167 页 Q3 投资者信双栏审计（19 处方法论硬伤 vs 8 项预注册判定）&rarr;</a></p>
-    <p style="margin:8px 0 0; font-size:13px;"><a href="/aschenbrenner-fund-collapse" onclick="gtag('event','hot_topic_click',{location:'cn_update_block'});" style="color:var(--short); font-weight:700; text-decoration:underline;">英文完整判定检查：爆仓改变了 8 项预测中的哪一项？（答案：零项）→</a></p>
-  </div>
-
-  <div class="split">
-    <div class="split-side long">
-      <div class="split-label">他在看多 ↗</div>
-      <div class="split-headline">AI 是真的，而且会更猛</div>
-      <div class="split-detail">重仓 AI 电力与基建：Bloom Energy（燃料电池给数据中心供电）、CoreWeave、SanDisk、以及一批转型 AI 算力的比特币矿企。他赌的是「算力的真正瓶颈在电力和硬件供给」。</div>
-    </div>
-    <div class="split-side short">
-      <div class="split-label">他在看空 ↘</div>
-      <div class="split-headline">但芯片股要跌</div>
-      <div class="split-detail">同时建立约 <strong>85 亿美元</strong>名义价值的看跌期权，做空英伟达（约 15.7 亿）、SMH 半导体 ETF（约 20 亿）、博通、AMD、美光。最看多 AGI 的人，一度成了芯片股最大的空头之一。（该多空组合已于 7 月底随转让终结）</div>
-    </div>
-  </div>
-
-  <section class="home-siteready home-builder-strip cn-split-builder" aria-label="开发者独立站预检与 AI 免费额度生态">
-    <article class="home-builder-card home-builder-primary">
-      <p class="home-siteready-label">SiteReady AI 独立站无障碍与 AI 搜索秒级预检</p>
-      <h3>秒查网站 DOM 无障碍与 llms.txt 就绪度</h3>
-      <form class="home-builder-form" action="https://siteready.agiscorecard.com/" method="get" target="_blank" rel="noopener" data-siteready-cta="agi_cn_home">
-        <label class="home-builder-label" for="agi-siteready-split-url">输入公开网址秒级检测</label>
-        <div class="home-builder-row"><input id="agi-siteready-split-url" type="url" name="url" required placeholder="https://example.com" autocomplete="url" spellcheck="false"><input type="hidden" name="utm_source" value="agiscorecard_cn"><input type="hidden" name="utm_medium" value="cn_home"><button type="submit" class="focus-primary">免费秒检 ↗</button></div>
-      </form>
-      <p class="home-builder-note">覆盖约 35% 机器可测 WCAG 2.2 AA DOM 项与脱敏 llms.txt v2.1 预览；属开发者自检工具，非法律意见。</p>
-    </article>
-    <article class="home-builder-card home-builder-companion">
-      <p class="home-siteready-label">白嫖计 BPJ · AI 编程订阅与免费额度核验库</p>
-      <h3>对比 Codex、Claude Code 订阅与 API 免费上限</h3>
-      <p>逐条附厂商官方出处与核查日期，提供 AI 编程订阅中转对照与 API 防爆表预算计算器。</p>
-      <div class="home-builder-links"><a class="focus-secondary" href="https://baipiaoji.com/coding-access/?utm_source=agiscorecard_cn&amp;utm_medium=cn_home" target="_blank" rel="noopener">AI 编程订阅对比 ↗</a><a class="home-builder-textlink" href="https://baipiaoji.com/?utm_source=agiscorecard_cn&amp;utm_medium=cn_home" target="_blank" rel="noopener">白嫖计首页 ↗</a></div>
-    </article>
-  </section>
-
-  <section>
-    <h2>他到底在赌什么？</h2>
-    <p class="lead">这不是自相矛盾，而是一个非常具体的判断：<strong>AI 浪潮是真的，但市场给芯片股的估值透支了。</strong></p>
-    <p>Aschenbrenner 的逻辑是：真正稀缺、会持续涨价的是<span class="hl-long">电力和基建</span>——能最快建起千兆瓦级数据中心的公司；而<span class="hl-short">芯片厂商</span>的高估值已经计入了过于乐观的预期，一旦 AGI 进展的节奏、或资本开支的回报不及市场幻想，先回调的就是它们。</p>
-    <p><strong>7 月的结局是第三种可能</strong>：据 CNBC 报道，多头下跌 35%–47% 的同时，部分空头反向上涨——压力期里多与空的相关性趋近于一，「对冲」变成了同方向亏损。判断产业对不对是一回事，杠杆能不能活到被证明的那天是另一回事。</p>
-    <p>换句话说，他既押注自己「AGI 临近」的预言为真，又押注华尔街「买英伟达就能躺赢」的共识为假。两个赌注，同时下。</p>
-  </section>
-  <section>
-    <h2>持仓快照 · 2026 Q1（13F 文件）</h2>
-    <table class="htable">
-      <thead><tr><th>标的</th><th>方向</th><th class="r">名义规模</th></tr></thead>
-      <tbody>
-        <tr><td data-label="标的">Bloom Energy（AI 供电）</td><td data-label="方向"><span class="tag long">多头</span></td><td data-label="名义规模" class="r">$879M</td></tr>
-        <tr><td data-label="标的">SanDisk / CoreWeave / IREN</td><td data-label="方向"><span class="tag long">多头</span></td><td data-label="名义规模" class="r">核心仓</td></tr>
-        <tr><td data-label="标的">SMH 半导体 ETF</td><td data-label="方向"><span class="tag short">看跌</span></td><td data-label="名义规模" class="r">$2.04B</td></tr>
-        <tr><td data-label="标的">英伟达 NVDA</td><td data-label="方向"><span class="tag short">看跌</span></td><td data-label="名义规模" class="r">$1.57B</td></tr>
-        <tr><td data-label="标的">Oracle / 博通 / AMD / 美光</td><td data-label="方向"><span class="tag short">看跌</span></td><td data-label="名义规模" class="r">合计余下</td></tr>
-      </tbody>
-    </table>
-    <p class="src-note">组合 notional 总额约 $13.68B，其中看跌期权约 $8.46B。数据来自 Situational Awareness LP 向美国 SEC 提交的 2026 年一季度 13F 文件（3 月 31 日快照，可能不反映之后的调仓）。注：13F 中期权按标的股票的名义价值计，并非实际支付的权利金。</p>
-  </section>
-  <section>
-    <h2>那么，他的预言兑现了多少？</h2>
-    <p>持仓是他「用钱投票」的判断，而《态势感知》里那些白纸黑字的预言，到今天究竟应验了几条？我们对照 2026 年中的现实，给他的每一条核心预测打了分：</p>
-    <div class="score-grid">
-      <div class="score-cell ok"><div class="score-num">3</div><div class="score-lbl">已兑现</div></div>
-      <div class="score-cell wrong"><div class="score-num">1</div><div class="score-lbl">已落空</div></div>
-      <div class="score-cell open"><div class="score-num">2</div><div class="score-lbl">未决</div></div>
-      <div class="score-cell pend"><div class="score-num">2</div><div class="score-lbl">太早</div></div>
-    </div>
-    <p style="margin-top:18px;">已兑现的包括算力扩张速度、资本开支爆发、模型能力逼近大学毕业生水平。<span class="hl-short">已落空的最关键一条</span>，是他赌「开源会掉队、闭源形成护城河」——Epoch 的 2026 年 1—5 月研究估算，开放权重模型平均落后前沿约 4 个月。这一条恰恰动摇了他整套地缘政治逻辑的根基。</p>
-    <p>而那个最受关注的预言——<strong>AGI 2027</strong>——还有约 17 个月见分晓。</p>
-    <p style="margin-top:14px; padding:12px 16px; background:rgba(124,106,245,.08); border:1px solid rgba(124,106,245,.25); border-radius:10px; font-size:14px;">📬 见分晓的那一刻，想第一时间知道？<a href="https://agiscorecard.beehiiv.com/subscribe?utm_source=agiscorecard&utm_medium=cn_mid" target="_blank" rel="noopener" onclick="gtag('event','subscribe_click',{location:'cn_mid'});" style="font-weight:700;">免费订阅判定变动提醒 →</a>&nbsp;判定翻转当天送达，无炒作。</p>
-  </section>
-  <section>
-    <h2>读懂 AI 产业链：钱都流向了哪些环节？</h2>
-    <p>要理解 Aschenbrenner「看多基建、看空芯片」的判断，先得看清 AI 产业链的结构。点击每个环节，看它在整条链路里扮演什么角色、有哪些代表公司。</p>
-    <div class="chain" id="chain">
-      <div class="chain-row" data-layer="power">
-        <div class="chain-head"><span class="chain-idx">01</span><span class="chain-name">电力 / 能源</span><span class="chain-toggle">+</span></div>
-        <div class="chain-body">
-          <p class="chain-desc">AI 数据中心是耗电巨兽，电力供给被很多人视为算力的「真正瓶颈」。这是 Aschenbrenner 重仓的环节。</p>
-          <div class="chain-cos">代表公司：Bloom Energy（燃料电池供电）、GE Vernova、Vertiv（散热/供电）、以及转型 AI 算力的电力型矿企</div>
-        </div>
-      </div>
-      <div class="chain-row" data-layer="chip">
-        <div class="chain-head"><span class="chain-idx">02</span><span class="chain-name">芯片 / 硬件</span><span class="chain-toggle">+</span></div>
-        <div class="chain-body">
-          <p class="chain-desc">提供算力的核心硬件——GPU、定制芯片、内存、光通信。这是市场最拥挤、估值最高、也是 Aschenbrenner 用看跌期权对冲的环节。</p>
-          <div class="chain-cos">代表公司：英伟达、博通、AMD、美光、SanDisk（存储）</div>
-        </div>
-      </div>
-      <div class="chain-row" data-layer="cloud">
-        <div class="chain-head"><span class="chain-idx">03</span><span class="chain-name">云 / 算力租赁</span><span class="chain-toggle">+</span></div>
-        <div class="chain-body">
-          <p class="chain-desc">把芯片组装成数据中心、再把算力租给 AI 公司的中间层。需求随大模型训练爆发而暴涨。</p>
-          <div class="chain-cos">代表公司：CoreWeave、IREN、Core Scientific、以及亚马逊/微软/谷歌的云部门</div>
-        </div>
-      </div>
-      <div class="chain-row" data-layer="model">
-        <div class="chain-head"><span class="chain-idx">04</span><span class="chain-name">大模型</span><span class="chain-toggle">+</span></div>
-        <div class="chain-body">
-          <p class="chain-desc">训练和提供前沿模型的实验室。Aschenbrenner 通过持有 Anthropic 股权押注这一层（约占其资产 1/5）。</p>
-          <div class="chain-cos">代表公司：OpenAI、Anthropic、Google DeepMind；中国的 DeepSeek、阿里 Qwen、MiniMax</div>
-        </div>
-      </div>
-      <div class="chain-row" data-layer="app">
-        <div class="chain-head"><span class="chain-idx">05</span><span class="chain-name">应用 / Agent</span><span class="chain-toggle">+</span></div>
-        <div class="chain-body">
-          <p class="chain-desc">把模型能力变成实际产品的最上层——编程助手、AI Agent、企业软件。距离终端用户最近。</p>
-          <div class="chain-cos">代表公司：各类 AI 编程工具、Agent 平台、以及把 AI 嵌入产品的软件公司</div>
-        </div>
-      </div>
-    </div>
-    <p class="src-note">本图为产业结构科普，按环节客观归类公司所处位置，不代表任何投资建议或对个股的判断。归类依据公开的行业划分与公司主营业务。</p>
-  </section>
-
-  <section>
-    <h2>他的持仓：多头 vs 空头</h2>
-    <p>把 Aschenbrenner 2026 年一季度 13F 的核心仓位放在一起看——多头集中在<span class="hl-long">电力、云、存储</span>，空头集中在<span class="hl-short">芯片</span>。点击切换查看两边。</p>
-    <div class="viz-tabs">
-      <button class="viz-tab active" data-side="long" onclick="switchViz('long',true)">多头（看多）</button>
-      <button class="viz-tab" data-side="short" onclick="switchViz('short',true)">空头（看跌期权）</button>
-    </div>
-    <div class="viz-bars" id="vizBars"></div>
-    <div id="vizCapture" style="display:none; margin-top:18px; background:var(--bg2); border:1px solid var(--border2); border-left:3px solid var(--long); border-radius:0 12px 12px 0; padding:16px 18px;">
-      <div style="font-weight:700; font-size:15px; margin-bottom:6px;">你看到的是 3 月 31 日的快照——此后这个组合已在 7 月的爆仓中易主</div>
-      <p style="font-size:14px; color:var(--muted); margin:0 0 12px;">13F 每季度披露一次。二季度那份 8 月中旬公布：电力和存储是加了还是减了、芯片空头有没有平掉，我们会在更新当天改写这一页，并在免费简报里说一声。想在那天知道，留个邮箱就够了。</p>
-      <a href="https://agiscorecard.beehiiv.com/subscribe?utm_source=agiscorecard&amp;utm_medium=cn_viz_peak" target="_blank" rel="noopener" onclick="gtag('event','subscribe_click',{location:'cn_viz_peak'});" style="display:inline-block; background:#0f7a52; color:#fff; padding:10px 22px; border-radius:8px; font-size:14px; font-weight:700; text-decoration:none;">下次 13F 更新时通知我 →</a>
-      <p style="font-size:11.5px; color:var(--dim); margin:8px 0 0;">订阅表单为英文：输入邮箱 → 点 Subscribe 即完成。免费，随时可退订。</p>
-    </div>
-    <p class="src-note">数据来自 Situational Awareness LP 2026 年一季度 13F 文件（3 月 31 日快照）。期权按标的名义价值计。<strong>据多家媒体报道，该公开股票组合已于 2026 年 7 月底大部分转让给 Citadel——上方持仓为历史记录，保留作为收据。</strong>仅为公开持仓信息展示，不构成投资建议。</p>
-  </section>
-
-  <section>
-    <h2>这只基金的两年：从 +1000% 到单月 −67%</h2>
-    <p>下面是公开报道的真实业绩——拖动滑块，看一笔假想的资金在每个阶段会变成多少。<strong>注意：这是历史业绩的直观换算，不是收益承诺；</strong>而 7 月那一行，正是这个故事必须留下的另一半。</p>
-    <div class="calc">
-      <div class="calc-input">
-        <label>假设初始金额</label>
-        <div class="calc-amount" id="calcAmount">¥100,000</div>
-        <input type="range" id="calcSlider" min="10000" max="1000000" step="10000" value="100000">
-      </div>
-      <div class="calc-results" id="calcResults"></div>
-      <p class="calc-note">前三行为截至 2026 年 6 月底的公开披露业绩；末行为多家媒体报道的 7 月单月亏损（约 −67%），各行独立计算、不做串联叠乘。<strong>全部为已发生的历史业绩，不预示未来；该基金为对冲基金，仅对合格投资者开放，普通投资者无法投资。</strong>此处仅为业绩规模的直观展示。</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>持仓演变：他每个季度在调什么仓</h2>
-    <p>从 2024 年底第一份 13F 至今，他的组合发生了剧烈变化。点击每个季度，看他当时在加什么、减什么。</p>
-    <div class="timeline" id="timeline">
-      <div class="tl-nav">
-        <button class="tl-dot active" data-q="0">24Q4</button>
-        <button class="tl-dot" data-q="1">25Q3</button>
-        <button class="tl-dot" data-q="2">25Q4</button>
-        <button class="tl-dot" data-q="3">26Q1</button>
-        <button class="tl-dot" data-q="4">26·7月</button>
-      </div>
-      <div class="tl-content" id="tlContent"></div>
-    </div>
-    <p class="src-note">数据来自历次公开 13F 文件。仅为公开持仓信息的展示，不构成任何投资建议。</p>
-  </section>
-
-  <div style="margin:1.5rem 0; padding:1.25rem 1.4rem; background:linear-gradient(135deg,rgba(124,106,245,.12),rgba(79,195,161,.07)); border:1px solid rgba(124,106,245,.28); border-radius:12px; text-align:center;">
-    <p style="margin:0; font-weight:700; font-size:17px;">🎯 你是哪种 AGI 类型？</p>
-    <p style="margin:6px 0 12px; font-size:13px; color:#8888a0;">30 秒测一测——加速主义者、坚定信徒、现实派、怀疑者还是逆势者？看你与马斯克、Aschenbrenner、Metaculus 谁更接近，分享给朋友挑战。</p>
-    <a href="/zh/agi-test" onclick="gtag('event','agi_test_click',{location:'cn_home'});" style="display:inline-block; background:#7c6af5; color:#fff; padding:11px 26px; border-radius:8px; font-size:14px; font-weight:600; text-decoration:none;">开始测试 →</a>
-    <a href="/zh/future-bet" onclick="gtag('event','agi_test_click',{location:'cn_home_fb'});" style="display:inline-block; background:#fff; border:1px solid rgba(124,106,245,.45); color:#5a48d6; padding:11px 26px; border-radius:8px; font-size:14px; font-weight:600; text-decoration:none; margin-left:8px;">🎲 押注未来（新游戏）→</a>
-  </div>
-
-  <div style="margin:1.5rem 0; padding:1.25rem 1.4rem; background:linear-gradient(135deg,rgba(124,106,245,.1),rgba(79,195,161,.07)); border:1px solid rgba(124,106,245,.22); border-radius:12px; text-align:center;">
-    <p style="margin:0; font-weight:600;">判定变动时第一时间通知你</p>
-    <p style="margin:6px 0 12px; font-size:13px; color:#8888a0;">AGI-2027 命题追踪指数（当前 62.5/100）只在真实证据出现时移动。订阅判定翻转时的提醒，在判定翻转的那一刻收到提醒——免费、无炒作。</p>
-    <a href="https://agiscorecard.beehiiv.com/subscribe?utm_source=agiscorecard&utm_medium=cn_home" target="_blank" rel="noopener" onclick="gtag('event','subscribe_click',{location:'cn_home'});" style="display:inline-block; background:#7c6af5; color:#fff; padding:11px 26px; border-radius:8px; font-size:14px; font-weight:500; text-decoration:none;">免费订阅 →</a>
-    <div style="font-size:11.5px;color:#8888a0;margin-top:8px">订阅表单为英文：输入邮箱 → 点 Subscribe 即完成</div>
-  </div>
-
-  <div style="margin:1.5rem 0; padding:14px 16px; border:1px dashed rgba(255,255,255,.14); border-radius:12px; text-align:center;">
-    <div style="font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#8888a0; margin-bottom:6px;">赞助位 · 招商中</div>
-    <p style="margin:0 0 6px; font-size:14px; font-weight:600;">让你的品牌出现在关注 AGI 时间线的读者面前</p>
-    <a href="/advertise" onclick="gtag('event','advertise_click',{location:'cn_home'});" style="font-weight:600; font-size:14px;">查看赞助方案（$50 起）→</a>
-    <div style="font-size:11px; color:#8888a0; margin-top:6px;">赞助绝不影响判定 · 所有位置清晰标注</div>
-  </div>
-
-  <div class="more">
-    <p>完整记分牌持续更新中：每条预言的判定依据、推翻条件、以及随模型迭代的实时变化。</p>
-    <a class="more-link" href="/zh/invest" onclick="gtag('event','invest_tool_click',{location:'cn_more'});">💰 AI 投资板块：大佬们都在怎么押注 →</a><br><br>
-    <a class="more-link" href="/" onclick="gtag('event','en_site_click',{location:'cn_more'});">查看完整记分牌 agiscorecard.com →</a>
-    <p style="margin-top:1.25rem;font-size:14px;line-height:1.9;">中文深度解读：
-      <a href="/zh/was-aschenbrenner-right">阿申布伦纳预测准吗</a> ·
-      <a href="/zh/will-agi-arrive-2027">AGI 会在 2027 年到来吗</a> ·
-      <a href="/zh/did-open-source-ai-fade">开源 AI 衰落了吗</a> ·
-      <a href="/zh/will-china-beat-us-to-agi">中国会超过美国吗</a> ·
-      <a href="/zh/when-will-agi-arrive">AGI 什么时候到来</a> ·
-      <a href="/zh/who-is-leopold-aschenbrenner">阿申布伦纳是谁</a> ·
-      <a href="/zh/sam-altman-agi-prediction">奥特曼的 AGI 预测</a> ·
-      <a href="/zh/elon-musk-agi-prediction">马斯克的 AGI 预测</a> ·
-      <a href="/zh/how-close-is-agi">AGI 还有多远</a> ·
-      <a href="/zh/is-agi-just-hype">AGI 是炒作吗</a> ·
-      <a href="/zh/deepseek-vs-openai-gap">DeepSeek 和 OpenAI 的差距</a> ·
-      <a href="/zh/will-ai-replace-programmers">AI 会取代程序员吗</a> ·
-      <a href="/zh/what-is-superintelligence">什么是超级智能</a> ·
-      <a href="/zh/us-china-ai-arms-race">中美 AI 竞赛</a> ·
-      <a href="/zh/agi-vs-superintelligence">AGI 和超级智能的区别</a> ·
-      <a href="/zh/progress-index">AGI-2027 命题追踪指数</a> ·
-      <a href="/zh/is-chatgpt-agi">ChatGPT 算 AGI 吗</a> ·
-      <a href="/zh/ai-and-your-job">该不该担心 AI 抢走你的工作</a> ·
-      <a href="/zh/will-ai-cause-mass-unemployment">AI 会造成大规模失业吗</a> ·
-      <a href="/zh/how-will-we-know-agi-arrived">我们怎么知道 AGI 到来了</a> ·
-      <a href="/zh/who-is-building-agi">谁在造 AGI</a> ·
-      <a href="/zh/what-is-the-singularity">什么是奇点</a> ·
-      <a href="/zh/what-jobs-are-safe-from-ai">哪些工作不会被 AI 取代</a> ·
-      <a href="/zh/ai-vs-human-intelligence">AI 和人类智能对比</a> ·
-      <a href="/zh/how-fast-is-ai-improving">AI 进步有多快</a> ·
-      <a href="/zh/narrow-vs-general-ai">窄 AI vs 通用 AI</a> ·
-      <a href="/zh/will-ai-take-over">AI 会接管世界吗</a> ·
-      <a href="/zh/is-agi-inevitable">AGI 是必然的吗</a>
-    </p>
-  </div>
-
-</details>
-  <script>
-    // 业绩计算器（基于公开历史回报，非收益承诺）
-    var slider = document.getElementById('calcSlider');
-    var amountEl = document.getElementById('calcAmount');
-    var resultsEl = document.getElementById('calcResults');
-    function fmt(n){ return '¥' + Math.round(n).toLocaleString('zh-CN'); }
-    function renderCalc(){
-      var base = parseInt(slider.value);
-      amountEl.textContent = fmt(base);
-      var scenarios = [
-        {label:'成立 · 至 2026 年 6 月底（超 +1000%）', mult:11, color:'var(--long)'},
-        {label:'2025 全年（+2065%）', mult:21.65, color:'var(--long)'},
-        {label:'2026 年内 · 至 6 月底（+439%）', mult:5.39, color:'var(--gold)'},
-        {label:'2026 年 7 月单月（约 −67%）', mult:0.33, color:'var(--short)'}
-      ];
-      resultsEl.innerHTML = scenarios.map(function(s){
-        return '<div class="calc-row"><span class="calc-label">'+s.label+'</span>'
-          +'<span class="calc-val" style="color:'+s.color+'">'+fmt(base*s.mult)+'</span></div>';
-      }).join('');
-    }
-    slider.addEventListener('input', renderCalc);
-    slider.addEventListener('change', function(){ gtag('event','calc_use',{amount: slider.value}); });
-    renderCalc();
-
-    // 持仓演变时间轴
-    var tlData = [
-      {q:'2024 Q4', size:'$254.8M · 6个持仓', text:'基金首份 13F。规模还小，仓位集中在少数 AI 相关标的。一切的起点。'},
-      {q:'2025 Q3', size:'约 $4.1B 申报证券', text:'一年内规模暴涨约16倍。重心明显转向 AI 电力与基础设施——电力被他视为算力的真正瓶颈。'},
-      {q:'2025 Q4', size:'$5.52B · 29个持仓', text:'继续加码电力（Vistra、Constellation 等）和算力基建。DeepSeek 冲击时市场恐慌，他反而买入。'},
-      {q:'2026 Q1', size:'$13.68B · 42个持仓', text:'最戏剧性的一季：在重仓 AI 基建的同时，新建约 85 亿美元看跌期权做空整个芯片板块（英伟达、博通、AMD 等）。多空对赌成型。'},
-      {q:'2026 · 7月', size:'峰值约 $45B → 约 $10B', text:'终局：AI 硬件拥挤交易逆转，单月亏损约 67%——多头重挫的同时空头反向上涨，据报道约 4 倍杠杆放大了全部。主经纪商追缴保证金后，公开股票组合大部分转让给 Citadel，保留 Anthropic 等私募股权。8 月中旬的 Q2 13F 将是崩盘前最后一张完整持仓快照。'}
-    ];
-    function renderTl(i){
-      var d = tlData[i];
-      document.getElementById('tlContent').innerHTML =
-        '<div class="tl-size">'+d.size+'</div><p class="tl-text">'+d.text+'</p>';
-      document.querySelectorAll('.tl-dot').forEach(function(b,idx){
-        b.classList.toggle('active', idx===i);
-      });
-    }
-    document.querySelectorAll('.tl-dot').forEach(function(b){
-      b.addEventListener('click', function(){
-        renderTl(parseInt(b.dataset.q));
-        gtag('event','timeline_view',{quarter: b.dataset.q});
-      });
-    });
-    renderTl(0);
-    // 产业链展开
-    document.querySelectorAll('.chain-head').forEach(function(h){
-      h.addEventListener('click', function(){
-        var row = h.parentElement;
-        var open = row.classList.toggle('open');
-        h.querySelector('.chain-toggle').textContent = open ? '−' : '+';
-        if(open){ gtag('event','chain_expand',{layer: row.dataset.layer}); }
-      });
-    });
-    // 持仓可视化
-    var vizData = {
-      long: [
-        {name:'Bloom Energy（电力）', val:879, unit:'M'},
-        {name:'CoreWeave（云算力）', val:600, unit:'M', approx:true},
-        {name:'SanDisk（存储）', val:550, unit:'M', approx:true},
-        {name:'IREN / Core Scientific', val:400, unit:'M', approx:true}
-      ],
-      short: [
-        {name:'SMH 半导体 ETF', val:2040, unit:'M'},
-        {name:'英伟达 NVDA', val:1570, unit:'M'},
-        {name:'博通 / AMD / 美光', val:1200, unit:'M', approx:true},
-        {name:'Oracle 等', val:800, unit:'M', approx:true}
-      ]
-    };
-    var vizEngaged = false;
-    function switchViz(side, byUser){
-      document.querySelectorAll('.viz-tab').forEach(function(t){
-        t.classList.toggle('active', t.dataset.side===side);
-      });
-      var box = document.getElementById('vizBars');
-      var rows = vizData[side];
-      var max = Math.max.apply(null, rows.map(function(r){return r.val;}));
-      var color = side==='long' ? 'var(--long)' : 'var(--short)';
-      var bg = side==='long' ? 'var(--long-bg)' : 'var(--short-bg)';
-      box.innerHTML = rows.map(function(r){
-        var pct = (r.val/max*100).toFixed(0);
-        var label = '$'+(r.val>=1000?(r.val/1000).toFixed(2)+'B':r.val+'M')+(r.approx?'*':'');
-        return '<div class="viz-row"><div class="viz-name">'+r.name+'</div>'
-          +'<div class="viz-track"><div class="viz-fill" style="width:'+pct+'%;background:'+color+'"></div></div>'
-          +'<div class="viz-val" style="color:'+color+'">'+label+'</div></div>';
-      }).join('');
-      if(byUser) gtag('event','viz_switch',{side: side});
-      // 参与峰值捕获：只在用户真的切换过之后出现，初始加载不弹
-      if(byUser && !vizEngaged){
-        vizEngaged = true;
-        var cap = document.getElementById('vizCapture');
-        if(cap){ cap.style.display = 'block'; gtag('event','viz_capture_show',{side: side}); }
-      }
-    }
-    switchViz('long');
-  </script>
-  <div class="disclaimer">
-    免责声明：本页内容基于公开信息整理，仅供信息参考，不构成任何投资建议或证券推荐。持仓数据来自公开的 SEC 13F 文件，为历史快照，不代表当前仓位，也不预示未来表现。投资有风险，任何决策请自行研究并咨询持牌专业人士。本站与 Aschenbrenner 本人及其基金无任何关联。
-  </div>
-</div>
-<footer>
-  AGI 记分牌 · 独立追踪《态势感知》的预言与现实 · <a href="/" style="color:var(--muted);">English</a>
 </footer>
-<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/cn" data-ga4-title="AGI 倒计时、进展与预测证据 | AGI 记分牌"></script></body>
+<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/cn" data-ga4-title="实证级 AI Agent 用例库、可复制 Prompt 与避坑指南 | AGI 记分牌"></script></body>
 </html>

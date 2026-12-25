@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261224-v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>EC・調達・貿易 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard</title>
+<meta name="description" content="HTS/301条ランデッドコスト試算、PO・請求書照合、リコール監視、商品カタログ整備。 一次出典つきワークフロー5件と失敗境界を掲載。">
+<link rel="canonical" href="https://agiscorecard.com/ja/use-cases/ecommerce-sourcing">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/use-cases/ecommerce-sourcing">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/use-cases/ecommerce-sourcing">
+<link rel="alternate" hreflang="ja" href="https://agiscorecard.com/ja/use-cases/ecommerce-sourcing">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/use-cases/ecommerce-sourcing">
+<meta property="og:site_name" content="AGI Scorecard">
+<meta property="og:title" content="EC・調達・貿易 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard">
+<meta property="og:description" content="HTS/301条ランデッドコスト試算、PO・請求書照合、リコール監視、商品カタログ整備。 一次出典つきワークフロー5件と失敗境界を掲載。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agiscorecard.com/ja/use-cases/ecommerce-sourcing">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "EC・調達・貿易", "item": "https://agiscorecard.com/ja/use-cases/ecommerce-sourcing"}]}, {"@type": "ItemList", "name": "EC・調達・貿易 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "USITC HTS・301条MCPで2026年米国輸入ランデッドコストを正確試算", "url": "https://agiscorecard.com/ja/use-cases/ecommerce-sourcing#usitc-hts-section301-landed-cost"}, {"@type": "ListItem", "position": 2, "name": "発注前金振込前にCPSC公式APIで直近365日のリコール履歴を自動検査", "url": "https://agiscorecard.com/ja/use-cases/ecommerce-sourcing#cpsc-recall-pre-po-screen"}, {"@type": "ListItem", "position": 3, "name": "PDF埋没のOEM仕様書をHTML仕様表・Product JSON-LD・/llms.txtへ一括変換", "url": "https://agiscorecard.com/ja/use-cases/ecommerce-sourcing#oem-catalog-to-llms-txt"}, {"@type": "ListItem", "position": 4, "name": "サンプル発注前にサプライヤーのドメイン歴・商社偽装リスクを自動一次調査", "url": "https://agiscorecard.com/ja/use-cases/ecommerce-sourcing#supplier-vetting-red-flag-sweep"}, {"@type": "ListItem", "position": 5, "name": "EC週次レポートの売上・返金・チャネル別純収益を監査可能な計算式で自動突合", "url": "https://agiscorecard.com/ja/use-cases/ecommerce-sourcing#ecommerce-weekly-kpi-reconciler"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "EC・調達・貿易分野で再現性の高いAIエージェント事例は？", "acceptedAnswer": {"@type": "Answer", "text": "本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：USITC HTS・301条MCPで2026年米国輸入ランデッドコストを正確試算／発注前金振込前にCPSC公式APIで直近365日のリコール履歴を自動検査／PDF埋没のOEM仕様書をHTML仕様表・Product JSON-LD・/llms.txtへ一括変換。"}}, {"@type": "Question", "name": "EC・調達・貿易向けAIエージェントで最も多い失敗パターンは？", "acceptedAnswer": {"@type": "Answer", "text": "LLMの記憶は2025年以前の失効ルールを混同しやすい。候補HTSは非拘束の参考値であり、最終10桁分類は必ず通関士・CBP CROSSで確認すること。"}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="uc-header">
+  <div class="wrap uc-header-inner">
+    <a class="uc-brand" href="/ja/"><span class="uc-dot" aria-hidden="true"></span>AGI Scorecard</a>
+    <nav class="uc-nav" aria-label="Primary navigation">
+      <a href="/ja/">ユースケース</a>
+      <a href="/ja/use-cases/" aria-current="page">カテゴリ</a>
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/agents/">MCP ディレクトリ</a>
+      <a href="/advertise">スポンサー</a>
+      <span class="uc-lang-switch" aria-label="Language">
+        <a href="/use-cases/ecommerce-sourcing" class="" hreflang="en">EN</a>
+        <a href="/zh/use-cases/ecommerce-sourcing" class="" hreflang="zh-Hans">中文</a>
+        <a href="/ja/use-cases/ecommerce-sourcing" class="is-active" hreflang="ja">日本語</a>
+      </span>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="uc-hero">
+    <div class="wrap">
+      <div class="uc-kicker-row">
+        <p class="uc-kicker"><a href="/ja/" style="color:var(--green)">← 全40件の検証済事例へ戻る</a> · <time datetime="2026-12-24">2026-12-24</time></p>
+        <span class="uc-lang-switch" aria-label="Language"><a href="/use-cases/ecommerce-sourcing" class="" hreflang="en">EN</a><a href="/zh/use-cases/ecommerce-sourcing" class="" hreflang="zh-Hans">中文</a><a href="/ja/use-cases/ecommerce-sourcing" class="is-active" hreflang="ja">日本語</a></span>
+      </div>
+      <h1>EC・調達・貿易 — ユースケース</h1>
+      <p class="uc-hero-lead capsule">HTS/301条ランデッドコスト試算、PO・請求書照合、リコール監視、商品カタログ整備。</p>
+      <div class="uc-hero-bar">
+        <div class="uc-sub-box">
+          <div class="uc-sub-title">毎週月曜に「検証済 AI エージェント事例5選」をお届け（無料）</div>
+          <p class="uc-sub-copy">使えるプロンプト＋落とし穴だけを厳選。ダブルオプトイン＆1クリック配信停止。</p>
+          <form class="uc-sub-form" data-uc-sub-form="1" data-sub-loc="uc_topic_ecommerce-sourcing_ja">
+            <input type="email" name="email" required autocomplete="email" placeholder="you@company.com" aria-label="you@company.com">
+            <button type="submit" class="uc-btn uc-btn-green">毎週5件を受け取る</button>
+          </form>
+          <p class="uc-sub-status" data-uc-sub-status="1" role="status" aria-live="polite"></p>
+        </div>
+        <div class="uc-action-box">
+          <div class="uc-stats-row">
+            <span><strong>5</strong> 件の検証済事例</span>
+          </div>
+          <div class="uc-action-links">
+            <button type="button" class="uc-btn uc-btn-primary" data-open-submit="1">+ 事例を投稿</button>
+            <a class="uc-btn" href="/ja/use-cases/">カテゴリ</a>
+          </div>
+        </div>
+      </div>
+      <aside class="uc-sponsor-bar" aria-label="Sponsor and companion tool">
+  <div class="uc-sponsor-copy">
+    <span class="uc-sponsor-badge">姉妹ツール</span>
+    <span class="uc-sponsor-text">SourceRadar — 2026年 米国301条関税・HTS ランデッドコスト計算と無料MCP</span>
+  </div>
+  <div class="uc-sponsor-actions">
+    <a class="uc-btn uc-btn-primary" href="https://source.agiscorecard.com/landed-cost?utm_source=agiscorecard&amp;utm_medium=usecases_bar" target="_blank" rel="noopener">計算ツールを開く ↗</a>
+    <a class="uc-btn" href="/advertise">スポンサー掲載（$49/週）→</a>
+  </div>
+</aside>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="uc-grid">
+<article class="uc-card" id="usitc-hts-section301-landed-cost" data-uc-card="1" data-uc-id="usitc-hts-section301-landed-cost" data-uc-cat="ecommerce-sourcing" data-uc-agents="mcp,chatgpt-agent">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
+      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>USITC HTS・301条MCPで2026年米国輸入ランデッドコストを正確試算</h2>
+  <p class="uc-summary">IEEPA関税無効化後の現行税率（HTS基本税率＋301条7.5〜100%＋MPF/HMF）をキー不要MCPから直接照会し、古いブログ記事の誤算を排除する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> LLMの記憶は2025年以前の失効ルールを混同しやすい。候補HTSは非拘束の参考値であり、最終10桁分類は必ず通関士・CBP CROSSで確認すること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`https://source.agiscorecard.com/api/mcp`の`duty_stack_rules`と`duty_passport`で`&lt;PRODUCT&gt;`を照会し、500個海上輸送の単価コストと通関士確認必須項目を出力せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="usitc-hts-section301-landed-cost">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="usitc-hts-section301-landed-cost" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://source.agiscorecard.com/mcp" target="_blank" rel="noopener noreferrer">USITC HTS REST API / SourceRadar MCP · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="cpsc-recall-pre-po-screen" data-uc-card="1" data-uc-id="cpsc-recall-pre-po-screen" data-uc-cat="ecommerce-sourcing" data-uc-agents="mcp,n8n">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
+      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>発注前金振込前にCPSC公式APIで直近365日のリコール履歴を自動検査</h2>
+  <p class="uc-summary">米国CPSCの公開APIから該当カテゴリの火災・窒息・過熱リコール事例を抽出し、OEM発注前に必要なUL/ASTM/EN71試験コストを見積もる。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 直近1年リコール0件でも規制対象外ではない。玩具・リチウム電池・小型家電はAmazonやEU GPSRで第三者試験が必須となる。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">CPSC SaferProducts APIで`&lt;PRODUCT_CATEGORY&gt;`の直近365日リコールを照会し、上位5件の事故原因とOEMへ要求すべき試験証明書を一覧化せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="cpsc-recall-pre-po-screen">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="cpsc-recall-pre-po-screen" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://www.saferproducts.gov/RestWebServices" target="_blank" rel="noopener noreferrer">CPSC SaferProducts Open API · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="oem-catalog-to-llms-txt" data-uc-card="1" data-uc-id="oem-catalog-to-llms-txt" data-uc-cat="ecommerce-sourcing" data-uc-agents="claude-code,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>PDF埋没のOEM仕様書をHTML仕様表・Product JSON-LD・/llms.txtへ一括変換</h2>
+  <p class="uc-summary">工場のCSV/BOMから公差・材質・認証・MOQ価格帯・カートン寸法を抽出し、海外バイヤーのAI調達ボットが引用できる構造化カタログへ変換する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 未取得のUL/CE/ISO番号をAIが自動補完すると重大な契約違反になる。確認済み証明書がない欄は必ず空欄にすること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`sku_bom.csv`から各SKUの(1)HTML仕様表、(2)FOB価格帯付き`Product`/`AggregateOffer` JSON-LD、(3)`/llms.txt`索引を生成。未取得の認証番号は一切補完するな。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="oem-catalog-to-llms-txt">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="oem-catalog-to-llms-txt" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://source.agiscorecard.com/tradetwin" target="_blank" rel="noopener noreferrer">SourceRadar TradeTwin Exporter Compiler · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="supplier-vetting-red-flag-sweep" data-uc-card="1" data-uc-id="supplier-vetting-red-flag-sweep" data-uc-cat="ecommerce-sourcing" data-uc-agents="browser-use,chatgpt-agent">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Browser-Use</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
+      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
+    </div>
+    <span class="uc-grade">検証済パターン</span>
+  </div>
+  <h2>サンプル発注前にサプライヤーのドメイン歴・商社偽装リスクを自動一次調査</h2>
+  <p class="uc-summary">ドメイン登録年数、企業メール整合性、5分野以上の不自然な取扱品目分散を自動点検し、ビデオ工場監査用の5項目チェックリストを作成する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 机上調査だけでは成りすまし優良店舗やバーチャルオフィスは見抜けない。必ずライブ動画確認と船積前第三者検品を併用すること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">ドメイン`&lt;DOMAIN&gt;`と社名`&lt;NAME&gt;`について登録年数・メール不一致・5分野超の無関係品目展開（ブローカー兆候）を点検し、5項目のライブ動画監査質問票を出力せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="supplier-vetting-red-flag-sweep">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="supplier-vetting-red-flag-sweep" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use/browser-use · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="ecommerce-weekly-kpi-reconciler" data-uc-card="1" data-uc-id="ecommerce-weekly-kpi-reconciler" data-uc-cat="ecommerce-sourcing" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>EC週次レポートの売上・返金・チャネル別純収益を監査可能な計算式で自動突合</h2>
+  <p class="uc-summary">ストア注文CSVをPythonで処理し、キャンセル注文除外・返金控除・前週比純収益を再現可能に算出し、「事実」と「広告起因の推測」を分離する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 総注文数と純売上を混同したり週跨ぎ返金を無視するとROASが過大表示される。必ず会計期間定義を固定してから前週比を出すこと。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`orders.csv`をPython `decimal`で処理し、支払済注文のみを対象にチャネル別の今週・前週`net_revenue = gross_paid - refunds`表と除外注文ID一覧を出力せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="ecommerce-weekly-kpi-reconciler">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="ecommerce-weekly-kpi-reconciler" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://agiscorecard.com/ai-weekly-report" target="_blank" rel="noopener noreferrer">Shopify Sales Report Definitions / AGI Reporting Checklist · 一次出典 ↗</a>
+  </div>
+</article>
+    </div>
+  </section>
+
+  <section class="uc-section" id="faq">
+    <div class="wrap">
+      <h2>選定基準・よくある質問</h2>
+      <div class="uc-faq-list">
+<div class="uc-faq-item"><h3 class="faq-q">EC・調達・貿易分野で再現性の高いAIエージェント事例は？</h3><p>本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：USITC HTS・301条MCPで2026年米国輸入ランデッドコストを正確試算／発注前金振込前にCPSC公式APIで直近365日のリコール履歴を自動検査／PDF埋没のOEM仕様書をHTML仕様表・Product JSON-LD・/llms.txtへ一括変換。</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">EC・調達・貿易向けAIエージェントで最も多い失敗パターンは？</h3><p>LLMの記憶は2025年以前の失効ルールを混同しやすい。候補HTSは非拘束の参考値であり、最終10桁分類は必ず通関士・CBP CROSSで確認すること。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>業務カテゴリ別ハブ</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/ja/use-cases/software-devops"><strong>開発・DevOps</strong><span>決定論的テストゲート付きのPRレビュー、不安定テスト調査、依存移行、障害対応。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/ops-automation"><strong>業務自動化・運用</strong><span>Webhook仕分け、チケット振分、定期ヘルスチェック、複数ツール同期パイプライン。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/finance-billing"><strong>財務・税務・請求</strong><span>請求書突合、明細カテゴリ分類、不要サブスク監査、SEC開示データ照合。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/research-synthesis"><strong>リサーチ・知識管理</strong><span>出典付き文献レビュー、変更履歴要約、競合定点観測、ローカルノート統合。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/marketing-growth"><strong>SEO・GEO・グロース</strong><span>テクニカルSEO監査、llms.txt/Schema整合性検証、LP品質検査、構造化配信。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/personal-admin"><strong>個人業務・文書整理</strong><span>受信箱トリアージ、PDF書類の下準備、Obsidian/Markdown整理、旅行・予定チェック。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/security-compliance"><strong>セキュリティ・コンプライアンス</strong><span>依存・ライセンス監査、WCAG DOMスキャン、秘密鍵漏洩検査、Agent Skillサプライチェーン検証。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="uc-modal-bg" id="ucSubmitModal" hidden>
+  <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="ucModalTitle">
+    <button type="button" class="uc-modal-close" id="ucModalClose" aria-label="Close">×</button>
+    <h2 id="ucModalTitle">検証済 AI エージェント事例を投稿</h2>
+    <p class="uc-sub-copy" style="margin-top:6px">公開一次URLと実際の失敗境界の記載が必須です。スパム防止のためレビューキュー経由で掲載します。</p>
+    <form id="ucSubmitForm">
+      <div class="uc-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="uc-field"><label for="ucInTitle">ワークフロータイトル</label><input id="ucInTitle" name="title" required maxlength="140"></div>
+      <div class="uc-field"><label for="ucInAgent">使用エージェント</label><select id="ucInAgent" name="agent"><option value="claude-code">Claude Code</option><option value="codex">Codex CLI</option><option value="gemini-cli">Gemini CLI</option><option value="cursor">Cursor</option><option value="mcp">MCP Servers</option><option value="n8n">n8n Agents</option><option value="chatgpt-agent">ChatGPT / Operator</option><option value="playwright-mcp">Playwright MCP</option><option value="aider">Aider</option><option value="cline">Cline</option><option value="browser-use">Browser-Use</option><option value="cloudflare-agents">Cloudflare Agents</option><option value="perplexity">Perplexity</option><option value="other">Other</option></select></div>
+      <div class="uc-field"><label for="ucInCat">カテゴリ</label><select id="ucInCat" name="category"><option value="software-devops">開発・DevOps</option><option value="ops-automation">業務自動化・運用</option><option value="finance-billing">財務・税務・請求</option><option value="research-synthesis">リサーチ・知識管理</option><option value="marketing-growth">SEO・GEO・グロース</option><option value="ecommerce-sourcing">EC・調達・貿易</option><option value="personal-admin">個人業務・文書整理</option><option value="security-compliance">セキュリティ・コンプライアンス</option></select></div>
+      <div class="uc-field"><label for="ucInSrc">一次出典URL（https:// GitHub・公式ドキュメント等）</label><input id="ucInSrc" name="source_url" type="url" required placeholder="https://github.com/..."></div>
+      <div class="uc-field"><label for="ucInPrompt">再現用プロンプトまたはコマンド</label><textarea id="ucInPrompt" name="prompt" required maxlength="900"></textarea></div>
+      <div class="uc-field"><label for="ucInFail">どこで失敗しやすいか・人間が確認すべき点</label><textarea id="ucInFail" name="failure_mode" required maxlength="500"></textarea></div>
+      <div style="margin-top:14px"><button type="submit" class="uc-btn uc-btn-primary" style="width:100%">検証キューへ送信</button></div>
+      <p class="uc-sub-status" id="ucSubmitStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<footer class="uc-footer">
+  <div class="wrap uc-footer-inner">
+    <span>一次出典に基づくAIエージェント実戦事例集＆AGI-2027スコアカード。</span>
+    <nav class="uc-footer-links" aria-label="Footer links">
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/progress-index">Thesis Tracker</a>
+      <a href="/capital-radar-about">Capital Radar</a>
+      <a href="/agents/">MCP</a>
+      <a href="/use-cases.json">JSON</a>
+      <a href="/use-cases.md">Markdown</a>
+      <a href="/use-cases-feed.xml">RSS</a>
+      <a href="/pricing.md">Pricing (.md)</a>
+      <a href="/advertise">スポンサー</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/ecommerce-sourcing" data-ga4-title="EC・調達・貿易 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
+</html>

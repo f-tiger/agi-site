@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261224-v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>財務・税務・請求 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard</title>
+<meta name="description" content="請求書突合、明細カテゴリ分類、不要サブスク監査、SEC開示データ照合。 一次出典つきワークフロー5件と失敗境界を掲載。">
+<link rel="canonical" href="https://agiscorecard.com/ja/use-cases/finance-billing">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/use-cases/finance-billing">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/use-cases/finance-billing">
+<link rel="alternate" hreflang="ja" href="https://agiscorecard.com/ja/use-cases/finance-billing">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/use-cases/finance-billing">
+<meta property="og:site_name" content="AGI Scorecard">
+<meta property="og:title" content="財務・税務・請求 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard">
+<meta property="og:description" content="請求書突合、明細カテゴリ分類、不要サブスク監査、SEC開示データ照合。 一次出典つきワークフロー5件と失敗境界を掲載。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agiscorecard.com/ja/use-cases/finance-billing">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "財務・税務・請求", "item": "https://agiscorecard.com/ja/use-cases/finance-billing"}]}, {"@type": "ItemList", "name": "財務・税務・請求 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Stripe Agent Toolkitで未回収請求書を抽出し回収アクションを起案", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#stripe-agent-toolkit-billing-ops"}, {"@type": "ListItem", "position": 2, "name": "LLM暗算を禁止しDuckDB SQL生成で1年分の明細CSVをローカル集計", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#duckdb-agent-bank-csv-categorizer"}, {"@type": "ListItem", "position": 3, "name": "SEC EDGAR XBRL JSONから企業の四半期CapEx・R&Dを無誤差比較", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#sec-edgar-companyfacts-diff"}, {"@type": "ListItem", "position": 4, "name": "発注書（PO）とサプライヤー請求書の2ウェイ突合を決定論的に自動化", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#po-vs-invoice-two-way-match"}, {"@type": "ListItem", "position": 5, "name": "ローカル領収書からSaaS・AI APIの重複課金と年間更新予定を自動棚卸し", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#saas-subscription-audit-agent"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "財務・税務・請求分野で再現性の高いAIエージェント事例は？", "acceptedAnswer": {"@type": "Answer", "text": "本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：Stripe Agent Toolkitで未回収請求書を抽出し回収アクションを起案／LLM暗算を禁止しDuckDB SQL生成で1年分の明細CSVをローカル集計／SEC EDGAR XBRL JSONから企業の四半期CapEx・R&Dを無誤差比較。"}}, {"@type": "Question", "name": "財務・税務・請求向けAIエージェントで最も多い失敗パターンは？", "acceptedAnswer": {"@type": "Answer", "text": "返金や課金の書き込み権限を自律エージェントに直結させるのは厳禁。金銭操作は必ず人間の最終承認を挟むこと。"}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="uc-header">
+  <div class="wrap uc-header-inner">
+    <a class="uc-brand" href="/ja/"><span class="uc-dot" aria-hidden="true"></span>AGI Scorecard</a>
+    <nav class="uc-nav" aria-label="Primary navigation">
+      <a href="/ja/">ユースケース</a>
+      <a href="/ja/use-cases/" aria-current="page">カテゴリ</a>
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/agents/">MCP ディレクトリ</a>
+      <a href="/advertise">スポンサー</a>
+      <span class="uc-lang-switch" aria-label="Language">
+        <a href="/use-cases/finance-billing" class="" hreflang="en">EN</a>
+        <a href="/zh/use-cases/finance-billing" class="" hreflang="zh-Hans">中文</a>
+        <a href="/ja/use-cases/finance-billing" class="is-active" hreflang="ja">日本語</a>
+      </span>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="uc-hero">
+    <div class="wrap">
+      <div class="uc-kicker-row">
+        <p class="uc-kicker"><a href="/ja/" style="color:var(--green)">← 全40件の検証済事例へ戻る</a> · <time datetime="2026-12-24">2026-12-24</time></p>
+        <span class="uc-lang-switch" aria-label="Language"><a href="/use-cases/finance-billing" class="" hreflang="en">EN</a><a href="/zh/use-cases/finance-billing" class="" hreflang="zh-Hans">中文</a><a href="/ja/use-cases/finance-billing" class="is-active" hreflang="ja">日本語</a></span>
+      </div>
+      <h1>財務・税務・請求 — ユースケース</h1>
+      <p class="uc-hero-lead capsule">請求書突合、明細カテゴリ分類、不要サブスク監査、SEC開示データ照合。</p>
+      <div class="uc-hero-bar">
+        <div class="uc-sub-box">
+          <div class="uc-sub-title">毎週月曜に「検証済 AI エージェント事例5選」をお届け（無料）</div>
+          <p class="uc-sub-copy">使えるプロンプト＋落とし穴だけを厳選。ダブルオプトイン＆1クリック配信停止。</p>
+          <form class="uc-sub-form" data-uc-sub-form="1" data-sub-loc="uc_topic_finance-billing_ja">
+            <input type="email" name="email" required autocomplete="email" placeholder="you@company.com" aria-label="you@company.com">
+            <button type="submit" class="uc-btn uc-btn-green">毎週5件を受け取る</button>
+          </form>
+          <p class="uc-sub-status" data-uc-sub-status="1" role="status" aria-live="polite"></p>
+        </div>
+        <div class="uc-action-box">
+          <div class="uc-stats-row">
+            <span><strong>5</strong> 件の検証済事例</span>
+          </div>
+          <div class="uc-action-links">
+            <button type="button" class="uc-btn uc-btn-primary" data-open-submit="1">+ 事例を投稿</button>
+            <a class="uc-btn" href="/ja/use-cases/">カテゴリ</a>
+          </div>
+        </div>
+      </div>
+      <aside class="uc-sponsor-bar" aria-label="Sponsor and companion tool">
+  <div class="uc-sponsor-copy">
+    <span class="uc-sponsor-badge">姉妹ツール</span>
+    <span class="uc-sponsor-text">SourceRadar — 2026年 米国301条関税・HTS ランデッドコスト計算と無料MCP</span>
+  </div>
+  <div class="uc-sponsor-actions">
+    <a class="uc-btn uc-btn-primary" href="https://source.agiscorecard.com/landed-cost?utm_source=agiscorecard&amp;utm_medium=usecases_bar" target="_blank" rel="noopener">計算ツールを開く ↗</a>
+    <a class="uc-btn" href="/advertise">スポンサー掲載（$49/週）→</a>
+  </div>
+</aside>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="uc-grid">
+<article class="uc-card" id="stripe-agent-toolkit-billing-ops" data-uc-card="1" data-uc-id="stripe-agent-toolkit-billing-ops" data-uc-cat="finance-billing" data-uc-agents="mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>Stripe Agent Toolkitで未回収請求書を抽出し回収アクションを起案</h2>
+  <p class="uc-summary">読み取り専用のStripe権限で72時間超の未払い・決済失敗請求書を集計し、失敗理由コード別に優先対応リストを自動生成する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 返金や課金の書き込み権限を自律エージェントに直結させるのは厳禁。金銭操作は必ず人間の最終承認を挟むこと。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">読み取り専用Stripe MCPで72時間超の`open`/`past_due`請求書を取得し、顧客ID（PII伏字）・金額・エラーコード・推奨対応の表を作成せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="stripe-agent-toolkit-billing-ops">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="stripe-agent-toolkit-billing-ops" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/stripe/agent-toolkit" target="_blank" rel="noopener noreferrer">stripe/agent-toolkit · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="duckdb-agent-bank-csv-categorizer" data-uc-card="1" data-uc-id="duckdb-agent-bank-csv-categorizer" data-uc-cat="finance-billing" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>LLM暗算を禁止しDuckDB SQL生成で1年分の明細CSVをローカル集計</h2>
+  <p class="uc-summary">数値集計をLLMに直接させず、ローカルCSVに対する決定論的DuckDB SQLスクリプトを生成させて定期課金や経費カテゴリを誤差ゼロで分類する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> LLMに文章上で合計させると高確率で計算ミスが起きる。金額演算は必ずSQL/Pythonへ委譲し、未分類行は人間が確認すること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`./statements/*.csv`の先頭5行のみ確認し、明示的な店舗正規表現と`DECIMAL(12,2)`集計を使う`categorize.sql`を作成せよ。カテゴリ合計と未分類一覧`unclassified.csv`を出力せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="duckdb-agent-bank-csv-categorizer">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="duckdb-agent-bank-csv-categorizer" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener noreferrer">duckdb/duckdb · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="sec-edgar-companyfacts-diff" data-uc-card="1" data-uc-id="sec-edgar-companyfacts-diff" data-uc-cat="finance-billing" data-uc-agents="mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>SEC EDGAR XBRL JSONから企業の四半期CapEx・R&amp;Dを無誤差比較</h2>
+  <p class="uc-summary">PDF表のOCR崩れを避け、SEC公式`companyfacts` APIからCIKとUS-GAAPタグ単位で取得し、同一会計期間・同一単位で正確に推移を比較する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 年度途中でXBRLタグ名が変わったり、Q2/Q3が年初来累計値になっていることが多い。差分計算前に必ず期間の`start`/`end`日数を検証すること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">規約準拠のUser-AgentでCIK `&lt;CIK&gt;`の`companyfacts`を取得し、`us-gaap`の設備投資・研究開発費タグを抽出。会計期間を揃えて届出番号付きCSVを出力せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="sec-edgar-companyfacts-diff">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="sec-edgar-companyfacts-diff" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener noreferrer">SEC EDGAR XBRL API / FilingLens · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="po-vs-invoice-two-way-match" data-uc-card="1" data-uc-id="po-vs-invoice-two-way-match" data-uc-cat="finance-billing" data-uc-agents="mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>発注書（PO）とサプライヤー請求書の2ウェイ突合を決定論的に自動化</h2>
+  <p class="uc-summary">POと商業インボイスをSKU単位のJSONへ正規化し、単価上振れ・数量超過・合意外サーチャージをコードで機械検出する実務パターン。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 低解像度PDFでは`0.85`と`8.50`の読み誤りが起こる。送金承認前に必ず「明細行合計 == 請求書総額」の整合チェックを必須化すること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`po.json`と`invoice.json`をSKU別に突合し、単価超過・数量超過・通貨不一致・契約外手数料を全件抽出して差額表と合否を出力せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="po-vs-invoice-two-way-match">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="po-vs-invoice-two-way-match" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://rfqdesk.agiscorecard.com/agent" target="_blank" rel="noopener noreferrer">AGI Scorecard TradeCheck / PO-Invoice Verification · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="saas-subscription-audit-agent" data-uc-card="1" data-uc-id="saas-subscription-audit-agent" data-uc-cat="finance-billing" data-uc-agents="claude-code,chatgpt-agent">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
+      <a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a>
+    </div>
+    <span class="uc-grade">検証済パターン</span>
+  </div>
+  <h2>ローカル領収書からSaaS・AI APIの重複課金と年間更新予定を自動棚卸し</h2>
+  <p class="uc-summary">領収書テキスト群からベンダー台帳CSVを生成し、重複カテゴリのツールや21日以内の年間自動更新を一覧化して無駄コストを可視化する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 直近90日分だけでは年額プランを見落とす。必ず12か月分を対象にし、エージェントへ決済情報や無承認解約権限を渡さないこと。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`./receipts/`内の領収書テキストを読み、`vendor,billing_cycle,last_amount_usd,renewal_date,category`のCSVを作成。重複カテゴリと21日以内の更新予定を警告せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="saas-subscription-audit-agent">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="saas-subscription-audit-agent" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">Anthropic Claude Code Best Practices · 一次出典 ↗</a>
+  </div>
+</article>
+    </div>
+  </section>
+
+  <section class="uc-section" id="faq">
+    <div class="wrap">
+      <h2>選定基準・よくある質問</h2>
+      <div class="uc-faq-list">
+<div class="uc-faq-item"><h3 class="faq-q">財務・税務・請求分野で再現性の高いAIエージェント事例は？</h3><p>本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：Stripe Agent Toolkitで未回収請求書を抽出し回収アクションを起案／LLM暗算を禁止しDuckDB SQL生成で1年分の明細CSVをローカル集計／SEC EDGAR XBRL JSONから企業の四半期CapEx・R&amp;Dを無誤差比較。</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">財務・税務・請求向けAIエージェントで最も多い失敗パターンは？</h3><p>返金や課金の書き込み権限を自律エージェントに直結させるのは厳禁。金銭操作は必ず人間の最終承認を挟むこと。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>業務カテゴリ別ハブ</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/ja/use-cases/software-devops"><strong>開発・DevOps</strong><span>決定論的テストゲート付きのPRレビュー、不安定テスト調査、依存移行、障害対応。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/ops-automation"><strong>業務自動化・運用</strong><span>Webhook仕分け、チケット振分、定期ヘルスチェック、複数ツール同期パイプライン。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/research-synthesis"><strong>リサーチ・知識管理</strong><span>出典付き文献レビュー、変更履歴要約、競合定点観測、ローカルノート統合。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/marketing-growth"><strong>SEO・GEO・グロース</strong><span>テクニカルSEO監査、llms.txt/Schema整合性検証、LP品質検査、構造化配信。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/ecommerce-sourcing"><strong>EC・調達・貿易</strong><span>HTS/301条ランデッドコスト試算、PO・請求書照合、リコール監視、商品カタログ整備。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/personal-admin"><strong>個人業務・文書整理</strong><span>受信箱トリアージ、PDF書類の下準備、Obsidian/Markdown整理、旅行・予定チェック。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/security-compliance"><strong>セキュリティ・コンプライアンス</strong><span>依存・ライセンス監査、WCAG DOMスキャン、秘密鍵漏洩検査、Agent Skillサプライチェーン検証。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="uc-modal-bg" id="ucSubmitModal" hidden>
+  <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="ucModalTitle">
+    <button type="button" class="uc-modal-close" id="ucModalClose" aria-label="Close">×</button>
+    <h2 id="ucModalTitle">検証済 AI エージェント事例を投稿</h2>
+    <p class="uc-sub-copy" style="margin-top:6px">公開一次URLと実際の失敗境界の記載が必須です。スパム防止のためレビューキュー経由で掲載します。</p>
+    <form id="ucSubmitForm">
+      <div class="uc-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="uc-field"><label for="ucInTitle">ワークフロータイトル</label><input id="ucInTitle" name="title" required maxlength="140"></div>
+      <div class="uc-field"><label for="ucInAgent">使用エージェント</label><select id="ucInAgent" name="agent"><option value="claude-code">Claude Code</option><option value="codex">Codex CLI</option><option value="gemini-cli">Gemini CLI</option><option value="cursor">Cursor</option><option value="mcp">MCP Servers</option><option value="n8n">n8n Agents</option><option value="chatgpt-agent">ChatGPT / Operator</option><option value="playwright-mcp">Playwright MCP</option><option value="aider">Aider</option><option value="cline">Cline</option><option value="browser-use">Browser-Use</option><option value="cloudflare-agents">Cloudflare Agents</option><option value="perplexity">Perplexity</option><option value="other">Other</option></select></div>
+      <div class="uc-field"><label for="ucInCat">カテゴリ</label><select id="ucInCat" name="category"><option value="software-devops">開発・DevOps</option><option value="ops-automation">業務自動化・運用</option><option value="finance-billing">財務・税務・請求</option><option value="research-synthesis">リサーチ・知識管理</option><option value="marketing-growth">SEO・GEO・グロース</option><option value="ecommerce-sourcing">EC・調達・貿易</option><option value="personal-admin">個人業務・文書整理</option><option value="security-compliance">セキュリティ・コンプライアンス</option></select></div>
+      <div class="uc-field"><label for="ucInSrc">一次出典URL（https:// GitHub・公式ドキュメント等）</label><input id="ucInSrc" name="source_url" type="url" required placeholder="https://github.com/..."></div>
+      <div class="uc-field"><label for="ucInPrompt">再現用プロンプトまたはコマンド</label><textarea id="ucInPrompt" name="prompt" required maxlength="900"></textarea></div>
+      <div class="uc-field"><label for="ucInFail">どこで失敗しやすいか・人間が確認すべき点</label><textarea id="ucInFail" name="failure_mode" required maxlength="500"></textarea></div>
+      <div style="margin-top:14px"><button type="submit" class="uc-btn uc-btn-primary" style="width:100%">検証キューへ送信</button></div>
+      <p class="uc-sub-status" id="ucSubmitStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<footer class="uc-footer">
+  <div class="wrap uc-footer-inner">
+    <span>一次出典に基づくAIエージェント実戦事例集＆AGI-2027スコアカード。</span>
+    <nav class="uc-footer-links" aria-label="Footer links">
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/progress-index">Thesis Tracker</a>
+      <a href="/capital-radar-about">Capital Radar</a>
+      <a href="/agents/">MCP</a>
+      <a href="/use-cases.json">JSON</a>
+      <a href="/use-cases.md">Markdown</a>
+      <a href="/use-cases-feed.xml">RSS</a>
+      <a href="/pricing.md">Pricing (.md)</a>
+      <a href="/advertise">スポンサー</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/finance-billing" data-ga4-title="財務・税務・請求 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
+</html>

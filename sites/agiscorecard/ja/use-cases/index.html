@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261224-v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>AIエージェント事例集：カテゴリ＆スタック一覧 | AGI Scorecard</title>
+<meta name="description" content="8つの実務カテゴリと12の主要エージェント別に、一次出典・プロンプト・失敗境界を整理。">
+<link rel="canonical" href="https://agiscorecard.com/ja/use-cases/">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/use-cases/">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/use-cases/">
+<link rel="alternate" hreflang="ja" href="https://agiscorecard.com/ja/use-cases/">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/use-cases/">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="uc-header">
+  <div class="wrap uc-header-inner">
+    <a class="uc-brand" href="/ja/"><span class="uc-dot" aria-hidden="true"></span>AGI Scorecard</a>
+    <nav class="uc-nav" aria-label="Primary navigation">
+      <a href="/ja/">ユースケース</a>
+      <a href="/ja/use-cases/" aria-current="page">カテゴリ</a>
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/agents/">MCP ディレクトリ</a>
+      <a href="/advertise">スポンサー</a>
+      <span class="uc-lang-switch" aria-label="Language">
+        <a href="/use-cases/" class="" hreflang="en">EN</a>
+        <a href="/zh/use-cases/" class="" hreflang="zh-Hans">中文</a>
+        <a href="/ja/use-cases/" class="is-active" hreflang="ja">日本語</a>
+      </span>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="uc-hero">
+    <div class="wrap">
+      <div class="uc-kicker-row">
+        <p class="uc-kicker">検証済 AI エージェント事例集 · コピペ用プロンプト＆失敗境界つき · <time datetime="2026-12-24">2026-12-24</time></p>
+        <span class="uc-lang-switch" aria-label="Language"><a href="/use-cases/" class="" hreflang="en">EN</a><a href="/zh/use-cases/" class="" hreflang="zh-Hans">中文</a><a href="/ja/use-cases/" class="is-active" hreflang="ja">日本語</a></span>
+      </div>
+      <h1>AIエージェント事例集：カテゴリ＆スタック一覧</h1>
+      <p class="uc-hero-lead capsule">8つの実務カテゴリと12の主要エージェント別に、一次出典・プロンプト・失敗境界を整理。</p>
+      <div style="margin-top:14px"><a class="uc-btn uc-btn-primary" href="/ja/">← 全40件の検証済事例へ戻る</a></div>
+      <aside class="uc-sponsor-bar" aria-label="Sponsor and companion tool">
+  <div class="uc-sponsor-copy">
+    <span class="uc-sponsor-badge">姉妹ツール</span>
+    <span class="uc-sponsor-text">BaiPiaoJi — Claude Code・Cursor・LLM API の公式無料枠比較</span>
+  </div>
+  <div class="uc-sponsor-actions">
+    <a class="uc-btn uc-btn-primary" href="https://baipiaoji.com/en/coding-access/?utm_source=agiscorecard&amp;utm_medium=usecases_bar" target="_blank" rel="noopener">無料枠を比較 ↗</a>
+    <a class="uc-btn" href="/advertise">スポンサー掲載（$49/週）→</a>
+  </div>
+</aside>
+    </div>
+  </section>
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>業務カテゴリ別ハブ</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/ja/use-cases/software-devops"><strong>開発・DevOps (5)</strong><span>決定論的テストゲート付きのPRレビュー、不安定テスト調査、依存移行、障害対応。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/ops-automation"><strong>業務自動化・運用 (5)</strong><span>Webhook仕分け、チケット振分、定期ヘルスチェック、複数ツール同期パイプライン。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/finance-billing"><strong>財務・税務・請求 (5)</strong><span>請求書突合、明細カテゴリ分類、不要サブスク監査、SEC開示データ照合。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/research-synthesis"><strong>リサーチ・知識管理 (5)</strong><span>出典付き文献レビュー、変更履歴要約、競合定点観測、ローカルノート統合。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/marketing-growth"><strong>SEO・GEO・グロース (5)</strong><span>テクニカルSEO監査、llms.txt/Schema整合性検証、LP品質検査、構造化配信。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/ecommerce-sourcing"><strong>EC・調達・貿易 (5)</strong><span>HTS/301条ランデッドコスト試算、PO・請求書照合、リコール監視、商品カタログ整備。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/personal-admin"><strong>個人業務・文書整理 (5)</strong><span>受信箱トリアージ、PDF書類の下準備、Obsidian/Markdown整理、旅行・予定チェック。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/security-compliance"><strong>セキュリティ・コンプライアンス (5)</strong><span>依存・ライセンス監査、WCAG DOMスキャン、秘密鍵漏洩検査、Agent Skillサプライチェーン検証。</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>全エージェント</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/ja/#ucGrid"><strong>Claude Code (27)</strong><span>CC · ユースケース</span></a>
+<a class="uc-topic-card" href="/ja/#ucGrid"><strong>Codex CLI (7)</strong><span>CX · ユースケース</span></a>
+<a class="uc-topic-card" href="/ja/#ucGrid"><strong>Gemini CLI (6)</strong><span>GC · ユースケース</span></a>
+<a class="uc-topic-card" href="/ja/#ucGrid"><strong>Cursor (1)</strong><span>CR · ユースケース</span></a>
+<a class="uc-topic-card" href="/ja/#ucGrid"><strong>MCP Servers (15)</strong><span>MC · ユースケース</span></a>
+<a class="uc-topic-card" href="/ja/#ucGrid"><strong>n8n Agents (7)</strong><span>N8 · ユースケース</span></a>
+<a class="uc-topic-card" href="/ja/#ucGrid"><strong>ChatGPT / Operator (4)</strong><span>GA · ユースケース</span></a>
+<a class="uc-topic-card" href="/ja/#ucGrid"><strong>Playwright MCP (3)</strong><span>PW · ユースケース</span></a>
+<a class="uc-topic-card" href="/ja/#ucGrid"><strong>Aider (1)</strong><span>AI · ユースケース</span></a>
+<a class="uc-topic-card" href="/ja/#ucGrid"><strong>Cline (1)</strong><span>CL · ユースケース</span></a>
+<a class="uc-topic-card" href="/ja/#ucGrid"><strong>Browser-Use (1)</strong><span>BU · ユースケース</span></a>
+<a class="uc-topic-card" href="/ja/#ucGrid"><strong>Cloudflare Agents (1)</strong><span>CF · ユースケース</span></a>
+<a class="uc-topic-card" href="/ja/#ucGrid"><strong>Perplexity (1)</strong><span>PX · ユースケース</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="uc-footer">
+  <div class="wrap uc-footer-inner">
+    <span>一次出典に基づくAIエージェント実戦事例集＆AGI-2027スコアカード。</span>
+    <nav class="uc-footer-links" aria-label="Footer links">
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/progress-index">Thesis Tracker</a>
+      <a href="/capital-radar-about">Capital Radar</a>
+      <a href="/agents/">MCP</a>
+      <a href="/use-cases.json">JSON</a>
+      <a href="/use-cases.md">Markdown</a>
+      <a href="/use-cases-feed.xml">RSS</a>
+      <a href="/pricing.md">Pricing (.md)</a>
+      <a href="/advertise">スポンサー</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/" data-ga4-title="AIエージェント事例集：カテゴリ＆スタック一覧 | AGI Scorecard"></script></body>
+</html>

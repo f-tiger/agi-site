@@ -47,7 +47,7 @@ ARTICLE_CLUSTERS: dict[str, str] = {
 
 EXTRA_TARGETS: tuple[tuple[str, str, str], ...] = (
     ("ja/who-is-leopold-aschenbrenner.html", "compute_tariff", "ja"),
-    ("cn.html", "ai_readiness", "zh"),
+    ("zh/scorecard.html", "ai_readiness", "zh"),
 )
 
 MARKER_RE = re.compile(
@@ -239,7 +239,21 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         'background:var(--accent,#7c6af5);color:#ffffff;font-weight:700;font-size:13.5px;cursor:pointer;">'
         f"{btn_scan}</button>"
         "</form>"
-        f'<nav aria-label="{nav_aria}" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">{pills}</nav>'
+        f'<nav aria-label="{nav_aria}" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">'
+        f'<a href="{"/cn" if lang == "zh" else ("/ja/" if lang == "ja" else "/")}" style="{pill_primary_style}">'
+        f'{"实证级 AI Agent 用例库 (40+ 可复制 Prompt) →" if lang == "zh" else ("検証済 AI エージェント事例集 (40件) →" if lang == "ja" else "Verified AI Agent Use Cases (40+ Prompts) →")}</a>'
+        f'{pills}</nav>'
+        '<form data-article-weekly5="1" '
+        'onsubmit="event.preventDefault();var f=this,i=f.querySelector(\'input[type=email]\'),s=f.nextElementSibling,em=(i&&i.value||\'\').trim();if(!em)return;fetch(\'/api/sub\',{method:\'POST\',headers:{\'content-type\':\'application/json\'},body:JSON.stringify({e:em,l:\'article_bridge\',t:\'weekly5_usecases\',p:location.pathname,g:document.documentElement.lang||\'en\'})}).then(function(r){return r.json();}).then(function(j){if(s)s.textContent=j&&j.ok?\'Subscribed — check your inbox for 5 starter agent prompts & confirmation link.\':\'Please enter a valid email.\';if(j&&j.ok&&i)i.value=\'\';}).catch(function(){if(s)s.textContent=\'Network error — retry shortly.\';});" '
+        'style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px;padding-top:10px;border-top:1px dashed var(--border,rgba(148,163,184,.28));">'
+        f'<span style="font-size:12.5px;font-weight:700;color:var(--accent2,#4fc3a1);flex:1 1 100%;">'
+        f'{"每周一免费获取 5 条「实证级 AI Agent 用例 + 避坑指南」（双确认 · 1 键退订）" if lang == "zh" else ("毎週月曜に検証済AIエージェント事例5選を無料配信（1クリック停止）" if lang == "ja" else "Get the Weekly 5 Verified AI Agent Use Cases &amp; Prompts every Monday (double opt-in, 1-click unsub):")}</span>'
+        f'<input type="email" required autocomplete="email" placeholder="{"输入你的邮箱" if lang == "zh" else "you@company.com"}" aria-label="Email for Weekly 5 digest" '
+        'style="flex:1 1 200px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--border,rgba(148,163,184,.35));background:var(--bg,#0b0f19);color:var(--text,#f8fafc);font-size:16px;box-sizing:border-box;">'
+        '<button type="submit" style="min-height:44px;padding:8px 16px;border-radius:8px;border:none;background:var(--accent2,#4fc3a1);color:#091310;font-weight:700;font-size:13.5px;cursor:pointer;">'
+        f'{"订阅 Weekly 5 →" if lang == "zh" else ("無料購読 →" if lang == "ja" else "Send me the 5 →")}</button>'
+        '</form>'
+        '<p role="status" aria-live="polite" style="margin:0 0 8px;font-size:12px;font-weight:600;color:var(--accent2,#4fc3a1);"></p>'
         f'<p style="margin:0;font-size:11.5px;color:var(--muted,#94a3b8);">{disc} · '
         '<a href="https://x.com/Edison4Tp" target="_blank" rel="noopener noreferrer" '
         'data-matrix-bridge="x_edison4tp" style="color:var(--accent,#8b5cf6);text-decoration:underline;font-weight:600;">'

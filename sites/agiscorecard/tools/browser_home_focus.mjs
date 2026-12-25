@@ -51,7 +51,7 @@ const count=async(p,n)=>(await events(p)).filter(x=>x.name===n).length;
 async function assess(p){await p.locator('#gg-start').click();await p.locator('.grade-row').first().waitFor();for(let i=0;i<8;i++)await p.locator('.grade-row').nth(i).getByRole('button',{name:/^(Delivered|已兑现)$/}).click();}
 try{
   for(const lang of ['en','zh']){
-    const {ctx,p}=await fixture(lang==='en'?'/':'/cn');
+    const {ctx,p}=await fixture(lang==='en'?'/scorecard':'/zh/scorecard');
     const errors=[];p.on('pageerror',e=>errors.push(e.message));
     await p.screenshot({path:'/tmp/agi-focus-'+lang+'-mobile.png',fullPage:false});
     await assess(p);assert.equal(await p.locator('#gg-score').textContent(),'100');
@@ -68,11 +68,11 @@ try{
     await p.setViewportSize({width:1365,height:950});await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo({top:0,behavior:'instant'});});await p.screenshot({path:'/tmp/agi-focus-'+lang+'-desktop.png',fullPage:false});
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);await ctx.close();
   }
-  for(const options of [{url:'/?ci=1'},{url:'/?__qa=1'},{url:'/',privacy:true}]){
+  for(const options of [{url:'/scorecard?ci=1'},{url:'/scorecard?__qa=1'},{url:'/scorecard',privacy:true}]){
     const {ctx,p}=await fixture(options.url,options);await assess(p);await p.locator('#gg-copy').click();assert.equal((await events(p)).filter(x=>focused.has(x.name)).length,0);await ctx.close();
   }
-  {const {ctx,p}=await fixture('/',{failData:true,copyFail:true});await p.locator('#gg-start').click();await p.getByRole('button',{name:'Retry loading'}).waitFor();assert.equal(await count(p,'task_start'),0);await assess(p);await p.locator('#gg-copy').click();assert.ok(await p.locator('#gg-copy-fallback').isVisible());assert.equal(await count(p,'result_copy'),0);await ctx.close();}
-  for(const [route,timezoneId] of [['/','America/Los_Angeles'],['/cn','Asia/Shanghai']]){
+  {const {ctx,p}=await fixture('/scorecard',{failData:true,copyFail:true});await p.locator('#gg-start').click();await p.getByRole('button',{name:'Retry loading'}).waitFor();assert.equal(await count(p,'task_start'),0);await assess(p);await p.locator('#gg-copy').click();assert.ok(await p.locator('#gg-copy-fallback').isVisible());assert.equal(await count(p,'result_copy'),0);await ctx.close();}
+  for(const [route,timezoneId] of [['/scorecard','America/Los_Angeles'],['/zh/scorecard','Asia/Shanghai']]){
     const {ctx,p}=await fixture(route,{width:360,now:'2026-12-31T23:59:55Z',timezoneId});
     assert.equal(await p.locator('#cd-sec').textContent(),'05');
     await p.clock.runFor(1000);assert.equal(await p.locator('#cd-sec').textContent(),'04');
@@ -83,7 +83,7 @@ try{
     await p.clock.fastForward(86400000);assert.equal(await p.locator('#cd-days').textContent(),'0','expired clock never resets to a new deadline');
     await ctx.close();
   }
-  for(const route of ['/','/cn']){
+  for(const route of ['/scorecard','/zh/scorecard']){
     const {ctx,p,crowdRequests}=await fixture(route);
     assert.equal(crowdRequests(),0,'no crowd priming before a choice');
     await p.locator('[data-vote="true-believer"]').click();
@@ -96,9 +96,32 @@ try{
     await p.reload();await p.locator('#vote-saved').waitFor();assert.equal(await count(p,'vote_cast'),0,'restoring saved choice is not a vote');
     await ctx.close();
   }
-  for(const options of [{url:'/?ci=1'},{url:'/?__qa=1'},{url:'/cn',privacy:true}]){
+  for(const options of [{url:'/scorecard?ci=1'},{url:'/scorecard?__qa=1'},{url:'/zh/scorecard',privacy:true}]){
     const {ctx,p}=await fixture(options.url,options);await p.locator('[data-vote="realist"]').click();await p.waitForFunction(()=>document.querySelectorAll('.focus-vote-bar').length===5);assert.equal(await count(p,'vote_cast'),0);assert.equal(await count(p,'crowd_view'),0);await ctx.close();
   }
-  {const {ctx,p}=await fixture('/cn',{crowdFail:true,copyFail:true});await p.locator('[data-vote="skeptic"]').click();await p.getByText('暂时无法读取历史统计；你的选择仍可查看和分享。').waitFor();await p.locator('#vote-copy').click();assert.ok(await p.locator('#vote-copy-fallback').isVisible());assert.equal(await p.locator('.focus-vote-bar').count(),0);await ctx.close();}
-  console.log('Home focus: EN/ZH countdown, poll choices/events, honest crowd totals, sharing/storage, privacy/failure fallbacks, assessment and mobile/desktop checks passed.');
+  {const {ctx,p}=await fixture('/zh/scorecard',{crowdFail:true,copyFail:true});await p.locator('[data-vote="skeptic"]').click();await p.getByText('暂时无法读取历史统计；你的选择仍可查看和分享。').waitFor();await p.locator('#vote-copy').click();assert.ok(await p.locator('#vote-copy-fallback').isVisible());assert.equal(await p.locator('.focus-vote-bar').count(),0);await ctx.close();}
+  // Verify the clean Verified AI Agent Use-Case Directory on /, /cn, /ja/ at mobile 360px and desktop 1365px
+  for(const route of ['/','/cn','/ja/']){
+    const ctx=await browser.newContext({viewport:{width:360,height:800}}),p=await ctx.newPage();
+    const errs=[];p.on('pageerror',e=>errs.push(e.message));
+    await p.route('**/*',async r=>{
+      const u=new URL(r.request().url());if(u.origin!=='https://agiscorecard.com')return r.abort();
+      let slug=u.pathname==='/'?'/index.html':(u.pathname.endsWith('/')?u.pathname+'index.html':u.pathname);
+      let f=path.join(root,path.extname(slug)?slug:slug+'.html');
+      if(!f.startsWith(root+path.sep)||!fs.existsSync(f))return r.fulfill({status:404,body:'missing'});
+      const type={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json'}[path.extname(f)]||'text/plain';
+      return r.fulfill({body:fs.readFileSync(f),contentType:type});
+    });
+    await p.goto('https://agiscorecard.com'+route+'?__qa=1');
+    assert.equal(await p.locator('h1').count(),1,route+' single h1');
+    assert.ok((await p.locator('[data-uc-card]').count())>=40,route+' >=40 verified cards');
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),route+' zero 360px overflow');
+    await p.locator('[data-filter-cat="software-devops"]').click();
+    assert.equal(await p.locator('[data-uc-card]:not([hidden])').count(),5,route+' category filter works');
+    await p.setViewportSize({width:1365,height:900});
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),route+' zero desktop overflow');
+    assert.deepEqual(errs,[],route+' zero page errors');
+    await ctx.close();
+  }
+  console.log('Home focus + Use-Cases directory: EN/ZH scorecard countdown/poll/assessment AND clean EN/ZH/JA use-case homepages passed.');
 }finally{await browser.close();}

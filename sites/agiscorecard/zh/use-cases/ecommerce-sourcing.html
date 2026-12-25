@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261224-v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>电商与供应链 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌</title>
+<meta name="description" content="美中 301 关税与 HTS 到岸成本核算、采购单发票比对、召回监控与商品目录清洗。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
+<link rel="canonical" href="https://agiscorecard.com/zh/use-cases/ecommerce-sourcing">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/use-cases/ecommerce-sourcing">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/use-cases/ecommerce-sourcing">
+<link rel="alternate" hreflang="ja" href="https://agiscorecard.com/ja/use-cases/ecommerce-sourcing">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/use-cases/ecommerce-sourcing">
+<meta property="og:site_name" content="AGI Scorecard">
+<meta property="og:title" content="电商与供应链 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌">
+<meta property="og:description" content="美中 301 关税与 HTS 到岸成本核算、采购单发票比对、召回监控与商品目录清洗。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agiscorecard.com/zh/use-cases/ecommerce-sourcing">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI 记分牌", "item": "https://agiscorecard.com/cn"}, {"@type": "ListItem", "position": 2, "name": "场景分类", "item": "https://agiscorecard.com/zh/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "电商与供应链", "item": "https://agiscorecard.com/zh/use-cases/ecommerce-sourcing"}]}, {"@type": "ItemList", "name": "电商与供应链 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "调用 USITC HTS 与 301 关税 MCP 精准核算 2026 美中海运到岸成本", "url": "https://agiscorecard.com/zh/use-cases/ecommerce-sourcing#usitc-hts-section301-landed-cost"}, {"@type": "ListItem", "position": 2, "name": "打订金前自动用 CPSC 官方 API 筛查近 365 天产品召回与合规雷区", "url": "https://agiscorecard.com/zh/use-cases/ecommerce-sourcing#cpsc-recall-pre-po-screen"}, {"@type": "ListItem", "position": 3, "name": "把外贸工厂锁死在 PDF 里的参数表转成 AI 采购可读的 HTML 表格与 /llms.txt", "url": "https://agiscorecard.com/zh/use-cases/ecommerce-sourcing#oem-catalog-to-llms-txt"}, {"@type": "ListItem", "position": 4, "name": "打样前用 Agent 自动核查供应商域名年份、业务跨度与空壳贸易商红旗", "url": "https://agiscorecard.com/zh/use-cases/ecommerce-sourcing#supplier-vetting-red-flag-sweep"}, {"@type": "ListItem", "position": 5, "name": "用确定性脚本核对电商周报：剔除取消单、扣减退款并分离因果归因", "url": "https://agiscorecard.com/zh/use-cases/ecommerce-sourcing#ecommerce-weekly-kpi-reconciler"}]}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "电商与供应链场景目前哪些 AI Agent 用法最稳？", "acceptedAnswer": {"@type": "Answer", "text": "本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：调用 USITC HTS 与 301 关税 MCP 精准核算 2026 美中海运到岸成本；打订金前自动用 CPSC 官方 API 筛查近 365 天产品召回与合规雷区；把外贸工厂锁死在 PDF 里的参数表转成 AI 采购可读的 HTML 表格与 /llms.txt。"}}, {"@type": "Question", "name": "电商与供应链 AI Agent 上线最常见翻车点是什么？", "acceptedAnswer": {"@type": "Answer", "text": "仅靠大模型记忆极易把已失效的 2025 规则当现行法律。4–8 位候选 HTS 仅作研究参考，绝不可替代持牌报关行或 CBP CROSS 裁定。"}}]}]}</script>
+<link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
+</head>
+<body>
+<header class="agi-header" id="agi-nav" data-nav-version="20261120-mcp" data-nav-language="zh"><div class="agi-header-inner"><a class="agi-brand" href="/cn" aria-label="AGI 记分牌首页" data-nav-destination="home"><span aria-hidden="true">A</span>AGI 记分牌</a><nav class="agi-primary-nav" aria-label="主导航"><a href="/cn" data-nav-destination="home" class="" aria-current="page">首页</a><a href="/zh/future-guide" data-nav-destination="videos" class="" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" class="" >证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" class="" >贾维斯</a><a href="/zh/ai-tools" data-nav-destination="tools" class="agi-nav-extra" >工具</a><a href="/zh/invest" data-nav-destination="invest" class="agi-nav-extra" >投资</a></nav><a class="agi-language" id="language" href="/use-cases/ecommerce-sourcing" lang="en" aria-label="Switch to English" title="Switch to English" data-nav-language-link="translation">EN</a><details class="agi-menu" id="agi-site-menu"><summary aria-controls="agi-menu-panel"><span class="agi-menu-icon" aria-hidden="true">☰</span><span>全部栏目</span></summary><div class="agi-menu-panel" id="agi-menu-panel"><div class="agi-menu-groups"><section><h2>探索 AI</h2><nav aria-label="探索 AI"><a href="/zh/use-cases/" data-nav-destination="usecases" >Agent 实证用例库</a><a href="/zh/scorecard" data-nav-destination="scorecard" >AGI-2027 记分卡</a><a href="/zh/future-guide" data-nav-destination="videos" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" >预测证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" >贾维斯研究</a><a href="/zh/discuss" data-nav-destination="discuss" >讨论社区</a><a href="/search" data-nav-destination="search" >站内搜索（英文）</a></nav></section><section><h2>工具与工作</h2><nav aria-label="工具与工作"><a href="/zh/ai-tools" data-nav-destination="tools" >AI 工具</a><a href="/zh/ai-futures" data-nav-destination="futures" >AI 未来推演</a><a href="/zh/tianya" data-nav-destination="tianya" >天涯回声验证</a><a href="/zh/workbench" data-nav-destination="workbench" >实用工具工作台</a><a href="/zh/earn" data-nav-destination="earn" >AI 赚钱实战</a><a href="/zh/mentor" data-nav-destination="mentor" >工作导师</a><a href="/zh/create" data-nav-destination="create" >创作与分享</a><a href="/zh/agents/" data-nav-destination="agents" >MCP 工具目录</a><a href="https://baipiaoji.com/?utm_source=agiscorecard_cn&amp;utm_medium=agi_nav" data-nav-destination="bpj" >白嫖计 AI 免费额度核验库</a></nav></section><section><h2>投资与追踪</h2><nav aria-label="投资与追踪"><a href="/zh/invest" data-nav-destination="invest" >投资研究</a><a href="/zh/portfolio-tracker" data-nav-destination="portfolio" >12 股收益追踪</a><a href="/zh/ai-infrastructure" data-nav-destination="infrastructure" >AI 产业链研究</a><a href="/zh/ai-stock-exposure" data-nav-destination="exposure" >持仓敞口工具</a></nav></section><section><h2>我的空间</h2><nav aria-label="我的空间"><a href="/zh/future-guide#notebook" data-nav-destination="notebook" >收藏与行动</a><a href="/zh/discuss/account" data-nav-destination="account" >我的讨论 / 注册</a><a href="/zh/members" data-nav-destination="members" >会员工作区</a><a href="/cn#weekly-digest" data-nav-destination="newsletter" >每周 5 条周报</a></nav></section></div></div></details></div></header>
+<a class="skip-link" href="#main">跳到正文</a>
+<main id="main">
+  <section class="uc-hero">
+    <div class="wrap">
+      <div class="uc-kicker-row">
+        <p class="uc-kicker"><a href="/cn" style="color:var(--green)">← 返回全部 40 条实证用例</a> · <time datetime="2026-12-24">2026-12-24</time></p>
+        <span class="uc-lang-switch" aria-label="Language"><a href="/use-cases/ecommerce-sourcing" class="" hreflang="en">EN</a><a href="/zh/use-cases/ecommerce-sourcing" class="is-active" hreflang="zh-Hans">中文</a><a href="/ja/use-cases/ecommerce-sourcing" class="" hreflang="ja">日本語</a></span>
+      </div>
+      <h1>电商与供应链 — Agent 用例库</h1>
+      <p class="uc-hero-lead capsule">美中 301 关税与 HTS 到岸成本核算、采购单发票比对、召回监控与商品目录清洗。</p>
+      <div class="uc-hero-bar">
+        <div class="uc-sub-box">
+          <div class="uc-sub-title">每周一收到 5 条「实证级 AI Agent 用例」（免费周刊）</div>
+          <p class="uc-sub-copy">只发能抄作业的 Prompt + 真实避坑复盘。双确认订阅，随时 1 键退订，绝无冷邮件。</p>
+          <form class="uc-sub-form" data-uc-sub-form="1" data-sub-loc="uc_topic_ecommerce-sourcing_zh">
+            <input type="email" name="email" required autocomplete="email" placeholder="输入你的常用邮箱" aria-label="输入你的常用邮箱">
+            <button type="submit" class="uc-btn uc-btn-green">每周发我 5 条</button>
+          </form>
+          <p class="uc-sub-status" data-uc-sub-status="1" role="status" aria-live="polite"></p>
+        </div>
+        <div class="uc-action-box">
+          <div class="uc-stats-row">
+            <span><strong>5</strong> 条实证用例</span>
+          </div>
+          <div class="uc-action-links">
+            <button type="button" class="uc-btn uc-btn-primary" data-open-submit="1">+ 投稿真实用例</button>
+            <a class="uc-btn" href="/zh/use-cases/">场景分类</a>
+          </div>
+        </div>
+      </div>
+      <aside class="uc-sponsor-bar" aria-label="Sponsor and companion tool">
+  <div class="uc-sponsor-copy">
+    <span class="uc-sponsor-badge">同源工具</span>
+    <span class="uc-sponsor-text">SourceRadar — 2026 美中 301 关税/HTS 到岸成本计算与 TradeTwin 出口 AI 体检</span>
+  </div>
+  <div class="uc-sponsor-actions">
+    <a class="uc-btn uc-btn-primary" href="https://source.agiscorecard.com/zh/tradetwin?utm_source=agiscorecard&amp;utm_medium=usecases_bar" target="_blank" rel="noopener">打开计算器 ↗</a>
+    <a class="uc-btn" href="/advertise">自助赞助此位置（$49/周）→</a>
+  </div>
+</aside>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="uc-grid">
+<article class="uc-card" id="usitc-hts-section301-landed-cost" data-uc-card="1" data-uc-id="usitc-hts-section301-landed-cost" data-uc-cat="ecommerce-sourcing" data-uc-agents="mcp,chatgpt-agent">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
+      <a class="uc-tag" href="/zh/use-cases/ecommerce-sourcing">电商与供应链</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>调用 USITC HTS 与 301 关税 MCP 精准核算 2026 美中海运到岸成本</h2>
+  <p class="uc-summary">通过免密钥 MCP 实时查验 IEEPA 废止后的有效税率叠层（HTS 基础税率 + 301 条款 7.5%–100% + CBP MPF/HMF），彻底摆脱过时旧攻略误差。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 仅靠大模型记忆极易把已失效的 2025 规则当现行法律。4–8 位候选 HTS 仅作研究参考，绝不可替代持牌报关行或 CBP CROSS 裁定。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">调用 `https://source.agiscorecard.com/api/mcp` 的 `duty_stack_rules` 与 `duty_passport` 查询 `&lt;PRODUCT&gt;`，确认 `$800` 小包免税已无限期中止，计算 500 件海运单件到岸成本并提示需持牌报关行确认 10 位编码。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="usitc-hts-section301-landed-cost">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="usitc-hts-section301-landed-cost" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://source.agiscorecard.com/mcp" target="_blank" rel="noopener noreferrer">USITC HTS REST API / SourceRadar MCP · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="cpsc-recall-pre-po-screen" data-uc-card="1" data-uc-id="cpsc-recall-pre-po-screen" data-uc-cat="ecommerce-sourcing" data-uc-agents="mcp,n8n">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
+      <a class="uc-tag" href="/zh/use-cases/ecommerce-sourcing">电商与供应链</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>打订金前自动用 CPSC 官方 API 筛查近 365 天产品召回与合规雷区</h2>
+  <p class="uc-summary">查询美国 CPSC 官方召回接口，提前暴露锂电起火、儿童窒息、过热烫伤等高发召回原因，让买家在下单前就把 UL/ASTM/EN71 检测费算进预算。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 近 12 个月召回为 0 不等于免检——玩具、电池、个护电器在亚马逊和欧盟 GPSR 下仍强制要求年度第三方实验室测试。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">查询 CPSC SaferProducts API 近 365 天关于 `&lt;PRODUCT_CATEGORY&gt;` 的召回记录，总结前 5 类风险机理及打样前必须要求工厂提供的合规检测报告。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="cpsc-recall-pre-po-screen">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="cpsc-recall-pre-po-screen" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://www.saferproducts.gov/RestWebServices" target="_blank" rel="noopener noreferrer">CPSC SaferProducts Open API · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="oem-catalog-to-llms-txt" data-uc-card="1" data-uc-id="oem-catalog-to-llms-txt" data-uc-cat="ecommerce-sourcing" data-uc-agents="claude-code,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/zh/use-cases/ecommerce-sourcing">电商与供应链</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>把外贸工厂锁死在 PDF 里的参数表转成 AI 采购可读的 HTML 表格与 /llms.txt</h2>
+  <p class="uc-summary">从工厂 CSV/BOM 中提取公差、材质、认证、MOQ 阶梯价与外箱尺寸，批量编译成可抓取的 HTML 工程表、Product JSON-LD 与 `/llms.txt`，让海外采购 AI 搜得到、引得出。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 由模型自动补全未真实持有的 UL/CE/ISO 编号会造成严重 B2B 法律违约风险。缺失认证字段必须留空或标明待提供。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">读取 `sku_bom.csv`，为每个 SKU 生成：(1) 语义化 HTML 工程参数表；(2) 带明确 FOB 区间价的 `Product` + `AggregateOffer` JSON-LD；(3) 整站 `/llms.txt` 索引，严禁编造未持有的认证编号。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="oem-catalog-to-llms-txt">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="oem-catalog-to-llms-txt" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://source.agiscorecard.com/tradetwin" target="_blank" rel="noopener noreferrer">SourceRadar TradeTwin Exporter Compiler · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="supplier-vetting-red-flag-sweep" data-uc-card="1" data-uc-id="supplier-vetting-red-flag-sweep" data-uc-cat="ecommerce-sourcing" data-uc-agents="browser-use,chatgpt-agent">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Browser-Use</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
+      <a class="uc-tag" href="/zh/use-cases/ecommerce-sourcing">电商与供应链</a>
+    </div>
+    <span class="uc-grade">实证实操模式</span>
+  </div>
+  <h2>打样前用 Agent 自动核查供应商域名年份、业务跨度与空壳贸易商红旗</h2>
+  <p class="uc-summary">自动做第一轮供应商案头尽调：核对域名注册时间、邮箱是否匹配企业域、产品线是否横跨 5 个以上不相关大类，并生成 5 步视频验厂脚本。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 仅靠线上案头核查识不破套牌金牌供应商或虚拟注册地址。大额 70% 尾款前必须结合实时视频验厂与第三方装船前验货（PSI）。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">输入供应商域名 `&lt;DOMAIN&gt;` 与公司名 `&lt;NAME&gt;`：核查域名年龄、识别免费邮箱与企业域不符、检测是否横跨 5 个以上不相关品类（贸易商特征），并输出 5 条实时视频验厂核问清单。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="supplier-vetting-red-flag-sweep">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="supplier-vetting-red-flag-sweep" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use/browser-use · 一手出处 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="ecommerce-weekly-kpi-reconciler" data-uc-card="1" data-uc-id="ecommerce-weekly-kpi-reconciler" data-uc-cat="ecommerce-sourcing" data-uc-agents="claude-code,codex">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
+      <a class="uc-tag" href="/zh/use-cases/ecommerce-sourcing">电商与供应链</a>
+    </div>
+    <span class="uc-grade">可复现开源仓</span>
+  </div>
+  <h2>用确定性脚本核对电商周报：剔除取消单、扣减退款并分离因果归因</h2>
+  <p class="uc-summary">用 Python 处理店铺导出订单 CSV，严格剔除取消单、统一口径扣减退款并按渠道对比周环比净收入，同时列出被排除订单 ID 便于复核。</p>
+  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 把毛订单数和净收入混排、或忽略跨周退款会严重虚增 ROAS。算环比前必须先锁死统一的财务归属口径。</div>
+  <details class="uc-prompt-details">
+    <summary>展开可复制 Prompt / 执行模板</summary>
+    <pre class="uc-prompt-pre">用 Python `csv`/`decimal` 读取 `orders.csv`，仅保留已实付订单，按渠道计算本周与上周 `net_revenue = gross_paid - refunds`，输出对比表并附被剔除的取消/未付订单 ID 清单。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="ecommerce-weekly-kpi-reconciler">复制 Prompt</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="ecommerce-weekly-kpi-reconciler" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <a class="uc-source-link" href="https://agiscorecard.com/ai-weekly-report" target="_blank" rel="noopener noreferrer">Shopify Sales Report Definitions / AGI Reporting Checklist · 一手出处 ↗</a>
+  </div>
+</article>
+    </div>
+  </section>
+
+  <section class="uc-section" id="faq">
+    <div class="wrap">
+      <h2>收录方法与常见问题</h2>
+      <div class="uc-faq-list">
+<div class="uc-faq-item"><h3 class="faq-q">电商与供应链场景目前哪些 AI Agent 用法最稳？</h3><p>本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：调用 USITC HTS 与 301 关税 MCP 精准核算 2026 美中海运到岸成本；打订金前自动用 CPSC 官方 API 筛查近 365 天产品召回与合规雷区；把外贸工厂锁死在 PDF 里的参数表转成 AI 采购可读的 HTML 表格与 /llms.txt。</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">电商与供应链 AI Agent 上线最常见翻车点是什么？</h3><p>仅靠大模型记忆极易把已失效的 2025 规则当现行法律。4–8 位候选 HTS 仅作研究参考，绝不可替代持牌报关行或 CBP CROSS 裁定。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>按工作场景浏览专题页</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/zh/use-cases/software-devops"><strong>研发与 DevOps</strong><span>带确定性测试门禁的 PR 审查、不稳定测试排查、依赖迁移与故障复盘自动化。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/ops-automation"><strong>运营与自动化</strong><span>Webhook 分诊、工单路由、定时健康巡检与跨系统状态同步流水线。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/finance-billing"><strong>财务、税务与账单</strong><span>发票对账、银行流水归类、订阅浪费核查与 SEC 财报结构化核对。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/research-synthesis"><strong>调研与知识库</strong><span>带原文引用的文献综述、版本变更追踪、竞品拆解与本地知识库整理。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/marketing-growth"><strong>SEO、GEO 与增长</strong><span>技术 SEO 体检、llms.txt 与结构化数据对齐、多端着陆页巡检与合规分发。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/personal-admin"><strong>个人行政与文档</strong><span>收件箱分诊、PDF 表单预处理、Obsidian/Markdown 笔记归档与出行日程核对。</span></a>
+<a class="uc-topic-card" href="/zh/use-cases/security-compliance"><strong>安全与合规审计</strong><span>开源协议与依赖审计、WCAG 无障碍 DOM 扫描、密钥防泄露检查与 Agent Skill 供应链审查。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="uc-modal-bg" id="ucSubmitModal" hidden>
+  <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="ucModalTitle">
+    <button type="button" class="uc-modal-close" id="ucModalClose" aria-label="Close">×</button>
+    <h2 id="ucModalTitle">投稿一条真实 AI Agent 用例</h2>
+    <p class="uc-sub-copy" style="margin-top:6px">必须附带真实可访问的公开来源链接与诚实的翻车避坑点；投稿统一进审核队列，绝不自动放行垃圾内容。</p>
+    <form id="ucSubmitForm">
+      <div class="uc-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="uc-field"><label for="ucInTitle">用例标题</label><input id="ucInTitle" name="title" required maxlength="140"></div>
+      <div class="uc-field"><label for="ucInAgent">主要 Agent / 工具栈</label><select id="ucInAgent" name="agent"><option value="claude-code">Claude Code</option><option value="codex">Codex CLI</option><option value="gemini-cli">Gemini CLI</option><option value="cursor">Cursor</option><option value="mcp">MCP Servers</option><option value="n8n">n8n Agents</option><option value="chatgpt-agent">ChatGPT / Operator</option><option value="playwright-mcp">Playwright MCP</option><option value="aider">Aider</option><option value="cline">Cline</option><option value="browser-use">Browser-Use</option><option value="cloudflare-agents">Cloudflare Agents</option><option value="perplexity">Perplexity</option><option value="other">Other</option></select></div>
+      <div class="uc-field"><label for="ucInCat">所属场景</label><select id="ucInCat" name="category"><option value="software-devops">研发与 DevOps</option><option value="ops-automation">运营与自动化</option><option value="finance-billing">财务、税务与账单</option><option value="research-synthesis">调研与知识库</option><option value="marketing-growth">SEO、GEO 与增长</option><option value="ecommerce-sourcing">电商与供应链</option><option value="personal-admin">个人行政与文档</option><option value="security-compliance">安全与合规审计</option></select></div>
+      <div class="uc-field"><label for="ucInSrc">一手公开链接（https:// GitHub / 工程博客 / 官方文档）</label><input id="ucInSrc" name="source_url" type="url" required placeholder="https://github.com/..."></div>
+      <div class="uc-field"><label for="ucInPrompt">可直接复用的 Prompt 或命令行模板</label><textarea id="ucInPrompt" name="prompt" required maxlength="900"></textarea></div>
+      <div class="uc-field"><label for="ucInFail">哪里容易翻车？需要人工核对什么？</label><textarea id="ucInFail" name="failure_mode" required maxlength="500"></textarea></div>
+      <div style="margin-top:14px"><button type="submit" class="uc-btn uc-btn-primary" style="width:100%">提交进入核验队列</button></div>
+      <p class="uc-sub-status" id="ucSubmitStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<footer class="uc-footer">
+  <div class="wrap uc-footer-inner">
+    <span>独立、可核查的 AI Agent 实证用例库与 AGI-2027 记分牌。零编造数据。</span>
+    <nav class="uc-footer-links" aria-label="Footer links">
+      <a href="/zh/scorecard">AGI 2027 记分卡</a>
+      <a href="/progress-index">Thesis Tracker</a>
+      <a href="/capital-radar-about">Capital Radar</a>
+      <a href="/agents/">MCP</a>
+      <a href="/use-cases.json">JSON</a>
+      <a href="/use-cases.md">Markdown</a>
+      <a href="/use-cases-feed.xml">RSS</a>
+      <a href="/pricing.md">Pricing (.md)</a>
+      <a href="/advertise">赞助合作</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/zh/use-cases/ecommerce-sourcing" data-ga4-title="电商与供应链 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌"></script></body>
+</html>

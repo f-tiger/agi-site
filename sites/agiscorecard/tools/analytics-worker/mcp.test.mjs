@@ -27,6 +27,21 @@ function fixture() {
       if (path === '/data.json') return Response.json({dateModified:'2026-10-01', predictions:[{id:'sample'}]});
       if (path === '/grader-consensus.json') return Response.json({reported:[{quote:'Third-party quotation'}]});
       if (path === '/search-index.json') return Response.json([{t:'Example', d:'Fictional sample', u:'/example'}]);
+      if (path === '/use-cases.json') return Response.json({
+        updated: '2026-12-24',
+        methodology: 'Source-verified primary workflows with failure modes',
+        cases: [{
+          id: 'sample-ci-fix',
+          category: 'software-devops',
+          agents: ['claude-code'],
+          evidence_grade: 'official-doc',
+          source_name: 'Anthropic',
+          source_url: 'https://github.com/anthropics/claude-code',
+          en: { title: 'Sample CI PR fix', summary: 'Fix failing CI cleanly', prompt: 'Inspect logs and patch minimally', failure_mode: 'Verify assertions stay intact' },
+          zh: { title: '示例 CI 修复', summary: '最小修复失败 CI', prompt: '查看日志并最小修复', failure_mode: '核查断言未被削弱' },
+          ja: { title: 'CI修正サンプル', summary: '失敗CIを最小修正', prompt: 'ログを確認し最小修正', failure_mode: 'アサーション維持を確認' },
+        }],
+      });
       throw new Error('Data unavailable');
     }},
   };
@@ -49,7 +64,7 @@ test('AGI exposes stateless discovery, stable registered identity and all legacy
   assert.equal(discovery.status, 200);
   assert.equal(discovery.headers.get('cache-control'), 'no-store');
   assert.deepEqual(discovery.body.result._meta[serverInfoKey], MCP_SERVER_INFO);
-  assert.deepEqual(MCP_SERVER_INFO, {name:'com.agiscorecard/agi-scorecard',version:'1.0.2',websiteUrl:origin});
+  assert.deepEqual(MCP_SERVER_INFO, {name:'com.agiscorecard/agi-scorecard',version:'1.1.0',websiteUrl:origin});
   assert.equal(discovery.body.result.resultType, 'complete');
   assert.deepEqual(discovery.body.result.supportedVersions, [version, '2025-11-25', '2025-06-18', '2025-03-26']);
   assert.match(discovery.body.result.instructions, /third-party|independent graders/);
@@ -57,10 +72,16 @@ test('AGI exposes stateless discovery, stable registered identity and all legacy
   assert.equal(modern.body.result.ttlMs, 0);
   assert.equal(modern.body.result.cacheScope, 'private');
   const legacy = await post('tools/list');
-  assert.equal(legacy.body.result.tools.length, 9);
+  assert.equal(legacy.body.result.tools.length, 10);
   assert.deepEqual(modern.body.result.tools, legacy.body.result.tools);
   assert.deepEqual(modern.body.result.tools, MCP_TOOLS);
   assert.ok(modern.body.result.tools.every(tool => tool.annotations.readOnlyHint));
+  const uc = await post('tools/call', {name:'search_agent_use_cases', arguments:{category:'software-devops', lang:'ja', query:'CI'}}, {modern:true, path:'/mcp?__ci=1'});
+  assert.equal(uc.status, 200);
+  const ucData = JSON.parse(uc.body.result.content[0].text);
+  assert.equal(ucData.totalMatches, 1);
+  assert.equal(ucData.results[0].id, 'sample-ci-fix');
+  assert.match(ucData.results[0].url, /\/ja\/use-cases\/software-devops#sample-ci-fix$/);
   for (const [requested, expected] of [['2025-11-25','2025-11-25'], ['2025-06-18','2025-06-18'],
     ['2025-03-26','2025-03-26'], ['2099-01-01','2025-11-25'], [version,'2025-11-25']]) {
     const setup = await post('initialize', {protocolVersion:requested});

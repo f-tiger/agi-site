@@ -173,7 +173,7 @@ def render():
     score=round(sum(WEIGHTS[p['verdict']] for p in d['predictions'])/len(d['predictions'])*100,1)
     if score != d['thesisTracker']['score']: raise ValueError('Ledger score does not match published weights')
     out={}
-    for name,zh in [('index.html',False),('cn.html',True)]:
+    for name,zh in [('scorecard.html',False),('zh/scorecard.html',True)]:
         p=ROOT/name;s=assets(p.read_text())
         snapshot=json.loads((ROOT/'foresight-assets/home.json').read_text())
         s=re.sub(r'<header.*?</header>',lambda _:snapshot['locales']['zh' if zh else 'en']['header'],s,count=1,flags=re.S)

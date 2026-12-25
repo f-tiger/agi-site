@@ -28,8 +28,8 @@ def answers(d, zh):
 
 def render():
     d=json.loads((ROOT/'data.json').read_text());out={}
-    for name,zh in [('index.html',False),('cn.html',True)]:
-        p=ROOT/name;s=p.read_text();qas=answers(d,zh);base='/zh' if zh else '';url=ORIGIN+('/cn' if zh else '/')
+    for name,zh in [('scorecard.html',False),('zh/scorecard.html',True)]:
+        p=ROOT/name;s=p.read_text();qas=answers(d,zh);base='/zh' if zh else '';url=ORIGIN+('/zh/scorecard' if zh else '/scorecard')
         # Migration replaces the old duplicated FAQ prose, retaining the link directory.
         if '<!-- discovery-faq:start -->' not in s:
             if not zh:

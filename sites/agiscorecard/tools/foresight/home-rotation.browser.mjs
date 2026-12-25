@@ -21,7 +21,7 @@ async function fixture(lang,{fail=false,width=390}={}){
   const contentType={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml'}[path.extname(f)]||'text/plain';
   return r.fulfill({body:fs.readFileSync(f),contentType});
  });
- await p.goto('https://agiscorecard.com'+(lang==='zh'?'/cn':'/')+'?__qa=1');
+ await p.goto('https://agiscorecard.com'+(lang==='zh'?'/zh/scorecard':'/scorecard')+'?__qa=1');
  if(!fail)await p.waitForFunction(d=>document.documentElement.dataset.homeRotationDay===d,day);
  return {ctx,p,state};
 }

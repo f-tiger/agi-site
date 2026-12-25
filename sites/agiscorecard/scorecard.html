@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FZXLMBB5QB');
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>AI Videos, Ideas & AGI Countdown | AGI Scorecard</title>
+<meta name="description" content="Explore AI interviews and creator videos by work, learning, business and future forecasts. Read takeaways, watch originals, and track the AGI countdown and prediction evidence.">
+<link rel="canonical" href="https://agiscorecard.com/scorecard">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/scorecard">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/scorecard">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/scorecard">
+<meta property="og:site_name" content="The AGI Scorecard">
+<meta property="og:title" content="AI Videos, Ideas &amp; AGI Countdown | AGI Scorecard">
+<meta property="og:description" content="Explore AI interviews and creator videos by work, learning, business and future forecasts. Read takeaways, watch originals, and track the AGI countdown and prediction evidence.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agiscorecard.com/scorecard">
+<meta property="og:image" content="https://agiscorecard.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Videos, Ideas &amp; AGI Countdown | AGI Scorecard">
+<meta name="twitter:description" content="Explore AI interviews and creator videos by work, learning, business and future forecasts. Read takeaways, watch originals, and track the AGI countdown and prediction evidence.">
+<meta name="twitter:image" content="https://agiscorecard.com/og-image.png">
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --bg2: #111114;
+    --bg3: #18181d;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8e8ec;
+    --muted: #8888a0;
+    --accent: #7c6af5;
+    --accent2: #4fc3a1;
+    --warn: #e8a040;
+    --danger: #e05555;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { opacity: 0.8; }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,11,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--accent2);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+  nav { display: flex; flex-wrap: wrap; gap: 1.1rem 1.5rem; justify-content: center; }
+  nav a { color: var(--muted); font-size: 13px; font-weight: 500; transition: color 0.15s; }
+  nav a:hover { color: var(--text); opacity: 1; }
+  .subscribe-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .subscribe-btn:hover { opacity: 0.85; }
+
+  .vote-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .vote-btn:hover { border-color: var(--accent); background: rgba(124,106,245,0.1); }
+  .vote-btn.selected { border-color: var(--accent); background: rgba(124,106,245,0.18); color: var(--accent); }
+
+  /* READ-NEXT recirculation cards */
+  .readnext {
+    max-width: 720px; margin: 1.5rem auto 0; padding: 0 1.5rem;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  .readnext a {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 15px; text-decoration: none; color: var(--text);
+    transition: border-color 0.15s, transform 0.15s, background 0.15s;
+  }
+  .readnext a:hover { border-color: var(--accent); transform: translateY(-2px); background: var(--bg3); }
+  .readnext .rn-q { font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .readnext .rn-go { font-size: 12px; color: var(--accent); font-weight: 600; }
+  .readnext .rn-tag { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  @media (max-width: 640px) { .readnext { grid-template-columns: 1fr; } }
+
+  /* VOTE SPECTRUM */
+  .spectrum-wrap { margin: 0 0 1.1rem; }
+  .spectrum {
+    position: relative; height: 3px; background: linear-gradient(90deg, var(--danger), var(--warn), var(--accent2), var(--accent));
+    border-radius: 3px; margin: 46px 6px 40px;
+  }
+  .spec-mark { position: absolute; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+  .spec-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); margin: 0 auto; border: 2px solid var(--bg); }
+  .spec-lab { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10.5px; color: var(--muted); line-height: 1.25; }
+  .spec-lab.above { bottom: 12px; } .spec-lab.below { top: 12px; }
+  .spec-mark.you { z-index: 3; }
+  .spec-mark.you .spec-dot { background: var(--accent); width: 13px; height: 13px; box-shadow: 0 0 0 4px rgba(124,106,245,0.25); }
+  .spec-mark.you .spec-lab {
+    bottom: 26px; color: #fff; font-weight: 700; font-size: 11.5px;
+    background: var(--accent); padding: 2px 8px; border-radius: 6px;
+  }
+  .spec-mark.you .spec-lab::after {
+    content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%);
+    width: 1px; height: 16px; background: var(--accent);
+  }
+
+  /* EXPANDABLE SCORECARD ROWS */
+  .pred-row { cursor: pointer; }
+  .pred-row:hover td { background: rgba(124,106,245,0.05); }
+  .pred-row .expand-ind { color: var(--muted); font-size: 10px; margin-left: 6px; display: inline-block; transition: transform .15s; }
+  .pred-row.open .expand-ind { transform: rotate(90deg); color: var(--accent); }
+  .pred-detail { display: none; }
+  .pred-detail.open { display: table-row; }
+  .pred-detail td {
+    background: var(--bg3); font-size: 12.5px; color: var(--text);
+    padding: 12px 14px; line-height: 1.6; border-bottom: 1px solid var(--border);
+  }
+  .pred-detail .pd-label { color: var(--accent); font-weight: 700; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; margin-right: 6px; }
+  .pred-detail .pd-act { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .pred-detail .pd-btn { display: inline-block; background: #6350d9; color: #fff; padding: 7px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; text-decoration: none; }
+  .pred-detail .pd-btn.ghost { background: var(--bg3); color: var(--text); border: 1px solid var(--border2); }
+  .pred-detail p { margin: 0 0 6px; }
+  .pred-detail p:last-child { margin: 0; }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 2rem 3rem;
+    text-align: center;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(124,106,245,0.12);
+    border: 1px solid rgba(124,106,245,0.25);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #e8e8ec 30%, #9090b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  /* MAIN CLOCK */
+  .clock-section {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+  }
+  .clock-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .clock-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .countdown-unit {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 0.5rem;
+    text-align: center;
+  }
+  .countdown-num {
+    font-family: var(--mono);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .countdown-unit-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+  }
+  .milestone-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .milestone-card:hover { border-color: var(--border2); }
+  .milestone-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .milestone-card.past::before { background: var(--accent2); }
+  .milestone-card.near::before { background: var(--accent); }
+  .milestone-card.far::before { background: var(--muted); }
+  .milestone-year {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .milestone-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .milestone-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .milestone-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 10px;
+  }
+  .status-done { background: rgba(79,195,161,0.12); color: var(--accent2); }
+  .status-near { background: rgba(124,106,245,0.12); color: var(--accent); }
+  .status-future { background: rgba(136,136,160,0.1); color: var(--muted); }
+
+  /* OOM TRACKER */
+  .section {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+  .section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .section-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .oom-bar-container {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .oom-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 60px;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+  }
+  .oom-row:last-child { margin-bottom: 0; }
+  .oom-label { font-size: 13px; color: var(--muted); }
+  .oom-track {
+    background: var(--bg3);
+    border-radius: 4px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .oom-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.5s cubic-bezier(0.16,1,0.3,1);
+  }
+  .oom-val {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    text-align: right;
+  }
+
+  /* LABS TABLE */
+  .labs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .lab-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .lab-card:hover { border-color: var(--border2); }
+  .lab-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .lab-name {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .lab-flag {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--bg3);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .lab-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .lab-stat:last-child { border-bottom: none; }
+  .lab-stat-label { color: var(--muted); }
+  .lab-stat-val { font-weight: 500; font-family: var(--mono); font-size: 12px; }
+
+  /* PREDICTIONS TABLE */
+  .pred-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .pred-table th {
+    text-align: left;
+    padding: 10px 12px;
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .pred-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .pred-table tr:last-child td { border-bottom: none; }
+  .pred-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .pred-year { font-family: var(--mono); font-weight: 600; color: var(--accent); }
+  .conf-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .conf-high { background: rgba(79,195,161,0.12); color: var(--accent2); }
+  .conf-med { background: rgba(232,160,64,0.12); color: var(--warn); }
+  .conf-low { background: rgba(136,136,160,0.1); color: var(--muted); }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: linear-gradient(135deg, rgba(124,106,245,0.08) 0%, rgba(79,195,161,0.06) 100%);
+    border: 1px solid rgba(124,106,245,0.2);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 4rem;
+  }
+  .newsletter h2 { font-size: 1.4rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .newsletter p { color: var(--muted); font-size: 14px; margin-bottom: 1.5rem; }
+  .email-form {
+    display: flex;
+    gap: 8px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .email-input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+    font-family: var(--font);
+  }
+  .email-input:focus { border-color: var(--accent); }
+  .email-input::placeholder { color: var(--muted); }
+  .email-submit {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+    font-family: var(--font);
+  }
+  .email-submit:hover { opacity: 0.85; }
+
+  /* QUOTE */
+  .quote-block {
+    background: var(--bg2);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 1.25rem 1.5rem;
+    margin: 2rem 0;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .quote-source {
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: rgba(136,136,160,0.7);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--text); opacity: 1; }
+
+
+  .mobile-menu { display: none; position: relative; }
+  .mobile-menu summary { list-style: none; cursor: pointer; color: var(--text); font-size: 13px; font-weight: 600; padding: 8px 10px; border: 1px solid var(--border2); border-radius: 8px; }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .mobile-menu-links { position: absolute; right: 0; top: calc(100% + 8px); min-width: 210px; padding: 8px; display: grid; gap: 2px; background: var(--bg2); border: 1px solid var(--border2); border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .mobile-menu-links a { display: block; padding: 9px 10px; color: var(--text); font-size: 13px; border-radius: 6px; }
+  .mobile-menu-links a:hover { background: var(--bg3); opacity: 1; }
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    header { padding: 0 1rem; }
+    .desktop-nav { display: none; }
+    .mobile-menu { display: block; }
+    .hero { padding: 3rem 1rem 2rem; }
+    .clock-section, .section, .newsletter { margin-left: 1rem; margin-right: 1rem; }
+    .milestones-grid { grid-template-columns: 1fr; margin-left: 1rem; margin-right: 1rem; }
+    .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+    .labs-grid { grid-template-columns: 1fr; }
+    .email-form { flex-direction: column; }
+  }
+@media(max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}table td,table th{white-space:normal;min-width:92px}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="alternate" type="application/atom+xml" title="The AGI Scorecard" href="/feed.xml">
+<link rel="stylesheet" href="/community-assets/home.css?v=1">
+<script type="module" src="/community-assets/home.mjs?v=1"></script>
+<link rel="stylesheet" href="/home-focus/focus.css?v=20261220-r1">
+<script type="module" src="/home-focus/focus.js?v=1"></script>
+<!-- discovery-schema:start -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://agiscorecard.com/#publisher", "name": "The AGI Scorecard", "url": "https://agiscorecard.com/", "logo": "https://agiscorecard.com/og-image.png"}, {"@type": "WebSite", "@id": "https://agiscorecard.com/#website", "name": "The AGI Scorecard", "url": "https://agiscorecard.com/", "publisher": {"@id": "https://agiscorecard.com/#publisher"}}, {"@type": "WebPage", "@id": "https://agiscorecard.com/scorecard#webpage", "url": "https://agiscorecard.com/scorecard", "name": "AI Videos, Ideas & AGI Countdown | AGI Scorecard", "description": "Explore AI interviews and creator videos by work, learning, business and future forecasts. Read takeaways, watch originals, and track the AGI countdown and prediction evidence.", "inLanguage": "en", "isPartOf": {"@id": "https://agiscorecard.com/#website"}, "mainEntity": {"@id": "https://agiscorecard.com/#dataset"}}, {"@type": "Dataset", "@id": "https://agiscorecard.com/#dataset", "name": "AGI-2027 Thesis Tracker", "description": "It summarizes 8 Situational Awareness predictions in our published ledger. The 2026-09-06 reading is 62.5/100: 3 supportive, 4 unresolved and 1 refuted. It is not a general benchmark of all AI capabilities.", "url": "https://agiscorecard.com/", "dateModified": "2026-09-06", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@id": "https://agiscorecard.com/#publisher"}, "isAccessibleForFree": true, "measurementTechnique": "Mean of the 8 verdict weights (supportive=1, unresolved/open/pending=0.5, refuted=0) x100. An editorial composite of the published verdicts, not a probability.", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://agiscorecard.com/data.json"}]}, {"@type": "FAQPage", "@id": "https://agiscorecard.com/scorecard#faq", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What does the AGI Thesis Tracker measure?", "acceptedAnswer": {"@type": "Answer", "text": "It summarizes 8 Situational Awareness predictions in our published ledger. The 2026-09-06 reading is 62.5/100: 3 supportive, 4 unresolved and 1 refuted. It is not a general benchmark of all AI capabilities."}}, {"@type": "Question", "name": "Does 62.5/100 mean a 62.5% probability of AGI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each verdict has equal weight: supportive = 1, unresolved = 0.5 and refuted = 0. The mean is multiplied by 100. This is an editorial composite, not a probability forecast or a finding that AGI has arrived."}}, {"@type": "Question", "name": "How can I reproduce or cite the score?", "acceptedAnswer": {"@type": "Answer", "text": "Read predictions and thesisTracker in data.json, recompute the published weights, and inspect index-history.json for past readings. Cite AGI Scorecard, the ledger date 2026-09-06 and the original data URL. The dataset is CC BY 4.0; a site redesign date is not an evidence date."}}, {"@type": "Question", "name": "Does the AGI countdown reaching zero mean AGI has arrived?", "acceptedAnswer": {"@type": "Answer", "text": "No. It counts down to January 1, 2027 at 00:00 UTC, the start of the observation window, not a promised AGI arrival. Our deadline for judging the by-end-of-2027 prediction is January 1, 2028, and still requires public evidence."}}, {"@type": "Question", "name": "How can I vote on when AGI arrives?", "acceptedAnswer": {"@type": "Answer", "text": "Choose a time window below the homepage countdown to see your prediction type and historical answers, then copy, share or save your prediction on this device. No account is needed. Counts are answers, may repeat, and are not unique people or a representative survey."}}]}]}</script>
+<!-- discovery-schema:end -->
+<script type="module" src="/evidence-assets/evidence.js"></script>
+<script type="module" src="/home-focus/countdown.js"></script>
+<script type="module" src="/home-focus/vote.js"></script>
+<script type="module" src="/home-focus/media.mjs?v=20261003-daily1"></script>
+<link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
+</head>
+<body class="focus-home">
+<header class="agi-header" id="agi-nav" data-nav-version="20261120-mcp" data-nav-language="en"><div class="agi-header-inner"><a class="agi-brand" href="/" aria-label="AGI Scorecard home" data-nav-destination="home"><span aria-hidden="true">A</span>AGI Scorecard</a><nav class="agi-primary-nav" aria-label="Main navigation"><a href="/" data-nav-destination="home" class="" >Home</a><a href="/future-guide" data-nav-destination="videos" class="" >Videos & ideas</a><a href="/progress-index" data-nav-destination="evidence" class="" aria-current="page">Evidence</a><a href="/jarvis" data-nav-destination="jarvis" class="" >Jarvis</a><a href="/ai-tools" data-nav-destination="tools" class="agi-nav-extra" >Tools</a><a href="/invest" data-nav-destination="invest" class="agi-nav-extra" >Invest</a></nav><a class="agi-language" id="language" href="/zh/scorecard" lang="zh-Hans" aria-label="切换到中文" title="切换到中文" data-nav-language-link="translation">中文</a><details class="agi-menu" id="agi-site-menu"><summary aria-controls="agi-menu-panel"><span class="agi-menu-icon" aria-hidden="true">☰</span><span>All sections</span></summary><div class="agi-menu-panel" id="agi-menu-panel"><div class="agi-menu-groups"><section><h2>Explore AI</h2><nav aria-label="Explore AI"><a href="/use-cases/" data-nav-destination="usecases" >Agent use cases</a><a href="/scorecard" data-nav-destination="scorecard" >AGI-2027 Scorecard</a><a href="/future-guide" data-nav-destination="videos" >Videos & ideas</a><a href="/progress-index" data-nav-destination="evidence" aria-current="page">Prediction evidence</a><a href="/jarvis" data-nav-destination="jarvis" >Jarvis research</a><a href="/discuss" data-nav-destination="discuss" >Discussions</a><a href="/search" data-nav-destination="search" >Search the site</a></nav></section><section><h2>Tools & work</h2><nav aria-label="Tools & work"><a href="/ai-tools" data-nav-destination="tools" >AI tools</a><a href="/ai-futures" data-nav-destination="futures" >AI future simulator</a><a href="/tianya" data-nav-destination="tianya" >Tianya validation</a><a href="/workbench" data-nav-destination="workbench" >Practical workbench</a><a href="/earn" data-nav-destination="earn" >Earn with AI</a><a href="/mentor" data-nav-destination="mentor" >Work mentor</a><a href="/create" data-nav-destination="create" >Create & share</a><a href="/agents/" data-nav-destination="agents" >MCP directory</a><a href="https://baipiaoji.com/en/?utm_source=agiscorecard&amp;utm_medium=agi_nav" data-nav-destination="bpj" >BPJ Free-Tier & Quota Directory</a></nav></section><section><h2>Invest & follow</h2><nav aria-label="Invest & follow"><a href="/invest" data-nav-destination="invest" >Investment research</a><a href="/portfolio-tracker" data-nav-destination="portfolio" >12-stock tracker</a><a href="/ai-infrastructure" data-nav-destination="infrastructure" >AI infrastructure</a><a href="/ai-stock-exposure" data-nav-destination="exposure" >Stock exposure tool</a></nav></section><section><h2>Your space</h2><nav aria-label="Your space"><a href="/future-guide#notebook" data-nav-destination="notebook" >Saved views & actions</a><a href="/discuss/account" data-nav-destination="account" >My discussions / join</a><a href="/members" data-nav-destination="members" >Membership workspace</a><a href="/#weekly-digest" data-nav-destination="newsletter" >Weekly 5 digest</a></nav></section></div></div></details></div></header>
+<main>
+<!-- home-focus:start -->
+<section class="focus-intro home-editorial" aria-labelledby="focus-title" data-release="agi-focus-20261001">
+<div class="home-opening"><div><h1 id="focus-title">Make sense of AI. Find your next step.</h1><p class="home-lead">Start with a perspective worth watching. Explore what AI means for work, learning and the future.</p></div><a class="focus-primary" href="/future-guide" data-home-action="library">Explore videos & ideas ↗</a></div>
+<div class="home-stats" id="home-stats"><span><strong>1190</strong> videos</span><a href="/future-guide?media=audio#fresh" data-home-action="audio"><strong>342</strong> audio episodes</a><span><strong>30</strong> reviewed views</span></div>
+<div class="home-hero-grid"><div class="home-feature-column"><section class="home-siteready home-builder-strip" id="siteready-entry" aria-labelledby="home-siteready-title">
+<article class="home-builder-card home-builder-primary">
+<p class="home-siteready-label">SiteReady AI · Accessibility &amp; AI Search Pre-Scan</p>
+<h2 id="home-siteready-title">Audit any website’s DOM &amp; llms.txt readiness</h2>
+<form class="home-builder-form" action="https://siteready.agiscorecard.com/" method="get" target="_blank" rel="noopener" data-siteready-cta="agi_hero" data-slot-position="agi_hero" onsubmit="var i=this.querySelector('[name=url]');if(i&&i.value.trim()&&!/^https?:\/\//i.test(i.value.trim()))i.value='https://'+i.value.trim();">
+<label class="home-builder-label" for="agi-siteready-url">Public website URL</label>
+<div class="home-builder-row"><input id="agi-siteready-url" type="text" inputmode="url" name="url" required placeholder="yourdomain.com (auto-adds https://)" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false"><input type="hidden" name="utm_source" value="agiscorecard"><input type="hidden" name="utm_medium" value="home_scanner"><input type="hidden" name="utm_campaign" value="builder_strip"><button type="submit" class="focus-primary">Scan DOM &amp; llms.txt ↗</button></div>
+</form>
+<nav class="home-bofu-strip" data-rsi-sr-bofu-bridge="1" aria-label="BOFU Compliance and AI-Readiness Direct Checkers"><span class="home-bofu-kicker">Direct checkers:</span><a href="https://siteready.agiscorecard.com/woocommerce-ai-shopping-rescue" target="_blank" rel="noopener" data-siteready-cta="agi_hero">WooCommerce AI Shopping Rescue ↗</a><a href="https://siteready.agiscorecard.com/benchmarks" target="_blank" rel="noopener" data-siteready-cta="agi_hero">Live AI-Readiness Benchmarks ↗</a><a href="https://siteready.agiscorecard.com/eu-battery" target="_blank" rel="noopener" data-siteready-cta="agi_hero">EU Battery Passport DPP GS1 QR · 2027-02-18 ↗</a><a href="https://siteready.agiscorecard.com/eu-battery-passport-qr-generator" target="_blank" rel="noopener" data-siteready-cta="agi_hero">Battery Passport QR Generator ↗</a><a href="https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker" target="_blank" rel="noopener" data-siteready-cta="agi_hero">GS1 Battery QR Checker ↗</a><a href="https://siteready.agiscorecard.com/de/lieferanten-batteriepass-check" target="_blank" rel="noopener" data-siteready-cta="agi_hero">DE Lieferanten-Batteriepass Check ↗</a><a href="https://siteready.agiscorecard.com/bfsg-accessibility-checker" target="_blank" rel="noopener" data-siteready-cta="agi_hero">BFSG / WCAG 2.2 AA Checker ↗</a><a href="https://siteready.agiscorecard.com/eu-battery/tools/bfsg-statement-generator" target="_blank" rel="noopener" data-siteready-cta="agi_hero">BFSG Statement Generator ↗</a><a href="https://siteready.agiscorecard.com/ai-agent-readiness-checker" target="_blank" rel="noopener" data-siteready-cta="agi_hero">AI Agent Readiness &amp; CI Action ↗</a><a href="https://siteready.agiscorecard.com/llms-txt-generator" target="_blank" rel="noopener" data-siteready-cta="agi_hero">Nov 2026 llms.txt v2.1 Generator ↗</a></nav>
+<p class="home-builder-note">Covers ~35% automated WCAG 2.2 AA DOM checks + sanitized llms.txt v2.1 generator; developer tool, not legal advice. <a href="https://siteready.agiscorecard.com/?utm_source=agiscorecard&amp;utm_medium=home_scanner&amp;utm_campaign=builder_strip" target="_blank" rel="noopener" data-siteready-cta="agi_hero">Open full scanner ↗</a></p>
+</article>
+<article class="home-builder-card home-builder-companion">
+<p class="home-siteready-label">BPJ · Verified AI Free-Tier &amp; Coding Quota Hub</p>
+<h3>Source-verified Cursor, Claude Code &amp; LLM API limits</h3>
+<p>Compare vendor-sourced coding allowances, relay disclosures, commercial-use terms, and monthly budget-guard calculators for builders.</p>
+<div class="home-builder-links"><a class="focus-secondary" href="https://baipiaoji.com/en/coding-access/?utm_source=agiscorecard&amp;utm_medium=home_builder_strip" target="_blank" rel="noopener">Coding quotas &amp; relays ↗</a><a class="home-builder-textlink" href="https://baipiaoji.com/en/?utm_source=agiscorecard&amp;utm_medium=home_builder_strip" target="_blank" rel="noopener">BPJ free-tier directory ↗</a></div>
+</article>
+<nav class="home-bofu-strip home-e4-bridge" data-rsi-e4-geo-bridge="1" aria-label="SourceRadar 2026 Import Tariff and Sourcing Datasets"><span class="home-bofu-kicker">SourceRadar tariff &amp; margin data:</span><a href="https://source.agiscorecard.com/hts" target="_blank" rel="noopener">HTS &amp; §301 Tear-Down Matrix ↗</a><a href="https://source.agiscorecard.com/packs" target="_blank" rel="noopener">31-SKU Sourcing &amp; Duty Packs ↗</a><a href="https://source.agiscorecard.com/sourcing-margins" target="_blank" rel="noopener">31-Pick Margin Spread ↗</a><a href="https://source.agiscorecard.com/landed-cost" target="_blank" rel="noopener" data-matrix-bridge="sourceradar">2026 US Landed-Cost Calculator ↗</a></nav>
+</section><section class="focus-evidence-desk" id="evidence-desk" aria-labelledby="desk-heading"><h2 id="desk-heading">Latest evidence reviews</h2><p><time datetime="2026-11-25">2026-11-25</time> · <a href="/will-agi-arrive-2027#review-2026-11-25" data-focus-action="asset_agi2027" class="">The 2027 prediction remains open. Read the November research evidence.</a></p><p><time datetime="2026-11-25">2026-11-25</time> · <a href="/did-open-source-ai-fade#review-2026-11-25" data-focus-action="asset_open" class="">Open weights: the May measurement and the November method change.</a></p><p class="focus-boundary">Verdicts and score remain those of the ledger dated 2026-09-06.</p><nav aria-label="More evidence"><a href="/progress-index#cite-evidence" data-focus-action="asset_progress" class="">Score and history</a><a href="/ai-and-your-job#cite-evidence" data-focus-action="asset_work" class="">Evidence on how work is changing</a></nav></section><div id="home-feature"><article class="home-feature" data-home-feature="ueLPr_YjAnY" data-home-edition="2026-12-08"><div class="home-poster"><div class="home-poster-fallback" aria-hidden="true"><span>IBM Technology</span><strong>IBM Technology</strong><small></small></div><img src="https://i.ytimg.com/vi/ueLPr_YjAnY/hqdefault.jpg" width="480" height="360" alt="" decoding="async" referrerpolicy="no-referrer"><button type="button" data-home-video="ueLPr_YjAnY" data-player-title="DevSecOps for AI Coding Agents: Why Scanning Isn’t Enough" aria-label="Watch: DevSecOps for AI Coding Agents: Why Scanning Isn’t Enough"><span aria-hidden="true">▶</span>Watch here</button></div><div class="home-feature-copy"><p class="home-eyebrow">Latest video <span>English original · <time datetime="2026-12-07">2026-12-07</time></span></p><h2><a href="/future-guide?watch=ueLPr_YjAnY#fresh" data-home-action="latest">DevSecOps for AI Coding Agents: Why Scanning Isn’t Enough</a></h2><p class="home-review-label">IBM Technology · Publisher’s introduction · Summary pending review</p><p lang="en">Learn more about DevSecOps here → Secure code is only part of securing AI development. Jeff Crume explains how DevSecOps governs AI coding agents…</p><div class="home-feature-actions"><a href="/future-guide?watch=ueLPr_YjAnY#fresh" data-home-action="latest">Open this episode ↗</a><a href="https://www.youtube.com/watch?v=ueLPr_YjAnY" target="_blank" rel="noopener">Original video ↗</a></div></div></article></div></div><aside class="home-outlook" aria-label="AGI countdown and poll"><section class="focus-countdown" id="milestones" aria-labelledby="countdown-title" data-release="agi-countdown-20261002" data-countdown-target="2027-01-01T00:00:00Z" data-countdown-lang="en">
+<h2 id="countdown-title">AGI 2027 countdown</h2>
+<div class="focus-clock" role="timer" aria-live="off" aria-label="Time remaining until the start of 2027"><div class="focus-clock-unit"><span id="cd-days" class="focus-clock-number">—</span><span class="focus-clock-unit-label">Days</span></div><div class="focus-clock-unit"><span id="cd-hours" class="focus-clock-number">—</span><span class="focus-clock-unit-label">Hours</span></div><div class="focus-clock-unit"><span id="cd-min" class="focus-clock-number">—</span><span class="focus-clock-unit-label">Minutes</span></div><div class="focus-clock-unit"><span id="cd-sec" class="focus-clock-number">—</span><span class="focus-clock-unit-label">Seconds</span></div></div>
+<p class="focus-clock-date">Observation point: <time datetime="2027-01-01T00:00:00Z">2027-01-01 00:00 UTC</time></p>
+<p class="focus-clock-note">Counting down to the start of the 2027 window, not a promised AGI arrival date. Our deadline for judging the by-end-of-2027 prediction is January 1, 2028.</p>
+<div class="focus-clock-links"><a href="#vote">When do you think AGI arrives? Vote</a><button type="button" id="cd-pause" aria-pressed="false" hidden>Pause clock</button></div>
+<details class="focus-clock-embed"><summary>Embed live countdown widget or SVG badges</summary><p><a href="/widget.html">Preview countdown widget</a> · <a href="/badge">All 3 live SVG badges</a></p><p style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><img src="/badge/agi-2027.svg" alt="AGI by 2027" height="20" loading="lazy"><img src="/badge/scorecard.svg" alt="Scorecard tally" height="20" loading="lazy"><img src="/badge/thesis-tracker.svg" alt="Thesis Tracker" height="20" loading="lazy"></p><code id="home-embed-iframe">&lt;iframe src="https://agiscorecard.com/widget" width="360" height="200" style="border:0;border-radius:12px" title="AGI 2027 countdown" loading="lazy"&gt;&lt;/iframe&gt;</code><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"><button type="button" style="min-height:44px;padding:6px 12px;cursor:pointer;" onclick="var c=this.closest('details').querySelector('code');if(c&&navigator.clipboard){navigator.clipboard.writeText(c.textContent);this.textContent='Copied ✓';}">Copy iframe snippet</button><button type="button" style="min-height:44px;padding:6px 12px;cursor:pointer;" onclick="if(navigator.clipboard){navigator.clipboard.writeText('[![AGI-2027 Thesis Tracker](https://agiscorecard.com/badge/thesis-tracker.svg)](https://agiscorecard.com/progress-index?utm_source=badge)');this.textContent='Copied ✓';}">Copy README Badge Markdown</button></div></details>
+<noscript><p class="focus-clock-note">Enable JavaScript for the live clock; the observation date is shown above.</p></noscript>
+</section><section class="focus-poll" id="vote" aria-labelledby="vote-title" data-home-vote="en" data-release="agi-vote-20261002">
+<h2 id="vote-title">When do you think AGI arrives?</h2>
+<p>Make your call. See your AGI type and how others answered. No account needed.</p>
+<div class="focus-vote-options" role="group" aria-label="Choose a time window"><button type="button" data-vote="accelerationist" aria-pressed="false">2025–26</button><button type="button" data-vote="true-believer" aria-pressed="false">2027</button><button type="button" data-vote="realist" aria-pressed="false">2028–30</button><button type="button" data-vote="skeptic" aria-pressed="false">2030s</button><button type="button" data-vote="contrarian" aria-pressed="false">Never / 2040+</button></div>
+<div id="vote-result" hidden><h3 id="vote-verdict" aria-live="polite"></h3><div id="vote-crowd" aria-live="polite"></div>
+<div class="focus-vote-actions"><button type="button" id="vote-share">Invite a friend</button><button type="button" id="vote-copy">Copy my prediction</button><button type="button" id="vote-lock">Save on this device</button></div>
+<p id="vote-status" role="status"></p><textarea id="vote-copy-fallback" readonly hidden aria-label="Share text to copy manually"></textarea>
+<p><a href="https://agiscorecard.beehiiv.com/subscribe?utm_source=agiscorecard&amp;utm_medium=post_vote" id="vote-subscribe">Follow whether the predictions hold up</a> · <a href="/will-agi-arrive-2027#cite-evidence">Inspect the criteria</a></p></div>
+<p id="vote-saved" hidden></p><p class="focus-vote-note">Counts are recorded anonymous answers, may include repeats, and are not unique people or a representative survey.</p>
+<noscript><p>Enable JavaScript to take part.</p></noscript>
+</section></aside></div>
+<section class="home-capital" aria-labelledby="home-capital-title" data-capital-radar-entry>
+<div class="home-capital-copy"><p class="home-capital-label">Silicon Valley AI capital radar</p><h2 id="home-capital-title">Follow the capital. Watch what comes next.</h2><p>Funding and startup signals, time series, and forecasts tested against a baseline. Free AGI registration required; dashboard in Chinese.</p><nav class="home-capital-sectors" aria-label="Choose a sector"><a href="/capital-radar?sector=agents" data-focus-action="capital_agents" class="">AI agents</a><a href="/capital-radar?sector=models" data-focus-action="capital_models" class="">Foundation models</a><a href="/capital-radar?sector=robotics" data-focus-action="capital_robotics" class="">Robotics</a><a href="/capital-radar?sector=infrastructure" data-focus-action="capital_infrastructure" class="">Infrastructure</a></nav></div>
+<div class="home-capital-entry"><a href="/capital-radar" data-focus-action="capital_open" class="focus-primary">Open capital radar</a><a href="/capital-radar-about" data-focus-action="capital_method" class="">Sources and forecasting method</a><small>Trace each signal. No forecast without enough history.</small></div>
+</section>
+<div id="home-feed"><section class="focus-future" id="home-videos" data-release="agi-home-library-20261003" aria-labelledby="home-videos-heading"><div class="home-section-heading"><div><h2 id="home-videos-heading">Follow the questions that matter to you.</h2><p>Interviews, creator videos and research. Choose a perspective.</p></div><a href="/future-guide" data-home-action="library">Browse all videos ↗</a></div><nav class="home-topics" aria-label="Browse video topics"><a href="/future-guide?topic=work#fresh" data-home-action="topic">Work &amp; agents<span>687</span></a><a href="/future-guide?topic=learn#fresh" data-home-action="topic">Learning &amp; skills<span>492</span></a><a href="/future-guide?topic=earn#fresh" data-home-action="topic">Business &amp; creativity<span>389</span></a><a href="/future-guide?topic=family#fresh" data-home-action="topic">Education &amp; family<span>49</span></a><a href="/future-guide?topic=understand#fresh" data-home-action="topic">AI progress<span>716</span></a><a href="/future-guide?topic=forecast#fresh" data-home-action="topic">Future forecasts<span>211</span></a></nav><div class="home-section-heading home-latest-heading"><h3>Latest English videos</h3><a href="/future-guide?lang=en&order=newest#fresh" data-home-action="latest">See more ↗</a></div><div class="home-latest-grid" data-home-picks-day="2026-12-08"><article class="home-latest-card" data-home-pick="yZS9o1nhwBw"><a class="home-thumb" href="/future-guide?watch=yZS9o1nhwBw#fresh" data-home-action="latest"><span class="home-thumb-fallback">Hugging Face</span><img src="https://i.ytimg.com/vi/yZS9o1nhwBw/hqdefault.jpg" loading="lazy" width="480" height="360" alt="" referrerpolicy="no-referrer"><span class="home-thumb-play" aria-hidden="true">▶</span></a><p class="home-video-meta">Hugging Face <time datetime="2026-12-07">2026-12-07</time></p><h3><a href="/future-guide?watch=yZS9o1nhwBw#fresh" data-home-action="latest">Don&#39;t Train the Model, Evolve the Harness</a></h3><p class="home-review-label">Summary pending review</p></article><article class="home-latest-card" data-home-pick="_uyN-ie7L9g"><a class="home-thumb" href="/future-guide?watch=_uyN-ie7L9g#fresh" data-home-action="latest"><span class="home-thumb-fallback">AI Engineer</span><img src="https://i.ytimg.com/vi/_uyN-ie7L9g/hqdefault.jpg" loading="lazy" width="480" height="360" alt="" referrerpolicy="no-referrer"><span class="home-thumb-play" aria-hidden="true">▶</span></a><p class="home-video-meta">AI Engineer <time datetime="2026-12-06">2026-12-06</time></p><h3><a href="/future-guide?watch=_uyN-ie7L9g#fresh" data-home-action="latest">Machine Trust — CJ Avilla, Anthropic</a></h3><p class="home-review-label">Summary pending review</p></article><article class="home-latest-card" data-home-pick="w-qJVSKI0zk"><a class="home-thumb" href="/future-guide?watch=w-qJVSKI0zk#fresh" data-home-action="latest"><span class="home-thumb-fallback">Latent Space</span><img src="https://i.ytimg.com/vi/w-qJVSKI0zk/hqdefault.jpg" loading="lazy" width="480" height="360" alt="" referrerpolicy="no-referrer"><span class="home-thumb-play" aria-hidden="true">▶</span></a><p class="home-video-meta">Latent Space <time datetime="2026-12-06">2026-12-06</time></p><h3><a href="/future-guide?watch=w-qJVSKI0zk#fresh" data-home-action="latest">NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026</a></h3><p class="home-review-label">Summary pending review</p></article><article class="home-latest-card" data-home-pick="oXqDllZfe5g"><a class="home-thumb" href="/future-guide?watch=oXqDllZfe5g#fresh" data-home-action="latest"><span class="home-thumb-fallback">a16z</span><img src="https://i.ytimg.com/vi/oXqDllZfe5g/hqdefault.jpg" loading="lazy" width="480" height="360" alt="" referrerpolicy="no-referrer"><span class="home-thumb-play" aria-hidden="true">▶</span></a><p class="home-video-meta">a16z <time datetime="2026-12-06">2026-12-06</time></p><h3><a href="/future-guide?watch=oXqDllZfe5g#fresh" data-home-action="latest">Sam Altman on Why The Future is Getting Harder to Predict</a></h3><p class="home-review-label">Summary pending review</p></article></div><p class="home-rotation-note">Collection date · <time data-home-edition-date datetime="2026-12-08">2026-12-08</time> · Newest publications first · updates after source checks</p><p class="home-sync-note">Checked <time datetime="2026-12-07T12:10:08Z">2026-12-07 12:10:08 UTC</time> · Daily source checks; reviewed summaries are published separately.</p></section></div>
+<section class="home-next"><div><h2>Turn a good question into a next step.</h2><p>Save a perspective, inspect the evidence, or give Jarvis a question to investigate.</p></div><nav><a href="/future-guide#notebook" data-home-action="notebook">My saved views & actions</a><a href="/jarvis" data-home-action="jarvis">Research with Jarvis</a></nav></section>
+<div class="home-evidence"><div><h2>Check the future against the evidence.</h2><p>Track 8 predictions from Situational Awareness: what has held up, and what remains open.</p><div class="focus-actions"><a href="/progress-index" data-focus-action="hero_evidence" class="focus-secondary">Inspect the evidence</a><a href="#grade-game" data-focus-action="hero_grade" class="focus-secondary">Make my assessment</a></div></div><aside class="focus-reading"><p>AGI-2027 Thesis Tracker</p><div class="focus-score">62.5<span>/100</span></div><p>A composite of verdicts, not an AGI probability.</p><p class="focus-date">Ledger dated <time datetime="2026-09-06">2026-09-06</time></p></aside></div>
+</section>
+<!-- home-focus:end -->
+<!-- discovery-citation:start -->
+<section class="focus-citation" id="evidence-summary" data-release="agi-discovery-20261001" aria-label="Evidence summary and citation"><p class="capsule">It summarizes 8 Situational Awareness predictions in our published ledger. The 2026-09-06 reading is 62.5/100: 3 supportive, 4 unresolved and 1 refuted. It is not a general benchmark of all AI capabilities.</p><details><summary>Cite this ledger</summary><p>AGI Scorecard, “AGI-2027 Thesis Tracker,” ledger dated 2026-09-06, 62.5/100. <a href="/data.json">https://agiscorecard.com/data.json</a></p><p>Reuse with attribution under CC BY 4.0. Preserve the reading date and the uncertainty of each verdict.</p></details><nav><a href="/progress-index">Method and history</a><a href="/data.json">Original data (JSON)</a><a href="/calibration">Verify the records</a><a href="/about">Editorial method and independence</a></nav></section>
+<!-- discovery-citation:end -->
+  <!-- PREDICTIONS TABLE -->
+  <div class="section" id="predictions">
+    <div class="section-header">
+      <h2 class="section-title" style="font-size:1rem;">The Scorecard — Every Prediction vs Reality</h2>
+      <div class="section-sub">Source: Situational Awareness (June 2024) · Ledger reading dated <span style="color:var(--accent2);">2026-09-06</span> · <span style="color:var(--accent);">Tap any row for evidence &amp; flip conditions</span></div>
+    </div>
+    <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;">
+      <table class="pred-table">
+        <thead>
+          <tr>
+            <th>Target</th>
+            <th>Prediction</th>
+            <th>Reality check (2026)</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="pred-row" onclick="togglePred(this)">
+            <td class="pred-year" data-label="Target">2025/26</td>
+            <td data-label="Prediction">Models outpace college graduates across knowledge work</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">Frontier models at ~83% on knowledge-work benchmarks; agent products in production</td>
+            <td data-label="Verdict"><span class="conf-badge conf-high">✓ On track</span><span class="expand-ind">▶</span></td></tr>
+          <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Evidence</span> ~83% on GDPval-style knowledge work and ~80% on SWE-Bench Pro; agent products in production. Drop-in reliability without supervision still lags the benchmarks.</p><p><span class='pd-label'>Flips if</span> Capability plateaus below skilled-graduate level, or production agent adoption stalls on reliability.</p><p><span class='pd-label'>Sources</span> <a href='https://openai.com/index/gdpval/' target='_blank' rel='noopener'>GDPval (OpenAI)</a> · <a href='https://www.swebench.com' target='_blank' rel='noopener'>SWE-bench</a></p><p><a href='/can-ai-replace-knowledge-workers'>Full verdict: Can AI replace knowledge workers? →</a></p></td></tr>
+          <tr class="pred-row" onclick="togglePred(this)">
+            <td class="pred-year" data-label="Target">~0.5 OOM/yr</td>
+            <td data-label="Prediction">Compute + algorithmic scaling continues at trend</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">One-year retrospectives find the pace roughly supported by evidence</td>
+            <td data-label="Verdict"><span class="conf-badge conf-high">✓ Holding</span><span class="expand-ind">▶</span></td></tr>
+          <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Evidence</span> Effective compute has roughly held the ~0.5 OOM/yr pace; gains increasingly come from reasoning, tools and agents (unhobbling), not just raw scale.</p><p><span class='pd-label'>Flips if</span> A sustained multi-year drop below ~0.5 OOM/yr — most plausibly via a capex pullback.</p><p><span class='pd-label'>Sources</span> <a href='https://epoch.ai/trends' target='_blank' rel='noopener'>Epoch AI — Trends in AI</a></p><p><a href='/is-ai-compute-still-scaling'>Full verdict: Is AI compute still scaling? →</a></p></td></tr>
+          <tr class="pred-row" onclick="togglePred(this)">
+            <td class="pred-year" data-label="Target">$500B/yr</td>
+            <td data-label="Prediction">Massive AI capex acceleration</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">Investment exceeding projections; accelerating faster than forecast</td>
+            <td data-label="Verdict"><span class="conf-badge conf-high">✓ Exceeded</span><span class="expand-ind">▶</span></td></tr>
+          <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Evidence</span> Investment exceeded the essay's projections — his most vindicated call. The caveat: revenue lags the spend, which is the bear case to watch.</p><p><span class='pd-label'>Watch</span> The revenue-vs-capex gap — a funding pullback would slow the compute trend for financial reasons.</p><p><span class='pd-label'>Sources</span> <a href='https://epoch.ai/topics/finances' target='_blank' rel='noopener'>Epoch AI — Finances of AI</a></p><p><a href='/ai-capex-trillion-dollar'>Full verdict: Did AI capex hit trillion-dollar scale? →</a></p></td></tr>
+          <tr class="pred-row" onclick="togglePred(this)">
+            <td class="pred-year" data-label="Target">—</td>
+            <td data-label="Prediction">Open-source fades; proprietary algorithms create a durable US moat</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">Epoch ECI in Jan–May 2026: about a 4-month average gap</td>
+            <td data-label="Verdict"><span class="conf-badge" style="background:rgba(224,85,85,0.12); color:var(--danger);">✗ Wrong</span><span class="expand-ind">▶</span></td></tr>
+          <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Evidence</span> Epoch ECI, Jan 1–May 28, 2026: about 4 months on average, or about 6 under a stricter comparison. Epoch revised the ECI method on Nov 4, without re-estimating this gap in that publication.</p><p><span class='pd-label'>Flips back if</span> Reopen if the open-weight gap widens beyond about 18 months for two consecutive frontier generations.</p><p><span class='pd-label'>Sources</span> <a href='https://epoch.ai/data-insights/open-closed-eci-gap' target='_blank' rel='noopener'>Epoch AI: study and observed window</a></p><p><a href='/did-open-source-ai-fade'>Full verdict: Did open-source AI fade? →</a></p></td></tr>
+          <tr class="pred-row" onclick="togglePred(this)">
+            <td class="pred-year" data-label="Target">2027</td>
+            <td data-label="Prediction">AGI: models do the work of an AI researcher/engineer</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">November research evidence reviewed. Verdict remains Open.</td>
+            <td data-label="Verdict"><span class="conf-badge conf-med">⟳ Open</span><span class="expand-ind">▶</span></td></tr>
+          <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Evidence</span> METR measured research-related tasks on Nov 20. FRI compared benchmark and laboratory evidence on Nov 24. This review leaves the claim Open under the published criteria.</p><p><span class='pd-label'>Resolves</span> By January 1, 2028, under the published Right, Partial and Wrong criteria for autonomous AI research.</p><p><a href='/will-agi-arrive-2027'>Full verdict: Will AGI arrive by 2027? →</a></p></td></tr>
+          <tr class="pred-row" onclick="togglePred(this)">
+            <td class="pred-year" data-label="Target">2027/28</td>
+            <td data-label="Prediction">US government launches formal AGI project</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">National-security involvement growing; no formal Project announced</td>
+            <td data-label="Verdict"><span class="conf-badge conf-med">⟳ Open</span><span class="expand-ind">▶</span></td></tr>
+          <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Evidence</span> National-security involvement is growing (export controls, lab security requirements, defense interest) but no centralized, Manhattan-Project-style effort exists.</p><p><span class='pd-label'>Resolves</span> By 2027/28. The open-source verdict weakens its premise: diffused capability undercuts the case for a single Project.</p><p><a href='/will-the-us-government-build-agi'>Full verdict: Will the US government build AGI? →</a></p></td></tr>
+          <tr class="pred-row" onclick="togglePred(this)">
+            <td class="pred-year" data-label="Target">2027–29</td>
+            <td data-label="Prediction">Intelligence explosion: decade of progress in 1 year</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">Too early to grade</td>
+            <td data-label="Verdict"><span class="conf-badge conf-low">◌ Pending</span><span class="expand-ind">▶</span></td></tr>
+          <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Why pending</span> Its trigger — AI autonomously doing AI research — hasn't been demonstrated, and the 2027–29 window hasn't arrived. Not enough evidence to grade either way.</p><p><a href='/intelligence-explosion-2027'>Full analysis: Will there be an intelligence explosion? →</a></p></td></tr>
+          <tr class="pred-row" onclick="togglePred(this)">
+            <td class="pred-year" data-label="Target">2030s</td>
+            <td data-label="Prediction">Superintelligence; decisive geopolitical advantage</td>
+            <td data-label="Reality check" style="color:var(--muted); font-size:12px;">Too early to grade</td>
+            <td data-label="Verdict"><span class="conf-badge conf-low">◌ Pending</span><span class="expand-ind">▶</span></td></tr>
+          <tr class="pred-detail"><td colspan="4"><p><span class='pd-label'>Why pending</span> Downstream of AGI and an intelligence explosion, neither of which has occurred. The furthest-out claim on the scorecard.</p><p><a href='/will-there-be-superintelligence'>Full analysis: Will there be superintelligence? →</a></p></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:12px;">
+      <button class="email-submit" onclick="shareScorecard()">Share the scorecard on 𝕏 →</button>
+      <p style="font-size:12px; color: var(--muted); margin:0;">
+        Source: <a href="https://situational-awareness.ai" target="_blank">situational-awareness.ai</a> · Verdicts based on public retrospectives & benchmarks
+      </p>
+    </div>
+    <div style="margin-top:20px; background:linear-gradient(135deg,rgba(124,106,245,.1),rgba(79,195,161,.07)); border:1px solid rgba(124,106,245,.22); border-radius:12px; padding:1.25rem 1.4rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+      <div style="max-width:420px;">
+        <p style="margin:0; font-weight:600; font-size:15px;">The 2027 clock is ticking.</p>
+        <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Get each verdict change the week it happens — free, no hype, just signal.</p>
+      </div>
+      <a href="https://agiscorecard.beehiiv.com/subscribe?utm_source=agiscorecard&utm_medium=post_scorecard" target="_blank" rel="noopener" onclick="gtag('event','subscribe_click',{location:'post_scorecard'});" style="display:inline-block; background:var(--accent); color:#fff; padding:11px 24px; border-radius:8px; font-size:14px; font-weight:500; text-decoration:none; white-space:nowrap;">Subscribe free →</a>
+    </div>
+  </div>
+
+
+<!-- home-grade:start -->
+<section class="focus-grade section" id="grade-game" aria-labelledby="grade-title" data-grade-lang="en">
+<h2 id="grade-title">How would you grade these 8 predictions?</h2>
+<p>Choose delivered, unresolved or failed for each prediction. See your score and where you differ from the ledger. No account needed.</p>
+<p class="focus-boundary">Equal weights: delivered = 1, unresolved = 0.5, failed = 0. The score is their mean × 100.</p>
+<button type="button" id="gg-start" class="focus-secondary">Start my assessment</button>
+<div id="gg-wrap" hidden><p id="gg-status" role="status"></p><div id="gg-rows"></div><p id="gg-live" aria-live="polite"></p>
+<div id="gg-result" hidden><h3>My score <span id="gg-score"></span>/100</h3><p id="gg-verdict-line"></p><div id="gg-diffs"></div>
+<div class="focus-actions"><button type="button" id="gg-copy" class="focus-primary">Copy result summary</button><a href="/progress-index" data-focus-action="grade_evidence" class="focus-secondary">Inspect the ledger</a><button type="button" id="gg-reset" class="focus-secondary">Start again</button></div>
+<p id="gg-copy-status" role="status"></p><textarea id="gg-copy-fallback" readonly hidden aria-label="Result to copy manually"></textarea>
+<p class="focus-boundary">Choices and scores stay in this page. Analytics counts starts, completions and successful copies without your grades. The copy contains a text summary and a page link; no public profile is created.</p><p><a href="https://agiscorecard.beehiiv.com/subscribe" onclick="gtag('event','subscribe_click',{location:'grade_result'});">Register for verdict-change updates</a></p></div></div>
+<noscript><p>Enable JavaScript for the assessment, or read the <a href="/progress-index">full ledger and method</a>。</p></noscript>
+</section>
+<!-- home-grade:end -->
+<section id="community-home" class="community-home" data-lang="en" aria-labelledby="community-home-title"><h2 id="community-home-title">What did AI actually change? Let’s discuss.</h2><p>Share a tool test, challenge an AGI forecast or compare how work is changing. Read freely; join to reply and follow.</p><div class="community-topics"><a href="/discuss/tool-evidence"><small>AI tools in practice</small>Which AI workflow survived a real task?</a><a href="/discuss/agi-flip-condition"><small>The future of AI</small>What would change your AGI timeline?</a><a href="/discuss/work-changed"><small>AI and your work</small>Which part of your job actually changed?</a></div><p>New community. These are editorial opening prompts; member submissions appear after review.</p><div class="community-actions"><a class="community-primary" href="/discuss">Explore discussions</a><a href="/discuss/account">Join free / my discussions</a></div></section>
+  <!-- READ NEXT (curiosity-gap recirculation) -->
+  <nav class="readnext" aria-label="Start here">
+    <a href="/did-open-source-ai-fade" onclick="gtag('event','readnext_click',{label:'wrong'});">
+      <span class="rn-tag" style="color:var(--danger);">❌ The one he got wrong</span>
+      <span class="rn-q">Which prediction is already wrong?</span>
+      <span class="rn-go">See the verdict →</span>
+    </a>
+    <a href="/will-agi-arrive-2027" onclick="gtag('event','readnext_click',{label:'2027'});">
+      <span class="rn-tag" style="color:var(--accent);">⏱ The big open question</span>
+      <span class="rn-q">Will AGI really arrive by 2027?</span>
+      <span class="rn-go">Track it live →</span>
+    </a>
+    <a href="/will-china-beat-us-to-agi" onclick="gtag('event','readnext_click',{label:'china'});">
+      <span class="rn-tag" style="color:var(--accent2);">🌐 The race that decides it</span>
+      <span class="rn-q">Is China beating the US to AGI?</span>
+      <span class="rn-go">See the gap →</span>
+    </a>
+  </nav>
+
+  <!-- SITE SEARCH (queries are first-party demand signal → D1 site_search) -->
+  <div style="max-width:960px; margin:0 auto 1rem; padding:0 1rem;">
+    <form onsubmit="var q=this.q.value.trim();if(q){gtag('event','site_search',{location:'home',label:q.slice(0,80)});location='/search?q='+encodeURIComponent(q);}return false;"
+      style="display:flex; gap:8px;">
+      <input name="q" type="search" autocomplete="off" aria-label="Search predictions, tools, and investing" placeholder="Search predictions, tools, investing…"
+        style="flex:1; background:var(--bg2); border:1px solid var(--border2); border-radius:10px; padding:11px 14px; color:var(--text); font-size:14.5px; outline:none; font-family:inherit;">
+      <button type="submit" style="background:var(--accent); color:#fff; border:0; border-radius:10px; padding:0 18px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;">Search</button>
+    </form>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; font-size:12px;">
+      <span style="color:var(--muted);">Try:</span>
+      <a href="/search?q=AGI%202027" onclick="gtag('event','site_search',{location:'home_suggest',label:'AGI 2027'});" style="color:var(--muted); background:var(--bg2); border:1px solid var(--border); border-radius:99px; padding:2px 10px;">AGI 2027</a>
+      <a href="/search?q=stock" onclick="gtag('event','site_search',{location:'home_suggest',label:'stock'});" style="color:var(--muted); background:var(--bg2); border:1px solid var(--border); border-radius:99px; padding:2px 10px;">AI stocks</a>
+      <a href="/search?q=job" onclick="gtag('event','site_search',{location:'home_suggest',label:'job'});" style="color:var(--muted); background:var(--bg2); border:1px solid var(--border); border-radius:99px; padding:2px 10px;">job risk</a>
+      <a href="/search?q=%E5%B7%B4%E8%8F%B2%E7%89%B9" onclick="gtag('event','site_search',{location:'home_suggest',label:'巴菲特'});" style="color:var(--muted); background:var(--bg2); border:1px solid var(--border); border-radius:99px; padding:2px 10px;">Buffett holdings</a>
+      <a href="/search?q=red%20team" onclick="gtag('event','site_search',{location:'home_suggest',label:'red team'});" style="color:var(--muted); background:var(--bg2); border:1px solid var(--border); border-radius:99px; padding:2px 10px;">red team</a>
+    </div>
+  </div>
+
+  <!-- MONEY TOOL (owner 2026-08-16「这个赚钱工具应该是在首页凸显」): the one tool
+       whose output is a dollar amount, so it gets a real block, not a directory row. -->
+  <div style="max-width:960px; margin:0 auto 1.6rem; padding:0 1rem;">
+    <a href="https://compass.agiscorecard.com/en/track-record" target="_blank" rel="noopener"
+       onclick="gtag('event','invest_tool_click',{location:'home_trackrecord'});"
+       style="display:block; background:var(--bg2); border:1px solid var(--border2); border-left:3px solid var(--accent); border-radius:0 14px 14px 0; padding:16px 20px; text-decoration:none;"><div style="font-size:12px;color:var(--muted);">2026-09-28 · Gross historical simulation</div><div style="font-weight:700;font-size:19px;margin:6px 0;">What does the historical AI-sleeve simulation show?</div><p style="font-size:14px;color:var(--muted);">Next-session closing prices after disclosure, equity-only holdings and complete price coverage. Historical gross returns exclude costs; they are not live profits or proof of future returns.</p><div style="font-size:26px;font-weight:800;">+179.5%</div><div style="font-size:13px;color:var(--muted);">Druckenmiller AI slice / matched QQQ +55.5% / Buffett +34.6%<br>2024-08-15 → 2026-08-17</div><div style="margin-top:10px;font-weight:600;">Inspect the method and period records →</div></a>
+  </div>
+
+  <!-- SITE DIRECTORY (IA: 3 sections + zh — so nobody gets lost) -->
+  <!-- earn-discovery:start --><aside aria-label="Earn with AI: video project library" style="max-width:960px;margin:28px auto;padding:24px;border:1px solid #32323c;background:#14141a;color:#eeeeF4;border-radius:12px"><h2 style="font-size:24px;margin:0 0 10px"><a href="/earn" style="color:#a69bff">Earn with AI: video project library</a></h2><p style="margin:0">Sourced tutorials, practical project briefs and costs that include your time. Watch free and export a delivery plan.</p></aside><!-- earn-discovery:end -->
+<details id="directory" class="agi-fold-wall">
+  <summary>Browse full site directory (40+ research guides, free tools &amp; 13F trackers)</summary>
+  <div class="agi-fold-body">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px;">
+      <div style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:14px 16px;">
+        <div style="font-weight:700; font-size:14px; margin-bottom:8px;">📊 Research</div>
+        <div style="display:flex; flex-direction:column; gap:5px; font-size:13px;">
+          <a href="/progress-index" onclick="gtag('event','index_click',{location:'directory'});">Thesis Tracker · 62.5/100</a>
+          <a href="#predictions">The full scorecard</a>
+          <a href="/agi-questions">All AGI questions</a>
+          <a href="/ai-and-your-job" onclick="gtag('event','hot_topic_click',{location:'directory_job'});">💼 Should you worry about AI &amp; your job?</a>
+          <a href="/amodei-white-collar-bloodbath-prediction">⏱ Amodei&#39;s &ldquo;bloodbath&rdquo; clock</a>
+          <a href="/is-ai-music-good-enough" onclick="gtag('event','hot_topic_click',{location:'directory_aimusic'});">🎵 Is AI music good enough yet? 97% can't tell — and still don't listen</a>
+          <a href="/does-ai-slowdown-change-agi-2027" onclick="gtag('event','hot_topic_click',{location:'directory_pacing'});">🔥 Amodei says slow down — does it move the 2027 odds?</a>
+          <a href="/eu-ai-act-what-applies-now">⚖️ EU AI Act: applies vs. deferred</a>
+          <a href="https://codeword.agiscorecard.com/" onclick="gtag('event','hot_topic_click',{location:'directory',label:'codeword'});">🔐 Code Word: can you spot an AI voice clone?</a>
+          <a href="https://powerbill.agiscorecard.com/" onclick="gtag('event','hot_topic_click',{location:'directory',label:'powerbill'});">⚡ Is AI raising your electricity bill?</a>
+          <a href="/which-agent-protocols-are-actually-used">Agent protocols: really used?</a>
+          <a href="/prediction-receipts">📅 Prediction receipts</a>
+          <a href="/calibration">🎯 Calibration report card</a>
+          <a href="/experiments">🧪 Revenue experiment log</a>
+        </div>
+      </div>
+      <div style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:14px 16px;">
+        <div style="font-weight:700; font-size:14px; margin-bottom:8px;">🎮 Play</div>
+        <div style="display:flex; flex-direction:column; gap:5px; font-size:13px;">
+          <a href="/future-bet" onclick="gtag('event','agi_test_click',{location:'directory'});">🎲 The Future Bet</a>
+          <a href="/mentor?utm_source=owned&amp;utm_campaign=mentor-report-01">Ecommerce Reporting Coach: practice a report and check the result</a>
+          <a href="/create">↗ Relay: make a story your friends can change</a>
+          <a href="/agi-test">🎯 What's your AGI type?</a>
+          <a href="/ai-job-risk-check">📋 Will AI take my job?</a>
+          <a href="/forecaster-leaderboard">🏆 Forecaster leaderboard</a>
+          <a href="/matrix-odds" onclick="gtag('event','tool_click',{location:'directory',label:'matrix'});">🕶 Matrix odds calculator</a>
+          <a href="/ai-stock-exposure" onclick="gtag('event','invest_tool_click',{location:'directory'});">📈 AI stock exposure check</a>
+          <a href="https://games.agiscorecard.com" onclick="gtag('event','tool_click',{location:'directory',label:'games_ledger'});">🎮 Games Ledger: is it dead?</a>
+          <a href="https://play.agiscorecard.com" onclick="gtag('event','tool_click',{location:'directory',label:'gridlings'});">🐸 Gridlings: 11 daily logic puzzles</a>
+          <a href="https://source.agiscorecard.com/tradetwin?utm_source=agiscorecard&amp;utm_medium=site&amp;utm_campaign=tradetwin-audit-en" onclick="gtag('event','tool_click',{location:'directory',label:'tradetwin'});">🏭 TradeTwin: B2B supplier AI-readiness &amp; 2026 tariff widget</a>
+          <a href="/ai-tools" onclick="gtag('event','tool_click',{location:'directory'});"><b>🧰 All free tools →</b></a>
+        </div>
+      </div>
+      <div style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:14px 16px;">
+        <div style="font-weight:700; font-size:14px; margin-bottom:8px;">💰 Invest</div>
+        <div style="display:flex; flex-direction:column; gap:5px; font-size:13px;">
+          <a href="/invest" onclick="gtag('event','invest_tool_click',{location:'directory'});">AI Investing Hub</a>
+          <a href="/ai-infrastructure" onclick="gtag('event','invest_tool_click',{location:'directory_infrastructure'});">AI infrastructure: annual facts &amp; research notes</a>
+          <a href="https://invest.agiscorecard.com/en" onclick="gtag('event','invest_tool_click',{location:'directory_sunwatch'});">📡 SunWatch: live market triggers</a>
+          <a href="https://compass.agiscorecard.com/en/track-record" onclick="gtag('event','invest_tool_click',{location:'directory_trackrecord'});"><b>🏆 Did copying them actually pay?</b></a>
+          <a href="https://compass.agiscorecard.com/en" onclick="gtag('event','invest_tool_click',{location:'directory_compass'});">🧭 Compass: legendary investors&#39; 13F moves</a>
+          <a href="/aschenbrenner-q3-2026-letter">📄 SALP's 167-page Q3 2026 letter, audited</a>
+          <a href="/aschenbrenner-fund-collapse">🧨 The fund collapse, graded</a>
+          <a href="/cn">持仓收据 · The receipts (中文)</a>
+          <a href="/is-the-ai-capex-a-bubble">Is AI capex a bubble?</a>
+          <a href="/advertise">Sponsor this site</a>
+        </div>
+      </div>
+      <div style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:14px 16px;">
+        <div style="font-weight:700; font-size:14px; margin-bottom:8px;">🇨🇳 中文</div>
+        <div style="display:flex; flex-direction:column; gap:5px; font-size:13px;">
+          <a href="/cn">中文主页 · 预言 vs 持仓</a>
+          <a href="/zh/aschenbrenner-q3-2026-letter">📄 阿申布伦纳167页Q3信双栏审计</a>
+          <a href="/zh/future-bet">🎲 押注未来</a>
+          <a href="/zh/invest">💰 AI 投资板块</a>
+          <a href="/zh/agi-test">🎯 AGI 类型测试</a>
+          <a href="https://source.agiscorecard.com/zh/tradetwin?utm_source=agiscorecard&amp;utm_medium=site&amp;utm_campaign=tradetwin-audit-zh">🏭 智采双擎 · 外贸独立站 AI 寻源与关税核价</a>
+          <a href="/zh/ai-tools">🧰 免费工具合集</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+  <!-- MILESTONE CARDS -->
+  <div class="milestones-grid">
+    <div class="milestone-card past">
+      <div class="milestone-year">2019</div>
+      <div class="milestone-title">GPT-2 — Preschooler level</div>
+      <div class="milestone-desc">Could barely string together coherent paragraphs. The baseline that showed language models had potential.</div>
+      <div class="milestone-status status-done">✓ Reached</div>
+    </div>
+    <div class="milestone-card past">
+      <div class="milestone-year">2023</div>
+      <div class="milestone-title">GPT-4 — Smart high schooler</div>
+      <div class="milestone-desc">Aces AP exams, writes sophisticated code, reasons through competition math. Benchmarks rapidly saturated.</div>
+      <div class="milestone-status status-done">✓ Reached</div>
+    </div>
+    <div class="milestone-card past">
+      <div class="milestone-year">2024</div>
+      <div class="milestone-title">PhD-level benchmarks cracked</div>
+      <div class="milestone-desc">GPQA (expert PhD questions) being approached. Claude 3 Opus at ~60% vs 80% for in-domain PhDs.</div>
+      <div class="milestone-status status-done">✓ In progress</div>
+    </div>
+    <div class="milestone-card near">
+      <div class="milestone-year">2025–26</div>
+      <div class="milestone-title">Outpace college graduates</div>
+      <div class="milestone-desc">Models able to perform at the level of a skilled recent grad across most professional tasks. Agent capabilities mature.</div>
+      <div class="milestone-status status-near">⟳ Approaching</div>
+    </div>
+    <div class="milestone-card near">
+      <div class="milestone-year">2027</div>
+      <div class="milestone-title">AGI — AI researcher level</div>
+      <div class="milestone-desc">Models capable of doing the work of an AI researcher/engineer. Could automate AI research itself, triggering intelligence explosion.</div>
+      <div class="milestone-status status-near">⟳ Forecast</div>
+    </div>
+    <div class="milestone-card far">
+      <div class="milestone-year">2027–29</div>
+      <div class="milestone-title">The Project begins</div>
+      <div class="milestone-desc">USG/national security involvement. Government AGI project launches. No startup handles superintelligence alone.</div>
+      <div class="milestone-status status-future">◌ Future</div>
+    </div>
+    <div class="milestone-card far">
+      <div class="milestone-year">2029–30</div>
+      <div class="milestone-title">Intelligence explosion</div>
+      <div class="milestone-desc">Hundreds of millions of AGIs automating AI research. A decade of progress compressed into 1 year.</div>
+      <div class="milestone-status status-future">◌ Forecast</div>
+    </div>
+    <div class="milestone-card far">
+      <div class="milestone-year">2030s</div>
+      <div class="milestone-title">Superintelligence</div>
+      <div class="milestone-desc">Vastly superhuman AI systems. Decisive economic and military advantage. The free world's survival at stake.</div>
+      <div class="milestone-status status-future">◌ Forecast</div>
+    </div>
+    <div class="milestone-card far">
+      <div class="milestone-year">2030s</div>
+      <div class="milestone-title">Trillion-dollar clusters</div>
+      <div class="milestone-desc">US electricity production grows tens of percent. Hundreds of millions of GPUs. Industrial mobilization unlike anything since WWII.</div>
+      <div class="milestone-status status-future">◌ Forecast</div>
+    </div>
+  </div>
+
+  <!-- OOM TRACKER -->
+  <div class="section" id="oom">
+    <div class="section-header">
+      <div class="section-title">OOM Tracker — Effective Compute Scaleup</div>
+      <div class="section-sub">Orders of magnitude vs GPT-2 baseline</div>
+    </div>
+    <div class="quote-block">
+      "With each OOM of effective compute, models predictably, reliably get better. If we can count the OOMs, we can extrapolate capability improvements."
+      <div class="quote-source">— Leopold Aschenbrenner, Situational Awareness (2024)</div>
+    </div>
+    <div class="oom-bar-container">
+      <div class="oom-row">
+        <div class="oom-label">Raw compute</div>
+        <div class="oom-track"><div class="oom-fill" style="width: 62%; background: var(--accent);"></div></div>
+        <div class="oom-val">~2 OOMs/yr</div>
+      </div>
+      <div class="oom-row">
+        <div class="oom-label">Algorithmic efficiency</div>
+        <div class="oom-track"><div class="oom-fill" style="width: 50%; background: var(--accent2);"></div></div>
+        <div class="oom-val">~0.5 OOMs/yr</div>
+      </div>
+      <div class="oom-row">
+        <div class="oom-label">Unhobbling gains</div>
+        <div class="oom-track"><div class="oom-fill" style="width: 38%; background: var(--warn);"></div></div>
+        <div class="oom-val">~1 OOM total</div>
+      </div>
+      <div class="oom-row">
+        <div class="oom-label">GPT-2 → GPT-4 total</div>
+        <div class="oom-track"><div class="oom-fill" style="width: 75%; background: linear-gradient(90deg, var(--accent), var(--accent2));"></div></div>
+        <div class="oom-val">~5 OOMs</div>
+      </div>
+      <div class="oom-row">
+        <div class="oom-label">GPT-4 → 2027 (proj.)</div>
+        <div class="oom-track"><div class="oom-fill" style="width: 45%; background: rgba(124,106,245,0.4); border: 1px dashed var(--accent);"></div></div>
+        <div class="oom-val">+5 OOMs</div>
+      </div>
+    </div>
+    <p style="font-size:12px; color: var(--muted); margin-top: 10px; padding: 0 4px;">Source: Epoch AI public estimates + Aschenbrenner analysis. Dashed bar = projection.</p>
+  </div>
+
+  <!-- LABS -->
+  <div class="section" id="labs">
+    <div class="section-header">
+      <div class="section-title">Frontier Labs — Status Overview</div>
+      <div class="section-sub">Best available public data · Updated June 2026</div>
+    </div>
+    <div class="labs-grid">
+      <div class="lab-card">
+        <div class="lab-header">
+          <div class="lab-name">OpenAI</div>
+          <div class="lab-flag">🇺🇸 USA</div>
+        </div>
+        <div class="lab-stat"><span class="lab-stat-label">Flagship model</span><span class="lab-stat-val">GPT-5.5 / 5.5 Pro</span></div>
+        <div class="lab-stat"><span class="lab-stat-label">Annualized revenue</span><span class="lab-stat-val">$25B+ (est.)</span></div>
+        <div class="lab-stat"><span class="lab-stat-label">Notable</span><span class="lab-stat-val">Leads FrontierMath T4</span></div>
+        <div class="lab-stat"><span class="lab-stat-label">Release cadence</span><span class="lab-stat-val">~6 weeks/flagship</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-header">
+          <div class="lab-name">Anthropic</div>
+          <div class="lab-flag">🇺🇸 USA</div>
+        </div>
+        <div class="lab-stat"><span class="lab-stat-label">Flagship model</span><span class="lab-stat-val">Claude Fable 5 (Mythos)</span></div>
+        <div class="lab-stat"><span class="lab-stat-label">Annualized revenue</span><span class="lab-stat-val">~$19B (est.)</span></div>
+        <div class="lab-stat"><span class="lab-stat-label">Notable</span><span class="lab-stat-val">New tier above Opus</span></div>
+        <div class="lab-stat"><span class="lab-stat-label">Stance</span><span class="lab-stat-val">Safeguarded frontier</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-header">
+          <div class="lab-name">Google DeepMind</div>
+          <div class="lab-flag">🇺🇸 USA</div>
+        </div>
+        <div class="lab-stat"><span class="lab-stat-label">Flagship model</span><span class="lab-stat-val">Gemini 3.1 Pro / 3.5</span></div>
+        <div class="lab-stat"><span class="lab-stat-label">Notable</span><span class="lab-stat-val">Gemini Spark agent</span></div>
+        <div class="lab-stat"><span class="lab-stat-label">Advantage</span><span class="lab-stat-val">TPU + multimodal lead</span></div>
+        <div class="lab-stat"><span class="lab-stat-label">Context window</span><span class="lab-stat-val">2M tokens native</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-header">
+          <div class="lab-name">Chinese Labs (est.)</div>
+          <div class="lab-flag">🇨🇳 China</div>
+        </div>
+        <div class="lab-stat"><span class="lab-stat-label">Key players</span><span class="lab-stat-val">DeepSeek, Qwen, MiniMax</span></div>
+        <div class="lab-stat"><span class="lab-stat-label">Flagship models</span><span class="lab-stat-val">DeepSeek V4, Qwen 3.7 Max</span></div>
+        <div class="lab-stat"><span class="lab-stat-label">Strategy</span><span class="lab-stat-val">Open-weight + low cost</span></div>
+        <div class="lab-stat"><span class="lab-stat-label">Gap vs frontier</span><span class="lab-stat-val">~3–6 months (est.)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON -->
+  <div class="section" id="compare">
+    <div class="section-header">
+      <h2 class="section-title" style="font-size:1rem;">His 2027 vs everyone else</h2>
+      <div class="section-sub">Public AGI timelines · Mid-2026</div>
+    </div>
+    <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;">
+      <table class="pred-table">
+        <thead>
+          <tr>
+            <th>Forecaster</th>
+            <th>AGI timeline</th>
+            <th>Camp</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Forecaster" style="font-weight:500;">Elon Musk <span style="color:var(--muted); font-size:11px;">(xAI)</span></td>
+            <td data-label="AGI timeline" class="pred-year">By end of 2026</td>
+            <td data-label="Camp" style="color:var(--muted); font-size:12px;">Most aggressive</td>
+          </tr>
+          <tr style="background: rgba(124,106,245,0.08);">
+            <td data-label="Forecaster" style="font-weight:600; color:var(--accent);">Leopold Aschenbrenner</td>
+            <td data-label="AGI timeline" class="pred-year">2027 "strikingly plausible"</td>
+            <td data-label="Camp" style="color:var(--accent); font-size:12px; font-weight:500;">This scorecard</td>
+          </tr>
+          <tr>
+            <td data-label="Forecaster" style="font-weight:500;">Demis Hassabis <span style="color:var(--muted); font-size:11px;">(DeepMind)</span></td>
+            <td data-label="AGI timeline" class="pred-year">~50% by 2030</td>
+            <td data-label="Camp" style="color:var(--muted); font-size:12px;">Lab leader, cautious</td>
+          </tr>
+          <tr>
+            <td data-label="Forecaster" style="font-weight:500;">Samotsvety <span style="color:var(--muted); font-size:11px;">(pro forecasters)</span></td>
+            <td data-label="AGI timeline" class="pred-year">~28% by 2030</td>
+            <td data-label="Camp" style="color:var(--muted); font-size:12px;">Best track record</td>
+          </tr>
+          <tr>
+            <td data-label="Forecaster" style="font-weight:500;">Metaculus community <span style="color:var(--muted); font-size:11px;">(~2,000 forecasters)</span></td>
+            <td data-label="AGI timeline" class="pred-year">25% by 2029 · 50% by 2033</td>
+            <td data-label="Camp" style="color:var(--muted); font-size:12px;">Crowd consensus</td>
+          </tr>
+          <tr>
+            <td data-label="Forecaster" style="font-weight:500;">Andrej Karpathy <span style="color:var(--muted); font-size:11px;">(ex-OpenAI)</span></td>
+            <td data-label="AGI timeline" class="pred-year">~A decade out</td>
+            <td data-label="Camp" style="color:var(--muted); font-size:12px;">Architecture skeptic</td>
+          </tr>
+          <tr>
+            <td data-label="Forecaster" style="font-weight:500;">AI researcher survey <span style="color:var(--muted); font-size:11px;">(2,778 respondents)</span></td>
+            <td data-label="AGI timeline" class="pred-year">50% by 2047</td>
+            <td data-label="Camp" style="color:var(--muted); font-size:12px;">Academic median</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px; color: var(--muted); margin-top: 10px; padding: 0 4px;">Definitions of "AGI" vary by forecaster — direct comparison is approximate. Notably, expert medians have compressed from ~2060 to ~2033 in six years.</p>
+  </div>
+
+<!-- home-changes:start -->
+<section class="focus-changes section" id="changelog"><h2>Recent site changes</h2><p>Changes to features and evidence presentation. Verdict dates remain attached to the ledger.</p><ol><li><time datetime="2026-12-03">2026-12-03</time><span>SkillShield: static supply-chain, Trojan-Unicode &amp; license check for AI agent skills and MCP configs</span></li><li><time datetime="2026-10-03">2026-10-03</time><span>Choose an action plan from dropdowns, with an instant preview</span></li><li><time datetime="2026-10-03">2026-10-03</time><span>Bilingual homepages now open directly into videos and perspectives</span></li></ol><a href="/changelog" data-focus-action="changelog" class="">Full change history</a></section>
+<!-- home-changes:end -->
+  <!-- FAQ -->
+  <div class="section" id="faq">
+    <div class="section-header">
+      <h2 class="section-title" style="font-size:1rem;">Frequently asked questions</h2>
+    </div>
+<!-- discovery-faq:start -->
+<div class="discovery-question"><h3 class="faq-q">What does the AGI Thesis Tracker measure?</h3><p>It summarizes 8 Situational Awareness predictions in our published ledger. The 2026-09-06 reading is 62.5/100: 3 supportive, 4 unresolved and 1 refuted. It is not a general benchmark of all AI capabilities.</p></div>
+<div class="discovery-question"><h3 class="faq-q">Does 62.5/100 mean a 62.5% probability of AGI?</h3><p>No. Each verdict has equal weight: supportive = 1, unresolved = 0.5 and refuted = 0. The mean is multiplied by 100. This is an editorial composite, not a probability forecast or a finding that AGI has arrived.</p></div>
+<div class="discovery-question"><h3 class="faq-q">How can I reproduce or cite the score?</h3><p>Read predictions and thesisTracker in data.json, recompute the published weights, and inspect index-history.json for past readings. Cite AGI Scorecard, the ledger date 2026-09-06 and the original data URL. The dataset is CC BY 4.0; a site redesign date is not an evidence date.</p></div>
+<div class="discovery-question"><h3 class="faq-q">Does the AGI countdown reaching zero mean AGI has arrived?</h3><p>No. It counts down to January 1, 2027 at 00:00 UTC, the start of the observation window, not a promised AGI arrival. Our deadline for judging the by-end-of-2027 prediction is January 1, 2028, and still requires public evidence.</p></div>
+<div class="discovery-question"><h3 class="faq-q">How can I vote on when AGI arrives?</h3><p>Choose a time window below the homepage countdown to see your prediction type and historical answers, then copy, share or save your prediction on this device. No account is needed. Counts are answers, may repeat, and are not unique people or a representative survey.</p></div>
+<!-- discovery-faq:end -->
+    <details class="agi-fold-wall">
+      <summary>Explore 60+ AGI &amp; prediction question guides</summary>
+      <div class="agi-fold-body" style="display:flex; flex-wrap:wrap; gap:8px;">
+      <a href="/agi-questions" style="font-size:12px; color:#fff; background:var(--accent); border:1px solid var(--accent); border-radius:6px; padding:6px 12px; font-weight:600;">📋 All AGI questions, answered →</a>
+      <a href="/was-aschenbrenner-right" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Was Aschenbrenner right?</a>
+      <a href="/will-agi-arrive-2027" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Will AGI arrive by 2027?</a>
+      <a href="/did-open-source-ai-fade" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Did open source fade?</a>
+      <a href="/aschenbrenner-vs-metaculus" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Aschenbrenner vs Metaculus</a>
+      <a href="/situational-awareness-predictions" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">All predictions tracked</a>
+      <a href="/when-will-agi-arrive" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">When will AGI arrive?</a>
+      <a href="/who-is-leopold-aschenbrenner" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Who is Aschenbrenner?</a>
+      <a href="/situational-awareness-summary" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Situational Awareness summary</a>
+      <a href="/aschenbrenner-vs-hassabis" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Aschenbrenner vs Hassabis</a>
+      <a href="/will-the-us-government-build-agi" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Will the US govt build AGI?</a>
+      <a href="/intelligence-explosion-2027" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Intelligence explosion 2027?</a>
+      <a href="/will-there-be-superintelligence" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Superintelligence in the 2030s?</a>
+      <a href="/is-ai-compute-still-scaling" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Is AI compute still scaling?</a>
+      <a href="/ai-capex-trillion-dollar" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Trillion-dollar AI capex?</a>
+      <a href="/can-ai-replace-knowledge-workers" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Can AI replace knowledge workers?</a>
+      <a href="/will-ai-cause-mass-unemployment" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Will AI cause mass unemployment?</a>
+      <a href="/what-jobs-are-safe-from-ai" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">What jobs are safe from AI?</a>
+      <a href="/will-ai-take-over" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Will AI take over?</a>
+      <a href="/is-agi-inevitable" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Is AGI inevitable?</a>
+      <a href="/aschenbrenner-vs-musk" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Aschenbrenner vs Musk</a>
+      <a href="/will-china-beat-us-to-agi" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Is China beating the US to AGI?</a>
+      <a href="/situational-awareness-vs-ai-2027" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Situational Awareness vs AI 2027</a>
+      <a href="/is-agi-just-hype" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Is AGI just hype?</a>
+      <a href="/will-ai-replace-programmers" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Will AI replace programmers?</a>
+      <a href="/demis-hassabis-agi-prediction" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Hassabis's AGI prediction</a>
+      <a href="/elon-musk-agi-prediction" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Musk's AGI prediction</a>
+      <a href="/is-the-ai-capex-a-bubble" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Is the AI capex a bubble?</a>
+      <a href="/what-is-superintelligence" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">What is superintelligence?</a>
+      <a href="/ai-orders-of-magnitude-explained" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">AI orders of magnitude</a>
+      <a href="/what-is-unhobbling-ai" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">What is unhobbling?</a>
+      <a href="/how-close-is-agi" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">How close are we to AGI?</a>
+      <a href="/deepseek-vs-openai-gap" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">DeepSeek vs OpenAI</a>
+      <a href="/ai-2027-scenario-explained" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">What is AI 2027?</a>
+      <a href="/us-china-ai-arms-race" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">US–China AI arms race</a>
+      <a href="/gdpval-explained" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">What is GDPval?</a>
+      <a href="/karpathy-agi-prediction" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Karpathy's AGI prediction</a>
+      <a href="/forecaster-leaderboard" style="font-size:12px; color:#fff; background:var(--accent); border:1px solid var(--accent); border-radius:6px; padding:6px 12px; font-weight:600;">🏆 Who's winning the AGI bet?</a>
+      <a href="/prediction-receipts" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">📅 AI prediction receipts</a>
+      <a href="/ai-job-risk-check" style="font-size:12px; color:#fff; background:var(--accent); border:1px solid var(--accent); border-radius:6px; padding:6px 12px; font-weight:600;">📋 Will AI take my job? 60-sec check</a>
+      <a href="/invest" style="font-size:12px; color:#fff; background:var(--accent2); border:1px solid var(--accent2); border-radius:6px; padding:6px 12px; font-weight:600;">💰 AI Investing Hub: who's betting what</a>
+      <a href="/future-bet" style="font-size:12px; color:#fff; background:var(--accent); border:1px solid var(--accent); border-radius:6px; padding:6px 12px; font-weight:600;">🎲 The Future Bet: what do you bet happens?</a>
+      <a href="/swe-bench-explained" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">What is SWE-Bench?</a>
+      <a href="/ai-progress-2026-so-far" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">AI progress in 2026 so far</a>
+      <a href="/are-ai-scaling-laws-dead" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Are scaling laws dead?</a>
+      <a href="/what-is-agi" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">What is AGI?</a>
+      <a href="/is-chatgpt-agi" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Is ChatGPT AGI?</a>
+      <a href="/ai-vs-human-intelligence" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">AI vs human intelligence</a>
+      <a href="/how-fast-is-ai-improving" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">How fast is AI improving?</a>
+      <a href="/narrow-vs-general-ai" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Narrow vs general AI</a>
+      <a href="/how-will-we-know-agi-arrived" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">How will we know AGI arrived?</a>
+      <a href="/what-is-the-singularity" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">What is the singularity?</a>
+      <a href="/sam-altman-agi-prediction" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Altman's AGI prediction</a>
+      <a href="/dario-amodei-agi-prediction" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Amodei's AGI prediction</a>
+      <a href="/agi-vs-superintelligence" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">AGI vs superintelligence</a>
+      <a href="/aschenbrenner-timeline" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">The full timeline, graded</a>
+      <a href="/altman-vs-musk-agi" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Altman vs Musk on AGI</a>
+      <a href="/altman-vs-amodei-agi" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Altman vs Amodei</a>
+      <a href="/musk-vs-hassabis-agi" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Musk vs Hassabis</a>
+      <a href="/karpathy-vs-altman-agi" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Karpathy vs Altman</a>
+      <a href="/for-agents" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">Data for AI agents</a>
+      </div>
+    </details>
+  </div>
+
+  <!-- EXPLORE THE AI-AGENT STACK (internal-link hub → subdomain tools: passes authority + funnels the AI-curious) -->
+  <div class="section" id="explore">
+    <div class="section-header">
+      <h2 class="section-title" style="font-size:1rem;">Explore the AI-agent stack</h2>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin:-6px 0 14px; max-width:640px;">Plain-English references and free tools we build for the AI-agent era.</p>
+    <details class="agi-fold-wall">
+      <summary>Open 12 AI-agent stack essays &amp; subdomain tools</summary>
+      <div class="agi-fold-body" style="display:flex; flex-wrap:wrap; gap:8px;">
+      <a href="/justin-sun-2013-bitcoin-story" onclick="gtag('event','explore_click',{label:'sun2013'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">🔍 Justin Sun's 2013 Bitcoin story — how much is verified?</a>
+      <a href="/what-is-b-ai" onclick="gtag('event','explore_click',{label:'whatisbai'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">🤖 What is B.AI? Sun's AI relay, audited</a>
+      <a href="/do-ai-trading-agents-work" onclick="gtag('event','explore_click',{label:'doaitrading'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">📉 Do AI trading agents make money?</a>
+      <a href="/is-nvidia-overvalued" onclick="gtag('event','explore_click',{label:'nvda'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">📈 Is Nvidia overvalued? What its AI bet rides on</a>
+      <a href="/does-copying-13f-work" onclick="gtag('event','explore_click',{label:'copy13f'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">🧾 Does copying 13F filings work? We tested it</a>
+      <a href="/is-claude-getting-dumber" onclick="gtag('event','explore_click',{label:'claudedumber'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">🧠 Is Claude getting dumber?</a>
+      <a href="/audits" onclick="gtag('event','explore_click',{label:'audits'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">🧾 Evidence Audits — our method, for hire</a>
+      <a href="/paradigm-experiment" onclick="gtag('event','explore_click',{label:'paradigm'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">🎲 The Paradigm Bet — a public pre-registered experiment</a>
+      <a href="https://glossary.agiscorecard.com/?ref=home" onclick="gtag('event','explore_click',{label:'glossary'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">📖 Agent Glossary — 25 AI &amp; agent definitions</a>
+      <a href="https://tools.agiscorecard.com/?ref=home" onclick="gtag('event','explore_click',{label:'tools'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">🛠 Free tools — schema, robots.txt, sitemap, MCP config</a>
+      <a href="https://mcppulse.agiscorecard.com/?ref=home" onclick="gtag('event','explore_click',{label:'mcppulse'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">⚡ MCP Pulse — health-check an MCP server</a>
+      <a href="https://agentready.agiscorecard.com/?ref=home" onclick="gtag('event','explore_click',{label:'agentready'});" style="font-size:12px; color:var(--accent); border:1px solid var(--border2); border-radius:6px; padding:6px 12px;">🛒 AgentReady — is your store visible to AI shoppers?</a>
+      </div>
+    </details>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter" id="newsletter">
+    <h2>Be first to know when the score moves</h2>
+    <p>One email when a verdict flips or the AGI-2027 Thesis Tracker moves — the single auditable score no other tracker has. No hype, just signal.</p>
+    <a href="https://agiscorecard.beehiiv.com/subscribe?utm_source=agiscorecard&utm_medium=footer_cta" target="_blank" rel="noopener" onclick="gtag('event','subscribe_click',{location:'footer_cta'});" style="display:inline-block; background:var(--accent); color:#fff; padding:12px 28px; border-radius:8px; font-size:15px; font-weight:500; text-decoration:none;">Subscribe free →</a>
+  </div>
+</main>
+
+<footer>
+  <p style="margin-bottom: 8px;">
+    AGI Scorecard is an independent tracker inspired by
+    <a href="https://situational-awareness.ai" target="_blank">Situational Awareness</a> by Leopold Aschenbrenner.
+    Not affiliated with any AI lab. Grading discussed openly on the
+    <a href="https://forum.effectivealtruism.org/posts/awAbNh3AnDwKjQtXR/situational-awareness-a-two-year-scorecard" target="_blank">EA Forum</a>.
+  </p>
+  <p>Predictions shown are third-party forecasts. Nothing here is investment advice. · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/advertise">Advertise</a></p>
+</footer>
+
+<!-- Homepage discovery stays in the evidence flow; no unrelated timed popup. -->
+<script>
+// Per-prediction actions, injected the first time a row is expanded.
+//
+// Expanding a prediction is the ONLY interaction the analytics has ever recorded
+// people performing on this site — across 29 JS-confirmed pageviews there were three
+// pred_expand events and zero clicks on any tool link, banner or slide-in. So the
+// conversion belongs inside the thing they already do, not in another entry point
+// they scroll past. The row already ends on "Flips if …", which is the most valuable
+// sentence on the page and precisely what the briefing exists to deliver.
+//
+// Keyed off each detail row's own verdict link, so no markup changes and no second
+// list to keep in sync.
+const PRED_ACT = {
+  '/can-ai-replace-knowledge-workers': ['knowledge-work',        'PLTR-TEM-MSFT'],
+  '/is-ai-compute-still-scaling':      ['compute-scaling',       'NVDA-TSM-MU'],
+  '/ai-capex-trillion-dollar':         ['capex',                 'CRWV-VRT-CEG'],
+  '/did-open-source-ai-fade':          ['open-source-fades',     'META-BABA'],
+  '/will-agi-arrive-2027':             ['agi-2027',              'TSLA'],
+  '/will-the-us-government-build-agi': ['the-project',           'PLTR'],
+  // No basket for these two on purpose: no listed ticker's AI valuation actually
+  // rests on them, and inventing one to fill the row is the exact fabrication the
+  // Invest section cannot survive. They still get the flip alert.
+  '/intelligence-explosion-2027':      ['intelligence-explosion', null],
+  '/will-there-be-superintelligence':  ['superintelligence',      null],
+};
+function predActions(detail) {
+  if (detail.dataset.acts) return;
+  const link = detail.querySelector('a[href^="/"]');
+  const spec = link && PRED_ACT[link.getAttribute('href')];
+  if (!spec) return;
+  const [id, basket] = spec;
+  const p = document.createElement('p');
+  p.className = 'pd-act';
+  p.innerHTML =
+    '<a class="pd-btn" href="https://agiscorecard.beehiiv.com/subscribe?utm_source=agiscorecard&utm_medium=pred_' + id +
+    '" target="_blank" rel="noopener" onclick="gtag(\'event\',\'subscribe_click\',{location:\'pred_flip\',label:\'' + id +
+    '\'});">🔔 Tell me if this one flips</a>' +
+    (basket ? '<a class="pd-btn ghost" href="/ai-stock-exposure?b=' + basket +
+      '" onclick="gtag(\'event\',\'tool_click\',{location:\'pred_exposure\',label:\'' + id +
+      '\'});">📈 Who is priced on it</a>' : '');
+  link.parentNode.after(p);
+  detail.dataset.acts = '1';
+}
+function togglePred(row) {
+  const detail = row.nextElementSibling;
+  const open = detail.classList.toggle('open');
+  row.classList.toggle('open', open);
+  if (open) { predActions(detail); gtag('event','pred_expand',{label:row.cells[1].textContent.slice(0,40)}); }
+}
+function shareScorecard() {
+  const text = encodeURIComponent(`Two years after "Situational Awareness" predicted AGI by 2027:\n\n✅ 3 predictions on track\n❌ 1 clearly wrong (open-source didn't fade)\n⏳ 2 still open\n\nThe full scorecard:`);
+  const url = encodeURIComponent(window.location.href);
+  window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+}
+
+
+
+
+// Homepage uses the inline evidence/assessment flow.
+
+</script>
+
+<!-- task-workbench:start --><aside class="workbench-discovery" style="padding:24px;max-width:1100px;margin:24px auto;border-top:1px solid #ccc" aria-label="Tool workbench"><h2><a href="https://agiscorecard.com/workbench">Tool workbench</a></h2><ul><li><a href="https://agiscorecard.com/workbench/evidencewatch">EvidenceWatch — Source review tracker and calendar</a></li><li><a href="https://agiscorecard.com/workbench/agentfit">AgentFit — AI agent workflow and acceptance planner</a></li><li><a href="https://agiscorecard.com/workbench/filinglens-workspace">FilingLens Workspace — Financial metrics and source workbook</a></li><li><a href="https://agiscorecard.com/workbench/tradecheck-team">TradeCheck Team — Invoice and purchase order checker</a></li><li><a href="https://agiscorecard.com/workbench/localebatch-qa">LocaleBatch QA — Translation CSV quality checker</a></li><li><a href="https://agiscorecard.com/workbench/rfq-roundbook">RFQ Roundbook — Supplier quote comparison workbook</a></li><li><a href="https://agiscorecard.com/workbench/evidencebrief">EvidenceBrief — Business opportunity evidence brief</a></li><li><a href="https://agiscorecard.com/workbench/modelmeter-reconcile">ModelMeter Reconcile — AI billing reconciliation checker</a></li><li><a href="https://agiscorecard.com/workbench/workflowcost">WorkflowCost — AI workflow delivery cost calculator</a></li><li><a href="https://agiscorecard.com/workbench/querysprint-projects">QuerySprint Projects — SQL practice projects in your browser</a></li><li><a href="https://agiscorecard.com/workbench/job-evidence">JobEvidence — Job requirements and portfolio evidence</a></li><li><a href="https://agiscorecard.com/workbench/scamchecklist">ScamChecklist — Suspicious message verification checklist</a></li><li><a href="https://agiscorecard.com/workbench/puzzleclub">PuzzleClub — Original daily 4 by 4 number puzzle</a></li><li><a href="https://agiscorecard.com/workbench/classroompuzzles">ClassroomPuzzles — Printable number puzzles and answers</a></li><li><a href="https://agiscorecard.com/workbench/embedpuzzles">EmbedPuzzles — Interactive number puzzle embed builder</a></li></ul><p><a href="https://agiscorecard.com/members">Cloud workspace membership</a></p></aside><!-- task-workbench:end --><link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/scorecard" data-ga4-title="AI Videos, Ideas &amp; AGI Countdown | AGI Scorecard"></script></body>
+</html>

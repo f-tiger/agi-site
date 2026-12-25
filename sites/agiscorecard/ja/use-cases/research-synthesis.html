@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261224-v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234fc3a1'/%3E%3C/svg%3E">
+<title>リサーチ・知識管理 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard</title>
+<meta name="description" content="出典付き文献レビュー、変更履歴要約、競合定点観測、ローカルノート統合。 一次出典つきワークフロー5件と失敗境界を掲載。">
+<link rel="canonical" href="https://agiscorecard.com/ja/use-cases/research-synthesis">
+<link rel="alternate" hreflang="en" href="https://agiscorecard.com/use-cases/research-synthesis">
+<link rel="alternate" hreflang="zh-Hans" href="https://agiscorecard.com/zh/use-cases/research-synthesis">
+<link rel="alternate" hreflang="ja" href="https://agiscorecard.com/ja/use-cases/research-synthesis">
+<link rel="alternate" hreflang="x-default" href="https://agiscorecard.com/use-cases/research-synthesis">
+<meta property="og:site_name" content="AGI Scorecard">
+<meta property="og:title" content="リサーチ・知識管理 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard">
+<meta property="og:description" content="出典付き文献レビュー、変更履歴要約、競合定点観測、ローカルノート統合。 一次出典つきワークフロー5件と失敗境界を掲載。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agiscorecard.com/ja/use-cases/research-synthesis">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "リサーチ・知識管理", "item": "https://agiscorecard.com/ja/use-cases/research-synthesis"}]}, {"@type": "ItemList", "name": "リサーチ・知識管理 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Obsidianの過去7日分の日報とGit差分から週次まとめノートを自動生成", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#obsidian-vault-weekly-synthesis"}, {"@type": "ListItem", "position": 2, "name": "15社のAIベンダー価格・変更履歴の差分を毎週Markdown比較で自動監視", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#firecrawl-changelog-competitor-watch"}, {"@type": "ListItem", "position": 3, "name": "執筆と出典検証を2ノード分離し根拠のない数値文を自動排除する調査パイプライン", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#langgraph-citation-research-pipeline"}, {"@type": "ListItem", "position": 4, "name": "公式ドメイン限定検索で日付付き・推測ゼロのベンダー比較表を作成", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#perplexity-deep-briefing-matrix"}, {"@type": "ListItem", "position": 5, "name": "arXiv論文を1枚の再現性・ベンチマーク欠陥チェックシートへ変換", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#paper-to-repro-checklist"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "リサーチ・知識管理分野で再現性の高いAIエージェント事例は？", "acceptedAnswer": {"@type": "Answer", "text": "本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：Obsidianの過去7日分の日報とGit差分から週次まとめノートを自動生成／15社のAIベンダー価格・変更履歴の差分を毎週Markdown比較で自動監視／執筆と出典検証を2ノード分離し根拠のない数値文を自動排除する調査パイプライン。"}}, {"@type": "Question", "name": "リサーチ・知識管理向けAIエージェントで最も多い失敗パターンは？", "acceptedAnswer": {"@type": "Answer", "text": "Vault全体への書き込み許可は過去ノート誤上書きの原因になる。出力先を`./Weekly/`に限定しVaultをGit管理下に置くこと。"}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="uc-header">
+  <div class="wrap uc-header-inner">
+    <a class="uc-brand" href="/ja/"><span class="uc-dot" aria-hidden="true"></span>AGI Scorecard</a>
+    <nav class="uc-nav" aria-label="Primary navigation">
+      <a href="/ja/">ユースケース</a>
+      <a href="/ja/use-cases/" aria-current="page">カテゴリ</a>
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/agents/">MCP ディレクトリ</a>
+      <a href="/advertise">スポンサー</a>
+      <span class="uc-lang-switch" aria-label="Language">
+        <a href="/use-cases/research-synthesis" class="" hreflang="en">EN</a>
+        <a href="/zh/use-cases/research-synthesis" class="" hreflang="zh-Hans">中文</a>
+        <a href="/ja/use-cases/research-synthesis" class="is-active" hreflang="ja">日本語</a>
+      </span>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="uc-hero">
+    <div class="wrap">
+      <div class="uc-kicker-row">
+        <p class="uc-kicker"><a href="/ja/" style="color:var(--green)">← 全40件の検証済事例へ戻る</a> · <time datetime="2026-12-24">2026-12-24</time></p>
+        <span class="uc-lang-switch" aria-label="Language"><a href="/use-cases/research-synthesis" class="" hreflang="en">EN</a><a href="/zh/use-cases/research-synthesis" class="" hreflang="zh-Hans">中文</a><a href="/ja/use-cases/research-synthesis" class="is-active" hreflang="ja">日本語</a></span>
+      </div>
+      <h1>リサーチ・知識管理 — ユースケース</h1>
+      <p class="uc-hero-lead capsule">出典付き文献レビュー、変更履歴要約、競合定点観測、ローカルノート統合。</p>
+      <div class="uc-hero-bar">
+        <div class="uc-sub-box">
+          <div class="uc-sub-title">毎週月曜に「検証済 AI エージェント事例5選」をお届け（無料）</div>
+          <p class="uc-sub-copy">使えるプロンプト＋落とし穴だけを厳選。ダブルオプトイン＆1クリック配信停止。</p>
+          <form class="uc-sub-form" data-uc-sub-form="1" data-sub-loc="uc_topic_research-synthesis_ja">
+            <input type="email" name="email" required autocomplete="email" placeholder="you@company.com" aria-label="you@company.com">
+            <button type="submit" class="uc-btn uc-btn-green">毎週5件を受け取る</button>
+          </form>
+          <p class="uc-sub-status" data-uc-sub-status="1" role="status" aria-live="polite"></p>
+        </div>
+        <div class="uc-action-box">
+          <div class="uc-stats-row">
+            <span><strong>5</strong> 件の検証済事例</span>
+          </div>
+          <div class="uc-action-links">
+            <button type="button" class="uc-btn uc-btn-primary" data-open-submit="1">+ 事例を投稿</button>
+            <a class="uc-btn" href="/ja/use-cases/">カテゴリ</a>
+          </div>
+        </div>
+      </div>
+      <aside class="uc-sponsor-bar" aria-label="Sponsor and companion tool">
+  <div class="uc-sponsor-copy">
+    <span class="uc-sponsor-badge">姉妹ツール</span>
+    <span class="uc-sponsor-text">BaiPiaoJi — Claude Code・Cursor・LLM API の公式無料枠比較</span>
+  </div>
+  <div class="uc-sponsor-actions">
+    <a class="uc-btn uc-btn-primary" href="https://baipiaoji.com/en/coding-access/?utm_source=agiscorecard&amp;utm_medium=usecases_bar" target="_blank" rel="noopener">無料枠を比較 ↗</a>
+    <a class="uc-btn" href="/advertise">スポンサー掲載（$49/週）→</a>
+  </div>
+</aside>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:18px">
+    <div class="uc-grid">
+<article class="uc-card" id="obsidian-vault-weekly-synthesis" data-uc-card="1" data-uc-id="obsidian-vault-weekly-synthesis" data-uc-cat="research-synthesis" data-uc-agents="claude-code,gemini-cli">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span>
+      <a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a>
+    </div>
+    <span class="uc-grade">検証済パターン</span>
+  </div>
+  <h2>Obsidianの過去7日分の日報とGit差分から週次まとめノートを自動生成</h2>
+  <p class="uc-summary">直近7日間のローカルMarkdownとコミット履歴を読み取り、完了事項・未決事項・残TODOを元ノートへのWikiリンク付きで1枚に集約する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> Vault全体への書き込み許可は過去ノート誤上書きの原因になる。出力先を`./Weekly/`に限定しVaultをGit管理下に置くこと。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`./Daily/`内の直近7日更新ファイルを読み、`Completed`/`Open Decisions`/`Unresolved TODOs`の3構成で`./Weekly/2026-WXX.md`を作成し、全項目へ`[[YYYY-MM-DD]]`リンクを付与せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="obsidian-vault-weekly-synthesis">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="obsidian-vault-weekly-synthesis" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian Local Markdown Vault Pattern · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="firecrawl-changelog-competitor-watch" data-uc-card="1" data-uc-id="firecrawl-changelog-competitor-watch" data-uc-cat="research-synthesis" data-uc-agents="mcp,n8n">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
+      <a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>15社のAIベンダー価格・変更履歴の差分を毎週Markdown比較で自動監視</h2>
+  <p class="uc-summary">公開価格ページをMarkdown化して前回Gitスナップショットと差分抽出し、無料枠・単価・レート制限の事実変化だけを通知する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 月額/年額トグルの初期表示揺れで誤った値下げアラートが出ることがある。公開前に課金周期表記を必ず目視確認すること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`prev`と`curr`を比較し、無料枠・100万トークン単価・レート制限の事実変更のみ該当行と公式URL付きで抽出せよ。宣伝文言だけの変更は`NO_CHANGE`を返せ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="firecrawl-changelog-competitor-watch">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="firecrawl-changelog-competitor-watch" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/mendableai/firecrawl" target="_blank" rel="noopener noreferrer">mendableai/firecrawl · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="langgraph-citation-research-pipeline" data-uc-card="1" data-uc-id="langgraph-citation-research-pipeline" data-uc-cat="research-synthesis" data-uc-agents="mcp,claude-code">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
+      <a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a>
+    </div>
+    <span class="uc-grade">再現可能リポジトリ</span>
+  </div>
+  <h2>執筆と出典検証を2ノード分離し根拠のない数値文を自動排除する調査パイプライン</h2>
+  <p class="uc-summary">ドラフト内の日付・割合・ベンチマーク・価格を全て一次ソース本文と突合し、引用根拠がない文を自動フラグ・削除するファクトチェック構成。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 単発プロンプトで「正確に引用して」と頼んでも架空URLは防げない。URL疎通と部分文字列一致を別パスで強制検証すること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`draft.md`を`sources/*.txt`と照合し、数値・日付を含む全文章について`{sentence, matched_source_file, exact_quote, verdict}`を判定し、`UNSUPPORTED`を削除または書き換えよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="langgraph-citation-research-pipeline">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="langgraph-citation-research-pipeline" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener noreferrer">langchain-ai/langgraph · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="perplexity-deep-briefing-matrix" data-uc-card="1" data-uc-id="perplexity-deep-briefing-matrix" data-uc-cat="research-synthesis" data-uc-agents="perplexity,mcp">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Perplexity</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
+      <a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a>
+    </div>
+    <span class="uc-grade">検証済パターン</span>
+  </div>
+  <h2>公式ドメイン限定検索で日付付き・推測ゼロのベンダー比較表を作成</h2>
+  <p class="uc-summary">公式ドキュメントとGitHubリリースのみに対象を絞り、確認日・出典URL・未公開明記ルールを強制した比較マトリクスを構造化生成する。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> ドメイン制限を外すと古いまとめブログの数値を拾いやすい。必ず一次ドメイン限定と更新日確認を行うこと。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">公式ドキュメントとGitHubリリースのみを根拠に`&lt;TOOL_A&gt;`〜`&lt;TOOL_C&gt;`を比較し、無料枠・商用可否・データ保持・MCP対応・出典URL・確認日を表にせよ。明記なき項目は`Not published`とせよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="perplexity-deep-briefing-matrix">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="perplexity-deep-briefing-matrix" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://docs.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity Sonar API Docs · 一次出典 ↗</a>
+  </div>
+</article>
+<article class="uc-card" id="paper-to-repro-checklist" data-uc-card="1" data-uc-id="paper-to-repro-checklist" data-uc-cat="research-synthesis" data-uc-agents="claude-code,gemini-cli">
+  <div class="uc-card-meta">
+    <div class="uc-badges">
+      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span>
+      <a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a>
+    </div>
+    <span class="uc-grade">検証済パターン</span>
+  </div>
+  <h2>arXiv論文を1枚の再現性・ベンチマーク欠陥チェックシートへ変換</h2>
+  <p class="uc-summary">論文本文と付録から使用データセット、計算量開示、コード公開URL、ベースライン条件を抽出し、3分で評価の偏りを見抜く。</p>
+  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 通常の要約ではAbstractの宣伝文句をそのまま反復しがち。必ずLimitationsとAppendixの表を突き合わせる指示を入れること。</div>
+  <details class="uc-prompt-details">
+    <summary>そのまま使えるプロンプト / 手順を表示</summary>
+    <pre class="uc-prompt-pre">`paper.txt`から(1)正確なベンチマーク・分割、(2)開示/未開示の計算コスト、(3)公開コードURL、(4)著者が認めた限界と未検証リスク3点を構造化出力せよ。</pre>
+  </details>
+  <div class="uc-card-foot">
+    <div class="uc-card-actions">
+      <button type="button" class="uc-mini-btn" data-uc-copy="paper-to-repro-checklist">プロンプトをコピー</button>
+      <button type="button" class="uc-mini-btn" data-uc-save="paper-to-repro-checklist" aria-pressed="false">☆ 保存</button>
+    </div>
+    <a class="uc-source-link" href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener noreferrer">arXiv API &amp; Open Research Workflows · 一次出典 ↗</a>
+  </div>
+</article>
+    </div>
+  </section>
+
+  <section class="uc-section" id="faq">
+    <div class="wrap">
+      <h2>選定基準・よくある質問</h2>
+      <div class="uc-faq-list">
+<div class="uc-faq-item"><h3 class="faq-q">リサーチ・知識管理分野で再現性の高いAIエージェント事例は？</h3><p>本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：Obsidianの過去7日分の日報とGit差分から週次まとめノートを自動生成／15社のAIベンダー価格・変更履歴の差分を毎週Markdown比較で自動監視／執筆と出典検証を2ノード分離し根拠のない数値文を自動排除する調査パイプライン。</p></div>
+<div class="uc-faq-item"><h3 class="faq-q">リサーチ・知識管理向けAIエージェントで最も多い失敗パターンは？</h3><p>Vault全体への書き込み許可は過去ノート誤上書きの原因になる。出力先を`./Weekly/`に限定しVaultをGit管理下に置くこと。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-section">
+    <div class="wrap">
+      <h2>業務カテゴリ別ハブ</h2>
+      <div class="uc-topic-grid">
+<a class="uc-topic-card" href="/ja/use-cases/software-devops"><strong>開発・DevOps</strong><span>決定論的テストゲート付きのPRレビュー、不安定テスト調査、依存移行、障害対応。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/ops-automation"><strong>業務自動化・運用</strong><span>Webhook仕分け、チケット振分、定期ヘルスチェック、複数ツール同期パイプライン。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/finance-billing"><strong>財務・税務・請求</strong><span>請求書突合、明細カテゴリ分類、不要サブスク監査、SEC開示データ照合。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/marketing-growth"><strong>SEO・GEO・グロース</strong><span>テクニカルSEO監査、llms.txt/Schema整合性検証、LP品質検査、構造化配信。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/ecommerce-sourcing"><strong>EC・調達・貿易</strong><span>HTS/301条ランデッドコスト試算、PO・請求書照合、リコール監視、商品カタログ整備。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/personal-admin"><strong>個人業務・文書整理</strong><span>受信箱トリアージ、PDF書類の下準備、Obsidian/Markdown整理、旅行・予定チェック。</span></a>
+<a class="uc-topic-card" href="/ja/use-cases/security-compliance"><strong>セキュリティ・コンプライアンス</strong><span>依存・ライセンス監査、WCAG DOMスキャン、秘密鍵漏洩検査、Agent Skillサプライチェーン検証。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="uc-modal-bg" id="ucSubmitModal" hidden>
+  <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="ucModalTitle">
+    <button type="button" class="uc-modal-close" id="ucModalClose" aria-label="Close">×</button>
+    <h2 id="ucModalTitle">検証済 AI エージェント事例を投稿</h2>
+    <p class="uc-sub-copy" style="margin-top:6px">公開一次URLと実際の失敗境界の記載が必須です。スパム防止のためレビューキュー経由で掲載します。</p>
+    <form id="ucSubmitForm">
+      <div class="uc-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="uc-field"><label for="ucInTitle">ワークフロータイトル</label><input id="ucInTitle" name="title" required maxlength="140"></div>
+      <div class="uc-field"><label for="ucInAgent">使用エージェント</label><select id="ucInAgent" name="agent"><option value="claude-code">Claude Code</option><option value="codex">Codex CLI</option><option value="gemini-cli">Gemini CLI</option><option value="cursor">Cursor</option><option value="mcp">MCP Servers</option><option value="n8n">n8n Agents</option><option value="chatgpt-agent">ChatGPT / Operator</option><option value="playwright-mcp">Playwright MCP</option><option value="aider">Aider</option><option value="cline">Cline</option><option value="browser-use">Browser-Use</option><option value="cloudflare-agents">Cloudflare Agents</option><option value="perplexity">Perplexity</option><option value="other">Other</option></select></div>
+      <div class="uc-field"><label for="ucInCat">カテゴリ</label><select id="ucInCat" name="category"><option value="software-devops">開発・DevOps</option><option value="ops-automation">業務自動化・運用</option><option value="finance-billing">財務・税務・請求</option><option value="research-synthesis">リサーチ・知識管理</option><option value="marketing-growth">SEO・GEO・グロース</option><option value="ecommerce-sourcing">EC・調達・貿易</option><option value="personal-admin">個人業務・文書整理</option><option value="security-compliance">セキュリティ・コンプライアンス</option></select></div>
+      <div class="uc-field"><label for="ucInSrc">一次出典URL（https:// GitHub・公式ドキュメント等）</label><input id="ucInSrc" name="source_url" type="url" required placeholder="https://github.com/..."></div>
+      <div class="uc-field"><label for="ucInPrompt">再現用プロンプトまたはコマンド</label><textarea id="ucInPrompt" name="prompt" required maxlength="900"></textarea></div>
+      <div class="uc-field"><label for="ucInFail">どこで失敗しやすいか・人間が確認すべき点</label><textarea id="ucInFail" name="failure_mode" required maxlength="500"></textarea></div>
+      <div style="margin-top:14px"><button type="submit" class="uc-btn uc-btn-primary" style="width:100%">検証キューへ送信</button></div>
+      <p class="uc-sub-status" id="ucSubmitStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<footer class="uc-footer">
+  <div class="wrap uc-footer-inner">
+    <span>一次出典に基づくAIエージェント実戦事例集＆AGI-2027スコアカード。</span>
+    <nav class="uc-footer-links" aria-label="Footer links">
+      <a href="/scorecard">AGI 2027 スコアカード</a>
+      <a href="/progress-index">Thesis Tracker</a>
+      <a href="/capital-radar-about">Capital Radar</a>
+      <a href="/agents/">MCP</a>
+      <a href="/use-cases.json">JSON</a>
+      <a href="/use-cases.md">Markdown</a>
+      <a href="/use-cases-feed.xml">RSS</a>
+      <a href="/pricing.md">Pricing (.md)</a>
+      <a href="/advertise">スポンサー</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/research-synthesis" data-ga4-title="リサーチ・知識管理 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
+</html>

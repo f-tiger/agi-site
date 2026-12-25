@@ -64,8 +64,8 @@ test('siteready-entry renders crawlable BOFU direct checkers strip and preserves
     'https://source.agiscorecard.com/landed-cost'
   ];
   for(const [file,expectedCta,disclaimerRe] of [
-    ['index.html','agi_hero',/~35% automated WCAG 2\.2 AA DOM checks[\s\S]*not legal advice/],
-    ['cn.html','agi_cn_home',/35%[\s\S]*WCAG 2\.2 AA DOM[\s\S]*非法律意见/]
+    ['scorecard.html','agi_hero',/~35% automated WCAG 2\.2 AA DOM checks[\s\S]*not legal advice/],
+    ['zh/scorecard.html','agi_cn_home',/35%[\s\S]*WCAG 2\.2 AA DOM[\s\S]*非法律意见/]
   ]){
     const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');
     const entryMatch=html.match(/<section[^>]*id="siteready-entry"[^>]*>([\s\S]*?)<\/section>/);

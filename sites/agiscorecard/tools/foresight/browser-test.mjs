@@ -75,8 +75,8 @@ try{for(const lang of ['en','zh']){
  for(const route of [...claims.map(c=>'/future-guide/'+c.id),'/future-guide/method']){await page.goto(base+prefix+route+'?__qa=1');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,route);assert.ok(await page.locator('h1').textContent());}
  await page.goto(base+prefix+'/future-guide/prototype-together?__qa=1');assert.equal(await page.locator('#load-video').count(),0);await page.waitForFunction(()=>document.body.dataset.ready==='true');await page.locator('#plan-goal').selectOption('understand');await page.locator('#note-action').selectOption('source');const textExport=page.waitForEvent('download');await page.locator('#export-plan').click();const txt=await textExport;const body=fs.readFileSync(await txt.path(),'utf8');assert.match(body,/latent.space\/p\/airbnb/);assert.ok(!body.includes('youtube.com')&&!body.includes('undefined'));
  await page.goto(base+prefix+'/future-guide/learning-needs-people?__qa=1');assert.equal(await page.locator('#load-video').count(),0);assert.match(await page.locator('.source-note').textContent(),/14/);
- // New home entry must not displace the owner's first-viewport countdown.
- await page.goto(base+(lang==='zh'?'/cn':'/')+'?__qa=1');const countdown=await page.locator('#milestones').boundingBox();assert.ok(countdown.y+countdown.height<844,'countdown in first viewport');assert.equal(await page.locator('.home-topics a').count(),6);
+ // Legacy scorecard countdown & topic deck preserved at /scorecard and /zh/scorecard.
+ await page.goto(base+(lang==='zh'?'/zh/scorecard':'/scorecard')+'?__qa=1');const countdown=await page.locator('#milestones').boundingBox();assert.ok(countdown.y+countdown.height<844,'countdown in first viewport');assert.equal(await page.locator('.home-topics a').count(),6);
  assert.equal(await page.locator('.home-latest-card').count(),4);
  assert.equal(await page.locator('.home-next a[href="'+prefix+'/jarvis"]').count(),1,'Jarvis remains on the homepage reading path');
  assert.equal(await page.locator('#home-feature iframe').count(),0);
