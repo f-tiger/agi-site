@@ -505,57 +505,61 @@ def _render_tk_s3_browser_overlay(meta: dict, angle_index: int, out_png: Path, u
 
 
 def _render_tk_s4_endcard_overlay(meta: dict, angle_index: int, out_png: Path, cta_text: str = "") -> None:
-    """TikTok Safe-Zone Scene 4 Bio-Funnel Card with mandatory `Werbung · Eigenes Portal` badge."""
+    """TikTok Safe-Zone Scene 4 Open-Footage 1-vs-2 Debate + Bio-Funnel Card with mandatory `Werbung · Eigenes Portal` badge."""
+    from ecoback_shorts.hybrid_renderer import _derive_debate_options
+
     im = Image.new("RGBA", (CANVAS_W, CANVAS_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
+    poll_q, opt1, opt2 = _derive_debate_options(meta)
 
-    d.rounded_rectangle((TK_LEFT_X, 168, TK_RIGHT_X, 1304), radius=30, fill=(255, 255, 255, 245), outline=skin["card_border"], width=5)
     _draw_pill_badge(
-        d, 86, 200, "WERBUNG · EIGENES PORTAL · FAZIT", _font(BOLD_FONT, 19),
-        skin["pill_bg"], skin["pill_fg"], max_right=888, height=42,
+        d, TK_LEFT_X, TK_TOP_Y, "WERBUNG · EIGENES PORTAL · 1 ODER 2", _font(BOLD_FONT, 19),
+        (250, 204, 21, 252), (15, 23, 42, 255), max_right=TK_RIGHT_X, height=44, radius=22,
     )
-    takeaway_title = str(meta.get("takeaway_headline") or "Erst messen, dann gezielt sparen")
-    yt = 264
-    for ln in _wrap_lines(d, takeaway_title, _font(BOLD_FONT, 38), max_width=770, max_lines=2):
-        d.text((86, yt), ln, font=_font(BOLD_FONT, 38), fill=(15, 23, 42, 255))
-        yt += 48
 
-    bullets = (meta.get("takeaway_bullets") or [
-        "Reale Laufzeit und Raumtemperatur bestimmen die kWh.",
-        "Eigenen Stromtarif in ct/kWh kostenlos gegenprüfen.",
-    ])[:2]
-    yb = max(yt + 14, 382)
-    f_bul = _font(BOLD_FONT, 27)
-    for b_txt in bullets:
-        d.rounded_rectangle((86, yb, 888, yb + 120), radius=18, fill=(241, 245, 249, 255), outline=(203, 213, 225, 255), width=2)
-        ly = yb + 20
-        for ln in _wrap_lines(d, f"✓  {b_txt}", f_bul, max_width=752, max_lines=2):
-            d.text((108, ly), ln, font=f_bul, fill=(30, 41, 59, 255))
-            ly += 36
-        yb += 138
+    # Floating 1-vs-2 Debate Card (x=58..916, y=476..956) — leaves upper footage unobstructed
+    d.rounded_rectangle((TK_LEFT_X, 476, TK_RIGHT_X, 956), radius=28, fill=(15, 23, 42, 238), outline=(250, 204, 21, 255), width=5)
+    f_q = _font(BOLD_FONT, 34)
+    yq = 506
+    for ln in _wrap_lines(d, poll_q, f_q, max_width=790, max_lines=2):
+        d.text((86, yq), ln, font=f_q, fill=(255, 255, 255, 255))
+        yq += 42
 
-    d.rounded_rectangle((84, 700, 890, 1268), radius=26, fill=(6, 78, 59, 252), outline=(16, 185, 129, 255), width=4)
-    _draw_pill_badge(
-        d, 112, 730, "KOSTENLOSER RECHNER IM PROFIL", _font(BOLD_FONT, 20),
-        (16, 185, 129, 255), (4, 38, 28, 255), max_right=864, height=42,
-    )
-    d.text((112, 796), "getecoback.com/go", font=_font(BOLD_FONT, 55), fill=(255, 255, 255, 255))
+    tile_top = max(yq + 16, 608)
+    tile_bot = 856
+    d.rounded_rectangle((84, tile_top, 468, tile_bot), radius=22, fill=(255, 241, 242, 248), outline=(244, 63, 94, 255), width=4)
+    d.rounded_rectangle((500, tile_top, 890, tile_bot), radius=22, fill=(236, 253, 245, 248), outline=(16, 185, 129, 255), width=4)
+    d.ellipse((104, tile_top + 18, 168, tile_top + 82), fill=(225, 29, 72, 255))
+    d.text((126, tile_top + 28), "1", font=_font(BOLD_FONT, 36), fill=(255, 255, 255, 255))
+    d.ellipse((520, tile_top + 18, 584, tile_top + 82), fill=(5, 150, 105, 255))
+    d.text((542, tile_top + 28), "2", font=_font(BOLD_FONT, 36), fill=(255, 255, 255, 255))
 
-    d.rounded_rectangle((112, 888, 862, 1024), radius=20, fill=(255, 255, 255, 248))
-    d.text((136, 910), "→ Tippe auf @ecobackde", font=_font(BOLD_FONT, 30), fill=(6, 78, 59, 255))
-    d.text((136, 958), "→ Klickbarer Link direkt im Profil!", font=_font(BOLD_FONT, 26), fill=(15, 23, 42, 255))
+    f_opt = _font(BOLD_FONT, 28)
+    y1 = tile_top + 100
+    for ln in _wrap_lines(d, opt1, f_opt, max_width=340, max_lines=2):
+        d.text((104, y1), ln, font=f_opt, fill=(136, 19, 55, 255))
+        y1 += 36
+    y2 = tile_top + 100
+    for ln in _wrap_lines(d, opt2, f_opt, max_width=340, max_lines=2):
+        d.text((520, y2), ln, font=f_opt, fill=(6, 78, 59, 255))
+        y2 += 36
 
-    tool_hint = str(meta.get("card_heading") or "Aktueller Rechner oben auf /go angepinnt")
-    for idx_t, ln in enumerate(_wrap_lines(d, f"✓ Oben angepinnt: {tool_hint}", _font(BOLD_FONT, 24), max_width=730, max_lines=2)):
-        d.text((112, 1056 + idx_t * 33), ln, font=_font(BOLD_FONT, 24), fill=(167, 243, 208, 255))
+    d.text((86, 884), "→ Schreib 1 oder 2 + deinen Tarif in die Kommentare!", font=_font(BOLD_FONT, 23), fill=(250, 204, 21, 255))
+
+    # Compact Bio-Funnel Strip (x=58..916, y=978..1304 <= 1340 TikTok safe zone)
+    d.rounded_rectangle((TK_LEFT_X, 978, TK_RIGHT_X, 1304), radius=26, fill=(6, 78, 59, 250), outline=(16, 185, 129, 255), width=4)
+    d.text((88, 1008), "@ecobackde → Link im Profil", font=_font(BOLD_FONT, 34), fill=(255, 255, 255, 255))
+    d.text((88, 1058), "getecoback.com/go · Kostenloser Rechner", font=_font(BOLD_FONT, 26), fill=(167, 243, 208, 255))
+    tool_hint = str(meta.get("card_heading") or "Eigene Stromkosten & Werte direkt prüfen")[:46]
+    d.text((88, 1104), f"Check: {tool_hint}", font=_font(BOLD_FONT, 23), fill=(209, 250, 229, 255))
     if cta_text:
         _draw_pill_badge(
-            d, 112, 1140, cta_text, _font(BOLD_FONT, 22), skin["pill_bg"], skin["pill_fg"], max_right=864, height=50, radius=25
+            d, 88, 1154, cta_text, _font(BOLD_FONT, 22), skin["pill_bg"], skin["pill_fg"], max_right=884, height=50, radius=25
         )
-        d.text((112, 1210), "Kostenlos · ohne Anmeldung · DE · AT · CH", font=_font(REGULAR_FONT, 20), fill=(209, 250, 229, 255))
+        d.text((88, 1226), "Kostenlos · ohne Anmeldung · DE · AT · CH", font=_font(REGULAR_FONT, 20), fill=(209, 250, 229, 255))
     else:
-        d.text((112, 1192), "Ohne Anmeldung · Deutschland · Österreich · Schweiz", font=_font(REGULAR_FONT, 22), fill=(209, 250, 229, 255))
+        d.text((88, 1196), "Ohne Anmeldung · Deutschland · Österreich · Schweiz", font=_font(BOLD_FONT, 22), fill=(209, 250, 229, 255))
     im.save(out_png)
 
 

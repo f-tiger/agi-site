@@ -177,21 +177,42 @@ def _wrap_lines(
     return lines
 
 
+DANGLING_CAPTION_END_WORDS = {
+    "der", "die", "das", "den", "dem", "des",
+    "ein", "eine", "einen", "einem", "einer", "eines",
+    "dein", "deine", "deinen", "deinem", "mein", "meine",
+    "mit", "für", "im", "in", "am", "an", "auf", "bei", "von", "vom", "zu", "zum", "zur",
+    "als", "und", "oder", "aber", "pro", "je", "ohne", "gegen", "über", "unter",
+    "fette", "teure", "echte", "hohe", "kleine", "große", "günstige", "dagegen",
+}
+
+
 def split_beat_into_subcaptions(beat_text: str, st: float, en: float) -> list[tuple[float, float, str]]:
-    """Split a ~4.5-5.5s spoken beat into 2 punchy 1-2 line sub-captions (~2.2s cadence)."""
+    """Split a spoken beat into 2 punchy 1-2 line sub-captions, never ending part A on a dangling German modifier."""
     clean = re.sub(r"\s+", " ", str(beat_text or "").strip())
     words = clean.split()
     dur = max(0.6, en - st)
-    if len(words) <= 7 or dur < 3.1:
+    if len(words) <= 6 or dur < 2.6:
         return [(round(st, 3), round(en, 3), clean)]
 
-    # Prefer natural German clause boundary near midpoint
+    # Prefer natural German clause boundary near midpoint (35%-68% of words), avoiding lopsided fragments
     mid = len(words) // 2
-    best_split = mid
-    for idx in range(max(3, mid - 3), min(len(words) - 2, mid + 4)):
-        if words[idx - 1].endswith((",", ";", ":", "—", "–", "?")):
+    lo_idx = max(3, int(round(len(words) * 0.35)))
+    hi_idx = min(len(words) - 2, max(lo_idx + 1, int(round(len(words) * 0.68))))
+    best_split = None
+    for idx in range(lo_idx, hi_idx + 1):
+        if words[idx - 1].endswith((",", ";", ":", "—", "–", "?", "!")):
             best_split = idx
             break
+    if best_split is None:
+        best_split = mid
+        for delta in (0, -1, 1, -2, 2):
+            cand = mid + delta
+            if 2 <= cand <= len(words) - 2:
+                tail_tok = re.sub(r"[^a-zäöüß]", "", words[cand - 1].lower())
+                if tail_tok not in DANGLING_CAPTION_END_WORDS:
+                    best_split = cand
+                    break
 
     part_a = " ".join(words[:best_split]).strip()
     part_b = " ".join(words[best_split:]).strip()
@@ -222,10 +243,10 @@ def build_measured_audio_timeline(
     score_index: int,
     work_dir: Path,
 ) -> tuple[Path, list[tuple[float, float]], float]:
-    """Synthesize 5 (or 6) German narration beats, lock into 23.5-30.5s high-APV window, and mix ducked score."""
+    """Synthesize 5 (or 6) brisk German narration beats into high-APV 19-25.5s seamless loop + percussive broadcast bed."""
     active_beats = [str(b).strip() for b in beats if str(b).strip()][:6]
     if len(active_beats) < 5:
-        raise ValueError(f"Expected 5 narration beats for 24-29s Short, got {len(active_beats)}")
+        raise ValueError(f"Expected 5 narration beats for high-APV Short, got {len(active_beats)}")
 
     work_dir.mkdir(parents=True, exist_ok=True)
 
@@ -241,29 +262,34 @@ def build_measured_audio_timeline(
                 check=True,
             )
             samples, _ = sf.read(wav_p, dtype="float32")
+            # Trim excess leading/trailing TTS silence (>35ms) to keep rapid Shorts cadence
+            nz = np.flatnonzero(np.abs(samples) > 0.008)
+            if len(nz) > int(0.2 * SAMPLE_RATE):
+                pad = int(0.03 * SAMPLE_RATE)
+                samples = samples[max(0, int(nz[0]) - pad) : min(len(samples), int(nz[-1]) + pad)]
             arrays.append(samples)
         return arrays, sum(len(a) / SAMPLE_RATE for a in arrays)
 
-    gap_sec, tail_hold = 0.20, 0.58
-    wav_arrays, spoken_sum = _synth_and_measure("+9%")
-    projected_total = 0.20 + spoken_sum + gap_sec * (len(wav_arrays) - 1) + tail_hold
+    lead_in, gap_sec, tail_hold = 0.10, 0.12, 0.16
+    wav_arrays, spoken_sum = _synth_and_measure("+13%")
+    projected_total = lead_in + spoken_sum + gap_sec * (len(wav_arrays) - 1) + tail_hold
 
-    if projected_total > 31.8:
-        gap_sec, tail_hold = 0.15, 0.45
-        wav_arrays, spoken_sum = _synth_and_measure("+18%")
-        projected_total = 0.18 + spoken_sum + gap_sec * (len(wav_arrays) - 1) + tail_hold
-    elif projected_total < 23.2:
-        gap_sec, tail_hold = 0.32, 0.85
-        wav_arrays, spoken_sum = _synth_and_measure("+0%")
-        projected_total = 0.22 + spoken_sum + gap_sec * (len(wav_arrays) - 1) + tail_hold
+    if projected_total > 26.2:
+        lead_in, gap_sec, tail_hold = 0.08, 0.09, 0.12
+        wav_arrays, spoken_sum = _synth_and_measure("+21%")
+        projected_total = lead_in + spoken_sum + gap_sec * (len(wav_arrays) - 1) + tail_hold
+    elif projected_total < 18.2:
+        lead_in, gap_sec, tail_hold = 0.14, 0.20, 0.22
+        wav_arrays, spoken_sum = _synth_and_measure("+3%")
+        projected_total = lead_in + spoken_sum + gap_sec * (len(wav_arrays) - 1) + tail_hold
 
-    if projected_total < 23.2:
-        extra = 23.6 - projected_total
+    if projected_total < 18.2:
+        extra = 18.6 - projected_total
         gap_sec += extra / (len(wav_arrays) + 1)
         tail_hold += extra / (len(wav_arrays) + 1)
 
     intervals: list[tuple[float, float]] = []
-    cursor_sec = 0.20
+    cursor_sec = lead_in
     chunks_measure: list[tuple[int, np.ndarray]] = []
     for arr in wav_arrays:
         dur = len(arr) / SAMPLE_RATE
@@ -273,7 +299,7 @@ def build_measured_audio_timeline(
         chunks_measure.append((int(round(start_s * SAMPLE_RATE)), arr))
         cursor_sec = end_s + gap_sec
 
-    total_duration = round(max(23.4, cursor_sec - gap_sec + tail_hold), 2)
+    total_duration = round(max(18.2, cursor_sec - gap_sec + tail_hold), 2)
     total_samples = int(round(total_duration * SAMPLE_RATE))
     narration = np.zeros(total_samples, dtype=np.float32)
 
@@ -282,27 +308,54 @@ def build_measured_audio_timeline(
         if end_idx > start_idx:
             narration[start_idx:end_idx] = arr[: end_idx - start_idx]
 
+    # Modern kinetic German broadcast bed: warm sub-pulse + soft Rhodes arpeggio + subtle hi-hat tick
     preset = SCORE_PRESETS[score_index % len(SCORE_PRESETS)]
     music = np.zeros(total_samples, dtype=np.float32)
     beat_len = 60.0 / float(preset["bpm"])
     notes = preset["notes"]
+    rng = np.random.default_rng(seed=100 + int(score_index))
     for i, t0 in enumerate(np.arange(0.0, total_duration, beat_len / 2.0)):
         idx0 = int(t0 * SAMPLE_RATE)
-        n = min(int(0.76 * SAMPLE_RATE), total_samples - idx0)
+        n = min(int(0.55 * SAMPLE_RATE), total_samples - idx0)
         if n <= 0:
             break
         t = np.arange(n, dtype=np.float32) / SAMPLE_RATE
         freq = float(notes[i % len(notes)])
-        tone = 0.025 * (np.sin(2 * np.pi * freq * t) + 0.20 * np.sin(4 * np.pi * freq * t)) * np.exp(-6.0 * t)
+        # Warm electric piano harmonic
+        tone = 0.022 * (np.sin(2 * np.pi * freq * t) + 0.18 * np.sin(4 * np.pi * freq * t)) * np.exp(-7.5 * t)
         music[idx0 : idx0 + n] += tone
+        # Gentle sub-bass kick pulse on downbeats
+        if i % 2 == 0:
+            kn = min(int(0.14 * SAMPLE_RATE), total_samples - idx0)
+            kt = np.arange(kn, dtype=np.float32) / SAMPLE_RATE
+            kick_f = 92.0 * np.exp(-16.0 * kt) + 46.0
+            music[idx0 : idx0 + kn] += (0.032 * np.sin(2 * np.pi * np.cumsum(kick_f) / SAMPLE_RATE) * np.exp(-18.0 * kt)).astype(np.float32)
+        # Soft hi-hat micro-tick on offbeats for modern Shorts pace
+        else:
+            hn = min(int(0.035 * SAMPLE_RATE), total_samples - idx0)
+            ht = np.arange(hn, dtype=np.float32) / SAMPLE_RATE
+            hat = rng.normal(0.0, 1.0, hn).astype(np.float32)
+            hat = np.diff(hat, prepend=hat[0]) * 0.008 * np.exp(-65.0 * ht)
+            music[idx0 : idx0 + hn] += hat
 
-    win = max(1, int(0.08 * SAMPLE_RATE))
+    # Subtle 55ms scene-cut kinetic tick/whoosh at each new beat transition (keeps attention locked)
+    sfx = np.zeros(total_samples, dtype=np.float32)
+    for st_s, _ in intervals[1:]:
+        idx_cut = max(0, int(round((st_s - 0.05) * SAMPLE_RATE)))
+        sn = min(int(0.065 * SAMPLE_RATE), total_samples - idx_cut)
+        if sn > 10:
+            st_t = np.arange(sn, dtype=np.float32) / SAMPLE_RATE
+            sweep_f = 340.0 + 780.0 * (st_t / 0.065)
+            whoosh = 0.040 * np.sin(2 * np.pi * np.cumsum(sweep_f) / SAMPLE_RATE) * np.sin(np.pi * st_t / 0.065)
+            sfx[idx_cut : idx_cut + sn] += whoosh.astype(np.float32)
+
+    win = max(1, int(0.07 * SAMPLE_RATE))
     env = np.convolve(np.abs(narration), np.ones(win, dtype=np.float32) / win, mode="same")
-    duck = np.where(env > 0.014, 0.32, 0.85).astype(np.float32)
+    duck = np.where(env > 0.014, 0.28, 0.80).astype(np.float32)
     t_axis = np.arange(total_samples, dtype=np.float32) / SAMPLE_RATE
-    fade = np.minimum(1.0, np.minimum(t_axis / 0.18, np.maximum(0.0, (total_duration - t_axis) / 0.45)))
+    fade = np.minimum(1.0, np.minimum(t_axis / 0.08, np.maximum(0.0, (total_duration - t_axis) / 0.10)))
 
-    mixed = np.clip((narration * 0.95 + music * duck) * fade, -0.97, 0.97)
+    mixed = np.clip((narration * 0.96 + music * duck + sfx) * fade, -0.97, 0.97)
     mix_wav = work_dir / "master_mix.wav"
     sf.write(mix_wav, mixed, SAMPLE_RATE)
     return mix_wav, intervals, total_duration
@@ -699,64 +752,227 @@ def render_scene3_browser_overlay(meta: dict, angle_index: int, out_png: Path, u
     im.save(out_png)
 
 
+def _derive_debate_options(meta: dict) -> tuple[str, str, str]:
+    """Build crisp 1-vs-2 German viewer comment debate prompt & options from episode metadata."""
+    q = str(meta.get("comment_poll_question") or "").strip()
+    opt1 = str(meta.get("poll_option_1") or "").strip()
+    opt2 = str(meta.get("poll_option_2") or "").strip()
+    if not opt1:
+        raw_l = str(meta.get("card_left_label") or meta.get("card_left_value") or "Option A").strip()
+        opt1 = raw_l.title() if raw_l.isupper() else raw_l
+    if not opt2:
+        raw_r = str(meta.get("card_right_label") or meta.get("card_right_value") or "Option B").strip()
+        opt2 = raw_r.title() if raw_r.isupper() else raw_r
+    if not q:
+        q = "DEINE WAHL? 1 ODER 2 IN DIE KOMMENTARE!"
+    return q[:46], opt1[:24], opt2[:24]
+
+
+def _extract_numeric_magnitude(text: str) -> float | None:
+    m = re.search(r"(\d+(?:[.,]\d+)?)", str(text or ""))
+    if not m:
+        return None
+    try:
+        return float(m.group(1).replace(",", "."))
+    except ValueError:
+        return None
+
+
+def render_scene3_animated_proof_mp4(
+    meta: dict,
+    angle_index: int,
+    dur_sec: float,
+    out_mp4: Path,
+    *,
+    width: int = 836,
+    height: int = 976,
+    fps: int = 25,
+) -> Path:
+    """Render an animated 2x-crisp Euro-Comparison Motion Dashboard MP4 (used when S3 has no live calculator or overflows)."""
+    skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
+    frames_dir = out_mp4.parent / "_s3_anim_frames"
+    frames_dir.mkdir(parents=True, exist_ok=True)
+    for old in frames_dir.glob("*.png"):
+        old.unlink(missing_ok=True)
+
+    left_label = str(meta.get("card_left_label") or "OPTION A · TEUER").upper()[:24]
+    left_val = str(meta.get("card_left_value") or "444 € / Winter")[:24]
+    left_sub = str(meta.get("card_left_sub") or "Typische Kostenfalle im deutschen Winter-Alltag.")[:76]
+    right_label = str(meta.get("card_right_label") or "SIEGER · SPARSAM").upper()[:24]
+    right_val = str(meta.get("midpoint_badge_hero") or meta.get("card_right_value") or "148 € / Winter")[:24]
+    right_sub = str(meta.get("card_right_sub") or "Realistischer Praxiswert mit eigenem Tarif geprüft.")[:76]
+    bullets = [str(b).strip() for b in (meta.get("takeaway_bullets") or []) if str(b).strip()][:2]
+    if not bullets:
+        bullets = [
+            "Reale Laufzeit und Raumtemperatur bestimmen deine echten Kosten.",
+            "Eigenen Stromtarif in ct/kWh kostenlos auf getecoback.com/go prüfen.",
+        ]
+    heading = str(meta.get("card_heading") or "Echter Kosten- & Praxis-Vergleich")[:44]
+
+    n_left = _extract_numeric_magnitude(left_val)
+    n_right = _extract_numeric_magnitude(right_val)
+    if n_left and n_right and max(n_left, n_right) > 0:
+        hi = max(n_left, n_right)
+        ratio_left = max(0.28, min(1.0, n_left / hi))
+        ratio_right = max(0.22, min(1.0, n_right / hi))
+    else:
+        ratio_left, ratio_right = 0.96, 0.42
+
+    total_frames = max(18, int(round(dur_sec * 12)))  # 12fps key animation smoothly upsampled to 25fps
+    bar_max_w = width - 96
+
+    f_tag = _font(BOLD_FONT, 20)
+    f_hdr = _font(BOLD_FONT, 32)
+    f_lbl = _font(BOLD_FONT, 22)
+    f_big = _font(BOLD_FONT, 46)
+    f_sub = _font(REGULAR_FONT, 22)
+    f_bul = _font(BOLD_FONT, 23)
+
+    for fi in range(total_frames):
+        p = fi / max(1, total_frames - 1)
+        # Smooth cubic ease-out for bar growth (0 -> 0.55) + gentle winner highlight pulse (0.55 -> 1.0)
+        grow_a = min(1.0, p / 0.42)
+        ease_a = 1.0 - (1.0 - grow_a) ** 3
+        grow_b = max(0.0, min(1.0, (p - 0.14) / 0.44))
+        ease_b = 1.0 - (1.0 - grow_b) ** 3
+        pulse = 0.5 + 0.5 * float(np.sin(p * 4.0 * np.pi)) if np is not None else 0.5
+
+        im = Image.new("RGB", (width, height), (248, 250, 252))
+        d = ImageDraw.Draw(im)
+
+        # Crisp white dashboard header strip
+        d.rectangle((0, 0, width, 126), fill=(15, 23, 42))
+        hdr_tag = "LIVE-DATEN · KOSTEN-CHECK"
+        hdr_tag_w = int(d.textlength(hdr_tag, font=f_tag)) + 34
+        d.rounded_rectangle((32, 22, min(width - 32, 32 + hdr_tag_w), 56), radius=16, fill=skin["pill_bg"][:3])
+        d.text((48, 28), hdr_tag, font=f_tag, fill=skin["pill_fg"][:3])
+        for ln in _wrap_lines(d, heading, f_hdr, max_width=width - 64, max_lines=1):
+            d.text((32, 70), ln, font=f_hdr, fill=(255, 255, 255))
+
+        # Card A (High Cost / Trap) with animated coral bar
+        d.rounded_rectangle((28, 152, width - 28, 412), radius=24, fill=(255, 241, 242), outline=(244, 63, 94), width=3)
+        d.rounded_rectangle((48, 174, 48 + min(width - 120, int(d.textlength(left_label, font=f_lbl)) + 36), 210), radius=12, fill=(225, 29, 72))
+        d.text((65, 180), left_label, font=f_lbl, fill=(255, 255, 255))
+        d.text((48, 226), left_val, font=f_big, fill=(136, 19, 55))
+        # Bar track + animated fill
+        d.rounded_rectangle((48, 294, width - 48, 330), radius=14, fill=(254, 205, 211))
+        w_a = max(28, int(bar_max_w * ratio_left * ease_a))
+        d.rounded_rectangle((48, 294, 48 + w_a, 330), radius=14, fill=(225, 29, 72))
+        for idx_l, ln in enumerate(_wrap_lines(d, left_sub, f_sub, max_width=width - 96, max_lines=2)):
+            d.text((48, 344 + idx_l * 28), ln, font=f_sub, fill=(71, 85, 105))
+
+        # Card B (Winner / Reality) with animated emerald/sky bar & pulsing border
+        border_w = 5 if pulse > 0.5 else 3
+        d.rounded_rectangle((28, 434, width - 28, 708), radius=24, fill=(236, 253, 245), outline=(5, 150, 105), width=border_w)
+        d.rounded_rectangle((48, 456, 48 + min(width - 300, int(d.textlength(right_label, font=f_lbl)) + 36), 492), radius=12, fill=(5, 150, 105))
+        d.text((65, 462), right_label, font=f_lbl, fill=(255, 255, 255))
+        if p >= 0.35:
+            f_win = _font(BOLD_FONT, 17)
+            win_txt = "✓ PRAXIS-SIEGER"
+            win_w = int(d.textlength(win_txt, font=f_win)) + 32
+            d.rounded_rectangle((width - 48 - win_w, 456, width - 48, 492), radius=12, fill=(250, 204, 21))
+            d.text((width - 48 - win_w + 16, 464), win_txt, font=f_win, fill=(15, 23, 42))
+        d.text((48, 508), right_val, font=f_big, fill=(6, 78, 59))
+        d.rounded_rectangle((48, 578, width - 48, 614), radius=14, fill=(167, 243, 208))
+        w_b = max(28, int(bar_max_w * ratio_right * ease_b))
+        d.rounded_rectangle((48, 578, 48 + w_b, 614), radius=14, fill=(5, 150, 105))
+        for idx_r, ln in enumerate(_wrap_lines(d, right_sub, f_sub, max_width=width - 96, max_lines=2)):
+            d.text((48, 628 + idx_r * 28), ln, font=f_sub, fill=(30, 41, 59))
+
+        # Bottom crisp takeaways (2-row proof box, zero clipping)
+        d.rounded_rectangle((28, 730, width - 28, height - 24), radius=22, fill=(255, 255, 255), outline=(203, 213, 225), width=2)
+        yb = 752
+        for b_txt in bullets:
+            for ln in _wrap_lines(d, f"▸ {b_txt}", f_bul, max_width=width - 96, max_lines=2):
+                d.text((48, yb), ln, font=f_bul, fill=(15, 23, 42))
+                yb += 32
+            yb += 14
+
+        im.save(frames_dir / f"f_{fi:04d}.png")
+
+    subprocess.run(
+        [
+            "ffmpeg", "-v", "error", "-y",
+            "-framerate", "12",
+            "-i", str(frames_dir / "f_%04d.png"),
+            "-vf", f"fps={fps},format=yuv420p",
+            "-t", f"{dur_sec + 0.3:.3f}",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-movflags", "+faststart",
+            str(out_mp4),
+        ],
+        check=True,
+    )
+    return out_mp4
+
+
 def render_scene4_endcard_overlay(meta: dict, angle_index: int, out_png: Path, cta_text: str = "") -> None:
-    """Transparent RGBA High-Converting Bio-Funnel Action Card (`@ecobackde -> getecoback.com/go`) + Rechner #XX capsule."""
+    """Open-Footage Interactive 1-vs-2 Debate & Seamless Loop Closer (kills 5s textbook wall & fake 'Oben angepinnt')."""
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     skin = FORMAT_SKINS[angle_index % len(FORMAT_SKINS)]
     raw_code = str(meta.get("short_code") or "").strip().lstrip("#")
     norm_code = f"{int(raw_code):02d}" if (raw_code.isascii() and raw_code.isdigit()) else raw_code
+    poll_q, opt1, opt2 = _derive_debate_options(meta)
 
-    d.rounded_rectangle((56, 168, 924, 1282), radius=32, fill=(255, 255, 255, 244), outline=skin["card_border"], width=5)
+    # Top open-footage gradient scrim only (leaves y=180..450 sharp live Veo video visible!)
+    for y in range(0, 260):
+        alpha = int(max(0.0, 118.0 * (1.0 - (y / 260.0) ** 1.3)))
+        d.line([(0, y), (1080, y)], fill=(10, 16, 28, alpha))
+
+    brand_x0 = draw_site_brand_badge(d)
     _draw_pill_badge(
-        d, 88, 200, f"30-SEKUNDEN-FAZIT · {skin['badge']}", _font(BOLD_FONT, 20), skin["pill_bg"], skin["pill_fg"], max_right=892, height=44
+        d, 58, 132, "DEINE MEINUNG? · 1 ODER 2", _font(BOLD_FONT, 22),
+        (250, 204, 21, 252), (15, 23, 42, 255), max_right=brand_x0 - 14, height=46, radius=23,
     )
 
-    takeaway_title = str(meta.get("takeaway_headline") or "Erst messen, dann gezielt sparen")
-    yt = 264
-    for ln in _wrap_lines(d, takeaway_title, _font(BOLD_FONT, 40), max_width=780, max_lines=2):
-        d.text((88, yt), ln, font=_font(BOLD_FONT, 40), fill=(15, 23, 42, 255))
-        yt += 48
+    # Compact floating 1-vs-2 Comment Debate Card (y=470..948, translucent modern broadcast card)
+    d.rounded_rectangle((56, 470, 924, 948), radius=30, fill=(15, 23, 42, 236), outline=(250, 204, 21, 255), width=5)
+    f_q = _font(BOLD_FONT, 36)
+    yq = 502
+    for ln in _wrap_lines(d, poll_q, f_q, max_width=810, max_lines=2):
+        d.text((88, yq), ln, font=f_q, fill=(255, 255, 255, 255))
+        yq += 44
 
-    bullets = (meta.get("takeaway_bullets") or [
-        "Reale Laufzeit und Raumtemperatur bestimmen die kWh.",
-        "Eigenen Stromtarif in ct/kWh kostenlos gegenprüfen.",
-    ])[:2]
-    yb = max(yt + 12, 378)
-    f_bul = _font(BOLD_FONT, 28)
-    for b_txt in bullets:
-        d.rounded_rectangle((88, yb, 892, yb + 120), radius=18, fill=(241, 245, 249, 255), outline=(203, 213, 225, 255), width=2)
-        ly = yb + 20
-        for ln in _wrap_lines(d, f"✓  {b_txt}", f_bul, max_width=760, max_lines=2):
-            d.text((110, ly), ln, font=f_bul, fill=(30, 41, 59, 255))
-            ly += 37
-        yb += 136
+    # Side-by-side voting tiles [1] vs [2]
+    tile_top = max(yq + 18, 608)
+    tile_bot = 858
+    d.rounded_rectangle((84, tile_top, 474, tile_bot), radius=24, fill=(255, 241, 242, 248), outline=(244, 63, 94, 255), width=4)
+    d.rounded_rectangle((506, tile_top, 896, tile_bot), radius=24, fill=(236, 253, 245, 248), outline=(16, 185, 129, 255), width=4)
 
-    d.rounded_rectangle((84, 694, 896, 1260), radius=28, fill=(6, 78, 59, 252), outline=(16, 185, 129, 255), width=4)
-    _draw_pill_badge(
-        d, 116, 724, "KOSTENLOSER RECHNER & GEPRÜFTE GERÄTE", _font(BOLD_FONT, 20), (16, 185, 129, 255), (4, 38, 28, 255), max_right=868, height=42
-    )
-    d.text((116, 786), "getecoback.com/go", font=_font(BOLD_FONT, 58), fill=(255, 255, 255, 255))
+    d.ellipse((106, tile_top + 20, 174, tile_top + 88), fill=(225, 29, 72, 255))
+    d.text((129, tile_top + 32), "1", font=_font(BOLD_FONT, 38), fill=(255, 255, 255, 255))
+    d.ellipse((528, tile_top + 20, 596, tile_top + 88), fill=(5, 150, 105, 255))
+    d.text((551, tile_top + 32), "2", font=_font(BOLD_FONT, 38), fill=(255, 255, 255, 255))
 
-    d.rounded_rectangle((116, 876, 864, 1010), radius=20, fill=(255, 255, 255, 248))
-    d.text((142, 896), "→ Tippe unten auf @ecobackde", font=_font(BOLD_FONT, 31), fill=(6, 78, 59, 255))
-    profile_line = (
-        f"→ Link im Profil · Rechner #{norm_code} öffnen!"
+    f_opt = _font(BOLD_FONT, 30)
+    y1 = tile_top + 106
+    for ln in _wrap_lines(d, opt1, f_opt, max_width=344, max_lines=2):
+        d.text((106, y1), ln, font=f_opt, fill=(136, 19, 55, 255))
+        y1 += 38
+    y2 = tile_top + 106
+    for ln in _wrap_lines(d, opt2, f_opt, max_width=344, max_lines=2):
+        d.text((528, y2), ln, font=f_opt, fill=(6, 78, 59, 255))
+        y2 += 38
+
+    d.text((88, 882), "→ Schreib 1 oder 2 + deinen Strompreis (ct/kWh)!", font=_font(BOLD_FONT, 25), fill=(250, 204, 21, 255))
+
+    # Sleek Compact Profile-Link Strip (y=972..1280, NO fake "Oben angepinnt" text!)
+    d.rounded_rectangle((56, 972, 924, 1280), radius=28, fill=(6, 78, 59, 248), outline=(16, 185, 129, 255), width=4)
+    profile_hdr = (
+        f"@ecobackde → Link im Profil · Rechner #{norm_code}"
         if norm_code
-        else "→ Klickbarer Link direkt im Kanalprofil!"
+        else "@ecobackde → Link im Kanalprofil öffnen"
     )
-    d.text((142, 944), profile_line, font=_font(BOLD_FONT, 27), fill=(15, 23, 42, 255))
-
-    tool_hint = str(meta.get("card_heading") or "Aktueller Rechner oben auf /go angepinnt")
-    for idx_t, ln in enumerate(_wrap_lines(d, f"✓ Oben angepinnt: {tool_hint}", _font(BOLD_FONT, 25), max_width=740, max_lines=2)):
-        d.text((116, 1038 + idx_t * 34), ln, font=_font(BOLD_FONT, 25), fill=(167, 243, 208, 255))
+    d.text((92, 1004), profile_hdr, font=_font(BOLD_FONT, 32), fill=(255, 255, 255, 255))
+    tool_label = str(meta.get("card_heading") or "Kostenloser Online-Rechner ohne Anmeldung")[:46]
+    d.text((92, 1056), f"Rechner: {tool_label}", font=_font(BOLD_FONT, 26), fill=(167, 243, 208, 255))
     if cta_text:
         _draw_pill_badge(
-            d, 116, 1126, cta_text, _font(BOLD_FONT, 23), skin["pill_bg"], skin["pill_fg"], max_right=868, height=52, radius=26
+            d, 92, 1116, cta_text, _font(BOLD_FONT, 23), skin["pill_bg"], skin["pill_fg"], max_right=888, height=50, radius=25
         )
-        d.text((116, 1200), "Kostenlos · ohne Anmeldung · DE · AT · CH", font=_font(REGULAR_FONT, 21), fill=(209, 250, 229, 255))
+        d.text((92, 1192), "Kostenlos · ohne Anmeldung · DE · AT · CH", font=_font(REGULAR_FONT, 22), fill=(209, 250, 229, 255))
     else:
-        d.text((116, 1184), "Ohne Anmeldung · Deutschland · Österreich · Schweiz", font=_font(REGULAR_FONT, 23), fill=(209, 250, 229, 255))
+        d.text((92, 1152), "Kostenlos · ohne Anmeldung · DE · AT · CH", font=_font(BOLD_FONT, 24), fill=(209, 250, 229, 255))
 
     _draw_shortcode_bridge_capsule(d, meta, angle_index)
     im.save(out_png)
@@ -987,20 +1203,56 @@ def render_hybrid_short(
     d_s3 = max(3.5, round(s3_end - s2_end, 3))
     d_s4 = max(2.2, round(total_dur - (d_s1a + d_s1b + d_s2 + d_s3), 3))
 
-    # 2. Record real 2x retina Playwright mobile UI walkthrough for Scene 3
+    # 2. Record real 2x retina Playwright mobile calculator walkthrough for Scene 3;
+    #    automatically fall back to crisp Animated Euro-Proof Motion Dashboard if the page lacks
+    #    a real interactive calculator, overflows horizontally (>12px), or Playwright is unavailable.
     script_cjs = capture_script_path or (Path(__file__).resolve().parent / "capture_page_demo.cjs")
     ui_dir = work_dir / "ui_rec"
-    subprocess.run(
-        [
-            "node",
-            str(script_cjs),
-            f"--route={route}",
-            f"--out={ui_dir}",
-            f"--duration={max(4.5, d_s3 + 0.6):.2f}",
-        ],
-        check=True,
-    )
-    ui_meta = json.loads((ui_dir / "ui_capture.json").read_text(encoding="utf-8"))
+    ui_dir.mkdir(parents=True, exist_ok=True)
+    ui_meta: dict = {}
+    cap_ok = False
+    try:
+        proc_ui = subprocess.run(
+            [
+                "node",
+                str(script_cjs),
+                f"--route={route}",
+                f"--out={ui_dir}",
+                f"--duration={max(4.2, d_s3 + 0.5):.2f}",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        cap_json = ui_dir / "ui_capture.json"
+        if proc_ui.returncode == 0 and cap_json.is_file():
+            ui_meta = json.loads(cap_json.read_text(encoding="utf-8"))
+            cap_ok = bool(
+                ui_meta.get("videoPath")
+                and Path(str(ui_meta["videoPath"])).is_file()
+                and ui_meta.get("interactedCalculator")
+                and int(ui_meta.get("horizontalOverflowPx") or 0) <= 12
+            )
+    except Exception:
+        cap_ok = False
+
+    if cap_ok:
+        ui_meta["mode"] = "live_calculator"
+    else:
+        proof_mp4 = ui_dir / "animated_proof_2x.mp4"
+        render_scene3_animated_proof_mp4(meta, angle_index, max(4.2, d_s3 + 0.4), proof_mp4)
+        ui_meta = {
+            **ui_meta,
+            "videoPath": str(proof_mp4),
+            "offsetSec": 0.0,
+            "durationSec": round(max(4.2, d_s3 + 0.4), 2),
+            "width": 836,
+            "height": 976,
+            "route": route,
+            "mode": "animated_proof_dashboard",
+            "horizontalOverflowPx": 0,
+            "fillsSlot": True,
+        }
 
     # Prepare offline fallback daylight canvases (used only when Veo clips are absent)
     fb_a = work_dir / "fallback_daylight_a.png"
@@ -1044,7 +1296,7 @@ def render_hybrid_short(
     seg_s2 = work_dir / "seg_s2.mp4"
     _overlay_png_on_video(bg_s2, ov_s2, d_s2, seg_s2, transition=transition, entrance=entrance)
 
-    # 6. Segment 3: Frosted moving footage backdrop + 2x retina Playwright live calculator card
+    # 6. Segment 3: Frosted moving footage backdrop + live calculator OR animated Euro-proof dashboard
     bg_s3 = work_dir / "bg_s3.mp4"
     _prepare_broll_video_source(clip_b_src or clip_a_src, fb_a, d_s3, bg_s3, crop_mode="frosted_glass")
     ov_s3 = work_dir / "ov_s3_browser.png"
@@ -1096,9 +1348,9 @@ def render_hybrid_short(
         check=True,
     )
 
-    # 7. Segment 4: Frosted moving footage backdrop + `@ecobackde -> getecoback.com/go` conversion card
+    # 7. Segment 4: Crisp live footage backdrop + open-footage 1-vs-2 Debate & Seamless Loop Closer
     bg_s4 = work_dir / "bg_s4.mp4"
-    _prepare_broll_video_source(clip_a_src or clip_b_src, fb_b, d_s4, bg_s4, crop_mode="frosted_glass")
+    _prepare_broll_video_source(clip_a_src or clip_b_src, fb_b, d_s4, bg_s4, crop_mode="punch_in")
     ov_s4 = work_dir / "ov_s4_endcard.png"
     render_scene4_endcard_overlay(meta, angle_index, ov_s4, cta_text=cta_line_for(pack))
     seg_s4 = work_dir / "seg_s4.mp4"

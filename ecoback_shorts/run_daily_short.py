@@ -3,6 +3,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 import time
 import xml.etree.ElementTree as ET
@@ -54,7 +55,7 @@ VERIFIED_DPP_BRANDS_PATH = (
 BASE_URL = "https://getecoback.com"
 BIO_GO_URL = "https://getecoback.com/go"
 BIO_GO_YOUTUBE_URL = "https://getecoback.com/go-youtube"
-PIPELINE_VERSION = "hybrid-cinema-26s-v3"
+PIPELINE_VERSION = "hybrid-retention-loop-v4"
 PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT", "bpj-website-510603").strip() or "bpj-website-510603"
 
 ECOBACK_SITE_DIRS = [
@@ -120,7 +121,7 @@ WINTER_HIGH_INTENT_RE = re.compile(
     r"feuchte-entfeuchtung|waeschetrockner-oder-luftentfeuchter|heizung-\d+-qm|luftentfeuchter|"
     r"adsorptionsentfeuchter|fenstergummi|rollladenkasten|peltier|glassvac|"
     r"heizluefter|smarte-heizkoerperthermostate|infrarotheizung|heizdecke|"
-    r"waermedecke|heizkosten|waesche-trocknen|beheizter-waeschestaender",
+    r"waermedecke|heizkosten|waesche-trocknen|balkonkraftwerk.*speicher|comfee-mddf|meaco",
     re.I,
 )
 
@@ -136,54 +137,61 @@ SUMMER_PRIORITY_RE = re.compile(
     re.I,
 )
 
-# Empirical channel winner benchmark (yGdM8JrY268, 645 views / 17h #1 Short):
-# High-Euro winter comparison/calculator pages dramatically beat penny-stakes trivia.
+# Empirical channel winner benchmark (yGdM8JrY268 #1: 628 views; J95lCNpMt7I #2: 385 views):
+# High-Euro winter comparison/calculator pages dramatically beat penny-stakes trivia (23-105 views).
 HIGH_EURO_DUEL_RE = re.compile(
     r"vergleich|oder-|vs-|heizkosten|waeschetrockner|stromvergleich|stromkosten-rechner|"
     r"koenighaus|meaco-dd8l|meacodry|trotec-ttk|smarte-heizkoerperthermostate|"
-    r"infrarotheizung-ratgeber|luftentfeuchter-keller|heizluefter-stromverbrauch",
+    r"infrarotheizung-ratgeber|luftentfeuchter-keller|heizluefter-stromverbrauch|"
+    r"adsorptionsentfeuchter-vs-kompressor|balkonkraftwerk.*speicher|comfee-mddf",
     re.I,
 )
 
 LOW_PAIN_MICRO_RE = re.compile(
-    r"lichterkette|kuehlschrank-abtauen|backofen|wasserkocher|toaster|standby",
+    r"lichterkette|kuehlschrank-abtauen|backofen|wasserkocher|toaster|standby|"
+    r"beheizter-waeschestaender|kaffeemaschine|mikrowelle|spuelmaschine|gluehbirne|led-lampe",
     re.I,
 )
+
+# Weighted voice rotation favoring empirical top performers (ConradNeural 317 avg & KatjaNeural 213 avg = 75%)
+# while strictly alternating every run to satisfy Gate 4 anti-clone checks.
+VOICE_WEIGHTED_CYCLE = [0, 1, 0, 1, 2, 1, 0, 3]
 
 ANGLES = [
     {
         "index": 0,
-        "name": "Euro-Kostencheck & Stromrechnung",
+        "name": "Euro-Schock-Check (Winterrechnung)",
         "instruction": (
-            "Format 0 — Euro-Kostencheck: Open with a surprising real Euro/kWh household cost contrast in the first 3 words. "
-            "Walk crisply through Watt × reale Laufzeit [h] × Stromtarif [ct/kWh] = Euro-Betrag "
-            "and direct viewers to verify their own room & tariff via @ecobackde -> getecoback.com/go."
+            "Format 0 — Euro-Schock-Check: Open in the FIRST 3 WORDS with a concrete winter/annual Euro contrast "
+            "(never tiny hourly cents when winter/annual € is derivable from the dossier). "
+            "Contrast naive expectation vs. real kWh × 37 ct/kWh bill, and end with a crisp 1-vs-2 debate prompt."
         ),
     },
     {
         "index": 1,
         "name": "Praxis-Duell A vs. B (Entscheidung)",
         "instruction": (
-            "Format 1 — Praxis-Duell A vs. B: Pit two concrete household methods or appliance classes "
-            "head-to-head using exact physical numbers from the page (e.g. Kompressor-Luftentfeuchter vs. "
-            "Wärmepumpentrockner, Stoßlüften vs. Kippfenster, Infrarot vs. Heizlüfter) and give a clear winner boundary."
+            "Format 1 — Praxis-Duell A vs. B: Pit two concrete household options head-to-head in the first 3 words "
+            "(e.g. Kompressor vs. Adsorption, Heizlüfter vs. Split-Klima, Infrarot vs. Heizkörper) with exact Euro/kWh "
+            "numbers from the dossier, declare the clear winner boundary, and ask viewers to vote 1 or 2 in comments."
         ),
     },
     {
         "index": 2,
         "name": "Mythos vs. Bauphysik (Typischer Mieter-Fehler)",
         "instruction": (
-            "Format 2 — Mythos vs. Bauphysik: Expose 1 costly misconception or optimistic brochure lab condition "
-            "(e.g. 30 °C / 80 % r.F. lab test vs. real 10–18 °C German winter room/cellar), "
-            "backed by exact numbers from the dossier."
+            "Format 2 — Mythos vs. Bauphysik: Attack 1 expensive German tenant myth or optimistic 30 °C brochure lab claim "
+            "in the first 3 words (e.g. 'Prospekt-Lüge:', 'Schimmel-Falle bei 14 °C:'), prove the real physics/Euro cost "
+            "from the dossier, and trigger a 1-vs-2 opinion vote in comments."
         ),
     },
     {
         "index": 3,
-        "name": "30-Sekunden-Messprotokoll & Richtwerte",
+        "name": "Faktencheck-Grenze (Kauf-Stopp-Regel)",
         "instruction": (
-            "Format 3 — 30-Sekunden-Messprotokoll: Deliver crisp, save-worthy German engineering corridors "
-            "(exact % r.F., °C, W/m², dB(A), or L/Tag threshold) and show how to check verified models via getecoback.com/go."
+            "Format 3 — Faktencheck-Grenze: Open with a sharp 'Nicht kaufen, bevor du diese Zahl kennst:' threshold "
+            "(exact € / °C / % r.F. / Watt limit from the dossier), show when an appliance actually pays off vs. wastes money, "
+            "and close with a crisp 1-vs-2 comment vote."
         ),
     },
 ]
@@ -469,8 +477,9 @@ def ensure_above_fold_description(
     has_calculator: bool = True,
     short_code: str = "",
     question_lead: str = "",
+    related_video_id: str | None = None,
 ) -> str:
-    """Place the UTM-attributed /go-youtube hub & canonical guide above the fold on line 1."""
+    """Place the UTM-attributed /go-youtube hub, canonical guide, and optional Related Video bridge above the fold."""
     clean = str(desc or "").strip()
     first_lines = "\n".join(clean.splitlines()[:3])
     if BIO_GO_YOUTUBE_URL in first_lines and target_url in clean:
@@ -482,6 +491,11 @@ def ensure_above_fold_description(
         else f"📲 Alle Checks{code_tag} & geprüften Geräte aus diesem Short: {BIO_GO_YOUTUBE_URL}"
     )
     header = f"{lead}\n📐 Direkter Fachratgeber: {target_url}"
+    rel_vid = str(
+        related_video_id if related_video_id is not None else os.environ.get("YOUTUBE_RELATED_VIDEO_ID", "")
+    ).strip()
+    if rel_vid and re.fullmatch(r"[A-Za-z0-9_-]{6,20}", rel_vid):
+        header = f"{header}\n🎥 Ausführlicher Live-Rechner-Test (klickbare Links): https://www.youtube.com/watch?v={rel_vid}"
     q_clean = re.sub(r"\s+", " ", str(question_lead or "")).strip()
     if q_clean and q_clean.lower() not in clean.lower():
         header = f"{header}\n🔎 Kurz-Antwort: {q_clean}"
@@ -491,7 +505,7 @@ def ensure_above_fold_description(
 
 
 def ensure_beat5_short_code(beats: list[str], short_code: str) -> list[str]:
-    """Ensure Beat 5 spoken CTA crisply states the 2-digit Rechner short_code."""
+    """Ensure Beat 5 spoken closer stays snappy (~2.8s), invites 1-vs-2 comments, and states Rechner Nummer XX."""
     out = [str(b).strip() for b in beats if str(b).strip()]
     code = str(short_code or "").strip()
     if not out or not code:
@@ -503,7 +517,7 @@ def ensure_beat5_short_code(beats: list[str], short_code: str) -> list[str]:
     )
     if has_code and "@ecobackde" in last.lower():
         return out
-    out[-1] = f"Tippe auf @ecobackde — Link im Profil, Rechner Nummer {code}, kostenlos mit eigenen Werten prüfen."
+    out[-1] = f"1 oder 2? Schreib's rein! Rechner Nummer {code} im @ecobackde Profil."
     return out
 
 
@@ -592,7 +606,7 @@ def _commercial_tier_score(
     month: int | None = None,
     empirical_domain_deltas: dict[str, int] | None = None,
 ) -> tuple[int, int, str]:
-    """Rank high-converting money pages (Amazon.de /dp/ASIN Schnell-Checks + live calculators) FIRST."""
+    """Rank high-converting winter calculator + /dp/ money pages FIRST while hard-purging penny-stakes trivia."""
     now_month = month if month is not None else datetime.now(timezone.utc).month
     is_winter = now_month in {10, 11, 12, 1, 2, 3}
     summer_only = bool(re.search(r"btu|klima|hitze|kuehl|kühl|sommer", url, re.I))
@@ -605,33 +619,36 @@ def _commercial_tier_score(
 
     points = 0
     if has_dp or has_schnellcheck:
-        points += 5
+        points += 6
     if has_calc:
-        points += 4
+        points += 8
+    elif html_text:
+        # Avoid dull text-only articles (like clipped non-calculator guides) whenever calculator pages are eligible
+        points -= 8
     if MOISTURE_VERTICAL_RE.search(url) and not summer_only:
         points += 6
     dom = classify_topic_domain(url)
     if is_winter:
         if WINTER_HIGH_INTENT_RE.search(url) and not summer_only:
-            points += 5
+            points += 6
         elif WINTER_PRIORITY_RE.search(url) and not summer_only:
             points += 2
         elif summer_only:
-            points -= 6
+            points -= 10
         if HIGH_EURO_DUEL_RE.search(url) and not summer_only:
-            points += 4
+            points += 6
         if LOW_PAIN_MICRO_RE.search(url):
-            points -= 6
-        # Empirical @ecobackde Shorts winter distribution (2026-12 GA4/RSS audit):
-        # radiator_thermostat (2.22x median, 289.2 avg) & ventilation_mold (1.50x, 196.0 avg)
-        # strongly outperform power_tariff_water (0.18x, 23.0 avg).
+            points -= 18
+        # Empirical @ecobackde Shorts winter distribution (2026-12-25 RSS/GA4/D1 audit):
+        # radiator_thermostat (289.2 avg, max 628) & ventilation_mold (196.0 avg, max 230)
+        # crush power_tariff_water (23.0 avg) & penny-stakes laundry trivia (66-105 views).
         if not summer_only:
             if dom == "radiator_thermostat":
-                points += 3
+                points += 5
             elif dom == "ventilation_mold":
-                points += 2
+                points += 4
             elif dom == "power_tariff_water":
-                points -= 2
+                points -= 4
     else:
         if SUMMER_PRIORITY_RE.search(url):
             points += 4
@@ -641,7 +658,7 @@ def _commercial_tier_score(
         if isinstance(raw_delta, int):
             points += max(-3, min(4, raw_delta))
 
-    return (-points, 0 if has_dp else 1, url)
+    return (-points, 0 if (has_dp and has_calc) else (1 if has_dp else 2), url)
 
 
 def discover_landing_urls() -> list[str]:
@@ -840,13 +857,19 @@ def pick_next_production_plan(
     def _is_cooling_page(u: str, dom: str) -> bool:
         if dom == "cooling_summer":
             return True
+        if MOISTURE_VERTICAL_RE.search(u) or WINTER_HIGH_INTENT_RE.search(u):
+            return False
         if u not in cooling_cache:
             verdict = False
             local = _find_local_html_for_url(u)
             if local is not None:
-                text = local.read_text(encoding="utf-8", errors="ignore").lower()
+                raw_html = local.read_text(encoding="utf-8", errors="ignore")
+                # Inspect only title + main article body (never global nav/footer/search JSON)
+                m_main = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", raw_html, re.I)
+                text = (m_main.group(1) if m_main else raw_html).lower()
+                text = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>|<nav[\s\S]*?</nav>", " ", text)
                 cool = len(re.findall(r"klimaanlage|klimager[aä]t|mobile klima|btu", text))
-                warm = len(re.findall(r"heizung|heizl[uü]fter|heizk[oö]rper|luftentfeucht|trockn|schimmel|infrarot", text))
+                warm = len(re.findall(r"heizung|heizl[uü]fter|heizk[oö]rper|entfeucht|adsorption|keller|trockn|schimmel|infrarot|taupunkt", text))
                 verdict = cool > max(6, warm)
             cooling_cache[u] = verdict
         return cooling_cache[u]
@@ -894,7 +917,7 @@ def pick_next_production_plan(
     creative_index = pick_creative_index(seq, last_creative)
 
     last_voice = records[-1].get("voice") if records else None
-    voice_index = seq % len(VOICE_POOL)
+    voice_index = VOICE_WEIGHTED_CYCLE[seq % len(VOICE_WEIGHTED_CYCLE)] % len(VOICE_POOL)
     if last_voice and VOICE_POOL[voice_index] == last_voice:
         voice_index = (voice_index + 1) % len(VOICE_POOL)
 
@@ -1063,7 +1086,7 @@ def generate_script_and_metadata(
 
     short_code = str(plan.get("short_code") or "").strip()
     prompt = f"""
-You are a 30-year veteran German YouTube Shorts showrunner & consumer-protection science editor (WISO / Marktcheck / Quarks standard) producing a tight, cinema-first 25-second Short for @ecobackde (getecoback.com).
+You are a top German YouTube Shorts retention director (WISO / Marktcheck / Quarks meets high-APV vertical storytelling) producing a razor-sharp **20–24 second** Short for @ecobackde (getecoback.com) engineered for **>100% APV loop replays & 3%+ comment/like engagement**.
 
 SOURCE LANDING PAGE DOSSIER (100% FACTUAL GROUNDING — DO NOT INVENT NUMBERS):
 - URL: {target_url}
@@ -1079,43 +1102,47 @@ SOURCE LANDING PAGE DOSSIER (100% FACTUAL GROUNDING — DO NOT INVENT NUMBERS):
 MANDATORY SHOW FORMAT FOR THIS EPISODE:
 {angle['instruction']}
 
-PROVEN CHANNEL WINNER BENCHMARK (@ecobackde #1 Short: 444 € vs. 148 € Winter-Vergleich):
-- Whenever the source dossier supports BOTH a tiny hourly cent figure AND a concrete winter / monthly / annual Euro total (e.g. 444 € vs. 148 € pro Winter, 180 € pro Jahr), ALWAYS anchor the hook and midpoint card on the concrete larger Euro contrast (never fabricate — use only dossier-backed math).
-- Make `midpoint_badge_hero` (YouTube's t=50% auto-thumbnail focal text!) an unmistakable two-number Euro or physical threshold contrast (e.g. "148 € statt 444 €", "185 € pro Winter", "Ab 12,6 °C Schimmel") that stops mobile thumbs in <1 second.
+PROVEN CHANNEL WINNER BENCHMARK (@ecobackde #1 Short: 444 € vs. 148 € Winter-Vergleich = 628 Views vs. tiny-cent Shorts = 23–105 Views):
+- ALWAYS anchor the hook and `midpoint_badge_hero` on the **LARGEST concrete winter / monthly / annual Euro difference** supported by the dossier (e.g. "444 € vs. 148 €", "296 € verschenkt", "140 € pro Winter"). NEVER lead with vague percentages ("6 % vs. 1 %") or tiny pennies if a larger Euro total is factually derivable from the dossier!
+- Write crisp, natural spoken High German — ZERO stiff agency clichés, ZERO cringe slang like "fette Ersparnis", ZERO filler transitions.
+- Every episode MUST include a crisp, polarizing **1-vs-2 viewer debate** (`comment_poll_question`, `poll_option_1`, `poll_option_2`) so German tenants actually comment "1" or "2" + their tariff!
 
 {anti_dup_block}
 {retry_block}
 
-25-SECOND 5-BEAT HIGH-RETENTION SPOKEN GERMAN SCRIPT (TARGET >90% AVERAGE PERCENTAGE VIEWED):
-Write EXACTLY 5 punchy spoken High German sentences ("beats"), each 9–13 words (max 95 characters per beat, ~48–64 words total so neural delivery lands squarely in the 24–28s sweet spot). Write numbers and units as digits ("0,70 €", "14 °C", "55 %", "240 W", "37 ct/kWh"):
-- Beat 1 (0–4.5s Cold Open over Shot A): Pattern-interrupt contrast question or concrete Euro/°C/Watt number in the first 3 words — matching Shot A directly.
-- Beat 2 (4.5–9.8s Punch-In Trap): State the #1 costly misconception or manufacturer lab trap German tenants fall for.
-- Beat 3 (9.8–16.5s Midpoint 50% Hero Proof over Shot B): Give the verified physical comparison or Euro math with German decimal commas.
-- Beat 4 (16.5–22.0s Live Calculator Proof & Personal Variable Gap): Describe what viewers see right now in the live EcoBack calculator & verified Schnell-Check on screen, and explicitly name 1–2 personal variables (e.g. Altbau vs. Neubau, eigene m² oder eigener Stromtarif in ct/kWh) that can change the viewer's own Euro bill noticeably.
-- Beat 5 (22.0–26.0s 1-Tap Bio Funnel & Short-Code CTA): Direct mobile viewers clearly to tap `@ecobackde` and open `Rechner Nummer {short_code or "01"}` via the profile link (e.g. "Tippe auf @ecobackde — Link im Profil, Rechner Nummer {short_code or "01"}, kostenlos mit eigenen Werten prüfen.").
+22-SECOND 5-BEAT HIGH-VELOCITY LOOP SCRIPT (TARGET 19–25s, >95% APV):
+Write EXACTLY 5 ultra-punchy spoken High German sentences ("beats"), each **7–11 words** (max 82 characters per beat, **38–56 words total** so brisk neural speech lands cleanly in 19–24s!). Write numbers and units as digits ("444 €", "14 °C", "55 %", "240 W", "37 ct/kWh"):
+- Beat 1 (0–4.0s Cold Open over Shot A): Immediate thumb-stopping Euro shock, warning, or direct duel in the FIRST 3 WORDS (e.g. "444 € weg — nur für die falsche Zusatzheizung?").
+- Beat 2 (4.0–8.5s Punch-In Trap): Expose the #1 costly tenant mistake or brochure lab lie in one sharp sentence.
+- Beat 3 (8.5–13.5s Midpoint 50% Hero Proof over Shot B): Drop the verified dossier comparison with exact German Euro/physical numbers.
+- Beat 4 (13.5–18.5s Proof & Personal Gap): Point to the live cost check on screen and name the 1 variable (Stromtarif in ct/kWh, m², oder Altbau) that changes the viewer's own bill.
+- Beat 5 (18.5–22.0s Rapid 1-vs-2 Comment Vote + Loop Bridge): One fast breath (~8–11 words) asking viewers to comment 1 or 2 AND naming `@ecobackde` + `Rechner Nummer {short_code or "01"}` (e.g. "1 oder 2 — schreib's rein! Rechner Nummer {short_code or "01"} im @ecobackde Profil.").
 
 Return ONLY valid JSON with these exact keys:
-- "title": Search-first German YouTube Short title targeting exact German search queries with concrete Euro numbers in the FIRST 40 characters (e.g. "Luftentfeuchter frisst 0,37€/kWh? So sparst du 140€ im Winter #stromsparen", max 92 chars).
-- "hook_headline": Crisp 5–8 word cold-open top headline (max 56 chars, e.g. "Trockner vs. Entfeuchter: Wer spart im Winter wirklich?").
-- "midpoint_badge_kicker": Short uppercase kicker for the 50% thumbnail focal badge (max 24 chars, e.g. "STROMKOSTEN JE LADUNG").
-- "midpoint_badge_hero": Giant 3–5 word mobile-legible hero number for YouTube's 50% auto-thumbnail (max 22 chars, e.g. "0,70 € statt 1,85 €" or "Ab 12,6 °C Schimmel").
-- "card_heading": Short label of the live tool pinned on /go (max 46 chars, e.g. "Stromkosten- & Trocknungs-Rechner").
-- "card_left_label": Uppercase badge for Trap/Option A (max 22 chars, e.g. "PROSPEKT-LABOR (30 °C)").
-- "card_left_value": Short bold metric for Trap/Option A (max 22 chars, e.g. "1,85 € im Trockner").
-- "card_left_sub": 1-line explanation for Trap/Option A (max 74 chars).
-- "card_right_label": Uppercase badge for Verified Reality/Option B (max 22 chars, e.g. "REALER WOHNRAUM").
-- "card_right_value": Short bold verified metric (max 22 chars, e.g. "0,70 € je Trocknung").
-- "card_right_sub": 1-line transparent physical/tariff basis (max 78 chars).
+- "title": Search-first German YouTube Short title with concrete Euro contrast in the FIRST 40 characters (e.g. "444€ vs. 148€: Heizlüfter oder Klima im Winter? #stromsparen", max 92 chars).
+- "hook_headline": Ultra-punchy 4–7 word scroll-stopper (max 52 chars, e.g. "444 € vs. 148 €: Teurer Heiz-Fehler?").
+- "midpoint_badge_kicker": Short uppercase kicker for the 50% thumbnail focal badge (max 24 chars, e.g. "WINTER-STROMKOSTEN").
+- "midpoint_badge_hero": Giant 3–5 word mobile-legible hero contrast for YouTube's 50% auto-thumbnail (max 22 chars, e.g. "148 € statt 444 €" or "Ab 12,6 °C Schimmel").
+- "card_heading": Short label of the live tool on /go (max 44 chars, e.g. "Heizkosten-Vergleich pro Winter").
+- "card_left_label": Uppercase badge for Trap/Option 1 (max 22 chars, e.g. "OPTION 1 · HEIZLÜFTER").
+- "card_left_value": Short bold metric for Trap/Option 1 (max 22 chars, e.g. "444 € pro Winter").
+- "card_left_sub": 1-line explanation for Trap/Option 1 (max 72 chars).
+- "card_right_label": Uppercase badge for Reality/Option 2 (max 22 chars, e.g. "OPTION 2 · KLIMA COP 3").
+- "card_right_value": Short bold verified metric for Option 2 (max 22 chars, e.g. "148 € pro Winter").
+- "card_right_sub": 1-line transparent physical/tariff basis (max 74 chars).
+- "comment_poll_question": Crisp 3–6 word debate question for Scene 4 (max 42 chars, e.g. "Was nutzt du im Winter?").
+- "poll_option_1": Short punchy label for Choice 1 (max 20 chars, e.g. "Heizlüfter / Strom").
+- "poll_option_2": Short punchy label for Choice 2 (max 20 chars, e.g. "Split-Klima / COP 3").
 - "authority_note": Short source line (e.g. "Basis: Verbraucherzentrale & Prüfdaten · getecoback.com").
-- "ui_demo_heading": 4–7 word header above Scene 3 live calculator card.
-- "takeaway_headline": 4–7 word title for Scene 4 summary card.
-- "takeaway_bullets": Array of EXACTLY 2 ultra-crisp German takeaway rules (each 6–10 words with concrete numbers/units).
-- "beats": Array of EXACTLY 5 spoken German sentences (9–13 words each, max 95 chars per sentence, digits + units, zero clickbait ALL-CAPS).
+- "ui_demo_heading": 4–6 word header above Scene 3 proof/calculator card.
+- "takeaway_headline": 4–6 word takeaway headline.
+- "takeaway_bullets": Array of EXACTLY 2 ultra-crisp German proof rules (each 6–9 words with concrete numbers/units).
+- "beats": Array of EXACTLY 5 spoken German sentences (7–11 words each, max 82 chars per beat, 38–56 words total, digits + units, zero clickbait ALL-CAPS).
 - "veo_prompt": Photorealistic silent 9:16 Shot A cinematography prompt tightly matching this episode's topic based on: "{shot_a_seed}" (no human faces, no text).
 - "veo_prompt_b": Photorealistic silent 9:16 Shot B macro cinematography prompt (DIFFERENT focal length & framing from Shot A, bright high-contrast subject for YouTube's 50% thumbnail) based on: "{shot_b_seed}" (no human faces, no text).
 - "description": Search-rich German YouTube description summarizing the Euro/bauphysik numbers + clean direct link to the matching calculator {target_url} + 1-tap hub {BIO_GO_YOUTUBE_URL}.
 - "tags": Array of 10 precise German DACH search tags including "Shorts" and "stromsparen".
-- "pinned_comment": Helpful 2-sentence German note with clean direct link to the matching calculator {target_url} and mobile profile link {BIO_GO_URL} (Rechner #{short_code or "01"}).
+- "pinned_comment": Helpful 2-sentence German debate starter asking viewers to vote 1 or 2 + clean direct link to {target_url} and {BIO_GO_URL} (Rechner #{short_code or "01"}).
 """
 
     last_err = None
@@ -1139,16 +1166,17 @@ Return ONLY valid JSON with these exact keys:
                 raise ValueError(f"Expected 5 spoken beats, got {len(beats)}")
             beats = ensure_beat5_short_code(beats[:5], short_code)
             total_words = sum(len(b.split()) for b in beats)
-            if total_words < 38:
-                raise ValueError(f"Script too short ({total_words} words < 38); rejecting to guarantee >=23s Short")
-            if total_words > 92:
-                raise ValueError(f"Script too verbose ({total_words} words > 92); rejecting to keep tight 24-30s high-APV Short")
+            if total_words < 32:
+                raise ValueError(f"Script too short ({total_words} words < 32); rejecting to guarantee >=18s Short")
+            if total_words > 76:
+                raise ValueError(f"Script too verbose ({total_words} words > 76); rejecting to keep tight 19-25s high-APV loop")
             data["beats"] = beats
 
             for key in (
                 "hook_headline", "midpoint_badge_kicker", "midpoint_badge_hero",
                 "card_heading", "card_left_label", "card_left_value",
                 "card_left_sub", "card_right_label", "card_right_value", "card_right_sub",
+                "comment_poll_question", "poll_option_1", "poll_option_2",
                 "authority_note", "ui_demo_heading", "takeaway_headline",
             ):
                 data[key] = normalize_german_typography(str(data.get(key) or ""))
@@ -1281,15 +1309,15 @@ def build_youtube_credentials() -> Credentials:
     return creds
 
 
-SHORT_MIN_DURATION_SEC = 18.0
-SHORT_TARGET_MAX_DURATION_SEC = 27.0
-SHORT_HARD_MAX_DURATION_SEC = 28.0
+SHORT_MIN_DURATION_SEC = 16.0
+SHORT_TARGET_MAX_DURATION_SEC = 28.5
+SHORT_HARD_MAX_DURATION_SEC = 31.5
 SHORT_EXPECTED_WIDTH = 1080
 SHORT_EXPECTED_HEIGHT = 1920
 
 
 def assert_short_video_format(video_path: Path) -> dict:
-    """Physical ffprobe gate: abort upload if non-vertical (width >= height), wrong resolution, or duration outside 18.0-28.0s."""
+    """Physical ffprobe gate: abort upload if non-vertical (width >= height), wrong resolution, or duration outside 16.0-31.5s."""
     vp = Path(video_path)
     if not vp.is_file():
         raise RuntimeError(f"SHORT_FORMAT_ABORT: video file not found: {vp}")
@@ -1525,30 +1553,33 @@ def main() -> None:
     offline_meta = None
     if args.offline_sample:
         offline_meta = {
-            "title": "Heizkörperthermostat Test: 30 % Werbung vs. echte Ersparnis #Shorts",
-            "hook_headline": "30 % weniger Heizkosten — oder teurer Fehlkauf?",
-            "midpoint_badge_kicker": "REALE ERSPARNIS IM WINTER",
-            "midpoint_badge_hero": "5–12 % = ca. 95 €/Jahr",
+            "title": "360 € vs. 95 €: Lohnen sich smarte Thermostate im Winter? #stromsparen #Shorts",
+            "hook_headline": "360 € Werbung vs. 95 € echte Ersparnis!",
+            "midpoint_badge_kicker": "REALE WINTER-ERSPARNIS",
+            "midpoint_badge_hero": "95 € statt 360 €",
             "card_heading": "Thermostatventil- & Amortisations-Check",
-            "card_left_label": "PROSPEKT-IDEALFALL",
-            "card_left_value": "Bis zu 30 % Werbung",
-            "card_left_sub": "Nur wenn Ventile bisher Tag und Nacht ungebremst offen standen.",
+            "card_left_label": "PROSPEKT-VERSPRECHEN",
+            "card_left_value": "360 € (30 % Werbung)",
+            "card_left_sub": "Nur wenn Heizkörper vorher Tag und Nacht voll offen liefen.",
             "card_right_label": "REALER MIET-ALLTAG",
-            "card_right_value": "5–12 % (70–140 €/Jahr)",
-            "card_right_sub": "Bei 1.200 € Heizkosten zahlen sich 3 Ventile nach 1–2 Wintern aus.",
+            "card_right_value": "95 €/Winter (8 %)",
+            "card_right_sub": "Bei 1.200 € Heizkosten nach rund 1 bis 2 Wintern bezahlt.",
+            "comment_poll_question": "Smarte Thermostate — sinnvoll oder Hype?",
+            "poll_option_1": "Bleibe analog",
+            "poll_option_2": "Smart lohnt sich",
             "authority_note": "Prüfdaten: Fritz!DECT 302, Bosch II & M30 × 1,5 · getecoback.com",
-            "ui_demo_heading": "Ventil & Amortisation live nachrechnen",
-            "takeaway_headline": "30-Sekunden-Check vor dem Ventil-Kauf",
+            "ui_demo_heading": "Echte Amortisation & Ventil live prüfen",
+            "takeaway_headline": "Erst Gewinde prüfen, dann sparen",
             "takeaway_bullets": [
-                "Erst Gewinde prüfen: M30 × 1,5 passt meist ohne Adapter.",
-                "Mit Fritz!Box spart DECT-ULE eine extra Smart-Home-Bridge.",
+                "M30 × 1,5 passt auf 80 % aller Ventile ohne Adapter.",
+                "Bei 1.200 € Heizkosten rechnen sich 3 Ventile nach 1–2 Wintern.",
             ],
             "beats": [
-                "30 % weniger Heizkosten durch smarte Thermostate — stimmt diese Werberechnung in deiner Wohnung?",
-                "Der Prospektwert gilt nur, wenn Heizkörper bisher Tag und Nacht ungebremst durchliefen.",
-                "Wer normal heizt, spart realistisch 5 bis 12 %, also rund 95 € pro Winter.",
-                "Im kostenlosen Rechner siehst du sofort deine Amortisation und welche M30-Ventile ohne Bridge passen.",
-                "Tippe auf @ecobackde — Link im Profil, Rechner Nummer 19, und prüfe dein Ventil direkt.",
+                "360 € weniger Heizkosten durch smarte Thermostate — oder reine Prospekt-Falle?",
+                "Der Werbewert gilt nur, wenn deine Heizung bisher rund um die Uhr durchlief.",
+                "Im normalen Miet-Alltag sparst du realistisch rund 95 € pro Winter.",
+                "Ob sich der Wechsel bei deinen Quadratmetern lohnt, siehst du direkt im Kosten-Check.",
+                "1 oder 2 — schreib's rein! Rechner Nummer 23 im @ecobackde Profil.",
             ],
             "description": (
                 "Smarte Heizkörperthermostate: Ventil prüfen & echte Amortisation berechnen.\n\n"
@@ -1556,7 +1587,7 @@ def main() -> None:
                 "📐 Direkt zum Ratgeber: https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html"
             ),
             "tags": ["Smarte Thermostate", "Heizkosten sparen", "Heizkörperthermostat", "Fritz DECT 302", "Energiesparen", "Shorts"],
-            "pinned_comment": f"📲 Alle Rechner & Ventil-Checks im @ecobackde Kanalprofil: {BIO_GO_URL}",
+            "pinned_comment": f"📲 1 oder 2? Schreib deine Wahl rein! Rechner im @ecobackde Profil: {BIO_GO_URL}",
         }
 
     creds = None if dry_run else build_youtube_credentials()

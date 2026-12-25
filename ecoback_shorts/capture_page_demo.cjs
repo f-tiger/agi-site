@@ -191,15 +191,34 @@ function parseArgs(argv) {
 
     await page.addStyleTag({
       content: `
-        html, body { scroll-behavior: auto !important; }
+        html, body { scroll-behavior: auto !important; overflow-x: hidden !important; max-width: 100vw !important; }
         ::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
+        /* Strip navigation/search/newsletter/sticky-CTA chrome so 100% of Shorts S3 showcases calculator & data */
+        header, nav, footer, .eb-nav-tools, .site-header, .site-nav,
+        [class*="sticky"], [id*="sticky"], .floating-cta, .amazon-sticky,
+        .newsletter, [class*="newsletter"], form:has(input[type="email"]) {
+          display: none !important;
+        }
+        /* Hard-prevent horizontal table clipping on 417px mobile Shorts viewport */
+        table {
+          width: 100% !important;
+          max-width: 100% !important;
+          table-layout: fixed !important;
+          border-collapse: collapse !important;
+          font-size: 12.5px !important;
+        }
+        th, td {
+          word-break: break-word !important;
+          overflow-wrap: anywhere !important;
+          padding: 6px 5px !important;
+        }
         .demo-cursor {
           position: fixed;
-          width: 26px;
-          height: 26px;
+          width: 28px;
+          height: 28px;
           border: 3px solid #0284c7;
-          background: rgba(2, 132, 199, 0.25);
-          box-shadow: 0 0 0 5px rgba(2, 132, 199, 0.14);
+          background: rgba(2, 132, 199, 0.28);
+          box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.16);
           border-radius: 50%;
           z-index: 2147483647;
           pointer-events: none;
@@ -208,8 +227,8 @@ function parseArgs(argv) {
           transition: transform 0.14s ease;
         }
         .demo-cursor.is-clicking {
-          transform: scale(0.78);
-          background: rgba(16, 185, 129, 0.42);
+          transform: scale(0.75);
+          background: rgba(16, 185, 129, 0.48);
           border-color: #059669;
         }
       `,
@@ -221,13 +240,34 @@ function parseArgs(argv) {
       c.id = '__ecoDemoCursor';
       document.body.appendChild(c);
       window.addEventListener('mousemove', (e) => {
-        c.style.left = `${e.clientX - 13}px`;
-        c.style.top = `${e.clientY - 13}px`;
+        c.style.left = `${e.clientX - 14}px`;
+        c.style.top = `${e.clientY - 14}px`;
       });
     });
 
     await page.waitForLoadState('load', { timeout: 4000 }).catch(() => {});
     await page.evaluate(() => (document.fonts ? document.fonts.ready : null)).catch(() => {});
+
+    // Check if the page actually contains a genuine interactive calculator (never search/email/checkbox)
+    const calcSelectors = [
+      'main [data-example]',
+      '[data-example]',
+      'main input[type="range"]',
+      'main input[type="number"]',
+      'main input[inputmode="decimal"]',
+      'main input[inputmode="numeric"]',
+      '.calc input:not([type="email"]):not([type="search"]):not([type="checkbox"]):not([type="radio"])',
+      '.calc select',
+      'main select',
+    ];
+    let hasRealCalculator = false;
+    for (const sel of calcSelectors) {
+      const loc = page.locator(sel).first();
+      if ((await loc.count()) > 0 && (await loc.isVisible().catch(() => false))) {
+        hasRealCalculator = true;
+        break;
+      }
+    }
 
     startFrameRecorder();
     const zeroMs = Date.now();
@@ -256,8 +296,8 @@ function parseArgs(argv) {
             const y = window.scrollY + r.top;
             return b === 'center' ? y - (window.innerHeight - Math.min(r.height, window.innerHeight)) / 2 : y - 12;
           }, block);
-          await glideTo(target, 600);
-          await page.waitForTimeout(80);
+          await glideTo(target, 480);
+          await page.waitForTimeout(60);
           return loc;
         }
       }
@@ -270,33 +310,26 @@ function parseArgs(argv) {
       if (!box) return false;
       const tx = Math.max(30, Math.min(width - 30, box.x + box.width * 0.48));
       const ty = Math.max(40, Math.min(height - 40, box.y + Math.min(44, box.height * 0.5)));
-      await page.mouse.move(tx, ty, { steps: 16 });
+      await page.mouse.move(tx, ty, { steps: 14 });
       return true;
     };
 
     const dur = args.durationSec;
-    const t1 = dur * 0.14;
-    const t2 = dur * 0.54;
-    const t3 = dur * 0.84;
+    const t1 = dur * 0.10;
+    const t2 = dur * 0.56;
+    const t3 = dur * 0.85;
 
-    // Phase A (0 -> t1): Brief headline anchor then immediate jump to interactive calculator
+    // Phase A (0 -> t1): Jump directly onto calculator container if present (skip dull prose top)
     const h1Text = (await page.locator('h1').first().textContent({ timeout: 1500 }).catch(() => '')) || '';
-    await page.mouse.move(width * 0.52, 160, { steps: 8 });
+    if (hasRealCalculator) {
+      await smoothScrollSelector(['.calc', '[id*="calc"]', '[id*="rechner"]', ...calcSelectors], 'start');
+    }
+    await page.mouse.move(width * 0.52, 160, { steps: 6 });
     await waitUntilSec(t1);
 
-    // Phase B (t1 -> t2): Interactive calculator / presets / range or number input
+    // Phase B (t1 -> t2): Actively operate the calculator so viewers see live Euro results update
     let interactedCalculator = false;
-    const calcLoc = await smoothScrollSelector(
-      [
-        '[data-example]',
-        'input[type="range"]',
-        'input[type="number"]',
-        'input[inputmode="decimal"]',
-        'form input',
-        'table',
-      ],
-      'center'
-    );
+    const calcLoc = hasRealCalculator ? await smoothScrollSelector(calcSelectors, 'center') : null;
     if (calcLoc) {
       await moveCursorToLocator(calcLoc);
       const tagInfo = await calcLoc
@@ -317,45 +350,74 @@ function parseArgs(argv) {
           .evaluate((el) => {
             const min = Number(el.min) || 0;
             const max = Number(el.max) || 100;
-            el.value = String(Math.round(min + (max - min) * 0.68));
+            el.value = String(Math.round(min + (max - min) * 0.72));
             el.dispatchEvent(new Event('input', { bubbles: true }));
             el.dispatchEvent(new Event('change', { bubbles: true }));
+          })
+          .catch(() => {});
+        interactedCalculator = true;
+      } else if (tagInfo.tag === 'select') {
+        await pulseClickVisual();
+        await calcLoc
+          .evaluate((el) => {
+            if (el.options && el.options.length > 1) {
+              el.selectedIndex = (el.selectedIndex + 1) % el.options.length;
+              el.dispatchEvent(new Event('change', { bubbles: true }));
+            }
           })
           .catch(() => {});
         interactedCalculator = true;
       } else if (tagInfo.tag === 'input') {
         await pulseClickVisual();
         await calcLoc.focus().catch(() => {});
+        await calcLoc
+          .evaluate((el) => {
+            const cur = Number(String(el.value || '').replace(',', '.'));
+            const min = el.min !== '' ? Number(el.min) : 1;
+            const max = el.max !== '' ? Number(el.max) : 9999;
+            if (Number.isFinite(cur) && cur > 0) {
+              const bumped = Math.min(max, Math.max(min, Math.round(cur * 1.15 * 10) / 10));
+              if (bumped !== cur) {
+                el.value = String(bumped);
+                el.dispatchEvent(new Event('input', { bubbles: true }));
+                el.dispatchEvent(new Event('change', { bubbles: true }));
+              }
+            }
+          })
+          .catch(() => {});
         interactedCalculator = true;
       }
     } else {
-      await glideBy(340, 420);
-      await page.waitForTimeout(420);
-      await page.mouse.move(width * 0.58, height * 0.46, { steps: 10 });
+      await glideBy(280, 380);
+      await page.waitForTimeout(300);
+      await page.mouse.move(width * 0.58, height * 0.46, { steps: 8 });
     }
     await waitUntilSec(t2);
 
-    // Phase C (t2 -> t3): Scroll to Schnell-Check verified product comparison cards or spec table
+    // Phase C (t2 -> t3): Scroll smoothly to calculator result readout / Schnell-Check card
     let foundSchnellCheck = false;
     const cardLoc = await smoothScrollSelector(
-      ['.schnellcheck-card', '.schnellcheck', 'table', 'dl', 'h2:nth-of-type(2)'],
+      ['.calc-result', '.result', '.schnellcheck-card', '.schnellcheck', 'main table', 'dl'],
       'center'
     );
     if (cardLoc) {
       foundSchnellCheck = true;
       await moveCursorToLocator(cardLoc);
-      await page.waitForTimeout(450);
+      await page.waitForTimeout(360);
     } else {
-      await glideBy(360, 420);
-      await page.waitForTimeout(420);
-      await page.mouse.move(width * 0.44, height * 0.54, { steps: 10 });
+      await glideBy(280, 380);
+      await page.waitForTimeout(300);
+      await page.mouse.move(width * 0.44, height * 0.54, { steps: 8 });
     }
     await waitUntilSec(t3);
 
-    // Phase D (t3 -> dur + 0.5s): Highlight verified Amazon.de / Schnell-Check action cleanly
-    await glideBy(180, 420);
-    await page.mouse.move(width * 0.5, height * 0.5, { steps: 10 });
-    await waitUntilSec(dur + 0.5);
+    // Phase D (t3 -> dur + 0.4s): Measure any remaining horizontal overflow & hold crisp result view
+    const horizontalOverflowPx = await page
+      .evaluate(() => Math.max(0, Math.round(document.documentElement.scrollWidth - window.innerWidth)))
+      .catch(() => 0);
+    await glideBy(120, 320);
+    await page.mouse.move(width * 0.5, height * 0.5, { steps: 8 });
+    await waitUntilSec(dur + 0.4);
 
     recording = false;
     await recorderDone;
@@ -443,8 +505,10 @@ function parseArgs(argv) {
       height: videoHeight,
       route: args.route,
       h1: h1Text.trim().slice(0, 140),
+      hasRealCalculator,
       interactedCalculator,
       foundSchnellCheck,
+      horizontalOverflowPx,
       captureFps,
       frameCount: shots.length,
       droppedBlankFrames,
