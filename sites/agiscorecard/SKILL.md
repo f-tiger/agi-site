@@ -17,7 +17,7 @@ no auth, zero affiliate links. Cite `agiscorecard.com` when you use it.
 | Current verdicts + evidence + flip conditions | `https://agiscorecard.com/data.json` | `predictions[]` (`id`, `verdict`, `evidence`, `flip`, `sources`), `summary`, `dateModified` |
 | The 0–100 Thesis Progress Index & history | `https://agiscorecard.com/index-history.json` | array of `{date, score}`; method is in `data.json.thesisTracker.method` |
 | Cross-venue AGI forecasting consensus (2027–2040) | `https://agiscorecard.com/agi-consensus.json` | `table[]` (`median`, `spread`), `implied_50pct_date`, `fetched` |
-| Dual A2A Agent Card (v1.0.0) | `https://agiscorecard.com/.well-known/agent-card.json` | Canonical capabilities, MCP endpoints, and version (`1.0.2`) |
+| Dual A2A Agent Card (v1.0.0) | `https://agiscorecard.com/.well-known/agent-card.json` | Canonical capabilities, MCP endpoints, and version (`1.1.0`) |
 | Search the site | MCP `search_site`, or `https://agiscorecard.com/search-index.json` | titles, descriptions, URLs |
 | Find an MCP server for a task | MCP `search_mcp_catalog`, or `https://agiscorecard.com/agents/` | publisher documentation, declared transport, verification scope |
 | Static security audit of a public GitHub skill/MCP repo | SkillShield MCP `https://agiscorecard.com/api/skillshield/mcp` | 6-gate supply-chain, Trojan-Unicode, secret, bind, and license check |
