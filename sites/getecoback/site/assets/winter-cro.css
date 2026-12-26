@@ -308,10 +308,11 @@
 }
 .eb-calc-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
   gap: 10px;
 }
 .eb-calc-card {
+  min-width: 0;
   background: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
@@ -429,6 +430,9 @@
   display: none;
 }
 @media (max-width: 760px) {
+  body:has(.eb-msticky.is-visible) {
+    padding-bottom: 92px !important;
+  }
   .eb-msticky.is-visible {
     position: fixed;
     left: 10px;
@@ -505,10 +509,15 @@
     line-height: 1.2 !important;
     margin: 6px 0 4px !important;
   }
-  header:has(.eb-kurz-auswahl) .cro-answer {
-    font-size: 0.92rem !important;
-    line-height: 1.35 !important;
+  header:has(.eb-kurz-auswahl) .cro-answer,
+  .winter-hero:has(.eb-kurz-auswahl) .winter-lead,
+  .winter-hero:has(.eb-kurz-auswahl) .winter-note {
+    font-size: 0.88rem !important;
+    line-height: 1.32 !important;
     margin: 4px 0 !important;
+  }
+  .winter-hero:has(.eb-kurz-mjump) .winter-button {
+    display: none !important;
   }
   header:has(.eb-kurz-mjump) .cro-routes {
     flex-wrap: nowrap !important;
@@ -605,5 +614,32 @@
     justify-content: center;
     flex: 1 1 140px;
     text-align: center;
+  }
+  article table,
+  main table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .eb-crumb {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .winter-wrap #eb-toppick {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  #eb-toppick a[data-eb-tp] {
+    box-sizing: border-box;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .winter-wrap h1,
+  .winter-wrap h2,
+  .winter-wrap h3 {
+    overflow-wrap: anywhere;
   }
 }

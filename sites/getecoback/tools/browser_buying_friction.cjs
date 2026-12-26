@@ -23,7 +23,7 @@ const cases=[
   const browser=await type.launch(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}:{});
   try{for(const revision of baseline?[preShelf,baseline,'current']:['current'])for(const width of [320,390])for(const [url,tz,cooling] of cases){
    if(revision===preShelf&&!url.includes('best-portable-air-conditioner-for-bedroom'))continue;
-   const context=await browser.newContext({viewport:{width,height:844},timezoneId:tz,isMobile:true,hasTouch:true});
+   const context=await browser.newContext({viewport:{width,height:844},userAgent:'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',timezoneId:tz,isMobile:true,hasTouch:true});
    await context.addInitScript(saveRoom=>{
     // Exercise ordinary first-visit consent behaviour with every network call mocked.
     Object.defineProperty(navigator,'webdriver',{get:()=>false});

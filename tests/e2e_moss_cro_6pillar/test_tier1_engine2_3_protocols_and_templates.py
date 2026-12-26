@@ -262,13 +262,13 @@ class TestTier1Engine2And3ProtocolsAndTemplates(unittest.TestCase):
         pkg = read_json_required(AGISCORECARD_MCP / "package.json", self, feature="F11")
         self.assertEqual(
             srv.get("version"),
-            "1.0.2",
-            f"[F11] agiscorecard-mcp/server.json version drift: expected '1.0.2', got {srv.get('version')!r}",
+            "1.2.0",
+            f"[F11] agiscorecard-mcp/server.json version drift: expected '1.2.0', got {srv.get('version')!r}",
         )
         self.assertEqual(
             pkg.get("version"),
-            "1.0.2",
-            f"[F11] agiscorecard-mcp/package.json version drift: expected '1.0.2', got {pkg.get('version')!r}",
+            "1.2.0",
+            f"[F11] agiscorecard-mcp/package.json version drift: expected '1.2.0', got {pkg.get('version')!r}",
         )
 
         # Offline zero-dep stdio JSON-RPC initialize check
@@ -293,8 +293,8 @@ class TestTier1Engine2And3ProtocolsAndTemplates(unittest.TestCase):
         info = ((responses.get(1) or {}).get("result") or {}).get("serverInfo") or {}
         self.assertEqual(
             info.get("version"),
-            "1.0.2",
-            f"[F11] agiscorecard-mcp stdio serverInfo.version must be '1.0.2', got {info!r}",
+            "1.2.0",
+            f"[F11] agiscorecard-mcp stdio serverInfo.version must be '1.2.0', got {info!r}",
         )
 
         validate_n8n_template(

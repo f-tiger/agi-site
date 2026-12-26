@@ -712,7 +712,17 @@ def standardize_anchor_tags(html: str) -> str:
             tag_str = re.sub(r'\brel=(["\'])([^"\']*)\1', lambda rm: _clean_rel(rm.group(2), False), tag_str, flags=re.I)
         return tag_str
 
-    return re.sub(r"<a\b[^>]*>", repl, html, flags=re.I | re.S)
+    scripts: list[str] = []
+
+    def _stash_script(m: re.Match[str]) -> str:
+        scripts.append(m.group(0))
+        return f"__EB_SCRIPT_BLOCK_{len(scripts) - 1}__"
+
+    stashed = re.sub(r"<script\b[^>]*>.*?</script>", _stash_script, html, flags=re.I | re.S)
+    rewritten = re.sub(r"<a\b[^>]*>", repl, stashed, flags=re.I | re.S)
+    for idx, block in enumerate(scripts):
+        rewritten = rewritten.replace(f"__EB_SCRIPT_BLOCK_{idx}__", block)
+    return rewritten
 
 
 def _clean_rel(rel_val: str, is_sponsored: bool) -> str:
@@ -836,6 +846,8 @@ MOBILE_JUMP_BY_SLUG: dict[str, tuple[str, str, str, str]] = {
     "heizung-20-qm": ("#eb-models", "↓ Alle 5 Modelle (20 m²)", "ir600", "600 W Paneel prüfen *"),
     "infrarotheizung-watt-rechner": ("#watt-rechner-raumgroesse-und-daemmung-eingeben", "↓ Zum Watt-Rechner", "ir600", "600 W Paneel prüfen *"),
     "heizluefter-stromverbrauch": ("#eb-heater-cost", "↓ Zum Kostenrechner", "stadler-anna", "Heizlüfter prüfen *"),
+    "homeoffice-warm-bleiben": ("#entscheidung", "↓ 4-Schritte-Check", "hd75", "100-W-Wärmedecke prüfen *"),
+    "waesche-trocknen-wohnung": ("#eb-moisture-choice", "↓ Zum Feuchte-Check", "meaco-two-12", "136-W-Entfeuchter prüfen *"),
 }
 
 

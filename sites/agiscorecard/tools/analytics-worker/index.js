@@ -243,7 +243,7 @@ function recordView(env, ctx, request, url) {
 }
 
 // The published Registry entry and the production identity share the same version.
-export const MCP_SERVER_INFO = {name:'com.agiscorecard/agi-scorecard', version:'1.0.2', websiteUrl:'https://agiscorecard.com'};
+export const MCP_SERVER_INFO = {name:'com.agiscorecard/agi-scorecard', version:'1.2.0', websiteUrl:'https://agiscorecard.com'};
 const MCP_INSTRUCTIONS = 'Read the dated AGI Scorecard verdicts, Thesis Tracker, claim ledger and public catalogs. Cite each source and follow its license. Scorecard-authored fields in data.json and the published score history are CC BY 4.0; linked sources, independent graders, directory metadata and separate tools follow their own terms.';
 const MCP_ORIGINS = new Set([...CORS_ORIGINS, 'https://chatgpt.com', 'https://claude.ai']);
 const boundedRead = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };

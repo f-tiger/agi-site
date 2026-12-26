@@ -25,6 +25,7 @@ const cases=[
         // WebKit can expose a Blob sendBeacon request with null postData in
         // Playwright. Read the Blob in-page instead of treating that as no click.
         await context.addInitScript(()=>{
+          Object.defineProperty(navigator,'webdriver',{get:()=>false,configurable:true});
           window.__affiliateQA=[];
           const record=async body=>{const text=body instanceof Blob?await body.text():String(body);window.__affiliateQA.push(JSON.parse(text));};
           navigator.sendBeacon=function(url,body){if(String(url).includes('/api/ev'))record(body);return true;};
@@ -69,8 +70,8 @@ const cases=[
           assert.equal(await page.locator('#eb-moisture-choice [data-choice-action=shop]:visible').count(),2);
         }
         const selectors=heaterDecision?['article a[href*="amazon."]']:moistureDecision?[
-          '#eb-moisture-choice [data-answer=compare] a[data-choice-action=shop][href*="/dp/"]',
-          '#eb-moisture-choice [data-answer=compare] a[data-choice-action=shop][href*="/s?"]'
+          '#eb-moisture-choice [data-answer=compare] a[data-choice-action=shop][href*="/dp/B07KJX6RDK"]',
+          '#eb-moisture-choice [data-answer=compare] a[data-choice-action=shop][href*="/dp/B093TK2M7F"]'
         ]:path==='/'?['a[data-eb-tp]','#eb-herbst a[href*="amazon."]']:
           tz.startsWith('America/')?['#eb-ustop a[href*="amazon."]','#eb-usshelf a[href*="amazon."]']:
           ['a[data-eb-tp]','article a[href*="amazon."]'];

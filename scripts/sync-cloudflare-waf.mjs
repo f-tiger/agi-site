@@ -43,11 +43,12 @@ export const RULE_SPECS = [
       'Redditbot', 'Twitterbot', 'Slackbot', 'Discordbot', 'TelegramBot',
       'LinkedInBot', 'WhatsApp', 'facebookexternalhit', 'camo', 'IndexNow',
       'baipiaoji-submit-preflight', 'bpj-ci-selfcheck',
-      'FleetAnalyticsProbe', 'Web3Workbench-growth-healthbot',
+      'FleetAnalyticsProbe', 'Fleet-ReadOnly-Verification', 'LocaleBatch-release-check',
+      'getecoback-ci', 'Web3Workbench-growth-healthbot',
       'agi-site-workbench-healthbot', 'agi-site-deploy-selfcheck',
       'buysomething-deploy-selfcheck-bot'
     ],
-    queries: ['__probe=1'],
+    queries: ['__probe=1', 'ci_audit=1'],
     pathPrefixes: [
       '/api/webhooks/', '/api/internal/', '/api/mcp/', '/mcp/', '/.well-known/',
       '/badge/', '/og-image', '/api/audit', '/api/preflight-preview',

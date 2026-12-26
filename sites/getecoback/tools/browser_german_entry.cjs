@@ -22,7 +22,7 @@ const slugs = ['luftentfeuchter-ratgeber', 'waesche-trocknen-wohnung',
       const page = await context.newPage();
       for (const slug of slugs) {
         await page.goto(origin + '/guide/' + slug + '.html?__probe=1');
-        const first = page.locator('.winter-picks a[target="_blank"], .cro-scenarios a[target="_blank"]').first();
+        const first = page.locator('.winter-picks a[target="_blank"], .cro-scenarios a[target="_blank"], .eb-kurz-auswahl a[target="_blank"]').first();
         const rect = await first.boundingBox();
         assert(rect && rect.y >= 0 && rect.y + rect.height <= 844, slug + ' first CTA outside viewport: ' + JSON.stringify(rect));
         assert.equal(new URL(await first.getAttribute('href')).searchParams.get('tag'), 'getecoback-21');

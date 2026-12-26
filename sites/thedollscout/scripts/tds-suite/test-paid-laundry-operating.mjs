@@ -156,13 +156,13 @@ test('operator endpoint caches complete-day reports for 1800s after auth without
     hit('2026-11-26',TOOL,'');
     order('settled',{payment:'2026-11-26T02:00:00Z',proof:1});
     const env={MEMBER_WATCH_SECRET:secret,HITS};
-    const unauth=await onRequestGet({request:new Request('https://thedollscout.com/api/paid-laundry-operating'),env});
+    const unauth=await onRequestGet({request:new Request('https://thedollscout.com/api/paid-laundry-operating'),env,now:LAST_DAY});
     assert.equal(unauth.status,401);
     assert.equal(reads,0);
     assert.equal(store.size,0);
 
     const req1=new Request('https://thedollscout.com/api/paid-laundry-operating',{headers:{Authorization:'Bearer '+secret}});
-    const r1=await onRequestGet({request:req1,env});
+    const r1=await onRequestGet({request:req1,env,now:LAST_DAY});
     assert.equal(r1.status,200);
     assert.equal(r1.headers.get('x-tds-aggregate-cache'),'miss');
     assert.equal(r1.headers.get('cache-control'),'private, no-store');
@@ -173,22 +173,22 @@ test('operator endpoint caches complete-day reports for 1800s after auth without
     assert.equal(store.get(cacheKey)?.headers.get('cache-control'),'public, max-age=1800');
 
     const req2=new Request('https://thedollscout.com/api/paid-laundry-operating?noise=1',{headers:{Authorization:'Bearer '+secret}});
-    const r2=await onRequestGet({request:req2,env});
+    const r2=await onRequestGet({request:req2,env,now:LAST_DAY});
     assert.equal(r2.status,200);
     assert.equal(r2.headers.get('x-tds-aggregate-cache'),'hit');
     assert.equal(r2.headers.get('cache-control'),'private, no-store');
     assert.equal(reads,readsAfterFirst);
     assert.equal((await r2.json()).orders.confirmed_settlements,1);
 
-    const probe=await onRequestGet({request:new Request('https://thedollscout.com/api/paid-laundry-operating',{headers:{Authorization:'Bearer '+secret,'x-probe':'1'}}),env});
+    const probe=await onRequestGet({request:new Request('https://thedollscout.com/api/paid-laundry-operating',{headers:{Authorization:'Bearer '+secret,'x-probe':'1'}}),env,now:LAST_DAY});
     assert.equal(probe.status,200);
     assert.ok(reads>readsAfterFirst);
 
     store.clear();
     const readsBeforeConc=reads;
     const [c1,c2]=await Promise.all([
-      onRequestGet({request:new Request('https://thedollscout.com/api/paid-laundry-operating',{headers:{Authorization:'Bearer '+secret}}),env}),
-      onRequestGet({request:new Request('https://thedollscout.com/api/paid-laundry-operating',{headers:{Authorization:'Bearer '+secret}}),env}),
+      onRequestGet({request:new Request('https://thedollscout.com/api/paid-laundry-operating',{headers:{Authorization:'Bearer '+secret}}),env,now:LAST_DAY}),
+      onRequestGet({request:new Request('https://thedollscout.com/api/paid-laundry-operating',{headers:{Authorization:'Bearer '+secret}}),env,now:LAST_DAY}),
     ]);
     assert.equal(c1.status,200);assert.equal(c2.status,200);
     assert.equal(c1.headers.get('cache-control'),'private, no-store');
@@ -197,7 +197,7 @@ test('operator endpoint caches complete-day reports for 1800s after auth without
 
     store.clear();
     const brokenEnv={MEMBER_WATCH_SECRET:secret,HITS:{prepare(){throw Error('D1 read limit');}}};
-    const degraded=await onRequestGet({request:new Request('https://thedollscout.com/api/paid-laundry-operating',{headers:{Authorization:'Bearer '+secret}}),env:brokenEnv});
+    const degraded=await onRequestGet({request:new Request('https://thedollscout.com/api/paid-laundry-operating',{headers:{Authorization:'Bearer '+secret}}),env:brokenEnv,now:LAST_DAY});
     assert.equal(degraded.status,200);
     assert.equal(degraded.headers.get('x-tds-aggregate-cache'),'bypass');
     assert.equal(degraded.headers.get('cache-control'),'no-store');

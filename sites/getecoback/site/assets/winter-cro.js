@@ -282,10 +282,22 @@
   }
 
   function mountCalcCardsInContainer(container) {
-    if (!container || container.querySelector('[data-calc-monetize="1"]')) return;
+    if (!container) return;
     var p = (location.pathname || "").toLowerCase();
     if (isZeroAmazonEditorialPath(p) || /btu-rechner/.test(p)) return;
     if (container.hidden) return;
+    var host = container.tagName === "OUTPUT" ? container.parentElement || container : container;
+    var priceEl = container.id === "result" ? document.getElementById("price") : null;
+    var bigEl = container.querySelector ? container.querySelector(".big") : null;
+    var zeroCost =
+      (priceEl && priceEl.value !== "" && Number(priceEl.value) <= 0) ||
+      (bigEl && /^0[,.]00\s*€$/.test((bigEl.textContent || "").trim()));
+    if (zeroCost) {
+      var stale = host.querySelector('[data-calc-monetize="1"]');
+      if (stale) stale.remove();
+      return;
+    }
+    if (container.querySelector('[data-calc-monetize="1"]') || host.querySelector('[data-calc-monetize="1"]')) return;
     if (container.querySelector('a[href*="#hohe-kuehllast"]')) return;
     var text = (container.textContent || "").trim();
     if (!text || text.length < 8) return;
@@ -295,9 +307,6 @@
     if (!unitRe.test(text)) return;
     if (/Gib die Leistungsaufnahme vom Typenschild ein/i.test(text)) return;
 
-    // If container is an inline <output>, mount inside its parent section right after <output>
-    var host = container.tagName === "OUTPUT" ? container.parentElement || container : container;
-    if (host.querySelector('[data-calc-monetize="1"]')) return;
     host.appendChild(createCalcBlock(pickProfile()));
   }
 
