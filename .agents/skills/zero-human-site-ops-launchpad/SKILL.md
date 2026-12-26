@@ -82,7 +82,7 @@ PYTHONPATH=. python3 tools/fleet/opc_site_launchpad.py --audit-fleet --write
 
 > Automatically synthesized by the Four-House Skill Evolution Loop from denoised GA4 `v2`, settled payment/affiliate ledgers, `T+1/T+3/T+7` experiment verdicts, `PPoS < 0.08` early-stops, and monotonic `RATCHET-*` locks. Never wait for manual prompt updates — apply these live empirical rules immediately.
 
-- **Live 6-Domain Fleet Readiness Benchmark**: `95.67/100` (`Grade A/A+`) | **Replication Unlock Gate**: Spearhead `E2_siteready_b2b (55%)` clears `>=$100/30d` (or `>=3` paid orders) or explicit founder launch command.
+- **Live 6-Domain Fleet Readiness Benchmark**: `95.42/100` (`Grade A/A+`) | **Replication Unlock Gate**: Spearhead `E2_siteready_b2b (55%)` clears `>=$100/30d` (or `>=3` paid orders) or explicit founder launch command.
 - **Proven Modules Mandatory in Every New-Site Blueprint**:
   - `v27-bpj-search-recovery-1231` (`SUPERIOR_PPOS_LOCK`): Proven high-signal operational lever — keep active & compound.
   - `v26-eco-clicked-guides-dp-share-1231` (`SUPERIOR_PPOS_LOCK`): Proven high-signal operational lever — keep active & compound.
