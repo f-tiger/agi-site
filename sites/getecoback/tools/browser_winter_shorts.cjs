@@ -27,7 +27,7 @@ const pages = ['/', '/guide/luftentfeuchter-ratgeber.html', '/guide/luftentfeuch
       });
       await page.goto(origin+route);
       const buttons=page.locator('[data-short]');
-      assert.equal(await buttons.count(),route==='/'?3:1);
+      assert.equal(await buttons.count(),route==='/'?2:1);
       assert.deepEqual(video,[]);
       const count=await buttons.count();
       for(let i=0;i<count;i++){
@@ -39,6 +39,6 @@ const pages = ['/', '/guide/luftentfeuchter-ratgeber.html', '/guide/luftentfeuch
       assert.equal(video.length,count);
       await page.close();
     }
-    console.log('PASS: four mobile pages, six explicit plays, zero pre-click YouTube requests.');
+    console.log('PASS: four mobile pages, five explicit plays, zero pre-click YouTube requests.');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1});

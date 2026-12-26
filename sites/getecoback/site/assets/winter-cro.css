@@ -308,10 +308,11 @@
 }
 .eb-calc-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
   gap: 10px;
 }
 .eb-calc-card {
+  min-width: 0;
   background: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
@@ -613,5 +614,32 @@
     justify-content: center;
     flex: 1 1 140px;
     text-align: center;
+  }
+  article table,
+  main table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .eb-crumb {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .winter-wrap #eb-toppick {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  #eb-toppick a[data-eb-tp] {
+    box-sizing: border-box;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .winter-wrap h1,
+  .winter-wrap h2,
+  .winter-wrap h3 {
+    overflow-wrap: anywhere;
   }
 }

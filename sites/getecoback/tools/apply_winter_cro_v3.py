@@ -712,7 +712,17 @@ def standardize_anchor_tags(html: str) -> str:
             tag_str = re.sub(r'\brel=(["\'])([^"\']*)\1', lambda rm: _clean_rel(rm.group(2), False), tag_str, flags=re.I)
         return tag_str
 
-    return re.sub(r"<a\b[^>]*>", repl, html, flags=re.I | re.S)
+    scripts: list[str] = []
+
+    def _stash_script(m: re.Match[str]) -> str:
+        scripts.append(m.group(0))
+        return f"__EB_SCRIPT_BLOCK_{len(scripts) - 1}__"
+
+    stashed = re.sub(r"<script\b[^>]*>.*?</script>", _stash_script, html, flags=re.I | re.S)
+    rewritten = re.sub(r"<a\b[^>]*>", repl, stashed, flags=re.I | re.S)
+    for idx, block in enumerate(scripts):
+        rewritten = rewritten.replace(f"__EB_SCRIPT_BLOCK_{idx}__", block)
+    return rewritten
 
 
 def _clean_rel(rel_val: str, is_sponsored: bool) -> str:
