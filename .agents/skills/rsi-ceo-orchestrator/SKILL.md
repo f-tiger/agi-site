@@ -30,23 +30,29 @@ python3 tools/fleet/opc_experiment_ledger.py --grade-due --write >/dev/null
 python3 tools/fleet/opc_cro_coo_scorecard.py --write >/dev/null
 python3 tools/fleet/opc_content_atomizer.py --selftest
 python3 tools/fleet/opc_cro_ops_audit.py --write >/dev/null
+python3 tools/fleet/opc_chief_operator.py --write >/dev/null
+python3 tools/fleet/opc_site_launchpad.py --audit-fleet --write >/dev/null
 python3 tools/fleet/opc_rsi_pain_miner.py --write
 python3 tools/fleet/opc_rsi_evolution.py --evolve --write
 python3 tools/fleet/opc_rsi_org_factory.py --sync-org --write
+python3 tools/fleet/opc_skill_evolver.py --evolve --write >/dev/null
 ```
-Inspect `.agents/product-marketing.md`, `docs/opc-cro-coo-scorecard.md`, `docs/opc-experiment-ledger.md`, `data/opc-cro-ops-audit.json` (`funnel_stage` per engine), `data/rsi-company/daily-execution-dag.json`, and `docs/opc-rsi-active-surgery.md` to get the ranked Top-1 / Top-2 `CashEVScore` surgeries and exact `v3+` / `ops-*` specialist subagent payloads.
+Inspect `.agents/product-marketing.md`, `docs/opc-chief-operator-playcard.md`, `docs/opc-site-launchpad-matrix.md`, `docs/opc-skill-evolution-report.md`, `docs/opc-cro-coo-scorecard.md`, `docs/opc-experiment-ledger.md`, `data/opc-cro-ops-audit.json` (`funnel_stage` per engine), `data/rsi-company/daily-execution-dag.json`, and `docs/opc-rsi-active-surgery.md` to get the ranked Top-1 / Top-2 `CashEVScore` surgeries and exact `chief-growth-operator` / `v3+` / `ops-*` specialist subagent payloads.
 
-### Step B — Dynamically Spawn & Orchestrate `v3+` Domain & 10-Engine AI-Ops Company Subagents
-1. Read `subagent_definitions` from `data/rsi-company/daily-execution-dag.json`.
-2. Call `define_subagent` for today's active domain specialist(s) (`surgeon-sourceradar-inline-checkout`, `surgeon-ecoback-de-cash`, `surgeon-siteready-plg-gsc`, `surgeon-bpj-tds-monetizer`, `ops-ai-distribution-atomizer` [Engines 1–7 1-to-N atomization, Dual A2A/SKILL/n8n/Leaderboards], or `ops-revenue-lifecycle-conversion` [Engines 5, 8, 9, 10 viral badges `b_c > 0`, `/vs/profound` comparison warfare, price ladder, Creem rescue & experiment closure]) and `redteam-gatekeeper`.
-3. Call `invoke_subagent` with `Model="inherit"` and `Workspace="inherit"` to execute the Stage-matched growth + monetization surgery (registering every campaign in `opc_experiment_ledger.py --register` and atomizing weekly flagship drops via `opc_content_atomizer.py`) and run site unit tests + `tools/fleet-analytics/coverage.py --site <SITE> --write` & read-only check.
+### Step B — Dynamically Spawn & Orchestrate `chief-growth-operator`, `v3+` Domain & 10-Engine AI-Ops Company Subagents
+1. Read `subagent_definitions` from `data/rsi-company/daily-execution-dag.json` (and `chief-growth-operator` from `data/rsi-company/org-registry.json`).
+2. Call `define_subagent` for today's active domain/ops specialist(s) (`chief-growth-operator`, `surgeon-sourceradar-inline-checkout`, `surgeon-ecoback-de-cash`, `surgeon-siteready-plg-gsc`, `surgeon-bpj-tds-monetizer`, `ops-ai-distribution-atomizer` [Engines 1–7 1-to-N atomization, DR-96 datasets, 16:9 BOFU video, Dual A2A/SKILL/n8n/Leaderboards], or `ops-revenue-lifecycle-conversion` [Engines 5, 8, 9, 10 viral badges `b_c > 0`, `/vs/profound` comparison warfare, price ladder, Creem rescue & experiment closure]) and `redteam-gatekeeper`.
+3. Call `invoke_subagent` with `Model="inherit"` and `Workspace="inherit"` to execute the Stage-matched growth + monetization surgery (registering every campaign in `opc_experiment_ledger.py --register`, atomizing weekly flagship drops via `opc_content_atomizer.py`, and evolving operational skills via `opc_skill_evolver.py --evolve --write`) and run site unit tests + `tools/fleet-analytics/coverage.py --site <SITE> --write` & read-only check.
 4. Call `invoke_subagent` on `redteam-gatekeeper` to verify zero red-line regression, truthful static `<lastmod>`, 1-Touch outbound compliance, real human traffic attachment, and green verifiers. If `VETO`, fix or revert immediately.
 
-### Step C — Full Constitutional, Anti-Goodhart, Monotonic Ratchet & 40-Task Eval Gate
+### Step C — Full Constitutional, Anti-Goodhart, Skill-RSI, Monotonic Ratchet & 40-Task Eval Gate
 ```bash
 python3 tools/fleet/opc_moss_constitution.py --selftest
 python3 tools/fleet/opc_moss_constitution.py --validate-charter data/opc-moss-charter.json --watchdog data/opc-moss-watchdog.json
 python3 tools/fleet/opc_moss_constitution.py --verify-diff origin/main --strict-moss-branch
+python3 tools/fleet/opc_chief_operator.py --selftest
+python3 tools/fleet/opc_site_launchpad.py --selftest
+python3 tools/fleet/opc_skill_evolver.py --selftest
 python3 tools/fleet/opc_cro_coo_scorecard.py --selftest
 python3 tools/fleet/opc_experiment_ledger.py --selftest
 python3 tools/fleet/opc_content_atomizer.py --selftest

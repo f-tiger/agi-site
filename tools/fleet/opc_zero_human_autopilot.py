@@ -948,7 +948,39 @@ def run_selftest() -> dict[str, Any]:
     gov_res = refresh_tri_cameral_cloud_chambers(now_utc=dt.datetime(2026, 12, 26, 8, 0, tzinfo=dt.timezone.utc), write=False)
     assert gov_res["ok"] is True, gov_res
 
-    return {"ok": True, "packages": 5, "domains": 6, "websub_feeds": len(FLEET_WEBSUB_FEEDS), "tri_cameral_cloud_sync": True}
+    from tools.fleet.opc_chief_operator import selftest as chief_op_selftest
+    from tools.fleet.opc_site_launchpad import selftest as launchpad_selftest
+    from tools.fleet.opc_skill_evolver import selftest as skill_evolver_selftest
+
+    assert chief_op_selftest() == 0
+    assert launchpad_selftest() == 0
+    assert skill_evolver_selftest() == 0
+
+    return {
+        "ok": True,
+        "packages": 5,
+        "domains": 6,
+        "websub_feeds": len(FLEET_WEBSUB_FEEDS),
+        "tri_cameral_cloud_sync": True,
+        "autonomous_skill_evolution": True,
+    }
+
+
+def evolve_operational_skills_and_playcards(repo_root: Path = REPO_ROOT, *, write: bool = True) -> dict[str, Any]:
+    """Autonomously refreshes Chief Operator playcard, 8-Layer Launchpad matrix, and evolves SKILL.md genomes."""
+    from tools.fleet.opc_chief_operator import run_live_brief
+    from tools.fleet.opc_site_launchpad import audit_fleet
+    from tools.fleet.opc_skill_evolver import evolve_skills
+
+    launchpad_res = audit_fleet(repo_root=repo_root, write=write)
+    brief_res = run_live_brief(repo_root=repo_root, write=write)
+    skill_res = evolve_skills(repo_root=repo_root, write=write)
+    return {
+        "fleet_launchpad_avg": launchpad_res["fleet_average_score"],
+        "detected_traps": len(brief_res["detected_fake_ops_traps"]),
+        "managed_skills": skill_res["managed_skill_count"],
+        "mutated_skills": skill_res["mutated_in_last_run"],
+    }
 
 
 def main() -> None:
@@ -972,6 +1004,7 @@ def main() -> None:
     discovery = run_six_domain_delta_indexnow_and_websub(push_network=bool(args.push_network))
     grading = auto_grade_experiment_ledger(write=True)
     chambers = refresh_tri_cameral_cloud_chambers(write=True)
+    skill_rsi = evolve_operational_skills_and_playcards(REPO_ROOT, write=True)
 
     summary = {
         "ok": True,
@@ -980,6 +1013,7 @@ def main() -> None:
         "discovery": discovery,
         "experiment_grading_rc": grading["rc"],
         "tri_cameral_chambers": chambers,
+        "autonomous_skill_rsi": skill_rsi,
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
