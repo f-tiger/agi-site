@@ -33,10 +33,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Reject stale Web3 audit snapshots
+      - name: Reject stale Web3 audit snapshots (aligned with weekly Monday fleet-autopilot.yml)
         id: web3snapshot
         continue-on-error: true
-        run: python3 tools/fleet/check_web3_snapshot.py
+        run: python3 tools/fleet/check_web3_snapshot.py --max-age-hours 192
 
       - name: Probe every site and redeploy anything stale
         id: probe
