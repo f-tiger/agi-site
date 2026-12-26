@@ -1,0 +1,50 @@
+{
+  "updated": "2026-12-26",
+  "policy": "Review-only candidate queue. Never auto-published without primary-source + failure-mode editorial verification.",
+  "new_this_run": 3,
+  "total_pending": 3,
+  "candidates": [
+    {
+      "source_channel": "hn_algolia",
+      "title": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR",
+      "source_url": "https://whiteboard.build/",
+      "source_name": "whiteboard.build",
+      "points": 69,
+      "hn_discussion": "https://news.ycombinator.com/item?id=50941287",
+      "suggested_category": "software-devops",
+      "suggested_agents": [
+        "mcp"
+      ],
+      "discovered_at": "2026-12-26",
+      "status": "pending_editorial_review"
+    },
+    {
+      "source_channel": "hn_algolia",
+      "title": "Show HN: Wikimile: Pokémon Go for Wikipedia",
+      "source_url": "https://wikimile.com/",
+      "source_name": "wikimile.com",
+      "points": 98,
+      "hn_discussion": "https://news.ycombinator.com/item?id=51034656",
+      "suggested_category": "software-devops",
+      "suggested_agents": [
+        "mcp"
+      ],
+      "discovered_at": "2026-12-26",
+      "status": "pending_editorial_review"
+    },
+    {
+      "source_channel": "hn_algolia",
+      "title": "Show HN: TabRetake – Re-record app demos from JSON using Playwright and FFmpeg",
+      "source_url": "https://github.com/gnawbit/tabretake",
+      "source_name": "github.com",
+      "points": 56,
+      "hn_discussion": "https://news.ycombinator.com/item?id=50890206",
+      "suggested_category": "software-devops",
+      "suggested_agents": [
+        "playwright-mcp"
+      ],
+      "discovered_at": "2026-12-26",
+      "status": "pending_editorial_review"
+    }
+  ]
+}
