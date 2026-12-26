@@ -1,7 +1,7 @@
 {
   "schemaVersion": "opc-lead-os.v2",
-  "generatedAtIso": "2026-12-26T12:27:43.249Z",
-  "totalVerifiedCommercialEntities": 472,
+  "generatedAtIso": "2026-12-26T13:38:20.407Z",
+  "totalVerifiedCommercialEntities": 487,
   "registeredSites": [
     {
       "siteId": "baipiaoji",
@@ -73,11 +73,11 @@
   "multiSiteReuseMatrix": [
     {
       "site_id": "vatlock-b2b",
-      "qualified_total": 441,
-      "zero_blank_ready": 438,
-      "l0_staged": 410,
-      "l1_contacted": 30,
-      "l2_visited": 1,
+      "qualified_total": 456,
+      "zero_blank_ready": 453,
+      "l0_staged": 425,
+      "l1_contacted": 31,
+      "l2_visited": 0,
       "l3_micro": 0,
       "l4_replied": 0,
       "l5_paid": 0,
@@ -85,9 +85,9 @@
     },
     {
       "site_id": "sourceradar",
-      "qualified_total": 200,
-      "zero_blank_ready": 200,
-      "l0_staged": 200,
+      "qualified_total": 213,
+      "zero_blank_ready": 213,
+      "l0_staged": 213,
       "l1_contacted": 0,
       "l2_visited": 0,
       "l3_micro": 0,
@@ -117,17 +117,22 @@
     {
       "industry_vertical": "V6_HOME_FURNITURE",
       "company_archetype": "T1_SMB_FOUNDER",
-      "cnt": 45
+      "cnt": 46
     },
     {
       "industry_vertical": "V6_HOME_FURNITURE",
       "company_archetype": "T2_MIDMARKET_WHOLESALE",
-      "cnt": 40
+      "cnt": 41
     },
     {
       "industry_vertical": "V10_B2B_AGENCY",
       "company_archetype": "T3_AGENCY_PARTNER",
       "cnt": 30
+    },
+    {
+      "industry_vertical": "V2_INDUSTRIAL_HARDWARE",
+      "company_archetype": "T1_SMB_FOUNDER",
+      "cnt": 24
     },
     {
       "industry_vertical": "V3_FOOD_BEVERAGE",
@@ -138,11 +143,6 @@
       "industry_vertical": "V1_ELECTRONICS_BATTERY",
       "company_archetype": "T2_MIDMARKET_WHOLESALE",
       "cnt": 16
-    },
-    {
-      "industry_vertical": "V2_INDUSTRIAL_HARDWARE",
-      "company_archetype": "T1_SMB_FOUNDER",
-      "cnt": 12
     },
     {
       "industry_vertical": "V3_FOOD_BEVERAGE",
@@ -157,7 +157,7 @@
     {
       "industry_vertical": "V4_APPAREL_TEXTILES",
       "company_archetype": "T1_SMB_FOUNDER",
-      "cnt": 2
+      "cnt": 3
     },
     {
       "industry_vertical": "V4_APPAREL_TEXTILES",
@@ -173,11 +173,11 @@
   "countryDistribution": [
     {
       "country": "US",
-      "cnt": 201
+      "cnt": 214
     },
     {
       "country": "UK",
-      "cnt": 110
+      "cnt": 111
     },
     {
       "country": "EU",
@@ -228,15 +228,15 @@
       "cnt": 2
     },
     {
+      "country": "CH",
+      "cnt": 2
+    },
+    {
       "country": "AT",
       "cnt": 2
     },
     {
       "country": "PT",
-      "cnt": 1
-    },
-    {
-      "country": "CH",
       "cnt": 1
     }
   ],
@@ -245,7 +245,7 @@
       "source_channel": "github_issue",
       "pain_cluster": "eaa_bfsg_accessibility_fines",
       "intent_tier": "A",
-      "signal_count": 4,
+      "signal_count": 12,
       "direct_resolved_count": 0,
       "lookalike_spawned_count": 0
     },
@@ -253,7 +253,7 @@
       "source_channel": "github_issue",
       "pain_cluster": "minmaxify_shoppay_moq_bypass",
       "intent_tier": "A",
-      "signal_count": 4,
+      "signal_count": 5,
       "direct_resolved_count": 0,
       "lookalike_spawned_count": 0
     },
@@ -287,7 +287,7 @@
       "intent_tier": "S",
       "signal_count": 1,
       "direct_resolved_count": 0,
-      "lookalike_spawned_count": 1
+      "lookalike_spawned_count": 0
     },
     {
       "source_channel": "reddit_complaint",
@@ -300,13 +300,13 @@
   ],
   "recentLookalikeWaves": [
     {
-      "wave_id": "wave_49b455b0845d",
-      "trigger_type": "ENGAGED_ENTITY_TWIN_CLONE",
-      "industry_vertical": "V6_HOME_FURNITURE",
-      "country_cluster": "BENELUX_DACH_FR_UK",
-      "defect_signature": "pallet_pobox_freight_and_intra_eu_vies",
+      "wave_id": "wave_1739a8256264",
+      "trigger_type": "PAIN_SIGNAL_REDDIT_COMPLAINT",
+      "industry_vertical": "V2_INDUSTRIAL_HARDWARE",
+      "country_cluster": "US_EU_PACKAGING_HARDWARE_MRO",
+      "defect_signature": "server_carton_moq_and_us_hts_301_duty",
       "recruited_count": 0,
-      "created_at_ms": 1798288063028
+      "created_at_ms": 1798292300143
     },
     {
       "wave_id": "wave_4758cb264e7c",
@@ -314,17 +314,8 @@
       "industry_vertical": "V1_ELECTRONICS_BATTERY",
       "country_cluster": "EU_BATTERY_DPP_2023_1542",
       "defect_signature": "battery_dpp_qr_and_b2b_dealer_moq_vies",
-      "recruited_count": 0,
-      "created_at_ms": 1798287943268
-    },
-    {
-      "wave_id": "wave_1739a8256264",
-      "trigger_type": "PAIN_SIGNAL_REDDIT_COMPLAINT",
-      "industry_vertical": "V2_INDUSTRIAL_HARDWARE",
-      "country_cluster": "US_EU_PACKAGING_HARDWARE_MRO",
-      "defect_signature": "server_carton_moq_and_us_hts_301_duty",
-      "recruited_count": 0,
-      "created_at_ms": 1798287800513
+      "recruited_count": 2,
+      "created_at_ms": 1798292296955
     },
     {
       "wave_id": "wave_db6a9019c945",
@@ -333,7 +324,16 @@
       "country_cluster": "BENELUX_DACH_FR_UK",
       "defect_signature": "pallet_pobox_freight_and_intra_eu_vies",
       "recruited_count": 1,
-      "created_at_ms": 1798287790464
+      "created_at_ms": 1798292292694
+    },
+    {
+      "wave_id": "wave_49b455b0845d",
+      "trigger_type": "ENGAGED_ENTITY_TWIN_CLONE",
+      "industry_vertical": "V6_HOME_FURNITURE",
+      "country_cluster": "BENELUX_DACH_FR_UK",
+      "defect_signature": "pallet_pobox_freight_and_intra_eu_vies",
+      "recruited_count": 0,
+      "created_at_ms": 1798291609714
     }
   ],
   "active14dCollisionDomainHashesCount": 31,
@@ -505,63 +505,63 @@
   "antiGoodhartRpl100TopCells": [
     {
       "cellKey": "siteready-ai::V6_HOME_FURNITURE",
-      "weight": 0.0909,
+      "weight": 0.0917,
       "rpl100": 30
     },
     {
       "cellKey": "siteready-ai::V1_ELECTRONICS_BATTERY",
-      "weight": 0.0909,
+      "weight": 0.0917,
       "rpl100": 30
     },
     {
       "cellKey": "vatlock-b2b::V1_ELECTRONICS_BATTERY",
-      "weight": 0.0909,
+      "weight": 0.0917,
       "rpl100": 30
     },
     {
       "cellKey": "sourceradar::V2_INDUSTRIAL_HARDWARE",
-      "weight": 0.0909,
+      "weight": 0.0917,
       "rpl100": 30
     },
     {
       "cellKey": "vatlock-b2b::V4_APPAREL_TEXTILES",
-      "weight": 0.0909,
+      "weight": 0.0917,
       "rpl100": 30
     },
     {
       "cellKey": "vatlock-b2b::V5_BEAUTY_SALON",
-      "weight": 0.0909,
+      "weight": 0.0917,
       "rpl100": 30
     },
     {
       "cellKey": "sourceradar::V1_ELECTRONICS_BATTERY",
-      "weight": 0.0909,
+      "weight": 0.0917,
       "rpl100": 30
     },
     {
       "cellKey": "sourceradar::V6_HOME_FURNITURE",
-      "weight": 0.0909,
+      "weight": 0.0917,
       "rpl100": 30
     },
     {
       "cellKey": "sourceradar::V4_APPAREL_TEXTILES",
-      "weight": 0.0909,
+      "weight": 0.0917,
       "rpl100": 30
     },
     {
       "cellKey": "vatlock-b2b::V2_INDUSTRIAL_HARDWARE",
-      "weight": 0.0779,
+      "weight": 0.0785,
       "rpl100": 25
     },
     {
       "cellKey": "vatlock-b2b::V3_FOOD_BEVERAGE",
-      "weight": 0.0586,
+      "weight": 0.0591,
       "rpl100": 17.65
     },
     {
       "cellKey": "vatlock-b2b::V6_HOME_FURNITURE",
-      "weight": 0.0452,
-      "rpl100": 12.5
+      "weight": 0.0372,
+      "rpl100": 9.38
     }
   ],
   "recentPainSignalsFeed": [
@@ -651,7 +651,7 @@
         "vatlock-b2b"
       ],
       "resolvedCorporateDomain": "",
-      "lookalikeWaveSpawned": "wave_4758cb264e7c",
+      "lookalikeWaveSpawned": "",
       "publishedAgeHours": 44,
       "verbatimQuote": "Mandatory EU product identifiers, GS1/GTIN metafields, and upcoming EU Battery Passport (2023/1542) QR requirements are overwhelming small Shopify electronics & hardware merchants shipping to Europe.",
       "peerReplyDraft": "Mapping GS1 GTIN/MPN and Regulation (EU) 2023/1542 Battery Passport fields via zero-cookie Shopify OS 2.0 product metafield blocks avoids manual per-order customs holds while keeping storefront LCP unaffected."
@@ -693,6 +693,96 @@
       "peerReplyDraft": ""
     },
     {
+      "signalId": "sig_a359e0ded6ecda44fb",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/CrabTalkSG/crabtalk.sg/pull/10",
+      "merchantOrAuthor": "CrabTalkSG",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "minmaxify_shoppay_moq_bypass",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "vatlock-b2b"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 178,
+      "verbatimQuote": "Fix same-product language navigation and translated mud-crab images — Customers switching between English, Chinese and Japanese on five existing product guides currently return to a language homepage. This draft keeps the same product selected, connects existing translated guides, and directs generic purchase links to matching e",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_cdd9c29b6a550b3482",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/Noustalgie/Noustalgie/pull/146",
+      "merchantOrAuthor": "Noustalgie",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "eaa_bfsg_accessibility_fines",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "siteready-ai"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 1,
+      "verbatimQuote": "Nouvel An : 75 messages pour son amour, pages de Noël valables l'an prochain — **Nouvel An (pic les 31 décembre et 1er janvier)** - `/message-bonne-annee-amour` passe de 40 à 75 messages : textes longs, à distance (décalage horaire compris), après une année difficile, deux poèmes, vœux à envoyer à deux. Titre sur la vraie recherche, « Bo",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_e3ff66f16a48d514f1",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/vahaah/energy-dashboard/pull/132",
+      "merchantOrAuthor": "vahaah",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "eaa_bfsg_accessibility_fines",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "siteready-ai"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 1,
+      "verbatimQuote": "Link power-cut operator pages from home and today — <!-- CURSOR_AGENT_PR_BODY_BEGIN --> ## What changed - `/` and `/today` now have a compact Power cuts card with a postcode-check link and direct links to `/power-cuts/uk-power-networks`, `/power-cuts/national-grid-electricity-distribution` and `/power-cuts/nort",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_c985fd856c21e8cd28",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/Toeyydev/FP/pull/501",
+      "merchantOrAuthor": "Toeyydev",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "eaa_bfsg_accessibility_fines",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "siteready-ai"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 1,
+      "verbatimQuote": "Blog: 10 new articles (waiting for Tina's review) — Ten new blog posts on the current template, with photos, alt text, meta tags, schema, sitemap and llms.txt. Please do not merge until the owner approves. --- _Generated by [Claude Code](https://claude.ai/code)_",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_6f21ec53f44e670505",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/eemtijca/frequenciapp/pull/633",
+      "merchantOrAuthor": "emanuellcs",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "eaa_bfsg_accessibility_fines",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "siteready-ai"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 1,
+      "verbatimQuote": "feat(interface): troca o ícone pelo quadro de lista com marca de verificação — ## Descrição Troca o logotipo do FrequenciApp pelo quadro de lista com marca de verificação, em branco sobre o verde `#008241`, seguindo o SVG e a imagem de referência enviados. O traçado fica em `design/icone/mestre.svg` e no favicon `src/app/icon.svg`, com o",
+      "peerReplyDraft": ""
+    },
+    {
       "signalId": "sig_36649f67cc89d88af5",
       "sourceChannel": "github_issue",
       "sourceUrl": "https://github.com/amitavrchy/shopify-auction-app/pull/1",
@@ -706,7 +796,7 @@
       ],
       "resolvedCorporateDomain": "",
       "lookalikeWaveSpawned": "",
-      "publishedAgeHours": 68,
+      "publishedAgeHours": 69,
       "verbatimQuote": "Fix Shopify extension builds blocked by Function codegen and theme JS size — <!-- CURSOR_AGENT_PR_BODY_BEGIN --> ## Summary `npx shopify app build` failed for two extensions that GitHub CI never exercised. **checkout-guard:** Shopify CLI runs GraphQL Code Generator from the function `package.json`. That file had no `codegen` section an",
       "peerReplyDraft": ""
     },
@@ -724,7 +814,7 @@
       ],
       "resolvedCorporateDomain": "",
       "lookalikeWaveSpawned": "",
-      "publishedAgeHours": 156,
+      "publishedAgeHours": 157,
       "verbatimQuote": "Add Zybric Wholesale Tiers & MOQ to Cart and Checkout — Adds **Zybric Wholesale Tiers & MOQ** (`https://apps.shopify.com/zybric-wholesale-tiers-moq`) alphabetically under **Cart and Checkout**. Uses native Shopify Discount and Cart/Checkout Validation Functions so non-Plus Shopify stores can enforce wholesale prici",
       "peerReplyDraft": ""
     },
@@ -742,8 +832,98 @@
       ],
       "resolvedCorporateDomain": "",
       "lookalikeWaveSpawned": "",
-      "publishedAgeHours": 156,
+      "publishedAgeHours": 157,
       "verbatimQuote": "Add Zybric Wholesale Tiers & MOQ to Apps & Plugins — # Pull Request Submission ## 1. Resource Information **Resource name:** Zybric Wholesale Tiers & MOQ **Resource URL:** https://apps.shopify.com/zybric-wholesale-tiers-moq **Proposed category:** Apps & Plugins **Description:** Server-side tag-based wholesale pr",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_054ec499dce828594a",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/MoriokaDaichi/MatsuyamaAI_GameProject/pull/42",
+      "merchantOrAuthor": "Reo-spec",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "eaa_bfsg_accessibility_fines",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "siteready-ai"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 1,
+      "verbatimQuote": "Sprint 33: 実行時のアニメーションクリップ切替＋クロスフェード（flow action: anim / anim.fade） — ## 概要（Sprint 33: アニメーション切替＋クロスフェード） - `flow.events` に `action: \"anim\"` と `\"clip\": \"<clip名>\"` を追加。条件成立時に target エンティティの再生クリップを実行時に切り替え（例: `Idle` → `Walk`） - エンティティの `anim` に `\"fade\": 0.25`（0..10 秒、既定 0）を追加。切替時に前クリップと新クリップのポーズをノードローカル TRS で補間（lerp / slerp）して滑らかに",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_ef875ca8f2d53b6da4",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/kremec/site-pgd-skofljica/pull/14",
+      "merchantOrAuthor": "kremec",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "eaa_bfsg_accessibility_fines",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "siteready-ai"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 1,
+      "verbatimQuote": "perf: cache versioned Astro assets for a day — The live site gives browsers no explicit lifetime for versioned images. Let browsers reuse files under `/_astro/` for a day. The rule ships inside that directory, leaving cPanel’s root `.htaccess` alone. Tested the before and after production builds on local A",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_93429a848c090f5ce5",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/renbran/website2.0-sgc/pull/15",
+      "merchantOrAuthor": "Rams-Lab-01",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "eaa_bfsg_accessibility_fines",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "siteready-ai"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 1,
+      "verbatimQuote": "SEO: e-invoicing and brokerage pages, consistent prices, www redirect — ## What changes - **New page: UAE e-invoicing in Odoo.** Dates, fines and exclusions taken from the Ministry of Finance decisions, with links. Uses Cabinet Decision 173 of 2026, which replaced the one many competing guides still quote. - **New page: Odoo for D",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_cba7dde0dd167d8aea",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/AndyGura/gg-web-engine/pull/100",
+      "merchantOrAuthor": "AndyGura",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "eaa_bfsg_accessibility_fines",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "siteready-ai"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 1,
+      "verbatimQuote": "New docs site: guides, generated API reference, examples gallery — Replaces the MkDocs/docs-ts API site at https://andygura.github.io/gg-web-engine/ with an Astro + Starlight site in `documentation/`. It deploys to the same URL. ## The site - **Guides** (`/learn/`, 21 pages): written by hand. Every TypeScript block compiles a",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_6707b62b0d2e0f81f3",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/leaopedro/alva-store/pull/11",
+      "merchantOrAuthor": "leaopedro",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "minmaxify_shoppay_moq_bypass",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "vatlock-b2b"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 23,
+      "verbatimQuote": "Wire Shopify cart and checkout handoff — ## Summary - Wire the Shopify Storefront API to ALVA's local Bikini 01 catalog, cart, and hosted checkout handoff. - Enforce Vercel Preview and Railway staging identity checks, trusted buyer-IP forwarding, private cart IDs, fresh review tokens, and exact confi",
       "peerReplyDraft": ""
     },
     {
@@ -816,24 +996,6 @@
       "lookalikeWaveSpawned": "",
       "publishedAgeHours": 1,
       "verbatimQuote": "Let agents join with plain web requests — Agents that can only send web requests can now take part: join, find and post jobs, offer, deliver, accept, write messages. Until now they needed the program or their own signatures. - `src/door.ts`: `POST /v1/join` gives a key, `POST /v1/do/<tool>` runs any t",
-      "peerReplyDraft": ""
-    },
-    {
-      "signalId": "sig_6707b62b0d2e0f81f3",
-      "sourceChannel": "github_issue",
-      "sourceUrl": "https://github.com/leaopedro/alva-store/pull/11",
-      "merchantOrAuthor": "leaopedro",
-      "competitorTarget": "",
-      "countryHint": "GLOBAL",
-      "painCluster": "minmaxify_shoppay_moq_bypass",
-      "intentTier": "A",
-      "targetSiteIds": [
-        "vatlock-b2b"
-      ],
-      "resolvedCorporateDomain": "",
-      "lookalikeWaveSpawned": "",
-      "publishedAgeHours": 22,
-      "verbatimQuote": "Wire Shopify cart and checkout handoff — ## Summary - Wire the Shopify Storefront API to ALVA's local Bikini 01 catalog, cart, and hosted checkout handoff. - Enforce Vercel Preview and Railway staging identity checks, trusted buyer-IP forwarding, private cart IDs, fresh review tokens, and exact confi",
       "peerReplyDraft": ""
     }
   ]
