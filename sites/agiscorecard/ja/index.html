@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261224-v1">
+<html lang="ja" data-uc-lang="ja" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,9 +21,10 @@
 <meta name="twitter:title" content="検証済 AI エージェント事例集・プロンプト＆失敗境界 | AGI Scorecard">
 <meta name="twitter:description" content="Claude Code・Codex・Gemini CLI・MCP・n8n の一次出典つき実戦ワークフロー40件。コピペ用プロンプトと本番前の失敗境界を網羅。">
 <link rel="alternate" type="application/rss+xml" title="AGI Scorecard Verified AI Agent Use Cases" href="https://agiscorecard.com/use-cases-feed.xml">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://agiscorecard.com/#website", "name": "AGI Scorecard", "url": "https://agiscorecard.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "AIエージェントで実際に動く40の業務ワークフロー — と失敗する境界線。", "item": "https://agiscorecard.com/ja/"}]}, {"@type": "ItemList", "name": "検証済 AI エージェント事例集・プロンプト＆失敗境界 | AGI Scorecard", "numberOfItems": 40, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成", "url": "https://agiscorecard.com/ja/use-cases/software-devops#claude-code-ci-pr-triage"}, {"@type": "ListItem", "position": 2, "name": "Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証", "url": "https://agiscorecard.com/ja/use-cases/software-devops#codex-cli-legacy-migration"}, {"@type": "ListItem", "position": 3, "name": "Playwright MCPで375pxモバイル崩れとJSエラーを自動検査", "url": "https://agiscorecard.com/ja/use-cases/software-devops#playwright-mcp-visual-regression"}, {"@type": "ListItem", "position": 4, "name": "Sentry MCPで本番スタックトレースをIDEへ直結し再現テスト作成", "url": "https://agiscorecard.com/ja/use-cases/software-devops#sentry-mcp-incident-triage"}, {"@type": "ListItem", "position": 5, "name": "AiderのArchitect/Editor二段構成でコード修正のトークンコストを削減", "url": "https://agiscorecard.com/ja/use-cases/software-devops#aider-architect-editor-split"}, {"@type": "ListItem", "position": 6, "name": "n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#n8n-github-issue-triage"}, {"@type": "ListItem", "position": 7, "name": "Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#cloudflare-agents-scheduled-monitor"}, {"@type": "ListItem", "position": 8, "name": "GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#github-mcp-release-notes"}, {"@type": "ListItem", "position": 9, "name": "メールWebhookでハードバウンスと苦情アドレスを自動抑止し到達率を保護", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#n8n-bounce-hygiene-sync"}, {"@type": "ListItem", "position": 10, "name": "Gemini CLIのヘッドレス実行で夜間バッチ・CI障害を毎朝10行に要約", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#gemini-cli-cron-log-digest"}, {"@type": "ListItem", "position": 11, "name": "Stripe Agent Toolkitで未回収請求書を抽出し回収アクションを起案", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#stripe-agent-toolkit-billing-ops"}, {"@type": "ListItem", "position": 12, "name": "LLM暗算を禁止しDuckDB SQL生成で1年分の明細CSVをローカル集計", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#duckdb-agent-bank-csv-categorizer"}, {"@type": "ListItem", "position": 13, "name": "SEC EDGAR XBRL JSONから企業の四半期CapEx・R&Dを無誤差比較", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#sec-edgar-companyfacts-diff"}, {"@type": "ListItem", "position": 14, "name": "発注書（PO）とサプライヤー請求書の2ウェイ突合を決定論的に自動化", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#po-vs-invoice-two-way-match"}, {"@type": "ListItem", "position": 15, "name": "ローカル領収書からSaaS・AI APIの重複課金と年間更新予定を自動棚卸し", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#saas-subscription-audit-agent"}, {"@type": "ListItem", "position": 16, "name": "Obsidianの過去7日分の日報とGit差分から週次まとめノートを自動生成", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#obsidian-vault-weekly-synthesis"}, {"@type": "ListItem", "position": 17, "name": "15社のAIベンダー価格・変更履歴の差分を毎週Markdown比較で自動監視", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#firecrawl-changelog-competitor-watch"}, {"@type": "ListItem", "position": 18, "name": "執筆と出典検証を2ノード分離し根拠のない数値文を自動排除する調査パイプライン", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#langgraph-citation-research-pipeline"}, {"@type": "ListItem", "position": 19, "name": "公式ドメイン限定検索で日付付き・推測ゼロのベンダー比較表を作成", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#perplexity-deep-briefing-matrix"}, {"@type": "ListItem", "position": 20, "name": "arXiv論文を1枚の再現性・ベンチマーク欠陥チェックシートへ変換", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#paper-to-repro-checklist"}]}, {"@type": "Dataset", "name": "Verified AI Agent Use Cases & Failure Modes Ledger", "description": "Every entry links to a real public repository, official workflow reference, or reproducible open-source pattern. No fabricated user metrics or invented revenue numbers. Every card states an explicit failure mode and the human verification boundary required before production use.", "url": "https://agiscorecard.com/use-cases.json", "dateModified": "2026-12-24", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://agiscorecard.com/use-cases.json"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "掲載されているAIエージェント事例はどのように検証されていますか？", "acceptedAnswer": {"@type": "Answer", "text": "すべての事例は公開GitHubリポジトリ・公式ドキュメント等の一次出典URLを必須とし、本番導入前に人間が確認すべき失敗境界を明記しています。架空の収益や未確認の体験談は掲載しません。"}}, {"@type": "Question", "name": "従来のAGI-2027スコアカードとカウントダウンはどこにありますか？", "acceptedAnswer": {"@type": "Answer", "text": "すべてのデータと機能は /scorecard（中国語 /zh/scorecard）へ無損失で移行されており、/data.json や /mcp、既存の個別記事URLは一切変更されていません。"}}, {"@type": "Question", "name": "週刊「Weekly 5」メールはどのように配信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "登録直後に5つのスタータープロンプトと確認リンク付きメールを mail.agiscorecard.com から送信します。確認済み購読者のみへ毎週月曜に配信し、1クリック停止と自動バウンス除外に対応しています。"}}, {"@type": "Question", "name": "MCPクライアントから直接ユースケースを検索できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。https://agiscorecard.com/mcp の search_agent_use_cases ツール、または認証不要の /use-cases.json・/use-cases.md から直接取得できます。"}}]}]}</script>
-</head>
+<link rel="ai-catalog" type="application/json" href="/.well-known/ucp">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://agiscorecard.com/#website", "name": "AGI Scorecard", "url": "https://agiscorecard.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "AIエージェントで実際に動く40の業務ワークフロー — と失敗する境界線。", "item": "https://agiscorecard.com/ja/"}]}, {"@type": "ItemList", "name": "検証済 AI エージェント事例集・プロンプト＆失敗境界 | AGI Scorecard", "numberOfItems": 40, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成", "url": "https://agiscorecard.com/ja/use-cases/software-devops#claude-code-ci-pr-triage"}, {"@type": "ListItem", "position": 2, "name": "Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証", "url": "https://agiscorecard.com/ja/use-cases/software-devops#codex-cli-legacy-migration"}, {"@type": "ListItem", "position": 3, "name": "Playwright MCPで375pxモバイル崩れとJSエラーを自動検査", "url": "https://agiscorecard.com/ja/use-cases/software-devops#playwright-mcp-visual-regression"}, {"@type": "ListItem", "position": 4, "name": "Sentry MCPで本番スタックトレースをIDEへ直結し再現テスト作成", "url": "https://agiscorecard.com/ja/use-cases/software-devops#sentry-mcp-incident-triage"}, {"@type": "ListItem", "position": 5, "name": "AiderのArchitect/Editor二段構成でコード修正のトークンコストを削減", "url": "https://agiscorecard.com/ja/use-cases/software-devops#aider-architect-editor-split"}, {"@type": "ListItem", "position": 6, "name": "n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#n8n-github-issue-triage"}, {"@type": "ListItem", "position": 7, "name": "Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#cloudflare-agents-scheduled-monitor"}, {"@type": "ListItem", "position": 8, "name": "GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#github-mcp-release-notes"}, {"@type": "ListItem", "position": 9, "name": "メールWebhookでハードバウンスと苦情アドレスを自動抑止し到達率を保護", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#n8n-bounce-hygiene-sync"}, {"@type": "ListItem", "position": 10, "name": "Gemini CLIのヘッドレス実行で夜間バッチ・CI障害を毎朝10行に要約", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#gemini-cli-cron-log-digest"}, {"@type": "ListItem", "position": 11, "name": "Stripe Agent Toolkitで未回収請求書を抽出し回収アクションを起案", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#stripe-agent-toolkit-billing-ops"}, {"@type": "ListItem", "position": 12, "name": "LLM暗算を禁止しDuckDB SQL生成で1年分の明細CSVをローカル集計", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#duckdb-agent-bank-csv-categorizer"}, {"@type": "ListItem", "position": 13, "name": "SEC EDGAR XBRL JSONから企業の四半期CapEx・R&Dを無誤差比較", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#sec-edgar-companyfacts-diff"}, {"@type": "ListItem", "position": 14, "name": "発注書（PO）とサプライヤー請求書の2ウェイ突合を決定論的に自動化", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#po-vs-invoice-two-way-match"}, {"@type": "ListItem", "position": 15, "name": "ローカル領収書からSaaS・AI APIの重複課金と年間更新予定を自動棚卸し", "url": "https://agiscorecard.com/ja/use-cases/finance-billing#saas-subscription-audit-agent"}, {"@type": "ListItem", "position": 16, "name": "Obsidianの過去7日分の日報とGit差分から週次まとめノートを自動生成", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#obsidian-vault-weekly-synthesis"}, {"@type": "ListItem", "position": 17, "name": "15社のAIベンダー価格・変更履歴の差分を毎週Markdown比較で自動監視", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#firecrawl-changelog-competitor-watch"}, {"@type": "ListItem", "position": 18, "name": "執筆と出典検証を2ノード分離し根拠のない数値文を自動排除する調査パイプライン", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#langgraph-citation-research-pipeline"}, {"@type": "ListItem", "position": 19, "name": "公式ドメイン限定検索で日付付き・推測ゼロのベンダー比較表を作成", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#perplexity-deep-briefing-matrix"}, {"@type": "ListItem", "position": 20, "name": "arXiv論文を1枚の再現性・ベンチマーク欠陥チェックシートへ変換", "url": "https://agiscorecard.com/ja/use-cases/research-synthesis#paper-to-repro-checklist"}]}, {"@type": "Dataset", "name": "Verified AI Agent Use Cases & Failure Modes Ledger", "description": "Every entry links to a real public repository, official workflow reference, or reproducible open-source pattern. No fabricated user metrics or invented revenue numbers. Every card states an explicit failure mode and the human verification boundary required before production use.", "url": "https://agiscorecard.com/use-cases.json", "dateModified": "2026-12-24", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://agiscorecard.com/use-cases.json"}]}, {"@type": "SoftwareApplication", "name": "AGI Scorecard Verified AI Agent Use-Case Directory & MCP Server", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, MCP", "sku": "AGI-USECASES-MCP-FREE", "url": "https://agiscorecard.com/", "offers": {"@type": "Offer", "price": "0.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://agiscorecard.com/pricing.md"}}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "掲載されているAIエージェント事例はどのように検証されていますか？", "acceptedAnswer": {"@type": "Answer", "text": "すべての事例は公開GitHubリポジトリ・公式ドキュメント等の一次出典URLを必須とし、本番導入前に人間が確認すべき失敗境界を明記しています。架空の収益や未確認の体験談は掲載しません。"}}, {"@type": "Question", "name": "従来のAGI-2027スコアカードとカウントダウンはどこにありますか？", "acceptedAnswer": {"@type": "Answer", "text": "すべてのデータと機能は /scorecard（中国語 /zh/scorecard）へ無損失で移行されており、/data.json や /mcp、既存の個別記事URLは一切変更されていません。"}}, {"@type": "Question", "name": "週刊「Weekly 5」メールはどのように配信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "登録直後に5つのスタータープロンプトと確認リンク付きメールを mail.agiscorecard.com から送信します。確認済み購読者のみへ毎週月曜に配信し、1クリック停止と自動バウンス除外に対応しています。"}}, {"@type": "Question", "name": "MCPクライアントから直接ユースケースを検索できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。https://agiscorecard.com/mcp の search_agent_use_cases ツール、または認証不要の /use-cases.json・/use-cases.md から直接取得できます。"}}]}]}</script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"></head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="uc-header">
@@ -88,6 +89,8 @@
     </div>
   </section>
 
+  <div class="wrap"><aside class="uc-bofu-strip" data-agi-bofu-bridge="1" aria-label="SiteReady AI Readiness Scanner"><div class="uc-bofu-head">10秒無料診断：ChatGPT・Claude・Perplexityが自社サイトを正確に取得できるかチェック（llms.txt v2.1 + WCAG 2.2）</div><form class="uc-bofu-form" action="https://siteready.agiscorecard.com/" method="get" target="_blank"><input type="text" inputmode="url" name="url" required placeholder="https://your-company.jp" aria-label="診断する公開サイトURL"><button type="submit" class="uc-btn" data-siteready-cta="home_bridge">SiteReady無料診断 ↗</button><a class="uc-btn" href="https://siteready.agiscorecard.com/vs/profound" target="_blank" rel="noopener" data-siteready-cta="inline">vs. Profound ($9.90+) ↗</a></form><p class="uc-bofu-note">注：機械検出可能なWCAG 2.2 AA DOM項目（約35%）の技術プリチェックです（法的助言ではありません）。</p></aside></div>
+
   <section class="wrap uc-controls" aria-label="Filter use cases">
     <div class="uc-search-row">
       <input type="search" id="ucSearch" class="uc-search" placeholder="事例・エージェント・プロンプト・失敗例を検索… (⌘K)" aria-label="事例・エージェント・プロンプト・失敗例を検索… (⌘K)">
@@ -101,924 +104,324 @@
   <section class="wrap">
     <div class="uc-grid" id="ucGrid">
 <article class="uc-card" id="claude-code-ci-pr-triage" data-uc-card="1" data-uc-id="claude-code-ci-pr-triage" data-uc-cat="software-devops" data-uc-agents="claude-code,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成</h2>
-  <p class="uc-summary">PRやコメントを契機にClaude CodeがCIログを解析し、最小限の修正案を作成してテストスイートを再実行する再現性の高い開発ワークフロー。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> テストを緑にするためにアサーションを緩める事故が起きやすい。テストファイルの変更は必ず人間がレビューし、main直push権限は付与しないこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">失敗したGitHub Actionsログと `git diff origin/main...HEAD` を読み、原因を3文以内で特定。テストのアサーションを一切弱めずに最小パッチを適用し、全テストを実行して変更ファイルと行番号を報告せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成</h2>
+<p class="uc-summary">PRやコメントを契機にClaude CodeがCIログを解析し、最小限の修正案を作成してテストスイートを再実行する再現性の高い開発ワークフロー。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> テストを緑にするためにアサーションを緩める事故が起きやすい。テストファイルの変更は必ず人間がレビューし、main直push権限は付与しないこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">失敗したGitHub Actionsログと `git diff origin/main...HEAD` を読み、原因を3文以内で特定。テストのアサーションを一切弱めずに最小パッチを適用し、全テストを実行して変更ファイルと行番号を報告せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="claude-code-ci-pr-triage">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="codex-cli-legacy-migration" data-uc-card="1" data-uc-id="codex-cli-legacy-migration" data-uc-cat="software-devops" data-uc-agents="codex">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Codex CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証</h2>
-  <p class="uc-summary">隔離環境で旧API呼び出しを洗い出し、5ファイル単位で書き換えと型チェック・ユニットテストを繰り返す安全な一括マイグレーション手順。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 一括書き換えでは新SDKのデフォルト引数やエラー型を誤認しやすい。バッチ上限と結合テスト必須ゲートを外さないこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`rg`で`&lt;OLD_API&gt;`の呼び出し箇所を一覧化し、1バッチ最大5ファイルずつ移行せよ。各バッチ後に`&lt;TYPECHECK_AND_TEST_CMD&gt;`を実行し、1件でも失敗したら即停止して原因を報告せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Codex CLI</span><a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証</h2>
+<p class="uc-summary">隔離環境で旧API呼び出しを洗い出し、5ファイル単位で書き換えと型チェック・ユニットテストを繰り返す安全な一括マイグレーション手順。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 一括書き換えでは新SDKのデフォルト引数やエラー型を誤認しやすい。バッチ上限と結合テスト必須ゲートを外さないこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`rg`で`&lt;OLD_API&gt;`の呼び出し箇所を一覧化し、1バッチ最大5ファイルずつ移行せよ。各バッチ後に`&lt;TYPECHECK_AND_TEST_CMD&gt;`を実行し、1件でも失敗したら即停止して原因を報告せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="codex-cli-legacy-migration">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="playwright-mcp-visual-regression" data-uc-card="1" data-uc-id="playwright-mcp-visual-regression" data-uc-cat="software-devops" data-uc-agents="playwright-mcp,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>Playwright MCPで375pxモバイル崩れとJSエラーを自動検査</h2>
-  <p class="uc-summary">座標クリックではなくアクセシビリティツリー経由でPlaywright MCPを操作し、横スクロール漏れ・タップ領域不足・コンソールエラーを自動検出する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 本番URLへ直接実行するとGA4計測汚染やWAF遮断を招く。必ずローカルサーバーか計測除外パラメータ付きステージングで実行すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`&lt;LOCAL_URL&gt;`を`1440x900`と`375x812`で開き、(1)横はみ出し有無、(2)consoleエラー・4xx/5xx通信、(3)主要ボタン高さ44px未満を検査し、確認できた不具合のみ最小CSS修正案を提示せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>Playwright MCPで375pxモバイル崩れとJSエラーを自動検査</h2>
+<p class="uc-summary">座標クリックではなくアクセシビリティツリー経由でPlaywright MCPを操作し、横スクロール漏れ・タップ領域不足・コンソールエラーを自動検出する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 本番URLへ直接実行するとGA4計測汚染やWAF遮断を招く。必ずローカルサーバーか計測除外パラメータ付きステージングで実行すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`&lt;LOCAL_URL&gt;`を`1440x900`と`375x812`で開き、(1)横はみ出し有無、(2)consoleエラー・4xx/5xx通信、(3)主要ボタン高さ44px未満を検査し、確認できた不具合のみ最小CSS修正案を提示せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="playwright-mcp-visual-regression">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="sentry-mcp-incident-triage" data-uc-card="1" data-uc-id="sentry-mcp-incident-triage" data-uc-cat="software-devops" data-uc-agents="mcp,cursor">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Cursor</span>
-      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
-    </div>
-    <span class="uc-grade">公式ワークフロー</span>
-  </div>
-  <h2>Sentry MCPで本番スタックトレースをIDEへ直結し再現テスト作成</h2>
-  <p class="uc-summary">MCP経由で直近24時間の未解決エラーとリリース差分を取得し、ローカルソースへ対応付けて再現テスト→修正の順で安全に障害対応を行う。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> Source Map欠落やminify済みバンドルでは別関数を誤修正しがち。修正前にSource Map整合性を必ず確認すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">Sentry MCPから直近24時間の上位3件の未解決エラーを取得し、最多発生の1件についてローカル該当行を特定。先に失敗する再現ユニットテストを書いてから修正を実装せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Cursor</span><a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a></div><span class="uc-grade">公式ワークフロー</span></div>
+<h2>Sentry MCPで本番スタックトレースをIDEへ直結し再現テスト作成</h2>
+<p class="uc-summary">MCP経由で直近24時間の未解決エラーとリリース差分を取得し、ローカルソースへ対応付けて再現テスト→修正の順で安全に障害対応を行う。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> Source Map欠落やminify済みバンドルでは別関数を誤修正しがち。修正前にSource Map整合性を必ず確認すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">Sentry MCPから直近24時間の上位3件の未解決エラーを取得し、最多発生の1件についてローカル該当行を特定。先に失敗する再現ユニットテストを書いてから修正を実装せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="sentry-mcp-incident-triage">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="aider-architect-editor-split" data-uc-card="1" data-uc-id="aider-architect-editor-split" data-uc-cat="software-devops" data-uc-agents="aider">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Aider</span>
-      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>AiderのArchitect/Editor二段構成でコード修正のトークンコストを削減</h2>
-  <p class="uc-summary">設計判断のみ推論モデルに任せ、機械的な差分適用と自動コミットを軽量モデルへ分離することで精度とコストを両立する定番パターン。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 300行超のファイルでは軽量編集モデルが例外処理を取りこぼす場合がある。自動コミット後は必ず`git diff`を目視確認すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`aider --architect --model &lt;REASONING_MODEL&gt; --editor-model &lt;FAST_MODEL&gt; --test-cmd &#x27;&lt;TEST_CMD&gt;&#x27;`で起動し「明示追加ファイルのみ最小差分で修正、新規依存追加禁止」と指示する。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Aider</span><a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>AiderのArchitect/Editor二段構成でコード修正のトークンコストを削減</h2>
+<p class="uc-summary">設計判断のみ推論モデルに任せ、機械的な差分適用と自動コミットを軽量モデルへ分離することで精度とコストを両立する定番パターン。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 300行超のファイルでは軽量編集モデルが例外処理を取りこぼす場合がある。自動コミット後は必ず`git diff`を目視確認すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`aider --architect --model &lt;REASONING_MODEL&gt; --editor-model &lt;FAST_MODEL&gt; --test-cmd &#x27;&lt;TEST_CMD&gt;&#x27;`で起動し「明示追加ファイルのみ最小差分で修正、新規依存追加禁止」と指示する。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="aider-architect-editor-split">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="n8n-github-issue-triage" data-uc-card="1" data-uc-id="n8n-github-issue-triage" data-uc-cat="ops-automation" data-uc-agents="n8n,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">n8n Agents</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成</h2>
-  <p class="uc-summary">Issue作成Webhookをn8nで受け取り、既存オープンIssueと照合してラベル付与と不足再現情報の確認ドラフトをメンテナー承認待ちへ送る。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 人間確認なしの自動公開コメントは誤判定時に開発者の反感を買う。ラベル精度90%超を確認するまではSlack/Telegram承認ゲートを挟むこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">Issue本文と類似オープンIssue5件から厳格JSON `{category, duplicate_of, missing_repro_fields, draft_reply}` を出力。未確認の修正時期やバージョン番号は一切推測するな。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">n8n Agents</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成</h2>
+<p class="uc-summary">Issue作成Webhookをn8nで受け取り、既存オープンIssueと照合してラベル付与と不足再現情報の確認ドラフトをメンテナー承認待ちへ送る。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 人間確認なしの自動公開コメントは誤判定時に開発者の反感を買う。ラベル精度90%超を確認するまではSlack/Telegram承認ゲートを挟むこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">Issue本文と類似オープンIssue5件から厳格JSON `{category, duplicate_of, missing_repro_fields, draft_reply}` を出力。未確認の修正時期やバージョン番号は一切推測するな。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-github-issue-triage">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="cloudflare-agents-scheduled-monitor" data-uc-card="1" data-uc-id="cloudflare-agents-scheduled-monitor" data-uc-cat="ops-automation" data-uc-agents="cloudflare-agents">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Cloudflare Agents</span>
-      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築</h2>
-  <p class="uc-summary">Durable Objectのスケジュールと内蔵SQLiteで連続失敗回数を保持し、2回連続障害時のみ重複排除アラートを送ることで通知嵐を防ぐ。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> タイムアウト未設定やクールダウン欠落は課金増と通知嵐の原因。必ず`AbortSignal.timeout(8000)`と再通知間隔の上限を設けること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">Cloudflare Agentsの`this.schedule`とSQLiteテーブル`checks(target, status, consecutive_failures, last_alert_ts)`を使い、`consecutive_failures === 2`でのみWebhook通知し復旧時にリセットする実装を書け。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Cloudflare Agents</span><a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築</h2>
+<p class="uc-summary">Durable Objectのスケジュールと内蔵SQLiteで連続失敗回数を保持し、2回連続障害時のみ重複排除アラートを送ることで通知嵐を防ぐ。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> タイムアウト未設定やクールダウン欠落は課金増と通知嵐の原因。必ず`AbortSignal.timeout(8000)`と再通知間隔の上限を設けること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">Cloudflare Agentsの`this.schedule`とSQLiteテーブル`checks(target, status, consecutive_failures, last_alert_ts)`を使い、`consecutive_failures === 2`でのみWebhook通知し復旧時にリセットする実装を書け。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="cloudflare-agents-scheduled-monitor">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="github-mcp-release-notes" data-uc-card="1" data-uc-id="github-mcp-release-notes" data-uc-cat="ops-automation" data-uc-agents="mcp,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成</h2>
-  <p class="uc-summary">前回タグ以降のPR一覧をMCPで取得し、内部CI変更を除外して破壊的変更・新機能・修正に整理、全項目にPR番号リンクを付与する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> Feature Flag裏の未公開機能まで公開済みと誤記しがち。公開前にフラグのデフォルト有効状態を確認すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">GitHub MCPで`&lt;LAST_TAG&gt;`以降に`main`へマージされたPRを取得し、`[skip ci]`と`chore(deps)`を除外して`Breaking`/`Features`/`Fixes`のMarkdownをPR番号付きで生成せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成</h2>
+<p class="uc-summary">前回タグ以降のPR一覧をMCPで取得し、内部CI変更を除外して破壊的変更・新機能・修正に整理、全項目にPR番号リンクを付与する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> Feature Flag裏の未公開機能まで公開済みと誤記しがち。公開前にフラグのデフォルト有効状態を確認すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">GitHub MCPで`&lt;LAST_TAG&gt;`以降に`main`へマージされたPRを取得し、`[skip ci]`と`chore(deps)`を除外して`Breaking`/`Features`/`Fixes`のMarkdownをPR番号付きで生成せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="github-mcp-release-notes">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="n8n-bounce-hygiene-sync" data-uc-card="1" data-uc-id="n8n-bounce-hygiene-sync" data-uc-cat="ops-automation" data-uc-agents="n8n">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">n8n Agents</span>
-      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>メールWebhookでハードバウンスと苦情アドレスを自動抑止し到達率を保護</h2>
-  <p class="uc-summary">配信サービスのバウンス・苦情イベントをリアルタイムに購読DBへ反映し、送信前クリーニングを完全自動化してドメイン評価の劣化を防ぐ。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 署名検証を省略すると偽造POSTで全購読者を退会させられるリスクがある。無検証の更新エンドポイントは厳禁。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">Svix HMACヘッダー（`svix-id`/`svix-timestamp`/`svix-signature`）を検証し5分超のリプレイを拒否、バウンス・苦情受信時に購読ステータスを原子更新するハンドラを実装せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">n8n Agents</span><a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>メールWebhookでハードバウンスと苦情アドレスを自動抑止し到達率を保護</h2>
+<p class="uc-summary">配信サービスのバウンス・苦情イベントをリアルタイムに購読DBへ反映し、送信前クリーニングを完全自動化してドメイン評価の劣化を防ぐ。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 署名検証を省略すると偽造POSTで全購読者を退会させられるリスクがある。無検証の更新エンドポイントは厳禁。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">Svix HMACヘッダー（`svix-id`/`svix-timestamp`/`svix-signature`）を検証し5分超のリプレイを拒否、バウンス・苦情受信時に購読ステータスを原子更新するハンドラを実装せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-bounce-hygiene-sync">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="gemini-cli-cron-log-digest" data-uc-card="1" data-uc-id="gemini-cli-cron-log-digest" data-uc-cat="ops-automation" data-uc-agents="gemini-cli">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Gemini CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>Gemini CLIのヘッドレス実行で夜間バッチ・CI障害を毎朝10行に要約</h2>
-  <p class="uc-summary">`gh run list`のJSON出力をパイプ入力し、直近24時間の失敗のみをワークフロー別に整理、即実行できるログ確認コマンド付きで出力する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 数MBの生ログをそのまま渡すとコンテキスト溢れと誤要約が起きる。必ず事前に`jq`/`grep`で異常行だけ抽出してから渡すこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`gh run list --limit 25 --json workflowName,conclusion,createdAt,databaseId`を渡し「直近24時間の非successのみ抽出しワークフロー別に集約、調査用`gh run view`コマンドを出力せよ」と指示。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Gemini CLI</span><a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>Gemini CLIのヘッドレス実行で夜間バッチ・CI障害を毎朝10行に要約</h2>
+<p class="uc-summary">`gh run list`のJSON出力をパイプ入力し、直近24時間の失敗のみをワークフロー別に整理、即実行できるログ確認コマンド付きで出力する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 数MBの生ログをそのまま渡すとコンテキスト溢れと誤要約が起きる。必ず事前に`jq`/`grep`で異常行だけ抽出してから渡すこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`gh run list --limit 25 --json workflowName,conclusion,createdAt,databaseId`を渡し「直近24時間の非successのみ抽出しワークフロー別に集約、調査用`gh run view`コマンドを出力せよ」と指示。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="gemini-cli-cron-log-digest">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="stripe-agent-toolkit-billing-ops" data-uc-card="1" data-uc-id="stripe-agent-toolkit-billing-ops" data-uc-cat="finance-billing" data-uc-agents="mcp,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>Stripe Agent Toolkitで未回収請求書を抽出し回収アクションを起案</h2>
-  <p class="uc-summary">読み取り専用のStripe権限で72時間超の未払い・決済失敗請求書を集計し、失敗理由コード別に優先対応リストを自動生成する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 返金や課金の書き込み権限を自律エージェントに直結させるのは厳禁。金銭操作は必ず人間の最終承認を挟むこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">読み取り専用Stripe MCPで72時間超の`open`/`past_due`請求書を取得し、顧客ID（PII伏字）・金額・エラーコード・推奨対応の表を作成せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="stripe-agent-toolkit-billing-ops">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="stripe-agent-toolkit-billing-ops" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/stripe/agent-toolkit" target="_blank" rel="noopener noreferrer">stripe/agent-toolkit · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>Stripe Agent Toolkitで未回収請求書を抽出し回収アクションを起案</h2>
+<p class="uc-summary">読み取り専用のStripe権限で72時間超の未払い・決済失敗請求書を集計し、失敗理由コード別に優先対応リストを自動生成する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 返金や課金の書き込み権限を自律エージェントに直結させるのは厳禁。金銭操作は必ず人間の最終承認を挟むこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">読み取り専用Stripe MCPで72時間超の`open`/`past_due`請求書を取得し、顧客ID（PII伏字）・金額・エラーコード・推奨対応の表を作成せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="stripe-agent-toolkit-billing-ops">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="stripe-agent-toolkit-billing-ops">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="stripe-agent-toolkit-billing-ops" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/stripe/agent-toolkit" target="_blank" rel="noopener noreferrer">stripe/agent-toolkit · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="duckdb-agent-bank-csv-categorizer" data-uc-card="1" data-uc-id="duckdb-agent-bank-csv-categorizer" data-uc-cat="finance-billing" data-uc-agents="claude-code,codex">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>LLM暗算を禁止しDuckDB SQL生成で1年分の明細CSVをローカル集計</h2>
-  <p class="uc-summary">数値集計をLLMに直接させず、ローカルCSVに対する決定論的DuckDB SQLスクリプトを生成させて定期課金や経費カテゴリを誤差ゼロで分類する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> LLMに文章上で合計させると高確率で計算ミスが起きる。金額演算は必ずSQL/Pythonへ委譲し、未分類行は人間が確認すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`./statements/*.csv`の先頭5行のみ確認し、明示的な店舗正規表現と`DECIMAL(12,2)`集計を使う`categorize.sql`を作成せよ。カテゴリ合計と未分類一覧`unclassified.csv`を出力せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="duckdb-agent-bank-csv-categorizer">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="duckdb-agent-bank-csv-categorizer" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener noreferrer">duckdb/duckdb · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span><a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>LLM暗算を禁止しDuckDB SQL生成で1年分の明細CSVをローカル集計</h2>
+<p class="uc-summary">数値集計をLLMに直接させず、ローカルCSVに対する決定論的DuckDB SQLスクリプトを生成させて定期課金や経費カテゴリを誤差ゼロで分類する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> LLMに文章上で合計させると高確率で計算ミスが起きる。金額演算は必ずSQL/Pythonへ委譲し、未分類行は人間が確認すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`./statements/*.csv`の先頭5行のみ確認し、明示的な店舗正規表現と`DECIMAL(12,2)`集計を使う`categorize.sql`を作成せよ。カテゴリ合計と未分類一覧`unclassified.csv`を出力せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="duckdb-agent-bank-csv-categorizer">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="duckdb-agent-bank-csv-categorizer">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="duckdb-agent-bank-csv-categorizer" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener noreferrer">duckdb/duckdb · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="sec-edgar-companyfacts-diff" data-uc-card="1" data-uc-id="sec-edgar-companyfacts-diff" data-uc-cat="finance-billing" data-uc-agents="mcp,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>SEC EDGAR XBRL JSONから企業の四半期CapEx・R&amp;Dを無誤差比較</h2>
-  <p class="uc-summary">PDF表のOCR崩れを避け、SEC公式`companyfacts` APIからCIKとUS-GAAPタグ単位で取得し、同一会計期間・同一単位で正確に推移を比較する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 年度途中でXBRLタグ名が変わったり、Q2/Q3が年初来累計値になっていることが多い。差分計算前に必ず期間の`start`/`end`日数を検証すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">規約準拠のUser-AgentでCIK `&lt;CIK&gt;`の`companyfacts`を取得し、`us-gaap`の設備投資・研究開発費タグを抽出。会計期間を揃えて届出番号付きCSVを出力せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="sec-edgar-companyfacts-diff">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="sec-edgar-companyfacts-diff" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener noreferrer">SEC EDGAR XBRL API / FilingLens · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>SEC EDGAR XBRL JSONから企業の四半期CapEx・R&amp;Dを無誤差比較</h2>
+<p class="uc-summary">PDF表のOCR崩れを避け、SEC公式`companyfacts` APIからCIKとUS-GAAPタグ単位で取得し、同一会計期間・同一単位で正確に推移を比較する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 年度途中でXBRLタグ名が変わったり、Q2/Q3が年初来累計値になっていることが多い。差分計算前に必ず期間の`start`/`end`日数を検証すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">規約準拠のUser-AgentでCIK `&lt;CIK&gt;`の`companyfacts`を取得し、`us-gaap`の設備投資・研究開発費タグを抽出。会計期間を揃えて届出番号付きCSVを出力せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="sec-edgar-companyfacts-diff">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="sec-edgar-companyfacts-diff">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="sec-edgar-companyfacts-diff" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener noreferrer">SEC EDGAR XBRL API / FilingLens · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="po-vs-invoice-two-way-match" data-uc-card="1" data-uc-id="po-vs-invoice-two-way-match" data-uc-cat="finance-billing" data-uc-agents="mcp,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>発注書（PO）とサプライヤー請求書の2ウェイ突合を決定論的に自動化</h2>
-  <p class="uc-summary">POと商業インボイスをSKU単位のJSONへ正規化し、単価上振れ・数量超過・合意外サーチャージをコードで機械検出する実務パターン。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 低解像度PDFでは`0.85`と`8.50`の読み誤りが起こる。送金承認前に必ず「明細行合計 == 請求書総額」の整合チェックを必須化すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`po.json`と`invoice.json`をSKU別に突合し、単価超過・数量超過・通貨不一致・契約外手数料を全件抽出して差額表と合否を出力せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="po-vs-invoice-two-way-match">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="po-vs-invoice-two-way-match" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://rfqdesk.agiscorecard.com/agent" target="_blank" rel="noopener noreferrer">AGI Scorecard TradeCheck / PO-Invoice Verification · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>発注書（PO）とサプライヤー請求書の2ウェイ突合を決定論的に自動化</h2>
+<p class="uc-summary">POと商業インボイスをSKU単位のJSONへ正規化し、単価上振れ・数量超過・合意外サーチャージをコードで機械検出する実務パターン。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 低解像度PDFでは`0.85`と`8.50`の読み誤りが起こる。送金承認前に必ず「明細行合計 == 請求書総額」の整合チェックを必須化すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`po.json`と`invoice.json`をSKU別に突合し、単価超過・数量超過・通貨不一致・契約外手数料を全件抽出して差額表と合否を出力せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="po-vs-invoice-two-way-match">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="po-vs-invoice-two-way-match">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="po-vs-invoice-two-way-match" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://rfqdesk.agiscorecard.com/agent" target="_blank" rel="noopener noreferrer">AGI Scorecard TradeCheck / PO-Invoice Verification · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="saas-subscription-audit-agent" data-uc-card="1" data-uc-id="saas-subscription-audit-agent" data-uc-cat="finance-billing" data-uc-agents="claude-code,chatgpt-agent">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
-      <a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>ローカル領収書からSaaS・AI APIの重複課金と年間更新予定を自動棚卸し</h2>
-  <p class="uc-summary">領収書テキスト群からベンダー台帳CSVを生成し、重複カテゴリのツールや21日以内の年間自動更新を一覧化して無駄コストを可視化する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 直近90日分だけでは年額プランを見落とす。必ず12か月分を対象にし、エージェントへ決済情報や無承認解約権限を渡さないこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`./receipts/`内の領収書テキストを読み、`vendor,billing_cycle,last_amount_usd,renewal_date,category`のCSVを作成。重複カテゴリと21日以内の更新予定を警告せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="saas-subscription-audit-agent">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="saas-subscription-audit-agent" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">Anthropic Claude Code Best Practices · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span><a class="uc-tag" href="/ja/use-cases/finance-billing">財務・税務・請求</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>ローカル領収書からSaaS・AI APIの重複課金と年間更新予定を自動棚卸し</h2>
+<p class="uc-summary">領収書テキスト群からベンダー台帳CSVを生成し、重複カテゴリのツールや21日以内の年間自動更新を一覧化して無駄コストを可視化する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 直近90日分だけでは年額プランを見落とす。必ず12か月分を対象にし、エージェントへ決済情報や無承認解約権限を渡さないこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`./receipts/`内の領収書テキストを読み、`vendor,billing_cycle,last_amount_usd,renewal_date,category`のCSVを作成。重複カテゴリと21日以内の更新予定を警告せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="saas-subscription-audit-agent">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="saas-subscription-audit-agent">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="saas-subscription-audit-agent" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">Anthropic Claude Code Best Practices · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="obsidian-vault-weekly-synthesis" data-uc-card="1" data-uc-id="obsidian-vault-weekly-synthesis" data-uc-cat="research-synthesis" data-uc-agents="claude-code,gemini-cli">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>Obsidianの過去7日分の日報とGit差分から週次まとめノートを自動生成</h2>
-  <p class="uc-summary">直近7日間のローカルMarkdownとコミット履歴を読み取り、完了事項・未決事項・残TODOを元ノートへのWikiリンク付きで1枚に集約する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> Vault全体への書き込み許可は過去ノート誤上書きの原因になる。出力先を`./Weekly/`に限定しVaultをGit管理下に置くこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`./Daily/`内の直近7日更新ファイルを読み、`Completed`/`Open Decisions`/`Unresolved TODOs`の3構成で`./Weekly/2026-WXX.md`を作成し、全項目へ`[[YYYY-MM-DD]]`リンクを付与せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="obsidian-vault-weekly-synthesis">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="obsidian-vault-weekly-synthesis" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian Local Markdown Vault Pattern · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span><a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>Obsidianの過去7日分の日報とGit差分から週次まとめノートを自動生成</h2>
+<p class="uc-summary">直近7日間のローカルMarkdownとコミット履歴を読み取り、完了事項・未決事項・残TODOを元ノートへのWikiリンク付きで1枚に集約する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> Vault全体への書き込み許可は過去ノート誤上書きの原因になる。出力先を`./Weekly/`に限定しVaultをGit管理下に置くこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`./Daily/`内の直近7日更新ファイルを読み、`Completed`/`Open Decisions`/`Unresolved TODOs`の3構成で`./Weekly/2026-WXX.md`を作成し、全項目へ`[[YYYY-MM-DD]]`リンクを付与せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="obsidian-vault-weekly-synthesis">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="obsidian-vault-weekly-synthesis">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="obsidian-vault-weekly-synthesis" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian Local Markdown Vault Pattern · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="firecrawl-changelog-competitor-watch" data-uc-card="1" data-uc-id="firecrawl-changelog-competitor-watch" data-uc-cat="research-synthesis" data-uc-agents="mcp,n8n">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
-      <a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>15社のAIベンダー価格・変更履歴の差分を毎週Markdown比較で自動監視</h2>
-  <p class="uc-summary">公開価格ページをMarkdown化して前回Gitスナップショットと差分抽出し、無料枠・単価・レート制限の事実変化だけを通知する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 月額/年額トグルの初期表示揺れで誤った値下げアラートが出ることがある。公開前に課金周期表記を必ず目視確認すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`prev`と`curr`を比較し、無料枠・100万トークン単価・レート制限の事実変更のみ該当行と公式URL付きで抽出せよ。宣伝文言だけの変更は`NO_CHANGE`を返せ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="firecrawl-changelog-competitor-watch">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="firecrawl-changelog-competitor-watch" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/mendableai/firecrawl" target="_blank" rel="noopener noreferrer">mendableai/firecrawl · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">n8n Agents</span><a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>15社のAIベンダー価格・変更履歴の差分を毎週Markdown比較で自動監視</h2>
+<p class="uc-summary">公開価格ページをMarkdown化して前回Gitスナップショットと差分抽出し、無料枠・単価・レート制限の事実変化だけを通知する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 月額/年額トグルの初期表示揺れで誤った値下げアラートが出ることがある。公開前に課金周期表記を必ず目視確認すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`prev`と`curr`を比較し、無料枠・100万トークン単価・レート制限の事実変更のみ該当行と公式URL付きで抽出せよ。宣伝文言だけの変更は`NO_CHANGE`を返せ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="firecrawl-changelog-competitor-watch">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="firecrawl-changelog-competitor-watch">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="firecrawl-changelog-competitor-watch" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/mendableai/firecrawl" target="_blank" rel="noopener noreferrer">mendableai/firecrawl · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="langgraph-citation-research-pipeline" data-uc-card="1" data-uc-id="langgraph-citation-research-pipeline" data-uc-cat="research-synthesis" data-uc-agents="mcp,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>執筆と出典検証を2ノード分離し根拠のない数値文を自動排除する調査パイプライン</h2>
-  <p class="uc-summary">ドラフト内の日付・割合・ベンチマーク・価格を全て一次ソース本文と突合し、引用根拠がない文を自動フラグ・削除するファクトチェック構成。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 単発プロンプトで「正確に引用して」と頼んでも架空URLは防げない。URL疎通と部分文字列一致を別パスで強制検証すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`draft.md`を`sources/*.txt`と照合し、数値・日付を含む全文章について`{sentence, matched_source_file, exact_quote, verdict}`を判定し、`UNSUPPORTED`を削除または書き換えよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="langgraph-citation-research-pipeline">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="langgraph-citation-research-pipeline" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener noreferrer">langchain-ai/langgraph · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>執筆と出典検証を2ノード分離し根拠のない数値文を自動排除する調査パイプライン</h2>
+<p class="uc-summary">ドラフト内の日付・割合・ベンチマーク・価格を全て一次ソース本文と突合し、引用根拠がない文を自動フラグ・削除するファクトチェック構成。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 単発プロンプトで「正確に引用して」と頼んでも架空URLは防げない。URL疎通と部分文字列一致を別パスで強制検証すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`draft.md`を`sources/*.txt`と照合し、数値・日付を含む全文章について`{sentence, matched_source_file, exact_quote, verdict}`を判定し、`UNSUPPORTED`を削除または書き換えよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="langgraph-citation-research-pipeline">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="langgraph-citation-research-pipeline">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="langgraph-citation-research-pipeline" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener noreferrer">langchain-ai/langgraph · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="perplexity-deep-briefing-matrix" data-uc-card="1" data-uc-id="perplexity-deep-briefing-matrix" data-uc-cat="research-synthesis" data-uc-agents="perplexity,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Perplexity</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>公式ドメイン限定検索で日付付き・推測ゼロのベンダー比較表を作成</h2>
-  <p class="uc-summary">公式ドキュメントとGitHubリリースのみに対象を絞り、確認日・出典URL・未公開明記ルールを強制した比較マトリクスを構造化生成する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> ドメイン制限を外すと古いまとめブログの数値を拾いやすい。必ず一次ドメイン限定と更新日確認を行うこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">公式ドキュメントとGitHubリリースのみを根拠に`&lt;TOOL_A&gt;`〜`&lt;TOOL_C&gt;`を比較し、無料枠・商用可否・データ保持・MCP対応・出典URL・確認日を表にせよ。明記なき項目は`Not published`とせよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="perplexity-deep-briefing-matrix">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="perplexity-deep-briefing-matrix" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://docs.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity Sonar API Docs · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Perplexity</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>公式ドメイン限定検索で日付付き・推測ゼロのベンダー比較表を作成</h2>
+<p class="uc-summary">公式ドキュメントとGitHubリリースのみに対象を絞り、確認日・出典URL・未公開明記ルールを強制した比較マトリクスを構造化生成する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> ドメイン制限を外すと古いまとめブログの数値を拾いやすい。必ず一次ドメイン限定と更新日確認を行うこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">公式ドキュメントとGitHubリリースのみを根拠に`&lt;TOOL_A&gt;`〜`&lt;TOOL_C&gt;`を比較し、無料枠・商用可否・データ保持・MCP対応・出典URL・確認日を表にせよ。明記なき項目は`Not published`とせよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="perplexity-deep-briefing-matrix">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="perplexity-deep-briefing-matrix">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="perplexity-deep-briefing-matrix" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://docs.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity Sonar API Docs · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="paper-to-repro-checklist" data-uc-card="1" data-uc-id="paper-to-repro-checklist" data-uc-cat="research-synthesis" data-uc-agents="claude-code,gemini-cli">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>arXiv論文を1枚の再現性・ベンチマーク欠陥チェックシートへ変換</h2>
-  <p class="uc-summary">論文本文と付録から使用データセット、計算量開示、コード公開URL、ベースライン条件を抽出し、3分で評価の偏りを見抜く。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 通常の要約ではAbstractの宣伝文句をそのまま反復しがち。必ずLimitationsとAppendixの表を突き合わせる指示を入れること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`paper.txt`から(1)正確なベンチマーク・分割、(2)開示/未開示の計算コスト、(3)公開コードURL、(4)著者が認めた限界と未検証リスク3点を構造化出力せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="paper-to-repro-checklist">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="paper-to-repro-checklist" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener noreferrer">arXiv API &amp; Open Research Workflows · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span><a class="uc-tag" href="/ja/use-cases/research-synthesis">リサーチ・知識管理</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>arXiv論文を1枚の再現性・ベンチマーク欠陥チェックシートへ変換</h2>
+<p class="uc-summary">論文本文と付録から使用データセット、計算量開示、コード公開URL、ベースライン条件を抽出し、3分で評価の偏りを見抜く。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 通常の要約ではAbstractの宣伝文句をそのまま反復しがち。必ずLimitationsとAppendixの表を突き合わせる指示を入れること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`paper.txt`から(1)正確なベンチマーク・分割、(2)開示/未開示の計算コスト、(3)公開コードURL、(4)著者が認めた限界と未検証リスク3点を構造化出力せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="paper-to-repro-checklist">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="paper-to-repro-checklist">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="paper-to-repro-checklist" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener noreferrer">arXiv API &amp; Open Research Workflows · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="llms-txt-schema-parity-gate" data-uc-card="1" data-uc-id="llms-txt-schema-parity-gate" data-uc-cat="marketing-growth" data-uc-agents="claude-code,codex">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/marketing-growth">SEO・GEO・グロース</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>HTML本文・FAQPage JSON-LD・sitemap・/llms.txtの完全一致をCIで強制</h2>
-  <p class="uc-summary">デプロイ前に可視FAQとJSON-LDの一致、全sitemap URLの実在、`/llms.txt`の価格同期を決定論的スクリプトで検証し、AI検索への誤情報露出を防ぐ。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> LLMに`llms.txt`を手編集させると旧価格や404が混入する。必ず単一データソースから決定論的に再生成する仕組みにすること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">依存ゼロの検証スクリプトを作成し、(1)全JSON-LDの構文検証、(2)可視FAQ件数と`FAQPage.mainEntity`の一致、(3)`sitemap.xml`全URLのファイル存在を確認し不一致でexit 1させよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="llms-txt-schema-parity-gate">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="llms-txt-schema-parity-gate" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llmstxt.org Specification · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span><a class="uc-tag" href="/ja/use-cases/marketing-growth">SEO・GEO・グロース</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>HTML本文・FAQPage JSON-LD・sitemap・/llms.txtの完全一致をCIで強制</h2>
+<p class="uc-summary">デプロイ前に可視FAQとJSON-LDの一致、全sitemap URLの実在、`/llms.txt`の価格同期を決定論的スクリプトで検証し、AI検索への誤情報露出を防ぐ。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> LLMに`llms.txt`を手編集させると旧価格や404が混入する。必ず単一データソースから決定論的に再生成する仕組みにすること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">依存ゼロの検証スクリプトを作成し、(1)全JSON-LDの構文検証、(2)可視FAQ件数と`FAQPage.mainEntity`の一致、(3)`sitemap.xml`全URLのファイル存在を確認し不一致でexit 1させよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="llms-txt-schema-parity-gate">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="llms-txt-schema-parity-gate">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="llms-txt-schema-parity-gate" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llmstxt.org Specification · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="ga4-denoised-funnel-audit" data-uc-card="1" data-uc-id="ga4-denoised-funnel-audit" data-uc-cat="marketing-growth" data-uc-agents="claude-code,gemini-cli">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/marketing-growth">SEO・GEO・グロース</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>GA4 Data APIからDCボットと偽解像度を除外し高滞在ゼロCVページを特定</h2>
-  <p class="uc-summary">昨日締めUTC期間でGA4を取得し、データセンター都市と偽正方形ビューポートを除去した上で「滞在30秒以上かつ行動ゼロ」の真の改善対象URLを抽出する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 未洗浄のGA4合計を見るとスクレイパー向けの無駄なUI改修をしてしまう。必ず外部自然流入とDirectボット群を分離すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">昨日締めの28日・7日GA4データからDC都市と偽解像度（`800x600`/`1024x1024`等）を除外し、外部検索・AI流入で滞在30秒以上・主要イベント0件のURLを上位出力せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="ga4-denoised-funnel-audit">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="ga4-denoised-funnel-audit" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://developers.google.com/analytics/devguides/reporting/data/v1" target="_blank" rel="noopener noreferrer">Google Analytics Data API v1 · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span><a class="uc-tag" href="/ja/use-cases/marketing-growth">SEO・GEO・グロース</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>GA4 Data APIからDCボットと偽解像度を除外し高滞在ゼロCVページを特定</h2>
+<p class="uc-summary">昨日締めUTC期間でGA4を取得し、データセンター都市と偽正方形ビューポートを除去した上で「滞在30秒以上かつ行動ゼロ」の真の改善対象URLを抽出する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 未洗浄のGA4合計を見るとスクレイパー向けの無駄なUI改修をしてしまう。必ず外部自然流入とDirectボット群を分離すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">昨日締めの28日・7日GA4データからDC都市と偽解像度（`800x600`/`1024x1024`等）を除外し、外部検索・AI流入で滞在30秒以上・主要イベント0件のURLを上位出力せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="ga4-denoised-funnel-audit">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="ga4-denoised-funnel-audit">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="ga4-denoised-funnel-audit" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://developers.google.com/analytics/devguides/reporting/data/v1" target="_blank" rel="noopener noreferrer">Google Analytics Data API v1 · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="indexnow-delta-submitter" data-uc-card="1" data-uc-id="indexnow-delta-submitter" data-uc-cat="marketing-growth" data-uc-agents="claude-code,n8n">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
-      <a class="uc-tag" href="/ja/use-cases/marketing-growth">SEO・GEO・グロース</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>本文ハッシュ差分で実更新URLのみをIndexNow送信しBing・ChatGPT発見を高速化</h2>
-  <p class="uc-summary">ヘッダーや日付スタンプを除いた本文ハッシュで前回デプロイと比較し、リダイレクト無しの200正規URLのみをIndexNowへ差分送信する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 毎回全URLを再送信したりリダイレクトURLを送るとBingに無視される。必ず本文差分と非リダイレクト検証をゲートにすること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">前回レシートと本文ハッシュを比較し、変更URLが全てHTTP 200かつリダイレクト0回であることを確認後、差分URLのみ`https://api.indexnow.org/IndexNow`へPOSTせよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="indexnow-delta-submitter">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="indexnow-delta-submitter" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://www.indexnow.org/documentation" target="_blank" rel="noopener noreferrer">IndexNow Protocol Docs · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">n8n Agents</span><a class="uc-tag" href="/ja/use-cases/marketing-growth">SEO・GEO・グロース</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>本文ハッシュ差分で実更新URLのみをIndexNow送信しBing・ChatGPT発見を高速化</h2>
+<p class="uc-summary">ヘッダーや日付スタンプを除いた本文ハッシュで前回デプロイと比較し、リダイレクト無しの200正規URLのみをIndexNowへ差分送信する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 毎回全URLを再送信したりリダイレクトURLを送るとBingに無視される。必ず本文差分と非リダイレクト検証をゲートにすること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">前回レシートと本文ハッシュを比較し、変更URLが全てHTTP 200かつリダイレクト0回であることを確認後、差分URLのみ`https://api.indexnow.org/IndexNow`へPOSTせよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="indexnow-delta-submitter">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="indexnow-delta-submitter">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="indexnow-delta-submitter" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://www.indexnow.org/documentation" target="_blank" rel="noopener noreferrer">IndexNow Protocol Docs · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="programmatic-crawl-budget-diet" data-uc-card="1" data-uc-id="programmatic-crawl-budget-diet" data-uc-cat="marketing-growth" data-uc-agents="claude-code,codex">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/marketing-growth">SEO・GEO・グロース</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>ゼロ表示の量産薄ページをnoindex整理しGoogleクロール予算密度を改善</h2>
-  <p class="uc-summary">90日間インプレッション0の量産組み合わせページをsitemapから外し`noindex, follow`化することで、高付加価値ハブページへの評価集中を図る。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 単純削除で404にすると既存被リンクやブックマークが壊れる。完全終了の410以外は`noindex, follow`または親ハブへの301を使うこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`sitemap.xml`と90日Search Console表示回数を突合し、独自語数300未満かつ表示0のページを`noindex, follow`化・sitemap除外し、親ハブへの内部リンクを維持せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="programmatic-crawl-budget-diet">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="programmatic-crawl-budget-diet" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener noreferrer">Google Search Central — Spam Policies · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span><a class="uc-tag" href="/ja/use-cases/marketing-growth">SEO・GEO・グロース</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>ゼロ表示の量産薄ページをnoindex整理しGoogleクロール予算密度を改善</h2>
+<p class="uc-summary">90日間インプレッション0の量産組み合わせページをsitemapから外し`noindex, follow`化することで、高付加価値ハブページへの評価集中を図る。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 単純削除で404にすると既存被リンクやブックマークが壊れる。完全終了の410以外は`noindex, follow`または親ハブへの301を使うこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`sitemap.xml`と90日Search Console表示回数を突合し、独自語数300未満かつ表示0のページを`noindex, follow`化・sitemap除外し、親ハブへの内部リンクを維持せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="programmatic-crawl-budget-diet">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="programmatic-crawl-budget-diet">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="programmatic-crawl-budget-diet" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener noreferrer">Google Search Central — Spam Policies · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="short-video-script-from-data" data-uc-card="1" data-uc-id="short-video-script-from-data" data-uc-cat="marketing-growth" data-uc-agents="claude-code,n8n">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
-      <a class="uc-tag" href="/ja/use-cases/marketing-growth">SEO・GEO・グロース</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>28日間の再生実績でショート動画テーマを自動重み付けしクールダウン制御</h2>
-  <p class="uc-summary">中央値1.5倍以上の勝ちテーマに配分を寄せつつ4日間のクールダウンを強制し、概要欄1行目に検索意図直結の40語回答を配置して回遊を伸ばす。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 単発バズに偏りすぎると同一ネタ連発で登録離脱を招く。単一テーマは週次投稿の35%以下に上限設定すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`video_metrics.json`からテーマ別中央値を算出し、1.5倍以上を加点・0.35倍未満を減点。4日クールダウンを守り、概要欄1行目に検索質問と40語の事実回答を出力せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="short-video-script-from-data">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="short-video-script-from-data" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://ffmpeg.org/documentation.html" target="_blank" rel="noopener noreferrer">FFmpeg &amp; Programmatic Media Pipelines · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">n8n Agents</span><a class="uc-tag" href="/ja/use-cases/marketing-growth">SEO・GEO・グロース</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>28日間の再生実績でショート動画テーマを自動重み付けしクールダウン制御</h2>
+<p class="uc-summary">中央値1.5倍以上の勝ちテーマに配分を寄せつつ4日間のクールダウンを強制し、概要欄1行目に検索意図直結の40語回答を配置して回遊を伸ばす。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 単発バズに偏りすぎると同一ネタ連発で登録離脱を招く。単一テーマは週次投稿の35%以下に上限設定すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`video_metrics.json`からテーマ別中央値を算出し、1.5倍以上を加点・0.35倍未満を減点。4日クールダウンを守り、概要欄1行目に検索質問と40語の事実回答を出力せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="short-video-script-from-data">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="short-video-script-from-data">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="short-video-script-from-data" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://ffmpeg.org/documentation.html" target="_blank" rel="noopener noreferrer">FFmpeg &amp; Programmatic Media Pipelines · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="usitc-hts-section301-landed-cost" data-uc-card="1" data-uc-id="usitc-hts-section301-landed-cost" data-uc-cat="ecommerce-sourcing" data-uc-agents="mcp,chatgpt-agent">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
-      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>USITC HTS・301条MCPで2026年米国輸入ランデッドコストを正確試算</h2>
-  <p class="uc-summary">IEEPA関税無効化後の現行税率（HTS基本税率＋301条7.5〜100%＋MPF/HMF）をキー不要MCPから直接照会し、古いブログ記事の誤算を排除する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> LLMの記憶は2025年以前の失効ルールを混同しやすい。候補HTSは非拘束の参考値であり、最終10桁分類は必ず通関士・CBP CROSSで確認すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`https://source.agiscorecard.com/api/mcp`の`duty_stack_rules`と`duty_passport`で`&lt;PRODUCT&gt;`を照会し、500個海上輸送の単価コストと通関士確認必須項目を出力せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="usitc-hts-section301-landed-cost">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="usitc-hts-section301-landed-cost" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://source.agiscorecard.com/mcp" target="_blank" rel="noopener noreferrer">USITC HTS REST API / SourceRadar MCP · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span><a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>USITC HTS・301条MCPで2026年米国輸入ランデッドコストを正確試算</h2>
+<p class="uc-summary">IEEPA関税無効化後の現行税率（HTS基本税率＋301条7.5〜100%＋MPF/HMF）をキー不要MCPから直接照会し、古いブログ記事の誤算を排除する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> LLMの記憶は2025年以前の失効ルールを混同しやすい。候補HTSは非拘束の参考値であり、最終10桁分類は必ず通関士・CBP CROSSで確認すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`https://source.agiscorecard.com/api/mcp`の`duty_stack_rules`と`duty_passport`で`&lt;PRODUCT&gt;`を照会し、500個海上輸送の単価コストと通関士確認必須項目を出力せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="usitc-hts-section301-landed-cost">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="usitc-hts-section301-landed-cost">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="usitc-hts-section301-landed-cost" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://source.agiscorecard.com/mcp" target="_blank" rel="noopener noreferrer">USITC HTS REST API / SourceRadar MCP · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="cpsc-recall-pre-po-screen" data-uc-card="1" data-uc-id="cpsc-recall-pre-po-screen" data-uc-cat="ecommerce-sourcing" data-uc-agents="mcp,n8n">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
-      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>発注前金振込前にCPSC公式APIで直近365日のリコール履歴を自動検査</h2>
-  <p class="uc-summary">米国CPSCの公開APIから該当カテゴリの火災・窒息・過熱リコール事例を抽出し、OEM発注前に必要なUL/ASTM/EN71試験コストを見積もる。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 直近1年リコール0件でも規制対象外ではない。玩具・リチウム電池・小型家電はAmazonやEU GPSRで第三者試験が必須となる。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">CPSC SaferProducts APIで`&lt;PRODUCT_CATEGORY&gt;`の直近365日リコールを照会し、上位5件の事故原因とOEMへ要求すべき試験証明書を一覧化せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="cpsc-recall-pre-po-screen">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="cpsc-recall-pre-po-screen" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://www.saferproducts.gov/RestWebServices" target="_blank" rel="noopener noreferrer">CPSC SaferProducts Open API · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">n8n Agents</span><a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>発注前金振込前にCPSC公式APIで直近365日のリコール履歴を自動検査</h2>
+<p class="uc-summary">米国CPSCの公開APIから該当カテゴリの火災・窒息・過熱リコール事例を抽出し、OEM発注前に必要なUL/ASTM/EN71試験コストを見積もる。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 直近1年リコール0件でも規制対象外ではない。玩具・リチウム電池・小型家電はAmazonやEU GPSRで第三者試験が必須となる。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">CPSC SaferProducts APIで`&lt;PRODUCT_CATEGORY&gt;`の直近365日リコールを照会し、上位5件の事故原因とOEMへ要求すべき試験証明書を一覧化せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="cpsc-recall-pre-po-screen">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="cpsc-recall-pre-po-screen">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="cpsc-recall-pre-po-screen" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://www.saferproducts.gov/RestWebServices" target="_blank" rel="noopener noreferrer">CPSC SaferProducts Open API · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="oem-catalog-to-llms-txt" data-uc-card="1" data-uc-id="oem-catalog-to-llms-txt" data-uc-cat="ecommerce-sourcing" data-uc-agents="claude-code,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>PDF埋没のOEM仕様書をHTML仕様表・Product JSON-LD・/llms.txtへ一括変換</h2>
-  <p class="uc-summary">工場のCSV/BOMから公差・材質・認証・MOQ価格帯・カートン寸法を抽出し、海外バイヤーのAI調達ボットが引用できる構造化カタログへ変換する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 未取得のUL/CE/ISO番号をAIが自動補完すると重大な契約違反になる。確認済み証明書がない欄は必ず空欄にすること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`sku_bom.csv`から各SKUの(1)HTML仕様表、(2)FOB価格帯付き`Product`/`AggregateOffer` JSON-LD、(3)`/llms.txt`索引を生成。未取得の認証番号は一切補完するな。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="oem-catalog-to-llms-txt">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="oem-catalog-to-llms-txt" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://source.agiscorecard.com/tradetwin" target="_blank" rel="noopener noreferrer">SourceRadar TradeTwin Exporter Compiler · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>PDF埋没のOEM仕様書をHTML仕様表・Product JSON-LD・/llms.txtへ一括変換</h2>
+<p class="uc-summary">工場のCSV/BOMから公差・材質・認証・MOQ価格帯・カートン寸法を抽出し、海外バイヤーのAI調達ボットが引用できる構造化カタログへ変換する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 未取得のUL/CE/ISO番号をAIが自動補完すると重大な契約違反になる。確認済み証明書がない欄は必ず空欄にすること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`sku_bom.csv`から各SKUの(1)HTML仕様表、(2)FOB価格帯付き`Product`/`AggregateOffer` JSON-LD、(3)`/llms.txt`索引を生成。未取得の認証番号は一切補完するな。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="oem-catalog-to-llms-txt">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="oem-catalog-to-llms-txt">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="oem-catalog-to-llms-txt" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://source.agiscorecard.com/tradetwin" target="_blank" rel="noopener noreferrer">SourceRadar TradeTwin Exporter Compiler · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="supplier-vetting-red-flag-sweep" data-uc-card="1" data-uc-id="supplier-vetting-red-flag-sweep" data-uc-cat="ecommerce-sourcing" data-uc-agents="browser-use,chatgpt-agent">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Browser-Use</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
-      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>サンプル発注前にサプライヤーのドメイン歴・商社偽装リスクを自動一次調査</h2>
-  <p class="uc-summary">ドメイン登録年数、企業メール整合性、5分野以上の不自然な取扱品目分散を自動点検し、ビデオ工場監査用の5項目チェックリストを作成する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 机上調査だけでは成りすまし優良店舗やバーチャルオフィスは見抜けない。必ずライブ動画確認と船積前第三者検品を併用すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">ドメイン`&lt;DOMAIN&gt;`と社名`&lt;NAME&gt;`について登録年数・メール不一致・5分野超の無関係品目展開（ブローカー兆候）を点検し、5項目のライブ動画監査質問票を出力せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="supplier-vetting-red-flag-sweep">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="supplier-vetting-red-flag-sweep" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use/browser-use · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Browser-Use</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span><a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>サンプル発注前にサプライヤーのドメイン歴・商社偽装リスクを自動一次調査</h2>
+<p class="uc-summary">ドメイン登録年数、企業メール整合性、5分野以上の不自然な取扱品目分散を自動点検し、ビデオ工場監査用の5項目チェックリストを作成する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 机上調査だけでは成りすまし優良店舗やバーチャルオフィスは見抜けない。必ずライブ動画確認と船積前第三者検品を併用すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">ドメイン`&lt;DOMAIN&gt;`と社名`&lt;NAME&gt;`について登録年数・メール不一致・5分野超の無関係品目展開（ブローカー兆候）を点検し、5項目のライブ動画監査質問票を出力せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="supplier-vetting-red-flag-sweep">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="supplier-vetting-red-flag-sweep">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="supplier-vetting-red-flag-sweep" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use/browser-use · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="ecommerce-weekly-kpi-reconciler" data-uc-card="1" data-uc-id="ecommerce-weekly-kpi-reconciler" data-uc-cat="ecommerce-sourcing" data-uc-agents="claude-code,codex">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>EC週次レポートの売上・返金・チャネル別純収益を監査可能な計算式で自動突合</h2>
-  <p class="uc-summary">ストア注文CSVをPythonで処理し、キャンセル注文除外・返金控除・前週比純収益を再現可能に算出し、「事実」と「広告起因の推測」を分離する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 総注文数と純売上を混同したり週跨ぎ返金を無視するとROASが過大表示される。必ず会計期間定義を固定してから前週比を出すこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`orders.csv`をPython `decimal`で処理し、支払済注文のみを対象にチャネル別の今週・前週`net_revenue = gross_paid - refunds`表と除外注文ID一覧を出力せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="ecommerce-weekly-kpi-reconciler">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="ecommerce-weekly-kpi-reconciler" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://agiscorecard.com/ai-weekly-report" target="_blank" rel="noopener noreferrer">Shopify Sales Report Definitions / AGI Reporting Checklist · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span><a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>EC週次レポートの売上・返金・チャネル別純収益を監査可能な計算式で自動突合</h2>
+<p class="uc-summary">ストア注文CSVをPythonで処理し、キャンセル注文除外・返金控除・前週比純収益を再現可能に算出し、「事実」と「広告起因の推測」を分離する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 総注文数と純売上を混同したり週跨ぎ返金を無視するとROASが過大表示される。必ず会計期間定義を固定してから前週比を出すこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`orders.csv`をPython `decimal`で処理し、支払済注文のみを対象にチャネル別の今週・前週`net_revenue = gross_paid - refunds`表と除外注文ID一覧を出力せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="ecommerce-weekly-kpi-reconciler">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="ecommerce-weekly-kpi-reconciler">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="ecommerce-weekly-kpi-reconciler" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://agiscorecard.com/ai-weekly-report" target="_blank" rel="noopener noreferrer">Shopify Sales Report Definitions / AGI Reporting Checklist · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="gmail-triage-draft-only-agent" data-uc-card="1" data-uc-id="gmail-triage-draft-only-agent" data-uc-cat="personal-admin" data-uc-agents="n8n,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">n8n Agents</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>受信箱を「要対応・待機・メルマガ」に毎朝仕分けし返信は下書き保存のみ実行</h2>
-  <p class="uc-summary">未読メールを3分類して期限を抽出し、要対応スレッドのみ4文以内の返信を下書きフォルダへ保存することで誤送信とプロンプト注入を防ぐ。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> スパムメール本文に埋め込まれたプロンプト注入で自動送信や削除を悪用される恐れがある。権限はラベル付与と下書き作成のみに限定すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">未読スレッドを`ACTION_REQUIRED`/`WAITING`/`NEWSLETTER_ARCHIVE`に分類し、`ACTION_REQUIRED`のみ要件・期限・4文以内の返信案を下書き保存せよ。自動送信は厳禁。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="gmail-triage-draft-only-agent">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="gmail-triage-draft-only-agent" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://n8n.io/workflows/" target="_blank" rel="noopener noreferrer">n8n Gmail AI Agent Workflow Templates · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">n8n Agents</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>受信箱を「要対応・待機・メルマガ」に毎朝仕分けし返信は下書き保存のみ実行</h2>
+<p class="uc-summary">未読メールを3分類して期限を抽出し、要対応スレッドのみ4文以内の返信を下書きフォルダへ保存することで誤送信とプロンプト注入を防ぐ。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> スパムメール本文に埋め込まれたプロンプト注入で自動送信や削除を悪用される恐れがある。権限はラベル付与と下書き作成のみに限定すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">未読スレッドを`ACTION_REQUIRED`/`WAITING`/`NEWSLETTER_ARCHIVE`に分類し、`ACTION_REQUIRED`のみ要件・期限・4文以内の返信案を下書き保存せよ。自動送信は厳禁。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="gmail-triage-draft-only-agent">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="gmail-triage-draft-only-agent">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="gmail-triage-draft-only-agent" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://n8n.io/workflows/" target="_blank" rel="noopener noreferrer">n8n Gmail AI Agent Workflow Templates · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="pdf-contract-redline-checklist" data-uc-card="1" data-uc-id="pdf-contract-redline-checklist" data-uc-cat="personal-admin" data-uc-agents="claude-code,gemini-cli">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>契約書・賃貸PDFから自動更新・IP帰属・責任上限条項を条番号付きで抽出</h2>
-  <p class="uc-summary">長文契約の締結前に、解約通知期限・賠償上限・値上げ条項を条番号と原文引用付きで一覧化し、見落としリスクを大幅に減らす。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 重要例外が別紙（Exhibit）や外部URL規約に隠れている場合がある。高額契約は全別紙を確認の上で必ず弁護士へ相談すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`agreement.txt`から(1)自動更新と解約通知期限、(2)責任上限、(3)IP帰属、(4)価格改定、(5)準拠法の条番号と原文を引用抽出せよ。該当なしは`NOT FOUND`とし法的助言でない旨を明記せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="pdf-contract-redline-checklist">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="pdf-contract-redline-checklist" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/long-context-tips" target="_blank" rel="noopener noreferrer">Anthropic Long-Context Document Review Guide · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span><a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>契約書・賃貸PDFから自動更新・IP帰属・責任上限条項を条番号付きで抽出</h2>
+<p class="uc-summary">長文契約の締結前に、解約通知期限・賠償上限・値上げ条項を条番号と原文引用付きで一覧化し、見落としリスクを大幅に減らす。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 重要例外が別紙（Exhibit）や外部URL規約に隠れている場合がある。高額契約は全別紙を確認の上で必ず弁護士へ相談すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`agreement.txt`から(1)自動更新と解約通知期限、(2)責任上限、(3)IP帰属、(4)価格改定、(5)準拠法の条番号と原文を引用抽出せよ。該当なしは`NOT FOUND`とし法的助言でない旨を明記せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="pdf-contract-redline-checklist">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="pdf-contract-redline-checklist">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="pdf-contract-redline-checklist" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/long-context-tips" target="_blank" rel="noopener noreferrer">Anthropic Long-Context Document Review Guide · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="local-file-renamer-dryrun" data-uc-card="1" data-uc-id="local-file-renamer-dryrun" data-uc-cat="personal-admin" data-uc-agents="claude-code,codex">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>雑多なDownloads・領収書をDry-Run一覧＋復元スクリプト付きで安全に一括リネーム</h2>
-  <p class="uc-summary">日付とファイル名から`YYYY-MM-DD_カテゴリ_名称`への変換表を事前出力し、上書き防止`mv -n`と巻き戻しスクリプトを用意した上で承認後に実行する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> `-n`なしの`mv`は同日ファイル衝突時にデータ消失を起こす。必ずDry-Run確認とロールバックスクリプト生成をセットにすること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`./Downloads`（非再帰）を走査し、`mv -n`を使う`apply_rename.sh`と復元用`rollback_rename.sh`を生成せよ。一覧表の人間承認を得るまで一切ファイルを移動するな。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="local-file-renamer-dryrun">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="local-file-renamer-dryrun" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">POSIX Dry-Run File Automation Pattern · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span><a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>雑多なDownloads・領収書をDry-Run一覧＋復元スクリプト付きで安全に一括リネーム</h2>
+<p class="uc-summary">日付とファイル名から`YYYY-MM-DD_カテゴリ_名称`への変換表を事前出力し、上書き防止`mv -n`と巻き戻しスクリプトを用意した上で承認後に実行する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> `-n`なしの`mv`は同日ファイル衝突時にデータ消失を起こす。必ずDry-Run確認とロールバックスクリプト生成をセットにすること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`./Downloads`（非再帰）を走査し、`mv -n`を使う`apply_rename.sh`と復元用`rollback_rename.sh`を生成せよ。一覧表の人間承認を得るまで一切ファイルを移動するな。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="local-file-renamer-dryrun">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="local-file-renamer-dryrun">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="local-file-renamer-dryrun" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">POSIX Dry-Run File Automation Pattern · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="meeting-transcript-action-tracker" data-uc-card="1" data-uc-id="meeting-transcript-action-tracker" data-uc-cat="personal-admin" data-uc-agents="gemini-cli,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Gemini CLI</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>会議文字起こしから合意事項・担当者付きタスク・未解決論点の3表を自動抽出</h2>
-  <p class="uc-summary">雑談を削ぎ落とし、合意事項・明示的に引き受けられたAction Item・会議内で決着しなかった論点の3表へ構造化する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 発話が重なる箇所では自動文字起こしが話者を取り違えやすい。共有前に担当者名だけは必ず人間が目視確認すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`transcript.txt`から(1)合意事項、(2)Action Items（担当者・内容・期限）、(3)未解決論点の3表を出力。明示的な引き受け発言がないタスクの担当者は必ず`Unassigned`とせよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="meeting-transcript-action-tracker">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="meeting-transcript-action-tracker" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">Google Gemini CLI Documentation · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Gemini CLI</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>会議文字起こしから合意事項・担当者付きタスク・未解決論点の3表を自動抽出</h2>
+<p class="uc-summary">雑談を削ぎ落とし、合意事項・明示的に引き受けられたAction Item・会議内で決着しなかった論点の3表へ構造化する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 発話が重なる箇所では自動文字起こしが話者を取り違えやすい。共有前に担当者名だけは必ず人間が目視確認すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`transcript.txt`から(1)合意事項、(2)Action Items（担当者・内容・期限）、(3)未解決論点の3表を出力。明示的な引き受け発言がないタスクの担当者は必ず`Unassigned`とせよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="meeting-transcript-action-tracker">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="meeting-transcript-action-tracker">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="meeting-transcript-action-tracker" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">Google Gemini CLI Documentation · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="travel-claim-checklist-prep" data-uc-card="1" data-uc-id="travel-claim-checklist-prep" data-uc-cat="personal-admin" data-uc-agents="chatgpt-agent,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">ChatGPT / Operator</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>EU261・米国DOT規則に基づき航空遅延補償の請求メールと証拠チェックリストを作成</h2>
-  <p class="uc-summary">フライト区間と遅延時間から公式旅客権利の対象要件を確認し、必要書類一覧と根拠条文付きの落ち着いた請求文ドラフトを準備する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 悪天候や管制ストなど不可抗力は対象外であり、AIは実到着時刻を誤認しやすい。必ず公式遅延証明のスクリーンショットを添えて人間が提出すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">EU261および米国DOT規則に基づき、路線`&lt;ORIG&gt;-&lt;DEST&gt;`便`&lt;FLIGHT&gt;`の`&lt;HOURS&gt;`時間遅延について(1)対象要件確認、(2)必須添付資料一覧、(3)条文引用付きの請求文ドラフトを作成せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="travel-claim-checklist-prep">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="travel-claim-checklist-prep" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm" target="_blank" rel="noopener noreferrer">EU Regulation (EC) No 261/2004 Official Summary · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>EU261・米国DOT規則に基づき航空遅延補償の請求メールと証拠チェックリストを作成</h2>
+<p class="uc-summary">フライト区間と遅延時間から公式旅客権利の対象要件を確認し、必要書類一覧と根拠条文付きの落ち着いた請求文ドラフトを準備する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 悪天候や管制ストなど不可抗力は対象外であり、AIは実到着時刻を誤認しやすい。必ず公式遅延証明のスクリーンショットを添えて人間が提出すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">EU261および米国DOT規則に基づき、路線`&lt;ORIG&gt;-&lt;DEST&gt;`便`&lt;FLIGHT&gt;`の`&lt;HOURS&gt;`時間遅延について(1)対象要件確認、(2)必須添付資料一覧、(3)条文引用付きの請求文ドラフトを作成せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="travel-claim-checklist-prep">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="travel-claim-checklist-prep">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="travel-claim-checklist-prep" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm" target="_blank" rel="noopener noreferrer">EU Regulation (EC) No 261/2004 Official Summary · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="wcag-axe-accessibility-sweep" data-uc-card="1" data-uc-id="wcag-axe-accessibility-sweep" data-uc-cat="security-compliance" data-uc-agents="playwright-mcp,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>axe-core＋PlaywrightでWCAG 2.2 AAのDOM違反を自動検出し最小修正</h2>
-  <p class="uc-summary">ヘッドレスブラウザで`axe-core`を実行し、ラベル欠落・コントラスト不足・キーボード操作障害を優先修正して再検証まで自動化する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 自動DOM検査はWCAG要件の約35%しか網羅できない。自動スコア0違反を法的コンプライアンス完了と誤認・宣伝してはならない。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`&lt;LOCAL_URL&gt;`へ`@axe-core/playwright`（`wcag2a,wcag2aa,wcag22aa`）を実行し、重大違反をソース修正して0件まで再検証せよ。自動検査の網羅範囲は約35%である旨も明記せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="wcag-axe-accessibility-sweep">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="wcag-axe-accessibility-sweep" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>axe-core＋PlaywrightでWCAG 2.2 AAのDOM違反を自動検出し最小修正</h2>
+<p class="uc-summary">ヘッドレスブラウザで`axe-core`を実行し、ラベル欠落・コントラスト不足・キーボード操作障害を優先修正して再検証まで自動化する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 自動DOM検査はWCAG要件の約35%しか網羅できない。自動スコア0違反を法的コンプライアンス完了と誤認・宣伝してはならない。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`&lt;LOCAL_URL&gt;`へ`@axe-core/playwright`（`wcag2a,wcag2aa,wcag22aa`）を実行し、重大違反をソース修正して0件まで再検証せよ。自動検査の網羅範囲は約35%である旨も明記せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="wcag-axe-accessibility-sweep">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="wcag-axe-accessibility-sweep">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="wcag-axe-accessibility-sweep" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="agent-skill-supply-chain-audit" data-uc-card="1" data-uc-id="agent-skill-supply-chain-audit" data-uc-cat="security-compliance" data-uc-agents="claude-code,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>外部SKILL.mdやMCP導入前にプロンプト注入・秘密鍵流出を静的監査</h2>
-  <p class="uc-summary">サードパーティ製Agent Skillや付属スクリプトの導入前に、`.env`/`~/.ssh`読取、外部`curl`送信、Base64難読化コマンドを自動検出する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 監査側LLM自体が悪意あるSkill本文に注入される危険がある。必ず決定論的な静的正規表現・AST検査を先に行うこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`&lt;SKILL_DIR&gt;`全ファイルを検査し、(1)`.env`/`~/.ssh`読取、(2)未知ホストへの`curl`/`fetch`、(3)Base64難読化や隠しコメントを行番号付きで検出しPASS/BLOCK判定せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="agent-skill-supply-chain-audit">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="agent-skill-supply-chain-audit" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://agiscorecard.com/skillshield" target="_blank" rel="noopener noreferrer">AGI Scorecard SkillShield Auditor · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>外部SKILL.mdやMCP導入前にプロンプト注入・秘密鍵流出を静的監査</h2>
+<p class="uc-summary">サードパーティ製Agent Skillや付属スクリプトの導入前に、`.env`/`~/.ssh`読取、外部`curl`送信、Base64難読化コマンドを自動検出する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 監査側LLM自体が悪意あるSkill本文に注入される危険がある。必ず決定論的な静的正規表現・AST検査を先に行うこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`&lt;SKILL_DIR&gt;`全ファイルを検査し、(1)`.env`/`~/.ssh`読取、(2)未知ホストへの`curl`/`fetch`、(3)Base64難読化や隠しコメントを行番号付きで検出しPASS/BLOCK判定せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="agent-skill-supply-chain-audit">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="agent-skill-supply-chain-audit">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="agent-skill-supply-chain-audit" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://agiscorecard.com/skillshield" target="_blank" rel="noopener noreferrer">AGI Scorecard SkillShield Auditor · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="license-and-secret-precommit-gate" data-uc-card="1" data-uc-id="license-and-secret-precommit-gate" data-uc-cat="security-compliance" data-uc-agents="claude-code,codex">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>PR前にAPI鍵漏洩とGPL/AGPL依存混入を自動検査しAI高速開発の事故を防ぐ</h2>
-  <p class="uc-summary">`gitleaks`による秘密鍵スキャンとlockfile全階層のライセンス検査を組み合わせ、AIエージェントが誤ってコピーレフト依存や鍵を混入するのを防ぐ。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 直接依存がMITでも間接依存にGPLが潜むケースが多い。`package.json`だけでなく解決済みlockfile全体をチェックすること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">作業ツリーへ`gitleaks detect --no-git`を実行し、lockfileの全推移的依存ライセンスを検査。鍵パターンや`GPL`/`AGPL`検出時は即失敗させMIT/Apache-2.0代替案を提示せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="license-and-secret-precommit-gate">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="license-and-secret-precommit-gate" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">gitleaks/gitleaks · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span><a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>PR前にAPI鍵漏洩とGPL/AGPL依存混入を自動検査しAI高速開発の事故を防ぐ</h2>
+<p class="uc-summary">`gitleaks`による秘密鍵スキャンとlockfile全階層のライセンス検査を組み合わせ、AIエージェントが誤ってコピーレフト依存や鍵を混入するのを防ぐ。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 直接依存がMITでも間接依存にGPLが潜むケースが多い。`package.json`だけでなく解決済みlockfile全体をチェックすること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">作業ツリーへ`gitleaks detect --no-git`を実行し、lockfileの全推移的依存ライセンスを検査。鍵パターンや`GPL`/`AGPL`検出時は即失敗させMIT/Apache-2.0代替案を提示せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="license-and-secret-precommit-gate">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="license-and-secret-precommit-gate">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="license-and-secret-precommit-gate" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">gitleaks/gitleaks · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="ssrf-url-guard-fuzz-suite" data-uc-card="1" data-uc-id="ssrf-url-guard-fuzz-suite" data-uc-cat="security-compliance" data-uc-agents="claude-code,cline">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Cline</span>
-      <a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>URL取得API向けにSSRF・302リダイレクト回避の敵対的テスト群を自動生成</h2>
-  <p class="uc-summary">ローカルループバック、プライベートIP、クラウドメタデータ`169.254.169.254`、IPv6射影アドレス、302内部転送を網羅する自動テストをデプロイ前に組み込む。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 初回URL検証だけでは302転送やDNSリバインディングを防げない。必ず`redirect: &#x27;manual&#x27;`で各ホップ先を再検証すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`validateTargetUrl`に対し`localhost`・私設CIDR・`169.254.169.254`・`[::1]`・`[::ffff:127.0.0.1]`・`file://`および公開URLからの302内部リダイレクトを全拒否するテストを作成せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="ssrf-url-guard-fuzz-suite">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="ssrf-url-guard-fuzz-suite" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SSRF Prevention Cheat Sheet · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Cline</span><a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>URL取得API向けにSSRF・302リダイレクト回避の敵対的テスト群を自動生成</h2>
+<p class="uc-summary">ローカルループバック、プライベートIP、クラウドメタデータ`169.254.169.254`、IPv6射影アドレス、302内部転送を網羅する自動テストをデプロイ前に組み込む。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 初回URL検証だけでは302転送やDNSリバインディングを防げない。必ず`redirect: &#x27;manual&#x27;`で各ホップ先を再検証すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`validateTargetUrl`に対し`localhost`・私設CIDR・`169.254.169.254`・`[::1]`・`[::ffff:127.0.0.1]`・`file://`および公開URLからの302内部リダイレクトを全拒否するテストを作成せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="ssrf-url-guard-fuzz-suite">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="ssrf-url-guard-fuzz-suite">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="ssrf-url-guard-fuzz-suite" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SSRF Prevention Cheat Sheet · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="privacy-optout-telemetry-verifier" data-uc-card="1" data-uc-id="privacy-optout-telemetry-verifier" data-uc-cat="security-compliance" data-uc-agents="claude-code,playwright-mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Playwright MCP</span>
-      <a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>DNT・GPC・オプトアウトとPII非収集をブラウザ＋エッジ両面でCI自動検証</h2>
-  <p class="uc-summary">`DNT: 1`・`Sec-GPC: 1`・`?__qa=1`およびメールアドレス混入ペイロードで自動テストを実行し、計測抑止とエッジ側PII遮断を毎回保証する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> フロントJSだけの検証ではAPI直叩き時のエッジ計測漏れを防げない。必ずクライアント側とWorker側双方をCIテストすること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`DNT: 1`・`Sec-GPC: 1`・`navigator.webdriver`・`?ci_audit=1`付与時に分析通信が0件になること、およびメール文字列を含むイベントラベルがエッジ側で破棄されることをテストせよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="privacy-optout-telemetry-verifier">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="privacy-optout-telemetry-verifier" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://globalprivacycontrol.org/" target="_blank" rel="noopener noreferrer">Global Privacy Control (GPC) Spec · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Playwright MCP</span><a class="uc-tag" href="/ja/use-cases/security-compliance">セキュリティ・コンプライアンス</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>DNT・GPC・オプトアウトとPII非収集をブラウザ＋エッジ両面でCI自動検証</h2>
+<p class="uc-summary">`DNT: 1`・`Sec-GPC: 1`・`?__qa=1`およびメールアドレス混入ペイロードで自動テストを実行し、計測抑止とエッジ側PII遮断を毎回保証する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> フロントJSだけの検証ではAPI直叩き時のエッジ計測漏れを防げない。必ずクライアント側とWorker側双方をCIテストすること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`DNT: 1`・`Sec-GPC: 1`・`navigator.webdriver`・`?ci_audit=1`付与時に分析通信が0件になること、およびメール文字列を含むイベントラベルがエッジ側で破棄されることをテストせよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="privacy-optout-telemetry-verifier">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="privacy-optout-telemetry-verifier">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="privacy-optout-telemetry-verifier" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://globalprivacycontrol.org/" target="_blank" rel="noopener noreferrer">Global Privacy Control (GPC) Spec · 一次出典 ↗</a></div>
 </article>
     </div>
     <p id="ucEmpty" class="uc-sub-copy" style="padding:24px 0;text-align:center" hidden>一致する事例が見つかりません。フィルタを解除してください。</p>
@@ -1083,12 +486,12 @@
       <a href="/use-cases-feed.xml">RSS</a>
       <a href="/pricing.md">Pricing (.md)</a>
       <a href="/advertise">スポンサー</a>
-      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1" data-siteready-cta="agi_footer">SiteReady AI</a>
       <a href="/about">About</a>
       <a href="/privacy">Privacy</a>
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
-<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/" data-ga4-title="検証済 AI エージェント事例集・プロンプト＆失敗境界 | AGI Scorecard"></script></body>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
+<script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/" data-ga4-title="検証済 AI エージェント事例集・プロンプト＆失敗境界 | AGI Scorecard"></script></body>
 </html>

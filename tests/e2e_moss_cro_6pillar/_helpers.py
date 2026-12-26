@@ -111,7 +111,7 @@ FROZEN_SUBSITE_HOSTS: tuple[str, ...] = (
     "web3-studio",
 )
 
-PINNED_ANALYTICS_HASH = "9fff07b5cc70"
+PINNED_ANALYTICS_HASH = "6160451f437b"
 STATIC_ANALYTICS_FILES: tuple[str, ...] = (
     "consent.mjs",
     "collector.mjs",

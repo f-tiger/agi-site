@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "name": "SourceRadar MCP server", "url": "https://source.agiscorecard.com/mcp", "documentation": "https://source.agiscorecard.com/mcp", "termsOfService": "https://source.agiscorecard.com/", "provider": {"@type": "Organization", "name": "SourceRadar (AGI Scorecard)", "url": "https://source.agiscorecard.com/"}, "description": "Model Context Protocol server v1.4.0 exposing twelve keyless tools: the dated China to US duty stack, Section 301 ladder, USITC HTS candidates, CBP CROSS rulings, Federal Register rule changes, CPSC recalls, B2B supplier page and sitemap AI-readiness audits, carton landed-cost math, and B2B /llms.txt + ItemList JSON-LD compilation."}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the $800 de minimis exemption still available for US imports?", "acceptedAnswer": {"@type": "Answer", "text": "No. CBP published two notices on 2026-06-24 suspending the de minimis exemption indefinitely, one for postal and one for all other modes. The suspension rests on Section 321 and TFTEA authority, so the Supreme Court's IEEPA ruling of 2026-02-20 did not restore it. The check_import_claim tool returns this verdict with the Federal Register source."}}, {"@type": "Question", "name": "Will this server tell me my product's duty rate?", "acceptedAnswer": {"@type": "Answer", "text": "No, and that is deliberate. Classification is the importer of record's responsibility and a wrong rate carries penalties, so landed_cost refuses to run without a duty rate you supply and points at hts.usitc.gov. duty_passport gives candidate headings for a category with their published general rates, labelled as candidates rather than a classification ruling."}}, {"@type": "Question", "name": "How do I connect an MCP client to it?", "acceptedAnswer": {"@type": "Answer", "text": "Point a streamable-HTTP MCP client at https://source.agiscorecard.com/api/mcp. There is no key and no account. Clients that cannot speak JSON-RPC can call the same twelve tools over GET or POST at /api/mcp/<tool>."}}]}</script>
-</head>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"></head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
@@ -131,5 +131,5 @@
       <p class="muted">Not financial, legal or customs advice. Verify duty rates and supplier claims independently before wiring money.</p>
     </div>
   </footer>
-</body>
+<script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-0Z9Z1D3R98" data-ga4-host="source.agiscorecard.com" data-ga4-page="https://source.agiscorecard.com/mcp" data-ga4-title="SourceRadar MCP server: dated US import facts for agents"></script></body>
 </html>

@@ -1,6 +1,6 @@
 {
- "updated": "2026-09-13",
- "note": "Reddit watchlist for tools/startup_radar.mjs (owner 2026-09-13: 监控好板块比什么都合适). Public JSON, read-only, never posts. Every board's daily yield lands in startup-radar.json board_stats so the list is pruned by data, not taste: a board that has been fetched ok on >=14 days and produced 0 recurring themes and <10 request-shaped posts is flagged demote (the machine flags, a session removes). A board that 404s is left in until a session confirms the name; 404 is recorded as-is, never guessed around. Budget: ~32 requests/day, 6.5 s apart.",
+ "updated": "2026-12-25",
+ "note": "Reddit watchlist for tools/startup_radar.mjs (owner 2026-09-13: 监控好板块比什么都合适; refreshed 2026-12-25: retired frozen gridlings & aligned 5 active revenue engines + agiscorecard Agent Use-Case Directory). Public JSON, read-only, never posts. Every board's daily yield lands in startup-radar.json board_stats so the list is pruned by data, not taste: a board that has been fetched ok on >=14 days and produced 0 recurring themes and <10 request-shaped posts is flagged demote (the machine flags, a session removes). A board that 404s is left in until a session confirms the name; 404 is recorded as-is, never guessed around. Budget: ~32 requests/day, 6.5 s apart.",
  "throttle_ms": 6500,
  "wish_phrases": [
   "\"is there a tool\"",
@@ -67,50 +67,36 @@
  "vertical": {
   "agiscorecard": {
    "subs": [
+    "AI_Agents",
+    "mcp",
     "singularity",
     "artificial",
-    "agi",
-    "ControlProblem"
+    "agi"
    ],
    "q": [
-    "\"when will agi\"",
-    "\"agi timeline\"",
-    "\"is agi close\"",
-    "\"how close are we\""
+    "\"agent workflow\" OR \"agent use case\"",
+    "\"MCP server\" security OR audit",
+    "\"prompt\" failure mode",
+    "\"when will agi\" OR \"agi timeline\""
    ],
-   "why": "verdict-question demand for the citation pages"
+   "why": "verified AI agent workflow/failure-mode directory ($49/$99 Creem sponsors + Weekly 5) & AGI citation pages"
   },
   "baipiaoji": {
    "subs": [
-    "ChatGPT",
-    "ClaudeAI",
     "LocalLLaMA",
-    "OpenAI",
+    "ClaudeAI",
+    "ChatGPTCoding",
+    "cursor",
+    "ChatGPT",
     "DeepSeek"
    ],
    "q": [
     "\"free tier\" limit",
     "\"is there a\" tool free",
     "\"rate limit\" free plan",
-    "\"free alternative\""
+    "\"free API\" LLM OR MCP"
    ],
-   "why": "free-tier limit questions = the site's core dataset"
-  },
-  "gridlings": {
-   "subs": [
-    "puzzles",
-    "sudoku",
-    "nonograms",
-    "incremental_games",
-    "WebGames"
-   ],
-   "q": [
-    "\"is there a\" daily",
-    "\"no guessing\"",
-    "\"unique solution\"",
-    "\"browser game\" like"
-   ],
-   "why": "daily-puzzle and browser-game requests"
+   "why": "free-tier limit & quota shrinkflation questions = verified dataset ($29/$79 Fast-Track + SaaS affiliates)"
   },
   "thedollscout": {
    "subs": [
@@ -131,38 +117,38 @@
   },
   "buysomething": {
    "subs": [
-    "ecommerce",
-    "dropship",
+    "Importing",
     "FulfillmentByAmazon",
     "AmazonSeller",
-    "shopify"
+    "supplychain",
+    "dropship"
    ],
    "q": [
     "\"landed cost\"",
     "\"section 301\" OR \"tariff\"",
-    "\"is there a\" sourcing",
-    "alibaba \"how do i\"",
-    "\"product research\" tool"
+    "\"HTS code\" duty",
+    "\"de minimis\" 1688 OR alibaba",
+    "\"product research\" margin"
    ],
    "why": "US tariff landed-cost and 1688 sourcing margin questions ($29/$39 Creem conversion)"
   },
   "getecoback": {
    "subs": [
-    "de",
-    "Finanzen",
     "wohnen",
-    "heimwerken",
     "Energiewende",
-    "Balkonkraftwerk"
+    "heimwerken",
+    "Finanzen",
+    "selbermachen",
+    "de"
    ],
    "q": [
-    "Klimaanlage Mietwohnung",
+    "Luftentfeuchter Stromverbrauch OR Keller",
     "Luftentfeuchter Empfehlung",
     "Infrarotheizung Stromkosten",
     "Heizlüfter Stromkosten",
-    "Schimmel Wohnung was tun"
+    "Schimmel Wohnung Taupunkt"
    ],
-   "why": "German household winter/energy/humidity questions = verified DE /dp/ affiliate catalogue"
+   "why": "German household winter/energy/humidity questions = verified DE /dp/ affiliate catalogue & 3-yr TCO index"
   },
   "siteready": {
    "subs": [

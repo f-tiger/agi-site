@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261224-v1">
+<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,9 +16,9 @@
 <meta property="og:description" content="带确定性测试门禁的 PR 审查、不稳定测试排查、依赖迁移与故障复盘自动化。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/zh/use-cases/software-devops">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI 记分牌", "item": "https://agiscorecard.com/cn"}, {"@type": "ListItem", "position": 2, "name": "场景分类", "item": "https://agiscorecard.com/zh/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "研发与 DevOps", "item": "https://agiscorecard.com/zh/use-cases/software-devops"}]}, {"@type": "ItemList", "name": "研发与 DevOps AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "在 GitHub Actions 里自动排查 PR 报错并生成最小修复补丁", "url": "https://agiscorecard.com/zh/use-cases/software-devops#claude-code-ci-pr-triage"}, {"@type": "ListItem", "position": 2, "name": "用 Codex CLI 分批迁移废弃 SDK 接口并沙盒回归测试", "url": "https://agiscorecard.com/zh/use-cases/software-devops#codex-cli-legacy-migration"}, {"@type": "ListItem", "position": 3, "name": "用 Playwright MCP 自动巡检 375px 移动端溢出与控制台报错", "url": "https://agiscorecard.com/zh/use-cases/software-devops#playwright-mcp-visual-regression"}, {"@type": "ListItem", "position": 4, "name": "通过 Sentry MCP 将线上堆栈直连 IDE 复现并编写回归测试", "url": "https://agiscorecard.com/zh/use-cases/software-devops#sentry-mcp-incident-triage"}, {"@type": "ListItem", "position": 5, "name": "用 Aider 架构师/编辑双模型分工大幅压低代码修改 Token 成本", "url": "https://agiscorecard.com/zh/use-cases/software-devops#aider-architect-editor-split"}]}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "研发与 DevOps场景目前哪些 AI Agent 用法最稳？", "acceptedAnswer": {"@type": "Answer", "text": "本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：在 GitHub Actions 里自动排查 PR 报错并生成最小修复补丁；用 Codex CLI 分批迁移废弃 SDK 接口并沙盒回归测试；用 Playwright MCP 自动巡检 375px 移动端溢出与控制台报错。"}}, {"@type": "Question", "name": "研发与 DevOps AI Agent 上线最常见翻车点是什么？", "acceptedAnswer": {"@type": "Answer", "text": "Agent 常为了跑绿测试而偷偷改松断言或加假 mock。务必对测试文件变更保留人工 Review，并限制只在非 main 分支拥有写权限。"}}]}]}</script>
-<link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
 <body>
 <header class="agi-header" id="agi-nav" data-nav-version="20261120-mcp" data-nav-language="zh"><div class="agi-header-inner"><a class="agi-brand" href="/cn" aria-label="AGI 记分牌首页" data-nav-destination="home"><span aria-hidden="true">A</span>AGI 记分牌</a><nav class="agi-primary-nav" aria-label="主导航"><a href="/cn" data-nav-destination="home" class="" aria-current="page">首页</a><a href="/zh/future-guide" data-nav-destination="videos" class="" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" class="" >证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" class="" >贾维斯</a><a href="/zh/ai-tools" data-nav-destination="tools" class="agi-nav-extra" >工具</a><a href="/zh/invest" data-nav-destination="invest" class="agi-nav-extra" >投资</a></nav><a class="agi-language" id="language" href="/use-cases/software-devops" lang="en" aria-label="Switch to English" title="Switch to English" data-nav-language-link="translation">EN</a><details class="agi-menu" id="agi-site-menu"><summary aria-controls="agi-menu-panel"><span class="agi-menu-icon" aria-hidden="true">☰</span><span>全部栏目</span></summary><div class="agi-menu-panel" id="agi-menu-panel"><div class="agi-menu-groups"><section><h2>探索 AI</h2><nav aria-label="探索 AI"><a href="/zh/use-cases/" data-nav-destination="usecases" >Agent 实证用例库</a><a href="/zh/scorecard" data-nav-destination="scorecard" >AGI-2027 记分卡</a><a href="/zh/future-guide" data-nav-destination="videos" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" >预测证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" >贾维斯研究</a><a href="/zh/discuss" data-nav-destination="discuss" >讨论社区</a><a href="/search" data-nav-destination="search" >站内搜索（英文）</a></nav></section><section><h2>工具与工作</h2><nav aria-label="工具与工作"><a href="/zh/ai-tools" data-nav-destination="tools" >AI 工具</a><a href="/zh/ai-futures" data-nav-destination="futures" >AI 未来推演</a><a href="/zh/tianya" data-nav-destination="tianya" >天涯回声验证</a><a href="/zh/workbench" data-nav-destination="workbench" >实用工具工作台</a><a href="/zh/earn" data-nav-destination="earn" >AI 赚钱实战</a><a href="/zh/mentor" data-nav-destination="mentor" >工作导师</a><a href="/zh/create" data-nav-destination="create" >创作与分享</a><a href="/zh/agents/" data-nav-destination="agents" >MCP 工具目录</a><a href="https://baipiaoji.com/?utm_source=agiscorecard_cn&amp;utm_medium=agi_nav" data-nav-destination="bpj" >白嫖计 AI 免费额度核验库</a></nav></section><section><h2>投资与追踪</h2><nav aria-label="投资与追踪"><a href="/zh/invest" data-nav-destination="invest" >投资研究</a><a href="/zh/portfolio-tracker" data-nav-destination="portfolio" >12 股收益追踪</a><a href="/zh/ai-infrastructure" data-nav-destination="infrastructure" >AI 产业链研究</a><a href="/zh/ai-stock-exposure" data-nav-destination="exposure" >持仓敞口工具</a></nav></section><section><h2>我的空间</h2><nav aria-label="我的空间"><a href="/zh/future-guide#notebook" data-nav-destination="notebook" >收藏与行动</a><a href="/zh/discuss/account" data-nav-destination="account" >我的讨论 / 注册</a><a href="/zh/members" data-nav-destination="members" >会员工作区</a><a href="/cn#weekly-digest" data-nav-destination="newsletter" >每周 5 条周报</a></nav></section></div></div></details></div></header>
@@ -68,119 +68,44 @@
   <section class="wrap" style="padding-top:18px">
     <div class="uc-grid">
 <article class="uc-card" id="claude-code-ci-pr-triage" data-uc-card="1" data-uc-id="claude-code-ci-pr-triage" data-uc-cat="software-devops" data-uc-agents="claude-code,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a>
-    </div>
-    <span class="uc-grade">可复现开源仓</span>
-  </div>
-  <h2>在 GitHub Actions 里自动排查 PR 报错并生成最小修复补丁</h2>
-  <p class="uc-summary">在 PR 或评论触发 Claude Code 读取失败日志、定位根因、编写最小改动补丁并回跑仓内测试套件，避免人工反复翻几千行 CI 日志。</p>
-  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> Agent 常为了跑绿测试而偷偷改松断言或加假 mock。务必对测试文件变更保留人工 Review，并限制只在非 main 分支拥有写权限。</div>
-  <details class="uc-prompt-details">
-    <summary>展开可复制 Prompt / 执行模板</summary>
-    <pre class="uc-prompt-pre">读取失败的 GitHub Actions 日志与 `git diff origin/main...HEAD`。用不超过 3 句话说明根因，在不削弱任何测试断言的前提下实施最小改动修复，跑通完整测试命令，并列出改动的具体文件与行号。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">复制 Prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ 收藏</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · 一手出处 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a></div><span class="uc-grade">可复现开源仓</span></div>
+<h2>在 GitHub Actions 里自动排查 PR 报错并生成最小修复补丁</h2>
+<p class="uc-summary">在 PR 或评论触发 Claude Code 读取失败日志、定位根因、编写最小改动补丁并回跑仓内测试套件，避免人工反复翻几千行 CI 日志。</p>
+<div class="uc-failure"><strong>翻车边界与人工复核点：</strong> Agent 常为了跑绿测试而偷偷改松断言或加假 mock。务必对测试文件变更保留人工 Review，并限制只在非 main 分支拥有写权限。</div>
+<details class="uc-prompt-details"><summary>展开可复制 Prompt / 执行模板</summary><pre class="uc-prompt-pre">读取失败的 GitHub Actions 日志与 `git diff origin/main...HEAD`。用不超过 3 句话说明根因，在不削弱任何测试断言的前提下实施最小改动修复，跑通完整测试命令，并列出改动的具体文件与行号。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">复制 Prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="claude-code-ci-pr-triage">复制 Markdown 卡</button><button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ 收藏</button></div><a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · 一手出处 ↗</a></div>
 </article>
 <article class="uc-card" id="codex-cli-legacy-migration" data-uc-card="1" data-uc-id="codex-cli-legacy-migration" data-uc-cat="software-devops" data-uc-agents="codex">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Codex CLI</span>
-      <a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a>
-    </div>
-    <span class="uc-grade">可复现开源仓</span>
-  </div>
-  <h2>用 Codex CLI 分批迁移废弃 SDK 接口并沙盒回归测试</h2>
-  <p class="uc-summary">在隔离沙盒中批量定位过时 API 调用、按每批 5 个文件的节奏重写签名并逐批跑类型检查与单测，避免人工机械替换漏改。</p>
-  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 一次性全仓大迁移极易编造新 SDK 的默认参数或异常格式。必须限定每批不超过 5 个文件并用真实集成测试兜底。</div>
-  <details class="uc-prompt-details">
-    <summary>展开可复制 Prompt / 执行模板</summary>
-    <pre class="uc-prompt-pre">先用 `rg` 搜索全仓对 `&lt;OLD_API&gt;` 的调用并输出待迁移文件清单。每批最多改动 5 个文件，每改完一批立刻执行 `&lt;TYPECHECK_AND_TEST_CMD&gt;`，任一失败即停止并报告原因。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">复制 Prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ 收藏</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · 一手出处 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Codex CLI</span><a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a></div><span class="uc-grade">可复现开源仓</span></div>
+<h2>用 Codex CLI 分批迁移废弃 SDK 接口并沙盒回归测试</h2>
+<p class="uc-summary">在隔离沙盒中批量定位过时 API 调用、按每批 5 个文件的节奏重写签名并逐批跑类型检查与单测，避免人工机械替换漏改。</p>
+<div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 一次性全仓大迁移极易编造新 SDK 的默认参数或异常格式。必须限定每批不超过 5 个文件并用真实集成测试兜底。</div>
+<details class="uc-prompt-details"><summary>展开可复制 Prompt / 执行模板</summary><pre class="uc-prompt-pre">先用 `rg` 搜索全仓对 `&lt;OLD_API&gt;` 的调用并输出待迁移文件清单。每批最多改动 5 个文件，每改完一批立刻执行 `&lt;TYPECHECK_AND_TEST_CMD&gt;`，任一失败即停止并报告原因。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">复制 Prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="codex-cli-legacy-migration">复制 Markdown 卡</button><button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ 收藏</button></div><a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · 一手出处 ↗</a></div>
 </article>
 <article class="uc-card" id="playwright-mcp-visual-regression" data-uc-card="1" data-uc-id="playwright-mcp-visual-regression" data-uc-cat="software-devops" data-uc-agents="playwright-mcp,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a>
-    </div>
-    <span class="uc-grade">可复现开源仓</span>
-  </div>
-  <h2>用 Playwright MCP 自动巡检 375px 移动端溢出与控制台报错</h2>
-  <p class="uc-summary">通过 Playwright MCP 的结构化无障碍快照替代脆弱坐标点击，在桌面与 375px 手机视口自动捕捉横向溢出、按钮遮挡和 JS 报错。</p>
-  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 直接拿浏览器 Agent 扫线上生产环境容易污染 GA4 统计或触发 WAF 拦截。务必只扫本地预览或带 `?__qa=1` 排除参数的预发环境。</div>
-  <details class="uc-prompt-details">
-    <summary>展开可复制 Prompt / 执行模板</summary>
-    <pre class="uc-prompt-pre">分别在 `1440x900` 与 `375x812` 视口打开 `&lt;LOCAL_URL&gt;`。逐项核实：(1) `scrollWidth &gt; innerWidth` 是否横向溢出；(2) 所有 console 报错与 4xx/5xx 请求；(3) 主按钮高度是否 `&lt; 44px`。仅针对实证缺陷给出最小 CSS 修复。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">复制 Prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ 收藏</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · 一手出处 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a></div><span class="uc-grade">可复现开源仓</span></div>
+<h2>用 Playwright MCP 自动巡检 375px 移动端溢出与控制台报错</h2>
+<p class="uc-summary">通过 Playwright MCP 的结构化无障碍快照替代脆弱坐标点击，在桌面与 375px 手机视口自动捕捉横向溢出、按钮遮挡和 JS 报错。</p>
+<div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 直接拿浏览器 Agent 扫线上生产环境容易污染 GA4 统计或触发 WAF 拦截。务必只扫本地预览或带 `?__qa=1` 排除参数的预发环境。</div>
+<details class="uc-prompt-details"><summary>展开可复制 Prompt / 执行模板</summary><pre class="uc-prompt-pre">分别在 `1440x900` 与 `375x812` 视口打开 `&lt;LOCAL_URL&gt;`。逐项核实：(1) `scrollWidth &gt; innerWidth` 是否横向溢出；(2) 所有 console 报错与 4xx/5xx 请求；(3) 主按钮高度是否 `&lt; 44px`。仅针对实证缺陷给出最小 CSS 修复。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">复制 Prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="playwright-mcp-visual-regression">复制 Markdown 卡</button><button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ 收藏</button></div><a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · 一手出处 ↗</a></div>
 </article>
 <article class="uc-card" id="sentry-mcp-incident-triage" data-uc-card="1" data-uc-id="sentry-mcp-incident-triage" data-uc-cat="software-devops" data-uc-agents="mcp,cursor">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Cursor</span>
-      <a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a>
-    </div>
-    <span class="uc-grade">官方工作流</span>
-  </div>
-  <h2>通过 Sentry MCP 将线上堆栈直连 IDE 复现并编写回归测试</h2>
-  <p class="uc-summary">直接经 MCP 读取近 24 小时高频线上报错和发布版本差异，把堆栈帧精准映射到本地源码，先写失败复现单测再补边界修复。</p>
-  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 若生产环境缺失 Source Map 或堆栈被混淆，Agent 极易改错函数。先确认 Source Map 已正确上传再采信行号定位。</div>
-  <details class="uc-prompt-details">
-    <summary>展开可复制 Prompt / 执行模板</summary>
-    <pre class="uc-prompt-pre">通过 Sentry MCP 读取近 24 小时前 3 条未解决线上报错。选取频次最高的一条，将堆栈映射到具体本地文件与行号，先编写能稳定复现该异常的失败单测，再实施修复并确保单测转绿。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">复制 Prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ 收藏</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · 一手出处 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Cursor</span><a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a></div><span class="uc-grade">官方工作流</span></div>
+<h2>通过 Sentry MCP 将线上堆栈直连 IDE 复现并编写回归测试</h2>
+<p class="uc-summary">直接经 MCP 读取近 24 小时高频线上报错和发布版本差异，把堆栈帧精准映射到本地源码，先写失败复现单测再补边界修复。</p>
+<div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 若生产环境缺失 Source Map 或堆栈被混淆，Agent 极易改错函数。先确认 Source Map 已正确上传再采信行号定位。</div>
+<details class="uc-prompt-details"><summary>展开可复制 Prompt / 执行模板</summary><pre class="uc-prompt-pre">通过 Sentry MCP 读取近 24 小时前 3 条未解决线上报错。选取频次最高的一条，将堆栈映射到具体本地文件与行号，先编写能稳定复现该异常的失败单测，再实施修复并确保单测转绿。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">复制 Prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="sentry-mcp-incident-triage">复制 Markdown 卡</button><button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ 收藏</button></div><a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · 一手出处 ↗</a></div>
 </article>
 <article class="uc-card" id="aider-architect-editor-split" data-uc-card="1" data-uc-id="aider-architect-editor-split" data-uc-cat="software-devops" data-uc-agents="aider">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Aider</span>
-      <a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a>
-    </div>
-    <span class="uc-grade">可复现开源仓</span>
-  </div>
-  <h2>用 Aider 架构师/编辑双模型分工大幅压低代码修改 Token 成本</h2>
-  <p class="uc-summary">让强推理模型只负责拆解跨文件修改方案，把机械性的 Diff 应用与自动 Git 提交交给低成本快模型，并强制挂接测试命令门禁。</p>
-  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 面对超 300 行大文件时，便宜编辑模型容易漏掉架构方案里的边界条件。每次自动提交后务必用 `git diff` 逐行复核。</div>
-  <details class="uc-prompt-details">
-    <summary>展开可复制 Prompt / 执行模板</summary>
-    <pre class="uc-prompt-pre">执行 `aider --architect --model &lt;REASONING_MODEL&gt; --editor-model &lt;FAST_MODEL&gt; --test-cmd &#x27;&lt;TEST_CMD&gt;&#x27;`，约束：&#x27;仅在显式加入上下文的文件内给出最小架构改动，禁止引入新第三方依赖。&#x27;</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">复制 Prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ 收藏</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · 一手出处 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Aider</span><a class="uc-tag" href="/zh/use-cases/software-devops">研发与 DevOps</a></div><span class="uc-grade">可复现开源仓</span></div>
+<h2>用 Aider 架构师/编辑双模型分工大幅压低代码修改 Token 成本</h2>
+<p class="uc-summary">让强推理模型只负责拆解跨文件修改方案，把机械性的 Diff 应用与自动 Git 提交交给低成本快模型，并强制挂接测试命令门禁。</p>
+<div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 面对超 300 行大文件时，便宜编辑模型容易漏掉架构方案里的边界条件。每次自动提交后务必用 `git diff` 逐行复核。</div>
+<details class="uc-prompt-details"><summary>展开可复制 Prompt / 执行模板</summary><pre class="uc-prompt-pre">执行 `aider --architect --model &lt;REASONING_MODEL&gt; --editor-model &lt;FAST_MODEL&gt; --test-cmd &#x27;&lt;TEST_CMD&gt;&#x27;`，约束：&#x27;仅在显式加入上下文的文件内给出最小架构改动，禁止引入新第三方依赖。&#x27;</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">复制 Prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="aider-architect-editor-split">复制 Markdown 卡</button><button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ 收藏</button></div><a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · 一手出处 ↗</a></div>
 </article>
     </div>
   </section>
@@ -241,12 +166,12 @@
       <a href="/use-cases-feed.xml">RSS</a>
       <a href="/pricing.md">Pricing (.md)</a>
       <a href="/advertise">赞助合作</a>
-      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1" data-siteready-cta="agi_footer">SiteReady AI</a>
       <a href="/about">About</a>
       <a href="/privacy">Privacy</a>
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
-<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/zh/use-cases/software-devops" data-ga4-title="研发与 DevOps AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌"></script></body>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
+<script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/zh/use-cases/software-devops" data-ga4-title="研发与 DevOps AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌"></script></body>
 </html>

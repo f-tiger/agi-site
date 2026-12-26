@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261224-v1">
+<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,9 +16,9 @@
 <meta property="og:description" content="Automated PR reviews, flaky-test triage, migrations, and incident runbooks with deterministic test gates. 5 primary-source workflows with copyable prompts and documented failure modes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/use-cases/software-devops">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "Topics", "item": "https://agiscorecard.com/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Software & DevOps", "item": "https://agiscorecard.com/use-cases/software-devops"}]}, {"@type": "ItemList", "name": "Software & DevOps AI Agent Use Cases & Failure Modes (5 Verified) | AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Run automated PR diff review and failing-test fixes inside GitHub Actions", "url": "https://agiscorecard.com/use-cases/software-devops#claude-code-ci-pr-triage"}, {"@type": "ListItem", "position": 2, "name": "Batch-migrate deprecated SDK calls and run sandboxed verification with Codex CLI", "url": "https://agiscorecard.com/use-cases/software-devops#codex-cli-legacy-migration"}, {"@type": "ListItem", "position": 3, "name": "Audit mobile 375px overflow, broken buttons, and console errors via Playwright MCP", "url": "https://agiscorecard.com/use-cases/software-devops#playwright-mcp-visual-regression"}, {"@type": "ListItem", "position": 4, "name": "Pull live Sentry stack traces straight into Cursor to draft root-cause fixes", "url": "https://agiscorecard.com/use-cases/software-devops#sentry-mcp-incident-triage"}, {"@type": "ListItem", "position": 5, "name": "Cut coding-agent token costs by splitting Architect planning and Editor diffs in Aider", "url": "https://agiscorecard.com/use-cases/software-devops#aider-architect-editor-split"}]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What are the most reliable Software & DevOps AI agent workflows today?", "acceptedAnswer": {"@type": "Answer", "text": "All 5 workflows listed here pair a deterministic tool or verification gate with an agent prompt: Run automated PR diff review and failing-test fixes inside GitHub Actions; Batch-migrate deprecated SDK calls and run sandboxed verification with Codex CLI; Audit mobile 375px overflow, broken buttons, and console errors via Playwright MCP."}}, {"@type": "Question", "name": "Where do Software & DevOps AI agents most commonly fail in production?", "acceptedAnswer": {"@type": "Answer", "text": "Agents frequently weaken assertions or mock failing code to get a green build. Require a human diff review on test files and pin read-only permissions unless explicitly invoked on a non-main branch."}}]}]}</script>
-<link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
 <body>
 <header class="agi-header" id="agi-nav" data-nav-version="20261120-mcp" data-nav-language="en"><div class="agi-header-inner"><a class="agi-brand" href="/" aria-label="AGI Scorecard home" data-nav-destination="home"><span aria-hidden="true">A</span>AGI Scorecard</a><nav class="agi-primary-nav" aria-label="Main navigation"><a href="/" data-nav-destination="home" class="" aria-current="page">Home</a><a href="/future-guide" data-nav-destination="videos" class="" >Videos & ideas</a><a href="/progress-index" data-nav-destination="evidence" class="" >Evidence</a><a href="/jarvis" data-nav-destination="jarvis" class="" >Jarvis</a><a href="/ai-tools" data-nav-destination="tools" class="agi-nav-extra" >Tools</a><a href="/invest" data-nav-destination="invest" class="agi-nav-extra" >Invest</a></nav><a class="agi-language" id="language" href="/zh/use-cases/software-devops" lang="zh-Hans" aria-label="切换到中文" title="切换到中文" data-nav-language-link="translation">中文</a><details class="agi-menu" id="agi-site-menu"><summary aria-controls="agi-menu-panel"><span class="agi-menu-icon" aria-hidden="true">☰</span><span>All sections</span></summary><div class="agi-menu-panel" id="agi-menu-panel"><div class="agi-menu-groups"><section><h2>Explore AI</h2><nav aria-label="Explore AI"><a href="/use-cases/" data-nav-destination="usecases" >Agent use cases</a><a href="/scorecard" data-nav-destination="scorecard" >AGI-2027 Scorecard</a><a href="/future-guide" data-nav-destination="videos" >Videos & ideas</a><a href="/progress-index" data-nav-destination="evidence" >Prediction evidence</a><a href="/jarvis" data-nav-destination="jarvis" >Jarvis research</a><a href="/discuss" data-nav-destination="discuss" >Discussions</a><a href="/search" data-nav-destination="search" >Search the site</a></nav></section><section><h2>Tools & work</h2><nav aria-label="Tools & work"><a href="/ai-tools" data-nav-destination="tools" >AI tools</a><a href="/ai-futures" data-nav-destination="futures" >AI future simulator</a><a href="/tianya" data-nav-destination="tianya" >Tianya validation</a><a href="/workbench" data-nav-destination="workbench" >Practical workbench</a><a href="/earn" data-nav-destination="earn" >Earn with AI</a><a href="/mentor" data-nav-destination="mentor" >Work mentor</a><a href="/create" data-nav-destination="create" >Create & share</a><a href="/agents/" data-nav-destination="agents" >MCP directory</a><a href="https://baipiaoji.com/en/?utm_source=agiscorecard&amp;utm_medium=agi_nav" data-nav-destination="bpj" >BPJ Free-Tier & Quota Directory</a></nav></section><section><h2>Invest & follow</h2><nav aria-label="Invest & follow"><a href="/invest" data-nav-destination="invest" >Investment research</a><a href="/portfolio-tracker" data-nav-destination="portfolio" >12-stock tracker</a><a href="/ai-infrastructure" data-nav-destination="infrastructure" >AI infrastructure</a><a href="/ai-stock-exposure" data-nav-destination="exposure" >Stock exposure tool</a></nav></section><section><h2>Your space</h2><nav aria-label="Your space"><a href="/future-guide#notebook" data-nav-destination="notebook" >Saved views & actions</a><a href="/discuss/account" data-nav-destination="account" >My discussions / join</a><a href="/members" data-nav-destination="members" >Membership workspace</a><a href="/#weekly-digest" data-nav-destination="newsletter" >Weekly 5 digest</a></nav></section></div></div></details></div></header>
@@ -68,119 +68,44 @@
   <section class="wrap" style="padding-top:18px">
     <div class="uc-grid">
 <article class="uc-card" id="claude-code-ci-pr-triage" data-uc-card="1" data-uc-id="claude-code-ci-pr-triage" data-uc-cat="software-devops" data-uc-agents="claude-code,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/use-cases/software-devops">Software &amp; DevOps</a>
-    </div>
-    <span class="uc-grade">Reproducible Repo</span>
-  </div>
-  <h2>Run automated PR diff review and failing-test fixes inside GitHub Actions</h2>
-  <p class="uc-summary">Triggers Claude Code on pull requests or issue comments to inspect failing CI logs, propose minimal patches, and run the repository test suite before opening a commit suggestion.</p>
-  <div class="uc-failure"><strong>Where it breaks:</strong> Agents frequently weaken assertions or mock failing code to get a green build. Require a human diff review on test files and pin read-only permissions unless explicitly invoked on a non-main branch.</div>
-  <details class="uc-prompt-details">
-    <summary>View stealable prompt / workflow blueprint</summary>
-    <pre class="uc-prompt-pre">Read the failing GitHub Actions log and `git diff origin/main...HEAD`. Identify the root cause in &lt;=3 sentences, apply the smallest possible fix without weakening any test assertion, run the full test command, and list every file touched with exact line numbers.</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">Copy prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ Save</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · Primary source ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/use-cases/software-devops">Software &amp; DevOps</a></div><span class="uc-grade">Reproducible Repo</span></div>
+<h2>Run automated PR diff review and failing-test fixes inside GitHub Actions</h2>
+<p class="uc-summary">Triggers Claude Code on pull requests or issue comments to inspect failing CI logs, propose minimal patches, and run the repository test suite before opening a commit suggestion.</p>
+<div class="uc-failure"><strong>Where it breaks:</strong> Agents frequently weaken assertions or mock failing code to get a green build. Require a human diff review on test files and pin read-only permissions unless explicitly invoked on a non-main branch.</div>
+<details class="uc-prompt-details"><summary>View stealable prompt / workflow blueprint</summary><pre class="uc-prompt-pre">Read the failing GitHub Actions log and `git diff origin/main...HEAD`. Identify the root cause in &lt;=3 sentences, apply the smallest possible fix without weakening any test assertion, run the full test command, and list every file touched with exact line numbers.</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">Copy prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="claude-code-ci-pr-triage">Copy Reddit MD</button><button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ Save</button></div><a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · Primary source ↗</a></div>
 </article>
 <article class="uc-card" id="codex-cli-legacy-migration" data-uc-card="1" data-uc-id="codex-cli-legacy-migration" data-uc-cat="software-devops" data-uc-agents="codex">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Codex CLI</span>
-      <a class="uc-tag" href="/use-cases/software-devops">Software &amp; DevOps</a>
-    </div>
-    <span class="uc-grade">Reproducible Repo</span>
-  </div>
-  <h2>Batch-migrate deprecated SDK calls and run sandboxed verification with Codex CLI</h2>
-  <p class="uc-summary">Uses Codex CLI in an isolated workspace to locate deprecated API signatures across dozens of modules, rewrite call sites, and verify typecheck and unit tests after each batch.</p>
-  <div class="uc-failure"><strong>Where it breaks:</strong> Large one-shot migrations hallucinate subtle parameter defaults or error shapes. Cap each batch to 5 files and require passing integration tests before committing.</div>
-  <details class="uc-prompt-details">
-    <summary>View stealable prompt / workflow blueprint</summary>
-    <pre class="uc-prompt-pre">Search the repo with `rg` for deprecated calls to `&lt;OLD_API&gt;`. Output a file-by-file migration table first. Migrate at most 5 files per batch, run `&lt;TYPECHECK_AND_TEST_CMD&gt;` after each batch, and stop immediately if any test fails.</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">Copy prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ Save</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · Primary source ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Codex CLI</span><a class="uc-tag" href="/use-cases/software-devops">Software &amp; DevOps</a></div><span class="uc-grade">Reproducible Repo</span></div>
+<h2>Batch-migrate deprecated SDK calls and run sandboxed verification with Codex CLI</h2>
+<p class="uc-summary">Uses Codex CLI in an isolated workspace to locate deprecated API signatures across dozens of modules, rewrite call sites, and verify typecheck and unit tests after each batch.</p>
+<div class="uc-failure"><strong>Where it breaks:</strong> Large one-shot migrations hallucinate subtle parameter defaults or error shapes. Cap each batch to 5 files and require passing integration tests before committing.</div>
+<details class="uc-prompt-details"><summary>View stealable prompt / workflow blueprint</summary><pre class="uc-prompt-pre">Search the repo with `rg` for deprecated calls to `&lt;OLD_API&gt;`. Output a file-by-file migration table first. Migrate at most 5 files per batch, run `&lt;TYPECHECK_AND_TEST_CMD&gt;` after each batch, and stop immediately if any test fails.</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">Copy prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="codex-cli-legacy-migration">Copy Reddit MD</button><button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ Save</button></div><a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · Primary source ↗</a></div>
 </article>
 <article class="uc-card" id="playwright-mcp-visual-regression" data-uc-card="1" data-uc-id="playwright-mcp-visual-regression" data-uc-cat="software-devops" data-uc-agents="playwright-mcp,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/use-cases/software-devops">Software &amp; DevOps</a>
-    </div>
-    <span class="uc-grade">Reproducible Repo</span>
-  </div>
-  <h2>Audit mobile 375px overflow, broken buttons, and console errors via Playwright MCP</h2>
-  <p class="uc-summary">Connects a coding agent to Playwright MCP using structured accessibility snapshots instead of fragile pixel coordinates to catch horizontal overflow, clipped CTAs, and JS exceptions.</p>
-  <div class="uc-failure"><strong>Where it breaks:</strong> Pointing browser agents at live production pages can pollute analytics or trigger WAF blocks. Always target localhost or staging URLs with a QA opt-out query parameter.</div>
-  <details class="uc-prompt-details">
-    <summary>View stealable prompt / workflow blueprint</summary>
-    <pre class="uc-prompt-pre">Open `&lt;LOCAL_URL&gt;` at viewports `1440x900` and `375x812`. Report: (1) whether `document.documentElement.scrollWidth &gt; window.innerWidth`, (2) any console errors or failed 4xx/5xx network calls, (3) any primary CTA button with height &lt; 44px. Propose minimal CSS fixes only for verified defects.</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">Copy prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ Save</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · Primary source ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/use-cases/software-devops">Software &amp; DevOps</a></div><span class="uc-grade">Reproducible Repo</span></div>
+<h2>Audit mobile 375px overflow, broken buttons, and console errors via Playwright MCP</h2>
+<p class="uc-summary">Connects a coding agent to Playwright MCP using structured accessibility snapshots instead of fragile pixel coordinates to catch horizontal overflow, clipped CTAs, and JS exceptions.</p>
+<div class="uc-failure"><strong>Where it breaks:</strong> Pointing browser agents at live production pages can pollute analytics or trigger WAF blocks. Always target localhost or staging URLs with a QA opt-out query parameter.</div>
+<details class="uc-prompt-details"><summary>View stealable prompt / workflow blueprint</summary><pre class="uc-prompt-pre">Open `&lt;LOCAL_URL&gt;` at viewports `1440x900` and `375x812`. Report: (1) whether `document.documentElement.scrollWidth &gt; window.innerWidth`, (2) any console errors or failed 4xx/5xx network calls, (3) any primary CTA button with height &lt; 44px. Propose minimal CSS fixes only for verified defects.</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">Copy prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="playwright-mcp-visual-regression">Copy Reddit MD</button><button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ Save</button></div><a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · Primary source ↗</a></div>
 </article>
 <article class="uc-card" id="sentry-mcp-incident-triage" data-uc-card="1" data-uc-id="sentry-mcp-incident-triage" data-uc-cat="software-devops" data-uc-agents="mcp,cursor">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Cursor</span>
-      <a class="uc-tag" href="/use-cases/software-devops">Software &amp; DevOps</a>
-    </div>
-    <span class="uc-grade">Official Workflow</span>
-  </div>
-  <h2>Pull live Sentry stack traces straight into Cursor to draft root-cause fixes</h2>
-  <p class="uc-summary">Queries Sentry issues and release diffs over MCP so the IDE agent maps production stack frames directly to local source files and writes a regression test reproducing the exception.</p>
-  <div class="uc-failure"><strong>Where it breaks:</strong> Stack traces with minified bundles or missing source maps mislead the agent into editing the wrong helper. Verify source-map upload status before trusting line-number attribution.</div>
-  <details class="uc-prompt-details">
-    <summary>View stealable prompt / workflow blueprint</summary>
-    <pre class="uc-prompt-pre">Fetch the top 3 unresolved production issues from Sentry MCP from the last 24h. For the highest-frequency issue, map the stack trace to exact local file lines, write a failing unit test that reproduces the exact input shape, and only then implement the guard fix.</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">Copy prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ Save</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · Primary source ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Cursor</span><a class="uc-tag" href="/use-cases/software-devops">Software &amp; DevOps</a></div><span class="uc-grade">Official Workflow</span></div>
+<h2>Pull live Sentry stack traces straight into Cursor to draft root-cause fixes</h2>
+<p class="uc-summary">Queries Sentry issues and release diffs over MCP so the IDE agent maps production stack frames directly to local source files and writes a regression test reproducing the exception.</p>
+<div class="uc-failure"><strong>Where it breaks:</strong> Stack traces with minified bundles or missing source maps mislead the agent into editing the wrong helper. Verify source-map upload status before trusting line-number attribution.</div>
+<details class="uc-prompt-details"><summary>View stealable prompt / workflow blueprint</summary><pre class="uc-prompt-pre">Fetch the top 3 unresolved production issues from Sentry MCP from the last 24h. For the highest-frequency issue, map the stack trace to exact local file lines, write a failing unit test that reproduces the exact input shape, and only then implement the guard fix.</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">Copy prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="sentry-mcp-incident-triage">Copy Reddit MD</button><button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ Save</button></div><a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · Primary source ↗</a></div>
 </article>
 <article class="uc-card" id="aider-architect-editor-split" data-uc-card="1" data-uc-id="aider-architect-editor-split" data-uc-cat="software-devops" data-uc-agents="aider">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Aider</span>
-      <a class="uc-tag" href="/use-cases/software-devops">Software &amp; DevOps</a>
-    </div>
-    <span class="uc-grade">Reproducible Repo</span>
-  </div>
-  <h2>Cut coding-agent token costs by splitting Architect planning and Editor diffs in Aider</h2>
-  <p class="uc-summary">Uses a reasoning model strictly to design the multi-file edit plan while delegating mechanical diff application to a fast, lower-cost editor model with automatic git commits.</p>
-  <div class="uc-failure"><strong>Where it breaks:</strong> The editor model can drop edge-case instructions from long architect plans when touching &gt;300-line files. Review every auto-commit via `git show --stat` and `git diff`.</div>
-  <details class="uc-prompt-details">
-    <summary>View stealable prompt / workflow blueprint</summary>
-    <pre class="uc-prompt-pre">Run `aider --architect --model &lt;REASONING_MODEL&gt; --editor-model &lt;FAST_MODEL&gt; --test-cmd &#x27;&lt;TEST_CMD&gt;&#x27;` and instruct: &#x27;Propose the minimal architectural diff across only the explicitly added files; do not add new npm/pip dependencies.&#x27;</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">Copy prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ Save</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · Primary source ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Aider</span><a class="uc-tag" href="/use-cases/software-devops">Software &amp; DevOps</a></div><span class="uc-grade">Reproducible Repo</span></div>
+<h2>Cut coding-agent token costs by splitting Architect planning and Editor diffs in Aider</h2>
+<p class="uc-summary">Uses a reasoning model strictly to design the multi-file edit plan while delegating mechanical diff application to a fast, lower-cost editor model with automatic git commits.</p>
+<div class="uc-failure"><strong>Where it breaks:</strong> The editor model can drop edge-case instructions from long architect plans when touching &gt;300-line files. Review every auto-commit via `git show --stat` and `git diff`.</div>
+<details class="uc-prompt-details"><summary>View stealable prompt / workflow blueprint</summary><pre class="uc-prompt-pre">Run `aider --architect --model &lt;REASONING_MODEL&gt; --editor-model &lt;FAST_MODEL&gt; --test-cmd &#x27;&lt;TEST_CMD&gt;&#x27;` and instruct: &#x27;Propose the minimal architectural diff across only the explicitly added files; do not add new npm/pip dependencies.&#x27;</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">Copy prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="aider-architect-editor-split">Copy Reddit MD</button><button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ Save</button></div><a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · Primary source ↗</a></div>
 </article>
     </div>
   </section>
@@ -241,12 +166,12 @@
       <a href="/use-cases-feed.xml">RSS</a>
       <a href="/pricing.md">Pricing (.md)</a>
       <a href="/advertise">Sponsor</a>
-      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1" data-siteready-cta="agi_footer">SiteReady AI</a>
       <a href="/about">About</a>
       <a href="/privacy">Privacy</a>
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
-<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/use-cases/software-devops" data-ga4-title="Software &amp; DevOps AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard"></script></body>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
+<script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/use-cases/software-devops" data-ga4-title="Software &amp; DevOps AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard"></script></body>
 </html>

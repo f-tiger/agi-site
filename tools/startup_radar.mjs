@@ -62,15 +62,16 @@ const noteBoard = (sub, list, ok, status, items) => {
   boardStats[sub] = { list, ok, status, items: items.length, requests: items.filter((i) => WISH_RE.test(i.title)).length };
 };
 
-// 站点匹配词表:只是给每日循环省一眼的便签,判断(三门)仍在会话侧。
-const NICHES = {
-  agiscorecard: ['agi', 'llm', 'agent', 'trading', 'benchmark', 'eval', 'anthropic', 'openai', 'claude', 'gpt', 'gemini', 'superintelligence', 'quant'],
-  baipiaoji: ['free tier', 'pricing', 'api credit', 'rate limit', 'ai tool', 'chatgpt', 'copilot', 'gemini', 'deepseek', 'kimi'],
-  getecoback: ['energy', 'cooling', 'heat pump', 'klimaanlage', 'home appliance', 'sustainability'],
-  buysomething: ['sourcing', 'alibaba', 'import', 'tariff', 'dropship', 'supply chain', 'landed cost'],
-  gridlings: ['puzzle', 'game', 'sudoku', 'nonogram', 'daily game'],
+// 站点匹配词表:只是给每日循环省一眼的便签,判断(三门)仍在会话侧。已下线冻结子站 gridlings,对齐 5 大活跃变现引擎 + agiscorecard。
+export const NICHES = {
+  siteready: ['battery passport', 'batteriepass', '2023/1542', 'bfsg', 'accessibility', 'wcag', 'userway', 'llms.txt', 'ai overview', 'gs1'],
+  agiscorecard: ['agi', 'llm', 'agent', 'mcp', 'workflow', 'skillshield', 'benchmark', 'eval', 'anthropic', 'openai', 'claude', 'gpt', 'gemini', 'superintelligence'],
+  baipiaoji: ['free tier', 'pricing', 'api credit', 'rate limit', 'shrinkflation', 'ai tool', 'chatgpt', 'copilot', 'gemini', 'deepseek', 'kimi', 'free api'],
+  getecoback: ['energy', 'cooling', 'heat pump', 'klimaanlage', 'luftentfeuchter', 'schimmel', 'stromkosten', 'heizlüfter', 'infrarotheizung', 'taupunkt', 'dehumidifier'],
+  buysomething: ['sourcing', 'alibaba', '1688', 'import', 'tariff', 'section 301', 'hts', 'de minimis', 'supply chain', 'landed cost'],
+  thedollscout: ['smiski', 'sonny angel', 'labubu', 'pop mart', 'skullpanda', 'hirono', 'blind box', 'secret odds', 'pull rate'],
 };
-const SHORT = new Set(['agi', 'gpt', 'llm']);
+const SHORT = new Set(['agi', 'gpt', 'llm', 'mcp', 'hts']);
 const hit = (t, kw) => SHORT.has(kw)
   ? new RegExp(`(^|[^a-z0-9])${kw}([^a-z0-9]|$)`, 'i').test(t)
   : t.toLowerCase().includes(kw);
@@ -284,7 +285,7 @@ if (process.argv.includes('--selftest')) {
   const now = Math.floor(Date.now() / 1000);
   const fx = { data: { children: [
     { data: { title: 'Is there an app that tracks free tier limits of AI tools?', selftext: 'I keep hitting the ChatGPT free tier limit', ups: 41, num_comments: 9, permalink: '/r/SomebodyMakeThis/comments/x1/', subreddit: 'SomebodyMakeThis', created_utc: now - 3600 } },
-    { data: { title: 'A daily nonogram with a guarantee it never needs guessing', selftext: '', ups: 3, num_comments: 1, permalink: '/r/AppIdeas/comments/x2/', subreddit: 'AppIdeas', created_utc: now - 7200 } },
+    { data: { title: 'EU Battery Passport 2023/1542 GS1 QR checker and Smiski secret odds', selftext: '', ups: 3, num_comments: 1, permalink: '/r/AppIdeas/comments/x2/', subreddit: 'AppIdeas', created_utc: now - 7200 } },
     { data: { title: 'too old to count', selftext: '', ups: 999, num_comments: 0, permalink: '/r/AppIdeas/comments/x3/', subreddit: 'AppIdeas', created_utc: now - 400 * 3600 } },
     { data: { selftext: 'no title, must be dropped', created_utc: now } },
   ] } };
@@ -301,7 +302,7 @@ if (process.argv.includes('--selftest')) {
     ['48h 窗口 + 无标题过滤 → 2 条', items.length === 2],
     ['permalink 拼成绝对地址', items[0].url === 'https://www.reddit.com/r/SomebodyMakeThis/comments/x1/'],
     ['bpj 词表命中 free tier / chatgpt', NICHES.baipiaoji.some((k) => hit(`${items[0].title} ${items[0].blurb}`, k))],
-    ['gridlings 词表命中 nonogram', NICHES.gridlings.some((k) => hit(items[1].title, k))],
+    ['siteready & thedollscout 活跃引擎词表命中', NICHES.siteready.some((k) => hit(items[1].title, k)) && NICHES.thedollscout.some((k) => hit(items[1].title, k)) && !('gridlings' in NICHES)],
     ['坏 JSON 抛错而不是静默空数组', (() => { try { parseRedditListing({}, 48); return false; } catch { return true; } })()],
     ['垂直板块配置:每站至少一个板块与一条句式', Object.values(VERTICAL).every((c) => c.subs.length && c.q.length)],
     ['标题归一化:大小写/标点/空白不影响重现匹配', normTitle('Is there an App that…?') === normTitle('is there an app that')],

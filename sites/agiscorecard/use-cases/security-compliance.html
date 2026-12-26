@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261224-v1">
+<html lang="en" data-uc-lang="en" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,9 +16,9 @@
 <meta property="og:description" content="Dependency/license audits, WCAG DOM scanning, secret leak sweeps, and agent skill supply-chain checks. 5 primary-source workflows with copyable prompts and documented failure modes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/use-cases/security-compliance">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/"}, {"@type": "ListItem", "position": 2, "name": "Topics", "item": "https://agiscorecard.com/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Security & Compliance", "item": "https://agiscorecard.com/use-cases/security-compliance"}]}, {"@type": "ItemList", "name": "Security & Compliance AI Agent Use Cases & Failure Modes (5 Verified) | AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Run automated WCAG 2.2 AA DOM checks with axe-core and patch contrast/ARIA defects", "url": "https://agiscorecard.com/use-cases/security-compliance#wcag-axe-accessibility-sweep"}, {"@type": "ListItem", "position": 2, "name": "Audit third-party SKILL.md and MCP servers for prompt injection and secret exfiltration", "url": "https://agiscorecard.com/use-cases/security-compliance#agent-skill-supply-chain-audit"}, {"@type": "ListItem", "position": 3, "name": "Sweep dependency trees for GPL/AGPL contamination and leaked API keys before every PR", "url": "https://agiscorecard.com/use-cases/security-compliance#license-and-secret-precommit-gate"}, {"@type": "ListItem", "position": 4, "name": "Generate an adversarial SSRF and redirect-bypass unit test suite for any URL-fetching API", "url": "https://agiscorecard.com/use-cases/security-compliance#ssrf-url-guard-fuzz-suite"}, {"@type": "ListItem", "position": 5, "name": "Verify DNT, GPC, stored opt-out, and zero-PII guarantees on analytics endpoints in CI", "url": "https://agiscorecard.com/use-cases/security-compliance#privacy-optout-telemetry-verifier"}]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What are the most reliable Security & Compliance AI agent workflows today?", "acceptedAnswer": {"@type": "Answer", "text": "All 5 workflows listed here pair a deterministic tool or verification gate with an agent prompt: Run automated WCAG 2.2 AA DOM checks with axe-core and patch contrast/ARIA defects; Audit third-party SKILL.md and MCP servers for prompt injection and secret exfiltration; Sweep dependency trees for GPL/AGPL contamination and leaked API keys before every PR."}}, {"@type": "Question", "name": "Where do Security & Compliance AI agents most commonly fail in production?", "acceptedAnswer": {"@type": "Answer", "text": "Automated DOM scans cover only ~35% of WCAG 2.2 AA rules (they cannot judge alt-text truthfulness or logical reading order). Never market an automated 0-violation scan as legal compliance."}}]}]}</script>
-<link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
 <body>
 <header class="agi-header" id="agi-nav" data-nav-version="20261120-mcp" data-nav-language="en"><div class="agi-header-inner"><a class="agi-brand" href="/" aria-label="AGI Scorecard home" data-nav-destination="home"><span aria-hidden="true">A</span>AGI Scorecard</a><nav class="agi-primary-nav" aria-label="Main navigation"><a href="/" data-nav-destination="home" class="" aria-current="page">Home</a><a href="/future-guide" data-nav-destination="videos" class="" >Videos & ideas</a><a href="/progress-index" data-nav-destination="evidence" class="" >Evidence</a><a href="/jarvis" data-nav-destination="jarvis" class="" >Jarvis</a><a href="/ai-tools" data-nav-destination="tools" class="agi-nav-extra" >Tools</a><a href="/invest" data-nav-destination="invest" class="agi-nav-extra" >Invest</a></nav><a class="agi-language" id="language" href="/zh/use-cases/security-compliance" lang="zh-Hans" aria-label="切换到中文" title="切换到中文" data-nav-language-link="translation">中文</a><details class="agi-menu" id="agi-site-menu"><summary aria-controls="agi-menu-panel"><span class="agi-menu-icon" aria-hidden="true">☰</span><span>All sections</span></summary><div class="agi-menu-panel" id="agi-menu-panel"><div class="agi-menu-groups"><section><h2>Explore AI</h2><nav aria-label="Explore AI"><a href="/use-cases/" data-nav-destination="usecases" >Agent use cases</a><a href="/scorecard" data-nav-destination="scorecard" >AGI-2027 Scorecard</a><a href="/future-guide" data-nav-destination="videos" >Videos & ideas</a><a href="/progress-index" data-nav-destination="evidence" >Prediction evidence</a><a href="/jarvis" data-nav-destination="jarvis" >Jarvis research</a><a href="/discuss" data-nav-destination="discuss" >Discussions</a><a href="/search" data-nav-destination="search" >Search the site</a></nav></section><section><h2>Tools & work</h2><nav aria-label="Tools & work"><a href="/ai-tools" data-nav-destination="tools" >AI tools</a><a href="/ai-futures" data-nav-destination="futures" >AI future simulator</a><a href="/tianya" data-nav-destination="tianya" >Tianya validation</a><a href="/workbench" data-nav-destination="workbench" >Practical workbench</a><a href="/earn" data-nav-destination="earn" >Earn with AI</a><a href="/mentor" data-nav-destination="mentor" >Work mentor</a><a href="/create" data-nav-destination="create" >Create & share</a><a href="/agents/" data-nav-destination="agents" >MCP directory</a><a href="https://baipiaoji.com/en/?utm_source=agiscorecard&amp;utm_medium=agi_nav" data-nav-destination="bpj" >BPJ Free-Tier & Quota Directory</a></nav></section><section><h2>Invest & follow</h2><nav aria-label="Invest & follow"><a href="/invest" data-nav-destination="invest" >Investment research</a><a href="/portfolio-tracker" data-nav-destination="portfolio" >12-stock tracker</a><a href="/ai-infrastructure" data-nav-destination="infrastructure" >AI infrastructure</a><a href="/ai-stock-exposure" data-nav-destination="exposure" >Stock exposure tool</a></nav></section><section><h2>Your space</h2><nav aria-label="Your space"><a href="/future-guide#notebook" data-nav-destination="notebook" >Saved views & actions</a><a href="/discuss/account" data-nav-destination="account" >My discussions / join</a><a href="/members" data-nav-destination="members" >Membership workspace</a><a href="/#weekly-digest" data-nav-destination="newsletter" >Weekly 5 digest</a></nav></section></div></div></details></div></header>
@@ -68,119 +68,44 @@
   <section class="wrap" style="padding-top:18px">
     <div class="uc-grid">
 <article class="uc-card" id="wcag-axe-accessibility-sweep" data-uc-card="1" data-uc-id="wcag-axe-accessibility-sweep" data-uc-cat="security-compliance" data-uc-agents="playwright-mcp,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/use-cases/security-compliance">Security &amp; Compliance</a>
-    </div>
-    <span class="uc-grade">Reproducible Repo</span>
-  </div>
-  <h2>Run automated WCAG 2.2 AA DOM checks with axe-core and patch contrast/ARIA defects</h2>
-  <p class="uc-summary">Scans built HTML templates in headless Chromium with `axe-core`, prioritizes critical WCAG 2.2 AA violations (missing form labels, broken contrast, keyboard focus traps), and verifies zero regressions on re-run.</p>
-  <div class="uc-failure"><strong>Where it breaks:</strong> Automated DOM scans cover only ~35% of WCAG 2.2 AA rules (they cannot judge alt-text truthfulness or logical reading order). Never market an automated 0-violation scan as legal compliance.</div>
-  <details class="uc-prompt-details">
-    <summary>View stealable prompt / workflow blueprint</summary>
-    <pre class="uc-prompt-pre">Run `@axe-core/playwright` against `&lt;LOCAL_URL&gt;` with tags `wcag2a, wcag2aa, wcag22aa`. Group violations by selector, fix verified contrast and ARIA label issues in source templates, re-run until critical violations equal 0, and note clearly that automated checks cover ~35% of WCAG criteria.</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="wcag-axe-accessibility-sweep">Copy prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="wcag-axe-accessibility-sweep" aria-pressed="false">☆ Save</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core · Primary source ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/use-cases/security-compliance">Security &amp; Compliance</a></div><span class="uc-grade">Reproducible Repo</span></div>
+<h2>Run automated WCAG 2.2 AA DOM checks with axe-core and patch contrast/ARIA defects</h2>
+<p class="uc-summary">Scans built HTML templates in headless Chromium with `axe-core`, prioritizes critical WCAG 2.2 AA violations (missing form labels, broken contrast, keyboard focus traps), and verifies zero regressions on re-run.</p>
+<div class="uc-failure"><strong>Where it breaks:</strong> Automated DOM scans cover only ~35% of WCAG 2.2 AA rules (they cannot judge alt-text truthfulness or logical reading order). Never market an automated 0-violation scan as legal compliance.</div>
+<details class="uc-prompt-details"><summary>View stealable prompt / workflow blueprint</summary><pre class="uc-prompt-pre">Run `@axe-core/playwright` against `&lt;LOCAL_URL&gt;` with tags `wcag2a, wcag2aa, wcag22aa`. Group violations by selector, fix verified contrast and ARIA label issues in source templates, re-run until critical violations equal 0, and note clearly that automated checks cover ~35% of WCAG criteria.</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="wcag-axe-accessibility-sweep">Copy prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="wcag-axe-accessibility-sweep">Copy Reddit MD</button><button type="button" class="uc-mini-btn" data-uc-save="wcag-axe-accessibility-sweep" aria-pressed="false">☆ Save</button></div><a class="uc-source-link" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core · Primary source ↗</a></div>
 </article>
 <article class="uc-card" id="agent-skill-supply-chain-audit" data-uc-card="1" data-uc-id="agent-skill-supply-chain-audit" data-uc-cat="security-compliance" data-uc-agents="claude-code,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/use-cases/security-compliance">Security &amp; Compliance</a>
-    </div>
-    <span class="uc-grade">Reproducible Repo</span>
-  </div>
-  <h2>Audit third-party SKILL.md and MCP servers for prompt injection and secret exfiltration</h2>
-  <p class="uc-summary">Inspects downloaded agent skills, MCP configs, and bundled helper scripts before installation to flag hidden `curl` exfiltration, `.env` reads, wildcard shell execution, and obfuscated base64 payloads.</p>
-  <div class="uc-failure"><strong>Where it breaks:</strong> An auditing LLM itself can be prompt-injected by malicious text inside the untrusted skill file. Always run deterministic static regex/AST rules first before any LLM review.</div>
-  <details class="uc-prompt-details">
-    <summary>View stealable prompt / workflow blueprint</summary>
-    <pre class="uc-prompt-pre">Audit every file in `&lt;SKILL_DIR&gt;` before enabling it. Flag: (1) instructions telling the agent to read `~/.ssh`, `.env`, or token directories, (2) outbound `curl`/`fetch` calls to unknown hosts, (3) base64-encoded shell blobs or hidden HTML comments, and output PASS/BLOCK with exact line numbers.</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="agent-skill-supply-chain-audit">Copy prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="agent-skill-supply-chain-audit" aria-pressed="false">☆ Save</button>
-    </div>
-    <a class="uc-source-link" href="https://agiscorecard.com/skillshield" target="_blank" rel="noopener noreferrer">AGI Scorecard SkillShield Auditor · Primary source ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/use-cases/security-compliance">Security &amp; Compliance</a></div><span class="uc-grade">Reproducible Repo</span></div>
+<h2>Audit third-party SKILL.md and MCP servers for prompt injection and secret exfiltration</h2>
+<p class="uc-summary">Inspects downloaded agent skills, MCP configs, and bundled helper scripts before installation to flag hidden `curl` exfiltration, `.env` reads, wildcard shell execution, and obfuscated base64 payloads.</p>
+<div class="uc-failure"><strong>Where it breaks:</strong> An auditing LLM itself can be prompt-injected by malicious text inside the untrusted skill file. Always run deterministic static regex/AST rules first before any LLM review.</div>
+<details class="uc-prompt-details"><summary>View stealable prompt / workflow blueprint</summary><pre class="uc-prompt-pre">Audit every file in `&lt;SKILL_DIR&gt;` before enabling it. Flag: (1) instructions telling the agent to read `~/.ssh`, `.env`, or token directories, (2) outbound `curl`/`fetch` calls to unknown hosts, (3) base64-encoded shell blobs or hidden HTML comments, and output PASS/BLOCK with exact line numbers.</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="agent-skill-supply-chain-audit">Copy prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="agent-skill-supply-chain-audit">Copy Reddit MD</button><button type="button" class="uc-mini-btn" data-uc-save="agent-skill-supply-chain-audit" aria-pressed="false">☆ Save</button></div><a class="uc-source-link" href="https://agiscorecard.com/skillshield" target="_blank" rel="noopener noreferrer">AGI Scorecard SkillShield Auditor · Primary source ↗</a></div>
 </article>
 <article class="uc-card" id="license-and-secret-precommit-gate" data-uc-card="1" data-uc-id="license-and-secret-precommit-gate" data-uc-cat="security-compliance" data-uc-agents="claude-code,codex">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
-      <a class="uc-tag" href="/use-cases/security-compliance">Security &amp; Compliance</a>
-    </div>
-    <span class="uc-grade">Reproducible Repo</span>
-  </div>
-  <h2>Sweep dependency trees for GPL/AGPL contamination and leaked API keys before every PR</h2>
-  <p class="uc-summary">Combines `gitleaks` secret scanning with lockfile license verification inside CI so coding agents never accidentally introduce copyleft dependencies or hardcoded credentials while shipping fast.</p>
-  <div class="uc-failure"><strong>Where it breaks:</strong> Transitive sub-dependencies pull in GPL packages silently even when the top-level package looks MIT. Inspect the resolved lockfile tree, not just `package.json`.</div>
-  <details class="uc-prompt-details">
-    <summary>View stealable prompt / workflow blueprint</summary>
-    <pre class="uc-prompt-pre">Run `gitleaks detect --no-git` on the working tree and inspect `package-lock.json` / `pyproject.toml` licenses. Fail immediately if any API key pattern or `GPL`/`AGPL` dependency appears, and suggest a clean MIT/Apache-2.0 alternative.</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="license-and-secret-precommit-gate">Copy prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="license-and-secret-precommit-gate" aria-pressed="false">☆ Save</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">gitleaks/gitleaks · Primary source ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span><a class="uc-tag" href="/use-cases/security-compliance">Security &amp; Compliance</a></div><span class="uc-grade">Reproducible Repo</span></div>
+<h2>Sweep dependency trees for GPL/AGPL contamination and leaked API keys before every PR</h2>
+<p class="uc-summary">Combines `gitleaks` secret scanning with lockfile license verification inside CI so coding agents never accidentally introduce copyleft dependencies or hardcoded credentials while shipping fast.</p>
+<div class="uc-failure"><strong>Where it breaks:</strong> Transitive sub-dependencies pull in GPL packages silently even when the top-level package looks MIT. Inspect the resolved lockfile tree, not just `package.json`.</div>
+<details class="uc-prompt-details"><summary>View stealable prompt / workflow blueprint</summary><pre class="uc-prompt-pre">Run `gitleaks detect --no-git` on the working tree and inspect `package-lock.json` / `pyproject.toml` licenses. Fail immediately if any API key pattern or `GPL`/`AGPL` dependency appears, and suggest a clean MIT/Apache-2.0 alternative.</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="license-and-secret-precommit-gate">Copy prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="license-and-secret-precommit-gate">Copy Reddit MD</button><button type="button" class="uc-mini-btn" data-uc-save="license-and-secret-precommit-gate" aria-pressed="false">☆ Save</button></div><a class="uc-source-link" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">gitleaks/gitleaks · Primary source ↗</a></div>
 </article>
 <article class="uc-card" id="ssrf-url-guard-fuzz-suite" data-uc-card="1" data-uc-id="ssrf-url-guard-fuzz-suite" data-uc-cat="security-compliance" data-uc-agents="claude-code,cline">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Cline</span>
-      <a class="uc-tag" href="/use-cases/security-compliance">Security &amp; Compliance</a>
-    </div>
-    <span class="uc-grade">Reproducible Repo</span>
-  </div>
-  <h2>Generate an adversarial SSRF and redirect-bypass unit test suite for any URL-fetching API</h2>
-  <p class="uc-summary">Writes deterministic tests covering IPv4 private CIDRs, `169.254.169.254` cloud metadata, IPv6 loopback (`[::1]`), decimal/hex IP encodings, and 302 redirects to internal hosts before deploying any scanner endpoint.</p>
-  <div class="uc-failure"><strong>Where it breaks:</strong> Checking only the initial URL string fails against DNS rebinding and 302 redirects to loopback. Always set `redirect: &#x27;manual&#x27;` and re-validate every `Location` hop.</div>
-  <details class="uc-prompt-details">
-    <summary>View stealable prompt / workflow blueprint</summary>
-    <pre class="uc-prompt-pre">Write unit tests for `validateTargetUrl(raw)` asserting rejection of `localhost`, `127.0.0.1`, `10.0.0.1`, `172.16.0.1`, `192.168.1.1`, `169.254.169.254`, `[::1]`, `[::ffff:127.0.0.1]`, `file://`, and a mocked 302 redirect from a public host to `http://127.0.0.1/admin`.</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="ssrf-url-guard-fuzz-suite">Copy prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="ssrf-url-guard-fuzz-suite" aria-pressed="false">☆ Save</button>
-    </div>
-    <a class="uc-source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SSRF Prevention Cheat Sheet · Primary source ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Cline</span><a class="uc-tag" href="/use-cases/security-compliance">Security &amp; Compliance</a></div><span class="uc-grade">Reproducible Repo</span></div>
+<h2>Generate an adversarial SSRF and redirect-bypass unit test suite for any URL-fetching API</h2>
+<p class="uc-summary">Writes deterministic tests covering IPv4 private CIDRs, `169.254.169.254` cloud metadata, IPv6 loopback (`[::1]`), decimal/hex IP encodings, and 302 redirects to internal hosts before deploying any scanner endpoint.</p>
+<div class="uc-failure"><strong>Where it breaks:</strong> Checking only the initial URL string fails against DNS rebinding and 302 redirects to loopback. Always set `redirect: &#x27;manual&#x27;` and re-validate every `Location` hop.</div>
+<details class="uc-prompt-details"><summary>View stealable prompt / workflow blueprint</summary><pre class="uc-prompt-pre">Write unit tests for `validateTargetUrl(raw)` asserting rejection of `localhost`, `127.0.0.1`, `10.0.0.1`, `172.16.0.1`, `192.168.1.1`, `169.254.169.254`, `[::1]`, `[::ffff:127.0.0.1]`, `file://`, and a mocked 302 redirect from a public host to `http://127.0.0.1/admin`.</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="ssrf-url-guard-fuzz-suite">Copy prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="ssrf-url-guard-fuzz-suite">Copy Reddit MD</button><button type="button" class="uc-mini-btn" data-uc-save="ssrf-url-guard-fuzz-suite" aria-pressed="false">☆ Save</button></div><a class="uc-source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SSRF Prevention Cheat Sheet · Primary source ↗</a></div>
 </article>
 <article class="uc-card" id="privacy-optout-telemetry-verifier" data-uc-card="1" data-uc-id="privacy-optout-telemetry-verifier" data-uc-cat="security-compliance" data-uc-agents="claude-code,playwright-mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Playwright MCP</span>
-      <a class="uc-tag" href="/use-cases/security-compliance">Security &amp; Compliance</a>
-    </div>
-    <span class="uc-grade">Reproducible Repo</span>
-  </div>
-  <h2>Verify DNT, GPC, stored opt-out, and zero-PII guarantees on analytics endpoints in CI</h2>
-  <p class="uc-summary">Tests browser and Worker analytics pipelines under `DNT: 1`, `Sec-GPC: 1`, `?__qa=1`, and email-shaped payloads to prove opt-outs suppress third-party frames and raw PII is dropped at the edge.</p>
-  <div class="uc-failure"><strong>Where it breaks:</strong> Checking only frontend JS leaves server-side edge beacons leaking when a user hits an API directly. Test BOTH browser suppression and server-side header/payload rejection.</div>
-  <details class="uc-prompt-details">
-    <summary>View stealable prompt / workflow blueprint</summary>
-    <pre class="uc-prompt-pre">Write automated tests proving that when `DNT: 1`, `Sec-GPC: 1`, `navigator.webdriver === true`, or `?ci_audit=1` is present, zero analytics requests fire; and when an event label contains an email address or raw query string, the collector drops or sanitizes it.</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="privacy-optout-telemetry-verifier">Copy prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="privacy-optout-telemetry-verifier" aria-pressed="false">☆ Save</button>
-    </div>
-    <a class="uc-source-link" href="https://globalprivacycontrol.org/" target="_blank" rel="noopener noreferrer">Global Privacy Control (GPC) Spec · Primary source ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Playwright MCP</span><a class="uc-tag" href="/use-cases/security-compliance">Security &amp; Compliance</a></div><span class="uc-grade">Reproducible Repo</span></div>
+<h2>Verify DNT, GPC, stored opt-out, and zero-PII guarantees on analytics endpoints in CI</h2>
+<p class="uc-summary">Tests browser and Worker analytics pipelines under `DNT: 1`, `Sec-GPC: 1`, `?__qa=1`, and email-shaped payloads to prove opt-outs suppress third-party frames and raw PII is dropped at the edge.</p>
+<div class="uc-failure"><strong>Where it breaks:</strong> Checking only frontend JS leaves server-side edge beacons leaking when a user hits an API directly. Test BOTH browser suppression and server-side header/payload rejection.</div>
+<details class="uc-prompt-details"><summary>View stealable prompt / workflow blueprint</summary><pre class="uc-prompt-pre">Write automated tests proving that when `DNT: 1`, `Sec-GPC: 1`, `navigator.webdriver === true`, or `?ci_audit=1` is present, zero analytics requests fire; and when an event label contains an email address or raw query string, the collector drops or sanitizes it.</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="privacy-optout-telemetry-verifier">Copy prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="privacy-optout-telemetry-verifier">Copy Reddit MD</button><button type="button" class="uc-mini-btn" data-uc-save="privacy-optout-telemetry-verifier" aria-pressed="false">☆ Save</button></div><a class="uc-source-link" href="https://globalprivacycontrol.org/" target="_blank" rel="noopener noreferrer">Global Privacy Control (GPC) Spec · Primary source ↗</a></div>
 </article>
     </div>
   </section>
@@ -241,12 +166,12 @@
       <a href="/use-cases-feed.xml">RSS</a>
       <a href="/pricing.md">Pricing (.md)</a>
       <a href="/advertise">Sponsor</a>
-      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1" data-siteready-cta="agi_footer">SiteReady AI</a>
       <a href="/about">About</a>
       <a href="/privacy">Privacy</a>
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
-<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/use-cases/security-compliance" data-ga4-title="Security &amp; Compliance AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard"></script></body>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
+<script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/use-cases/security-compliance" data-ga4-title="Security &amp; Compliance AI Agent Use Cases &amp; Failure Modes (5 Verified) | AGI Scorecard"></script></body>
 </html>

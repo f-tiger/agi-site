@@ -35,7 +35,7 @@ SITEMAP_PATH = ROOT / "sitemap.xml"
 LLMS_PATH = ROOT / "llms.txt"
 
 HOST = "https://agiscorecard.com"
-ASSET_VER = "20261224-v1"
+ASSET_VER = "20261225-v2"
 
 GRADE_LABELS = {
     "reproducible_repo": {
@@ -90,6 +90,7 @@ UI = {
         "failure_lbl": "Where it breaks:",
         "prompt_summary": "View stealable prompt / workflow blueprint",
         "copy_btn": "Copy prompt",
+        "copy_md_btn": "Copy Reddit MD",
         "save_btn": "☆ Save",
         "source_lbl": "Primary source ↗",
         "topics_h2": "Browse by job category",
@@ -143,6 +144,7 @@ UI = {
         "failure_lbl": "翻车边界与人工复核点：",
         "prompt_summary": "展开可复制 Prompt / 执行模板",
         "copy_btn": "复制 Prompt",
+        "copy_md_btn": "复制 Markdown 卡",
         "save_btn": "☆ 收藏",
         "source_lbl": "一手出处 ↗",
         "topics_h2": "按工作场景浏览专题页",
@@ -196,6 +198,7 @@ UI = {
         "failure_lbl": "失敗しやすい箇所・人間確認点：",
         "prompt_summary": "そのまま使えるプロンプト / 手順を表示",
         "copy_btn": "プロンプトをコピー",
+        "copy_md_btn": "Reddit MD コピー",
         "save_btn": "☆ 保存",
         "source_lbl": "一次出典 ↗",
         "topics_h2": "業務カテゴリ別ハブ",
@@ -370,29 +373,52 @@ def render_card(
         for a in case["agents"]
         if a in agents_by_id
     )
-    return f"""<article class="uc-card" id="{escape(case['id'])}" data-uc-card="1" data-uc-id="{escape(case['id'])}" data-uc-cat="{escape(case['category'])}" data-uc-agents="{escape(','.join(case['agents']))}">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      {agent_tags}
-      <a class="uc-tag" href="{cat_url(case['category'], lang)}">{escape(cat_lbl)}</a>
-    </div>
-    <span class="uc-grade">{escape(grade_lbl)}</span>
-  </div>
-  <{heading_tag}>{escape(loc['title'])}</{heading_tag}>
-  <p class="uc-summary">{escape(loc['summary'])}</p>
-  <div class="uc-failure"><strong>{escape(u['failure_lbl'])}</strong> {escape(loc['failure_mode'])}</div>
-  <details class="uc-prompt-details">
-    <summary>{escape(u['prompt_summary'])}</summary>
-    <pre class="uc-prompt-pre">{escape(loc['prompt'])}</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="{escape(case['id'])}">{escape(u['copy_btn'])}</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="{escape(case['id'])}" aria-pressed="false">{escape(u['save_btn'])}</button>
-    </div>
-    <a class="uc-source-link" href="{escape(case['source_url'])}" target="_blank" rel="noopener noreferrer">{escape(case['source_name'])} · {escape(u['source_lbl'])}</a>
-  </div>
-</article>"""
+    return (
+        f'<article class="uc-card" id="{escape(case["id"])}" data-uc-card="1" data-uc-id="{escape(case["id"])}" data-uc-cat="{escape(case["category"])}" data-uc-agents="{escape(",".join(case["agents"]))}">\n'
+        f'<div class="uc-card-meta"><div class="uc-badges">{agent_tags}<a class="uc-tag" href="{cat_url(case["category"], lang)}">{escape(cat_lbl)}</a></div><span class="uc-grade">{escape(grade_lbl)}</span></div>\n'
+        f'<{heading_tag}>{escape(loc["title"])}</{heading_tag}>\n'
+        f'<p class="uc-summary">{escape(loc["summary"])}</p>\n'
+        f'<div class="uc-failure"><strong>{escape(u["failure_lbl"])}</strong> {escape(loc["failure_mode"])}</div>\n'
+        f'<details class="uc-prompt-details"><summary>{escape(u["prompt_summary"])}</summary><pre class="uc-prompt-pre">{escape(loc["prompt"])}</pre></details>\n'
+        f'<div class="uc-card-foot"><div class="uc-card-actions">'
+        f'<button type="button" class="uc-mini-btn" data-uc-copy="{escape(case["id"])}">{escape(u["copy_btn"])}</button>'
+        f'<button type="button" class="uc-mini-btn" data-uc-copy-md="{escape(case["id"])}">{escape(u["copy_md_btn"])}</button>'
+        f'<button type="button" class="uc-mini-btn" data-uc-save="{escape(case["id"])}" aria-pressed="false">{escape(u["save_btn"])}</button>'
+        f'</div><a class="uc-source-link" href="{escape(case["source_url"])}" target="_blank" rel="noopener noreferrer">{escape(case["source_name"])} · {escape(u["source_lbl"])}</a></div>\n'
+        f'</article>'
+    )
+
+
+def render_home_bofu_bridge(lang: str) -> str:
+    if lang == "zh":
+        hd = "10 秒自检：ChatGPT / Claude / Perplexity 能否准确抓取你的网站？（llms.txt v2.1 + WCAG 2.2）"
+        lbl = "输入要检测的公开网址"
+        ph = "https://your-site.example"
+        btn = "免费检测 AI 就绪度 ↗"
+        note = "注：自动化 DOM 预检覆盖约 35% 机器可测 WCAG 2.2 AA 规则（非法律意见），免注册零 Cookie。"
+    elif lang == "ja":
+        hd = "10秒無料診断：ChatGPT・Claude・Perplexityが自社サイトを正確に取得できるかチェック（llms.txt v2.1 + WCAG 2.2）"
+        lbl = "診断する公開サイトURL"
+        ph = "https://your-company.jp"
+        btn = "SiteReady無料診断 ↗"
+        note = "注：機械検出可能なWCAG 2.2 AA DOM項目（約35%）の技術プリチェックです（法的助言ではありません）。"
+    else:
+        hd = "10-Second Audit: Can ChatGPT, Claude & Perplexity Parse Your Website? (llms.txt v2.1 + WCAG 2.2)"
+        lbl = "Public website URL to audit"
+        ph = "https://your-company.com"
+        btn = "Run Free SiteReady Scan ↗"
+        note = "Note: pre-checks ~35% automated WCAG 2.2 AA DOM rules (technical diagnostic, not legal advice); zero login."
+    return (
+        f'<aside class="uc-bofu-strip" data-agi-bofu-bridge="1" aria-label="SiteReady AI Readiness Scanner">'
+        f'<div class="uc-bofu-head">{escape(hd)}</div>'
+        f'<form class="uc-bofu-form" action="https://siteready.agiscorecard.com/" method="get" target="_blank">'
+        f'<input type="text" inputmode="url" name="url" required placeholder="{ph}" aria-label="{escape(lbl)}">'
+        f'<button type="submit" class="uc-btn" data-siteready-cta="home_bridge">{escape(btn)}</button>'
+        f'<a class="uc-btn" href="https://siteready.agiscorecard.com/vs/profound" target="_blank" rel="noopener" data-siteready-cta="inline">vs. Profound ($9.90+) ↗</a>'
+        f'</form>'
+        f'<p class="uc-bofu-note">{escape(note)}</p>'
+        f'</aside>'
+    )
 
 
 def render_submit_modal(data: dict[str, Any], lang: str) -> str:
@@ -450,7 +476,7 @@ def render_footer(lang: str) -> str:
       <a href="/use-cases-feed.xml">RSS</a>
       <a href="/pricing.md">Pricing (.md)</a>
       <a href="/advertise">{escape(u['nav_sponsor'])}</a>
-      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1" data-siteready-cta="agi_footer">SiteReady AI</a>
       <a href="/about">About</a>
       <a href="/privacy">Privacy</a>
     </nav>
@@ -544,6 +570,21 @@ def render_home(data: dict[str, Any], sponsors_cfg: dict[str, Any], lang: str) -
             ],
         },
         {
+            "@type": "SoftwareApplication",
+            "name": "AGI Scorecard Verified AI Agent Use-Case Directory & MCP Server",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web, MCP",
+            "sku": "AGI-USECASES-MCP-FREE",
+            "url": f"{HOST}/",
+            "offers": {
+                "@type": "Offer",
+                "price": "0.00",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": f"{HOST}/pricing.md",
+            },
+        },
+        {
             "@type": "FAQPage",
             "inLanguage": u["html_lang"],
             "mainEntity": [
@@ -553,6 +594,7 @@ def render_home(data: dict[str, Any], sponsors_cfg: dict[str, Any], lang: str) -
         },
     ]
     ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("<", "\\u003c")
+    bofu_bridge_html = render_home_bofu_bridge(lang)
 
     return f"""<!DOCTYPE html>
 <html lang="{u['html_lang']}" data-uc-lang="{lang}" data-release="agi-usecases-{ASSET_VER}">
@@ -574,6 +616,7 @@ def render_home(data: dict[str, Any], sponsors_cfg: dict[str, Any], lang: str) -
 <meta name="twitter:title" content="{escape(title)}">
 <meta name="twitter:description" content="{escape(desc)}">
 <link rel="alternate" type="application/rss+xml" title="AGI Scorecard Verified AI Agent Use Cases" href="{HOST}/use-cases-feed.xml">
+<link rel="ai-catalog" type="application/json" href="/.well-known/ucp">
 <link rel="stylesheet" href="/use-cases-assets/app.css?v={ASSET_VER}">
 <script type="application/ld+json">{ld_json}</script>
 </head>
@@ -615,6 +658,8 @@ def render_home(data: dict[str, Any], sponsors_cfg: dict[str, Any], lang: str) -
       {render_sponsor_bar(sponsors_cfg, lang, None)}
     </div>
   </section>
+
+  <div class="wrap">{bofu_bridge_html}</div>
 
   <section class="wrap uc-controls" aria-label="Filter use cases">
     <div class="uc-search-row">
@@ -1107,6 +1152,7 @@ def selftest() -> int:
     en_home = outputs[ROOT / "index.html"]
     assert len(en_home) < 110000, f"EN home should be lean, got {len(en_home)} bytes"
     assert 'data-uc-sub-form="1"' in en_home
+    assert 'data-uc-copy-md="' in en_home, "Missing Copy Reddit MD button on use-case cards"
     assert 'href="/scorecard"' in en_home
     assert 'hreflang="zh-Hans"' in en_home and 'hreflang="ja"' in en_home
     assert en_home.count("<div") == en_home.count("</div>"), "Unbalanced <div> in index.html"

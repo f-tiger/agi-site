@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261224-v1">
+<html lang="zh-Hans" data-uc-lang="zh" data-release="agi-usecases-20261225-v2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,9 +16,9 @@
 <meta property="og:description" content="Webhook 分诊、工单路由、定时健康巡检与跨系统状态同步流水线。 精选 5 条一手出处工作流、可复制 Prompt 与人工复核点。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiscorecard.com/zh/use-cases/ops-automation">
-<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261224-v1">
+<link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI 记分牌", "item": "https://agiscorecard.com/cn"}, {"@type": "ListItem", "position": 2, "name": "场景分类", "item": "https://agiscorecard.com/zh/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "运营与自动化", "item": "https://agiscorecard.com/zh/use-cases/ops-automation"}]}, {"@type": "ItemList", "name": "运营与自动化 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "用 n8n 自动分诊 GitHub Issue、打标签并生成复现追问草稿", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#n8n-github-issue-triage"}, {"@type": "ListItem", "position": 2, "name": "基于 Cloudflare Agents SDK 构建有状态的接口与证书巡检守卫", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#cloudflare-agents-scheduled-monitor"}, {"@type": "ListItem", "position": 3, "name": "通过 GitHub MCP 从合并 PR 自动生成面向用户的发布日志", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#github-mcp-release-notes"}, {"@type": "ListItem", "position": 4, "name": "通过邮件 Webhook 自动抑制硬退信与投诉地址保护域名信誉", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#n8n-bounce-hygiene-sync"}, {"@type": "ListItem", "position": 5, "name": "用 Gemini CLI 非交互模式每天早上一句话汇总夜间失败任务", "url": "https://agiscorecard.com/zh/use-cases/ops-automation#gemini-cli-cron-log-digest"}]}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "运营与自动化场景目前哪些 AI Agent 用法最稳？", "acceptedAnswer": {"@type": "Answer", "text": "本页精选的 5 条实证工作流均采用「确定性工具/校验脚本 + Agent Prompt」组合，代表案例包括：用 n8n 自动分诊 GitHub Issue、打标签并生成复现追问草稿；基于 Cloudflare Agents SDK 构建有状态的接口与证书巡检守卫；通过 GitHub MCP 从合并 PR 自动生成面向用户的发布日志。"}}, {"@type": "Question", "name": "运营与自动化 AI Agent 上线最常见翻车点是什么？", "acceptedAnswer": {"@type": "Answer", "text": "不经审核直接自动公开回复容易激怒遇到真实边界 Bug 的用户。建议先推 Telegram/Slack 人工点同意，待分类准确率 >90% 再放开自动标签。"}}]}]}</script>
-<link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><link rel="stylesheet" href="/home-focus/nav.css?v=20261120-mcp"><script type="module" src="/site-nav/app.mjs?v=20261120-mcp"></script>
 </head>
 <body>
 <header class="agi-header" id="agi-nav" data-nav-version="20261120-mcp" data-nav-language="zh"><div class="agi-header-inner"><a class="agi-brand" href="/cn" aria-label="AGI 记分牌首页" data-nav-destination="home"><span aria-hidden="true">A</span>AGI 记分牌</a><nav class="agi-primary-nav" aria-label="主导航"><a href="/cn" data-nav-destination="home" class="" aria-current="page">首页</a><a href="/zh/future-guide" data-nav-destination="videos" class="" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" class="" >证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" class="" >贾维斯</a><a href="/zh/ai-tools" data-nav-destination="tools" class="agi-nav-extra" >工具</a><a href="/zh/invest" data-nav-destination="invest" class="agi-nav-extra" >投资</a></nav><a class="agi-language" id="language" href="/use-cases/ops-automation" lang="en" aria-label="Switch to English" title="Switch to English" data-nav-language-link="translation">EN</a><details class="agi-menu" id="agi-site-menu"><summary aria-controls="agi-menu-panel"><span class="agi-menu-icon" aria-hidden="true">☰</span><span>全部栏目</span></summary><div class="agi-menu-panel" id="agi-menu-panel"><div class="agi-menu-groups"><section><h2>探索 AI</h2><nav aria-label="探索 AI"><a href="/zh/use-cases/" data-nav-destination="usecases" >Agent 实证用例库</a><a href="/zh/scorecard" data-nav-destination="scorecard" >AGI-2027 记分卡</a><a href="/zh/future-guide" data-nav-destination="videos" >视频与观点</a><a href="/zh/progress-index" data-nav-destination="evidence" >预测证据</a><a href="/zh/jarvis" data-nav-destination="jarvis" >贾维斯研究</a><a href="/zh/discuss" data-nav-destination="discuss" >讨论社区</a><a href="/search" data-nav-destination="search" >站内搜索（英文）</a></nav></section><section><h2>工具与工作</h2><nav aria-label="工具与工作"><a href="/zh/ai-tools" data-nav-destination="tools" >AI 工具</a><a href="/zh/ai-futures" data-nav-destination="futures" >AI 未来推演</a><a href="/zh/tianya" data-nav-destination="tianya" >天涯回声验证</a><a href="/zh/workbench" data-nav-destination="workbench" >实用工具工作台</a><a href="/zh/earn" data-nav-destination="earn" >AI 赚钱实战</a><a href="/zh/mentor" data-nav-destination="mentor" >工作导师</a><a href="/zh/create" data-nav-destination="create" >创作与分享</a><a href="/zh/agents/" data-nav-destination="agents" >MCP 工具目录</a><a href="https://baipiaoji.com/?utm_source=agiscorecard_cn&amp;utm_medium=agi_nav" data-nav-destination="bpj" >白嫖计 AI 免费额度核验库</a></nav></section><section><h2>投资与追踪</h2><nav aria-label="投资与追踪"><a href="/zh/invest" data-nav-destination="invest" >投资研究</a><a href="/zh/portfolio-tracker" data-nav-destination="portfolio" >12 股收益追踪</a><a href="/zh/ai-infrastructure" data-nav-destination="infrastructure" >AI 产业链研究</a><a href="/zh/ai-stock-exposure" data-nav-destination="exposure" >持仓敞口工具</a></nav></section><section><h2>我的空间</h2><nav aria-label="我的空间"><a href="/zh/future-guide#notebook" data-nav-destination="notebook" >收藏与行动</a><a href="/zh/discuss/account" data-nav-destination="account" >我的讨论 / 注册</a><a href="/zh/members" data-nav-destination="members" >会员工作区</a><a href="/cn#weekly-digest" data-nav-destination="newsletter" >每周 5 条周报</a></nav></section></div></div></details></div></header>
@@ -68,119 +68,44 @@
   <section class="wrap" style="padding-top:18px">
     <div class="uc-grid">
 <article class="uc-card" id="n8n-github-issue-triage" data-uc-card="1" data-uc-id="n8n-github-issue-triage" data-uc-cat="ops-automation" data-uc-agents="n8n,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">n8n Agents</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a>
-    </div>
-    <span class="uc-grade">可复现开源仓</span>
-  </div>
-  <h2>用 n8n 自动分诊 GitHub Issue、打标签并生成复现追问草稿</h2>
-  <p class="uc-summary">监听 GitHub Issue Webhook，对比现有未关闭列表判定 Bug/需求/重复单，自动打结构化标签并把回复草稿推给维护者审批。</p>
-  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 不经审核直接自动公开回复容易激怒遇到真实边界 Bug 的用户。建议先推 Telegram/Slack 人工点同意，待分类准确率 &gt;90% 再放开自动标签。</div>
-  <details class="uc-prompt-details">
-    <summary>展开可复制 Prompt / 执行模板</summary>
-    <pre class="uc-prompt-pre">根据该 GitHub Issue 标题、正文与最相似的 5 个开放 Issue，输出严格 JSON `{category, duplicate_of, missing_repro_fields, draft_reply}`。严禁编造版本号或承诺修复排期。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">复制 Prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ 收藏</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · 一手出处 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">n8n Agents</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a></div><span class="uc-grade">可复现开源仓</span></div>
+<h2>用 n8n 自动分诊 GitHub Issue、打标签并生成复现追问草稿</h2>
+<p class="uc-summary">监听 GitHub Issue Webhook，对比现有未关闭列表判定 Bug/需求/重复单，自动打结构化标签并把回复草稿推给维护者审批。</p>
+<div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 不经审核直接自动公开回复容易激怒遇到真实边界 Bug 的用户。建议先推 Telegram/Slack 人工点同意，待分类准确率 &gt;90% 再放开自动标签。</div>
+<details class="uc-prompt-details"><summary>展开可复制 Prompt / 执行模板</summary><pre class="uc-prompt-pre">根据该 GitHub Issue 标题、正文与最相似的 5 个开放 Issue，输出严格 JSON `{category, duplicate_of, missing_repro_fields, draft_reply}`。严禁编造版本号或承诺修复排期。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">复制 Prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-github-issue-triage">复制 Markdown 卡</button><button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ 收藏</button></div><a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · 一手出处 ↗</a></div>
 </article>
 <article class="uc-card" id="cloudflare-agents-scheduled-monitor" data-uc-card="1" data-uc-id="cloudflare-agents-scheduled-monitor" data-uc-cat="ops-automation" data-uc-agents="cloudflare-agents">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Cloudflare Agents</span>
-      <a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a>
-    </div>
-    <span class="uc-grade">可复现开源仓</span>
-  </div>
-  <h2>基于 Cloudflare Agents SDK 构建有状态的接口与证书巡检守卫</h2>
-  <p class="uc-summary">利用 Durable Object 定时闹钟与内置 SQLite 记录连续失败次数，仅在连续两次失败时发一次去重告警并在恢复后自动清零，彻底告别告警风暴。</p>
-  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 缺少请求超时或闹钟冷却窗会导致 Worker 时长飙升与告警刷屏。务必强制设置 `AbortSignal.timeout(8000)` 和告警冷静期。</div>
-  <details class="uc-prompt-details">
-    <summary>展开可复制 Prompt / 执行模板</summary>
-    <pre class="uc-prompt-pre">基于 Cloudflare Agents 的 `this.schedule` 与内置 SQLite 表 `checks(target, status, consecutive_failures, last_alert_ts)` 编写巡检类：仅当 `consecutive_failures === 2` 时发送告警，恢复 200 后归零并补发恢复通知。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">复制 Prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ 收藏</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · 一手出处 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Cloudflare Agents</span><a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a></div><span class="uc-grade">可复现开源仓</span></div>
+<h2>基于 Cloudflare Agents SDK 构建有状态的接口与证书巡检守卫</h2>
+<p class="uc-summary">利用 Durable Object 定时闹钟与内置 SQLite 记录连续失败次数，仅在连续两次失败时发一次去重告警并在恢复后自动清零，彻底告别告警风暴。</p>
+<div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 缺少请求超时或闹钟冷却窗会导致 Worker 时长飙升与告警刷屏。务必强制设置 `AbortSignal.timeout(8000)` 和告警冷静期。</div>
+<details class="uc-prompt-details"><summary>展开可复制 Prompt / 执行模板</summary><pre class="uc-prompt-pre">基于 Cloudflare Agents 的 `this.schedule` 与内置 SQLite 表 `checks(target, status, consecutive_failures, last_alert_ts)` 编写巡检类：仅当 `consecutive_failures === 2` 时发送告警，恢复 200 后归零并补发恢复通知。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">复制 Prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="cloudflare-agents-scheduled-monitor">复制 Markdown 卡</button><button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ 收藏</button></div><a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · 一手出处 ↗</a></div>
 </article>
 <article class="uc-card" id="github-mcp-release-notes" data-uc-card="1" data-uc-id="github-mcp-release-notes" data-uc-cat="ops-automation" data-uc-agents="mcp,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a>
-    </div>
-    <span class="uc-grade">可复现开源仓</span>
-  </div>
-  <h2>通过 GitHub MCP 从合并 PR 自动生成面向用户的发布日志</h2>
-  <p class="uc-summary">直接拉取上个版本 Tag 以来合入 `main` 的 PR 标题与标签，自动剔除内部 CI 杂项，按破坏性变更、新功能与修复分组并附上精确 PR 编号。</p>
-  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> PR 标题经常把仍藏在 Feature Flag 里的半成品写得像已全量上线。对外发布前必须核对开关默认值。</div>
-  <details class="uc-prompt-details">
-    <summary>展开可复制 Prompt / 执行模板</summary>
-    <pre class="uc-prompt-pre">通过 GitHub MCP 列出自 `&lt;LAST_TAG&gt;` 以来合入 `main` 的全部 PR，过滤掉 `[skip ci]` 和 `chore(deps)`。按 `Breaking`、`Features`、`Fixes` 输出 Markdown 发布日志，每条必须附带准确 PR 号。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">复制 Prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ 收藏</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · 一手出处 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a></div><span class="uc-grade">可复现开源仓</span></div>
+<h2>通过 GitHub MCP 从合并 PR 自动生成面向用户的发布日志</h2>
+<p class="uc-summary">直接拉取上个版本 Tag 以来合入 `main` 的 PR 标题与标签，自动剔除内部 CI 杂项，按破坏性变更、新功能与修复分组并附上精确 PR 编号。</p>
+<div class="uc-failure"><strong>翻车边界与人工复核点：</strong> PR 标题经常把仍藏在 Feature Flag 里的半成品写得像已全量上线。对外发布前必须核对开关默认值。</div>
+<details class="uc-prompt-details"><summary>展开可复制 Prompt / 执行模板</summary><pre class="uc-prompt-pre">通过 GitHub MCP 列出自 `&lt;LAST_TAG&gt;` 以来合入 `main` 的全部 PR，过滤掉 `[skip ci]` 和 `chore(deps)`。按 `Breaking`、`Features`、`Fixes` 输出 Markdown 发布日志，每条必须附带准确 PR 号。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">复制 Prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="github-mcp-release-notes">复制 Markdown 卡</button><button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ 收藏</button></div><a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · 一手出处 ↗</a></div>
 </article>
 <article class="uc-card" id="n8n-bounce-hygiene-sync" data-uc-card="1" data-uc-id="n8n-bounce-hygiene-sync" data-uc-cat="ops-automation" data-uc-agents="n8n">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">n8n Agents</span>
-      <a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a>
-    </div>
-    <span class="uc-grade">实证实操模式</span>
-  </div>
-  <h2>通过邮件 Webhook 自动抑制硬退信与投诉地址保护域名信誉</h2>
-  <p class="uc-summary">实时接收 Resend 等发信服务的硬退信与投诉回调，原子更新订阅库状态，确保后续群发自动跳过死邮，优先保住高送达率而非盲目测标题。</p>
-  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 跳过签名校验会让攻击者通过伪造 POST 把你全库订阅者都标成退订。绝不允许未验签的状态修改接口上线。</div>
-  <details class="uc-prompt-details">
-    <summary>展开可复制 Prompt / 执行模板</summary>
-    <pre class="uc-prompt-pre">编写校验 Svix HMAC 请求头（`svix-id`、`svix-timestamp`、`svix-signature`）的 Webhook 处理器，拒绝超过 5 分钟的重放请求，收到 `email.bounced` 或 `email.complained` 时原子更新订阅者状态。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">复制 Prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ 收藏</button>
-    </div>
-    <a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · 一手出处 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">n8n Agents</span><a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a></div><span class="uc-grade">实证实操模式</span></div>
+<h2>通过邮件 Webhook 自动抑制硬退信与投诉地址保护域名信誉</h2>
+<p class="uc-summary">实时接收 Resend 等发信服务的硬退信与投诉回调，原子更新订阅库状态，确保后续群发自动跳过死邮，优先保住高送达率而非盲目测标题。</p>
+<div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 跳过签名校验会让攻击者通过伪造 POST 把你全库订阅者都标成退订。绝不允许未验签的状态修改接口上线。</div>
+<details class="uc-prompt-details"><summary>展开可复制 Prompt / 执行模板</summary><pre class="uc-prompt-pre">编写校验 Svix HMAC 请求头（`svix-id`、`svix-timestamp`、`svix-signature`）的 Webhook 处理器，拒绝超过 5 分钟的重放请求，收到 `email.bounced` 或 `email.complained` 时原子更新订阅者状态。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">复制 Prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-bounce-hygiene-sync">复制 Markdown 卡</button><button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ 收藏</button></div><a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · 一手出处 ↗</a></div>
 </article>
 <article class="uc-card" id="gemini-cli-cron-log-digest" data-uc-card="1" data-uc-id="gemini-cli-cron-log-digest" data-uc-cat="ops-automation" data-uc-agents="gemini-cli">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Gemini CLI</span>
-      <a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a>
-    </div>
-    <span class="uc-grade">可复现开源仓</span>
-  </div>
-  <h2>用 Gemini CLI 非交互模式每天早上一句话汇总夜间失败任务</h2>
-  <p class="uc-summary">把 `gh run list` 与夜间定时任务 JSON 管道送进 Gemini CLI 无头模式，只提炼近 24 小时异常与可直接复制的排障命令，省去逐条翻绿灯。</p>
-  <div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 把几 MB 原始构建日志直接灌给模型既烧配额又容易漏掉真正退出码。务必先用 `jq` 或 `grep` 截断过滤再喂模型。</div>
-  <details class="uc-prompt-details">
-    <summary>展开可复制 Prompt / 执行模板</summary>
-    <pre class="uc-prompt-pre">将 `gh run list --limit 25 --json workflowName,conclusion,createdAt,databaseId` 管道传给 Gemini CLI：&#x27;仅列出近 24 小时非 success 的运行，按 workflow 归类重复报错，并输出对应的 `gh run view &lt;id&gt; --log-failed` 命令。&#x27;</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">复制 Prompt</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ 收藏</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · 一手出处 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Gemini CLI</span><a class="uc-tag" href="/zh/use-cases/ops-automation">运营与自动化</a></div><span class="uc-grade">可复现开源仓</span></div>
+<h2>用 Gemini CLI 非交互模式每天早上一句话汇总夜间失败任务</h2>
+<p class="uc-summary">把 `gh run list` 与夜间定时任务 JSON 管道送进 Gemini CLI 无头模式，只提炼近 24 小时异常与可直接复制的排障命令，省去逐条翻绿灯。</p>
+<div class="uc-failure"><strong>翻车边界与人工复核点：</strong> 把几 MB 原始构建日志直接灌给模型既烧配额又容易漏掉真正退出码。务必先用 `jq` 或 `grep` 截断过滤再喂模型。</div>
+<details class="uc-prompt-details"><summary>展开可复制 Prompt / 执行模板</summary><pre class="uc-prompt-pre">将 `gh run list --limit 25 --json workflowName,conclusion,createdAt,databaseId` 管道传给 Gemini CLI：&#x27;仅列出近 24 小时非 success 的运行，按 workflow 归类重复报错，并输出对应的 `gh run view &lt;id&gt; --log-failed` 命令。&#x27;</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">复制 Prompt</button><button type="button" class="uc-mini-btn" data-uc-copy-md="gemini-cli-cron-log-digest">复制 Markdown 卡</button><button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ 收藏</button></div><a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · 一手出处 ↗</a></div>
 </article>
     </div>
   </section>
@@ -241,12 +166,12 @@
       <a href="/use-cases-feed.xml">RSS</a>
       <a href="/pricing.md">Pricing (.md)</a>
       <a href="/advertise">赞助合作</a>
-      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1" data-siteready-cta="agi_footer">SiteReady AI</a>
       <a href="/about">About</a>
       <a href="/privacy">Privacy</a>
     </nav>
   </div>
 </footer>
-<script src="/use-cases-assets/app.js?v=20261224-v1" defer></script>
-<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/zh/use-cases/ops-automation" data-ga4-title="运营与自动化 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌"></script></body>
+<script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
+<script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/zh/use-cases/ops-automation" data-ga4-title="运营与自动化 AI Agent 实证用例与翻车避坑（5 条）| AGI 记分牌"></script></body>
 </html>

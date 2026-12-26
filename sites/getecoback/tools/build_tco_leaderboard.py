@@ -232,6 +232,7 @@ def render_html() -> str:
     </div>
     <div class="tco-share-bar">
       <button type="button" id="tco-share-btn" class="tco-share-btn">TCO-Ergebnis-Link kopieren</button>
+      <button type="button" id="tco-reddit-md-btn" class="tco-share-link" style="background:transparent;cursor:pointer;font-family:inherit;">Als Reddit-Tabelle kopieren (Markdown)</button>
       <a class="tco-share-link" href="/widgets.html">7 einbettbare Rechner-Widgets (iframe) &rarr;</a>
       <span id="tco-share-status" class="tco-share-status" role="status" aria-live="polite"></span>
     </div>
@@ -291,6 +292,7 @@ def render_html() -> str:
   var totH = document.getElementById('tco-total-h');
   var filt = document.getElementById('tco-filter');
   var shareBtn = document.getElementById('tco-share-btn');
+  var redditMdBtn = document.getElementById('tco-reddit-md-btn');
   var shareStatus = document.getElementById('tco-share-status');
   var rows = Array.prototype.slice.call(document.querySelectorAll('#tco-table tbody tr'));
   function clampInt(raw, lo, hi, fallback) {{
@@ -304,6 +306,30 @@ def render_html() -> str:
     q.set('h', String(hrs ? hrs.value : '6'));
     q.set('tech', String(filt ? filt.value : 'all'));
     return '{CANONICAL}?' + q.toString();
+  }}
+  function buildRedditMarkdown() {{
+    var ctNum = ct ? ct.value : '37';
+    var hNum = hrs ? hrs.value : '6';
+    var totalHours = Number(hNum) * {DEFAULT_DAYS_PER_YEAR} * {DEFAULT_YEARS};
+    var visible = rows.filter(function (tr) {{ return tr.style.display !== 'none'; }}).slice(0, 6);
+    var lines = [
+      '| Rang | Modell | Technik | Aufnahme | 3-Jahres-kWh | 3-Jahres-Strom (' + ctNum + ' ct/kWh) |',
+      '| ---: | :--- | :--- | ---: | ---: | ---: |'
+    ];
+    visible.forEach(function (tr, idx) {{
+      var tds = tr.querySelectorAll('td');
+      var modelEl = tds[1] ? tds[1].querySelector('strong') : null;
+      var techEl = tds[2] ? tds[2].querySelector('.tco-pill') : null;
+      var wattsTxt = tds[3] ? tds[3].textContent.trim() : '';
+      var kwhTxt = tds[7] ? tds[7].textContent.trim() : '';
+      var costTxt = tds[8] ? tds[8].textContent.trim() : '';
+      var nameTxt = (modelEl ? modelEl.textContent : '').replace(/\\|/g, '/').trim();
+      var techTxt = (techEl ? techEl.textContent : '').replace(/\\|/g, '/').trim();
+      lines.push('| ' + (idx + 1) + ' | ' + nameTxt + ' | ' + techTxt + ' | ' + wattsTxt + ' | ' + kwhTxt + ' | **' + costTxt + '** |');
+    }});
+    lines.push('');
+    lines.push('_Rechnung: ' + hNum + ' Std./Tag × {DEFAULT_DAYS_PER_YEAR} Tage × {DEFAULT_YEARS} Jahre = ' + totalHours + ' Betriebsstunden bei ' + ctNum + ' ct/kWh (EcoBack 3-Jahres-Stromkosten-Matrix 2026, CC BY 4.0)_');
+    return lines.join('\\n');
   }}
   function recalc() {{
     var eurPerKwh = Number(ct.value) / 100;
@@ -353,6 +379,24 @@ def render_html() -> str:
         }});
       }} else if (shareStatus) {{
         shareStatus.textContent = u;
+      }}
+    }});
+  }}
+  if (redditMdBtn) {{
+    redditMdBtn.addEventListener('click', function () {{
+      var md = buildRedditMarkdown();
+      function doneMd() {{
+        if (shareStatus) shareStatus.textContent = 'Reddit-Markdown-Tabelle kopiert (Top ' + Math.min(6, rows.length) + ' Modelle)!';
+        if (typeof gtag === 'function') {{
+          try {{ gtag('event', 'share', {{ method: 'copy_reddit_markdown', src: 'tco_leaderboard' }}); }} catch (e) {{}}
+        }}
+      }}
+      if (navigator.clipboard && navigator.clipboard.writeText) {{
+        navigator.clipboard.writeText(md).then(doneMd).catch(function () {{
+          if (shareStatus) shareStatus.textContent = 'Kopieren fehlgeschlagen — bitte Browser-Berechtigung pruefen.';
+        }});
+      }} else if (shareStatus) {{
+        shareStatus.textContent = 'Zwischenablage im Browser nicht verfuegbar.';
       }}
     }});
   }}

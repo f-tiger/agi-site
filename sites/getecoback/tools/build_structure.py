@@ -2443,10 +2443,10 @@ def inject_popup(html, slug, en=False):
 # chars and stored without any user identifier, same contract as every event.
 SEARCH = ('<!--EB_SEARCH--><div id="eb-se" style="position:relative;">'
           '<button type="button" id="eb-se-t" aria-label="Suche" style="background:none;border:1px solid '
-          'rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:4px 11px;font-size:14px;cursor:pointer;">🔍</button>'
+          'rgba(255,255,255,.35);color:#fff;border-radius:8px;min-height:44px;min-width:44px;padding:6px 11px;font-size:14px;cursor:pointer;">🔍</button>'
           '<div id="eb-se-p" style="display:none;position:absolute;right:0;top:38px;z-index:300;width:min(340px,86vw);'
           'background:#fff;border:1px solid #cfe0ea;border-radius:12px;box-shadow:0 10px 30px rgba(10,45,70,.25);padding:10px;">'
-          '<input id="eb-se-q" type="search" placeholder="Ratgeber durchsuchen …" autocomplete="off" '
+          '<input id="eb-se-q" type="search" aria-label="Ratgeber durchsuchen" placeholder="Ratgeber durchsuchen …" autocomplete="off" '
           'style="width:100%;padding:9px 12px;border:1px solid #cfd8e0;border-radius:8px;font-size:16px;color:#1a2733;">'
           '<div id="eb-se-r" style="margin-top:6px;max-height:320px;overflow-y:auto;"></div></div></div>\n'
           '<script>(function(){'
@@ -2454,7 +2454,7 @@ SEARCH = ('<!--EB_SEARCH--><div id="eb-se" style="position:relative;">'
           'q=document.getElementById("eb-se-q"),r=document.getElementById("eb-se-r");'
           'if(!t||!p||!q||!r)return;'
           'var EN=document.documentElement.lang==="en";'
-          'if(EN)q.placeholder="Search guides …";'
+          'if(EN){q.placeholder="Search guides …";q.setAttribute("aria-label","Search guides");}'
           'var idx=null,loading=false,timer=null,sent={};'
           'function norm(s){return s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");}'
           'function load(){if(idx||loading)return;loading=true;'
@@ -2561,6 +2561,20 @@ def inject_poplive(html):
 NEWEST_N = 12
 
 
+HOME_NEWEST_VETO_TERMS = (
+    "balkonkraftwerk",
+    "powerstation",
+    "power station",
+    "solarspeicher",
+    "pv-speicher",
+    "solarbank",
+    "solarflow",
+    "ecoflow",
+    "jackery",
+    "bluetti",
+)
+
+
 def newest_guides(n=NEWEST_N):
     rows = []
     for path in glob.glob(os.path.join(GUIDE, "*.html")):
@@ -2571,7 +2585,11 @@ def newest_guides(n=NEWEST_N):
         m = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"', page)
         if not m:
             continue
-        rows.append((m.group(1), slug, h1(page) or slug))
+        heading = h1(page) or slug
+        probe_low = f"{slug} {heading}".lower()
+        if any(term in probe_low for term in HOME_NEWEST_VETO_TERMS):
+            continue
+        rows.append((m.group(1), slug, heading))
     rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
     return rows[:n]
 

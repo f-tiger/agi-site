@@ -1,0 +1,29 @@
+{
+  "schema_version": "2026-12",
+  "protocol": "ucp",
+  "provider": {
+    "name": "AGI Scorecard",
+    "origin": "https://agiscorecard.com",
+    "llms_txt": "https://agiscorecard.com/llms.txt",
+    "pricing_md": "https://agiscorecard.com/pricing.md",
+    "mcp_endpoint": "https://agiscorecard.com/mcp"
+  },
+  "catalog": [
+    {
+      "sku": "AGI-USECASES-MCP-FREE",
+      "name": "Verified AI Agent Use-Case Directory & MCP Server",
+      "price": "0.00",
+      "currency": "USD",
+      "availability": "InStock",
+      "url": "https://agiscorecard.com/"
+    },
+    {
+      "sku": "AGI-SPONSOR-WEEKLY-49",
+      "name": "AGI Scorecard Weekly Use-Case Directory Sponsor Slot",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "InStock",
+      "url": "https://agiscorecard.com/advertise"
+    }
+  ]
+}

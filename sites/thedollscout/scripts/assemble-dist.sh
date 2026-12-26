@@ -37,6 +37,7 @@ rsync -a \
   --exclude '/lib' \
   --exclude '/migrations' \
   --include '/SKILL.md' \
+  --include '/pricing.md' \
   --exclude '*.md' \
   --exclude '.gitignore' \
   --exclude 'wrangler.toml' \

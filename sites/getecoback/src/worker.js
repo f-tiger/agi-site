@@ -2392,7 +2392,7 @@ export default {
       if (path.endsWith("/")) {
         url.pathname = path.slice(0, -1) + ".html";
         changed = true;
-      } else if (!lastSegment.includes(".")) {
+      } else if (!lastSegment.includes(".") && !path.startsWith("/.well-known/")) {
         url.pathname = path + ".html";
         changed = true;
       }

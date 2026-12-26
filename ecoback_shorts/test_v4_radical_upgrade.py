@@ -193,6 +193,29 @@ class TestV4RadicalUpgrade(unittest.TestCase):
         vids = {r.get("video_id") for r in hist.get("records") or []}
         self.assertIn("yA4oryEimPM", vids, "Untracked live Dec 19 Short yA4oryEimPM must be backfilled in history")
 
+    def test_hub_bofu_title_dynamic_0000_chapters_and_single_topic_presets(self):
+        from ecoback_shorts.build_hub_video import (
+            TOPIC_PRESETS,
+            build_hub_description,
+            render_topic_bofu_thumbnail,
+        )
+        from tools.fleet.youtube_bofu_packager import audit_youtube_title
+
+        for topic_key, preset in TOPIC_PRESETS.items():
+            audit = audit_youtube_title(str(preset["title"]), fmt="long_form_bofu")
+            self.assertTrue(audit["passed"], f"{topic_key} failed BOFU audit: {audit}")
+            self.assertLess(audit["char_length"], 70, topic_key)
+            self.assertGreaterEqual(audit["estimated_peak_multiplier"], 10.0, topic_key)
+            desc = build_hub_description([0.0, 13.4, 29.8, 45.2], topic=topic_key)
+            self.assertIn("\n00:00 ", desc, f"{topic_key} missing mandatory 00:00 chapter")
+            self.assertIn(str(preset["primary_url"]), desc.splitlines()[1])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tpng = Path(tmp) / "bofu_thumb.png"
+            meta = render_topic_bofu_thumbnail(tpng, topic="tco_keller_10c")
+            self.assertEqual((meta["width"], meta["height"]), (1280, 720))
+            self.assertTrue(tpng.is_file() and tpng.stat().st_size > 15_000)
+
 
 if __name__ == "__main__":
     unittest.main()

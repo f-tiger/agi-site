@@ -26,6 +26,7 @@ import {
         });
       }
       assert.equal(url, 'https://siteready.agiscorecard.com/api/audit');
+      assert.match(String(init?.headers?.['User-Agent'] || ''), /baipiaoji-submit-preflight\/1\.0.*FleetAnalyticsProbe\/1\.0/);
       const sent = JSON.parse(init.body);
       // Must strip path & query secrets, sending only clean origin
       assert.equal(sent.url, 'https://video2text.co');
