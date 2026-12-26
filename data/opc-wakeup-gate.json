@@ -133,7 +133,20 @@
       "powered_for_onsite_surgery": false
     }
   },
-  "leak_watermarks": {},
+  "leak_watermarks": {
+    "LEAK:E1_getecoback_de_au:/guide/was-bedeutet-btu.html": {
+      "fixed_at_sha": "2cd6ce04767a",
+      "fixed_at_utc": "2026-12-26T15:40:15Z",
+      "baseline_ext_users_28d": 7,
+      "post_fix_exposures": 0
+    },
+    "LEAK:F0_agiscorecard_feeder:/aschenbrenner-q3-2026-letter": {
+      "fixed_at_sha": "2cd6ce04767a",
+      "fixed_at_utc": "2026-12-26T15:40:15Z",
+      "baseline_ext_users_28d": 8,
+      "post_fix_exposures": 0
+    }
+  },
   "decision_reasons": [
     "UNACKED_DELIVERABILITY_BREACH:bounce=6.0%,paused=True,sent_while_paused=0",
     "EXPOSURE_DELTA_READY:engines=['E2_siteready_b2b'],fleet_delta=0.14",
