@@ -1,7 +1,7 @@
 {
   "schema_version": "opc-ic-directive-v33.2-2026-12-23",
-  "directive_id": "ic-2026-12-23-v33-2-anti-goodhart-wow-cap4-audit",
-  "issued_at": "2026-12-23T09:05:00Z",
+  "directive_id": "ic-2026-12-26-zero-human-cloud-governance",
+  "issued_at": "2026-12-26T08:09:04Z",
   "governance_paradigm": "V33_2_RSI_V34_DUAL_CADENCE_10_ENGINE_ANTI_GOODHART",
   "directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "sre_budget_cap_pct": 20,
@@ -76,10 +76,16 @@
   },
   "cro_coo_kpi_assessment_audit": {
     "scorecard_ref": "data/opc-cro-coo-scorecard.json",
-    "generated_at": "2026-12-23T09:02:04Z",
-    "final_kpi_score": 55.5,
-    "raw_grade": "C-",
-    "scorecard_reported_caps": [],
+    "generated_at": "2026-12-26T07:58:26Z",
+    "final_kpi_score": 25.4,
+    "raw_grade": "F",
+    "scorecard_reported_caps": [
+      {
+        "cap_id": "CAP_4_REPUTATION_ANTI_SLOP_BREAKER",
+        "ceiling": "C",
+        "reason": "Reputation/anti-slop breaker tripped (siteready_paused=False, bpj_breaker=True, bounce=4.0%, complaint=0.0%, telemetry_malformed=False, un_noindexed_filler=False, shorts_off_1700_utc=False, redline_breach=False); outbound_auto_paused=True."
+      }
+    ],
     "kpi_miss_streak_days": 2,
     "active_engines_7d": 10,
     "max_single_engine_share_7d_pct": 20.6,
@@ -93,7 +99,9 @@
       "E3_thedollscout_us",
       "E4_buysomething_sourceradar"
     ],
-    "cap4_telemetry_blind_spot_caught": "CRITICAL RED-TEAM FINDING: opc-cro-coo-scorecard.json reports m_reputation=1.0, complaint=0.0%, bounce=0.0%, outbound_auto_paused=false, and opc-ic-audit-input.json reports hard_bounce_rate_pct=0.0 — contradicting (a) live DB_EU.gtm_autonomy_state verified by MOSS 2026-12-22 23:00Z (system_paused=1, 14d complaint 1/147=0.68% >= 0.10%, rolling-50 bounce 1/50=2.0%) and (b) live cmo-monitor/latest.json (2026-12-23T05:52Z) outreach.circuitBreakerTripped=true (pilot_990_v2_fasttrack 30 sent / 0 email_s30 conv). Wire real DB_EU & cmo-monitor pause/complaint/bounce fields into Cap 4 scoring immediately."
+    "cap4_telemetry_blind_spot_caught": "CRITICAL RED-TEAM FINDING: opc-cro-coo-scorecard.json reports m_reputation=1.0, complaint=0.0%, bounce=0.0%, outbound_auto_paused=false, and opc-ic-audit-input.json reports hard_bounce_rate_pct=0.0 — contradicting (a) live DB_EU.gtm_autonomy_state verified by MOSS 2026-12-22 23:00Z (system_paused=1, 14d complaint 1/147=0.68% >= 0.10%, rolling-50 bounce 1/50=2.0%) and (b) live cmo-monitor/latest.json (2026-12-23T05:52Z) outreach.circuitBreakerTripped=true (pilot_990_v2_fasttrack 30 sent / 0 email_s30 conv). Wire real DB_EU & cmo-monitor pause/complaint/bounce fields into Cap 4 scoring immediately.",
+    "final_grade": "F",
+    "recommended_grade_ceiling": "C"
   },
   "rsi_and_cro_ops_bindings": {
     "ratchet_ok": true,
@@ -139,9 +147,9 @@
       "CRO_OPS_STAGNATION_PIVOT_REQUIRED"
     ]
   },
-  "cro_last_commit_sha": "0b18575",
+  "cro_last_commit_sha": "7fb1a69",
   "cro_last_commit_summary": "V33.2/V34 + 2026-12-22 10-Engine Anti-Goodhart audit across 19 non-bot 24h commits (agi-site=11, siteready-ai=4, siteready-cloud-private=4): sre_only_commit_share_pct_24h=0.0%, daily_revenue_bearing_ship_verified_24h=true, sre_cap_violated_24h=false, traffic_famine_cap_violated_24h=false (13 external acquisition/revenue commits, 0 famine UI churn), 65/65 RSI ratchets PASS, 10/10 AI-native ops engines active (max_share=20.6%, ENG_07 capped 2.0/2.0), 1 atomized Launch #1 drop in 7d, 11 registered campaigns (0 due T+7), manual audit cleared suspected_threshold_tampering_72h as FALSE POSITIVE (all edits tightened breakers or added tests/pins). Major recoveries confirmed live GREEN: deploy-buysomething (51198764899), deploy-getecoback (51198764983), deploy-agiscorecard (51232029137), deploy-baipiaoji (51265753064), agi-odds (50837118704), agi-indexnow (50937108697), D1 TTL Prune (51290483266), siteready-ai v1.3.0 CI/OIDC/release assets (51186290803/51186290548/51186341450), D1 steady 47.5% (2026-12-21) / 26.6% pace (2026-12-22), 27 live viewports P0=0/P1=0/P2=0, fleet-live-verify 77 PASS/1 WARN/0 FAIL, 7/7 core rails + bpjWeb3WatchHealthy green. GRADED C (strict Anti-Goodhart & cro_blind_spot_guard; Grade A strictly forbidden): (1) P0 CRO_FLEET_WOW_SEVERE_CONTRACTION (-29.1% WoW: 39 vs 55 engaged sessions; E5 -37.5% WoW, F0 -64.3% WoW); (2) Raw cro-coo-scorecard=55.5/100 (C-, kpi_miss_streak=2, stagnation_auto_pivot_triggered=true for E3/E4); (3) LIVE CAP 4 TELEMETRY BLIND SPOT: scorecard reports complaint=0.0%/bounce=0.0%/outbound_auto_paused=false while live DB_EU.gtm_autonomy_state is legitimately auto-paused (1/147=0.68% complaint >= 0.10%, 2.0% rolling-50 bounce) AND cmo-monitor reports outreach.circuitBreakerTripped=true (pilot_990_v2_fasttrack 30 sent / 0 email_s30); (4) Vending-Bench 2 settled cash = $0.00 Creem (1 $0 test stripped), DE €30.83 Indirect / 0 Direct (25.0% /dp/ share = 4/16), US 0/3 (0 clicks despite #1 Google Org 34u +150% MoM), BPJ 0.0% submit CTR (0/152, badgeVerifiedCount=0, 0/700 affiliate wired); (5) fleet-heartbeat.yml failed 2nd consecutive run (51095778306 step 27), daily_ecoback_short.yml (51179155231 step 9, patched in 0b18575 awaiting 17:00 UTC), E3 shopping-growth.js blind spot, and E4 f-tiger/us-china-hts-section-301-dataset (e02ca07) unpushed due to missing repo token.",
-  "cro_last_commit_grade": "C",
+  "cro_last_commit_grade": "F",
   "revert_commits": [],
   "mandatory_next_focus": "ENFORCE V33.2/V34 + 2026-12-22 10-ENGINE ANTI-GOODHART REVENUE_FIRST_CONVERSION_UNLOCK (ZERO global freeze; 0h on 25 frozen subsites; respect 7 resolved_in_code items & 2 cooldown bets; ZERO micro-UI tweaks on SEVERE_TRAFFIC_FAMINE engines E2/E3/E4; keep DB_EU & BPJ outreach auto-paused until rolling 14d clears; DO NOT dispatch daily_ecoback_short.yml off-peak 17:00 UTC): (1) [<=20% P0 Telemetry/CI/Cap-4 Blind-Spot Repair — MUST NOT replace external acquisition ship] (a) Wire live DB_EU.gtm_autonomy_state (system_paused, 14d complaint %, rolling-50 bounce %) and cmo-monitor outreach.circuitBreakerTripped into tools/fleet/opc_cro_coo_scorecard.py & opc_ic_audit_pack.py so Cap 4 stops showing false 0.0% complaint/bounce green while outbound is auto-paused; (b) Diagnose & repair fleet-heartbeat.yml step 27 (2nd consecutive fail: 51095778306, 2026-12-22T15:27:24Z; fleet-d1-budget.json now 17.6h old) and verify daily_ecoback_short.yml turns green at scheduled 17:00 UTC cron post-0b18575; (c) Honestly settle 2026-12-23 due bets once fresh heartbeat lands: tds-aggregate-cache-d1-1223 (103,104 <= 220k = WON, do NOT futility-stop), agi-owner-alerts-d1-cache-1223 (379,241 vs 625,483 = -39.4%), bpj-sr-creem-tax-inclusive-recovery-1223 ($0 paid = NO win yet); (d) Monitor baipiaoji-hits (980,966 = 41.3% of 2.38M D1) and keep steady D1 <=50%. (2) [>=80% P0 WoW Contraction Breakout & High-Dwell GA4-v2 URL Leak Closing across >=3 AI-Native Engines] (a) E2 SiteReady B2B (30% | TOP-1 PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001, $31.91/mo, SEVERE_TRAFFIC_FAMINE B_eff=9.0/15.0, DB_EU paused 0.68% complaint): keep DB_EU paused strictly per Cap 4 (do NOT blast cold mail), drive external DR96 GitHub OSS / Action / n8n / /vs/profound rescue / 273-site Dataset citations to break GSC 1/44 & convert sr_audit_viewed=18 -> first Creem $9.90/$29/$79/$499 order; also wire F0 agiscorecard BOFU bridges on high-dwell zero-click articles (/aschenbrenner-q3-2026-letter 7u/78.9s, /situational-awareness-predictions 5u/50.6s, /how-fast-is-ai-improving 4u/59.2s, /dario-amodei-agi-prediction 3u/75.0s, /cn 3u/36.3s) to stem F0 -64.3% WoW drop; (b) E1 GetEcoBack DE/AU (25% | B_eff=27.0/15.0, STAGE_2, -31.5% MoM, 4/16=25.0% /dp/ share): surface intent-matched 5-gate /dp/ quick-pick & mobile-fold calculator CTA on EXACT GA4-v2 high-dwell 0-click URLs (/guide/was-bedeutet-btu.html 6u/354.0s, /en/guide/portable-ac-leaking-water.html 4u/49.0s, /guide/heizung-20-qm.html 2u/93.0s, /guide/heizluefter-stromverbrauch.html 2u/71.5s) to fix mobile WARN_DROP (31.1%) & push /dp/ share 25%->50%+ while strictly preserving fenster-beschlagen-aussen 0-Amazon & storage_veto.txt; (c) E3 TheDollScout US (20% | SEVERE_TRAFFIC_FAMINE B_eff=11.5/15.0, #1 Google Org 34u +150% MoM, 0 clicks / 0/3 orders): fix shopping-growth.js blind spot (missing SHOPPING_BRAND_PATHS & /series/*) + add series-matrix to llms.txt, keep above-fold US /dp/ active on sprouting /brands/smiski (5u/14.1s Google) & /series (2u/11.0s Google) with zero micro-UI churn, and register/execute pivot-safe collector distribution toward >=3 orders/180d floor; (d) E4 BuySomething/SourceRadar (15% | SEVERE_TRAFFIC_FAMINE B_eff=4.0/15.0, 235.4s ChatGPT dwell, / 7u/229.6s 0 actions): verify f-tiger/us-china-hts-section-301-dataset push (e02ca07, CC-BY-4.0 public rows only — zero paid JSON) once repo token attached, push Bing/ChatGPT IndexNow on fresh weekly CSV & /tariff-shock-index.html, and eliminate 0-action leakage on / for ChatGPT importers toward Creem $29/$39 card checkout; (e) E5 BaiPiaoJi (10% | B_eff=62.5/15.0, -37.5% WoW engaged, 0/152 submit CTR, 0/700 affiliate wired): close /tools/consensus (4u/49.2s cn.bing) & /tools/google-flow (2u/8.0s sprouting) conversion & mobile-fold gaps (43.7% WARN_DROP), convert 152/wk real /submit founders into verified external SVG badges (b_c > 0; zero cold emails to /submit rows!), keep pilot_990_v2_fasttrack circuit breaker halted pending offer/subject overhaul, and verify live deploy-baipiaoji badge telemetry. (3) [Dual-Cadence & Read-Only Safety] Keep >=3 distinct AI-native engines active, maintain >=1 weekly 8-output Ship-Loudly atomized pack (strictly read-only Community Combat Desk, zero auto-post), ensure opc-moss-watchdog refreshes GA4 v2 & live 27-viewport Chromium audits, and pass 65/65 RSI ratchets before every ship.",
   "forbidden_actions": [

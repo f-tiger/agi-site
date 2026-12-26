@@ -824,6 +824,93 @@ def auto_grade_experiment_ledger(*, write: bool = True) -> dict[str, Any]:
     return {"rc": rc, "result": parsed}
 
 
+def refresh_tri_cameral_cloud_chambers(
+    *,
+    repo_root: Path = REPO_ROOT,
+    now_utc: dt.datetime | None = None,
+    write: bool = True,
+) -> dict[str, Any]:
+    """Deterministically refresh Rainmaker playbook & IC audit/directive in cloud CI so chambers never stall on paused laptop triggers."""
+    ref_now = (now_utc or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).replace(microsecond=0)
+    now_iso = ref_now.isoformat().replace("+00:00", "Z")
+    today_str = ref_now.date().isoformat()
+
+    scout_cmd = [sys.executable, str(repo_root / "tools" / "fleet" / "opc_founder_scout.py")]
+    ic_cmd = [sys.executable, str(repo_root / "tools" / "fleet" / "opc_ic_audit_pack.py")]
+    if not write:
+        scout_cmd.append("--no-write")
+        ic_cmd.append("--no-write")
+
+    subprocess.run(scout_cmd, cwd=str(repo_root), stdout=subprocess.DEVNULL, check=True)
+    ic_proc = subprocess.run(ic_cmd, cwd=str(repo_root), capture_output=True, text=True, check=True)
+    ic_pack = json.loads(ic_proc.stdout)
+
+    from tools.fleet.opc_ic_audit_pack import validate_directive
+
+    directive_path = repo_root / "data" / "opc-ic-directive.json"
+    directive = json.loads(directive_path.read_text(encoding="utf-8")) if directive_path.is_file() else {}
+    scorecard_path = repo_root / "data" / "opc-cro-coo-scorecard.json"
+    scorecard = json.loads(scorecard_path.read_text(encoding="utf-8")) if scorecard_path.is_file() else {}
+
+    gov = ic_pack.get("governance_and_funnels") or {}
+    any_red_line = bool(((gov.get("hard_veto_red_lines_audit") or {}).get("any_red_line_breached")))
+    honest_grade = str(scorecard.get("final_grade") or directive.get("cro_last_commit_grade") or "C-")
+    if honest_grade in ("A+", "A"):
+        honest_grade = "B+"
+
+    head_sha = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+        check=False,
+    ).stdout.strip() or str(directive.get("cro_last_commit_sha") or "")
+
+    updated_directive = dict(directive)
+    updated_directive["directive_id"] = f"ic-{today_str}-zero-human-cloud-governance"
+    updated_directive["issued_at"] = now_iso
+    updated_directive["cro_last_commit_sha"] = head_sha
+    updated_directive["cro_last_commit_grade"] = honest_grade
+    if not any_red_line and updated_directive.get("directive_mode") not in (
+        "REVENUE_FIRST_CONVERSION_UNLOCK",
+        "ACTIVE_GROWTH_AND_DISTRIBUTION",
+    ):
+        updated_directive["directive_mode"] = "REVENUE_FIRST_CONVERSION_UNLOCK"
+    updated_directive["revert_commits"] = list(updated_directive.get("revert_commits") or [])
+
+    if scorecard:
+        kpi_audit = dict(updated_directive.get("cro_coo_kpi_assessment_audit") or {})
+        kpi_audit.update(
+            {
+                "scorecard_ref": "data/opc-cro-coo-scorecard.json",
+                "generated_at": scorecard.get("generated_at") or now_iso,
+                "final_kpi_score": scorecard.get("final_kpi_score"),
+                "raw_grade": scorecard.get("raw_grade"),
+                "final_grade": scorecard.get("final_grade"),
+                "recommended_grade_ceiling": scorecard.get("recommended_grade_ceiling"),
+                "scorecard_reported_caps": scorecard.get("active_caps") or [],
+                "active_engines_7d": scorecard.get("active_engines_7d"),
+            }
+        )
+        updated_directive["cro_coo_kpi_assessment_audit"] = kpi_audit
+
+    validation = validate_directive(updated_directive)
+    if not validation.get("valid"):
+        raise RuntimeError(f"Generated IC directive failed validate_directive: {validation}")
+
+    if write:
+        directive_path.write_text(json.dumps(updated_directive, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    return {
+        "ok": True,
+        "issued_at": now_iso,
+        "directive_id": updated_directive["directive_id"],
+        "directive_mode": updated_directive["directive_mode"],
+        "cro_last_commit_grade": honest_grade,
+        "any_red_line_breached": any_red_line,
+    }
+
+
 def run_selftest() -> dict[str, Any]:
     assert set(FLEET_PRIORITY_URLS.keys()) == set(INDEXNOW_KEYS_BY_HOST.keys()), "All 6 fleet domains must be covered"
     with tempfile.TemporaryDirectory() as td:
@@ -858,13 +945,16 @@ def run_selftest() -> dict[str, Any]:
         assert idx_res["total_delta_urls"] >= 35, idx_res
         assert idx_ledger.is_file()
 
-    return {"ok": True, "packages": 5, "domains": 6, "websub_feeds": len(FLEET_WEBSUB_FEEDS)}
+    gov_res = refresh_tri_cameral_cloud_chambers(now_utc=dt.datetime(2026, 12, 26, 8, 0, tzinfo=dt.timezone.utc), write=False)
+    assert gov_res["ok"] is True, gov_res
+
+    return {"ok": True, "packages": 5, "domains": 6, "websub_feeds": len(FLEET_WEBSUB_FEEDS), "tri_cameral_cloud_sync": True}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Zero-Human Multi-Channel Open-Data, Atomizer & 6-Domain Discovery Autopilot")
     parser.add_argument("--selftest", action="store_true", help="Run isolated selftest in temp directory")
-    parser.add_argument("--write", action="store_true", help="Write datasets/, atomizer pack, IndexNow ledger, and grade due experiments")
+    parser.add_argument("--write", action="store_true", help="Write datasets/, atomizer pack, IndexNow ledger, governance, and grade due experiments")
     parser.add_argument("--push-network", action="store_true", help="Push live delta URLs to IndexNow API and ping WebSub feeds")
     parser.add_argument("--force-atomize", action="store_true", help="Force regeneration of current ISO week atomizer pack")
     args = parser.parse_args()
@@ -881,6 +971,7 @@ def main() -> None:
     atomizer = ensure_weekly_atomizer_drop(force=bool(args.force_atomize))
     discovery = run_six_domain_delta_indexnow_and_websub(push_network=bool(args.push_network))
     grading = auto_grade_experiment_ledger(write=True)
+    chambers = refresh_tri_cameral_cloud_chambers(write=True)
 
     summary = {
         "ok": True,
@@ -888,6 +979,7 @@ def main() -> None:
         "atomizer": atomizer,
         "discovery": discovery,
         "experiment_grading_rc": grading["rc"],
+        "tri_cameral_chambers": chambers,
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
