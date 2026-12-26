@@ -523,12 +523,26 @@ def render() -> str:
   .go-more {{ margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }}
   .go-pill {{ display:flex; align-items:center; justify-content:center; min-height:44px; padding:10px 11px; border-radius:11px; background:#fff; border:1px solid var(--line); color:var(--brand); font-weight:700; font-size:13.5px; text-decoration:none; text-align:center; overflow-wrap:anywhere; }}
   .go-pill:hover {{ border-color:var(--accent); }}
+  .go-instant {{ margin:0 0 18px; padding:14px 13px; background:#fff; border:1.5px solid var(--accent); border-radius:14px; box-shadow:0 3px 10px rgba(10,77,122,.08); }}
+  .go-instant h2 {{ margin:0 0 4px; font-size:16.5px; color:var(--brand); }}
+  .go-instant-sub {{ margin:0 0 10px; font-size:13px; color:var(--muted); }}
+  .go-presets {{ display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px; }}
+  .go-preset-btn {{ flex:1 1 140px; min-height:44px; padding:7px 10px; border-radius:9px; border:1px solid #b8d7ef; background:#f4f9fd; color:var(--brand); font-size:12.8px; font-weight:700; cursor:pointer; text-align:center; }}
+  .go-preset-btn.is-active {{ background:var(--brand); color:#fff; border-color:var(--brand); }}
+  .go-ic-grid {{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }}
+  .go-ic-field label {{ display:block; font-size:11.8px; font-weight:700; color:var(--muted); margin-bottom:3px; }}
+  .go-ic-field input {{ width:100%; min-height:44px; padding:6px 9px; border-radius:8px; border:1px solid var(--line); font-size:15px; font-weight:700; color:var(--ink); background:#fff; }}
+  .go-ic-res {{ padding:10px 11px; border-radius:10px; background:#eaf4fc; border:1px solid #b8d7ef; font-size:13.8px; line-height:1.45; color:var(--ink); }}
+  .go-ic-res strong {{ color:#0a4d7a; font-size:15.5px; }}
+  .go-ic-links {{ margin-top:10px; display:grid; grid-template-columns:1fr 1fr; gap:8px; }}
+  .go-picks {{ margin:22px 0 0; padding:13px 12px; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 2px 6px rgba(10,77,122,.05); }}
   .go-note {{ margin:16px 0 0; font-size:12.5px; color:var(--muted); text-align:center; }}
   footer {{ max-width:560px; margin:0 auto; padding:16px 14px 34px; border-top:1px solid var(--line); text-align:center; font-size:12.5px; color:var(--muted); }}
   footer a {{ color:var(--accent); text-decoration:none; }}
   footer a:hover {{ text-decoration:underline; }}
-  @media (max-width: 380px) {{
-    .go-more {{ grid-template-columns:1fr; }}
+  @media (max-width: 420px) {{
+    .go-more, .go-ic-links {{ grid-template-columns:1fr; }}
+    .go-ic-grid {{ grid-template-columns:1fr; }}
     .go-card {{ padding:11px 10px; gap:8px; }}
     .go-icon {{ flex:0 0 34px; height:34px; font-size:18px; }}
   }}
@@ -537,25 +551,46 @@ def render() -> str:
 <body>
 <header class="go-top">
   <a class="go-brand" href="/">❄️ EcoBack · @ecobackde</a>
-  <h1>Welches Short hast du gerade gesehen?</h1>
-  <p>Wähle direkt deine <strong>Rechner-Nummer (#01–#{max_code_str})</strong> aus dem Short — kostenlos, im Browser &amp; ohne Anmeldung.</p>
+  <h1>Winter-Strom &amp; Entfeuchter sofort nachrechnen</h1>
+  <p>Direkt hier mit eigenem <strong>ct/kWh-Tarif</strong> testen — oder deine <strong>Rechner-Nummer (#01–#{max_code_str})</strong> aus dem Short öffnen.</p>
   <form class="go-jump" id="go-code-form" action="/go.html" method="get" novalidate>
     <input id="go-code-input" name="code" type="text" inputmode="numeric" pattern="[0-9# ]*" maxlength="4" placeholder="Rechner-# (z. B. {max_code_str})" aria-label="Rechner-Nummer eingeben">
     <button type="submit">Öffnen →</button>
   </form>
 </header>
 <main>
+  <section class="go-instant" id="go-instant-calc" aria-labelledby="go-ic-title">
+    <h2 id="go-ic-title">⚡ 3-Sekunden-Sofortrechner (ohne Anmeldung)</h2>
+    <p class="go-instant-sub">Wähle ein Gerät aus dem Video oder trage Watt, Laufzeit &amp; deinen Strompreis ein:</p>
+    <div class="go-presets" role="group" aria-label="Geräte-Schnellwahl">
+      <button type="button" class="go-preset-btn is-active" data-preset-w="2000" data-preset-h="4" data-preset-mode="heat">🔥 2.000 W Heizlüfter</button>
+      <button type="button" class="go-preset-btn" data-preset-w="667" data-preset-h="4" data-preset-mode="cop3">❄️ Split-Klima (COP 3)</button>
+      <button type="button" class="go-preset-btn" data-preset-w="240" data-preset-h="8" data-preset-mode="dehum">💧 Keller-Entfeuchter</button>
+    </div>
+    <div class="go-ic-grid">
+      <div class="go-ic-field">
+        <label for="go-ic-watt">Aufnahme (Watt)</label>
+        <input id="go-ic-watt" type="number" inputmode="numeric" min="10" max="5000" step="10" value="2000">
+      </div>
+      <div class="go-ic-field">
+        <label for="go-ic-hours">Stunden / Tag</label>
+        <input id="go-ic-hours" type="number" inputmode="decimal" min="0.5" max="24" step="0.5" value="4">
+      </div>
+      <div class="go-ic-field">
+        <label for="go-ic-ct">Tarif (ct/kWh)</label>
+        <input id="go-ic-ct" type="number" inputmode="decimal" min="10" max="80" step="0.5" value="37">
+      </div>
+    </div>
+    <div class="go-ic-res" id="go-ic-out" role="status" aria-live="polite">
+      Monat (30 Tage): <strong>88,80 €</strong> · 5-Monats-Winter: <strong>444,00 €</strong><br>
+      <span>Vergleich gleiche Wärme mit Split-Klima (COP 3): <strong>148,00 €</strong> → <strong>296,00 €</strong> Ersparnis.</span>
+    </div>
+    <div class="go-ic-links">
+      <a class="go-pill" href="/leaderboard/tco-entfeuchter-2026.html?utm_source=youtube&amp;utm_medium=organic_video&amp;utm_campaign=eco-youtube-bio-01&amp;utm_content=instant-tco-leaderboard" data-go-card="instant-tco-leaderboard">🏆 12 Entfeuchter 3-Jahres-TCO →</a>
+      <a class="go-pill" href="/guide/heizkosten-vergleich-rechner.html?utm_source=youtube&amp;utm_medium=organic_video&amp;utm_campaign=eco-youtube-bio-01&amp;utm_content=instant-heizkosten#eb-hk-calc" data-go-card="instant-heizkosten">🔥 Detail-Heizvergleich →</a>
+    </div>
+  </section>
   {latest_block}
-  <!--EB_GO_VERIFIED--><section class="go-picks" aria-labelledby="go-picks-title">
-    <div class="go-picks-head">
-      <h2 id="go-picks-title">Geprüfte Geräte aus den Shorts</h2>
-      <span class="go-ad">Anzeige · Affiliate-Links *</span>
-    </div>
-    <div class="go-pick-grid">
-      {"".join(pick_items)}
-    </div>
-    <p class="go-picks-disc">* Als Amazon-Partner verdient EcoBack an qualifizierten Käufen. Herstellerdaten ohne eigene Labortests; maßgeblich sind Preis und Verfügbarkeit beim Händler.</p>
-  </section><!--/EB_GO_VERIFIED-->
   <h2 class="go-section-h">📐 Alle Shorts-Rechner (#01–#{max_code_str})</h2>
   <nav class="go-list" aria-label="Themen aus den YouTube Shorts">
     {"".join(card_items)}
@@ -566,6 +601,16 @@ def render() -> str:
     <a class="go-pill" href="/produkte.html">📦 Alle 48 Geräte-Checks</a>
     <a class="go-pill" href="/winter-energiesparen.html">❄️ Winter-Übersicht</a>
   </div>
+  <!--EB_GO_VERIFIED--><section class="go-picks" aria-labelledby="go-picks-title">
+    <div class="go-picks-head">
+      <h2 id="go-picks-title">Geprüfte Geräte aus den Shorts</h2>
+      <span class="go-ad">Anzeige · Affiliate-Links *</span>
+    </div>
+    <div class="go-pick-grid">
+      {"".join(pick_items)}
+    </div>
+    <p class="go-picks-disc">* Als Amazon-Partner verdient EcoBack an qualifizierten Käufen. Herstellerdaten ohne eigene Labortests; maßgeblich sind Preis und Verfügbarkeit beim Händler.</p>
+  </section><!--/EB_GO_VERIFIED-->
   <p class="go-note">Unabhängige Orientierung anhand verlinkter Hersteller- und Behördenquellen. Unsere Ratgeber finanzieren sich über gekennzeichnete Affiliate-Links.</p>
 </main>
 <footer class="eb-footer">
@@ -583,7 +628,7 @@ def render() -> str:
   var camp = channel === "tiktok" ? "eco-tiktok-bio-01" : "eco-youtube-bio-01";
   var pickSrc = channel === "tiktok" ? "go_tiktok_pick" : "go_shorts_pick";
   if (channel === "tiktok") {{
-    document.querySelectorAll("a.go-card[href]").forEach(function(a){{
+    document.querySelectorAll("a.go-card[href], .go-ic-links a[href]").forEach(function(a){{
       try {{
         var u = new URL(a.getAttribute("href"), location.origin);
         u.searchParams.set("utm_source", "tiktok");
@@ -593,6 +638,45 @@ def render() -> str:
       }} catch (e) {{}}
     }});
   }}
+  var wIn = document.getElementById("go-ic-watt");
+  var hIn = document.getElementById("go-ic-hours");
+  var cIn = document.getElementById("go-ic-ct");
+  var outBox = document.getElementById("go-ic-out");
+  var activeMode = "heat";
+  function fmtEur(v) {{ return v.toFixed(2).replace(".", ",") + " €"; }}
+  function updateInstantCalc() {{
+    if (!wIn || !hIn || !cIn || !outBox) return;
+    var w = Math.max(1, parseFloat(wIn.value) || 0);
+    var h = Math.max(0.1, Math.min(24, parseFloat(hIn.value) || 0));
+    var ct = Math.max(1, parseFloat(cIn.value) || 0);
+    var dayEur = (w / 1000) * h * (ct / 100);
+    var monthEur = dayEur * 30;
+    var winterEur = dayEur * 150;
+    var extra = "";
+    if (activeMode === "dehum") {{
+      var threeYr = winterEur * 3;
+      extra = "<span>3-Jahres-Stromkosten im Kellerbetrieb (3 × 150 Tage): <strong>" + fmtEur(threeYr) + "</strong>.</span>";
+    }} else if (w >= 1000) {{
+      var cop3 = winterEur / 3;
+      extra = "<span>Gleiche Wärme mit Split-Klima (COP 3): <strong>" + fmtEur(cop3) + "</strong> → <strong>" + fmtEur(winterEur - cop3) + "</strong> Ersparnis.</span>";
+    }} else {{
+      extra = "<span>Tageskosten bei " + h.toString().replace(".", ",") + " h Laufzeit: <strong>" + fmtEur(dayEur) + " / Tag</strong>.</span>";
+    }}
+    outBox.innerHTML = "Monat (30 Tage): <strong>" + fmtEur(monthEur) + "</strong> · 5-Monats-Winter: <strong>" + fmtEur(winterEur) + "</strong><br>" + extra;
+  }}
+  document.querySelectorAll(".go-preset-btn").forEach(function(btn){{
+    btn.addEventListener("click", function(){{
+      document.querySelectorAll(".go-preset-btn").forEach(function(b){{ b.classList.remove("is-active"); }});
+      btn.classList.add("is-active");
+      activeMode = btn.getAttribute("data-preset-mode") || "heat";
+      if (wIn) wIn.value = btn.getAttribute("data-preset-w") || "2000";
+      if (hIn) hIn.value = btn.getAttribute("data-preset-h") || "4";
+      updateInstantCalc();
+    }});
+  }});
+  [wIn, hIn, cIn].forEach(function(el){{
+    if (el) el.addEventListener("input", updateInstantCalc);
+  }});
   function normCode(raw) {{
     var d = String(raw || "").replace(/[^0-9]/g, "");
     if (!d) return "";

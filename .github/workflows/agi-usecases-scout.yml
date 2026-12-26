@@ -45,5 +45,6 @@ jobs:
           if ! gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q '[0-9]'; then
             gh pr create --base main --head "$BRANCH" \
               --title "chore(agiscorecard): New primary-source AI agent use-case candidates" \
-              --body "Automated deterministic scout (HN Algolia + D1 community submissions). Review primary URLs and add failure modes before promoting any item into \`sites/agiscorecard/data/use-cases.json\`."
+              --body "Automated deterministic scout (HN Algolia + D1 community submissions). Review primary URLs and add failure modes before promoting any item into \`sites/agiscorecard/data/use-cases.json\`." \
+              || echo "::notice::Candidate branch pushed; open PR manually at https://github.com/${GITHUB_REPOSITORY}/pull/new/${BRANCH} (Actions createPullRequest disabled in repo settings)."
           fi

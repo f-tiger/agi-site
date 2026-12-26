@@ -125,7 +125,7 @@ export async function handlePreflightPreview(request, fetchImpl = fetch) {
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
-          'User-Agent': 'baipiaoji-submit-preflight/1.0',
+          'User-Agent': 'baipiaoji-submit-preflight/1.0 (FleetAnalyticsProbe/1.0)',
           'X-Probe': 'bpj-preflight-proxy',
         },
         body: JSON.stringify({ url: target.origin }),

@@ -37,11 +37,36 @@ export const RULE_SPECS = [
     description: '01-Allow-AI-Search-And-Probes',
     action: 'skip',
     verifiedBot: true,
-    userAgents: ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'FleetAnalyticsProbe', 'Web3Workbench-growth-healthbot', 'agi-site-workbench-healthbot', 'agi-site-deploy-selfcheck', 'buysomething-deploy-selfcheck-bot'],
+    userAgents: [
+      'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User',
+      'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot',
+      'Redditbot', 'Twitterbot', 'Slackbot', 'Discordbot', 'TelegramBot',
+      'LinkedInBot', 'WhatsApp', 'facebookexternalhit', 'camo', 'IndexNow',
+      'baipiaoji-submit-preflight', 'bpj-ci-selfcheck',
+      'FleetAnalyticsProbe', 'Web3Workbench-growth-healthbot',
+      'agi-site-workbench-healthbot', 'agi-site-deploy-selfcheck',
+      'buysomething-deploy-selfcheck-bot'
+    ],
     queries: ['__probe=1'],
-    pathPrefixes: ['/api/webhooks/', '/api/mcp/', '/mcp/', '/.well-known/'],
+    pathPrefixes: [
+      '/api/webhooks/', '/api/mcp/', '/mcp/', '/.well-known/',
+      '/badge/', '/og-image', '/api/audit', '/api/preflight-preview'
+    ],
     paths: [
       '/api/mcp', '/mcp', '/llms.txt', '/llms-full.txt', '/robots.txt', '/sitemap.xml',
+      '/skill.md', '/SKILL.md', '/for-agents.md', '/index.md', '/cn.md',
+      '/use-cases.json', '/use-cases.md', '/use-cases-feed.xml', '/feed.xml',
+      '/data.json', '/pricing.md', '/limits.json',
+      '/16507d8e1997c4be371f5fbaf7ac1985.txt',
+      '/eff219820305c3a59bff78b81c57ffe9.txt',
+      '/dc2860e32f47689a11c7bc07a21f6ffb.txt',
+      '/0252657e77641154c50b39045dc829f8.txt',
+      '/816f437725e9d52bb812b43e1a9a6da4.txt',
+      '/03d43ec23401d347f61efae83b769f8f.txt',
+      '/ffa7fb31bd263092fb0de6d66702afd1.txt',
+      '/52ffc803781c1d19da8ebcb389ca4904.txt',
+      '/0f74dbb0390c418e07ceaf696f0aad88.txt',
+      '/fdbfa4b38443d799aba748f3be1d5221.txt',
       '/api/account-fleet',
       '/api/webhook', '/api/pack/webhook', '/api/tradetwin/webhook',
       '/api/skillshield/mcp', '/api/startup-mcp', '/api/trade-mcp', '/api/video-mcp', '/api/home-mcp'

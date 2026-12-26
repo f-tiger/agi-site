@@ -29,10 +29,10 @@ p('workflowcost','WorkflowCost','agi',5,'Forecast AI workflow costs and calculat
 }]),
 p('querysprint-projects','QuerySprint Projects','agi',6,'Run original SQLite projects in your browser and compare results with explained solutions.',[],{kind:'sql'}),
 p('job-evidence','JobEvidence','agi',6,'Map role requirements to real projects, sources and observed results.',[f('role','Target role','Junior operations analyst'),table('mapping','Requirement evidence map','requirement,evidence,source,result\nSQL joins,Original order analysis,portfolio/orders.sql,Found three unmatched orders\nStakeholder communication,,,')]),
-p('scamchecklist','ScamChecklist','agi',6,'Create a verification checklist from observable warning signals.',[['urgency','Artificial urgency'],['payment','Unusual payment demand'],['secret','Requests for passwords or codes'],['link','Unexpected links or attachments'],['identity','Unverified sender identity'],['remote','Remote-access request']].map(([k,l])=>select(k,l,k==='urgency'?'yes':'no',[['yes','Present'],['no','Not reported']]))),
-p('puzzleclub','PuzzleClub','agi',7,'Play an original daily 4 × 4 puzzle with one verified solution and share your result.',[],{kind:'puzzle'}),
-p('classroompuzzles','ClassroomPuzzles','agi',7,'Generate original printable number puzzles and a separate answer sheet for your class.',[],{kind:'classroom'}),
-p('embedpuzzles','EmbedPuzzles','agi',7,'Generate a self-contained interactive puzzle embed for a website or classroom page.',[],{kind:'embed'})
+p('scamchecklist','ScamChecklist','agi',6,'Create a verification checklist from observable warning signals.',[['urgency','Artificial urgency'],['payment','Unusual payment demand'],['secret','Requests for passwords or codes'],['link','Unexpected links or attachments'],['identity','Unverified sender identity'],['remote','Remote-access request']].map(([k,l])=>select(k,l,k==='urgency'?'yes':'no',[['yes','Present'],['no','Not reported']])),{noindex:true}),
+p('puzzleclub','PuzzleClub','agi',7,'Play an original daily 4 × 4 puzzle with one verified solution and share your result.',[],{kind:'puzzle',noindex:true}),
+p('classroompuzzles','ClassroomPuzzles','agi',7,'Generate original printable number puzzles and a separate answer sheet for your class.',[],{kind:'classroom',noindex:true}),
+p('embedpuzzles','EmbedPuzzles','agi',7,'Generate a self-contained interactive puzzle embed for a website or classroom page.',[],{kind:'embed',noindex:true})
 ];
 // Tools a site builds itself (not by this workbench builder) that can still be saved to that site's member workspace.
 // Only id/name/site/urls: the member page lists them, the member API accepts them for saving, nothing here builds a page.

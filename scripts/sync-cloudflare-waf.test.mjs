@@ -66,6 +66,51 @@ test('every registered MCP remote and repo payment webhook is skipped', () => {
   for (const path of hooks) assert.equal(evaluate({ua: 'Creem-Webhook/1.0', path, asn: 16509}), 'skip', path);
 });
 
+test('external distribution surfaces, social unfurlers, GitHub camo badges, IndexNow keys, and founder preflight skip cloud-ASN challenge', () => {
+  // Every IndexNow key file tracked anywhere in the repo must never be challenged on AWS/GCP/Azure ASNs.
+  const tracked = execFileSync('git', ['ls-files', 'sites'], {cwd: root, encoding: 'utf8'}).split('\n').filter(Boolean);
+  const keyFiles = [...new Set(
+    tracked
+      .map(f => f.split('/').at(-1))
+      .filter(name => /^[0-9a-f]{32}\.txt$/.test(name))
+      .map(name => '/' + name)
+  )];
+  const bpjKey = '/' + readFileSync(root + 'sites/baipiaoji/data/indexnow-key.txt', 'utf8').trim() + '.txt';
+  keyFiles.push(bpjKey);
+  assert.ok(keyFiles.length >= 6, keyFiles.join());
+  for (const path of keyFiles) {
+    assert.equal(evaluate({ua: 'Mozilla/5.0 (compatible; IndexNow/1.0)', path, asn: 16509}), 'skip', path);
+    assert.equal(evaluate({ua: 'node', path, asn: 15169}), 'skip', path);
+  }
+
+  // Public agent/skill/dataset/RSS/badge/OG/preflight paths must return skip even for bare curl on cloud ASNs.
+  for (const path of [
+    '/badge/agi-2027.svg', '/badge/scorecard.svg', '/og-image.png',
+    '/skill.md', '/SKILL.md', '/for-agents.md', '/use-cases.json', '/use-cases.md',
+    '/use-cases-feed.xml', '/feed.xml', '/data.json', '/pricing.md', '/limits.json',
+    '/api/audit', '/api/preflight-preview'
+  ]) {
+    assert.equal(evaluate({ua: 'curl/8.5.0', path, asn: 15169}), 'skip', path);
+  }
+
+  // Social unfurlers, GitHub camo proxy, and BaiPiaoJi preflight Worker on AWS/GCP must skip challenge on HTML pages too.
+  for (const ua of [
+    'Mozilla/5.0 (compatible; Redditbot/1.0; +http://www.reddit.com/feedback)',
+    'Twitterbot/1.0',
+    'Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)',
+    'Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)',
+    'TelegramBot (like TwitterBot)',
+    'LinkedInBot/1.0',
+    'WhatsApp/2.24.1',
+    'facebookexternalhit/1.1',
+    'github-camo (a1b2c3d4)',
+    'baipiaoji-submit-preflight/1.0 (FleetAnalyticsProbe/1.0)',
+    'bpj-ci-selfcheck/1.0'
+  ]) {
+    assert.equal(evaluate({ua, path: '/tariff-shock-index.html', asn: 16509}), 'skip', ua);
+  }
+});
+
 test('no shipped public path is blocked by the scanner path patterns', () => {
   const block = RULE_SPECS[1];
   const files = execFileSync('git', ['ls-files', 'sites'], {cwd: root, encoding: 'utf8'}).split('\n').filter(Boolean)

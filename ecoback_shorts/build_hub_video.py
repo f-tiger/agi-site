@@ -47,16 +47,81 @@ W, H = 1920, 1080
 
 # Exact desktop browser stage placement inside 1920x1080 broadcast studio shell (ZERO caption overlap)
 STAGE_X, STAGE_Y = 128, 94
+from tools.fleet.youtube_bofu_packager import (
+    audit_youtube_title,
+    compile_bofu_description,
+    format_timestamp_mmss,
+    render_creator_bofu_thumbnail_png,
+)
+
 STAGE_W, STAGE_H = 1664, 870
 
-HUB_TITLE = "444 € vs. 148 € im Winter: Alle 3 EcoBack Heiz- & Feuchte-Rechner live im Test (2027)"
-HUB_DESCRIPTION = """ALLE KOSTENLOSEN RECHNER AUS UNSEREN SHORTS (ohne Anmeldung, 100 % kostenlos):
+HUB_TITLE = "Ich habe 444 € vs. 148 € Heiz- & Entfeuchter-Kosten getestet [2027]"
+
+TOPIC_PRESETS: dict[str, dict[str, object]] = {
+    "hub": {
+        "title": HUB_TITLE,
+        "primary_url": "https://getecoback.com/go-youtube",
+        "primary_cta_line": "📲 ALLE KOSTENLOSEN RECHNER AUS UNSEREN SHORTS (ohne Anmeldung, 100 % kostenlos):",
+        "thumb_headline": "444 € vs. 148 €",
+        "thumb_subheadline": "ECHTE WINTER-RECHNER",
+        "thumb_kicker": "PRAXIS-CHECK 2027",
+        "thumb_left": ("HEIZLÜFTER (COP 1)", "444 € / Winter"),
+        "thumb_right": ("SPLIT-KLIMA (COP 3)", "148 € / Winter"),
+        "chapter_labels": [
+            "444 € vs. 148 € Winter-Überblick & Direktlinks",
+            "Heizkosten-Vergleich live (37 ct/kWh)",
+            "Feuchte, Taupunkt & 10-°C-Keller-Entfeuchter live",
+            "Rechner-Nummer direkt ohne Anmeldung starten",
+        ],
+    },
+    "tco_keller_10c": {
+        "title": "Ich habe 12 Entfeuchter bei 10 °C (361 € vs. 120 €) getestet [2027]",
+        "primary_url": "https://getecoback.com/tco-youtube",
+        "primary_cta_line": "📲 10-°C-KELLER 3-JAHRES-TCO BESTENLISTE (live mit eigenem ct/kWh-Tarif):",
+        "thumb_headline": "361 € vs. 120 €",
+        "thumb_subheadline": "10 °C KELLER-TCO CHECK",
+        "thumb_kicker": "12 GERÄTE GEPRÜFT",
+        "thumb_left": ("30-°C-PROSPEKTGERÄT", "361 € / 3 Jahre"),
+        "thumb_right": ("10-°C-EFFIZIENZGERÄT", "120 € / 3 Jahre"),
+        "chapter_labels": [
+            "Warum 30-°C-Prospektdaten im 10-°C-Keller täuschen",
+            "Strompreis-Hebel live mit 37 ct/kWh prüfen",
+            "Taupunkt, Schimmelgrenze & Adsorption vs. Kompressor",
+            "3-Jahres-TCO Bestenliste direkt im Browser öffnen",
+        ],
+    },
+    "heizkosten_444_vs_148": {
+        "title": "Ich habe Heizlüfter vs. Split-Klima (444 € vs. 148 €) geprüft [2027]",
+        "primary_url": "https://getecoback.com/guide/heizkosten-vergleich-rechner.html",
+        "primary_cta_line": "📲 HEIZKOSTEN-VERGLEICHSRECHNER (Heizlüfter vs. Infrarot vs. Split-Klima):",
+        "thumb_headline": "444 € vs. 148 €",
+        "thumb_subheadline": "COP 1 vs. COP 3 RECHNER",
+        "thumb_kicker": "37 ct/kWh LIVE-TEST",
+        "thumb_left": ("2.000 W HEIZLÜFTER", "444 € / Winter"),
+        "thumb_right": ("SPLIT-KLIMA (COP 3)", "148 € / Winter"),
+        "chapter_labels": [
+            "444 € vs. 148 € bei gleicher Wärmemenge im Winter",
+            "Eigener ct/kWh-Tarif & Heizstunden live im Rechner",
+            "Feuchte- & Taupunkt-Nebeneffekt im kalten Zimmer",
+            "Kostenlosen Vergleichsrechner sofort ohne Login nutzen",
+        ],
+    },
+}
+
+HUB_DESCRIPTION = """📲 ALLE KOSTENLOSEN RECHNER AUS UNSEREN SHORTS (ohne Anmeldung, 100 % kostenlos):
 https://getecoback.com/go-youtube
 
-Direkte Rechner-Links aus dem Live-Test (klickbar):
-• 0:12 Heizlüfter, Infrarot oder Split-Klima (444 € vs. 148 €): https://getecoback.com/guide/heizkosten-vergleich-rechner.html
-• 0:28 Feuchte, Taupunkt & 10-°C-Keller-Entfeuchter live: https://getecoback.com/feuchte-entfeuchtung.html
-• 0:44 Alle Shorts-Rechner nach Nummer (#23, #22 ...): https://getecoback.com/go-youtube
+⏱️ Kapitel / Key Moments:
+00:00 444 € vs. 148 € Winter-Überblick & Direktlinks
+00:12 Heizkosten-Vergleich live (37 ct/kWh)
+00:28 Feuchte, Taupunkt & 10-°C-Keller-Entfeuchter live
+00:44 Rechner-Nummer direkt ohne Anmeldung starten
+
+🔗 Direkte Rechner-Links aus dem Live-Test (klickbar):
+• 3-Jahres-TCO Bestenliste (12 Luftentfeuchter): https://getecoback.com/tco-youtube
+• Heizlüfter, Infrarot oder Split-Klima (444 € vs. 148 €): https://getecoback.com/guide/heizkosten-vergleich-rechner.html
+• Feuchte, Taupunkt & 10-°C-Keller-Entfeuchter live: https://getecoback.com/feuchte-entfeuchtung.html
 • Smarte Heizkörperthermostate & Ventil-Check (M30 x 1,5): https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html
 • Stromkosten-Rechner mit eigenem Tarif (ct/kWh): https://getecoback.com/guide/stromkosten-rechner.html
 
@@ -519,8 +584,9 @@ def _compose_scene1_cinema(
     dur_sec: float,
     out_mp4: Path,
     work_dir: Path,
+    cover_png: Path | None = None,
 ) -> None:
-    """Compose Scene 1: 2 real 16:9 Veo shots cut at midpoint + broadcast lower-third."""
+    """Compose Scene 1: optional 0.55s high-contrast cover card (403 thumbnail fallback) + 2 real 16:9 Veo shots."""
     raw_bg = work_dir / "scene1_bg.mp4"
     if len(veo_clips) >= 2:
         half = dur_sec / 2.0
@@ -559,18 +625,36 @@ def _compose_scene1_cinema(
     else:
         _render_offline_cinema_fallback_mp4(dur_sec, raw_bg)
 
-    subprocess.run(
-        [
-            "ffmpeg", "-v", "error", "-y",
-            "-i", str(raw_bg),
-            "-loop", "1", "-framerate", str(FPS), "-t", f"{dur_sec:.3f}", "-i", str(overlay_png),
-            "-filter_complex", "[0:v][1:v]overlay=0:0:shortest=1,format=yuv420p[v]",
-            "-map", "[v]", "-t", f"{dur_sec:.3f}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
-            str(out_mp4),
-        ],
-        check=True,
-    )
+    if cover_png is not None and cover_png.is_file():
+        subprocess.run(
+            [
+                "ffmpeg", "-v", "error", "-y",
+                "-i", str(raw_bg),
+                "-loop", "1", "-framerate", str(FPS), "-t", f"{dur_sec:.3f}", "-i", str(overlay_png),
+                "-loop", "1", "-framerate", str(FPS), "-t", "0.60", "-i", str(cover_png),
+                "-filter_complex",
+                f"[0:v][1:v]overlay=0:0:shortest=1[base];"
+                f"[2:v]scale={W}:{H}:flags=lanczos[cov];"
+                f"[base][cov]overlay=0:0:enable='lt(t,0.55)',format=yuv420p[v]",
+                "-map", "[v]", "-t", f"{dur_sec:.3f}",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
+                str(out_mp4),
+            ],
+            check=True,
+        )
+    else:
+        subprocess.run(
+            [
+                "ffmpeg", "-v", "error", "-y",
+                "-i", str(raw_bg),
+                "-loop", "1", "-framerate", str(FPS), "-t", f"{dur_sec:.3f}", "-i", str(overlay_png),
+                "-filter_complex", "[0:v][1:v]overlay=0:0:shortest=1,format=yuv420p[v]",
+                "-map", "[v]", "-t", f"{dur_sec:.3f}",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
+                str(out_mp4),
+            ],
+            check=True,
+        )
 
 
 def _compose_browser_stage_scene(
@@ -663,29 +747,65 @@ def _build_qa_contact_sheet(
     return {"frames": luma_stats, "min_std": round(min_std, 1), "contact_sheet": str(out_sheet), "thumbnail": str(out_thumb)}
 
 
-def _fmt_mmss(sec: float) -> str:
-    s = max(0, int(round(sec)))
-    return f"{s // 60}:{s % 60:02d}"
+def build_dynamic_chapters(scene_starts: list[float], topic: str = "hub") -> tuple[str, list[dict]]:
+    """Build YouTube/Google Key-Moments chapter block guaranteed to start at 00:00."""
+    preset = TOPIC_PRESETS.get(topic, TOPIC_PRESETS["hub"])
+    labels = list(preset["chapter_labels"])  # type: ignore[arg-type]
+    defaults = [0.0, 14.0, 32.0, 48.0]
+    chapters: list[dict] = []
+    lines: list[str] = []
+    prev = -10
+    for i, lbl in enumerate(labels):
+        st = scene_starts[i] if i < len(scene_starts) else defaults[min(i, len(defaults) - 1)]
+        sec = 0 if i == 0 else max(prev + 10, int(round(st)))
+        ts = "00:00" if i == 0 else format_timestamp_mmss(sec)
+        clean_lbl = str(lbl).strip()
+        chapters.append({"index": i, "start_sec": sec, "timestamp": ts, "label": clean_lbl})
+        lines.append(f"{ts} {clean_lbl}")
+        prev = sec
+    return "\n".join(lines), chapters
 
 
-def build_hub_description(scene_starts: list[float]) -> str:
-    """Build clickable above-the-fold YouTube description with exact native video chapters."""
-    t0 = _fmt_mmss(scene_starts[0] if len(scene_starts) > 0 else 0.0)
-    t1 = _fmt_mmss(scene_starts[1] if len(scene_starts) > 1 else 14.0)
-    t2 = _fmt_mmss(scene_starts[2] if len(scene_starts) > 2 else 32.0)
-    t3 = _fmt_mmss(scene_starts[3] if len(scene_starts) > 3 else 48.0)
-    return (
-        "ALLE KOSTENLOSEN RECHNER AUS UNSEREN SHORTS (ohne Anmeldung, 100 % kostenlos):\n"
-        "https://getecoback.com/go-youtube\n\n"
-        "Kapitel & direkte Rechner-Links aus dem Live-Test (klickbar):\n"
-        f"{t0} Übersicht: 444 € vs. 148 € im Winter\n"
-        f"{t1} Heizkosten-Vergleich live (37 ct/kWh): https://getecoback.com/guide/heizkosten-vergleich-rechner.html\n"
-        f"{t2} Feuchte, Taupunkt & 10-°C-Entfeuchter live: https://getecoback.com/feuchte-entfeuchtung.html\n"
-        f"{t3} Alle Shorts-Rechner nach Nummer (#23, #22 ...): https://getecoback.com/go-youtube\n\n"
-        "Weitere kostenlose EcoBack-Rechner:\n"
-        "• Smarte Heizkörperthermostate & Ventil-Check (M30 x 1,5): https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html\n"
-        "• Stromkosten-Rechner mit eigenem Tarif (ct/kWh): https://getecoback.com/guide/stromkosten-rechner.html\n\n"
-        "Transparenz: Alle Berechnungen nutzen echte DACH-Tarife (ct/kWh), Bauphysik-Richtwerte und reale Raumtemperaturen statt geschönter 30-°C-Prospektdaten.\n"
+def build_hub_description(scene_starts: list[float], topic: str = "hub") -> str:
+    """Build clickable above-the-fold YouTube description with exact 00:00 native video chapters."""
+    preset = TOPIC_PRESETS.get(topic, TOPIC_PRESETS["hub"])
+    _, chapters_meta = build_dynamic_chapters(scene_starts, topic=topic)
+    return compile_bofu_description(
+        lead_cta_line=str(preset["primary_cta_line"]),
+        primary_url=str(preset["primary_url"]),
+        chapters=chapters_meta,
+        tool_links=[
+            ("3-Jahres-TCO Bestenliste (12 Luftentfeuchter)", "https://getecoback.com/tco-youtube"),
+            ("Heizkosten-Vergleich live (37 ct/kWh)", "https://getecoback.com/guide/heizkosten-vergleich-rechner.html"),
+            ("Feuchte, Taupunkt & 10-°C-Entfeuchter live", "https://getecoback.com/feuchte-entfeuchtung.html"),
+            ("Alle Shorts-Rechner nach Nummer (#23, #22 ...)", "https://getecoback.com/go-youtube"),
+            ("Smarte Heizkörperthermostate & Ventil-Check (M30 x 1,5)", "https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html"),
+            ("Stromkosten-Rechner mit eigenem Tarif (ct/kWh)", "https://getecoback.com/guide/stromkosten-rechner.html"),
+        ],
+        methodology_note=(
+            "Alle Berechnungen nutzen echte DACH-Tarife (ct/kWh), Bauphysik-Richtwerte "
+            "und reale Raumtemperaturen statt geschönter 30-°C-Prospektdaten."
+        ),
+    )
+
+
+def render_topic_bofu_thumbnail(out_png: Path, topic: str = "hub") -> dict:
+    """Render high-contrast 1280x720 Creator-Style BOFU thumbnail for the selected topic preset."""
+    preset = TOPIC_PRESETS.get(topic, TOPIC_PRESETS["hub"])
+    left_lbl, left_val = preset["thumb_left"]  # type: ignore[misc]
+    right_lbl, right_val = preset["thumb_right"]  # type: ignore[misc]
+    return render_creator_bofu_thumbnail_png(
+        {
+            "hero_number": str(preset["thumb_headline"]),
+            "headline": str(preset["thumb_subheadline"]),
+            "badge_tag": str(preset["thumb_kicker"]),
+            "analyst_tag": "ECOBACK LAB · DE",
+            "left_label": str(left_lbl),
+            "left_val": str(left_val),
+            "right_label": str(right_lbl),
+            "right_val": str(right_val),
+        },
+        out_png,
     )
 
 
@@ -694,12 +814,24 @@ def build_hub_video(
     *,
     allow_fallback: bool = False,
     offline: bool = False,
+    topic: str = "hub",
 ) -> dict:
-    """Render the complete v2 1920x1080 Broadcast Cinema + Live Browser Related-Video Hub MP4."""
+    """Render the complete v2 1920x1080 Broadcast Cinema + Live Browser 16:9 BOFU MP4."""
+    if topic not in TOPIC_PRESETS:
+        raise ValueError(f"Unknown topic {topic!r}; choose from {sorted(TOPIC_PRESETS)}")
+    preset = TOPIC_PRESETS[topic]
+    title_str = str(preset["title"])
+    title_audit = audit_youtube_title(title_str, fmt="long_form_bofu")
+    if not title_audit["passed"]:
+        raise RuntimeError(f"BOFU title failed Grizzle audit: {title_audit}")
+
     out_dir.mkdir(parents=True, exist_ok=True)
-    final_mp4 = out_dir / "ecoback_related_hub_16x9.mp4"
+    mp4_name = "ecoback_related_hub_16x9.mp4" if topic == "hub" else f"ecoback_bofu_{topic}_16x9.mp4"
+    final_mp4 = out_dir / mp4_name
     qa_sheet = out_dir / "hub_qa_contact_sheet.jpg"
     thumb_jpg = out_dir / "hub_thumb.jpg"
+    bofu_thumb_png = out_dir / "ecoback_hub_thumbnail_1280x720.png"
+    render_topic_bofu_thumbnail(bofu_thumb_png, topic=topic)
 
     with tempfile.TemporaryDirectory(prefix="ecoback_hub_v2_") as tmp:
         wdir = Path(tmp)
@@ -719,8 +851,8 @@ def build_hub_video(
             )
             samples, _ = sf.read(wav, dtype="float32")
             samples = _trim_silence(samples)
-            lead = np.zeros(int((0.28 if idx == 0 else 0.22) * SAMPLE_RATE), dtype=np.float32)
-            tail = np.zeros(int((0.55 if idx == len(mp3s) - 1 else 0.38) * SAMPLE_RATE), dtype=np.float32)
+            lead = np.zeros(int((0.28 if idx == 0 else 0.22) * SAMPLE_RATE), dtype="float32")
+            tail = np.zeros(int((0.55 if idx == len(mp3s) - 1 else 0.38) * SAMPLE_RATE), dtype="float32")
             chunk = np.concatenate([lead, samples, tail])
             dur = len(chunk) / SAMPLE_RATE
             scene_starts.append(cursor)
@@ -756,7 +888,7 @@ def build_hub_video(
 
             if scene["mode"] == "veo_cinema":
                 render_cinema_lower_third_png(scene, idx, overlay_png)
-                _compose_scene1_cinema(veo_clips, overlay_png, dur, seg_mp4, wdir)
+                _compose_scene1_cinema(veo_clips, overlay_png, dur, seg_mp4, wdir, cover_png=bofu_thumb_png)
                 scene_modes[scene["id"]] = f"veo_16x9_x{len(veo_clips)}" if veo_clips else "offline_fallback"
             else:
                 render_browser_stage_overlay_png(scene, idx, overlay_png)
@@ -808,12 +940,16 @@ def build_hub_video(
         raise RuntimeError(f"Hub video duration out of range: {total_dur:.2f}s")
 
     qa = _build_qa_contact_sheet(final_mp4, scene_intervals, qa_sheet, thumb_jpg)
+    _, chapters_meta = build_dynamic_chapters(scene_starts, topic=topic)
 
     meta = {
-        "pipeline_version": "hub-v2-veo-live-browser",
+        "pipeline_version": "hub-v2-veo-live-browser-bofu",
+        "topic": topic,
         "video_path": str(final_mp4),
         "contact_sheet_path": str(qa_sheet),
-        "thumbnail_path": str(thumb_jpg),
+        "thumbnail_path": str(bofu_thumb_png),
+        "veo_frame_thumbnail_path": str(thumb_jpg),
+        "baked_intro_cover_sec": 0.55,
         "width": W,
         "height": H,
         "duration_sec": round(total_dur, 2),
@@ -822,8 +958,10 @@ def build_hub_video(
         "live_browser_scenes": live_browser_scenes,
         "scene_modes": scene_modes,
         "qa": qa,
-        "title": HUB_TITLE,
-        "description": build_hub_description(scene_starts),
+        "title": title_str,
+        "title_audit": title_audit,
+        "chapters": chapters_meta,
+        "description": build_hub_description(scene_starts, topic=topic),
         "scene_starts": [round(s, 2) for s in scene_starts],
         "tags": ["Energiesparen", "Heizkosten sparen", "Stromkosten Rechner", "Luftentfeuchter", "EcoBack"],
     }
@@ -859,26 +997,31 @@ def upload_hub_video(meta: dict) -> tuple[str, str]:
         _, resp = req.next_chunk()
     vid = resp["id"]
 
-    # Best-effort custom thumbnail upload from real Veo cinema frame (non-fatal if channel/scope restricts)
+    # Best-effort custom thumbnail upload; baked 0.55s intro cover guarantees crisp visual hook even on HTTP 403
     thumb = Path(meta.get("thumbnail_path") or "")
     if thumb.is_file():
+        mime = "image/png" if thumb.suffix.lower() == ".png" else "image/jpeg"
         try:
             youtube.thumbnails().set(
                 videoId=vid,
-                media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg"),
+                media_body=MediaFileUpload(str(thumb), mimetype=mime),
             ).execute()
-            print(f"Uploaded custom 16:9 thumbnail for {vid}")
+            print(f"Uploaded custom 16:9 BOFU thumbnail for {vid}")
         except Exception as exc:
-            print(f"Non-fatal: custom thumbnail upload skipped ({exc})")
+            print(
+                f"Non-fatal: custom thumbnail upload skipped ({exc}); "
+                "baked 0.55s Creator-Style cover intro is active inside MP4 stream."
+            )
 
     return vid, f"https://www.youtube.com/watch?v={vid}"
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build (and optionally upload) v2 16:9 Veo + Live-Browser Related-Video Hub")
+    parser = argparse.ArgumentParser(description="Build (and optionally upload) v2 16:9 Veo + Live-Browser BOFU Hub/Search Video")
     parser.add_argument("--out-dir", type=Path, default=Path("/tmp/ecoback-hub-video"))
+    parser.add_argument("--topic", choices=sorted(TOPIC_PRESETS), default="hub", help="BOFU topic preset (hub or single-topic search video)")
     parser.add_argument("--dry-run", action="store_true", help="Render only; do not upload to YouTube")
-    parser.add_argument("--upload", action="store_true", help="Upload rendered 16:9 Hub video to YouTube (requires Veo + 3 live browser scenes)")
+    parser.add_argument("--upload", action="store_true", help="Upload rendered 16:9 video to YouTube (requires Veo + 3 live browser scenes)")
     parser.add_argument("--allow-fallback", action="store_true", help="Allow offline/fallback visuals (only for local dry-run tests)")
     parser.add_argument("--offline", action="store_true", help="Skip Vertex AI Veo & Playwright (implies --allow-fallback, forbids --upload)")
     args = parser.parse_args()
@@ -887,14 +1030,14 @@ def main() -> None:
         raise SystemExit("ERROR: --offline cannot be combined with --upload")
 
     allow_fb = bool(args.allow_fallback or args.offline)
-    meta = build_hub_video(args.out_dir, allow_fallback=allow_fb, offline=args.offline)
+    meta = build_hub_video(args.out_dir, allow_fallback=allow_fb, offline=args.offline, topic=args.topic)
     print(
-        f"Rendered v2 16:9 Related-Video Hub: {meta['video_path']} "
+        f"Rendered v2 16:9 BOFU Video ({args.topic}): {meta['video_path']} "
         f"({meta['duration_sec']}s, veo_clips={meta['veo_clip_count']}, live_browser_scenes={meta['live_browser_scenes']})"
     )
     if args.upload and not args.dry_run:
         vid, url = upload_hub_video(meta)
-        print(f"PUBLISHED RELATED-VIDEO HUB: {url} (set repo var YOUTUBE_RELATED_VIDEO_ID={vid} and link as Related Video in YouTube Studio)")
+        print(f"PUBLISHED 16:9 BOFU VIDEO ({args.topic}): {url} (set repo var YOUTUBE_RELATED_VIDEO_ID={vid} and link as Related Video in YouTube Studio)")
 
 
 if __name__ == "__main__":
