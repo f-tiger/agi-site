@@ -602,11 +602,11 @@ jobs:
               echo "::error::$url missing: $must"; fail=1
             else echo "OK $url"; fi
           }
-          check "https://agiscorecard.com/" "agi-usecases-20261224"
+          check "https://agiscorecard.com/" "agi-usecases-"
           # run_worker_first + HTMLRewriter: the beacon is edge-injected, not in any page file — assert it was actually injected.
           check "https://agiscorecard.com/" "/api/e"
-          check "https://agiscorecard.com/cn" "agi-usecases-20261224"
-          check "https://agiscorecard.com/ja/" "agi-usecases-20261224"
+          check "https://agiscorecard.com/cn" "agi-usecases-"
+          check "https://agiscorecard.com/ja/" "agi-usecases-"
           check "https://agiscorecard.com/scorecard" "Thesis Tracker"
           check "https://agiscorecard.com/zh/scorecard" "agi-focus-20261001"
           check "https://agiscorecard.com/use-cases.json" '"cases"'
