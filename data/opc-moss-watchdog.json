@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-26T06:03:21Z",
+  "generated_at": "2026-12-26T07:58:31Z",
   "severity": "RED",
   "moss_wakeup_recommended": true,
   "emergency_takeover_authorized": true,
@@ -9,7 +9,7 @@
   ],
   "wakeup_reasons": [
     "CHAMBER_STALLED_48H: ['rainmaker_2100', 'ic_supervisor_2200']",
-    "CRO_KPI_MISS_STREAK:streak=3,ceiling=A+",
+    "CRO_KPI_MISS_STREAK:streak=3,ceiling=C",
     "STAGNATION_14D_AUTO_PIVOT:['E3_thedollscout_us', 'E4_buysomething_sourceradar']"
   ],
   "constitution_check": {
@@ -27,17 +27,17 @@
     "chambers": {
       "rainmaker_2100": {
         "last_seen_utc": "2026-12-23T23:18:04Z",
-        "age_hours": 54.75,
+        "age_hours": 56.67,
         "status": "STALLED_48H"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-23T09:05:56Z",
-        "age_hours": 68.96,
+        "age_hours": 70.88,
         "status": "STALLED_48H"
       },
       "morning_cro_0700": {
         "last_seen_utc": "2026-12-26T05:57:31Z",
-        "age_hours": 0.1,
+        "age_hours": 2.02,
         "status": "HEALTHY"
       }
     },
@@ -106,7 +106,7 @@
     "overdue_open_bets": [
       "eco-akku-heizluefter-1225"
     ],
-    "combat_desk_age_hours": 0.1,
+    "combat_desk_age_hours": 2.02,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
     "charter_regression_detail": "insufficient_elapsed_days"
@@ -163,21 +163,21 @@
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-26T06:03:17Z",
+    "generated_at": "2026-12-26T07:58:26Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
-    "p1_high": 9,
+    "p1_high": 8,
     "top_autonomous_action_id": "CRO_ECO_LOW_DP_CLICK_SHARE"
   },
   "cro_coo_scorecard": {
     "checked": true,
-    "generated_at": "2026-12-26T06:03:16Z",
-    "final_kpi_score": 55.9,
-    "final_grade": "C-",
-    "recommended_grade_ceiling": "A+",
+    "generated_at": "2026-12-26T07:58:26Z",
+    "final_kpi_score": 25.4,
+    "final_grade": "F",
+    "recommended_grade_ceiling": "C",
     "kpi_miss_streak_days": 3,
     "active_engines_7d": 10,
-    "mandatory_consequence_action": "OFFER_OR_CHANNEL_PIVOT_REQUIRED",
+    "mandatory_consequence_action": "PAUSE_OUTBOUND_AND_REPAIR_REPUTATION",
     "hard_caps": {
       "zero_ops_output_24h": false,
       "zero_micro_ui_cap_violated_24h": false,
@@ -185,7 +185,7 @@
       "video_tunnel_vision_violated_24h": false,
       "stagnation_auto_pivot_triggered": true,
       "stagnation_repeating_without_pivot": false,
-      "reputation_anti_slop_breaker_tripped": false,
+      "reputation_anti_slop_breaker_tripped": true,
       "redline_breach": false,
       "weekly_ship_loudly_missed_7d": false
     },
@@ -193,15 +193,15 @@
   },
   "experiment_ledger": {
     "checked": true,
-    "total_campaigns": 24,
+    "total_campaigns": 28,
     "due_t7_count": 0,
     "graded_due_t7_count": 0,
     "closure_rate_pct": 100.0,
-    "atomized_launches_7d": 2
+    "atomized_launches_7d": 3
   },
   "rsi_company_os": {
     "ratchet_ok": true,
-    "ratchet_checked_rules": 71,
+    "ratchet_checked_rules": 73,
     "ratchet_failures": [],
     "furnace_runtime": {
       "framework_repo": "f-tiger/evolutionary-furnace",

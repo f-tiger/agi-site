@@ -1,7 +1,7 @@
 # MOSS (Evolutionary Furnace V4 · Evergreen) RSI CEO 每日商业胜率复盘与基因进化报告
 
-- **复盘时间 (UTC)**：`2026-12-26T06:03:20Z` | **演化炉实时热加载源**：`embedded_v4_fallback` (`v0.3.0-embedded-v4`)
-- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **两层单调棘轮门禁**：`69/71 PASS` (`hard=48`, `soft=23`, `ossification_risk=False`)
+- **复盘时间 (UTC)**：`2026-12-26T07:58:30Z` | **演化炉实时热加载源**：`embedded_v4_fallback` (`v0.3.0-embedded-v4`)
+- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **两层单调棘轮门禁**：`71/73 PASS` (`hard=50`, `soft=23`, `ossification_risk=False`)
 - **真金白银基线（Vending-Bench 2 口径）**：Creem 实付 **`$0.00`** | Amazon.de 累计净佣 **`€30.83`**（28d `/dp/` 点击占比 `23.1%`）
 - **在途赌注 PPoS 序贯早停监控**：扫描 `37` 笔开放赌注 | 无望早停止损 `['v27-buysomething-creem-card-1231', 'v31-moss-buysomething-modal-0101', 'v33-rsi-e4-modal-direct-creem-0102', 'moss-2026-12-19-e4-hts-0hop-creem-0102', 'cro-2026-12-19-e4-q1688-dataset-geo-0102']` | 零到达断桥告警 `[]` | 优效提前锁定 `['cmo-3line-creem-partition-1227', 'bpj-creem-29-79-auto-fulfill-1228', 'v26-eco-clicked-guides-dp-share-1231', 'v27-bpj-search-recovery-1231', 'cro-bpj-post-submit-29-79-0101']`
 - **本轮已解决痛点数 / 观察冷却赌注数**：`6` 已代码闭环 / `1` 在途观察冷却 -> **下一主攻痛点**：`PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001`
