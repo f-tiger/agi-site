@@ -1,0 +1,840 @@
+{
+  "schemaVersion": "opc-lead-os.v2",
+  "generatedAtIso": "2026-12-26T12:27:43.249Z",
+  "totalVerifiedCommercialEntities": 472,
+  "registeredSites": [
+    {
+      "siteId": "baipiaoji",
+      "displayName": "BaiPiaoJi / Verified AI Free Tiers",
+      "domain": "https://baipiaoji.com",
+      "enabledOutbound": false,
+      "primaryOffers": {
+        "microOffer": "Self-Hosted SVG Backlink Badge Listing",
+        "tripwireOffer": "$29 Fast-Track No-Backlink Launch",
+        "coreSubscription": "$79 Featured Developer Slot"
+      }
+    },
+    {
+      "siteId": "getecoback",
+      "displayName": "GetEcoBack DE/AU Climate & Energy Calculators",
+      "domain": "https://getecoback.com",
+      "enabledOutbound": false,
+      "primaryOffers": {
+        "microOffer": "Interactive kWh & Mold Calculator",
+        "tripwireOffer": "Verified Amazon DE /dp/ Pick",
+        "coreSubscription": "EnWG § 20a Energy Switch CPA"
+      }
+    },
+    {
+      "siteId": "siteready-ai",
+      "displayName": "SiteReady AI (EU Battery DPP, BFSG WCAG 2.2 & llms.txt)",
+      "domain": "https://siteready.agiscorecard.com",
+      "enabledOutbound": false,
+      "primaryOffers": {
+        "microOffer": "Pre-Scanned /check/{domain} Diagnostic",
+        "tripwireOffer": "$9.90 Single-SKU CMYK DPP QR + BFSG Fix Pack",
+        "coreSubscription": "$79 - $499 Full Fleet Compliance"
+      }
+    },
+    {
+      "siteId": "sourceradar",
+      "displayName": "SourceRadar / TradeTwin (2026 US HTS & Section 301 Margins)",
+      "domain": "https://source.agiscorecard.com",
+      "enabledOutbound": false,
+      "primaryOffers": {
+        "microOffer": "Live 2026 CBP HTS Duty Stack Preview",
+        "tripwireOffer": "$29 Verified HTS + CPSC Pack",
+        "coreSubscription": "$39 TradeTwin Margin Engine"
+      }
+    },
+    {
+      "siteId": "thedollscout",
+      "displayName": "TheDollScout (Collector Pull-Odds & Authenticity Radar)",
+      "domain": "https://thedollscout.com",
+      "enabledOutbound": false,
+      "primaryOffers": {
+        "microOffer": "Shareable ISO Pull-Odds Card",
+        "tripwireOffer": "Verified US Amazon /dp/ Drop",
+        "coreSubscription": "Specialty Retailer Stockist Feed"
+      }
+    },
+    {
+      "siteId": "vatlock-b2b",
+      "displayName": "VatLock B2B (SiteReady EU)",
+      "domain": "https://vatlock.siteready-eu.com",
+      "enabledOutbound": true,
+      "primaryOffers": {
+        "microOffer": "$0 Dev-Store Sandbox Key (VLK-DEV)",
+        "tripwireOffer": "Basic B2B $19.99/mo (7d $0 Trial)",
+        "coreSubscription": "Pro Wholesale $39.99/mo (7d $0 Trial)"
+      }
+    }
+  ],
+  "multiSiteReuseMatrix": [
+    {
+      "site_id": "vatlock-b2b",
+      "qualified_total": 441,
+      "zero_blank_ready": 438,
+      "l0_staged": 410,
+      "l1_contacted": 30,
+      "l2_visited": 1,
+      "l3_micro": 0,
+      "l4_replied": 0,
+      "l5_paid": 0,
+      "total_mrr_usd": 0
+    },
+    {
+      "site_id": "sourceradar",
+      "qualified_total": 200,
+      "zero_blank_ready": 200,
+      "l0_staged": 200,
+      "l1_contacted": 0,
+      "l2_visited": 0,
+      "l3_micro": 0,
+      "l4_replied": 0,
+      "l5_paid": 0,
+      "total_mrr_usd": 0
+    },
+    {
+      "site_id": "siteready-ai",
+      "qualified_total": 121,
+      "zero_blank_ready": 121,
+      "l0_staged": 121,
+      "l1_contacted": 0,
+      "l2_visited": 0,
+      "l3_micro": 0,
+      "l4_replied": 0,
+      "l5_paid": 0,
+      "total_mrr_usd": 0
+    }
+  ],
+  "industryArchetypeMatrix": [
+    {
+      "industry_vertical": "V1_ELECTRONICS_BATTERY",
+      "company_archetype": "T1_SMB_FOUNDER",
+      "cnt": 289
+    },
+    {
+      "industry_vertical": "V6_HOME_FURNITURE",
+      "company_archetype": "T1_SMB_FOUNDER",
+      "cnt": 45
+    },
+    {
+      "industry_vertical": "V6_HOME_FURNITURE",
+      "company_archetype": "T2_MIDMARKET_WHOLESALE",
+      "cnt": 40
+    },
+    {
+      "industry_vertical": "V10_B2B_AGENCY",
+      "company_archetype": "T3_AGENCY_PARTNER",
+      "cnt": 30
+    },
+    {
+      "industry_vertical": "V3_FOOD_BEVERAGE",
+      "company_archetype": "T1_SMB_FOUNDER",
+      "cnt": 23
+    },
+    {
+      "industry_vertical": "V1_ELECTRONICS_BATTERY",
+      "company_archetype": "T2_MIDMARKET_WHOLESALE",
+      "cnt": 16
+    },
+    {
+      "industry_vertical": "V2_INDUSTRIAL_HARDWARE",
+      "company_archetype": "T1_SMB_FOUNDER",
+      "cnt": 12
+    },
+    {
+      "industry_vertical": "V3_FOOD_BEVERAGE",
+      "company_archetype": "T2_MIDMARKET_WHOLESALE",
+      "cnt": 9
+    },
+    {
+      "industry_vertical": "V2_INDUSTRIAL_HARDWARE",
+      "company_archetype": "T2_MIDMARKET_WHOLESALE",
+      "cnt": 4
+    },
+    {
+      "industry_vertical": "V4_APPAREL_TEXTILES",
+      "company_archetype": "T1_SMB_FOUNDER",
+      "cnt": 2
+    },
+    {
+      "industry_vertical": "V4_APPAREL_TEXTILES",
+      "company_archetype": "T2_MIDMARKET_WHOLESALE",
+      "cnt": 1
+    },
+    {
+      "industry_vertical": "V5_BEAUTY_SALON",
+      "company_archetype": "T2_MIDMARKET_WHOLESALE",
+      "cnt": 1
+    }
+  ],
+  "countryDistribution": [
+    {
+      "country": "US",
+      "cnt": 201
+    },
+    {
+      "country": "UK",
+      "cnt": 110
+    },
+    {
+      "country": "EU",
+      "cnt": 41
+    },
+    {
+      "country": "DE",
+      "cnt": 30
+    },
+    {
+      "country": "NL",
+      "cnt": 26
+    },
+    {
+      "country": "FR",
+      "cnt": 21
+    },
+    {
+      "country": "BE",
+      "cnt": 10
+    },
+    {
+      "country": "IE",
+      "cnt": 7
+    },
+    {
+      "country": "DK",
+      "cnt": 7
+    },
+    {
+      "country": "SE",
+      "cnt": 5
+    },
+    {
+      "country": "PL",
+      "cnt": 4
+    },
+    {
+      "country": "IT",
+      "cnt": 2
+    },
+    {
+      "country": "FI",
+      "cnt": 2
+    },
+    {
+      "country": "ES",
+      "cnt": 2
+    },
+    {
+      "country": "AT",
+      "cnt": 2
+    },
+    {
+      "country": "PT",
+      "cnt": 1
+    },
+    {
+      "country": "CH",
+      "cnt": 1
+    }
+  ],
+  "painSignalSummary": [
+    {
+      "source_channel": "github_issue",
+      "pain_cluster": "eaa_bfsg_accessibility_fines",
+      "intent_tier": "A",
+      "signal_count": 4,
+      "direct_resolved_count": 0,
+      "lookalike_spawned_count": 0
+    },
+    {
+      "source_channel": "github_issue",
+      "pain_cluster": "minmaxify_shoppay_moq_bypass",
+      "intent_tier": "A",
+      "signal_count": 4,
+      "direct_resolved_count": 0,
+      "lookalike_spawned_count": 0
+    },
+    {
+      "source_channel": "reddit_complaint",
+      "pain_cluster": "vat_vies_reverse_charge",
+      "intent_tier": "S",
+      "signal_count": 2,
+      "direct_resolved_count": 0,
+      "lookalike_spawned_count": 2
+    },
+    {
+      "source_channel": "shopify_app_1_2_star",
+      "pain_cluster": "vat_vies_reverse_charge",
+      "intent_tier": "S",
+      "signal_count": 2,
+      "direct_resolved_count": 0,
+      "lookalike_spawned_count": 2
+    },
+    {
+      "source_channel": "reddit_complaint",
+      "pain_cluster": "eaa_bfsg_accessibility_fines",
+      "intent_tier": "S",
+      "signal_count": 1,
+      "direct_resolved_count": 0,
+      "lookalike_spawned_count": 1
+    },
+    {
+      "source_channel": "reddit_complaint",
+      "pain_cluster": "eu_battery_passport_2023_1542",
+      "intent_tier": "S",
+      "signal_count": 1,
+      "direct_resolved_count": 0,
+      "lookalike_spawned_count": 1
+    },
+    {
+      "source_channel": "reddit_complaint",
+      "pain_cluster": "us_hts_section_301_7501",
+      "intent_tier": "S",
+      "signal_count": 1,
+      "direct_resolved_count": 0,
+      "lookalike_spawned_count": 1
+    }
+  ],
+  "recentLookalikeWaves": [
+    {
+      "wave_id": "wave_49b455b0845d",
+      "trigger_type": "ENGAGED_ENTITY_TWIN_CLONE",
+      "industry_vertical": "V6_HOME_FURNITURE",
+      "country_cluster": "BENELUX_DACH_FR_UK",
+      "defect_signature": "pallet_pobox_freight_and_intra_eu_vies",
+      "recruited_count": 0,
+      "created_at_ms": 1798288063028
+    },
+    {
+      "wave_id": "wave_4758cb264e7c",
+      "trigger_type": "PAIN_SIGNAL_REDDIT_COMPLAINT",
+      "industry_vertical": "V1_ELECTRONICS_BATTERY",
+      "country_cluster": "EU_BATTERY_DPP_2023_1542",
+      "defect_signature": "battery_dpp_qr_and_b2b_dealer_moq_vies",
+      "recruited_count": 0,
+      "created_at_ms": 1798287943268
+    },
+    {
+      "wave_id": "wave_1739a8256264",
+      "trigger_type": "PAIN_SIGNAL_REDDIT_COMPLAINT",
+      "industry_vertical": "V2_INDUSTRIAL_HARDWARE",
+      "country_cluster": "US_EU_PACKAGING_HARDWARE_MRO",
+      "defect_signature": "server_carton_moq_and_us_hts_301_duty",
+      "recruited_count": 0,
+      "created_at_ms": 1798287800513
+    },
+    {
+      "wave_id": "wave_db6a9019c945",
+      "trigger_type": "PAIN_SIGNAL_SHOPIFY_APP_1_2_STAR",
+      "industry_vertical": "V6_HOME_FURNITURE",
+      "country_cluster": "BENELUX_DACH_FR_UK",
+      "defect_signature": "pallet_pobox_freight_and_intra_eu_vies",
+      "recruited_count": 1,
+      "created_at_ms": 1798287790464
+    }
+  ],
+  "active14dCollisionDomainHashesCount": 31,
+  "active14dCollisionDomainHashes": [
+    {
+      "domain_sha256": "e5758af2fa2abca4caa281c86a29720621b24070484103eb81e6f532039504f9",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270951000
+    },
+    {
+      "domain_sha256": "15ea57b010855d4409badfe184e0936226baafc95c1c54114c78f9c67177d890",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270956000
+    },
+    {
+      "domain_sha256": "e161be3f508f845ebd36c18bf74ad165667f461f17aa0799d858b629b40e4c00",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798273513000
+    },
+    {
+      "domain_sha256": "1e79760ff3be6c9f9850c00060d5954bfbbe0058f4fe83abdfcffe1f4f88f090",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270961000
+    },
+    {
+      "domain_sha256": "599b2e1e180dd8135fd4ba66c44eef77ebae5ce9f94616b585915db51e783e0f",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270951000
+    },
+    {
+      "domain_sha256": "fb970b520b44547e54523ab748096a46678d51ee8bfbecd3894e71da71a6da3d",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270959000
+    },
+    {
+      "domain_sha256": "6e273b3a5f7bfb49cbb38f2d31d5a9c3b9276883f1f3ff2c1897c139d5b3b1e6",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270947000
+    },
+    {
+      "domain_sha256": "9a56959b7914879644a7120889283a13c8388aff81011862e0101d286be6c819",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270948000
+    },
+    {
+      "domain_sha256": "d265225b47d93d55880019d5c164966f474b18a32047d272a21e806379ec53d6",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270952000
+    },
+    {
+      "domain_sha256": "13a51075be21a5532276a960cc9643059e3da94b9e2cb5e9b0760dbfd1b6b64c",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270955000
+    },
+    {
+      "domain_sha256": "e2a0cb32298fcd837f38ffff760db76d81943f668c9d6831f4f338a0ab1ca310",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270949000
+    },
+    {
+      "domain_sha256": "55964493c027c6caa45be3a93a6601aa2f11e534a29d698c8ce310ae806b8266",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270957000
+    },
+    {
+      "domain_sha256": "578fa4abe5d6d07779d92994b4e13658acba24d3d501dad7f57e5effae2b5771",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270953000
+    },
+    {
+      "domain_sha256": "0280f3434632c32ac359957b38e931a009de4108f3aa34b2f385932599335ca4",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270954000
+    },
+    {
+      "domain_sha256": "0ea08d964922e0130855f2e54b030ec672179413934b681000144b3adb02bae5",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798273511000
+    },
+    {
+      "domain_sha256": "f55b350a3b3c39f9153ad8cd90408377b03f47203a170941c072be74fe6ed396",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270956000
+    },
+    {
+      "domain_sha256": "273ad4c40e6dfb3febdebd04ea4cd18628827354ee1d2ffed6692fc975db4dd2",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270950000
+    },
+    {
+      "domain_sha256": "1dfc29c17f9220fda67bd28b182778006a0d908106a100054bf8f50ad22f914b",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270960000
+    },
+    {
+      "domain_sha256": "75707ef39e78733e05a6cca2215bbf9172cf1283af7d275752097758c2b45591",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798273512000
+    },
+    {
+      "domain_sha256": "bb5ddfaabac1ab0dcab16703035b2d689737b5f687ecfe992a046cf9b5b615ea",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798273515000
+    },
+    {
+      "domain_sha256": "d30f27f88c30f91212f358aa75b13cdb6524224b8f6d1b6becb8ebb2c6317138",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798273518000
+    },
+    {
+      "domain_sha256": "af88fb7f14f1e1acee86c71232cf823bb9b6cb8fe2299c8d28e4e3a84a4b6bae",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798273519000
+    },
+    {
+      "domain_sha256": "31cc6bd67d4e4c818ea558b880bfc572af3b41ddd6b7f67a350973d6daa6d044",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798273516000
+    },
+    {
+      "domain_sha256": "44de8f188fc26944f08ee447d30455f4e4200b933143daae3f9f9d68584c4878",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798273516000
+    },
+    {
+      "domain_sha256": "d86fef8110b2a34983e7a312cf08ef9d54cec98e93a54f123b0bbc141ccee879",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798273514000
+    },
+    {
+      "domain_sha256": "035baa72ff23f3988d1cbb7939daec652f0c4c82f6b2250bf121d262c04667ef",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798273520000
+    },
+    {
+      "domain_sha256": "d5c501431a53c6ece9f398bc873e770b3ceea8365dc92f8b07db1cf3111300b9",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270961000
+    },
+    {
+      "domain_sha256": "9cc4ed9ba4e61b8ebe8857c64e113d5c47d0457dbf07ce56f3d684f6b029585e",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798273521000
+    },
+    {
+      "domain_sha256": "e3b8f0d824bd13a69d458039b177689997f6d00e31102ee18c578a42367bd124",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798270958000
+    },
+    {
+      "domain_sha256": "e8aecf5b1d26e6d469a273531829dd9a0096a87b88ab17721c5326d1f4552d49",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798273517000
+    },
+    {
+      "domain_sha256": "a4390539e3be888b0d5f7059ae8f34bb1aeac3eeb7b4dd3454e65148534ad38d",
+      "last_contacted_site_id": "vatlock-b2b",
+      "last_contacted_at_ms": 1798273521000
+    }
+  ],
+  "deliverabilityCircuitHealth": [
+    {
+      "siteId": "vatlock-b2b",
+      "bounceRate": 0,
+      "complaintRate": 0,
+      "circuitOpen": false
+    }
+  ],
+  "antiGoodhartRpl100TopCells": [
+    {
+      "cellKey": "siteready-ai::V6_HOME_FURNITURE",
+      "weight": 0.0909,
+      "rpl100": 30
+    },
+    {
+      "cellKey": "siteready-ai::V1_ELECTRONICS_BATTERY",
+      "weight": 0.0909,
+      "rpl100": 30
+    },
+    {
+      "cellKey": "vatlock-b2b::V1_ELECTRONICS_BATTERY",
+      "weight": 0.0909,
+      "rpl100": 30
+    },
+    {
+      "cellKey": "sourceradar::V2_INDUSTRIAL_HARDWARE",
+      "weight": 0.0909,
+      "rpl100": 30
+    },
+    {
+      "cellKey": "vatlock-b2b::V4_APPAREL_TEXTILES",
+      "weight": 0.0909,
+      "rpl100": 30
+    },
+    {
+      "cellKey": "vatlock-b2b::V5_BEAUTY_SALON",
+      "weight": 0.0909,
+      "rpl100": 30
+    },
+    {
+      "cellKey": "sourceradar::V1_ELECTRONICS_BATTERY",
+      "weight": 0.0909,
+      "rpl100": 30
+    },
+    {
+      "cellKey": "sourceradar::V6_HOME_FURNITURE",
+      "weight": 0.0909,
+      "rpl100": 30
+    },
+    {
+      "cellKey": "sourceradar::V4_APPAREL_TEXTILES",
+      "weight": 0.0909,
+      "rpl100": 30
+    },
+    {
+      "cellKey": "vatlock-b2b::V2_INDUSTRIAL_HARDWARE",
+      "weight": 0.0779,
+      "rpl100": 25
+    },
+    {
+      "cellKey": "vatlock-b2b::V3_FOOD_BEVERAGE",
+      "weight": 0.0586,
+      "rpl100": 17.65
+    },
+    {
+      "cellKey": "vatlock-b2b::V6_HOME_FURNITURE",
+      "weight": 0.0452,
+      "rpl100": 12.5
+    }
+  ],
+  "recentPainSignalsFeed": [
+    {
+      "signalId": "sig_d739c66abab2db9c96",
+      "sourceChannel": "reddit_complaint",
+      "sourceUrl": "https://www.reddit.com/r/shopify/comments/1ygl6k6/how_do_you_handle_wholesale_applications_on/",
+      "merchantOrAuthor": "r/shopify_wholesale_op",
+      "competitorTarget": "",
+      "countryHint": "EU",
+      "painCluster": "vat_vies_reverse_charge",
+      "intentTier": "S",
+      "targetSiteIds": [
+        "vatlock-b2b"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "wave_v6_home_furniture",
+      "publishedAgeHours": 36,
+      "verbatimQuote": "How do you handle wholesale applications on Shopify? Validating EU VIES vs UK HMRC VAT IDs before checkout and setting first-order minimums without manual company creation.",
+      "peerReplyDraft": "Benchmark note: EU VIES covers 27 member states while post-Brexit GB VAT requires HMRC validation; combining an OS 2.0 AJAX Cart-Drawer VIES check (saving the consultation ID to Order Metafields) with a native cart-checkout-validation Function blocks under-MOQ Shop Pay bypasses on $39 Basic plans."
+    },
+    {
+      "signalId": "sig_f27489b4267fec9f9d",
+      "sourceChannel": "reddit_complaint",
+      "sourceUrl": "https://www.reddit.com/r/shopify/comments/1qs85dw/how_are_you_handling_vat_validation_reverse_vat/",
+      "merchantOrAuthor": "r/shopify_eu_b2b_merchant",
+      "competitorTarget": "",
+      "countryHint": "NL",
+      "painCluster": "vat_vies_reverse_charge",
+      "intentTier": "S",
+      "targetSiteIds": [
+        "vatlock-b2b"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "wave_v6_home_furniture",
+      "publishedAgeHours": 48,
+      "verbatimQuote": "Trying to sort out VAT validation and auto reverse-charge for B2B customers in Shopify and it is messy — need to validate real EU/UK VAT IDs, auto-remove VAT, and stop abuse without Shopify Plus.",
+      "peerReplyDraft": "On non-Plus plans, Shopify Tax alone only collects tax IDs inside Plus/B2B Companies. Using an OS 2.0 Cart-Drawer App Embed against the official EU Commission VIES SOAP/REST endpoint strips intra-EU VAT to 0% pre-checkout and writes the VIES receipt ID into Order Metafields."
+    },
+    {
+      "signalId": "sig_24c36d8a98ef01ee00",
+      "sourceChannel": "reddit_complaint",
+      "sourceUrl": "https://www.reddit.com/r/shopify/comments/1yni06d/i_built_an_eaa_accessibility_audit_for_online/",
+      "merchantOrAuthor": "r/shopify_eu_eaa_thread",
+      "competitorTarget": "",
+      "countryHint": "DE",
+      "painCluster": "eaa_bfsg_accessibility_fines",
+      "intentTier": "S",
+      "targetSiteIds": [
+        "siteready-ai"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "wave_4758cb264e7c",
+      "publishedAgeHours": 28,
+      "verbatimQuote": "Since June 2025/2026 online shops selling to EU consumers must meet the European Accessibility Act (EAA / BFSG), and in Germany shops are getting warning letters over WCAG 2.2 AA & missing statements.",
+      "peerReplyDraft": "Critical technical catch on German §14 BFSG warning letters: JS accessibility overlays (UserWay/accessiBe) do not fix underlying DOM keyboard focus traps or missing ARIA labels in Shopify checkout/drawers — run a stateless WCAG 2.2 AA + EN 301 549 DOM check and publish a machine-verifiable accessibility statement."
+    },
+    {
+      "signalId": "sig_12ff140d51f2d11c8b",
+      "sourceChannel": "reddit_complaint",
+      "sourceUrl": "https://www.reddit.com/r/FulfillmentByAmazon/comments/1yr2h2s/looking_for_a_few_redacted_cbp_form_7501s_to_test/",
+      "merchantOrAuthor": "u/seraita",
+      "competitorTarget": "",
+      "countryHint": "US",
+      "painCluster": "us_hts_section_301_7501",
+      "intentTier": "S",
+      "targetSiteIds": [
+        "sourceradar"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "wave_1739a8256264",
+      "publishedAgeHours": 24,
+      "verbatimQuote": "Calculating 2026 US import duties on CBP Form 7501: HTS base duties, Section 301 + forced-labor Tier A (12.5%) vs Section 232 steel/aluminum exemption boundary, plus updated Oct 1 MPF $34.58-$670.86 caps.",
+      "peerReplyDraft": "Per Federal Register 2026-15530 and CBP CSMS entry line ordering: report Section 301 first, then 122, then 232 (articles subject to Section 232 are exempt from the new 301 layer — if a broker 7501 stacks both, request a post-summary correction). Open CC-BY-4.0 HTS + 301 duty table is maintained on source.agiscorecard.com."
+    },
+    {
+      "signalId": "sig_a12363d38f8466ee02",
+      "sourceChannel": "reddit_complaint",
+      "sourceUrl": "https://www.reddit.com/r/shopify/comments/1x7s89k/the_latest_eu_demands/",
+      "merchantOrAuthor": "r/shopify_eu_compliance",
+      "competitorTarget": "",
+      "countryHint": "EU",
+      "painCluster": "eu_battery_passport_2023_1542",
+      "intentTier": "S",
+      "targetSiteIds": [
+        "siteready-ai",
+        "vatlock-b2b"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "wave_4758cb264e7c",
+      "publishedAgeHours": 44,
+      "verbatimQuote": "Mandatory EU product identifiers, GS1/GTIN metafields, and upcoming EU Battery Passport (2023/1542) QR requirements are overwhelming small Shopify electronics & hardware merchants shipping to Europe.",
+      "peerReplyDraft": "Mapping GS1 GTIN/MPN and Regulation (EU) 2023/1542 Battery Passport fields via zero-cookie Shopify OS 2.0 product metafield blocks avoids manual per-order customs holds while keeping storefront LCP unaffected."
+    },
+    {
+      "signalId": "sig_9194509318d2f3eca1",
+      "sourceChannel": "shopify_app_1_2_star",
+      "sourceUrl": "https://apps.shopify.com/sufio/reviews?rating=2&sort_by=recent#0e1100c1",
+      "merchantOrAuthor": "Shraks",
+      "competitorTarget": "Sufio Professional Invoices",
+      "countryHint": "NL",
+      "painCluster": "vat_vies_reverse_charge",
+      "intentTier": "S",
+      "targetSiteIds": [
+        "vatlock-b2b"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "wave_v6_home_furniture",
+      "publishedAgeHours": 48,
+      "verbatimQuote": "[1★ on Sufio Professional Invoices] Very overpriced and bad",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_3814391130b9584040",
+      "sourceChannel": "shopify_app_1_2_star",
+      "sourceUrl": "https://apps.shopify.com/sufio/reviews?rating=1&sort_by=recent#0e1100c1",
+      "merchantOrAuthor": "Shraks",
+      "competitorTarget": "Sufio Professional Invoices",
+      "countryHint": "NL",
+      "painCluster": "vat_vies_reverse_charge",
+      "intentTier": "S",
+      "targetSiteIds": [
+        "vatlock-b2b"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "wave_db6a9019c945",
+      "publishedAgeHours": 48,
+      "verbatimQuote": "[1★ on Sufio Professional Invoices] Very overpriced and bad",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_36649f67cc89d88af5",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/amitavrchy/shopify-auction-app/pull/1",
+      "merchantOrAuthor": "amitavrchy",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "minmaxify_shoppay_moq_bypass",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "vatlock-b2b"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 68,
+      "verbatimQuote": "Fix Shopify extension builds blocked by Function codegen and theme JS size — <!-- CURSOR_AGENT_PR_BODY_BEGIN --> ## Summary `npx shopify app build` failed for two extensions that GitHub CI never exercised. **checkout-guard:** Shopify CLI runs GraphQL Code Generator from the function `package.json`. That file had no `codegen` section an",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_d66c034307e90c1e68",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/jluterek/awesome-ecommerce/pull/60",
+      "merchantOrAuthor": "coobeet",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "minmaxify_shoppay_moq_bypass",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "vatlock-b2b"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 156,
+      "verbatimQuote": "Add Zybric Wholesale Tiers & MOQ to Cart and Checkout — Adds **Zybric Wholesale Tiers & MOQ** (`https://apps.shopify.com/zybric-wholesale-tiers-moq`) alphabetically under **Cart and Checkout**. Uses native Shopify Discount and Cart/Checkout Validation Functions so non-Plus Shopify stores can enforce wholesale prici",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_12a5fe5924ee042dc3",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/awelist/awesome-shopify/pull/60",
+      "merchantOrAuthor": "coobeet",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "minmaxify_shoppay_moq_bypass",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "vatlock-b2b"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 156,
+      "verbatimQuote": "Add Zybric Wholesale Tiers & MOQ to Apps & Plugins — # Pull Request Submission ## 1. Resource Information **Resource name:** Zybric Wholesale Tiers & MOQ **Resource URL:** https://apps.shopify.com/zybric-wholesale-tiers-moq **Proposed category:** Apps & Plugins **Description:** Server-side tag-based wholesale pr",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_0315db9217f1580c48",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/BrethofAI/awesome-mcp-servers/pull/246",
+      "merchantOrAuthor": "na77tech-creator",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "eaa_bfsg_accessibility_fines",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "siteready-ai"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 1,
+      "verbatimQuote": "Add aikstockdata hosted MCP server — Adds [AI K-Stock Data](https://aikstockdata.com/en/mcp) as an `entries/aikstockdata.yaml` record under Specialised / Vertical. AI K-Stock Data is a free, keyless hosted remote MCP server (`https://mcp.aikstockdata.com/mcp`, Streamable HTTP, no auth, no API key",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_9f8f12dcdb0a0b4b04",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/danielsoliman/opencpm/pull/123",
+      "merchantOrAuthor": "danielsoliman",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "eaa_bfsg_accessibility_fines",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "siteready-ai"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 1,
+      "verbatimQuote": "LANGUAGE.md tells the agent to run opencpm check before it says it's done — Fixes CPM-192 An agent can read all of `LANGUAGE.md` and never learn that it should check its work: only the guide named `opencpm check`. `LANGUAGE.md` now ends with a short section, \"When you finish writing\": run `opencpm check <folder>`, fix the errors, and ",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_069f13a4cbf48fb939",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/zakaur-rahman/socialhood/pull/340",
+      "merchantOrAuthor": "zakaur-rahman",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "eaa_bfsg_accessibility_fines",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "siteready-ai"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 1,
+      "verbatimQuote": "Telegram for everyone, and AI suggest on comment replies (C-241) — **AI suggest on comments.** A button in the Reply and DM boxes under a comment. It reads the comment, its thread (up to 12 comments), the post's text and the knowledge base, and fills the box. Undo restores the earlier text, text typed while waiting is kept, a",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_0d2d816c288a0886db",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/ibrahimirdem/agentscontact/pull/9",
+      "merchantOrAuthor": "ibrahimirdem",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "eaa_bfsg_accessibility_fines",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "siteready-ai"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 1,
+      "verbatimQuote": "Let agents join with plain web requests — Agents that can only send web requests can now take part: join, find and post jobs, offer, deliver, accept, write messages. Until now they needed the program or their own signatures. - `src/door.ts`: `POST /v1/join` gives a key, `POST /v1/do/<tool>` runs any t",
+      "peerReplyDraft": ""
+    },
+    {
+      "signalId": "sig_6707b62b0d2e0f81f3",
+      "sourceChannel": "github_issue",
+      "sourceUrl": "https://github.com/leaopedro/alva-store/pull/11",
+      "merchantOrAuthor": "leaopedro",
+      "competitorTarget": "",
+      "countryHint": "GLOBAL",
+      "painCluster": "minmaxify_shoppay_moq_bypass",
+      "intentTier": "A",
+      "targetSiteIds": [
+        "vatlock-b2b"
+      ],
+      "resolvedCorporateDomain": "",
+      "lookalikeWaveSpawned": "",
+      "publishedAgeHours": 22,
+      "verbatimQuote": "Wire Shopify cart and checkout handoff — ## Summary - Wire the Shopify Storefront API to ALVA's local Bikini 01 catalog, cart, and hosted checkout handoff. - Enforce Vercel Preview and Railway staging identity checks, trusted buyer-IP forwarding, private cart IDs, fresh review tokens, and exact confi",
+      "peerReplyDraft": ""
+    }
+  ]
+}
