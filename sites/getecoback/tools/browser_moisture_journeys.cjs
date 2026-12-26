@@ -40,7 +40,7 @@ async function fixture(browser,{width=390,mode='qa',javaScriptEnabled=true}={}){
   if(u.hostname==='www.googletagmanager.com')return route.fulfill({contentType:'text/javascript',body:`const emit=a=>{if(a[0]==='event')fetch('https://www.google-analytics.com/g/collect',{method:'POST',body:JSON.stringify([a[1],a[2]])});};window.dataLayer.forEach(emit);const push=window.dataLayer.push.bind(window.dataLayer);window.dataLayer.push=(...args)=>{args.forEach(emit);return push(...args);};`});
   if(u.hostname.endsWith('google-analytics.com')){try{google.push(JSON.parse(request.postData()));}catch{}return route.fulfill({status:204});}
   if(u.origin!==origin){if(/amazon\./.test(u.hostname))merchants.push(u.href);return route.abort();}
-  if(u.pathname.startsWith('/api/')||u.pathname==='/auth/status'){
+  if(u.pathname.startsWith('/api/')||u.pathname==='/auth/status'||u.pathname==='/_t'){
    if(u.pathname==='/api/ev'){try{events.push(JSON.parse(request.postData()));}catch{}}
    return route.fulfill({contentType:'application/json',body:'{"ok":true,"user":null}'});
   }

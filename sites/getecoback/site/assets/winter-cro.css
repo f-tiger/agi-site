@@ -429,6 +429,9 @@
   display: none;
 }
 @media (max-width: 760px) {
+  body:has(.eb-msticky.is-visible) {
+    padding-bottom: 92px !important;
+  }
   .eb-msticky.is-visible {
     position: fixed;
     left: 10px;
