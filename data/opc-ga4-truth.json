@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T14:03:52Z",
+  "generated_at": "2026-12-26T15:52:30Z",
   "status": "success",
   "window": {
     "yesterday": "yesterday..yesterday",
@@ -18,7 +18,7 @@
     "fleet_wow_engaged_delta_pct": -9.8,
     "residual_direct_win1920_users_28d": 485,
     "bpj_affiliate_links_wired": 0,
-    "bpj_total_tools": 700,
+    "bpj_total_tools": 703,
     "ranking_by_expected_usd": [
       {
         "engine_id": "E2_siteready_b2b",
@@ -1491,10 +1491,12 @@
     },
     "E2_siteready_b2b": {
       "status": "success",
-      "label": "siteready.agiscorecard.com (B2B Creem)",
+      "label": "siteready-eu.com (B2B Creem)",
       "property_id": "569305475",
       "legacy_property_id": null,
       "hosts": [
+        "siteready-eu.com",
+        "www.siteready-eu.com",
         "siteready.agiscorecard.com"
       ],
       "cookieless_consent_mode": true,
@@ -3661,7 +3663,7 @@
       },
       "affiliate_links_wired": {
         "wired": 0,
-        "total_tools": 700
+        "total_tools": 703
       }
     },
     "F0_agiscorecard_feeder": {

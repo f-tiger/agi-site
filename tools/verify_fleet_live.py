@@ -215,9 +215,9 @@ def _has_siteready_scan_form(parsed: _LinkAndFormParser, body: str) -> bool:
             action = attrs.get("action", "")
             inputs = f["inputs"] if isinstance(f["inputs"], list) else []
             has_url_input = any(isinstance(i, dict) and i.get("name") == "url" for i in inputs)
-            if "siteready.agiscorecard.com" in action and has_url_input:
+            if ("siteready-eu.com" in action or "siteready.agiscorecard.com" in action) and has_url_input:
                 return True
-    return "siteready.agiscorecard.com" in body and 'name="url"' in body
+    return ("siteready-eu.com" in body or "siteready.agiscorecard.com" in body) and 'name="url"' in body
 
 
 def _linked_hosts(parsed: _LinkAndFormParser, base_url: str) -> set[str]:
@@ -243,7 +243,7 @@ def verify_funnel(timeout: int) -> tuple[CheckRecorder, dict]:
         p = parse_html(r["body"])
         hosts = _linked_hosts(p, u)
         rec.ok(r["status"] == 200, f"bpj_200:{u}", f"HTTP {r['status']}")
-        rec.ok(_has_siteready_scan_form(p, r["body"]), f"bpj_siteready_form:{u}", "GET ?url= form to siteready.agiscorecard.com")
+        rec.ok(_has_siteready_scan_form(p, r["body"]), f"bpj_siteready_form:{u}", "GET ?url= form to siteready-eu.com")
         rec.ok(
             any(h.endswith("agiscorecard.com") for h in hosts),
             f"bpj_to_agi_link:{u}",
@@ -257,18 +257,25 @@ def verify_funnel(timeout: int) -> tuple[CheckRecorder, dict]:
         p = parse_html(r["body"])
         hosts = _linked_hosts(p, u)
         rec.ok(r["status"] == 200, f"agi_200:{u}", f"HTTP {r['status']}")
-        rec.ok(_has_siteready_scan_form(p, r["body"]), f"agi_siteready_form:{u}", "GET ?url= form to siteready.agiscorecard.com")
+        rec.ok(_has_siteready_scan_form(p, r["body"]), f"agi_siteready_form:{u}", "GET ?url= form to siteready-eu.com")
         rec.ok("35%" in r["body"] and "WCAG" in r["body"], f"agi_wcag_35_disclosure:{u}", "35% + WCAG methodology disclosure present")
         has_bpj_return = ("/coding-access" in r["body"]) or any("baipiaoji.com" in h for h in hosts)
         rec.ok(has_bpj_return, f"agi_to_bpj_return:{u}", "contains /coding-access or baipiaoji.com return path")
         forbidden = sorted(h for h in hosts if "getecoback.com" in h or "thedollscout.com" in h)
         rec.ok(not forbidden, f"agi_isolation:{u}", f"forbidden cross-links={forbidden}")
 
-    sr_url = "https://siteready.agiscorecard.com/"
+    sr_url = "https://siteready-eu.com/"
     sr = http_fetch(sr_url, timeout=timeout)
     sr_p = parse_html(sr["body"])
     sr_hosts = _linked_hosts(sr_p, sr_url)
     rec.ok(sr["status"] == 200, "siteready_home_200", f"HTTP {sr['status']}")
+    sr_legacy = http_fetch("https://siteready.agiscorecard.com/", follow_redirects=False, timeout=timeout)
+    sr_legacy_loc = sr_legacy["headers"].get("location", "")
+    rec.ok(
+        sr_legacy["status"] == 301 and sr_legacy_loc.startswith("https://siteready-eu.com/"),
+        "siteready_legacy_301",
+        f"HTTP {sr_legacy['status']} -> {sr_legacy_loc}",
+    )
     rec.ok(
         "agiscorecard.com" in sr_hosts and "baipiaoji.com" in sr_hosts,
         "siteready_return_nav",
@@ -295,7 +302,7 @@ def verify_funnel(timeout: int) -> tuple[CheckRecorder, dict]:
 # ---------------------------------------------------------------------------
 def verify_siteready(timeout: int) -> tuple[CheckRecorder, dict]:
     rec = CheckRecorder("siteready")
-    deep_url = "https://siteready.agiscorecard.com/?url=https%3A%2F%2Fagiscorecard.com&utm_source=baipiaoji&utm_medium=homepage_launchpad"
+    deep_url = "https://siteready-eu.com/?url=https%3A%2F%2Fagiscorecard.com&utm_source=baipiaoji&utm_medium=homepage_launchpad"
     r_get = http_fetch(deep_url, timeout=timeout)
     rec.ok(
         r_get["status"] == 200 and ("audit" in r_get["body"].lower() or 'type="url"' in r_get["body"].lower() or 'name="url"' in r_get["body"].lower()),
@@ -304,7 +311,7 @@ def verify_siteready(timeout: int) -> tuple[CheckRecorder, dict]:
     )
 
     r_pub = http_fetch(
-        "https://siteready.agiscorecard.com/api/audit",
+        "https://siteready-eu.com/api/audit",
         method="POST",
         data=json.dumps({"url": "https://example.com"}).encode("utf-8"),
         headers={"Content-Type": "application/json"},
@@ -323,7 +330,7 @@ def verify_siteready(timeout: int) -> tuple[CheckRecorder, dict]:
     )
 
     r_ssrf = http_fetch(
-        "https://siteready.agiscorecard.com/api/audit",
+        "https://siteready-eu.com/api/audit",
         method="POST",
         data=json.dumps({"url": "http://127.0.0.1:8080/admin"}).encode("utf-8"),
         headers={"Content-Type": "application/json"},
@@ -621,7 +628,7 @@ def verify_ga4(timeout: int) -> tuple[CheckRecorder, dict]:
 def verify_creem(timeout: int, *, skip_checkout: bool = False) -> tuple[CheckRecorder, dict]:
     rec = CheckRecorder("creem")
     wh = http_fetch(
-        "https://siteready.agiscorecard.com/api/webhooks/creem",
+        "https://siteready-eu.com/api/webhooks/creem",
         method="POST",
         data=json.dumps({"eventType": "checkout.completed", "object": {"id": "ch_fake"}}).encode("utf-8"),
         headers={"Content-Type": "application/json", "creem-signature": "sha256=0000000000000000"},
@@ -636,7 +643,7 @@ def verify_creem(timeout: int, *, skip_checkout: bool = False) -> tuple[CheckRec
 
     for tier in ("starter", "pro", "agency"):
         res = http_fetch(
-            "https://siteready.agiscorecard.com/api/checkout",
+            "https://siteready-eu.com/api/checkout",
             method="POST",
             data=json.dumps({"tier": tier, "plan": tier, "url": "https://agiscorecard.com"}).encode("utf-8"),
             headers={"Content-Type": "application/json"},
@@ -675,7 +682,7 @@ def verify_kv_guard(timeout: int) -> tuple[CheckRecorder, dict]:
         r = http_fetch(u, follow_redirects=False, timeout=timeout)
         loc = r["headers"].get("location", "")
         rec.ok(
-            r["status"] == 301 and loc.startswith("https://siteready.agiscorecard.com/"),
+            r["status"] == 301 and loc.startswith(("https://siteready-eu.com/", "https://siteready.agiscorecard.com/")),
             f"agentready_301:{path}",
             f"HTTP {r['status']} -> {loc}",
         )
@@ -688,7 +695,7 @@ def verify_kv_guard(timeout: int) -> tuple[CheckRecorder, dict]:
     loc_pass = r_pass["headers"].get("location", "")
     rec.ok(
         r_pass["status"] == 301
-        and loc_pass.startswith("https://siteready.agiscorecard.com/")
+        and loc_pass.startswith(("https://siteready-eu.com/", "https://siteready.agiscorecard.com/"))
         and "url=https%3A%2F%2Fagiscorecard.com" in loc_pass,
         "agentready_301_url_passthrough",
         f"HTTP {r_pass['status']} -> {loc_pass}",
@@ -710,7 +717,7 @@ def verify_kv_guard(timeout: int) -> tuple[CheckRecorder, dict]:
         timeout=timeout,
     )
     rec.ok(
-        r_ver["status"] == 410 and "siteready.agiscorecard.com" in r_ver["body"],
+        r_ver["status"] == 410 and ("siteready-eu.com" in r_ver["body"] or "siteready.agiscorecard.com" in r_ver["body"]),
         "agentready_verify_410_zero_kv_write",
         f"HTTP {r_ver['status']} body={r_ver['body'][:120]}",
     )

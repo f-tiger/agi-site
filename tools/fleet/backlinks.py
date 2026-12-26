@@ -40,7 +40,7 @@ ACTIVE_SITE_HOSTS: dict[str, str] = {
     "getecoback": "getecoback.com",
     "thedollscout": "thedollscout.com",
     "buysomething": "source.agiscorecard.com",
-    "siteready": "siteready.agiscorecard.com",
+    "siteready": "siteready-eu.com",
 }
 
 FROZEN_SITES: frozenset[str] = frozenset({
@@ -65,10 +65,10 @@ ACTIVE_ENDPOINTS: dict[str, str] = {
     if site in ACTIVE_SITE_HOSTS and site not in FROZEN_SITES
 }
 
-# 词边界 + 可选子域:`source.agiscorecard.com` / `siteready.agiscorecard.com` 命中,
+# 词边界 + 可选子域:`siteready-eu.com` / `source.agiscorecard.com` / `siteready.agiscorecard.com` 命中,
 # `notagiscorecard.com` 等蹭名域不命中。
 FLEET_RE = re.compile(
-    r"(?<![\w-])(?:[\w-]+\.)*(?:agiscorecard|baipiaoji|getecoback|thedollscout)\.com",
+    r"(?<![\w-])(?:[\w-]+\.)*(?:agiscorecard|baipiaoji|getecoback|thedollscout|siteready-eu)\.com",
     re.I,
 )
 
@@ -321,7 +321,7 @@ def build_snapshot(from_local: bool = False, last_path: str = OUT) -> tuple[dict
         "active_hosts": [
             "agiscorecard.com",
             "getecoback.com",
-            "siteready.agiscorecard.com",
+            "siteready-eu.com",
             "thedollscout.com",
             "source.agiscorecard.com",
             "baipiaoji.com",

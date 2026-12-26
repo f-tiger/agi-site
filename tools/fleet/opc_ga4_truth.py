@@ -124,9 +124,9 @@ ENGINE_SPECS: tuple[dict[str, Any], ...] = (
     },
     {
         "engine_id": "E2_siteready_b2b",
-        "label": "siteready.agiscorecard.com (B2B Creem)",
+        "label": "siteready-eu.com (B2B Creem)",
         "property_id": "569305475",
-        "hosts": ("siteready.agiscorecard.com",),
+        "hosts": ("siteready-eu.com", "www.siteready-eu.com", "siteready.agiscorecard.com"),
         "cookieless": True,
         "commercial_events": (
             "sr_audit_viewed",

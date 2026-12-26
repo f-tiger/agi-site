@@ -518,7 +518,7 @@ def audit_other_four_engines(
                 ),
                 concrete_fix="Inspect SiteReady Creem checkout route & server logs immediately; fix and live-verify HTTP 200.",
                 target_files=["../siteready-cloud-private/apps/web/src/app/api/checkout/route.ts"],
-                verification_cmd="curl -sS https://siteready.agiscorecard.com/pricing.md | head -n 5",
+                verification_cmd="curl -sSL https://siteready-eu.com/pricing.md | head -n 5",
             )
         )
     if sr_bounce_malformed or (sr_bounce is not None and sr_bounce > 2.0):
@@ -548,7 +548,7 @@ def audit_other_four_engines(
                 leak_type="CHECKOUT_PRE_PAY_FRICTION",
                 auto_owner="morning_cro_0700",
                 evidence=f"SiteReady 7d externalCheckoutStartsOk={sr_starts} with 0 verified paid orders.",
-                concrete_fix="Audit pre-checkout proof strip, SKU rescue path ($79/$499), and mobile Creem handoff on siteready.agiscorecard.com.",
+                concrete_fix="Audit pre-checkout proof strip, SKU rescue path ($79/$499), and mobile Creem handoff on siteready-eu.com.",
                 target_files=["../siteready-cloud-private/apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx"],
                 verification_cmd="gh run list -R f-tiger/siteready-cloud-private --workflow ci.yml -L 2",
             )
@@ -847,6 +847,7 @@ def audit_customer_ux_defects(customer_ux_audit: dict[str, Any] | None) -> tuple
         seen.add(dedup_key)
         eng_map = {
             "getecoback.com": "E1_getecoback_de_au",
+            "siteready-eu.com": "E2_siteready_b2b",
             "siteready.agiscorecard.com": "E2_siteready_b2b",
             "thedollscout.com": "E3_thedollscout_us",
             "source.agiscorecard.com": "E4_buysomething_sourceradar",

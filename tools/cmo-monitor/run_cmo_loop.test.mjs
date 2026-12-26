@@ -228,10 +228,10 @@ test('runCmoLoop executes self-heal, IndexNow dedupe, verified_only standby, and
       web3WatchHealed = true;
       return new Response(JSON.stringify({ ok: true, processed: 0 }), { status: 200 });
     }
-    if (u === 'https://siteready.agiscorecard.com/pricing.md') {
+    if (u === 'https://siteready-eu.com/pricing.md' || u === 'https://siteready.agiscorecard.com/pricing.md') {
       return new Response('# Pricing\n$9.90 Starter\n$29 Pro\n$99 Agency', { status: 200 });
     }
-    if (u.startsWith('https://siteready.agiscorecard.com/api/mcp')) {
+    if (u.startsWith('https://siteready-eu.com/api/mcp') || u.startsWith('https://siteready.agiscorecard.com/api/mcp')) {
       return new Response(
         JSON.stringify({ result: { serverInfo: { version: mcpServerVersion } } }),
         { status: 200 }
@@ -501,7 +501,7 @@ test('sitereadyGtm parses live DB_EU gtm_autonomy_state (1/147 -> 0.68%, 1/50 ->
           status: 403,
         });
       }
-      if (u === 'https://siteready.agiscorecard.com/api/public/gtm-health') {
+      if (u === 'https://siteready-eu.com/api/public/gtm-health' || u === 'https://siteready.agiscorecard.com/api/public/gtm-health') {
         return new Response(
           JSON.stringify({
             ok: true,

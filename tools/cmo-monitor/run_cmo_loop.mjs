@@ -49,11 +49,11 @@ export const KNOWN_CREEM_PRODUCTS = {
 };
 
 const SITEREADY_MONEY_URLS = [
-  'https://siteready.agiscorecard.com/',
-  'https://siteready.agiscorecard.com/pricing',
-  'https://siteready.agiscorecard.com/pricing.md',
-  'https://siteready.agiscorecard.com/mcp',
-  'https://siteready.agiscorecard.com/llms.txt',
+  'https://siteready-eu.com/',
+  'https://siteready-eu.com/pricing',
+  'https://siteready-eu.com/pricing.md',
+  'https://siteready-eu.com/mcp',
+  'https://siteready-eu.com/llms.txt',
 ];
 
 function isoDay(offsetDays = 0, nowMs = Date.now()) {
@@ -313,7 +313,7 @@ export async function collectSiteReadyGtmState({
   accountId = DEFAULT_ACCOUNT_ID,
   databaseId = DEFAULT_SITEREADY_EU_D1_ID,
   cfApiToken = '',
-  publicHealthUrl = 'https://siteready.agiscorecard.com/api/public/gtm-health',
+  publicHealthUrl = 'https://siteready-eu.com/api/public/gtm-health',
   fetchImpl = fetch,
 } = {}) {
   if (!cfApiToken) {
@@ -732,11 +732,11 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
   let agentReady301Ok = false;
   try {
     const [prMd, mcpInit, ar301] = await Promise.all([
-      fetchImpl('https://siteready.agiscorecard.com/pricing.md', {
+      fetchImpl('https://siteready-eu.com/pricing.md', {
         headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 FleetAnalyticsProbe/1.0' },
         signal: AbortSignal.timeout(10000),
       }),
-      fetchImpl('https://siteready.agiscorecard.com/api/mcp?__qa=1', {
+      fetchImpl('https://siteready-eu.com/api/mcp?__qa=1', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -768,7 +768,7 @@ export async function auditAndHealFleetRails({ adsWatchSecret = '', fetchImpl = 
     const loc = ar301.headers.get('location') || '';
     agentReady301Ok =
       ar301.status === 301 &&
-      loc.startsWith('https://siteready.agiscorecard.com/') &&
+      (loc.startsWith('https://siteready-eu.com/') || loc.startsWith('https://siteready.agiscorecard.com/')) &&
       loc.includes('url=https%3A%2F%2Fagiscorecard.com');
   } catch {
     siteReadyHealthy = false;
@@ -858,9 +858,9 @@ export async function maybePushSiteReadyIndexNow({ state = {}, fetchImpl = fetch
       method: 'POST',
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
       body: JSON.stringify({
-        host: 'siteready.agiscorecard.com',
+        host: 'siteready-eu.com',
         key: SITEREADY_INDEXNOW_KEY,
-        keyLocation: `https://siteready.agiscorecard.com/${SITEREADY_INDEXNOW_KEY}.txt`,
+        keyLocation: `https://siteready-eu.com/${SITEREADY_INDEXNOW_KEY}.txt`,
         urlList: SITEREADY_MONEY_URLS,
       }),
       signal: AbortSignal.timeout(10000),

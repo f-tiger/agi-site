@@ -95,9 +95,9 @@ def build_targets(mode: str, siteready_url: str | None = None) -> list[dict[str,
                 "checkGridGaps": False,
             },
             {
-                "site": "siteready.agiscorecard.com",
+                "site": "siteready-eu.com",
                 "pageId": "home_marketing",
-                "url": siteready_url or "https://siteready.agiscorecard.com/",
+                "url": siteready_url or "https://siteready-eu.com/",
                 "checkoutHost": True,
                 "forbiddenHeaderHosts": ["agiscorecard.com", "baipiaoji.com"],
                 "checkCtaDilution": False,
@@ -183,7 +183,7 @@ def build_targets(mode: str, siteready_url: str | None = None) -> list[dict[str,
         ])
     if siteready_url:
         targets.append({
-            "site": "siteready.agiscorecard.com",
+            "site": "siteready-eu.com",
             "pageId": "home_marketing",
             "url": siteready_url,
             "checkoutHost": True,
@@ -263,19 +263,19 @@ def check_static_config_and_code_hygiene(repo_root: Path) -> list[dict[str, Any]
     elif not sr_cloud_root.is_dir():
         sr_chrome_txt = _gh_read_sr_cloud(sr_chrome_rel)
     if sr_chrome_txt is None:
-        add("INFO", "SITEREADY_CLOUD_CHROME_UNVERIFIED", "siteready.agiscorecard.com", "SiteChrome.tsx unreadable (siteready-cloud-private unmounted/unavailable); CHECKOUT_HEADER_LEAK unverified")
+        add("INFO", "SITEREADY_CLOUD_CHROME_UNVERIFIED", "siteready-eu.com", "SiteChrome.tsx unreadable (siteready-cloud-private unmounted/unavailable); CHECKOUT_HEADER_LEAK unverified")
     else:
         m_hdr = re.search(r"export function SiteHeader[\s\S]*?(?=export function SiteFooter)", sr_chrome_txt)
         header_part = m_hdr.group(0) if m_hdr else ""
         if "baipiaoji.com" in header_part or "https://agiscorecard.com" in header_part or "ECOSYSTEM_LINKS" in header_part:
-            add("P0", "CHECKOUT_HEADER_LEAK", "siteready.agiscorecard.com", "SiteHeader leaks external ecosystem URLs (must stay strictly in SiteFooter)")
+            add("P0", "CHECKOUT_HEADER_LEAK", "siteready-eu.com", "SiteHeader leaks external ecosystem URLs (must stay strictly in SiteFooter)")
     if (sr_cloud_root / sr_store_rel).is_file():
         pass
     elif sr_cloud_root.is_dir():
-        add("P1", "SITEREADY_URL_STORE_MISSING", "siteready.agiscorecard.com", "Missing global scanned-url-store.ts for zero-re-entry Creem pass-through")
+        add("P1", "SITEREADY_URL_STORE_MISSING", "siteready-eu.com", "Missing global scanned-url-store.ts for zero-re-entry Creem pass-through")
     elif not (sr_oss_root / sr_store_rel).is_file():
         if _gh_read_sr_cloud(sr_store_rel) is None:
-            add("INFO", "SITEREADY_CLOUD_STORE_UNVERIFIED", "siteready.agiscorecard.com", "scanned-url-store.ts unreadable (siteready-cloud-private unmounted/unavailable); URL store check unverified")
+            add("INFO", "SITEREADY_CLOUD_STORE_UNVERIFIED", "siteready-eu.com", "scanned-url-store.ts unreadable (siteready-cloud-private unmounted/unavailable); URL store check unverified")
 
     return issues
 
