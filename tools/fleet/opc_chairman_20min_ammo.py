@@ -48,21 +48,21 @@ MONEY_TRUTH_PATH = REPO_ROOT / "data" / "fleet-money.json"
 DEFAULT_JSON_OUT = REPO_ROOT / "data" / "opc-chairman-20min-ammo.json"
 DEFAULT_MD_OUT = REPO_ROOT / "docs" / "opc-chairman-daily-20min-ammo.md"
 
-USER_AGENT = "SiteReady-Founder-Review-Probe/1.0 (read-only static check; +https://siteready.agiscorecard.com)"
+USER_AGENT = "SiteReady-Founder-Review-Probe/1.0 (read-only static check; +https://siteready-eu.com)"
 MAX_HTML_BYTES = 512 * 1024
 
-SITEREADY_HOST = "siteready.agiscorecard.com"
+SITEREADY_HOST = "siteready-eu.com"
 SITEREADY_INDEXNOW_KEY = "e8a4f92c1b7d4e6a9c3f0b2d5e7a8c1f"
 SITEREADY_INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 SITEREADY_CANONICAL_INDEXNOW_URLS: tuple[str, ...] = (
-    "https://siteready.agiscorecard.com/",
-    "https://siteready.agiscorecard.com/benchmark",
-    "https://siteready.agiscorecard.com/eu-battery",
-    "https://siteready.agiscorecard.com/bfsg-accessibility-checker",
-    "https://siteready.agiscorecard.com/ai-agent-readiness-checker",
-    "https://siteready.agiscorecard.com/vs/profound",
-    "https://siteready.agiscorecard.com/woocommerce-ai-shopping-rescue",
-    "https://siteready.agiscorecard.com/pricing",
+    "https://siteready-eu.com/",
+    "https://siteready-eu.com/benchmark",
+    "https://siteready-eu.com/eu-battery",
+    "https://siteready-eu.com/bfsg-accessibility-checker",
+    "https://siteready-eu.com/ai-agent-readiness-checker",
+    "https://siteready-eu.com/vs/profound",
+    "https://siteready-eu.com/woocommerce-ai-shopping-rescue",
+    "https://siteready-eu.com/pricing",
 )
 SITEREADY_NOINDEX_PATH_PREFIXES: tuple[str, ...] = (
     "/scorecard/eu-audit",
@@ -107,6 +107,7 @@ NON_STOREFRONT_HOSTS = frozenset(
         "w3.org",
         "www.w3.org",
         "agiscorecard.com",
+        "siteready-eu.com",
         "siteready.agiscorecard.com",
         "baipiaoji.com",
         "getecoback.com",
@@ -211,7 +212,7 @@ def clean_domain(raw_url: str) -> str:
 def build_zero_reentry_check_url(target_url: str, *, campaign: str = "sprint30") -> str:
     domain = clean_domain(target_url)
     if not domain:
-        return "https://siteready.agiscorecard.com/?utm_source=founder_20m&utm_medium=peer_teardown"
+        return "https://siteready-eu.com/?utm_source=founder_20m&utm_medium=peer_teardown"
     qs = urllib.parse.urlencode(
         {
             "utm_source": "founder_20m",
@@ -219,7 +220,7 @@ def build_zero_reentry_check_url(target_url: str, *, campaign: str = "sprint30")
             "utm_campaign": campaign,
         }
     )
-    return f"https://siteready.agiscorecard.com/check/{urllib.parse.quote(domain, safe='.-')}?{qs}"
+    return f"https://siteready-eu.com/check/{urllib.parse.quote(domain, safe='.-')}?{qs}"
 
 
 def _strip_non_visible_html(raw_html: str) -> str:
@@ -690,7 +691,7 @@ def build_native_data_posts(
             ),
             "first_comment_optional": (
                 "If anyone wants to test their own domain without installing Node/CLI, the stateless zero-cookie web checker is at "
-                "https://siteready.agiscorecard.com/benchmark?utm_source=hn&utm_medium=empirical_post"
+                "https://siteready-eu.com/benchmark?utm_source=hn&utm_medium=empirical_post"
             ),
         },
         {
@@ -717,7 +718,7 @@ def build_native_data_posts(
             ),
             "first_comment_optional": (
                 "Open-source MIT Shopify OS 2.0 zero-cookie Liquid block & WooCommerce plugin if anyone needs it: "
-                "https://github.com/f-tiger/shopify-woocommerce-eu-battery-dpp (and instant browser checker: https://siteready.agiscorecard.com/eu-battery?utm_source=reddit_shopify&utm_medium=native_post)"
+                "https://github.com/f-tiger/shopify-woocommerce-eu-battery-dpp (and instant browser checker: https://siteready-eu.com/eu-battery?utm_source=reddit_shopify&utm_medium=native_post)"
             ),
         },
         {
@@ -760,7 +761,7 @@ def build_native_data_posts(
                 f"• 50.0% of EU WooCommerce stores have no `/llms.txt` AI catalog index at all\n"
                 f"• 0 out of {bench['battery_category_storefronts']} e-bike, solar, and portable-battery stores have a live `/01/` GS1 Digital Link route with {days_left} days left until Feb 18, 2027\n\n"
                 f"If you run a Shopify or WooCommerce agency with 30 past client builds:\n"
-                f"1. Pre-scan your portfolio stores in 10 seconds (no login): https://siteready.agiscorecard.com/bfsg-accessibility-checker?utm_source=linkedin&utm_medium=agency_post\n"
+                f"1. Pre-scan your portfolio stores in 10 seconds (no login): https://siteready-eu.com/bfsg-accessibility-checker?utm_source=linkedin&utm_medium=agency_post\n"
                 f"2. Send each client their concrete DOM + `/llms.txt` + GS1 gap report\n"
                 f"3. Close a fixed-fee EUR 500-1,500 theme remediation sprint before Q1 enforcement tightens."
             ),
@@ -942,7 +943,7 @@ def generate_daily_ammo_pack(
                 "discuss_url": t_url,
                 "window": str(raw_t.get("window") or "ACTIVE"),
                 "reply_hint": str(raw_t.get("reply_hint") or ""),
-                "landing_url": str(raw_t.get("landing_url") or "https://siteready.agiscorecard.com/benchmark"),
+                "landing_url": str(raw_t.get("landing_url") or "https://siteready-eu.com/benchmark"),
             }
         )
 
@@ -1165,7 +1166,7 @@ def selftest() -> int:
     assert pack["days_until_eu_battery_dpp_2027_02_18"] == 55
     assert len(pack["slot_a_10min_pre_scanned_teardowns"]) == 3
     for card in pack["slot_a_10min_pre_scanned_teardowns"]:
-        assert card["zero_reentry_check_url"].startswith("https://siteready.agiscorecard.com/check/")
+        assert card["zero_reentry_check_url"].startswith("https://siteready-eu.com/check/")
         assert card["scan_status"] == "offline_seed_pending_live_scan"
         assert card["verified_findings"] == []  # zero fabricated findings offline!
     md = render_daily_ammo_markdown(pack)
@@ -1174,17 +1175,17 @@ def selftest() -> int:
     assert not is_negative_icp(json.dumps(pack, ensure_ascii=False))
 
     # 6. IndexNow eligibility guard: allows canonical indexable hubs, rejects noindex /scorecard/eu-audit/* & /01/* & /p/*
-    assert is_indexnow_eligible_siteready_url("https://siteready.agiscorecard.com/benchmark")
-    assert is_indexnow_eligible_siteready_url("https://siteready.agiscorecard.com/vs/profound")
-    assert not is_indexnow_eligible_siteready_url("https://siteready.agiscorecard.com/scorecard/eu-audit/cowboy.com")
-    assert not is_indexnow_eligible_siteready_url("https://siteready.agiscorecard.com/01/04012345678903/21/SN01")
-    assert not is_indexnow_eligible_siteready_url("https://siteready.agiscorecard.com/p/brand/sku")
+    assert is_indexnow_eligible_siteready_url("https://siteready-eu.com/benchmark")
+    assert is_indexnow_eligible_siteready_url("https://siteready-eu.com/vs/profound")
+    assert not is_indexnow_eligible_siteready_url("https://siteready-eu.com/scorecard/eu-audit/cowboy.com")
+    assert not is_indexnow_eligible_siteready_url("https://siteready-eu.com/01/04012345678903/21/SN01")
+    assert not is_indexnow_eligible_siteready_url("https://siteready-eu.com/p/brand/sku")
     print("ok: opc_chairman_20min_ammo selftest passed (Red Lines B/C/D, SSRF, IndexNow guard, HTML/llms/robots analyzer & n=273 verbatim verified)")
     return 0
 
 
 def is_indexnow_eligible_siteready_url(raw_url: str) -> bool:
-    """Strictly allows only canonical indexable pages on siteready.agiscorecard.com (Crawl-Budget Diet)."""
+    """Strictly allows only canonical indexable pages on siteready-eu.com (Crawl-Budget Diet)."""
     text = str(raw_url or "").strip()
     if not text or is_negative_icp(text):
         return False

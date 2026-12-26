@@ -1985,6 +1985,30 @@ for (const wbRel of ["tradetwin.html", "zh/tradetwin.html"]) {
       creemEnv,
       mockCtx
     );
+    const prefetchFallback = await worker.fetch(
+      new Request("https://source.agiscorecard.com/api/creem/checkout?sku=pack", {
+        headers: {
+          "user-agent": HUMAN_BROWSER_UA,
+          "sec-purpose": "prefetch",
+          referer: "https://source.agiscorecard.com/hts/veg-chopper",
+        },
+      }),
+      creemEnv,
+      mockCtx
+    );
+    const corsFallback = await worker.fetch(
+      new Request("https://source.agiscorecard.com/api/creem/checkout?sku=tradetwin", {
+        headers: {
+          "user-agent": HUMAN_BROWSER_UA,
+          "sec-fetch-mode": "cors",
+          referer: "https://source.agiscorecard.com/tradetwin",
+        },
+      }),
+      creemEnv,
+      mockCtx
+    );
+    assert.equal(prefetchFallback.status, 302);
+    assert.equal(corsFallback.status, 302);
     const ckRows = creemDb.prepare("SELECT name, label, path, ref, ua_class FROM ev").all();
     ok(
       "GET /api/creem/checkout logs creem_checkout_click & calls Creem API only for genuine human clicks (0 API calls & 0 rows for bots/empty UA/scraper/ci_audit/__ci/DNT)",

@@ -56,6 +56,56 @@ def load_warehouse_summary(path: pathlib.Path = DEFAULT_SUMMARY_PATH) -> dict[st
     return data
 
 
+HELPDESK_TICKET_TRAP_PREFIXES: tuple[str, ...] = (
+    "support",
+    "help",
+    "helpdesk",
+    "ticket",
+    "tickets",
+    "customerservice",
+    "customer-service",
+    "kundenservice",
+    "hi",
+    "noreply",
+    "no-reply",
+    "donotreply",
+    "abuse",
+    "postmaster",
+)
+
+
+def validate_outbound_lead_eligibility(
+    root_domain: str,
+    *,
+    country_code: str = "",
+    local_part_hint: str = "",
+) -> tuple[bool, str]:
+    """Hard legal & deliverability gate for OPC Lead OS outbound queues:
+    1. Constitutional Red Line B (`UWG § 7`): strictly forbids cold B2B email to `.de` domains or `DE` / `DE_EU` entities.
+    2. Anti-Ticket-Trap Hygiene: rejects generic helpdesk/support/hi inboxes that trigger auto-responder loops and spam complaints.
+    """
+    clean_dom = str(root_domain or "").strip().lower()
+    clean_dom = re.sub(r"^https?://", "", clean_dom).split("/")[0].split(":")[0].strip(".")
+    if clean_dom.startswith("www."):
+        clean_dom = clean_dom[4:]
+    cc = str(country_code or "").strip().upper()
+    if not clean_dom or "." not in clean_dom:
+        return False, "INVALID_DOMAIN"
+    if clean_dom.endswith(".de") or cc in {"DE", "DEU", "DE_EU", "GERMANY"}:
+        return False, "RED_LINE_B_UWG_S7_DE_BLOCKED"
+
+    lp = str(local_part_hint or "").strip().lower()
+    if "@" in lp:
+        lp = lp.split("@", 1)[0]
+    lp_base = lp.split("+", 1)[0].strip()
+    if lp_base and (
+        lp_base in HELPDESK_TICKET_TRAP_PREFIXES
+        or any(lp_base.startswith(f"{p}.") or lp_base.startswith(f"{p}_") or lp_base.startswith(f"{p}-") for p in ("support", "help", "ticket", "tickets", "noreply", "no-reply"))
+    ):
+        return False, f"HELPDESK_TICKET_TRAP_BLOCKED ({lp_base})"
+    return True, "ELIGIBLE_NON_DE_DECISION_INBOX"
+
+
 def is_domain_locked_14d(
     summary: dict[str, Any],
     root_domain: str,
@@ -64,6 +114,10 @@ def is_domain_locked_14d(
 ) -> tuple[bool, str]:
     """Checks whether `root_domain` was contacted by a DIFFERENT OPC site within the past 14 days."""
     import time
+
+    eligible, elig_reason = validate_outbound_lead_eligibility(root_domain)
+    if not eligible and elig_reason == "RED_LINE_B_UWG_S7_DE_BLOCKED":
+        return True, elig_reason
 
     current_ms = int(now_ms if now_ms is not None else time.time() * 1000)
     dom_hash = compute_domain_sha256_prefix(root_domain, 24)
@@ -177,6 +231,19 @@ def _run_selftest() -> int:
     assert locked_other is True and "CROSS_SITE_14D_COLLISION_LOCK" in reason_other
     locked_same, _ = is_domain_locked_14d(sample_summary, "nordicbikes.nl", "vatlock-b2b", now_ms)
     assert locked_same is False
+
+    # 2b. Verify hard German UWG § 7 (.de / DE) and helpdesk ticket-trap blocks
+    ok_de_tld, reason_de_tld = validate_outbound_lead_eligibility("meisterbike.de", local_part_hint="compliance")
+    assert ok_de_tld is False and reason_de_tld == "RED_LINE_B_UWG_S7_DE_BLOCKED"
+    ok_de_cc, reason_de_cc = validate_outbound_lead_eligibility("meisterbike.com", country_code="DE", local_part_hint="compliance")
+    assert ok_de_cc is False and reason_de_cc == "RED_LINE_B_UWG_S7_DE_BLOCKED"
+    locked_de, reason_locked_de = is_domain_locked_14d(sample_summary, "meisterbike.de", "siteready-ai", now_ms)
+    assert locked_de is True and reason_locked_de == "RED_LINE_B_UWG_S7_DE_BLOCKED"
+    for trap_lp in ("support", "hi", "helpdesk", "tickets", "noreply"):
+        ok_trap, reason_trap = validate_outbound_lead_eligibility("nordicbikes.nl", local_part_hint=trap_lp)
+        assert ok_trap is False and "HELPDESK_TICKET_TRAP_BLOCKED" in reason_trap
+    ok_clean, reason_clean = validate_outbound_lead_eligibility("nordicbikes.nl", country_code="NL", local_part_hint="compliance")
+    assert ok_clean is True and reason_clean == "ELIGIBLE_NON_DE_DECISION_INBOX"
 
     # 3. Verify all 4 OPC House briefs render cleanly with autoPostAllowed == False
     for h in ("opc-cro", "opc-rainmaker", "opc-ic", "opc-moss"):

@@ -5,7 +5,7 @@ export const HOSTS=new Map([
  ['agiscorecard.com','AGI Scorecard'],['getecoback.com','EcoBack'],['thedollscout.com','The Doll Scout'],
  ['goldrush.agiscorecard.com','GoldRush'],['play.agiscorecard.com','Gridlings'],['source.agiscorecard.com','SourceRadar'],['games.agiscorecard.com','GamesLedger'],
  ['35.agiscorecard.com','After35'],['learn.agiscorecard.com','Learn'],['fanzha.agiscorecard.com','Fanzha'],['firstjob.agiscorecard.com','FirstJob'],['codeword.agiscorecard.com','Codeword'],['powerbill.agiscorecard.com','PowerBill'],
- ['localebatch.agiscorecard.com','LocaleBatch'],['verify.agiscorecard.com','Agent Delivery Lab'],['siteready.agiscorecard.com','SiteReady AI'],
+ ['localebatch.agiscorecard.com','LocaleBatch'],['verify.agiscorecard.com','Agent Delivery Lab'],['siteready-eu.com','SiteReady AI'],['siteready.agiscorecard.com','SiteReady AI'],
  ['rfqdesk.agiscorecard.com','RFQ Desk'],['modelmeter.agiscorecard.com','ModelMeter'],['querysprint.agiscorecard.com','QuerySprint'],['filinglens.agiscorecard.com','FilingLens'],
  ...['web3','reconcile','evidence','route','protocol','permit','compute','incentives','proof','calls','disclosures'].map(x=>[x+'.agiscorecard.com',x]),
  ['invest.agiscorecard.com','SunWatch'],

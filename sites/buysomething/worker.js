@@ -694,8 +694,22 @@ const fleetWrappedWorker = {
       const ckUa = request.headers.get("user-agent") || "";
       const ckCls = uaClass(ckUa);
       const rawRef = request.headers.get("referer") || "";
+      const secPurpose = (
+        request.headers.get("sec-purpose") ||
+        request.headers.get("purpose") ||
+        request.headers.get("x-moz") ||
+        ""
+      ).toLowerCase();
+      const secFetchMode = (request.headers.get("sec-fetch-mode") || "").trim().toLowerCase();
+      const secFetchDest = (request.headers.get("sec-fetch-dest") || "").trim().toLowerCase();
+      const isPrefetchOrBackground =
+        secPurpose.includes("prefetch") ||
+        secPurpose.includes("preview") ||
+        secPurpose.includes("prerender") ||
+        (secFetchMode !== "" && secFetchMode !== "navigate") ||
+        (secFetchDest !== "" && secFetchDest !== "document");
       const isExcluded = hasQaFlag(url) || hasQaFlag(rawRef) || isMcpExcluded(request, url);
-      const isGenuineHuman = ckCls === "human" && !isExcluded;
+      const isGenuineHuman = ckCls === "human" && !isExcluded && !isPrefetchOrBackground;
       let targetUrl = cfg.productUrl;
       if (isGenuineHuman) {
         try {

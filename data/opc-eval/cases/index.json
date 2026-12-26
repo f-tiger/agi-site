@@ -672,6 +672,44 @@
         "data/opc-moss-charter.json"
       ],
       "linked_eval_ids": ["EVAL-F2-001", "EVAL-C3-001"]
+    },
+    {
+      "case_id": "CASE-BOT-007",
+      "track": "internal",
+      "archetype": "INTERNAL_BOT_TELEMETRY_ILLUSION",
+      "engines": ["E2_siteready", "E4_buysomething", "FLEET"],
+      "tags": ["checkout_prefetch", "bot_pollution", "creem_session_inflation", "sec_fetch_mode", "showcase_demo"],
+      "title": "Zero-Click GET Checkout Link Crawler Prefetch Illusion (5/5 SiteReady Benchmark Checkouts + 167 SourceRadar Clicks)",
+      "context": "Raw D1 forensic interrogation on 2026-12-26 revealed that 5/5 sr_checkout_started events on SiteReady (06:20:54Z-06:24:29Z) were crawlers with Desktop Chrome User-Agents crawling GET /api/checkout-link anchors on /benchmarks demo pages (tailwindcss.com, nodejs.org, developer.mozilla.org, nextjs.org), while SourceRadar sourceradar-events accumulated 167 creem_checkout_click rows from bare GET /api/creem/checkout link prefetches with $0 settled Creem orders.",
+      "trigger_or_mechanism": "Exposing bare <a href='/api/checkout-link'> or <a href='/api/creem/checkout'> GET endpoints without checking navigational browser intent (Sec-Fetch-Mode == navigate, Sec-Fetch-Dest == document, absence of Sec-Purpose: prefetch/preview) or filtering public OSS showcase demo domains causes link scanners and browser prefetches to mint fake Creem checkout sessions and corrupt conversion denominators.",
+      "quantified_benchmark": "SiteReady: 5/5 (100%) of sr_checkout_started rows in 4-minute burst were OSS showcase demo crawls (true human checkouts = 0); SourceRadar: 167 creem_checkout_click rows vs 0 settled orders.",
+      "how_it_pulls_us": "Block public OSS/framework showcase demo domains and non-navigational Sec-Fetch-Mode / Sec-Purpose prefetch requests on GET /api/checkout-link (siteready-cloud-private) and GET /api/creem/checkout (sites/buysomething/worker.js), deflecting via HTTP 302 without calling Creem API or logging human checkout intent.",
+      "applicability_constraints": "Keep bare navigational browser clicks (Sec-Fetch-Mode: navigate or omitted in legacy clients without prefetch headers) 1-click frictionless for real SMB domains; never mask real zero-order droughts.",
+      "verified_sources": [
+        "siteready-cloud-private/apps/web/src/app/api/checkout-link/route.ts",
+        "sites/buysomething/worker.js"
+      ],
+      "linked_eval_ids": ["EVAL-F1-002", "EVAL-F2-001"]
+    },
+    {
+      "case_id": "IND-GEO-005",
+      "track": "industry",
+      "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+      "engines": ["E2_siteready", "E1_getecoback", "E4_buysomething", "FLEET"],
+      "tags": ["dual_anchor_geo", "dedicated_root_domain", "reddit_30_100_sweet_spot", "youtube_diversity"],
+      "title": "2026-2027 Dual-Anchor GEO Rebalance (ChatGPT -82% Reddit Shift vs Google AIO) & Dedicated Root Domain Escape",
+      "context": "Cross-platform Dec 2026 empirical synthesis showed two structural platform shifts: (1) Post-Aug-2026 ChatGPT cut Reddit citation share by 82% (58.5% -> 10.5%) in favor of official primary-domain structured comparison tables and datasets (>70%), whereas Google AI Overviews still cite YouTube BOFU walkthroughs (75.1%) and Google Page-1 Reddit threads in the 30-100 reply band; (2) Subdomains parked under umbrella parent domains (siteready.agiscorecard.com: 0/10 GSC indexed) suffer crawl-budget starvation compared to dedicated root domains (thedollscout.com: 10/10 100% GSC indexed), while 6/6 cloned YouTube title templates risk July 2025 / VidAI 45% repetitive-content demonetization.",
+      "trigger_or_mechanism": "Serve commercial flagships on dedicated HTTP 200 canonical root domains (siteready-eu.com with 301 migration from legacy subdomain), diversify YouTube channel title syntax across >=5 distinct creator structures while preserving $/EUR numeric hooks, and pair every 30-100 reply top-30% answer-first Reddit contribution with an official primary-domain comparison/benchmark table (/vs/profound, /benchmarks, /tariff-shock-index).",
+      "quantified_benchmark": "ChatGPT Reddit citation share 58.5% -> 10.5% (-82% post-Aug-2026) vs >70% official primary-domain structured pages; dedicated root domain GSC indexing 10/10 (100%) vs subdomain 0/10 (0%); VidAI 2026 automated channel demonetization rate 45% on repetitive templates.",
+      "how_it_pulls_us": "Cut over siteready-eu.com to direct HTTP 200 Worker hosting (301 from siteready.agiscorecard.com public pages), enforce audit_channel_title_diversity in youtube_bofu_packager.py across @ecobackde presets, and encode 30-100 reply Dual-Anchor Barnacle pairing in community_combat_desk.py.",
+      "applicability_constraints": "Keep statutory DPP routes (/01/*, /p/*) and legacy API/MCP endpoints backward-compatible during 301 cutover; keep Reddit/HN strictly human-reviewed (zero auto-posting).",
+      "verified_sources": [
+        "https://grizzle.io/blog/saas-youtube-study",
+        "https://www.searchenginejournal.com/why-reddit-still-matters-for-organic-discovery-even-with-ai-in-the-mix/600948/",
+        "tools/fleet/youtube_bofu_packager.py",
+        "tools/fleet/community_combat_desk.py"
+      ],
+      "linked_eval_ids": ["EVAL-C2-006", "EVAL-C2-007"]
     }
   ]
 }

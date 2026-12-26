@@ -1040,14 +1040,18 @@ def compute_cro_coo_scorecard(
         if sr_complaints > 0:
             sr_raw_complaint_pct = round((sr_complaints / sr_sent_denom) * 100.0, 3)
 
+    bpj_outreach_active_14d = not (
+        bpj_cold_outreach_retired_stoploss
+        and _safe_nonneg_int(outreach.get("sent14d") if outreach.get("sent14d") is not None else outreach.get("sent"), 0) == 0
+    )
     hard_bounce_pct, bounce_telemetry_malformed = _merge_rate_pct(
         hard_bounce_pct_override,
-        outreach.get("hardBounceRatePct"),
+        outreach.get("hardBounceRatePct") if bpj_outreach_active_14d else None,
         sr_gtm.get("hardBounceRatePct"),
     )
     complaint_rate_pct, complaint_telemetry_malformed = _merge_rate_pct(
         complaint_rate_pct_override,
-        outreach.get("complaintRatePct"),
+        outreach.get("complaintRatePct") if bpj_outreach_active_14d else None,
         sr_raw_complaint_pct,
     )
 

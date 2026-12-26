@@ -78,7 +78,7 @@ TOPIC_PRESETS: dict[str, dict[str, object]] = {
         ],
     },
     "tco_keller_10c": {
-        "title": "Ich habe 12 Entfeuchter bei 10 °C (361 € vs. 120 €) getestet [2027]",
+        "title": "10-°C-Keller im 3-Jahres-Check (361 € vs. 120 € bei 12 Geräten)",
         "primary_url": "https://getecoback.com/tco-youtube",
         "target_guide_url": "https://getecoback.com/leaderboard/tco-entfeuchter-2026.html",
         "match_keywords": ["keller", "entfeuchter", "adsorption", "taupunkt", "schimmel", "feucht"],
@@ -158,7 +158,7 @@ TOPIC_PRESETS: dict[str, dict[str, object]] = {
         ],
     },
     "heizkosten_444_vs_148": {
-        "title": "Ich habe Heizlüfter vs. Split-Klima (444 € vs. 148 €) geprüft [2027]",
+        "title": "Warum mein Heizlüfter 444 € frisst statt 148 € mit Split-Klima",
         "primary_url": "https://getecoback.com/guide/heizkosten-vergleich-rechner.html",
         "target_guide_url": "https://getecoback.com/guide/heizkosten-vergleich-rechner.html",
         "match_keywords": ["heiz", "infrarot", "split", "klimaanlage", "btu", "waerme", "homeoffice"],
@@ -238,7 +238,7 @@ TOPIC_PRESETS: dict[str, dict[str, object]] = {
         ],
     },
     "thermostat_ventil_2027": {
-        "title": "Ich habe 5 smarte Thermostate (180 € vs. 45 €) geprüft [2027]",
+        "title": "Smarte Heizkörperthermostate im Altbau (180 € Kit vs. 45 € Ventil)",
         "primary_url": "https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
         "target_guide_url": "https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
         "match_keywords": ["thermostat", "ventil", "danfoss", "fritz", "tado", "homematic", "nachtabsenkung"],
@@ -318,7 +318,7 @@ TOPIC_PRESETS: dict[str, dict[str, object]] = {
         ],
     },
     "waesche_trockner_entfeuchter_2027": {
-        "title": "Ich habe Trockner vs. Entfeuchter (66 € vs. 37 €) getestet [2027]",
+        "title": "Wäsche im Winter trocknen für 37 € statt 157 € im Praxistest",
         "primary_url": "https://getecoback.com/guide/waermepumpentrockner-vs-luftentfeuchter-stromkosten-2027.html",
         "target_guide_url": "https://getecoback.com/guide/waermepumpentrockner-vs-luftentfeuchter-stromkosten-2027.html",
         "match_keywords": ["waesche", "trockner", "laundry"],
@@ -398,7 +398,7 @@ TOPIC_PRESETS: dict[str, dict[str, object]] = {
         ],
     },
     "oekostrom_mieter_2027": {
-        "title": "Ich habe 41 ct vs. 28 ct Stromtarife (325 € sparen) geprüft [2027]",
+        "title": "Wie wir als Mieter 325 € Strom sparen (41 ct vs. 28 ct Tarif)",
         "primary_url": "https://getecoback.com/guide/oekostrom-wechseln-rechner-mieter.html",
         "target_guide_url": "https://getecoback.com/guide/oekostrom-wechseln-rechner-mieter.html",
         "match_keywords": ["strom", "tarif", "oekostrom", "kwh", "grundversorgung", "balkonkraftwerk"],

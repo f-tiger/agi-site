@@ -104,7 +104,7 @@ INTENT_RULES: list[tuple[str, str, re.Pattern[str], int, str, str]] = [
         re.compile(r"\b(userway|accessibe|equalweb|magecart|overlay|bfsg|abmahnung|barrierefreiheit|wcag|european accessibility act)\b", re.I),
         45,
         "Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.",
-        "https://siteready.agiscorecard.com/bfsg-accessibility-checker",
+        "https://siteready-eu.com/bfsg-accessibility-checker",
     ),
     (
         "siteready_battery_dpp",
@@ -112,7 +112,7 @@ INTENT_RULES: list[tuple[str, str, re.Pattern[str], int, str, str]] = [
         re.compile(r"\b(battery passport|batteriepass|2023/1542|gs1 digital link|lmt|e-bike battery|balkonkraftwerk.*speicher|cmyk.*qr|digital product passport)\b", re.I),
         45,
         "Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pure-black CMYK K100 GS1 Digital Link QR vectors on a brand-owned CNAME before carton printing.",
-        "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker",
+        "https://siteready-eu.com/eu-battery/tools/gs1-battery-qr-checker",
     ),
     (
         "siteready_llms_waf",
@@ -120,7 +120,7 @@ INTENT_RULES: list[tuple[str, str, re.Pattern[str], int, str, str]] = [
         re.compile(r"\b(llms\.txt|oai-searchbot|perplexitybot|chatgpt shopping|ai bot.*waf|robots\.txt.*llms)\b", re.I),
         42,
         "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
-        "https://siteready.agiscorecard.com/benchmarks",
+        "https://siteready-eu.com/benchmarks",
     ),
     (
         "buysomething_tariff",
@@ -351,6 +351,18 @@ def build_serp_ranked_reddit_audit_matrix() -> list[dict[str, Any]]:
             ],
         ),
     ]
+    official_anchors = {
+        "E2_siteready": [
+            "https://siteready-eu.com/vs/profound",
+            "https://siteready-eu.com/benchmarks",
+            "https://siteready-eu.com/eu-battery",
+        ],
+        "E1_getecoback": ["https://getecoback.com/leaderboard/tco-entfeuchter-2026.html"],
+        "E4_buysomething": ["https://source.agiscorecard.com/tariff-shock-index"],
+        "E5_baipiaoji": ["https://baipiaoji.com/en/video-quota-planner"],
+        "E3_thedollscout": ["https://thedollscout.com/tools/pull-odds"],
+        "F0_agiscorecard": ["https://agiscorecard.com/use-cases"],
+    }
     matrix: list[dict[str, Any]] = []
     for prop_id, cash_line, boards, queries in specs:
         q_rows = []
@@ -367,6 +379,8 @@ def build_serp_ranked_reddit_audit_matrix() -> list[dict[str, Any]]:
                 "cash_line": cash_line,
                 "subreddit_portfolio": boards,
                 "serp_audit_queries": q_rows,
+                "barnacle_reply_sweet_spot": "30-100_replies_top_30pct_answer_first",
+                "dual_anchor_official_urls": official_anchors.get(prop_id, []),
             }
         )
     return matrix
@@ -1227,7 +1241,7 @@ def build_trojan_horse_weekly_rotation(
             "engine": "SiteReady AI ($79-$499 EU Battery DPP)",
             "target_boards": ["r/shopify", "r/ecommerce", "r/ebikes"],
             "headline": f"{dpp_days} days to the Feb 18, 2027 EU Battery Passport cutoff — engineering checklist for small e-bike & >2kWh brands (LMT has zero 2 kWh exemption)",
-            "evidence_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker",
+            "evidence_url": "https://siteready-eu.com/eu-battery/tools/gs1-battery-qr-checker",
             "zero_link_proof_draft": build_zero_link_proof_draft("siteready_battery_dpp"),
             "reddit_markdown_table": build_verified_markdown_table("siteready_battery_dpp"),
             "live_facts": [

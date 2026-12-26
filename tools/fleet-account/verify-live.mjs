@@ -13,7 +13,7 @@ dns.lookup=(host,opts,cb)=>typeof opts==='function'?origLookup(host,{family:4},o
 
 const ALIASES={
  sunwatch:['invest.agiscorecard.com'],
- siteready:['siteready.agiscorecard.com'],
+ siteready:['siteready-eu.com'],
  x402:['x402.agiscorecard.com'],
  gushen:['gushen.agiscorecard.com'],
  compass:['compass.agiscorecard.com']

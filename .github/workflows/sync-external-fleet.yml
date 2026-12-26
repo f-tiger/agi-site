@@ -31,17 +31,17 @@ jobs:
       - name: Checkout agi-site patch bundle
         uses: actions/checkout@v4
 
-      - name: Verify BPJ Hub allowlist recognizes siteready.agiscorecard.com
+      - name: Verify BPJ Hub allowlist recognizes siteready-eu.com
         run: |
           for i in $(seq 1 20); do
-            body=$(curl -s -A "FleetAnalyticsProbe/1.0" "https://baipiaoji.com/api/account-fleet?host=siteready.agiscorecard.com" || true)
+            body=$(curl -s -A "FleetAnalyticsProbe/1.0" "https://baipiaoji.com/api/account-fleet?host=siteready-eu.com" || true)
             echo "Hub check ($i): $body"
             if echo "$body" | grep -q '"site":"SiteReady AI"'; then
               exit 0
             fi
             sleep 15
           done
-          echo "::error::baipiaoji.com/api/account-fleet does not yet recognize siteready.agiscorecard.com"
+          echo "::error::baipiaoji.com/api/account-fleet does not yet recognize siteready-eu.com"
           exit 1
 
       - name: Verify private repository token secret is configured

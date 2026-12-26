@@ -167,6 +167,60 @@ def audit_youtube_title(title: str, *, fmt: str = "long_form_bofu") -> dict[str,
     }
 
 
+def audit_channel_title_diversity(
+    titles: Sequence[str],
+    *,
+    max_same_opening_share: float = 0.50,
+    max_same_closing_share: float = 0.50,
+) -> dict[str, Any]:
+    """Guard against YouTube July 2025 / 2026 VidAI repetitive-template demonetization risk (45% rejection rate).
+    Ensures a channel batch of >=3 titles does not reuse identical opening bigrams (e.g. 'ich habe') or identical
+    closing verb/year skeletons (e.g. 'getestet [2027]') above `max_same_*_share`.
+    """
+    cleaned = [re.sub(r"\s+", " ", str(t or "")).strip() for t in titles if str(t or "").strip()]
+    n = len(cleaned)
+    if n < 3:
+        return {
+            "passed": True,
+            "title_count": n,
+            "max_opening_bigram_share": 0.0,
+            "max_closing_bigram_share": 0.0,
+            "violations": [],
+        }
+
+    opening_counts: dict[str, int] = {}
+    closing_counts: dict[str, int] = {}
+    for t in cleaned:
+        words = [re.sub(r"[^\wÄÖÜäöüß€$]", "", w).lower() for w in t.split()]
+        words = [w for w in words if w]
+        if len(words) >= 2:
+            ob = f"{words[0]} {words[1]}"
+            cb = f"{words[-2]} {words[-1]}"
+            opening_counts[ob] = opening_counts.get(ob, 0) + 1
+            closing_counts[cb] = closing_counts.get(cb, 0) + 1
+
+    top_open_key, top_open_cnt = max(opening_counts.items(), key=lambda kv: kv[1], default=("", 0))
+    top_close_key, top_close_cnt = max(closing_counts.items(), key=lambda kv: kv[1], default=("", 0))
+    open_share = round(top_open_cnt / n, 3)
+    close_share = round(top_close_cnt / n, 3)
+
+    violations: list[str] = []
+    if open_share > max_same_opening_share:
+        violations.append("repetitive_opening_bigram_demonetization_risk")
+    if close_share > max_same_closing_share:
+        violations.append("repetitive_closing_skeleton_demonetization_risk")
+
+    return {
+        "passed": len(violations) == 0,
+        "title_count": n,
+        "top_opening_bigram": top_open_key,
+        "max_opening_bigram_share": open_share,
+        "top_closing_bigram": top_close_key,
+        "max_closing_bigram_share": close_share,
+        "violations": violations,
+    }
+
+
 def audit_shorts_description(description: str) -> dict[str, Any]:
     """Audit Shorts description word length against Grizzle 1,533-Short curve (1-10 words = 1.74x)."""
     words = [w for w in re.split(r"\s+", str(description or "").strip()) if w]
@@ -508,8 +562,8 @@ def selftest() -> int:
     pack = synthesize_bofu_pack_for_manifest(
         {
             "title": "EU SMB AI-Readiness - Battery DPP 2027 Benchmark (n=273)",
-            "host": "siteready.agiscorecard.com",
-            "canonical_url": "https://siteready.agiscorecard.com/benchmarks",
+            "host": "siteready-eu.com",
+            "canonical_url": "https://siteready-eu.com/benchmarks",
             "dataset_url": "https://github.com/f-tiger/siteready-ai/tree/main/benchmarks",
             "published_utc": "2026-12-25T12:00:00Z",
             "metrics": [{"label": "Self-Serve Floor", "value": 9.9, "unit": "USD"}],
@@ -517,7 +571,32 @@ def selftest() -> int:
     )
     assert pack["bofu_title_audit"]["passed"] is True, pack
     assert pack["bofu_title_audit"]["char_length"] < 70, pack
-    print("ok: youtube_bofu_packager selftest passed (Grizzle 3,623-video rules, 00:00 chapters, 1280x720 creator thumbnail)")
+
+    # 6. Channel-level repetitive template demonetization guard (YouTube July 2025 / VidAI 45% risk)
+    cloned_batch = [
+        "Ich habe 12 Entfeuchter (361 € vs. 120 €) getestet [2027]",
+        "Ich habe Heizlüfter vs. Split-Klima (444 € vs. 148 €) geprüft [2027]",
+        "Ich habe 5 smarte Thermostate (180 € vs. 45 €) geprüft [2027]",
+        "Ich habe Trockner vs. Entfeuchter (66 € vs. 37 €) getestet [2027]",
+    ]
+    bad_div = audit_channel_title_diversity(cloned_batch)
+    assert bad_div["passed"] is False and "repetitive_opening_bigram_demonetization_risk" in bad_div["violations"]
+
+    diverse_batch = [
+        "Ich habe 444 € vs. 148 € Heiz- & Entfeuchter-Kosten getestet [2027]",
+        "10-°C-Keller im 3-Jahres-Check (361 € vs. 120 € bei 12 Geräten)",
+        "Warum mein Heizlüfter 444 € frisst statt 148 € mit Split-Klima",
+        "Smarte Heizkörperthermostate im Altbau (180 € Kit vs. 45 € Ventil)",
+        "Wäsche im Winter trocknen für 37 € statt 157 € im Praxistest",
+        "Wie wir als Mieter 325 € Strom sparen (41 ct vs. 28 ct Tarif)",
+    ]
+    good_div = audit_channel_title_diversity(diverse_batch)
+    assert good_div["passed"] is True, good_div
+    for dt in diverse_batch:
+        res_dt = audit_youtube_title(dt, fmt="long_form_bofu")
+        assert res_dt["passed"] is True and res_dt["estimated_peak_multiplier"] >= 10.0, res_dt
+
+    print("ok: youtube_bofu_packager selftest passed (Grizzle 3,623-video rules, 00:00 chapters, 1280x720 creator thumbnail, VidAI diversity guard)")
     return 0
 
 
