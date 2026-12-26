@@ -64,6 +64,12 @@ AUTO_REGENERABLE_CONFLICT_PATHS = frozenset(
         "data/rsi-company/pain-ledger.json",
         "data/rsi-company/daily-execution-dag.json",
         "data/rsi-company/rsi-eval-ratchet.json",
+        "data/rsi-company/skill-evolution-ledger.json",
+        "docs/opc-skill-evolution-report.md",
+        "data/opc-chief-operator-brief.json",
+        "docs/opc-chief-operator-playcard.md",
+        "data/opc-site-launchpad-audit.json",
+        "docs/opc-site-launchpad-matrix.md",
         "sites/baipiaoji/data/page-lastmod.json",
     }
 )

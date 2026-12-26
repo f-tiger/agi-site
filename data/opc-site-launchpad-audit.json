@@ -1,0 +1,637 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-26T10:02:45Z",
+  "sites_audited": 6,
+  "fleet_average_score": 95.67,
+  "all_sites_ready": true,
+  "sites": [
+    {
+      "domain": "getecoback.com",
+      "site_dir": "/home/antigravity/f-tiger/agi-site/sites/getecoback/site",
+      "total_score": 93.76,
+      "max_score": 100.0,
+      "grade": "A",
+      "ready_for_zero_human_scale": true,
+      "layers": [
+        {
+          "layer_id": "L1_WAF_AND_CRAWLER_OPEN_DOOR",
+          "max_points": 12.5,
+          "score": 9.38,
+          "checks": {
+            "robots_open_to_ai_search": true,
+            "llms_txt_v21_no_deprecated_optional": true,
+            "indexnow_key_verifiable": true,
+            "waf_rule01_crawler_and_key_allowlist": false
+          },
+          "evidence": {
+            "robots": "robots.txt",
+            "llms": "llms.txt"
+          }
+        },
+        {
+          "layer_id": "L2_AGENTIC_COMMERCE_AND_WCAG",
+          "max_points": 12.5,
+          "score": 9.38,
+          "checks": {
+            "well_known_ucp_endpoint": true,
+            "machine_readable_pricing_md": true,
+            "wcag_landmarks_lang_main_h1": false,
+            "structured_offer_or_app_schema": true
+          },
+          "evidence": {
+            "ucp": ".well-known/ucp",
+            "pricing_md": "pricing.md",
+            "entry": "index.html"
+          }
+        },
+        {
+          "layer_id": "L3_DENOISED_GA4_AND_TELEMETRY",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "registered_ga4_or_cookieless_d1_stream": true,
+            "concrete_conversion_action_events": true,
+            "antibot_viewport_dc_agent_stripping": true
+          }
+        },
+        {
+          "layer_id": "L4_DR96_OPEN_DATA_BOAT",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "cc_by_40_frictionless_datapackage": true,
+            "automated_github_release_or_pull_mirror": true
+          }
+        },
+        {
+          "layer_id": "L5_SEARCH_BOFU_AND_VIDEO_BRIDGE",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "interactive_bofu_calculator_or_leaderboard": true,
+            "youtube_16x9_bofu_or_protocol_spoke": true
+          }
+        },
+        {
+          "layer_id": "L6_ATOMIZER_AND_DELTA_DISCOVERY",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "truthful_static_lastmod_sitemap": true,
+            "rss_or_atom_websub_feed": true,
+            "atomizer_1to8_readonly_community_guard": true
+          },
+          "evidence": {
+            "sitemap": "sitemap.xml",
+            "feed": "feed.xml"
+          }
+        },
+        {
+          "layer_id": "L7_LAST_1CM_CASH_AND_VIRAL_BC",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "zero_hop_cash_or_verified_dp_rail": true,
+            "free_viral_badge_or_share_card_bc_gt_0": true
+          }
+        },
+        {
+          "layer_id": "L8_EXPERIMENT_AND_STAGE_GOVERNANCE",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "stage_0_1_2_funnel_router_wired": true,
+            "t1_t3_t7_experiment_exposure_gate_gte_15": true
+          }
+        }
+      ],
+      "remediations": [
+        "L2: Ensure entry HTML/layout defines <html lang=...>, <main>, and a primary <h1>."
+      ],
+      "site_id": "E1_getecoback_de_au",
+      "archetype": "affiliate_calculator"
+    },
+    {
+      "domain": "siteready.agiscorecard.com",
+      "site_dir": "/home/antigravity/f-tiger/siteready-cloud-private/apps/web",
+      "total_score": 96.88,
+      "max_score": 100.0,
+      "grade": "A+",
+      "ready_for_zero_human_scale": true,
+      "layers": [
+        {
+          "layer_id": "L1_WAF_AND_CRAWLER_OPEN_DOOR",
+          "max_points": 12.5,
+          "score": 9.38,
+          "checks": {
+            "robots_open_to_ai_search": true,
+            "llms_txt_v21_no_deprecated_optional": true,
+            "indexnow_key_verifiable": true,
+            "waf_rule01_crawler_and_key_allowlist": false
+          },
+          "evidence": {
+            "robots": "src/app/robots.ts",
+            "llms": "src/app/llms.txt/route.ts"
+          }
+        },
+        {
+          "layer_id": "L2_AGENTIC_COMMERCE_AND_WCAG",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "well_known_ucp_endpoint": true,
+            "machine_readable_pricing_md": true,
+            "wcag_landmarks_lang_main_h1": true,
+            "structured_offer_or_app_schema": true
+          },
+          "evidence": {
+            "ucp": "src/app/.well-known/ucp/route.ts",
+            "pricing_md": "src/app/pricing.md/route.ts",
+            "entry": "src/app/(marketing)/page.tsx"
+          }
+        },
+        {
+          "layer_id": "L3_DENOISED_GA4_AND_TELEMETRY",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "registered_ga4_or_cookieless_d1_stream": true,
+            "concrete_conversion_action_events": true,
+            "antibot_viewport_dc_agent_stripping": true
+          }
+        },
+        {
+          "layer_id": "L4_DR96_OPEN_DATA_BOAT",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "cc_by_40_frictionless_datapackage": true,
+            "automated_github_release_or_pull_mirror": true
+          }
+        },
+        {
+          "layer_id": "L5_SEARCH_BOFU_AND_VIDEO_BRIDGE",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "interactive_bofu_calculator_or_leaderboard": true,
+            "youtube_16x9_bofu_or_protocol_spoke": true
+          }
+        },
+        {
+          "layer_id": "L6_ATOMIZER_AND_DELTA_DISCOVERY",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "truthful_static_lastmod_sitemap": true,
+            "rss_or_atom_websub_feed": true,
+            "atomizer_1to8_readonly_community_guard": true
+          },
+          "evidence": {
+            "sitemap": "src/app/sitemap.ts",
+            "feed": "src/app/feed.xml/route.ts"
+          }
+        },
+        {
+          "layer_id": "L7_LAST_1CM_CASH_AND_VIRAL_BC",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "zero_hop_cash_or_verified_dp_rail": true,
+            "free_viral_badge_or_share_card_bc_gt_0": true
+          }
+        },
+        {
+          "layer_id": "L8_EXPERIMENT_AND_STAGE_GOVERNANCE",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "stage_0_1_2_funnel_router_wired": true,
+            "t1_t3_t7_experiment_exposure_gate_gte_15": true
+          }
+        }
+      ],
+      "remediations": [],
+      "site_id": "E2_siteready_b2b",
+      "archetype": "b2b_saas"
+    },
+    {
+      "domain": "thedollscout.com",
+      "site_dir": "/home/antigravity/f-tiger/agi-site/sites/thedollscout",
+      "total_score": 96.88,
+      "max_score": 100.0,
+      "grade": "A+",
+      "ready_for_zero_human_scale": true,
+      "layers": [
+        {
+          "layer_id": "L1_WAF_AND_CRAWLER_OPEN_DOOR",
+          "max_points": 12.5,
+          "score": 9.38,
+          "checks": {
+            "robots_open_to_ai_search": true,
+            "llms_txt_v21_no_deprecated_optional": true,
+            "indexnow_key_verifiable": true,
+            "waf_rule01_crawler_and_key_allowlist": false
+          },
+          "evidence": {
+            "robots": "robots.txt",
+            "llms": "llms.txt"
+          }
+        },
+        {
+          "layer_id": "L2_AGENTIC_COMMERCE_AND_WCAG",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "well_known_ucp_endpoint": true,
+            "machine_readable_pricing_md": true,
+            "wcag_landmarks_lang_main_h1": true,
+            "structured_offer_or_app_schema": true
+          },
+          "evidence": {
+            "ucp": ".well-known/ucp",
+            "pricing_md": "pricing.md",
+            "entry": "index.html"
+          }
+        },
+        {
+          "layer_id": "L3_DENOISED_GA4_AND_TELEMETRY",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "registered_ga4_or_cookieless_d1_stream": true,
+            "concrete_conversion_action_events": true,
+            "antibot_viewport_dc_agent_stripping": true
+          }
+        },
+        {
+          "layer_id": "L4_DR96_OPEN_DATA_BOAT",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "cc_by_40_frictionless_datapackage": true,
+            "automated_github_release_or_pull_mirror": true
+          }
+        },
+        {
+          "layer_id": "L5_SEARCH_BOFU_AND_VIDEO_BRIDGE",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "interactive_bofu_calculator_or_leaderboard": true,
+            "youtube_16x9_bofu_or_protocol_spoke": true
+          }
+        },
+        {
+          "layer_id": "L6_ATOMIZER_AND_DELTA_DISCOVERY",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "truthful_static_lastmod_sitemap": true,
+            "rss_or_atom_websub_feed": true,
+            "atomizer_1to8_readonly_community_guard": true
+          },
+          "evidence": {
+            "sitemap": "sitemap.xml",
+            "feed": "feed.xml"
+          }
+        },
+        {
+          "layer_id": "L7_LAST_1CM_CASH_AND_VIRAL_BC",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "zero_hop_cash_or_verified_dp_rail": true,
+            "free_viral_badge_or_share_card_bc_gt_0": true
+          }
+        },
+        {
+          "layer_id": "L8_EXPERIMENT_AND_STAGE_GOVERNANCE",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "stage_0_1_2_funnel_router_wired": true,
+            "t1_t3_t7_experiment_exposure_gate_gte_15": true
+          }
+        }
+      ],
+      "remediations": [],
+      "site_id": "E3_thedollscout_us",
+      "archetype": "affiliate_calculator"
+    },
+    {
+      "domain": "source.agiscorecard.com",
+      "site_dir": "/home/antigravity/f-tiger/agi-site/sites/buysomething/site",
+      "total_score": 96.88,
+      "max_score": 100.0,
+      "grade": "A+",
+      "ready_for_zero_human_scale": true,
+      "layers": [
+        {
+          "layer_id": "L1_WAF_AND_CRAWLER_OPEN_DOOR",
+          "max_points": 12.5,
+          "score": 9.38,
+          "checks": {
+            "robots_open_to_ai_search": true,
+            "llms_txt_v21_no_deprecated_optional": true,
+            "indexnow_key_verifiable": true,
+            "waf_rule01_crawler_and_key_allowlist": false
+          },
+          "evidence": {
+            "robots": "robots.txt",
+            "llms": "llms.txt"
+          }
+        },
+        {
+          "layer_id": "L2_AGENTIC_COMMERCE_AND_WCAG",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "well_known_ucp_endpoint": true,
+            "machine_readable_pricing_md": true,
+            "wcag_landmarks_lang_main_h1": true,
+            "structured_offer_or_app_schema": true
+          },
+          "evidence": {
+            "ucp": ".well-known/ucp",
+            "pricing_md": "pricing.md",
+            "entry": "index.html"
+          }
+        },
+        {
+          "layer_id": "L3_DENOISED_GA4_AND_TELEMETRY",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "registered_ga4_or_cookieless_d1_stream": true,
+            "concrete_conversion_action_events": true,
+            "antibot_viewport_dc_agent_stripping": true
+          }
+        },
+        {
+          "layer_id": "L4_DR96_OPEN_DATA_BOAT",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "cc_by_40_frictionless_datapackage": true,
+            "automated_github_release_or_pull_mirror": true
+          }
+        },
+        {
+          "layer_id": "L5_SEARCH_BOFU_AND_VIDEO_BRIDGE",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "interactive_bofu_calculator_or_leaderboard": true,
+            "youtube_16x9_bofu_or_protocol_spoke": true
+          }
+        },
+        {
+          "layer_id": "L6_ATOMIZER_AND_DELTA_DISCOVERY",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "truthful_static_lastmod_sitemap": true,
+            "rss_or_atom_websub_feed": true,
+            "atomizer_1to8_readonly_community_guard": true
+          },
+          "evidence": {
+            "sitemap": "sitemap.xml",
+            "feed": "feed.xml"
+          }
+        },
+        {
+          "layer_id": "L7_LAST_1CM_CASH_AND_VIRAL_BC",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "zero_hop_cash_or_verified_dp_rail": true,
+            "free_viral_badge_or_share_card_bc_gt_0": true
+          }
+        },
+        {
+          "layer_id": "L8_EXPERIMENT_AND_STAGE_GOVERNANCE",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "stage_0_1_2_funnel_router_wired": true,
+            "t1_t3_t7_experiment_exposure_gate_gte_15": true
+          }
+        }
+      ],
+      "remediations": [],
+      "site_id": "E4_buysomething_sourceradar",
+      "archetype": "b2b_saas"
+    },
+    {
+      "domain": "baipiaoji.com",
+      "site_dir": "/home/antigravity/f-tiger/agi-site/sites/baipiaoji",
+      "total_score": 96.88,
+      "max_score": 100.0,
+      "grade": "A+",
+      "ready_for_zero_human_scale": true,
+      "layers": [
+        {
+          "layer_id": "L1_WAF_AND_CRAWLER_OPEN_DOOR",
+          "max_points": 12.5,
+          "score": 9.38,
+          "checks": {
+            "robots_open_to_ai_search": true,
+            "llms_txt_v21_no_deprecated_optional": true,
+            "indexnow_key_verifiable": true,
+            "waf_rule01_crawler_and_key_allowlist": false
+          },
+          "evidence": {
+            "robots": "build_emitter",
+            "llms": "llms.txt"
+          }
+        },
+        {
+          "layer_id": "L2_AGENTIC_COMMERCE_AND_WCAG",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "well_known_ucp_endpoint": true,
+            "machine_readable_pricing_md": true,
+            "wcag_landmarks_lang_main_h1": true,
+            "structured_offer_or_app_schema": true
+          },
+          "evidence": {
+            "ucp": "build_emitter",
+            "pricing_md": "build_emitter",
+            "entry": "scripts/build.mjs"
+          }
+        },
+        {
+          "layer_id": "L3_DENOISED_GA4_AND_TELEMETRY",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "registered_ga4_or_cookieless_d1_stream": true,
+            "concrete_conversion_action_events": true,
+            "antibot_viewport_dc_agent_stripping": true
+          }
+        },
+        {
+          "layer_id": "L4_DR96_OPEN_DATA_BOAT",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "cc_by_40_frictionless_datapackage": true,
+            "automated_github_release_or_pull_mirror": true
+          }
+        },
+        {
+          "layer_id": "L5_SEARCH_BOFU_AND_VIDEO_BRIDGE",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "interactive_bofu_calculator_or_leaderboard": true,
+            "youtube_16x9_bofu_or_protocol_spoke": true
+          }
+        },
+        {
+          "layer_id": "L6_ATOMIZER_AND_DELTA_DISCOVERY",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "truthful_static_lastmod_sitemap": true,
+            "rss_or_atom_websub_feed": true,
+            "atomizer_1to8_readonly_community_guard": true
+          },
+          "evidence": {
+            "sitemap": "build_emitter",
+            "feed": "feed.xml"
+          }
+        },
+        {
+          "layer_id": "L7_LAST_1CM_CASH_AND_VIRAL_BC",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "zero_hop_cash_or_verified_dp_rail": true,
+            "free_viral_badge_or_share_card_bc_gt_0": true
+          }
+        },
+        {
+          "layer_id": "L8_EXPERIMENT_AND_STAGE_GOVERNANCE",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "stage_0_1_2_funnel_router_wired": true,
+            "t1_t3_t7_experiment_exposure_gate_gte_15": true
+          }
+        }
+      ],
+      "remediations": [],
+      "site_id": "E5_baipiaoji",
+      "archetype": "open_data_directory"
+    },
+    {
+      "domain": "agiscorecard.com",
+      "site_dir": "/home/antigravity/f-tiger/agi-site/sites/agiscorecard",
+      "total_score": 92.71,
+      "max_score": 100.0,
+      "grade": "A",
+      "ready_for_zero_human_scale": true,
+      "layers": [
+        {
+          "layer_id": "L1_WAF_AND_CRAWLER_OPEN_DOOR",
+          "max_points": 12.5,
+          "score": 9.38,
+          "checks": {
+            "robots_open_to_ai_search": true,
+            "llms_txt_v21_no_deprecated_optional": true,
+            "indexnow_key_verifiable": true,
+            "waf_rule01_crawler_and_key_allowlist": false
+          },
+          "evidence": {
+            "robots": "robots.txt",
+            "llms": "llms.txt"
+          }
+        },
+        {
+          "layer_id": "L2_AGENTIC_COMMERCE_AND_WCAG",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "well_known_ucp_endpoint": true,
+            "machine_readable_pricing_md": true,
+            "wcag_landmarks_lang_main_h1": true,
+            "structured_offer_or_app_schema": true
+          },
+          "evidence": {
+            "ucp": ".well-known/ucp",
+            "pricing_md": "pricing.md",
+            "entry": "index.html"
+          }
+        },
+        {
+          "layer_id": "L3_DENOISED_GA4_AND_TELEMETRY",
+          "max_points": 12.5,
+          "score": 8.33,
+          "checks": {
+            "registered_ga4_or_cookieless_d1_stream": true,
+            "concrete_conversion_action_events": false,
+            "antibot_viewport_dc_agent_stripping": true
+          }
+        },
+        {
+          "layer_id": "L4_DR96_OPEN_DATA_BOAT",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "cc_by_40_frictionless_datapackage": true,
+            "automated_github_release_or_pull_mirror": true
+          }
+        },
+        {
+          "layer_id": "L5_SEARCH_BOFU_AND_VIDEO_BRIDGE",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "interactive_bofu_calculator_or_leaderboard": true,
+            "youtube_16x9_bofu_or_protocol_spoke": true
+          }
+        },
+        {
+          "layer_id": "L6_ATOMIZER_AND_DELTA_DISCOVERY",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "truthful_static_lastmod_sitemap": true,
+            "rss_or_atom_websub_feed": true,
+            "atomizer_1to8_readonly_community_guard": true
+          },
+          "evidence": {
+            "sitemap": "sitemap.xml",
+            "feed": "feed.xml"
+          }
+        },
+        {
+          "layer_id": "L7_LAST_1CM_CASH_AND_VIRAL_BC",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "zero_hop_cash_or_verified_dp_rail": true,
+            "free_viral_badge_or_share_card_bc_gt_0": true
+          }
+        },
+        {
+          "layer_id": "L8_EXPERIMENT_AND_STAGE_GOVERNANCE",
+          "max_points": 12.5,
+          "score": 12.5,
+          "checks": {
+            "stage_0_1_2_funnel_router_wired": true,
+            "t1_t3_t7_experiment_exposure_gate_gte_15": true
+          }
+        }
+      ],
+      "remediations": [
+        "L3: Wire concrete business conversion events (checkout_start, affiliate_click, tool_complete) instead of raw pageviews."
+      ],
+      "site_id": "FEEDER_agiscorecard",
+      "archetype": "agent_protocol"
+    }
+  ]
+}
