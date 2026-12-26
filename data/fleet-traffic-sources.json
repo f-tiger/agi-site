@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T05:45:05Z",
+ "generated": "2026-12-26T05:58:54Z",
  "window_days": 28,
  "ok": true,
  "read_via": "endpoints",
@@ -10,12 +10,12 @@
   "fleet": 1068,
   "social": 27,
   "self": 9749,
-  "direct": 46657,
+  "direct": 46672,
   "other": 55,
   "unattributed": 9
  },
- "fleet_human_pv": 58663,
- "fleet_observations": 58663,
+ "fleet_human_pv": 58678,
+ "fleet_observations": 58678,
  "measurement": {
   "unit": "endpoint_observations",
   "verified_people": false,
@@ -29,14 +29,14 @@
  "sites": [
   {
    "site": "agiscorecard",
-   "human_pv": 46899,
+   "human_pv": 46912,
    "by_source": {
     "search": 296,
     "ai": 5,
     "fleet": 488,
     "social": 0,
     "self": 7110,
-    "direct": 38969,
+    "direct": 38982,
     "other": 31
    },
    "by_search": {
@@ -83,7 +83,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 46899,
+   "observations": 46912,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,
@@ -278,14 +278,14 @@
   },
   {
    "site": "buysomething",
-   "human_pv": 1430,
+   "human_pv": 1432,
    "by_source": {
     "search": 13,
     "ai": 2,
     "fleet": 168,
     "social": 0,
     "self": 239,
-    "direct": 1002,
+    "direct": 1004,
     "other": 6
    },
    "by_search": {
@@ -306,7 +306,7 @@
    },
    "unattributed": 0,
    "via": "endpoint",
-   "observations": 1430,
+   "observations": 1432,
    "measurement": {
     "unit": "endpoint_observations",
     "verified_people": false,

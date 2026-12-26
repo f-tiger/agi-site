@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T05:45:05Z",
+ "generated": "2026-12-26T05:58:54Z",
  "window_days": 28,
  "ok": true,
  "read_via": "endpoints",
@@ -13,15 +13,15 @@
  "fleet_ai_ref_excl_claude_ai": 32,
  "partial_ai_ref": null,
  "partial_ai_ref_claude_ai": null,
- "fleet_human_pv": 58663,
+ "fleet_human_pv": 58678,
  "partial_human_pv": null,
  "sites_read": 14,
  "sites_expected": 14,
- "fleet_human_pv_excl_flagged": 7730,
+ "fleet_human_pv_excl_flagged": 7732,
  "sites": [
   {
    "site": "agiscorecard",
-   "human_pv": 46899,
+   "human_pv": 46912,
    "ai_ref": 5,
    "by_host": {
     "chatgpt.com": 5
@@ -82,7 +82,7 @@
   },
   {
    "site": "buysomething",
-   "human_pv": 1430,
+   "human_pv": 1432,
    "ai_ref": 3,
    "by_host": {
     "https://chatgpt.com/": 2,
