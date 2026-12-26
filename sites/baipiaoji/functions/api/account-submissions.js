@@ -1,6 +1,11 @@
 import tools from '../../data/tools.json' with {type: 'json'};
 import {consumeRate, getAccount} from '../../lib/free-account.js';
-import {ensureSubmissionsSchema} from '../../lib/submissions-schema.js';
+import {
+  WRAPPER_FARM_PRIOR_DISTINCT_HOSTS_LIMIT,
+  ensureSubmissionsSchema,
+  hostOfSubmissionUrl,
+  isAutomatedSubmitterSignals,
+} from '../../lib/submissions-schema.js';
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -70,12 +75,28 @@ async function route(request, env) {
 
   if (request.method === 'GET') {
     let unverifiedMatchCount = 0;
-    if (user.email && user.email_verified) {
-      // Verified mailbox automatically claims all matching historical & recent submissions
+    const accountIsAutomated = isAutomatedSubmitterSignals({ email: user.email || '', user });
+    if (user.email && user.email_verified && !accountIsAutomated) {
+      // Verified non-automated mailbox claims matching historical submissions and promotes its own unverified_account rows
       await env.HITS.prepare(
-        "UPDATE submissions SET account_id = ? WHERE LOWER(email) = ? AND (account_id IS NULL OR account_id = '')"
+        "UPDATE submissions SET account_id = ?, submitter_class = CASE WHEN submitter_class IN ('', 'human_browser', 'unverified_account') THEN 'authenticated_founder' ELSE submitter_class END WHERE LOWER(email) = ? AND (account_id IS NULL OR account_id = '')"
       ).bind(user.id, user.email.toLowerCase()).run();
-    } else if (user.email) {
+
+      const ownedRes = await env.HITS.prepare(
+        'SELECT id, url, email, submitter_class FROM submissions WHERE account_id = ? LIMIT 30'
+      ).bind(user.id).all();
+      const ownedRows = ownedRes?.results || [];
+      const distinctHosts = new Set(ownedRows.map((r) => hostOfSubmissionUrl(r.url)).filter(Boolean));
+      if (distinctHosts.size <= WRAPPER_FARM_PRIOR_DISTINCT_HOSTS_LIMIT) {
+        for (const r of ownedRows) {
+          if (r.submitter_class === 'unverified_account' && !isAutomatedSubmitterSignals({ email: r.email || '', user })) {
+            await env.HITS.prepare(
+              "UPDATE submissions SET submitter_class = 'authenticated_founder' WHERE id = ? AND account_id = ?"
+            ).bind(r.id, user.id).run();
+          }
+        }
+      }
+    } else if (user.email && !user.email_verified) {
       // Never leak submission details before email ownership is verified; only disclose count so user knows to verify
       const pending = await env.HITS.prepare(
         "SELECT COUNT(*) AS n FROM submissions WHERE LOWER(email) = ? AND (account_id IS NULL OR account_id = '')"
@@ -127,6 +148,7 @@ async function route(request, env) {
         note: row.note || '',
         created: row.created || '',
         status: listed ? 'listed' : (row.status || 'new'),
+        submitter_class: row.submitter_class || '',
         listed_slug: listed?.slug || null,
         listed_name: listed?.name || null,
         domain_claimed: listed ? claimsSet.has(listed.slug) : false,

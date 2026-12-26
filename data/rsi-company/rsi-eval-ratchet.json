@@ -735,6 +735,26 @@
       "check_type": "must_not_contain",
       "pattern": "次外部搜索/AI 引流访问",
       "rationale": "Owner directive 2026-12-24: never display raw low 28d sitewide hit counters on homepage sales/conversion cards; anchor buyer value on bilingual directory scope and /limits.json + /api/mcp distribution."
+    },
+    {
+      "rule_id": "RATCHET-072",
+      "tier": "hard",
+      "added_in_round": "owner-2026-12-26-bpj-anti-agent-founder-guard",
+      "engine_id": "E5_baipiaoji",
+      "file": "sites/baipiaoji/lib/submissions-schema.js",
+      "check_type": "must_contain",
+      "pattern": "isAutomatedSubmitterSignals",
+      "rationale": "Owner forensic directive 2026-12-26 (CASE-BOT-005): classifySubmissionSource must check LLM Browser-Agent signals (@agentmail.to, @mail.grokbot.com, @546899.xyz, @thereisnomoat.fyi, maker_<slug>_<4hex>, listings+baipiaoji@, >=3-domain farms) and email_verified===1 BEFORE stamping authenticated_founder."
+    },
+    {
+      "rule_id": "RATCHET-073",
+      "tier": "hard",
+      "added_in_round": "owner-2026-12-26-bpj-anti-agent-founder-guard",
+      "engine_id": "E5_baipiaoji",
+      "file": "sites/baipiaoji/scripts/build.mjs",
+      "check_type": "must_contain",
+      "pattern": "d.submitter_class==='authenticated_founder'",
+      "rationale": "Owner forensic directive 2026-12-26 (CASE-BOT-005): post-submit GA4 tool_submit_verified, live preflight, and D1 /biz/from-submit/view beacons must fire strictly for verified non-agent authenticated_founder so AI directory bots never inflate submitPostViews."
     }
   ],
   "two_tier_policy": {

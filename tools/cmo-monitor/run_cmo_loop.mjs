@@ -422,9 +422,17 @@ export async function collectD1FunnelMetrics({
       accountId,
       databaseId,
       cfApiToken,
-      sql: "SELECT id, name, url, email, note, created FROM submissions WHERE name NOT LIKE '__ci%' AND email IS NOT NULL AND email != '' ORDER BY id DESC LIMIT 800",
+      sql: "SELECT id, name, url, email, note, created, submitter_class FROM submissions WHERE name NOT LIKE '__ci%' AND email IS NOT NULL AND email != '' AND submitter_class = 'authenticated_founder' ORDER BY id DESC LIMIT 800",
       fetchImpl,
-    });
+    }).catch(() =>
+      d1Query({
+        accountId,
+        databaseId,
+        cfApiToken,
+        sql: "SELECT id, name, url, email, note, created FROM submissions WHERE name NOT LIKE '__ci%' AND email IS NOT NULL AND email != '' ORDER BY id DESC LIMIT 800",
+        fetchImpl,
+      })
+    );
     const sentHashes = new Set();
     if (tables.has('pilot_outreach_log')) {
       const sentRows = await d1Query({

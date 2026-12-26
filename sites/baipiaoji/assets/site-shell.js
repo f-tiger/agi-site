@@ -452,8 +452,8 @@ function ensureSubmitDrawer(){
         }
         return;
       }
-      // Strictly emit GA4 tool_submit_verified ONLY after verified backend 200 + empty honeypot + >=2500ms dwell
-      if(d.verified===true&&!website.trim()&&dwellMs>=2500&&(d.code==='ok'||d.code==='already')){
+      // Strictly emit GA4 tool_submit_verified ONLY after verified non-agent authenticated_founder backend 200 + empty honeypot + >=2500ms dwell
+      if(d.verified===true&&d.submitter_class==='authenticated_founder'&&!website.trim()&&dwellMs>=2500&&(d.code==='ok'||d.code==='already')){
         window.bpjTrackKeyEvent('tool_submit_verified',{targetDomain:'baipiaoji.com',slotPosition:'submit_drawer'});
       }
       const cleanOrig=safeOrigin(payload.url);

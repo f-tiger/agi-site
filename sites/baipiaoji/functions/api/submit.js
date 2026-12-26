@@ -6,7 +6,13 @@
 // 和「随时可退订」却没有退订实现是同一类假话。落进 submissions 表的东西
 // 每日循环与人都能直接读，看得见、处理得了，这才算真通道。
 import {getAccount, normalizeEmail} from '../../lib/free-account.js';
-import {BATCH_UNAUTHENTICATED_LIMIT, classifySubmissionSource, ensureSubmissionsSchema} from '../../lib/submissions-schema.js';
+import {
+  BATCH_UNAUTHENTICATED_LIMIT,
+  WRAPPER_FARM_PRIOR_DISTINCT_HOSTS_LIMIT,
+  classifySubmissionSource,
+  ensureSubmissionsSchema,
+  hostOfSubmissionUrl,
+} from '../../lib/submissions-schema.js';
 import {trafficClass} from '../../lib/traffic-controls.mjs';
 
 export const MIN_SUBMIT_DWELL_MS = 2500;
@@ -279,18 +285,44 @@ export async function onRequestPost(ctx) {
       email = normalizeEmail(user.email);
     }
 
-    const submitterClass = classifySubmissionSource(request, email, user);
+    let priorDistinctHosts = 0;
+    const newHost = hostOfSubmissionUrl(url);
+    if (user && user.id) {
+      const priorRowsRes = await env.HITS
+        .prepare('SELECT url FROM submissions WHERE account_id = ? LIMIT 15')
+        .bind(user.id)
+        .all()
+        .catch(() => ({ results: [] }));
+      const hostSet = new Set();
+      for (const pr of priorRowsRes?.results || []) {
+        const ph = hostOfSubmissionUrl(pr?.url);
+        if (ph && ph !== newHost) hostSet.add(ph);
+      }
+      priorDistinctHosts = hostSet.size;
+    }
 
-    // 同一 URL 重复提交不报错也不重复记——若当前已登录且原记录未绑账号（且邮箱已验证一致），顺手认领归档
-    const dup = await env.HITS.prepare('SELECT id, email, account_id FROM submissions WHERE url = ?').bind(url).first();
+    const submitterClass = classifySubmissionSource(request, email, user, { priorDistinctHosts });
+
+    if (user && user.id && priorDistinctHosts >= WRAPPER_FARM_PRIOR_DISTINCT_HOSTS_LIMIT) {
+      await env.HITS
+        .prepare(
+          "UPDATE submissions SET submitter_class = 'ai_agent_delegate' WHERE account_id = ? AND submitter_class IN ('authenticated_founder', 'unverified_account')"
+        )
+        .bind(user.id)
+        .run()
+        .catch(() => {});
+    }
+
+    // 同一 URL 重复提交不报错也不重复记——若当前已登录且原记录未绑账号（且邮箱已验证一致且非自动化脚本），顺手认领归档
+    const dup = await env.HITS.prepare('SELECT id, email, account_id, submitter_class FROM submissions WHERE url = ?').bind(url).first();
     if (dup) {
       let boundAccount = !!(user && dup.account_id === user.id);
-      if (user && !dup.account_id) {
+      if (user && !dup.account_id && submitterClass === 'authenticated_founder') {
         const dupEmail = String(dup.email || '').trim().toLowerCase();
         const sameVerifiedEmail = !!(user.email && user.email_verified && dupEmail === user.email.toLowerCase());
         if (sameVerifiedEmail) {
           await env.HITS.prepare(
-            "UPDATE submissions SET account_id = ? WHERE id = ? AND (account_id IS NULL OR account_id = '')"
+            "UPDATE submissions SET account_id = ?, submitter_class = 'authenticated_founder' WHERE id = ? AND (account_id IS NULL OR account_id = '')"
           ).bind(user.id, dup.id).run();
           boundAccount = true;
         }
@@ -301,6 +333,7 @@ export async function onRequestPost(ctx) {
         verified: true,
         turnstile_verified: turnstileVerified,
         bound_account: boundAccount,
+        submitter_class: dup.submitter_class || submitterClass,
         receipt_queued: false,
       });
     }
@@ -344,17 +377,24 @@ export async function onRequestPost(ctx) {
         verified: true,
         turnstile_verified: turnstileVerified,
         bound_account: !!user,
+        submitter_class: submitterClass,
         receipt_queued: false,
       });
     }
 
-    // 0-second transactional receipt: strictly gated on authenticated & email-verified OAuth/founder user.
-    // NEVER emails unauthenticated /submit rows or arbitrary form-supplied b.email addresses.
+    // 0-second transactional receipt: strictly gated on non-automated authenticated_founder & email-verified user.
+    // NEVER emails unauthenticated rows, unverified password accounts, or AI Browser Agents / wrapper-farm submitters.
     const resendKey = String(env?.RESEND_API_KEY || '').trim();
     const reqUrl = new URL(request.url);
     const isQaReq = ['qa', '__qa', 'ci', '__ci', '__probe', 'ci_audit'].some((k) => reqUrl.searchParams.has(k));
     const verifiedAccountEmail =
-      user && user.email && user.id && Number(user.email_verified) === 1 && !user.qa && !isQaReq
+      submitterClass === 'authenticated_founder' &&
+      user &&
+      user.email &&
+      user.id &&
+      Number(user.email_verified) === 1 &&
+      !user.qa &&
+      !isQaReq
         ? normalizeEmail(user.email)
         : '';
     let receiptQueued = false;

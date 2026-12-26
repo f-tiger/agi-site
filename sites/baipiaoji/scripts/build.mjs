@@ -8369,8 +8369,9 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
           : (ZH?'没提交上，稍后再试。':'That did not go through — try again shortly.');
         return;
       }
-      // Strictly fire GA4 key conversion event ONLY after backend verified 200 + empty honeypot + >=2500ms dwell
-      if(d.verified===true&&!website.trim()&&dwellMs>=2500&&(d.code==='ok'||d.code==='already')&&window.bpjTrackKeyEvent){
+      // Strictly fire GA4 key conversion event & D1 founder funnel beacons ONLY for verified non-agent authenticated_founder
+      var isVerifiedHumanFounder=d.verified===true&&d.submitter_class==='authenticated_founder'&&!website.trim()&&dwellMs>=2500&&(d.code==='ok'||d.code==='already');
+      if(isVerifiedHumanFounder&&window.bpjTrackKeyEvent){
         window.bpjTrackKeyEvent('tool_submit_verified',{targetDomain:'baipiaoji.com',slotPosition:'submit_page'});
       }
       acceptedTool=!website.trim()&&(d.code==='ok'||d.code==='already')?submittedTool:null;
@@ -8429,7 +8430,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
         }
       }
       var cleanOrigin=rsiPrefillSiteReady(acceptedTool?acceptedTool.url:'');
-      if(cleanOrigin){
+      if(cleanOrigin&&isVerifiedHumanFounder){
         runLivePreflight(cleanOrigin, liveBox, srLink);
       }else if(liveBox){
         liveBox.hidden=true;
@@ -8437,7 +8438,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       var vp=document.getElementById('vendorPath');
       if(vp){
         vp.hidden=false;
-        emitBiz('/biz/from-submit/view');
+        if(isVerifiedHumanFounder)emitBiz('/biz/from-submit/view');
       }
     })
     .catch(function(){

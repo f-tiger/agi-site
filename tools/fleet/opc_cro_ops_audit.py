@@ -610,9 +610,33 @@ def audit_other_four_engines(
             )
         )
 
-    # Engine 5: BaiPiaoJi
+    # Engine 5: BaiPiaoJi (CASE-BOT-005: cross-cap raw D1 submitPostViews against denoised GA4 /submit human users)
     sub_funnel = d1_cmo.get("submitFunnel7d") if isinstance(d1_cmo.get("submitFunnel7d"), dict) else {}
-    bpj_views = _safe_int(sub_funnel.get("submitPostViews"), 0)
+    raw_bpj_views = _safe_int(sub_funnel.get("submitPostViews"), 0)
+    bpj_views = raw_bpj_views
+    e5_ga4 = ga4_engines_map.get("E5_baipiaoji") if isinstance(ga4_engines_map.get("E5_baipiaoji"), dict) else {}
+    if e5_ga4:
+        e5_ext7d = e5_ga4.get("external_7d") if isinstance(e5_ga4.get("external_7d"), dict) else {}
+        e5_site_users_7d = _safe_int(e5_ext7d.get("activeUsers"), 0)
+        sprout_all = []
+        if isinstance(ga4_truth, dict) and isinstance(ga4_truth.get("top_fleet_sprouting_pages_7d"), list):
+            sprout_all.extend(ga4_truth.get("top_fleet_sprouting_pages_7d") or [])
+        for k in ("sprouting_external_pages_7d", "sprouting_pages_7d"):
+            if isinstance(e5_ga4.get(k), list):
+                sprout_all.extend(e5_ga4.get(k) or [])
+        seen_submit_paths: set[str] = set()
+        ga4_submit_users_7d = 0
+        for row in sprout_all:
+            if not isinstance(row, dict):
+                continue
+            if row.get("engine_id") and row.get("engine_id") != "E5_baipiaoji":
+                continue
+            pp = str(row.get("pagePath") or row.get("page_path") or "").strip()
+            if pp in ("/submit", "/submit.html", "/en/submit", "/en/submit.html") and pp not in seen_submit_paths:
+                seen_submit_paths.add(pp)
+                ga4_submit_users_7d += _safe_int(row.get("users_7d") or row.get("ext_users_7d"), 0)
+        human_submit_cap = ga4_submit_users_7d * 2 if seen_submit_paths else e5_site_users_7d
+        bpj_views = min(raw_bpj_views, max(0, human_submit_cap))
     bpj_drafts = _safe_int(((d1_cmo.get("checkoutIntentAndOrders") or {}).get("bpjCardDraftsCreated")), 0)
     bpj_actions = (
         _safe_int(sub_funnel.get("badgeVerifiedCount"), 0)
@@ -644,7 +668,7 @@ def audit_other_four_engines(
                 engine="E5_baipiaoji",
                 leak_type="CONVERSION_FUNNEL_DROPOFF",
                 auto_owner="morning_cro_0700",
-                evidence=f"BaiPiaoJi post-submit CTR is {bpj_ctr}% ({bpj_actions}/{bpj_views} views < 2.0%).",
+                evidence=f"BaiPiaoJi denoised human post-submit CTR is {bpj_ctr}% ({bpj_actions}/{bpj_views} views < 2.0%).",
                 concrete_fix="Sharpen post-submit OAuth/Creem $29/$79 instant dofollow value proof and keep search_empty < 25%.",
                 target_files=["sites/baipiaoji/lib/search-results.mjs", "sites/baipiaoji/functions/api/submit.js"],
                 verification_cmd="node --test sites/baipiaoji/tests/*.test.mjs",
@@ -696,6 +720,7 @@ def audit_other_four_engines(
             "E5_baipiaoji": {
                 "payment_rails_ok": bpj_rail_ok,
                 "submit_post_views_7d": bpj_views,
+                "raw_submit_post_views_7d": raw_bpj_views,
                 "submit_actions_7d": bpj_actions,
                 "submit_ctr_pct": bpj_ctr,
             },

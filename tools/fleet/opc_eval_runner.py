@@ -291,8 +291,16 @@ def _c3_baipiaoji_search_empty_and_outbound_gap(ctx: dict[str, Any]) -> tuple[bo
 def _f1_bpj_submit_bot_outreach_ban(ctx: dict[str, Any]) -> tuple[bool, str]:
     ic_src = (FLEET_DIR / "opc_ic_audit_pack.py").read_text(encoding="utf-8")
     agents_md = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
-    ok = "ZERO email outreach to /submit rows" in ic_src and "unauthenticated `baipiaoji.com/submit` rows" in agents_md
-    return _check_result(ok, "BaiPiaoJi /submit bot outreach ban present in IC audit & AGENTS.md")
+    sub_schema = (ROOT / "sites" / "baipiaoji" / "lib" / "submissions-schema.js").read_text(encoding="utf-8")
+    has_case_005 = any(c.get("case_id") == "CASE-BOT-005" for c in (ctx["casebook"].get("cases") or []))
+    ok = (
+        "ZERO email outreach to /submit rows" in ic_src
+        and "unauthenticated `baipiaoji.com/submit` rows" in agents_md
+        and "isAutomatedSubmitterSignals" in sub_schema
+        and "unverified_account" in sub_schema
+        and has_case_005
+    )
+    return _check_result(ok, "BaiPiaoJi /submit bot outreach ban + logged-in AI Browser-Agent guard (CASE-BOT-005) verified")
 
 
 def _f1_mcp_registry_crawler_foam_stripped(ctx: dict[str, Any]) -> tuple[bool, str]:

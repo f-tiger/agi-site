@@ -245,6 +245,21 @@
       "linked_eval_ids": ["EVAL-F1-005", "EVAL-F1-006"]
     },
     {
+      "case_id": "CASE-BOT-005",
+      "track": "internal",
+      "archetype": "BOT_ILLUSION",
+      "engines": ["E5_baipiaoji"],
+      "tags": ["bot", "submit", "ai_browser_agent", "wrapper_farm", "badge", "authenticated_founder"],
+      "title": "BaiPiaoJi Logged-In AI Browser-Agent & Wrapper-Farm Illusion (39 'Authenticated Founders' vs 3 GA4 Humans)",
+      "context": "After gating /api/submit behind mandatory account login + Turnstile, D1 recorded 39 authenticated_founder and 35 turnstile_verified_human rows/7d with badge_tried=0, tricking MOSS-CEO into shipping /submit UI/anchor micro-surgeries.",
+      "trigger_or_mechanism": "Chairman forensic D1 audit (2026-12-26) proved 80-90% of logged-in rows were 2026-era LLM Browser Agents and SEO wrapper-farms (@agentmail.to, @mail.grokbot.com, @546899.xyz, @thereisnomoat.fyi, maker_<slug>_<4hex> auto-registered verified accounts, listings+baipiaoji@ aliases, >=3-domain farm accounts, and email_verified=0 throwaway accounts) that auto-register, read prompt rubrics, and close the tab in 1ms while denoised GA4 /submit had only 3 human users/7d.",
+      "quantified_benchmark": "53 raw authenticated_founder rows -> 29 reclassified ai_agent_delegate + 8 unverified_account; 7d denoised GA4 /submit = 3 humans vs 39 raw D1 accounts (90%+ bot inflation).",
+      "how_it_pulls_us": "Enforce isAutomatedSubmitterSignals + email_verified=1 + <=2 distinct domains BEFORE stamping authenticated_founder, firing GA4 tool_submit_verified / D1 /biz/from-submit/view beacons, or sending Resend receipts; cross-cap D1 submitPostViews against denoised GA4 /submit human users and NEVER spend CRO compute on /submit UI tweaks while GA4 /submit humans < 15/7d.",
+      "applicability_constraints": "Enforced by RATCHET-072 & RATCHET-073; never trust account_id != '' alone as proof of a human SaaS founder.",
+      "verified_sources": ["sites/baipiaoji/lib/submissions-schema.js", "sites/baipiaoji/functions/api/submit.js", "docs/opc-ga4-truth.md"],
+      "linked_eval_ids": ["EVAL-F1-001"]
+    },
+    {
       "case_id": "CASE-FAIL-001",
       "track": "internal",
       "archetype": "SILENT_FAILURE",

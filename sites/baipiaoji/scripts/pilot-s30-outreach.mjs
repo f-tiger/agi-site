@@ -158,8 +158,15 @@ export function selectStrictSTierCandidates(
 
   const selected = [];
   for (const r of rows) {
+    if ('submitter_class' in r && r.submitter_class !== 'authenticated_founder') continue;
     const em = String(r.email || '').trim().toLowerCase();
     if (!em || !em.includes('@') || unsubscribed.has(em)) continue;
+    if (
+      /@(?:[a-z0-9-]+\.)*(?:mail\.grokbot\.com|grokbot\.com|agent\.qq\.com|agentmail\.to|546899\.xyz|thereisnomoat\.fyi)$/i.test(em) ||
+      /^(?:listings?|directories|directory)(?:[+._-]|@)|^[^@]*\+[^@]*baipiaoji[^@]*@/i.test(em)
+    ) {
+      continue;
+    }
     if (byEmail.get(em) !== 1) continue; // Blocks all multi-submission bulk/agent accounts
     const host = cleanHost(r.url);
     if (!host || byHost.get(host) !== 1) continue;

@@ -208,7 +208,7 @@ const cookieOf = (res) => res.headers.get('Set-Cookie')?.split(';')[0] || '';
   assert.equal(beforeVerify.unverified_match_count, 1);
   assert.equal(beforeVerify.submissions.length, 0, 'Unverified mailbox must not expose or claim historical submission notes');
 
-  // 5. Direct submission while signed in binds immediately even before email verification
+  // 5. Direct submission while signed in with unverified mailbox binds immediately as 'unverified_account' (never premature 'authenticated_founder')
   const directSub = await submitRoute({
     env,
     request: mkReq(
@@ -225,9 +225,9 @@ const cookieOf = (res) => res.headers.get('Set-Cookie')?.split(';')[0] || '';
   const directJson = await directSub.json();
   assert.equal(directJson.ok, true);
   assert.equal(directJson.bound_account, true);
-  assert.equal(directJson.submitter_class, 'authenticated_founder');
+  assert.equal(directJson.submitter_class, 'unverified_account');
 
-  // 6. Once email_verified = 1, GET /api/account-submissions auto-claims historical founder@clean-audio.app submission AND enriches listed 7-day traffic stats
+  // 6. Once email_verified = 1, GET /api/account-submissions auto-claims historical founder@clean-audio.app submission, promotes clean unverified_account rows to authenticated_founder, AND enriches listed 7-day traffic stats
   sql.prepare('UPDATE free_account_identities SET email_verified = 1, email_verified_at = 1796740000 WHERE account_id = ?').run(accountId);
   const afterVerifyRes = await accountSubmissionsRoute({
     env,
@@ -241,10 +241,12 @@ const cookieOf = (res) => res.headers.get('Set-Cookie')?.split(';')[0] || '';
   const cleanAudioSub = afterVerify.submissions.find((s) => s.host === 'clean-audio.app');
   assert.ok(cleanAudioSub);
   assert.equal(cleanAudioSub.status, 'new');
+  assert.equal(cleanAudioSub.submitter_class, 'authenticated_founder');
 
   const kimiSub = afterVerify.submissions.find((s) => s.listed_slug === 'kimi');
   assert.ok(kimiSub);
   assert.equal(kimiSub.status, 'listed');
+  assert.equal(kimiSub.submitter_class, 'authenticated_founder');
   assert.equal(kimiSub.views_7d, 1);
   assert.equal(kimiSub.outbound_clicks_7d, 1);
 
@@ -274,6 +276,73 @@ const cookieOf = (res) => res.headers.get('Set-Cookie')?.split(';')[0] || '';
   });
   assert.equal(validEdit.status, 200);
   assert.match((await validEdit.json()).note, /30 min\/month/);
+
+  // 8. Logged-in AI Browser Agents (maker_<slug>_<4hex>, @agentmail.to, listings+baipiaoji@) and >=3-domain wrapper farms are classified as ai_agent_delegate with ZERO Resend receipts
+  let receiptsSent = 0;
+  const receiptEnv = {
+    ...env,
+    RESEND_API_KEY: 're_test_key',
+    __SUBMIT_RECEIPT_SYNC: '1',
+    __SUBMIT_RECEIPT_FETCH: async () => {
+      receiptsSent++;
+      return Response.json({ id: 're_1' });
+    },
+  };
+  for (const [uname, em, toolUrl] of [
+    ['maker_presellkit_afc2', 'robinskyell@gmail.com', 'https://presellkit-agent.example.org'],
+    ['ipqc_bot', 'bozhou+baipiaojicom@agentmail.to', 'https://ipqc-agent.example.org'],
+    ['social_dir', 'listings+baipiaoji@socialtoai.example.org', 'https://socialtoai-agent.example.org'],
+  ]) {
+    const rReg = await accountRoute({
+      env,
+      request: mkReq('/api/account', { action: 'register', email: em, username: uname, password: PASSWORD, consent: true }),
+    });
+    const ck = cookieOf(rReg);
+    const uid = (await rReg.json()).user.id;
+    sql.prepare('UPDATE free_account_identities SET email_verified = 1, email_verified_at = 1796740000 WHERE account_id = ?').run(uid);
+    const rSub = await submitRoute({
+      env: receiptEnv,
+      request: mkReq('/api/submit', { name: uname, url: toolUrl, note: 'Automated LLM directory submission' }, { cookie: ck }),
+    });
+    const jSub = await rSub.json();
+    assert.equal(jSub.ok, true);
+    assert.equal(jSub.submitter_class, 'ai_agent_delegate', `${uname} (${em}) must be flagged ai_agent_delegate`);
+    assert.equal(jSub.receipt_queued, false);
+  }
+  assert.equal(receiptsSent, 0, 'AI Browser Agents must never trigger Resend transactional receipts');
+
+  // Wrapper-farm account submitting 3rd distinct domain auto-downgrades entire account to ai_agent_delegate
+  const farmReg = await accountRoute({
+    env,
+    request: mkReq('/api/account', {
+      action: 'register',
+      email: 'farmowner@gmail.com',
+      username: 'indiefarmer',
+      password: PASSWORD,
+      consent: true,
+    }),
+  });
+  const farmCookie = cookieOf(farmReg);
+  const farmUid = (await farmReg.json()).user.id;
+  sql.prepare('UPDATE free_account_identities SET email_verified = 1, email_verified_at = 1796740000 WHERE account_id = ?').run(farmUid);
+  for (const idx of [1, 2]) {
+    const fr = await submitRoute({
+      env,
+      request: mkReq('/api/submit', { name: `Farm ${idx}`, url: `https://farm-site-${idx}.example.com` }, { cookie: farmCookie }),
+    });
+    assert.equal((await fr.json()).submitter_class, 'authenticated_founder');
+  }
+  const fr3 = await submitRoute({
+    env: receiptEnv,
+    request: mkReq('/api/submit', { name: 'Farm 3', url: 'https://farm-site-3.example.com' }, { cookie: farmCookie }),
+  });
+  const fj3 = await fr3.json();
+  assert.equal(fj3.submitter_class, 'ai_agent_delegate');
+  assert.equal(fj3.receipt_queued, false);
+  const remainingAuth = sql
+    .prepare("SELECT COUNT(*) AS n FROM submissions WHERE account_id = ? AND submitter_class = 'authenticated_founder'")
+    .get(farmUid).n;
+  assert.equal(remainingAuth, 0, 'Prior wrapper-farm rows must auto-downgrade once >=3 distinct domains are submitted');
 }
 
-console.log('PASS test-account-submissions: live schema migration, human vs AI-agent classification, >=5 batch spam gate, anti-squatting email verification guard, auto-claim, 7-day traffic stats, and note editing.');
+console.log('PASS test-account-submissions: live schema migration, human vs AI-agent/wrapper-farm classification, >=5 batch spam gate, anti-squatting email verification guard, auto-claim, 7-day traffic stats, and note editing.');
