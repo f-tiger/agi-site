@@ -116,14 +116,7 @@ jobs:
           python3 tools/verify_fleet_live.py --skip-checkout --json data/fleet-live-verify-report.json || echo "Non-fatal: live verify reported findings in data/fleet-live-verify-report.json"
           if [ "$RUN_CHROMIUM" = "true" ]; then
             python3 tools/fleet/opc_customer_ux_audit.py --mode live --write || echo "Non-fatal: live UX audit reported findings in data/opc-customer-ux-audit.json"
-            python3 - <<'PY'
-            import json, os, pathlib
-            p = pathlib.Path("data/opc-customer-ux-audit.json")
-            if p.is_file():
-                d = json.loads(p.read_text(encoding="utf-8"))
-                d["audited_sites_tree_sha"] = os.environ.get("SITES_TREE_SHA", "")
-                p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            PY
+            python3 -c 'import json, os, pathlib; p = pathlib.Path("data/opc-customer-ux-audit.json"); d = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None; d is not None and (d.__setitem__("audited_sites_tree_sha", os.environ.get("SITES_TREE_SHA", "")), p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"))'
           fi
 
       - name: Refresh zero-token public YouTube Shorts metrics, 5-engine CRO ops, 3-way wakeup gate, RSI Company-OS, MOSS watchdog & L1-L5 Agent Maturity Scorecard
