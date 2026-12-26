@@ -1,6 +1,6 @@
 # OPC Tri-Cameral Eval Scorecard & Gap-to-Industry Radar
 
-- **Generated (UTC)**: `2026-12-26T11:56:56Z` | **Latest Episode**: `ep-2026-12-26` (15 episodes, 11 T+7d resolved)
+- **Generated (UTC)**: `2026-12-26T12:15:59Z` | **Latest Episode**: `ep-2026-12-26` (15 episodes, 11 T+7d resolved)
 - **Industry Benchmark Next Quarterly Review**: `2027-03-22`
 
 ## 1. Vending-Bench 2 Settled Cash Headline (Unsold Pages / Emails = $0)
@@ -13,12 +13,12 @@
 
 ## 2. 5-Engine Gap-to-Industry Commercialization Pull Matrix (60% Ceiling Anchor)
 
-> **Top-1 Commercial Pull Engine**: `E2_siteready` — Keep DB_EU bounce strictly <2% on <200 SMB battery/BFSG lists with SKU-specific previews, trigger $79/$9.90 upgrades at exact CMYK/export pain points, and expand Google GSC from 1/10 -> 10/10.
+> **Top-1 Commercial Pull Engine**: `E1_getecoback` — Push clicked-guide /dp/ share past 70%->90%, drive Google.de indexation from 2/10 -> 10/10 on winning [Model] Test / Alternativen / [X] qm clusters, break 0 Direct orders, and wire approved EnWG § 20a tariff partner URL.
 
 | Rank | Engine | Industry Archetype | Live Reading | Industry P50 | Industry P90 | Pull Score |
 | ---: | --- | --- | --- | --- | --- | ---: |
-| 1 | `E2_siteready` | HubSpot/Ahrefs PLG (6.2%) + <200 B2B Outbound (>=4% reply, <2% bounce) | $0.00 net (7d ext checkout=0; bounce=4.0%; Google GSC 1/44) | `79.0 USD` | `499.0 USD` | `91.0` |
-| 2 | `E1_getecoback` | Wirecutter + NerdWallet + 2026 Amazon Affiliate | 23.08% (4/18 clicks; 0 Direct orders; €30.83 indirect; EnWG partner=off) | `70.0 %` | `90.0 %` | `80.7` |
+| 1 | `E1_getecoback` | Wirecutter + NerdWallet + 2026 Amazon Affiliate | 23.08% (4/18 clicks; 0 Direct orders; €30.83 indirect; EnWG partner=off) | `70.0 %` | `90.0 %` | `80.7` |
+| 2 | `E2_siteready` | HubSpot/Ahrefs PLG (6.2%) + <200 B2B Outbound (>=4% reply, <2% bounce) | $0.00 net (7d ext checkout=5; bounce=4.0%; Google GSC 1/44) | `79.0 USD` | `499.0 USD` | `79.0` |
 | 3 | `E4_buysomething` | ImportYeti Data Moat + 2026 GEO (2.2x AEO) + 3-SKU Usage Gate | $0.00 net (Creem Card live; weekly 31-SKU JSON + 10-row sample CSV active) | `29.0 USD` | `156.0 USD` | `63.8` |
 | 4 | `E5_baipiaoji` | TAAFT 3-Rail Distribution Spotlight + Pallyy 20-30% Recurring Affiliates | $0.00 net (7d drafts=0; OAuth paywall live; 0/700 affiliate links) | `29.0 USD` | `158.0 USD` | `58.0` |
 | 5 | `E3_thedollscout` | Active Amazon US Collector Guide (5-8% CVR) | 0/3 orders (28d clicks=0; /dp/ coverage=84.7%) | `3 orders` | `10 orders` | `54.0` |
@@ -50,12 +50,12 @@
 - **Casebook Inventory**: `39` active cases (`24` Industry Pull + `15` Internal Floor) | `6` pending candidates in `data/opc-eval/cases/candidates.json`.
 
 ### Top-2 Industry Pull Reminders
-- **`IND-ZERO-002`** (Starter Story & Plausible Analytics Breakout: 95%-Value-In-Post Native Empirical Investigations): Compile strictly verified statistics from siteready-ai benchmarks/eu-273-aggregate-2026.json (0/177 battery-bearing EU SMB shops have live GS1 DPP routes <55 days before 2027-02-18; 89.1% of 202 EU SMB shops lack BFSG § 14 links; 74.8% fail WCAG 2.4.4 link-text) into weekly manual native posts. *(Constraint: Every number must match on-disk eu-273-aggregate-2026.json verbatim (zero exaggeration, not legal advice). Human founder posts manually; zero automated Reddit/HN submission.)*
-- **`IND-ZERO-004`** (Bannerbear (Jon Yongfook) & Pieter Levels Rule: Sequential Single-Wedge Concentration Over Multi-Site Dilution): Concentrate maximum constitutional compute weight (55%) and 100% of Chairman's daily 20-minute manual outbound budget on E2_siteready_b2b ahead of the 2027-02-18 EU Battery DPP deadline while locking E1, E3, E4, and E5 in KEEPALIVE_ONLY hibernation. *(Constraint: Obey opc_moss_constitution.py HARD_BOUNDS (per-engine weight <= 60%, single-cycle delta <= 25%, total sum == 100% with rollback_snapshot preserved).)*
+- **`IND-XAI-001`** (Lovable & Gamma Artifact-as-Distribution: 95/5 Launch Innovation & Viral Shareables): Ship free 30-second shareable artifacts across all 5 active engines: SiteReady 1-click SVG compliance badge drawer (/api/scorecard/badge/[domain]), BaiPiaoJi pre-selected reciprocal SVG badge + instant /api/verify-badge queue jump, DollScout shareable watermarked PNG/URL ISO Wish & Pull-Odds Card, EcoBack 7-widget iframe embed modal, and TradeTwin embeddable landed-cost widget. *(Constraint: Private startup ARR figures reflect published founder disclosures or analyst estimates rather than audited GAAP statements. Keep statutory SiteReady /(dpp)/01/* and /(dpp)/p/* 100% cookie-free & GA4-free; obey fenster-beschlagen-aussen zero-Amazon guard and zero paid ads.)*
+- **`IND-XAI-003`** (McKinsey 99% Third-Party Citation Law & OpenRouter Live Public Leaderboards): Ship 5 live public leaderboards + CC-BY-4.0 DR96 GitHub CSV/JSON mirrors built strictly from real on-disk data: SiteReady n=273 EU SMB & Battery DPP Hall-of-Shame, BaiPiaoJi AI Free-Tier Shrinkflation Index, SourceRadar 2026 US-China Tariff Shock & Recall Index, DollScout Blind-Box Pull-Odds Index, and EcoBack 12-Model 3-Yr DE HVAC TCO Index. *(Constraint: Private startup ARR/valuation figures reflect published disclosures or analyst reports, not audited GAAP statements. Every leaderboard number MUST come from verified real on-disk datasets or reproducible probes — zero fabricated rows, zero Negative ICP 22 giants, zero storage_veto.txt leakage.)*
 
 ### Top-2 Internal Guardrail Reminders
-- **`CASE-FAMINE-001`** (733-PR Internal Repo Churn & DR-90 Unicorn Casebook Mismatch Trap (274 Ext Engaged / 28d)): Freeze zero-traffic internal UI/page churn across secondary engines (KEEPALIVE_ONLY), stop automated cold email to non-technical German shops, and pair automated live HTTP pre-scanning (opc_chairman_20min_ammo.py) with 20 min/day of real human peer teardowns and n=273 empirical community posts.
-- **`CASE-OPS-001`** (Autonomous Cloud Provisioning & Live SKU Parity: Never Leave Turnstile/Pages Env Vars or $19 vs $29 Mismatches for the Chairman): MOSS-CEO and 07:00 CRO MUST exhaust connected Cloudflare MCP, Creem API, and GitHub CLI to complete cloud configuration autonomously before reporting; escalate to Chairman ONLY when an API empirically returns 403/IAM restriction or requires personal bank/identity sign-off.
+- **`CASE-OPS-002`** (D1 158.9% Write Burst, OSS/Private Split Breaking RATCHET-024 & Unscheduled Recall Radar): Whenever splitting a monorepo or adding a data freshness gate, update gh: ratchet targets and workflow monitors in the same commit and enforce scheduled refreshes on every heartbeat-gated artifact.
+- **`CASE-UX-001`** (Chairman Visual Audit Blind Spot: Static Regex Tests Passed While Real Buyers Hit 30 Red Buttons, 3-Line Headers & 360px Mobile Breakage): GitHub Actions (`opc-moss-watchdog.yml`) executes `opc_customer_ux_audit.py --mode live --write` with real Chromium twice daily and commits fresh results to `main`; MOSS-CEO, 07:00 CRO, 21:00 Rainmaker, and 22:00 IC consume synced artifacts via `--mode ci-read` inside headless remote sandboxes (running `--mode local` when Chromium is locally available), and 22:00 IC blocks Grade A whenever any P0 Web/Mobile/App-WebView UX defect is open.
 
 ## 6. V4 Evolutionary Furnace Telemetry (`f-tiger/evolutionary-furnace` Live Hot-Load · Testbed #1)
 

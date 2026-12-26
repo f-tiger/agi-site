@@ -1,8 +1,8 @@
 # 最强运营 Agent 作战指挥卡（`chief-growth-operator` · `07:00` 增长与自治运营院）
 
-- **生成时间 (UTC)**：`2026-12-26T10:35:31Z` | **当前聚焦矛头**：`E2_siteready_b2b` (`55%` 算力集中)
-- **脱水外部真人真值**：28d 外部有效互动会话 = **`288`**（7d = `37`）| 7d 仓库动作数 = `101` | Creem 实付净额 = **`$0.00`**
-- **反古德哈特运营计分卡**：评级 **`F`**（`25.4/100`）| 当前触发硬封顶：`CAP_4_REPUTATION_ANTI_SLOP_BREAKER`
+- **生成时间 (UTC)**：`2026-12-26T12:15:59Z` | **当前聚焦矛头**：`E2_siteready_b2b` (`55%` 算力集中)
+- **脱水外部真人真值**：28d 外部有效互动会话 = **`288`**（7d = `37`）| 7d 仓库动作数 = `137` | Creem 实付净额 = **`$0.00`**
+- **反古德哈特运营计分卡**：评级 **`F`**（`21.6/100`）| 当前触发硬封顶：`CAP_4_REPUTATION_ANTI_SLOP_BREAKER`
 
 ## 一、跨对话复盘提炼：反「技术强、运营弱」七大铁律
 
@@ -16,8 +16,8 @@
 
 ## 二、实时侦测到的「伪运营 / 工程师惯性陷阱」告警
 
-- **[`P0_STRATEGIC`] `TRAP_TRAFFIC_FAMINE_NO_ONSITE_COSPLAY`**：28d denoised external engaged sessions = 288 (< 1,000 threshold) while 7d repo actions = 101. Building more isolated DR-0 pages or tweaking CSS yields 0 * CVR = 0. → **运营纠偏**：Lock >=80% effort onto off-site DR-96 boats, 16:9 YouTube BOFU search spokes, pre-scanned /check/<domain> teardowns, and high-dwell 0-click conversion bridges.
-- **[`P0_DELIVERABILITY`] `TRAP_CAP4_REPUTATION_MULTIPLIER_HALVED`**：CAP_4_REPUTATION_ANTI_SLOP_BREAKER active (rolling hard_bounce_pct=4.0%, complaint_pct=0.0%). m_reputation=0.50 halves the entire Operations Scorecard. → **运营纠偏**：Keep cold email strictly paused/1-Touch MX-verified (<2.0% bounce, zero generic role aliases, zero DE_EU UWG s.7); shift B2B acquisition to pre-scanned agency 1:30 /check/<domain> teardowns, /vs/profound vacuum, and DR-96 GitHub Actions.
+- **[`P0_STRATEGIC`] `TRAP_TRAFFIC_FAMINE_NO_ONSITE_COSPLAY`**：28d denoised external engaged sessions = 288 (< 1,000 threshold) while 7d repo actions = 137. Building more isolated DR-0 pages or tweaking CSS yields 0 * CVR = 0. → **运营纠偏**：Lock >=80% effort onto off-site DR-96 boats, 16:9 YouTube BOFU search spokes, pre-scanned /check/<domain> teardowns, and high-dwell 0-click conversion bridges.
+- **[`P0_DELIVERABILITY`] `TRAP_CAP4_REPUTATION_MULTIPLIER_HALVED`**：CAP_4_REPUTATION_ANTI_SLOP_BREAKER active (rolling hard_bounce_pct=4.0%, complaint_pct=2.0%). m_reputation=0.50 halves the entire Operations Scorecard. → **运营纠偏**：Keep cold email strictly paused/1-Touch MX-verified (<2.0% bounce, zero generic role aliases, zero DE_EU UWG s.7); shift B2B acquisition to pre-scanned agency 1:30 /check/<domain> teardowns, /vs/profound vacuum, and DR-96 GitHub Actions.
 
 ## 三、今日 Top-3 纯血运营主刀（严禁退回写自嗨代码）
 

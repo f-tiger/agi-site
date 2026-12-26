@@ -1,0 +1,17 @@
+{
+  "schema_version": "2.0",
+  "cloud_refreshed_at": "2026-12-26T12:15:58Z",
+  "actor_type": "deterministic_cloud_autopilot",
+  "head_sha": "1dbd97e",
+  "honest_cro_grade": "F",
+  "any_red_line_breached": false,
+  "eval_scorecard_refreshed": true,
+  "wakeup_action_mode": "MODE_FULL_SURGERY",
+  "permitted_chambers": [
+    "opc-rainmaker",
+    "opc-ic",
+    "opc-moss",
+    "opc-cro"
+  ],
+  "llm_timestamp_spoofing": false
+}

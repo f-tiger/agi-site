@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T10:35:31Z",
+  "generated_at": "2026-12-26T12:15:59Z",
   "operator_identity": "chief-growth-operator (07:00 Full-Funnel Growth & Autonomous Operations House)",
   "founder_complement_profile": {
     "founder_superpower": "10/10 Full-Stack Systems, AI/Video Pipelines, Edge/Cloudflare & Protocol Engineering",
@@ -10,10 +10,10 @@
   "live_truth_snapshot": {
     "external_engaged_28d": 288,
     "external_engaged_7d": 37,
-    "repo_engine_actions_7d": 101,
+    "repo_engine_actions_7d": 137,
     "settled_creem_usd": 0.0,
     "scorecard_grade": "F",
-    "scorecard_kpi_score": 25.4,
+    "scorecard_kpi_score": 21.6,
     "active_anti_goodhart_caps": [
       "CAP_4_REPUTATION_ANTI_SLOP_BREAKER"
     ],
@@ -61,13 +61,13 @@
     {
       "trap_id": "TRAP_TRAFFIC_FAMINE_NO_ONSITE_COSPLAY",
       "severity": "P0_STRATEGIC",
-      "diagnosis": "28d denoised external engaged sessions = 288 (< 1,000 threshold) while 7d repo actions = 101. Building more isolated DR-0 pages or tweaking CSS yields 0 * CVR = 0.",
+      "diagnosis": "28d denoised external engaged sessions = 288 (< 1,000 threshold) while 7d repo actions = 137. Building more isolated DR-0 pages or tweaking CSS yields 0 * CVR = 0.",
       "operator_override": "Lock >=80% effort onto off-site DR-96 boats, 16:9 YouTube BOFU search spokes, pre-scanned /check/<domain> teardowns, and high-dwell 0-click conversion bridges."
     },
     {
       "trap_id": "TRAP_CAP4_REPUTATION_MULTIPLIER_HALVED",
       "severity": "P0_DELIVERABILITY",
-      "diagnosis": "CAP_4_REPUTATION_ANTI_SLOP_BREAKER active (rolling hard_bounce_pct=4.0%, complaint_pct=0.0%). m_reputation=0.50 halves the entire Operations Scorecard.",
+      "diagnosis": "CAP_4_REPUTATION_ANTI_SLOP_BREAKER active (rolling hard_bounce_pct=4.0%, complaint_pct=2.0%). m_reputation=0.50 halves the entire Operations Scorecard.",
       "operator_override": "Keep cold email strictly paused/1-Touch MX-verified (<2.0% bounce, zero generic role aliases, zero DE_EU UWG s.7); shift B2B acquisition to pre-scanned agency 1:30 /check/<domain> teardowns, /vs/profound vacuum, and DR-96 GitHub Actions."
     }
   ],

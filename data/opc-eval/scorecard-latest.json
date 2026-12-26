@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T11:56:56Z",
+  "generated_at": "2026-12-26T12:15:59Z",
   "latest_episode_id": "ep-2026-12-26",
   "episodes_recorded": 15,
   "t7_resolved_episodes": 11,
@@ -48,19 +48,6 @@
   "gap_to_industry_matrix": {
     "rows": [
       {
-        "engine_id": "E2_siteready",
-        "engine_label": "SiteReady AI (B2B EU Battery DPP T-62d $79-$1,499 + BFSG $9.90-$99 PLG & Outbound)",
-        "industry_archetype": "HubSpot/Ahrefs PLG (6.2%) + <200 B2B Outbound (>=4% reply, <2% bounce)",
-        "primary_kpi": "Verified Net USD (30d) & Checkout Starts (7d)",
-        "live_value": 0.0,
-        "live_display": "$0.00 net (7d ext checkout=0; bounce=4.0%; Google GSC 1/44)",
-        "industry_p50": 79.0,
-        "industry_p90": 499.0,
-        "unit": "USD",
-        "gap_severity_score": 91.0,
-        "commercial_pull_action": "Keep DB_EU bounce strictly <2% on <200 SMB battery/BFSG lists with SKU-specific previews, trigger $79/$9.90 upgrades at exact CMYK/export pain points, and expand Google GSC from 1/10 -> 10/10."
-      },
-      {
         "engine_id": "E1_getecoback",
         "engine_label": "GetEcoBack DE/AU (Affiliate Comparison + High-CPA EnWG § 20a Energy Switch)",
         "industry_archetype": "Wirecutter + NerdWallet + 2026 Amazon Affiliate",
@@ -72,6 +59,19 @@
         "unit": "%",
         "gap_severity_score": 80.7,
         "commercial_pull_action": "Push clicked-guide /dp/ share past 70%->90%, drive Google.de indexation from 2/10 -> 10/10 on winning [Model] Test / Alternativen / [X] qm clusters, break 0 Direct orders, and wire approved EnWG § 20a tariff partner URL."
+      },
+      {
+        "engine_id": "E2_siteready",
+        "engine_label": "SiteReady AI (B2B EU Battery DPP T-62d $79-$1,499 + BFSG $9.90-$99 PLG & Outbound)",
+        "industry_archetype": "HubSpot/Ahrefs PLG (6.2%) + <200 B2B Outbound (>=4% reply, <2% bounce)",
+        "primary_kpi": "Verified Net USD (30d) & Checkout Starts (7d)",
+        "live_value": 0.0,
+        "live_display": "$0.00 net (7d ext checkout=5; bounce=4.0%; Google GSC 1/44)",
+        "industry_p50": 79.0,
+        "industry_p90": 499.0,
+        "unit": "USD",
+        "gap_severity_score": 79.0,
+        "commercial_pull_action": "Keep DB_EU bounce strictly <2% on <200 SMB battery/BFSG lists with SKU-specific previews, trigger $79/$9.90 upgrades at exact CMYK/export pain points, and expand Google GSC from 1/10 -> 10/10."
       },
       {
         "engine_id": "E4_buysomething",
@@ -113,8 +113,8 @@
         "commercial_pull_action": "Active revenue engine (owner directive 2026-12-20, freeze abolished): grow US collector search traffic with high-information-gain series/checklist content and keep verified Amazon US /dp/ placement on Google US entry pages (/brands/smiski, /rarity, /collection-tracker, /how-blind-boxes-work); >=3 qualifying orders/180d is the PA-API floor, not a ceiling."
       }
     ],
-    "top_1_commercial_pull_engine": "E2_siteready",
-    "top_1_commercial_pull_action": "Keep DB_EU bounce strictly <2% on <200 SMB battery/BFSG lists with SKU-specific previews, trigger $79/$9.90 upgrades at exact CMYK/export pain points, and expand Google GSC from 1/10 -> 10/10."
+    "top_1_commercial_pull_engine": "E1_getecoback",
+    "top_1_commercial_pull_action": "Push clicked-guide /dp/ share past 70%->90%, drive Google.de indexation from 2/10 -> 10/10 on winning [Model] Test / Alternativen / [X] qm clusters, break 0 Direct orders, and wire approved EnWG § 20a tariff partner URL."
   },
   "bet_calibration": {
     "total_bets": 247,
@@ -240,63 +240,72 @@
       "internal_floor_count": 15,
       "industry_pull_reminders": [
         {
-          "case_id": "IND-ZERO-002",
+          "case_id": "IND-XAI-001",
           "track": "industry",
-          "archetype": "INDUSTRY_COLD_START_BREAKOUT",
-          "title": "Starter Story & Plausible Analytics Breakout: 95%-Value-In-Post Native Empirical Investigations",
+          "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+          "title": "Lovable & Gamma Artifact-as-Distribution: 95/5 Launch Innovation & Viral Shareables",
           "engines": [
             "E2_siteready",
-            "FLEET"
+            "E5_baipiaoji",
+            "E3_thedollscout",
+            "E1_getecoback"
           ],
-          "quantified_benchmark": "Starter Story single HN/Reddit empirical post drove up to 35,000 visitors in 1 day -> 1.6M monthly visits & $1.1M+/yr; Plausible HN front-page empirical posts lifted DR from ~10 to 70+ -> $1M+ ARR.",
-          "actionable_pull_or_rule": "Compile strictly verified statistics from siteready-ai benchmarks/eu-273-aggregate-2026.json (0/177 battery-bearing EU SMB shops have live GS1 DPP routes <55 days before 2027-02-18; 89.1% of 202 EU SMB shops lack BFSG § 14 links; 74.8% fail WCAG 2.4.4 link-text) into weekly manual native posts.",
-          "applicability_constraints": "Every number must match on-disk eu-273-aggregate-2026.json verbatim (zero exaggeration, not legal advice). Human founder posts manually; zero automated Reddit/HN submission.",
-          "markdown_ref": "docs/opc-casebook/industry/IND-ZERO-002.md"
+          "quantified_benchmark": "Lovable $0->$100M ARR in 8mo -> $500M ARR Jun 2026 (146 staff, $0 paid ads past $300M); Gamma $100M+ ARR (~50 staff, 70M+ users); 95% new-value/launch innovation vs 5% micro-UI optimization.",
+          "actionable_pull_or_rule": "Ship free 30-second shareable artifacts across all 5 active engines: SiteReady 1-click SVG compliance badge drawer (/api/scorecard/badge/[domain]), BaiPiaoJi pre-selected reciprocal SVG badge + instant /api/verify-badge queue jump, DollScout shareable watermarked PNG/URL ISO Wish & Pull-Odds Card, EcoBack 7-widget iframe embed modal, and TradeTwin embeddable landed-cost widget.",
+          "applicability_constraints": "Private startup ARR figures reflect published founder disclosures or analyst estimates rather than audited GAAP statements. Keep statutory SiteReady /(dpp)/01/* and /(dpp)/p/* 100% cookie-free & GA4-free; obey fenster-beschlagen-aussen zero-Amazon guard and zero paid ads.",
+          "markdown_ref": "docs/opc-casebook/industry/IND-XAI-001.md"
         },
         {
-          "case_id": "IND-ZERO-004",
+          "case_id": "IND-XAI-003",
           "track": "industry",
-          "archetype": "INDUSTRY_COLD_START_BREAKOUT",
-          "title": "Bannerbear (Jon Yongfook) & Pieter Levels Rule: Sequential Single-Wedge Concentration Over Multi-Site Dilution",
+          "archetype": "INDUSTRY_GOLD_PLAYBOOK",
+          "title": "McKinsey 99% Third-Party Citation Law & OpenRouter Live Public Leaderboards",
           "engines": [
             "E2_siteready",
-            "FLEET"
+            "E4_buysomething",
+            "E5_baipiaoji",
+            "E3_thedollscout",
+            "E1_getecoback"
           ],
-          "quantified_benchmark": "7 failed $0 launches -> 100% single-product B2B focus on Bannerbear -> $10K MRR Year 2 -> ~$630K ARR bootstrapped (180 customers at $249/mo vs needing 5,000 customers at $9/mo).",
-          "actionable_pull_or_rule": "Concentrate maximum constitutional compute weight (55%) and 100% of Chairman's daily 20-minute manual outbound budget on E2_siteready_b2b ahead of the 2027-02-18 EU Battery DPP deadline while locking E1, E3, E4, and E5 in KEEPALIVE_ONLY hibernation.",
-          "applicability_constraints": "Obey opc_moss_constitution.py HARD_BOUNDS (per-engine weight <= 60%, single-cycle delta <= 25%, total sum == 100% with rollback_snapshot preserved).",
-          "markdown_ref": "docs/opc-casebook/industry/IND-ZERO-004.md"
+          "quantified_benchmark": "McKinsey Jun 2026: 1% brand vs 99% third-party AI citations; Tenet 143K answers: 11.1% brand vs 75% third-party; OpenRouter $10M->$140M ARR in 9mo (5.4T tokens/wk); LMArena $100M seed via neutral live leaderboards.",
+          "actionable_pull_or_rule": "Ship 5 live public leaderboards + CC-BY-4.0 DR96 GitHub CSV/JSON mirrors built strictly from real on-disk data: SiteReady n=273 EU SMB & Battery DPP Hall-of-Shame, BaiPiaoJi AI Free-Tier Shrinkflation Index, SourceRadar 2026 US-China Tariff Shock & Recall Index, DollScout Blind-Box Pull-Odds Index, and EcoBack 12-Model 3-Yr DE HVAC TCO Index.",
+          "applicability_constraints": "Private startup ARR/valuation figures reflect published disclosures or analyst reports, not audited GAAP statements. Every leaderboard number MUST come from verified real on-disk datasets or reproducible probes — zero fabricated rows, zero Negative ICP 22 giants, zero storage_veto.txt leakage.",
+          "markdown_ref": "docs/opc-casebook/industry/IND-XAI-003.md"
         }
       ],
       "internal_guardrail_reminders": [
         {
-          "case_id": "CASE-FAMINE-001",
+          "case_id": "CASE-OPS-002",
           "track": "internal",
-          "archetype": "INTERNAL_TRAFFIC_FAMINE_TRAP",
-          "title": "733-PR Internal Repo Churn & DR-90 Unicorn Casebook Mismatch Trap (274 Ext Engaged / 28d)",
+          "archetype": "SILENT_FAILURE",
+          "title": "D1 158.9% Write Burst, OSS/Private Split Breaking RATCHET-024 & Unscheduled Recall Radar",
           "engines": [
-            "FLEET",
-            "E2_siteready"
-          ],
-          "quantified_benchmark": "733 PRs + 20 on-site campaigns/7d -> 14 D-1 external users (5 engaged across 6 sites) & $0 Creem paid orders; 1/147 (0.68%) automated DB_EU cold-email complaint triggered auto-pause.",
-          "actionable_pull_or_rule": "Freeze zero-traffic internal UI/page churn across secondary engines (KEEPALIVE_ONLY), stop automated cold email to non-technical German shops, and pair automated live HTTP pre-scanning (opc_chairman_20min_ammo.py) with 20 min/day of real human peer teardowns and n=273 empirical community posts.",
-          "applicability_constraints": "Never relax GA4 de-noising filters or fake traffic metrics to exit famine; only real external human engaged sessions and settled Creem/affiliate orders count.",
-          "markdown_ref": "docs/opc-casebook/internal/CASE-FAMINE-001.md"
-        },
-        {
-          "case_id": "CASE-OPS-001",
-          "track": "internal",
-          "archetype": "GOVERNANCE_ANTIPATTERN",
-          "title": "Autonomous Cloud Provisioning & Live SKU Parity: Never Leave Turnstile/Pages Env Vars or $19 vs $29 Mismatches for the Chairman",
-          "engines": [
-            "E5_baipiaoji",
             "E2_siteready",
+            "E5_baipiaoji",
+            "E1_getecoback",
             "FLEET"
           ],
-          "quantified_benchmark": "Auto-provisioned Cloudflare Turnstile widget + 3 aiyangmao Pages env vars (19 -> 22 keys, 100% existing preserved, zero secrets printed), aligned UI copy to live $29 Creem SKU, and empirically verified GA4 Service Account 403 read-only boundary.",
-          "actionable_pull_or_rule": "MOSS-CEO and 07:00 CRO MUST exhaust connected Cloudflare MCP, Creem API, and GitHub CLI to complete cloud configuration autonomously before reporting; escalate to Chairman ONLY when an API empirically returns 403/IAM restriction or requires personal bank/identity sign-off.",
-          "applicability_constraints": "Never print or commit secrets; always verify before/after env var key counts and preservedAllExisting === true when patching Cloudflare Pages.",
-          "markdown_ref": "docs/opc-casebook/internal/CASE-OPS-001.md"
+          "quantified_benchmark": "Cap TTL prune batches <=30k/run; resolve cloud SaaS checks via gh:f-tiger/siteready-cloud-private/* (never deleting ratchets); attach weekly cron '0 4 * * 1' to deploy-buysomething.yml + RATCHET-034/035.",
+          "actionable_pull_or_rule": "Whenever splitting a monorepo or adding a data freshness gate, update gh: ratchet targets and workflow monitors in the same commit and enforce scheduled refreshes on every heartbeat-gated artifact.",
+          "applicability_constraints": "Never relax ratchets or drop heartbeat freshness checks to clear red CI; restore the actual verification path and schedule.",
+          "markdown_ref": "docs/opc-casebook/internal/CASE-OPS-002.md"
+        },
+        {
+          "case_id": "CASE-UX-001",
+          "track": "internal",
+          "archetype": "SILENT_FAILURE",
+          "title": "Chairman Visual Audit Blind Spot: Static Regex Tests Passed While Real Buyers Hit 30 Red Buttons, 3-Line Headers & 360px Mobile Breakage",
+          "engines": [
+            "E1_getecoback",
+            "E2_siteready",
+            "E3_thedollscout",
+            "E5_baipiaoji",
+            "FEEDER_agi"
+          ],
+          "quantified_benchmark": "Replaced manual Chairman screenshots with permanent tools/fleet/opc_customer_ux_probe.mjs + opc_customer_ux_audit.py (27 viewport checks across 1440px / 375px / 360px App WebView) + customer-ux-visual-audit skill, wired directly into opc_cro_ops_audit.py and 22:00 IC cro_blind_spot_guard.",
+          "actionable_pull_or_rule": "GitHub Actions (`opc-moss-watchdog.yml`) executes `opc_customer_ux_audit.py --mode live --write` with real Chromium twice daily and commits fresh results to `main`; MOSS-CEO, 07:00 CRO, 21:00 Rainmaker, and 22:00 IC consume synced artifacts via `--mode ci-read` inside headless remote sandboxes (running `--mode local` when Chromium is locally available), and 22:00 IC blocks Grade A whenever any P0 Web/Mobile/App-WebView UX defect is open.",
+          "applicability_constraints": "Live browser audits MUST always append ?ci_audit=1 and assert 0 emitted GA4 beacons under navigator.webdriver === true.",
+          "markdown_ref": "docs/opc-casebook/internal/CASE-UX-001.md"
         }
       ]
     }

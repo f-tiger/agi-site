@@ -1,12 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T11:56:55Z",
+  "updated_at": "2026-12-26T12:15:59Z",
   "managed_skill_count": 4,
-  "mutated_in_last_run": [
-    "chief-growth-operator",
-    "zero-human-site-ops-launchpad",
-    "adversarial-traffic-breakout"
-  ],
+  "mutated_in_last_run": [],
   "signals_summary": {
     "spearhead": "E2_siteready_b2b (55%)",
     "active_caps": [
@@ -24,7 +20,7 @@
       "genome_version": 4,
       "semantic_sha256": "78022bb3fa61ed56",
       "evolved_block_chars": 1987,
-      "changed_in_this_cycle": true,
+      "changed_in_this_cycle": false,
       "last_evolved_at": "2026-12-26T11:56:55Z",
       "rollback_snapshot": {
         "genome_version": 3,
@@ -52,7 +48,7 @@
       "genome_version": 4,
       "semantic_sha256": "4116ee6f38001d6e",
       "evolved_block_chars": 961,
-      "changed_in_this_cycle": true,
+      "changed_in_this_cycle": false,
       "last_evolved_at": "2026-12-26T11:56:55Z",
       "rollback_snapshot": {
         "genome_version": 3,
@@ -66,7 +62,7 @@
       "genome_version": 3,
       "semantic_sha256": "239365adbe096b62",
       "evolved_block_chars": 2443,
-      "changed_in_this_cycle": true,
+      "changed_in_this_cycle": false,
       "last_evolved_at": "2026-12-26T11:56:55Z",
       "rollback_snapshot": {
         "genome_version": 2,

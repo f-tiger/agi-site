@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-26T11:56:53Z",
+  "generated_at": "2026-12-26T12:15:58Z",
   "action_mode": "MODE_FULL_SURGERY",
   "gate_open": true,
   "observation_hold_exempt_24h": false,
@@ -31,15 +31,17 @@
   },
   "triggers": {
     "t1_p0_or_unacked_deliverability": {
-      "fired": false,
-      "reasons": []
+      "fired": true,
+      "reasons": [
+        "WATCHDOG_SEVERITY_RED"
+      ]
     },
     "t2_exposure_clock_delta": {
       "fired": true,
       "powered_engines": [
         "E2_siteready_b2b"
       ],
-      "estimated_fleet_post_ship_engaged": 0.93,
+      "estimated_fleet_post_ship_engaged": 1.0,
       "curr_7d_fleet_external_engaged": 37.0,
       "fleet_daily_engaged": 5.29
     },
@@ -80,7 +82,7 @@
     },
     "famine_offsite_acquisition": {
       "traffic_famine_active": true,
-      "offsite_ammo_staleness_hours": 1.36,
+      "offsite_ammo_staleness_hours": 0.05,
       "atomized_launches_7d": 3,
       "reasons": []
     }
@@ -104,36 +106,37 @@
     },
     "E1_getecoback_de_au": {
       "observed_7d_exposures": 12.0,
-      "hours_since_last_onsite_ui_commit": 6.49,
+      "hours_since_last_onsite_ui_commit": 6.81,
       "last_onsite_sha": "e862e14d3a8f",
-      "estimated_post_ship_exposures": 0.46,
+      "estimated_post_ship_exposures": 0.49,
       "powered_for_onsite_surgery": false
     },
     "E3_thedollscout_us": {
       "observed_7d_exposures": 3.0,
-      "hours_since_last_onsite_ui_commit": 8.64,
+      "hours_since_last_onsite_ui_commit": 8.95,
       "last_onsite_sha": "be36b0090620",
-      "estimated_post_ship_exposures": 0.15,
+      "estimated_post_ship_exposures": 0.16,
       "powered_for_onsite_surgery": false
     },
     "E4_buysomething_sourceradar": {
       "observed_7d_exposures": 1.0,
-      "hours_since_last_onsite_ui_commit": 6.3,
+      "hours_since_last_onsite_ui_commit": 6.62,
       "last_onsite_sha": "7bfb36f8d4b3",
       "estimated_post_ship_exposures": 0.04,
       "powered_for_onsite_surgery": false
     },
     "E5_baipiaoji": {
       "observed_7d_exposures": 12.0,
-      "hours_since_last_onsite_ui_commit": 4.22,
+      "hours_since_last_onsite_ui_commit": 4.54,
       "last_onsite_sha": "b92551953492",
-      "estimated_post_ship_exposures": 0.3,
+      "estimated_post_ship_exposures": 0.32,
       "powered_for_onsite_surgery": false
     }
   },
   "leak_watermarks": {},
   "decision_reasons": [
-    "EXPOSURE_DELTA_READY:engines=['E2_siteready_b2b'],fleet_delta=0.93",
+    "WATCHDOG_SEVERITY_RED",
+    "EXPOSURE_DELTA_READY:engines=['E2_siteready_b2b'],fleet_delta=1.0",
     "ACTIONABLE_HIGH_DWELL_LEAKS:2"
   ]
 }
