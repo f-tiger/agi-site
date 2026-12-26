@@ -190,8 +190,11 @@ body[data-collector-edition] textarea {
 .tds-finder-kicker {
   font-size: 14px;
   font-weight: 800;
+  line-height: 1.35;
   color: #0f172a;
   margin: 0 0 4px;
+  padding: 0;
+  border: 0;
   letter-spacing: -.01em;
 }
 

@@ -627,7 +627,13 @@ async function main() {
     }
   }
 
-  const browser = await pw.chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox'] });
+  const browser = await pw.chromium.launch({
+    headless: true,
+    ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
+      : {}),
+    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+  });
   const results = [];
   try {
     for (const target of resolvedTargets) {

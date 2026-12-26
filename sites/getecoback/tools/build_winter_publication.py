@@ -330,6 +330,23 @@ def home(s):
                 'inLanguage':'de-DE',
                 'publisher':{'@id':'https://getecoback.com/#organization'},
             },
+            {
+                '@type':'WebApplication',
+                '@id':'https://getecoback.com/#webapp',
+                'name':'EcoBack Raumklima-, Feuchte- & Stromkosten-Rechner',
+                'url':'https://getecoback.com/',
+                'applicationCategory':'UtilitiesApplication',
+                'operatingSystem':'All',
+                'sku':'ECOBACK-RECHNER-DE-FREE',
+                'isAccessibleForFree':True,
+                'offers':{
+                    '@type':'Offer',
+                    'price':'0.00',
+                    'priceCurrency':'EUR',
+                    'availability':'https://schema.org/InStock',
+                    'url':'https://getecoback.com/pricing.md',
+                },
+            },
         ],
     }
     def retained(name):
@@ -348,6 +365,10 @@ def home(s):
         .replace('{{newest_guides}}',newest_guides)
     )
     extra_head = ''
+    if 'itemprop="price"' not in head:
+        extra_head += '<meta itemprop="price" content="0.00">'
+    if 'rel="ai-catalog"' not in head:
+        extra_head += '<link rel="ai-catalog" type="application/json" href="/.well-known/ucp">'
     if '/assets/winter-home-router.js' not in head:
         extra_head += '<script defer src="/assets/winter-home-router.js"></script>'
     return (

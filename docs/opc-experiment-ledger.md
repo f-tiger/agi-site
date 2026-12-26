@@ -1,10 +1,10 @@
 # OPC Closed-Loop Experiment Attribution Ledger (`T+1 / T+3 / T+7`)
 
-- **Generated (UTC)**: `2026-12-24T06:34:17Z`
+- **Generated (UTC)**: `2026-12-26T03:00:58Z`
 - **Isolation Contract**: Stored strictly in `data/opc-experiment-ledger.jsonl` (zero coupling to `data/opc-eval/results/bet-outcomes.jsonl`).
-- **Total Campaigns**: `20` | **Due T+7**: `0` | **Graded Due T+7**: `0` (`100.0%` closure)
-- **Verdicts**: `WIN=0` · `FLAT=0` · `KILL=0` · `PENDING=20`
-- **7d Velocity**: `campaigns_shipped_7d=20` · `atomized_launches_7d=1`
+- **Total Campaigns**: `24` | **Due T+7**: `0` | **Graded Due T+7**: `0` (`100.0%` closure)
+- **Verdicts**: `WIN=0` · `FLAT=0` · `KILL=0` · `PENDING=24`
+- **7d Velocity**: `campaigns_shipped_7d=24` · `atomized_launches_7d=2`
 
 ## Auto-Grading Rubric
 - **`T+1` (24h)**: Live sanity & initial exposure snapshot.
@@ -38,3 +38,7 @@
 | `exp-2026-12-23-cro-e1-leak-mobile-dp-btu` | `E1_getecoback_de_au` | `ENG_09_MONETIZATION_LIFECYCLE` | `2026-12-23T23:16:00Z` | no | `PENDING` | `OBSERVE` | `https://getecoback.com/en/guide/portable-ac-leaking-water.html` |
 | `exp-2026-12-23-cro-e4-hero-n8n-shock-bridge` | `E4_buysomething_sourceradar` | `ENG_03_WORKFLOW_TEMPLATES` | `2026-12-23T23:16:00Z` | YES | `PENDING` | `OBSERVE` | `https://source.agiscorecard.com/` |
 | `exp-2026-12-23-cro-e5-en-gflow-mobile-tool-top` | `E5_baipiaoji` | `ENG_05_VIRAL_ARTIFACTS_BC` | `2026-12-23T23:16:00Z` | no | `PENDING` | `OBSERVE` | `https://baipiaoji.com/en/tools/google-flow` |
+| `exp-2026-12-26-e1-youtube-16x9-hub-ucp-ai-ready` | `E1_getecoback_de_au` | `ENG_07_AI_VIDEO_SPOKE` | `2026-12-26T03:00:57Z` | YES | `PENDING` | `OBSERVE` | `https://getecoback.com/.well-known/ucp` |
+| `exp-2026-12-26-e2-siteready-ucp-offer-dogfood-6of6` | `E2_siteready_b2b` | `ENG_02_PROTOCOL_AGENT_DIST` | `2026-12-26T03:00:57Z` | YES | `PENDING` | `OBSERVE` | `https://siteready.agiscorecard.com/.well-known/ucp` |
+| `exp-2026-12-26-e3-tds-reddit-bofu-wcag-ucp-rescue` | `E3_thedollscout_us` | `ENG_06_ATOMIZER_SHIP_LOUDLY` | `2026-12-26T03:00:58Z` | YES | `PENDING` | `OBSERVE` | `https://thedollscout.com/pricing.md` |
+| `exp-2026-12-26-e4-sourceradar-reddit-tariff-ucp-wcag` | `E4_buysomething_sourceradar` | `ENG_08_COMPETITOR_VACUUM` | `2026-12-26T03:00:58Z` | YES | `PENDING` | `OBSERVE` | `https://source.agiscorecard.com/.well-known/ucp` |

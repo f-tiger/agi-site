@@ -305,14 +305,25 @@ def build(root, site, write=False):
             assert '</body>' in html.lower(), 'Missing body close: ' + relative
             if not write:
                 raise AssertionError('Missing GA4 loader: ' + relative)
-            tag = (f'<link rel="stylesheet" href="/analytics-assets/consent.css?v={release}">'
-                   f'<script type="module" src="{ASSET}?v={release}" data-ga4-id="{measurement}" data-ga4-host="{host}" data-ga4-page="{escape(page.canonical, quote=True)}" data-ga4-title="{escape(page.title, quote=True)}"></script>')
-            html = re.sub('</body>', lambda _: tag + '</body>', html, count=1, flags=re.I)
+            css_tag = f'<link rel="stylesheet" href="/analytics-assets/consent.css?v={release}">'
+            script_tag = f'<script type="module" src="{ASSET}?v={release}" data-ga4-id="{measurement}" data-ga4-host="{host}" data-ga4-page="{escape(page.canonical, quote=True)}" data-ga4-title="{escape(page.title, quote=True)}"></script>'
+            if '</head>' in html.lower():
+                html = re.sub('</head>', lambda _: css_tag + '</head>', html, count=1, flags=re.I)
+                html = re.sub('</body>', lambda _: script_tag + '</body>', html, count=1, flags=re.I)
+            else:
+                html = re.sub('</body>', lambda _: css_tag + script_tag + '</body>', html, count=1, flags=re.I)
             file.write_text(html)
             changed.append(relative)
             page, loaders = status(html, root, site)
         if write and loaders == ['consent']:
             html = re.sub(r'(/analytics-assets/consent\.(?:mjs|css))\?v=[a-zA-Z0-9.-]+', lambda m: m[1]+'?v='+release, html)
+            head_end = html.lower().find('</head>')
+            css_re = re.compile(r'<link\s+rel="stylesheet"\s+href="/analytics-assets/consent\.css\?v=[a-zA-Z0-9.-]+"\s*/?>', re.I)
+            m_css = css_re.search(html)
+            if head_end != -1 and m_css and m_css.start() > head_end:
+                css_el = m_css.group(0)
+                html = html[:m_css.start()] + html[m_css.end():]
+                html = re.sub('</head>', lambda _: css_el + '</head>', html, count=1, flags=re.I)
             file.write_text(html)
         records.append({'file': relative, 'url': page.canonical, 'mode': 'consent' if loaders == ['consent'] else 'existing'})
     report = {'site': site, 'hosts': cfg['hosts'], 'measurementId': measurement, 'version': release, 'assets': FILES + ['registry.mjs'], 'records': records}

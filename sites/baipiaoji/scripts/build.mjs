@@ -582,7 +582,8 @@ function layout({ title, description, path, body, wide, schema, noindex, feed, p
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(metaDesc(description))}">
 <meta name="theme-color" content="#2453d4">
-<meta property="og:locale" content="${LOCALE.code === 'zh' ? 'zh_CN' : 'en_US'}">
+<meta property="og:locale" content="${LOCALE.code === 'zh' ? 'zh_CN' : 'en_US'}">${homepage ? '\n<meta itemprop="price" content="0.00">' : ''}
+<link rel="ai-catalog" type="application/json" href="${site.base_url}/.well-known/ucp">
 <link rel="alternate" type="application/rss+xml" title="${esc(NAME)}" href="${BASE}/feed.xml">${feed ? `\n<link rel="alternate" type="application/rss+xml" title="${esc(feed.title)}" href="${esc(feed.href)}">` : ''}\n<link rel="alternate" type="application/json" title="Verified free-tier snapshot" href="${site.base_url}/limits.json">\n<link rel="alternate" type="application/json" title="Verified free-tier changes (incremental: ?since=YYYY-MM-DD)" href="${site.base_url}/api/changes">${robotsContent ? '' : '\n' + hreflang(path)}
 <link rel="stylesheet" href="${site.base_url}/style.css">
 ${shellHead(site.base_url)}${homepage ? `
@@ -3553,6 +3554,23 @@ for (const L of LOCALES) {
               '@type': 'SearchAction',
               target: { '@type': 'EntryPoint', urlTemplate: `${BASE}/?q={search_term_string}` },
               'query-input': 'required name=search_term_string',
+            },
+          },
+          {
+            '@type': 'WebApplication',
+            '@id': `${BASE}/#webapp`,
+            url: BASE,
+            name: NAME,
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: 'All',
+            sku: 'BPJ-LIMITS-OPEN-FREE',
+            isAccessibleForFree: true,
+            offers: {
+              '@type': 'Offer',
+              price: '0.00',
+              priceCurrency: 'USD',
+              availability: 'https://schema.org/InStock',
+              url: `${site.base_url}/pricing.md`,
             },
           },
         ],
@@ -9689,6 +9707,28 @@ writeFileSync(join(dist, '.well-known', 'mcp.json'), JSON.stringify({
   writeFileSync(join(dist, '.well-known', 'agent-card.json'), cardBytes);
   writeFileSync(join(dist, '.well-known', 'agent.json'), cardBytes);
 }
+writeFileSync(join(dist, '.well-known', 'ucp'), JSON.stringify({
+  ucp: {
+    version: '2026-01-11',
+    services: {
+      'dev.ucp.shopping': {
+        version: '2026-01-11',
+        spec: 'https://ucp.dev/specification/overview',
+        rest: {
+          schema: `${site.base_url}/openapi.json`,
+          endpoint: `${site.base_url}/api/mcp`,
+        },
+      },
+    },
+  },
+  provider: {
+    name: 'Baipiaoji — Verified AI Free-Tier Limits',
+    url: `${site.base_url}/`,
+    sku: 'BPJ-LIMITS-OPEN-FREE',
+    pricing: `${site.base_url}/pricing.md`,
+    llms: `${site.base_url}/llms.txt`,
+  },
+}, null, 2) + '\n');
 
 // ── OpenAPI 3.1 极简规范：GPT Actions / 各类 agent 框架靠它自动装配 REST 工具 ──
 writeFileSync(join(dist, 'openapi.json'), JSON.stringify({

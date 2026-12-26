@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://agiscorecard.com/ja/use-cases/ecommerce-sourcing">
 <link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "EC・調達・貿易", "item": "https://agiscorecard.com/ja/use-cases/ecommerce-sourcing"}]}, {"@type": "ItemList", "name": "EC・調達・貿易 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "USITC HTS・301条MCPで2026年米国輸入ランデッドコストを正確試算", "url": "https://agiscorecard.com/ja/use-cases/ecommerce-sourcing#usitc-hts-section301-landed-cost"}, {"@type": "ListItem", "position": 2, "name": "発注前金振込前にCPSC公式APIで直近365日のリコール履歴を自動検査", "url": "https://agiscorecard.com/ja/use-cases/ecommerce-sourcing#cpsc-recall-pre-po-screen"}, {"@type": "ListItem", "position": 3, "name": "PDF埋没のOEM仕様書をHTML仕様表・Product JSON-LD・/llms.txtへ一括変換", "url": "https://agiscorecard.com/ja/use-cases/ecommerce-sourcing#oem-catalog-to-llms-txt"}, {"@type": "ListItem", "position": 4, "name": "サンプル発注前にサプライヤーのドメイン歴・商社偽装リスクを自動一次調査", "url": "https://agiscorecard.com/ja/use-cases/ecommerce-sourcing#supplier-vetting-red-flag-sweep"}, {"@type": "ListItem", "position": 5, "name": "EC週次レポートの売上・返金・チャネル別純収益を監査可能な計算式で自動突合", "url": "https://agiscorecard.com/ja/use-cases/ecommerce-sourcing#ecommerce-weekly-kpi-reconciler"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "EC・調達・貿易分野で再現性の高いAIエージェント事例は？", "acceptedAnswer": {"@type": "Answer", "text": "本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：USITC HTS・301条MCPで2026年米国輸入ランデッドコストを正確試算／発注前金振込前にCPSC公式APIで直近365日のリコール履歴を自動検査／PDF埋没のOEM仕様書をHTML仕様表・Product JSON-LD・/llms.txtへ一括変換。"}}, {"@type": "Question", "name": "EC・調達・貿易向けAIエージェントで最も多い失敗パターンは？", "acceptedAnswer": {"@type": "Answer", "text": "LLMの記憶は2025年以前の失効ルールを混同しやすい。候補HTSは非拘束の参考値であり、最終10桁分類は必ず通関士・CBP CROSSで確認すること。"}}]}]}</script>
-</head>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"></head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="uc-header">
@@ -83,124 +83,44 @@
   <section class="wrap" style="padding-top:18px">
     <div class="uc-grid">
 <article class="uc-card" id="usitc-hts-section301-landed-cost" data-uc-card="1" data-uc-id="usitc-hts-section301-landed-cost" data-uc-cat="ecommerce-sourcing" data-uc-agents="mcp,chatgpt-agent">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
-      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>USITC HTS・301条MCPで2026年米国輸入ランデッドコストを正確試算</h2>
-  <p class="uc-summary">IEEPA関税無効化後の現行税率（HTS基本税率＋301条7.5〜100%＋MPF/HMF）をキー不要MCPから直接照会し、古いブログ記事の誤算を排除する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> LLMの記憶は2025年以前の失効ルールを混同しやすい。候補HTSは非拘束の参考値であり、最終10桁分類は必ず通関士・CBP CROSSで確認すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`https://source.agiscorecard.com/api/mcp`の`duty_stack_rules`と`duty_passport`で`&lt;PRODUCT&gt;`を照会し、500個海上輸送の単価コストと通関士確認必須項目を出力せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="usitc-hts-section301-landed-cost">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="usitc-hts-section301-landed-cost">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="usitc-hts-section301-landed-cost" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://source.agiscorecard.com/mcp" target="_blank" rel="noopener noreferrer">USITC HTS REST API / SourceRadar MCP · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span><a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>USITC HTS・301条MCPで2026年米国輸入ランデッドコストを正確試算</h2>
+<p class="uc-summary">IEEPA関税無効化後の現行税率（HTS基本税率＋301条7.5〜100%＋MPF/HMF）をキー不要MCPから直接照会し、古いブログ記事の誤算を排除する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> LLMの記憶は2025年以前の失効ルールを混同しやすい。候補HTSは非拘束の参考値であり、最終10桁分類は必ず通関士・CBP CROSSで確認すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`https://source.agiscorecard.com/api/mcp`の`duty_stack_rules`と`duty_passport`で`&lt;PRODUCT&gt;`を照会し、500個海上輸送の単価コストと通関士確認必須項目を出力せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="usitc-hts-section301-landed-cost">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="usitc-hts-section301-landed-cost">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="usitc-hts-section301-landed-cost" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://source.agiscorecard.com/mcp" target="_blank" rel="noopener noreferrer">USITC HTS REST API / SourceRadar MCP · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="cpsc-recall-pre-po-screen" data-uc-card="1" data-uc-id="cpsc-recall-pre-po-screen" data-uc-cat="ecommerce-sourcing" data-uc-agents="mcp,n8n">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">n8n Agents</span>
-      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>発注前金振込前にCPSC公式APIで直近365日のリコール履歴を自動検査</h2>
-  <p class="uc-summary">米国CPSCの公開APIから該当カテゴリの火災・窒息・過熱リコール事例を抽出し、OEM発注前に必要なUL/ASTM/EN71試験コストを見積もる。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 直近1年リコール0件でも規制対象外ではない。玩具・リチウム電池・小型家電はAmazonやEU GPSRで第三者試験が必須となる。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">CPSC SaferProducts APIで`&lt;PRODUCT_CATEGORY&gt;`の直近365日リコールを照会し、上位5件の事故原因とOEMへ要求すべき試験証明書を一覧化せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="cpsc-recall-pre-po-screen">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="cpsc-recall-pre-po-screen">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="cpsc-recall-pre-po-screen" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://www.saferproducts.gov/RestWebServices" target="_blank" rel="noopener noreferrer">CPSC SaferProducts Open API · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">n8n Agents</span><a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>発注前金振込前にCPSC公式APIで直近365日のリコール履歴を自動検査</h2>
+<p class="uc-summary">米国CPSCの公開APIから該当カテゴリの火災・窒息・過熱リコール事例を抽出し、OEM発注前に必要なUL/ASTM/EN71試験コストを見積もる。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 直近1年リコール0件でも規制対象外ではない。玩具・リチウム電池・小型家電はAmazonやEU GPSRで第三者試験が必須となる。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">CPSC SaferProducts APIで`&lt;PRODUCT_CATEGORY&gt;`の直近365日リコールを照会し、上位5件の事故原因とOEMへ要求すべき試験証明書を一覧化せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="cpsc-recall-pre-po-screen">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="cpsc-recall-pre-po-screen">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="cpsc-recall-pre-po-screen" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://www.saferproducts.gov/RestWebServices" target="_blank" rel="noopener noreferrer">CPSC SaferProducts Open API · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="oem-catalog-to-llms-txt" data-uc-card="1" data-uc-id="oem-catalog-to-llms-txt" data-uc-cat="ecommerce-sourcing" data-uc-agents="claude-code,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>PDF埋没のOEM仕様書をHTML仕様表・Product JSON-LD・/llms.txtへ一括変換</h2>
-  <p class="uc-summary">工場のCSV/BOMから公差・材質・認証・MOQ価格帯・カートン寸法を抽出し、海外バイヤーのAI調達ボットが引用できる構造化カタログへ変換する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 未取得のUL/CE/ISO番号をAIが自動補完すると重大な契約違反になる。確認済み証明書がない欄は必ず空欄にすること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`sku_bom.csv`から各SKUの(1)HTML仕様表、(2)FOB価格帯付き`Product`/`AggregateOffer` JSON-LD、(3)`/llms.txt`索引を生成。未取得の認証番号は一切補完するな。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="oem-catalog-to-llms-txt">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="oem-catalog-to-llms-txt">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="oem-catalog-to-llms-txt" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://source.agiscorecard.com/tradetwin" target="_blank" rel="noopener noreferrer">SourceRadar TradeTwin Exporter Compiler · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>PDF埋没のOEM仕様書をHTML仕様表・Product JSON-LD・/llms.txtへ一括変換</h2>
+<p class="uc-summary">工場のCSV/BOMから公差・材質・認証・MOQ価格帯・カートン寸法を抽出し、海外バイヤーのAI調達ボットが引用できる構造化カタログへ変換する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 未取得のUL/CE/ISO番号をAIが自動補完すると重大な契約違反になる。確認済み証明書がない欄は必ず空欄にすること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`sku_bom.csv`から各SKUの(1)HTML仕様表、(2)FOB価格帯付き`Product`/`AggregateOffer` JSON-LD、(3)`/llms.txt`索引を生成。未取得の認証番号は一切補完するな。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="oem-catalog-to-llms-txt">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="oem-catalog-to-llms-txt">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="oem-catalog-to-llms-txt" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://source.agiscorecard.com/tradetwin" target="_blank" rel="noopener noreferrer">SourceRadar TradeTwin Exporter Compiler · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="supplier-vetting-red-flag-sweep" data-uc-card="1" data-uc-id="supplier-vetting-red-flag-sweep" data-uc-cat="ecommerce-sourcing" data-uc-agents="browser-use,chatgpt-agent">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Browser-Use</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span>
-      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>サンプル発注前にサプライヤーのドメイン歴・商社偽装リスクを自動一次調査</h2>
-  <p class="uc-summary">ドメイン登録年数、企業メール整合性、5分野以上の不自然な取扱品目分散を自動点検し、ビデオ工場監査用の5項目チェックリストを作成する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 机上調査だけでは成りすまし優良店舗やバーチャルオフィスは見抜けない。必ずライブ動画確認と船積前第三者検品を併用すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">ドメイン`&lt;DOMAIN&gt;`と社名`&lt;NAME&gt;`について登録年数・メール不一致・5分野超の無関係品目展開（ブローカー兆候）を点検し、5項目のライブ動画監査質問票を出力せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="supplier-vetting-red-flag-sweep">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="supplier-vetting-red-flag-sweep">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="supplier-vetting-red-flag-sweep" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use/browser-use · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Browser-Use</span><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span><a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>サンプル発注前にサプライヤーのドメイン歴・商社偽装リスクを自動一次調査</h2>
+<p class="uc-summary">ドメイン登録年数、企業メール整合性、5分野以上の不自然な取扱品目分散を自動点検し、ビデオ工場監査用の5項目チェックリストを作成する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 机上調査だけでは成りすまし優良店舗やバーチャルオフィスは見抜けない。必ずライブ動画確認と船積前第三者検品を併用すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">ドメイン`&lt;DOMAIN&gt;`と社名`&lt;NAME&gt;`について登録年数・メール不一致・5分野超の無関係品目展開（ブローカー兆候）を点検し、5項目のライブ動画監査質問票を出力せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="supplier-vetting-red-flag-sweep">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="supplier-vetting-red-flag-sweep">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="supplier-vetting-red-flag-sweep" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">browser-use/browser-use · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="ecommerce-weekly-kpi-reconciler" data-uc-card="1" data-uc-id="ecommerce-weekly-kpi-reconciler" data-uc-cat="ecommerce-sourcing" data-uc-agents="claude-code,codex">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>EC週次レポートの売上・返金・チャネル別純収益を監査可能な計算式で自動突合</h2>
-  <p class="uc-summary">ストア注文CSVをPythonで処理し、キャンセル注文除外・返金控除・前週比純収益を再現可能に算出し、「事実」と「広告起因の推測」を分離する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 総注文数と純売上を混同したり週跨ぎ返金を無視するとROASが過大表示される。必ず会計期間定義を固定してから前週比を出すこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`orders.csv`をPython `decimal`で処理し、支払済注文のみを対象にチャネル別の今週・前週`net_revenue = gross_paid - refunds`表と除外注文ID一覧を出力せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="ecommerce-weekly-kpi-reconciler">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="ecommerce-weekly-kpi-reconciler">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="ecommerce-weekly-kpi-reconciler" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://agiscorecard.com/ai-weekly-report" target="_blank" rel="noopener noreferrer">Shopify Sales Report Definitions / AGI Reporting Checklist · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span><a class="uc-tag" href="/ja/use-cases/ecommerce-sourcing">EC・調達・貿易</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>EC週次レポートの売上・返金・チャネル別純収益を監査可能な計算式で自動突合</h2>
+<p class="uc-summary">ストア注文CSVをPythonで処理し、キャンセル注文除外・返金控除・前週比純収益を再現可能に算出し、「事実」と「広告起因の推測」を分離する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 総注文数と純売上を混同したり週跨ぎ返金を無視するとROASが過大表示される。必ず会計期間定義を固定してから前週比を出すこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`orders.csv`をPython `decimal`で処理し、支払済注文のみを対象にチャネル別の今週・前週`net_revenue = gross_paid - refunds`表と除外注文ID一覧を出力せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="ecommerce-weekly-kpi-reconciler">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="ecommerce-weekly-kpi-reconciler">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="ecommerce-weekly-kpi-reconciler" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://agiscorecard.com/ai-weekly-report" target="_blank" rel="noopener noreferrer">Shopify Sales Report Definitions / AGI Reporting Checklist · 一次出典 ↗</a></div>
 </article>
     </div>
   </section>
@@ -261,12 +181,12 @@
       <a href="/use-cases-feed.xml">RSS</a>
       <a href="/pricing.md">Pricing (.md)</a>
       <a href="/advertise">スポンサー</a>
-      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1" data-siteready-cta="agi_footer">SiteReady AI</a>
       <a href="/about">About</a>
       <a href="/privacy">Privacy</a>
     </nav>
   </div>
 </footer>
 <script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
-<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/ecommerce-sourcing" data-ga4-title="EC・調達・貿易 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
+<script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/ecommerce-sourcing" data-ga4-title="EC・調達・貿易 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
 </html>

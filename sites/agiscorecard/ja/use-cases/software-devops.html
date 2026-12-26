@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://agiscorecard.com/ja/use-cases/software-devops">
 <link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "開発・DevOps", "item": "https://agiscorecard.com/ja/use-cases/software-devops"}]}, {"@type": "ItemList", "name": "開発・DevOps AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成", "url": "https://agiscorecard.com/ja/use-cases/software-devops#claude-code-ci-pr-triage"}, {"@type": "ListItem", "position": 2, "name": "Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証", "url": "https://agiscorecard.com/ja/use-cases/software-devops#codex-cli-legacy-migration"}, {"@type": "ListItem", "position": 3, "name": "Playwright MCPで375pxモバイル崩れとJSエラーを自動検査", "url": "https://agiscorecard.com/ja/use-cases/software-devops#playwright-mcp-visual-regression"}, {"@type": "ListItem", "position": 4, "name": "Sentry MCPで本番スタックトレースをIDEへ直結し再現テスト作成", "url": "https://agiscorecard.com/ja/use-cases/software-devops#sentry-mcp-incident-triage"}, {"@type": "ListItem", "position": 5, "name": "AiderのArchitect/Editor二段構成でコード修正のトークンコストを削減", "url": "https://agiscorecard.com/ja/use-cases/software-devops#aider-architect-editor-split"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "開発・DevOps分野で再現性の高いAIエージェント事例は？", "acceptedAnswer": {"@type": "Answer", "text": "本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成／Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証／Playwright MCPで375pxモバイル崩れとJSエラーを自動検査。"}}, {"@type": "Question", "name": "開発・DevOps向けAIエージェントで最も多い失敗パターンは？", "acceptedAnswer": {"@type": "Answer", "text": "テストを緑にするためにアサーションを緩める事故が起きやすい。テストファイルの変更は必ず人間がレビューし、main直push権限は付与しないこと。"}}]}]}</script>
-</head>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"></head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="uc-header">
@@ -83,124 +83,44 @@
   <section class="wrap" style="padding-top:18px">
     <div class="uc-grid">
 <article class="uc-card" id="claude-code-ci-pr-triage" data-uc-card="1" data-uc-id="claude-code-ci-pr-triage" data-uc-cat="software-devops" data-uc-agents="claude-code,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成</h2>
-  <p class="uc-summary">PRやコメントを契機にClaude CodeがCIログを解析し、最小限の修正案を作成してテストスイートを再実行する再現性の高い開発ワークフロー。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> テストを緑にするためにアサーションを緩める事故が起きやすい。テストファイルの変更は必ず人間がレビューし、main直push権限は付与しないこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">失敗したGitHub Actionsログと `git diff origin/main...HEAD` を読み、原因を3文以内で特定。テストのアサーションを一切弱めずに最小パッチを適用し、全テストを実行して変更ファイルと行番号を報告せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="claude-code-ci-pr-triage">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成</h2>
+<p class="uc-summary">PRやコメントを契機にClaude CodeがCIログを解析し、最小限の修正案を作成してテストスイートを再実行する再現性の高い開発ワークフロー。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> テストを緑にするためにアサーションを緩める事故が起きやすい。テストファイルの変更は必ず人間がレビューし、main直push権限は付与しないこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">失敗したGitHub Actionsログと `git diff origin/main...HEAD` を読み、原因を3文以内で特定。テストのアサーションを一切弱めずに最小パッチを適用し、全テストを実行して変更ファイルと行番号を報告せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="claude-code-ci-pr-triage">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="claude-code-ci-pr-triage">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="claude-code-ci-pr-triage" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener noreferrer">anthropics/claude-code-action · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="codex-cli-legacy-migration" data-uc-card="1" data-uc-id="codex-cli-legacy-migration" data-uc-cat="software-devops" data-uc-agents="codex">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Codex CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証</h2>
-  <p class="uc-summary">隔離環境で旧API呼び出しを洗い出し、5ファイル単位で書き換えと型チェック・ユニットテストを繰り返す安全な一括マイグレーション手順。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 一括書き換えでは新SDKのデフォルト引数やエラー型を誤認しやすい。バッチ上限と結合テスト必須ゲートを外さないこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`rg`で`&lt;OLD_API&gt;`の呼び出し箇所を一覧化し、1バッチ最大5ファイルずつ移行せよ。各バッチ後に`&lt;TYPECHECK_AND_TEST_CMD&gt;`を実行し、1件でも失敗したら即停止して原因を報告せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="codex-cli-legacy-migration">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Codex CLI</span><a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証</h2>
+<p class="uc-summary">隔離環境で旧API呼び出しを洗い出し、5ファイル単位で書き換えと型チェック・ユニットテストを繰り返す安全な一括マイグレーション手順。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 一括書き換えでは新SDKのデフォルト引数やエラー型を誤認しやすい。バッチ上限と結合テスト必須ゲートを外さないこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`rg`で`&lt;OLD_API&gt;`の呼び出し箇所を一覧化し、1バッチ最大5ファイルずつ移行せよ。各バッチ後に`&lt;TYPECHECK_AND_TEST_CMD&gt;`を実行し、1件でも失敗したら即停止して原因を報告せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="codex-cli-legacy-migration">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="codex-cli-legacy-migration">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="codex-cli-legacy-migration" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="playwright-mcp-visual-regression" data-uc-card="1" data-uc-id="playwright-mcp-visual-regression" data-uc-cat="software-devops" data-uc-agents="playwright-mcp,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>Playwright MCPで375pxモバイル崩れとJSエラーを自動検査</h2>
-  <p class="uc-summary">座標クリックではなくアクセシビリティツリー経由でPlaywright MCPを操作し、横スクロール漏れ・タップ領域不足・コンソールエラーを自動検出する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 本番URLへ直接実行するとGA4計測汚染やWAF遮断を招く。必ずローカルサーバーか計測除外パラメータ付きステージングで実行すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`&lt;LOCAL_URL&gt;`を`1440x900`と`375x812`で開き、(1)横はみ出し有無、(2)consoleエラー・4xx/5xx通信、(3)主要ボタン高さ44px未満を検査し、確認できた不具合のみ最小CSS修正案を提示せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="playwright-mcp-visual-regression">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Playwright MCP</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>Playwright MCPで375pxモバイル崩れとJSエラーを自動検査</h2>
+<p class="uc-summary">座標クリックではなくアクセシビリティツリー経由でPlaywright MCPを操作し、横スクロール漏れ・タップ領域不足・コンソールエラーを自動検出する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 本番URLへ直接実行するとGA4計測汚染やWAF遮断を招く。必ずローカルサーバーか計測除外パラメータ付きステージングで実行すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`&lt;LOCAL_URL&gt;`を`1440x900`と`375x812`で開き、(1)横はみ出し有無、(2)consoleエラー・4xx/5xx通信、(3)主要ボタン高さ44px未満を検査し、確認できた不具合のみ最小CSS修正案を提示せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="playwright-mcp-visual-regression">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="playwright-mcp-visual-regression">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="playwright-mcp-visual-regression" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">microsoft/playwright-mcp · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="sentry-mcp-incident-triage" data-uc-card="1" data-uc-id="sentry-mcp-incident-triage" data-uc-cat="software-devops" data-uc-agents="mcp,cursor">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Cursor</span>
-      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
-    </div>
-    <span class="uc-grade">公式ワークフロー</span>
-  </div>
-  <h2>Sentry MCPで本番スタックトレースをIDEへ直結し再現テスト作成</h2>
-  <p class="uc-summary">MCP経由で直近24時間の未解決エラーとリリース差分を取得し、ローカルソースへ対応付けて再現テスト→修正の順で安全に障害対応を行う。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> Source Map欠落やminify済みバンドルでは別関数を誤修正しがち。修正前にSource Map整合性を必ず確認すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">Sentry MCPから直近24時間の上位3件の未解決エラーを取得し、最多発生の1件についてローカル該当行を特定。先に失敗する再現ユニットテストを書いてから修正を実装せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="sentry-mcp-incident-triage">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Cursor</span><a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a></div><span class="uc-grade">公式ワークフロー</span></div>
+<h2>Sentry MCPで本番スタックトレースをIDEへ直結し再現テスト作成</h2>
+<p class="uc-summary">MCP経由で直近24時間の未解決エラーとリリース差分を取得し、ローカルソースへ対応付けて再現テスト→修正の順で安全に障害対応を行う。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> Source Map欠落やminify済みバンドルでは別関数を誤修正しがち。修正前にSource Map整合性を必ず確認すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">Sentry MCPから直近24時間の上位3件の未解決エラーを取得し、最多発生の1件についてローカル該当行を特定。先に失敗する再現ユニットテストを書いてから修正を実装せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="sentry-mcp-incident-triage">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="sentry-mcp-incident-triage">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="sentry-mcp-incident-triage" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/getsentry/sentry-mcp" target="_blank" rel="noopener noreferrer">getsentry/sentry-mcp · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="aider-architect-editor-split" data-uc-card="1" data-uc-id="aider-architect-editor-split" data-uc-cat="software-devops" data-uc-agents="aider">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Aider</span>
-      <a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>AiderのArchitect/Editor二段構成でコード修正のトークンコストを削減</h2>
-  <p class="uc-summary">設計判断のみ推論モデルに任せ、機械的な差分適用と自動コミットを軽量モデルへ分離することで精度とコストを両立する定番パターン。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 300行超のファイルでは軽量編集モデルが例外処理を取りこぼす場合がある。自動コミット後は必ず`git diff`を目視確認すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`aider --architect --model &lt;REASONING_MODEL&gt; --editor-model &lt;FAST_MODEL&gt; --test-cmd &#x27;&lt;TEST_CMD&gt;&#x27;`で起動し「明示追加ファイルのみ最小差分で修正、新規依存追加禁止」と指示する。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="aider-architect-editor-split">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Aider</span><a class="uc-tag" href="/ja/use-cases/software-devops">開発・DevOps</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>AiderのArchitect/Editor二段構成でコード修正のトークンコストを削減</h2>
+<p class="uc-summary">設計判断のみ推論モデルに任せ、機械的な差分適用と自動コミットを軽量モデルへ分離することで精度とコストを両立する定番パターン。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 300行超のファイルでは軽量編集モデルが例外処理を取りこぼす場合がある。自動コミット後は必ず`git diff`を目視確認すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`aider --architect --model &lt;REASONING_MODEL&gt; --editor-model &lt;FAST_MODEL&gt; --test-cmd &#x27;&lt;TEST_CMD&gt;&#x27;`で起動し「明示追加ファイルのみ最小差分で修正、新規依存追加禁止」と指示する。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="aider-architect-editor-split">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="aider-architect-editor-split">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="aider-architect-editor-split" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">Aider-AI/aider · 一次出典 ↗</a></div>
 </article>
     </div>
   </section>
@@ -261,12 +181,12 @@
       <a href="/use-cases-feed.xml">RSS</a>
       <a href="/pricing.md">Pricing (.md)</a>
       <a href="/advertise">スポンサー</a>
-      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1" data-siteready-cta="agi_footer">SiteReady AI</a>
       <a href="/about">About</a>
       <a href="/privacy">Privacy</a>
     </nav>
   </div>
 </footer>
 <script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
-<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/software-devops" data-ga4-title="開発・DevOps AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
+<script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/software-devops" data-ga4-title="開発・DevOps AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
 </html>

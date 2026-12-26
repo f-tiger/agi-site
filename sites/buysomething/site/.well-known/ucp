@@ -1,0 +1,22 @@
+{
+  "ucp": {
+    "version": "2026-01-11",
+    "services": {
+      "dev.ucp.shopping": {
+        "version": "2026-01-11",
+        "spec": "https://ucp.dev/specification/overview",
+        "rest": {
+          "schema": "https://source.agiscorecard.com/.well-known/agent-card.json",
+          "endpoint": "https://source.agiscorecard.com/api/mcp"
+        }
+      }
+    }
+  },
+  "provider": {
+    "name": "SourceRadar (by AGI Scorecard)",
+    "url": "https://source.agiscorecard.com/",
+    "sku": "SR-TARIFF-PACK-29",
+    "pricing": "https://source.agiscorecard.com/pricing.md",
+    "llms": "https://source.agiscorecard.com/llms.txt"
+  }
+}

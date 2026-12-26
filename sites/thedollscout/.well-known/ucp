@@ -1,0 +1,22 @@
+{
+  "ucp": {
+    "version": "2026-01-11",
+    "services": {
+      "dev.ucp.shopping": {
+        "version": "2026-01-11",
+        "spec": "https://ucp.dev/specification/overview",
+        "rest": {
+          "schema": "https://thedollscout.com/collector-assets/tool-capabilities.json",
+          "endpoint": "https://thedollscout.com/mcp"
+        }
+      }
+    }
+  },
+  "provider": {
+    "name": "The Doll Scout",
+    "url": "https://thedollscout.com/",
+    "sku": "TDS-COLLECTOR-TOOLS-FREE",
+    "pricing": "https://thedollscout.com/pricing.md",
+    "llms": "https://thedollscout.com/llms.txt"
+  }
+}

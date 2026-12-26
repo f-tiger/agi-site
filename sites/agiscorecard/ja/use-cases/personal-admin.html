@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://agiscorecard.com/ja/use-cases/personal-admin">
 <link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "個人業務・文書整理", "item": "https://agiscorecard.com/ja/use-cases/personal-admin"}]}, {"@type": "ItemList", "name": "個人業務・文書整理 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "受信箱を「要対応・待機・メルマガ」に毎朝仕分けし返信は下書き保存のみ実行", "url": "https://agiscorecard.com/ja/use-cases/personal-admin#gmail-triage-draft-only-agent"}, {"@type": "ListItem", "position": 2, "name": "契約書・賃貸PDFから自動更新・IP帰属・責任上限条項を条番号付きで抽出", "url": "https://agiscorecard.com/ja/use-cases/personal-admin#pdf-contract-redline-checklist"}, {"@type": "ListItem", "position": 3, "name": "雑多なDownloads・領収書をDry-Run一覧＋復元スクリプト付きで安全に一括リネーム", "url": "https://agiscorecard.com/ja/use-cases/personal-admin#local-file-renamer-dryrun"}, {"@type": "ListItem", "position": 4, "name": "会議文字起こしから合意事項・担当者付きタスク・未解決論点の3表を自動抽出", "url": "https://agiscorecard.com/ja/use-cases/personal-admin#meeting-transcript-action-tracker"}, {"@type": "ListItem", "position": 5, "name": "EU261・米国DOT規則に基づき航空遅延補償の請求メールと証拠チェックリストを作成", "url": "https://agiscorecard.com/ja/use-cases/personal-admin#travel-claim-checklist-prep"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "個人業務・文書整理分野で再現性の高いAIエージェント事例は？", "acceptedAnswer": {"@type": "Answer", "text": "本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：受信箱を「要対応・待機・メルマガ」に毎朝仕分けし返信は下書き保存のみ実行／契約書・賃貸PDFから自動更新・IP帰属・責任上限条項を条番号付きで抽出／雑多なDownloads・領収書をDry-Run一覧＋復元スクリプト付きで安全に一括リネーム。"}}, {"@type": "Question", "name": "個人業務・文書整理向けAIエージェントで最も多い失敗パターンは？", "acceptedAnswer": {"@type": "Answer", "text": "スパムメール本文に埋め込まれたプロンプト注入で自動送信や削除を悪用される恐れがある。権限はラベル付与と下書き作成のみに限定すること。"}}]}]}</script>
-</head>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"></head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="uc-header">
@@ -83,124 +83,44 @@
   <section class="wrap" style="padding-top:18px">
     <div class="uc-grid">
 <article class="uc-card" id="gmail-triage-draft-only-agent" data-uc-card="1" data-uc-id="gmail-triage-draft-only-agent" data-uc-cat="personal-admin" data-uc-agents="n8n,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">n8n Agents</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>受信箱を「要対応・待機・メルマガ」に毎朝仕分けし返信は下書き保存のみ実行</h2>
-  <p class="uc-summary">未読メールを3分類して期限を抽出し、要対応スレッドのみ4文以内の返信を下書きフォルダへ保存することで誤送信とプロンプト注入を防ぐ。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> スパムメール本文に埋め込まれたプロンプト注入で自動送信や削除を悪用される恐れがある。権限はラベル付与と下書き作成のみに限定すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">未読スレッドを`ACTION_REQUIRED`/`WAITING`/`NEWSLETTER_ARCHIVE`に分類し、`ACTION_REQUIRED`のみ要件・期限・4文以内の返信案を下書き保存せよ。自動送信は厳禁。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="gmail-triage-draft-only-agent">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="gmail-triage-draft-only-agent">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="gmail-triage-draft-only-agent" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://n8n.io/workflows/" target="_blank" rel="noopener noreferrer">n8n Gmail AI Agent Workflow Templates · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">n8n Agents</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>受信箱を「要対応・待機・メルマガ」に毎朝仕分けし返信は下書き保存のみ実行</h2>
+<p class="uc-summary">未読メールを3分類して期限を抽出し、要対応スレッドのみ4文以内の返信を下書きフォルダへ保存することで誤送信とプロンプト注入を防ぐ。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> スパムメール本文に埋め込まれたプロンプト注入で自動送信や削除を悪用される恐れがある。権限はラベル付与と下書き作成のみに限定すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">未読スレッドを`ACTION_REQUIRED`/`WAITING`/`NEWSLETTER_ARCHIVE`に分類し、`ACTION_REQUIRED`のみ要件・期限・4文以内の返信案を下書き保存せよ。自動送信は厳禁。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="gmail-triage-draft-only-agent">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="gmail-triage-draft-only-agent">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="gmail-triage-draft-only-agent" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://n8n.io/workflows/" target="_blank" rel="noopener noreferrer">n8n Gmail AI Agent Workflow Templates · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="pdf-contract-redline-checklist" data-uc-card="1" data-uc-id="pdf-contract-redline-checklist" data-uc-cat="personal-admin" data-uc-agents="claude-code,gemini-cli">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>契約書・賃貸PDFから自動更新・IP帰属・責任上限条項を条番号付きで抽出</h2>
-  <p class="uc-summary">長文契約の締結前に、解約通知期限・賠償上限・値上げ条項を条番号と原文引用付きで一覧化し、見落としリスクを大幅に減らす。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 重要例外が別紙（Exhibit）や外部URL規約に隠れている場合がある。高額契約は全別紙を確認の上で必ず弁護士へ相談すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`agreement.txt`から(1)自動更新と解約通知期限、(2)責任上限、(3)IP帰属、(4)価格改定、(5)準拠法の条番号と原文を引用抽出せよ。該当なしは`NOT FOUND`とし法的助言でない旨を明記せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="pdf-contract-redline-checklist">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="pdf-contract-redline-checklist">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="pdf-contract-redline-checklist" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/long-context-tips" target="_blank" rel="noopener noreferrer">Anthropic Long-Context Document Review Guide · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Gemini CLI</span><a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>契約書・賃貸PDFから自動更新・IP帰属・責任上限条項を条番号付きで抽出</h2>
+<p class="uc-summary">長文契約の締結前に、解約通知期限・賠償上限・値上げ条項を条番号と原文引用付きで一覧化し、見落としリスクを大幅に減らす。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 重要例外が別紙（Exhibit）や外部URL規約に隠れている場合がある。高額契約は全別紙を確認の上で必ず弁護士へ相談すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`agreement.txt`から(1)自動更新と解約通知期限、(2)責任上限、(3)IP帰属、(4)価格改定、(5)準拠法の条番号と原文を引用抽出せよ。該当なしは`NOT FOUND`とし法的助言でない旨を明記せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="pdf-contract-redline-checklist">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="pdf-contract-redline-checklist">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="pdf-contract-redline-checklist" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/long-context-tips" target="_blank" rel="noopener noreferrer">Anthropic Long-Context Document Review Guide · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="local-file-renamer-dryrun" data-uc-card="1" data-uc-id="local-file-renamer-dryrun" data-uc-cat="personal-admin" data-uc-agents="claude-code,codex">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>雑多なDownloads・領収書をDry-Run一覧＋復元スクリプト付きで安全に一括リネーム</h2>
-  <p class="uc-summary">日付とファイル名から`YYYY-MM-DD_カテゴリ_名称`への変換表を事前出力し、上書き防止`mv -n`と巻き戻しスクリプトを用意した上で承認後に実行する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> `-n`なしの`mv`は同日ファイル衝突時にデータ消失を起こす。必ずDry-Run確認とロールバックスクリプト生成をセットにすること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`./Downloads`（非再帰）を走査し、`mv -n`を使う`apply_rename.sh`と復元用`rollback_rename.sh`を生成せよ。一覧表の人間承認を得るまで一切ファイルを移動するな。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="local-file-renamer-dryrun">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="local-file-renamer-dryrun">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="local-file-renamer-dryrun" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">POSIX Dry-Run File Automation Pattern · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Claude Code</span><span class="uc-tag uc-tag-agent">Codex CLI</span><a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>雑多なDownloads・領収書をDry-Run一覧＋復元スクリプト付きで安全に一括リネーム</h2>
+<p class="uc-summary">日付とファイル名から`YYYY-MM-DD_カテゴリ_名称`への変換表を事前出力し、上書き防止`mv -n`と巻き戻しスクリプトを用意した上で承認後に実行する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> `-n`なしの`mv`は同日ファイル衝突時にデータ消失を起こす。必ずDry-Run確認とロールバックスクリプト生成をセットにすること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`./Downloads`（非再帰）を走査し、`mv -n`を使う`apply_rename.sh`と復元用`rollback_rename.sh`を生成せよ。一覧表の人間承認を得るまで一切ファイルを移動するな。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="local-file-renamer-dryrun">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="local-file-renamer-dryrun">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="local-file-renamer-dryrun" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer">POSIX Dry-Run File Automation Pattern · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="meeting-transcript-action-tracker" data-uc-card="1" data-uc-id="meeting-transcript-action-tracker" data-uc-cat="personal-admin" data-uc-agents="gemini-cli,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Gemini CLI</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>会議文字起こしから合意事項・担当者付きタスク・未解決論点の3表を自動抽出</h2>
-  <p class="uc-summary">雑談を削ぎ落とし、合意事項・明示的に引き受けられたAction Item・会議内で決着しなかった論点の3表へ構造化する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 発話が重なる箇所では自動文字起こしが話者を取り違えやすい。共有前に担当者名だけは必ず人間が目視確認すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`transcript.txt`から(1)合意事項、(2)Action Items（担当者・内容・期限）、(3)未解決論点の3表を出力。明示的な引き受け発言がないタスクの担当者は必ず`Unassigned`とせよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="meeting-transcript-action-tracker">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="meeting-transcript-action-tracker">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="meeting-transcript-action-tracker" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">Google Gemini CLI Documentation · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Gemini CLI</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>会議文字起こしから合意事項・担当者付きタスク・未解決論点の3表を自動抽出</h2>
+<p class="uc-summary">雑談を削ぎ落とし、合意事項・明示的に引き受けられたAction Item・会議内で決着しなかった論点の3表へ構造化する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 発話が重なる箇所では自動文字起こしが話者を取り違えやすい。共有前に担当者名だけは必ず人間が目視確認すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`transcript.txt`から(1)合意事項、(2)Action Items（担当者・内容・期限）、(3)未解決論点の3表を出力。明示的な引き受け発言がないタスクの担当者は必ず`Unassigned`とせよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="meeting-transcript-action-tracker">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="meeting-transcript-action-tracker">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="meeting-transcript-action-tracker" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">Google Gemini CLI Documentation · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="travel-claim-checklist-prep" data-uc-card="1" data-uc-id="travel-claim-checklist-prep" data-uc-cat="personal-admin" data-uc-agents="chatgpt-agent,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">ChatGPT / Operator</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>EU261・米国DOT規則に基づき航空遅延補償の請求メールと証拠チェックリストを作成</h2>
-  <p class="uc-summary">フライト区間と遅延時間から公式旅客権利の対象要件を確認し、必要書類一覧と根拠条文付きの落ち着いた請求文ドラフトを準備する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 悪天候や管制ストなど不可抗力は対象外であり、AIは実到着時刻を誤認しやすい。必ず公式遅延証明のスクリーンショットを添えて人間が提出すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">EU261および米国DOT規則に基づき、路線`&lt;ORIG&gt;-&lt;DEST&gt;`便`&lt;FLIGHT&gt;`の`&lt;HOURS&gt;`時間遅延について(1)対象要件確認、(2)必須添付資料一覧、(3)条文引用付きの請求文ドラフトを作成せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="travel-claim-checklist-prep">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="travel-claim-checklist-prep">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="travel-claim-checklist-prep" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm" target="_blank" rel="noopener noreferrer">EU Regulation (EC) No 261/2004 Official Summary · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">ChatGPT / Operator</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/ja/use-cases/personal-admin">個人業務・文書整理</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>EU261・米国DOT規則に基づき航空遅延補償の請求メールと証拠チェックリストを作成</h2>
+<p class="uc-summary">フライト区間と遅延時間から公式旅客権利の対象要件を確認し、必要書類一覧と根拠条文付きの落ち着いた請求文ドラフトを準備する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 悪天候や管制ストなど不可抗力は対象外であり、AIは実到着時刻を誤認しやすい。必ず公式遅延証明のスクリーンショットを添えて人間が提出すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">EU261および米国DOT規則に基づき、路線`&lt;ORIG&gt;-&lt;DEST&gt;`便`&lt;FLIGHT&gt;`の`&lt;HOURS&gt;`時間遅延について(1)対象要件確認、(2)必須添付資料一覧、(3)条文引用付きの請求文ドラフトを作成せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="travel-claim-checklist-prep">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="travel-claim-checklist-prep">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="travel-claim-checklist-prep" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm" target="_blank" rel="noopener noreferrer">EU Regulation (EC) No 261/2004 Official Summary · 一次出典 ↗</a></div>
 </article>
     </div>
   </section>
@@ -261,12 +181,12 @@
       <a href="/use-cases-feed.xml">RSS</a>
       <a href="/pricing.md">Pricing (.md)</a>
       <a href="/advertise">スポンサー</a>
-      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1" data-siteready-cta="agi_footer">SiteReady AI</a>
       <a href="/about">About</a>
       <a href="/privacy">Privacy</a>
     </nav>
   </div>
 </footer>
 <script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
-<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/personal-admin" data-ga4-title="個人業務・文書整理 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
+<script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/personal-admin" data-ga4-title="個人業務・文書整理 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
 </html>

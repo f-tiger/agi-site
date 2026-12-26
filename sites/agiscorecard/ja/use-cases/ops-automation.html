@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://agiscorecard.com/ja/use-cases/ops-automation">
 <link rel="stylesheet" href="/use-cases-assets/app.css?v=20261225-v2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGI Scorecard", "item": "https://agiscorecard.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "カテゴリ", "item": "https://agiscorecard.com/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "業務自動化・運用", "item": "https://agiscorecard.com/ja/use-cases/ops-automation"}]}, {"@type": "ItemList", "name": "業務自動化・運用 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#n8n-github-issue-triage"}, {"@type": "ListItem", "position": 2, "name": "Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#cloudflare-agents-scheduled-monitor"}, {"@type": "ListItem", "position": 3, "name": "GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#github-mcp-release-notes"}, {"@type": "ListItem", "position": 4, "name": "メールWebhookでハードバウンスと苦情アドレスを自動抑止し到達率を保護", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#n8n-bounce-hygiene-sync"}, {"@type": "ListItem", "position": 5, "name": "Gemini CLIのヘッドレス実行で夜間バッチ・CI障害を毎朝10行に要約", "url": "https://agiscorecard.com/ja/use-cases/ops-automation#gemini-cli-cron-log-digest"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "業務自動化・運用分野で再現性の高いAIエージェント事例は？", "acceptedAnswer": {"@type": "Answer", "text": "本ページの5件はいずれも決定論的チェックとプロンプトを組み合わせています：n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成／Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築／GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成。"}}, {"@type": "Question", "name": "業務自動化・運用向けAIエージェントで最も多い失敗パターンは？", "acceptedAnswer": {"@type": "Answer", "text": "人間確認なしの自動公開コメントは誤判定時に開発者の反感を買う。ラベル精度90%超を確認するまではSlack/Telegram承認ゲートを挟むこと。"}}]}]}</script>
-</head>
+<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"></head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="uc-header">
@@ -83,124 +83,44 @@
   <section class="wrap" style="padding-top:18px">
     <div class="uc-grid">
 <article class="uc-card" id="n8n-github-issue-triage" data-uc-card="1" data-uc-id="n8n-github-issue-triage" data-uc-cat="ops-automation" data-uc-agents="n8n,mcp">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">n8n Agents</span><span class="uc-tag uc-tag-agent">MCP Servers</span>
-      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成</h2>
-  <p class="uc-summary">Issue作成Webhookをn8nで受け取り、既存オープンIssueと照合してラベル付与と不足再現情報の確認ドラフトをメンテナー承認待ちへ送る。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 人間確認なしの自動公開コメントは誤判定時に開発者の反感を買う。ラベル精度90%超を確認するまではSlack/Telegram承認ゲートを挟むこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">Issue本文と類似オープンIssue5件から厳格JSON `{category, duplicate_of, missing_repro_fields, draft_reply}` を出力。未確認の修正時期やバージョン番号は一切推測するな。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-github-issue-triage">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">n8n Agents</span><span class="uc-tag uc-tag-agent">MCP Servers</span><a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成</h2>
+<p class="uc-summary">Issue作成Webhookをn8nで受け取り、既存オープンIssueと照合してラベル付与と不足再現情報の確認ドラフトをメンテナー承認待ちへ送る。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 人間確認なしの自動公開コメントは誤判定時に開発者の反感を買う。ラベル精度90%超を確認するまではSlack/Telegram承認ゲートを挟むこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">Issue本文と類似オープンIssue5件から厳格JSON `{category, duplicate_of, missing_repro_fields, draft_reply}` を出力。未確認の修正時期やバージョン番号は一切推測するな。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="n8n-github-issue-triage">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-github-issue-triage">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="n8n-github-issue-triage" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">n8n-io/n8n · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="cloudflare-agents-scheduled-monitor" data-uc-card="1" data-uc-id="cloudflare-agents-scheduled-monitor" data-uc-cat="ops-automation" data-uc-agents="cloudflare-agents">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Cloudflare Agents</span>
-      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築</h2>
-  <p class="uc-summary">Durable Objectのスケジュールと内蔵SQLiteで連続失敗回数を保持し、2回連続障害時のみ重複排除アラートを送ることで通知嵐を防ぐ。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> タイムアウト未設定やクールダウン欠落は課金増と通知嵐の原因。必ず`AbortSignal.timeout(8000)`と再通知間隔の上限を設けること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">Cloudflare Agentsの`this.schedule`とSQLiteテーブル`checks(target, status, consecutive_failures, last_alert_ts)`を使い、`consecutive_failures === 2`でのみWebhook通知し復旧時にリセットする実装を書け。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="cloudflare-agents-scheduled-monitor">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Cloudflare Agents</span><a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築</h2>
+<p class="uc-summary">Durable Objectのスケジュールと内蔵SQLiteで連続失敗回数を保持し、2回連続障害時のみ重複排除アラートを送ることで通知嵐を防ぐ。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> タイムアウト未設定やクールダウン欠落は課金増と通知嵐の原因。必ず`AbortSignal.timeout(8000)`と再通知間隔の上限を設けること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">Cloudflare Agentsの`this.schedule`とSQLiteテーブル`checks(target, status, consecutive_failures, last_alert_ts)`を使い、`consecutive_failures === 2`でのみWebhook通知し復旧時にリセットする実装を書け。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="cloudflare-agents-scheduled-monitor">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="cloudflare-agents-scheduled-monitor">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="cloudflare-agents-scheduled-monitor" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/cloudflare/agents" target="_blank" rel="noopener noreferrer">cloudflare/agents · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="github-mcp-release-notes" data-uc-card="1" data-uc-id="github-mcp-release-notes" data-uc-cat="ops-automation" data-uc-agents="mcp,claude-code">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span>
-      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成</h2>
-  <p class="uc-summary">前回タグ以降のPR一覧をMCPで取得し、内部CI変更を除外して破壊的変更・新機能・修正に整理、全項目にPR番号リンクを付与する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> Feature Flag裏の未公開機能まで公開済みと誤記しがち。公開前にフラグのデフォルト有効状態を確認すること。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">GitHub MCPで`&lt;LAST_TAG&gt;`以降に`main`へマージされたPRを取得し、`[skip ci]`と`chore(deps)`を除外して`Breaking`/`Features`/`Fixes`のMarkdownをPR番号付きで生成せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="github-mcp-release-notes">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">MCP Servers</span><span class="uc-tag uc-tag-agent">Claude Code</span><a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成</h2>
+<p class="uc-summary">前回タグ以降のPR一覧をMCPで取得し、内部CI変更を除外して破壊的変更・新機能・修正に整理、全項目にPR番号リンクを付与する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> Feature Flag裏の未公開機能まで公開済みと誤記しがち。公開前にフラグのデフォルト有効状態を確認すること。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">GitHub MCPで`&lt;LAST_TAG&gt;`以降に`main`へマージされたPRを取得し、`[skip ci]`と`chore(deps)`を除外して`Breaking`/`Features`/`Fixes`のMarkdownをPR番号付きで生成せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="github-mcp-release-notes">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="github-mcp-release-notes">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="github-mcp-release-notes" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">github/github-mcp-server · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="n8n-bounce-hygiene-sync" data-uc-card="1" data-uc-id="n8n-bounce-hygiene-sync" data-uc-cat="ops-automation" data-uc-agents="n8n">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">n8n Agents</span>
-      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
-    </div>
-    <span class="uc-grade">検証済パターン</span>
-  </div>
-  <h2>メールWebhookでハードバウンスと苦情アドレスを自動抑止し到達率を保護</h2>
-  <p class="uc-summary">配信サービスのバウンス・苦情イベントをリアルタイムに購読DBへ反映し、送信前クリーニングを完全自動化してドメイン評価の劣化を防ぐ。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 署名検証を省略すると偽造POSTで全購読者を退会させられるリスクがある。無検証の更新エンドポイントは厳禁。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">Svix HMACヘッダー（`svix-id`/`svix-timestamp`/`svix-signature`）を検証し5分超のリプレイを拒否、バウンス・苦情受信時に購読ステータスを原子更新するハンドラを実装せよ。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-bounce-hygiene-sync">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">n8n Agents</span><a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a></div><span class="uc-grade">検証済パターン</span></div>
+<h2>メールWebhookでハードバウンスと苦情アドレスを自動抑止し到達率を保護</h2>
+<p class="uc-summary">配信サービスのバウンス・苦情イベントをリアルタイムに購読DBへ反映し、送信前クリーニングを完全自動化してドメイン評価の劣化を防ぐ。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 署名検証を省略すると偽造POSTで全購読者を退会させられるリスクがある。無検証の更新エンドポイントは厳禁。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">Svix HMACヘッダー（`svix-id`/`svix-timestamp`/`svix-signature`）を検証し5分超のリプレイを拒否、バウンス・苦情受信時に購読ステータスを原子更新するハンドラを実装せよ。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="n8n-bounce-hygiene-sync">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="n8n-bounce-hygiene-sync">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="n8n-bounce-hygiene-sync" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://resend.com/docs/dashboard/webhooks/introduction" target="_blank" rel="noopener noreferrer">Resend Webhooks Docs · 一次出典 ↗</a></div>
 </article>
 <article class="uc-card" id="gemini-cli-cron-log-digest" data-uc-card="1" data-uc-id="gemini-cli-cron-log-digest" data-uc-cat="ops-automation" data-uc-agents="gemini-cli">
-  <div class="uc-card-meta">
-    <div class="uc-badges">
-      <span class="uc-tag uc-tag-agent">Gemini CLI</span>
-      <a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a>
-    </div>
-    <span class="uc-grade">再現可能リポジトリ</span>
-  </div>
-  <h2>Gemini CLIのヘッドレス実行で夜間バッチ・CI障害を毎朝10行に要約</h2>
-  <p class="uc-summary">`gh run list`のJSON出力をパイプ入力し、直近24時間の失敗のみをワークフロー別に整理、即実行できるログ確認コマンド付きで出力する。</p>
-  <div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 数MBの生ログをそのまま渡すとコンテキスト溢れと誤要約が起きる。必ず事前に`jq`/`grep`で異常行だけ抽出してから渡すこと。</div>
-  <details class="uc-prompt-details">
-    <summary>そのまま使えるプロンプト / 手順を表示</summary>
-    <pre class="uc-prompt-pre">`gh run list --limit 25 --json workflowName,conclusion,createdAt,databaseId`を渡し「直近24時間の非successのみ抽出しワークフロー別に集約、調査用`gh run view`コマンドを出力せよ」と指示。</pre>
-  </details>
-  <div class="uc-card-foot">
-    <div class="uc-card-actions">
-      <button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">プロンプトをコピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-copy-md="gemini-cli-cron-log-digest">Reddit MD コピー</button>
-      <button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ 保存</button>
-    </div>
-    <a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · 一次出典 ↗</a>
-  </div>
+<div class="uc-card-meta"><div class="uc-badges"><span class="uc-tag uc-tag-agent">Gemini CLI</span><a class="uc-tag" href="/ja/use-cases/ops-automation">業務自動化・運用</a></div><span class="uc-grade">再現可能リポジトリ</span></div>
+<h2>Gemini CLIのヘッドレス実行で夜間バッチ・CI障害を毎朝10行に要約</h2>
+<p class="uc-summary">`gh run list`のJSON出力をパイプ入力し、直近24時間の失敗のみをワークフロー別に整理、即実行できるログ確認コマンド付きで出力する。</p>
+<div class="uc-failure"><strong>失敗しやすい箇所・人間確認点：</strong> 数MBの生ログをそのまま渡すとコンテキスト溢れと誤要約が起きる。必ず事前に`jq`/`grep`で異常行だけ抽出してから渡すこと。</div>
+<details class="uc-prompt-details"><summary>そのまま使えるプロンプト / 手順を表示</summary><pre class="uc-prompt-pre">`gh run list --limit 25 --json workflowName,conclusion,createdAt,databaseId`を渡し「直近24時間の非successのみ抽出しワークフロー別に集約、調査用`gh run view`コマンドを出力せよ」と指示。</pre></details>
+<div class="uc-card-foot"><div class="uc-card-actions"><button type="button" class="uc-mini-btn" data-uc-copy="gemini-cli-cron-log-digest">プロンプトをコピー</button><button type="button" class="uc-mini-btn" data-uc-copy-md="gemini-cli-cron-log-digest">Reddit MD コピー</button><button type="button" class="uc-mini-btn" data-uc-save="gemini-cli-cron-log-digest" aria-pressed="false">☆ 保存</button></div><a class="uc-source-link" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli · 一次出典 ↗</a></div>
 </article>
     </div>
   </section>
@@ -261,12 +181,12 @@
       <a href="/use-cases-feed.xml">RSS</a>
       <a href="/pricing.md">Pricing (.md)</a>
       <a href="/advertise">スポンサー</a>
-      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1">SiteReady AI</a>
+      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1" data-siteready-cta="agi_footer">SiteReady AI</a>
       <a href="/about">About</a>
       <a href="/privacy">Privacy</a>
     </nav>
   </div>
 </footer>
 <script src="/use-cases-assets/app.js?v=20261225-v2" defer></script>
-<link rel="stylesheet" href="/analytics-assets/consent.css?v=6160451f437b"><script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/ops-automation" data-ga4-title="業務自動化・運用 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
+<script type="module" src="/analytics-assets/consent.mjs?v=6160451f437b" data-ga4-id="G-FZXLMBB5QB" data-ga4-host="agiscorecard.com" data-ga4-page="https://agiscorecard.com/ja/use-cases/ops-automation" data-ga4-title="業務自動化・運用 AIエージェント検証済事例・プロンプト（5件）| AGI Scorecard"></script></body>
 </html>

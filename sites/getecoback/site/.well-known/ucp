@@ -1,0 +1,22 @@
+{
+  "ucp": {
+    "version": "2026-01-11",
+    "services": {
+      "dev.ucp.shopping": {
+        "version": "2026-01-11",
+        "spec": "https://ucp.dev/specification/overview",
+        "rest": {
+          "schema": "https://getecoback.com/.well-known/openapi.json",
+          "endpoint": "https://getecoback.com/mcp"
+        }
+      }
+    }
+  },
+  "provider": {
+    "name": "EcoBack",
+    "url": "https://getecoback.com/",
+    "sku": "ECOBACK-RECHNER-DE-FREE",
+    "pricing": "https://getecoback.com/pricing.md",
+    "llms": "https://getecoback.com/llms.txt"
+  }
+}

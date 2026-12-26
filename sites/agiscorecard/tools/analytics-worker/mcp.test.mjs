@@ -64,7 +64,7 @@ test('AGI exposes stateless discovery, stable registered identity and all legacy
   assert.equal(discovery.status, 200);
   assert.equal(discovery.headers.get('cache-control'), 'no-store');
   assert.deepEqual(discovery.body.result._meta[serverInfoKey], MCP_SERVER_INFO);
-  assert.deepEqual(MCP_SERVER_INFO, {name:'com.agiscorecard/agi-scorecard',version:'1.1.0',websiteUrl:origin});
+  assert.deepEqual(MCP_SERVER_INFO, {name:'com.agiscorecard/agi-scorecard',version:'1.0.2',websiteUrl:origin});
   assert.equal(discovery.body.result.resultType, 'complete');
   assert.deepEqual(discovery.body.result.supportedVersions, [version, '2025-11-25', '2025-06-18', '2025-03-26']);
   assert.match(discovery.body.result.instructions, /third-party|independent graders/);
