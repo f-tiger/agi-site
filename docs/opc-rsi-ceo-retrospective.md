@@ -1,11 +1,11 @@
 # MOSS (Evolutionary Furnace V4 · Evergreen) RSI CEO 每日商业胜率复盘与基因进化报告
 
-- **复盘时间 (UTC)**：`2026-12-26T11:56:52Z` | **演化炉实时热加载源**：`embedded_v4_fallback` (`v0.3.0-embedded-v4`)
-- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **两层单调棘轮门禁**：`73/73 PASS` (`hard=50`, `soft=23`, `ossification_risk=False`)
+- **复盘时间 (UTC)**：`2026-12-26T12:22:55Z` | **演化炉实时热加载源**：`embedded_v4_fallback` (`v0.3.0-embedded-v4`)
+- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **两层单调棘轮门禁**：`71/73 PASS` (`hard=50`, `soft=23`, `ossification_risk=False`)
 - **真金白银基线（Vending-Bench 2 口径）**：Creem 实付 **`$0.00`** | Amazon.de 累计净佣 **`€30.83`**（28d `/dp/` 点击占比 `23.1%`）
 - **在途赌注 PPoS 序贯早停监控**：扫描 `31` 笔开放赌注 | 无望早停止损 `['cmo-3line-creem-partition-1227', 'bpj-creem-29-79-auto-fulfill-1228', 'v26-eco-clicked-guides-dp-share-1231', 'v26-bpj-submit-oauth-creem-paywall-1231', 'moss-eco-shorts-winner-0101', 'v33-rsi-e5-bpj-submit-proof-and-search-0102', 'moss-2026-12-21-e5-submit-badge-1click-dr96-0104']` | 零到达断桥告警 `[]` | 优效提前锁定 `['v27-bpj-search-recovery-1231', 'cro-bpj-post-submit-29-79-0101']`
-- **本轮已解决痛点数 / 观察冷却赌注数**：`7` 已代码闭环 / `0` 在途观察冷却 -> **下一主攻痛点**：`PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001`
-- **IDS 现金流速动态建议配权**：`{'E1_getecoback_de_au': 13, 'E2_siteready_b2b': 55, 'E3_thedollscout_us': 13, 'E4_buysomething_sourceradar': 7, 'E5_baipiaoji': 12}`
+- **本轮已解决痛点数 / 观察冷却赌注数**：`6` 已代码闭环 / `1` 在途观察冷却 -> **下一主攻痛点**：`PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001`
+- **IDS 现金流速动态建议配权**：`{'E1_getecoback_de_au': 14, 'E2_siteready_b2b': 55, 'E3_thedollscout_us': 14, 'E4_buysomething_sourceradar': 6, 'E5_baipiaoji': 11}`
 
 ## 一、曝光时钟（Exposure-Clock）9 臂全动态胜率排行榜
 
@@ -13,7 +13,7 @@
 | :-: | :--- | :--- | :-: | :-: | :-: | :-: | :--- |
 | 1 | `E1_de_clicked_guide_direct_dp` | `E1_getecoback_de_au` | **0.6532** | 16 | 4 | $33.00 | `ACTIVE_SCALE` |
 | 2 | `E4_chatgpt_sku_modal_inline_creem` | `E4_buysomething_sourceradar` | **0.6190** | 15 | 0 | $0.00 | `ACTIVE_PRIORITY_CLOSER` |
-| 3 | `E2_b2b_prefilled_audit_to_creem` | `E2_siteready_b2b` | **0.4854** | 30 | 1 | $0.00 | `ACTIVE_PRIORITY_CLOSER` |
+| 3 | `E2_b2b_prefilled_audit_to_creem` | `E2_siteready_b2b` | **0.4476** | 30 | 6 | $0.00 | `ACTIVE_PRIORITY_CLOSER` |
 | 4 | `E3_us_entry_calculator_direct_dp` | `E3_thedollscout_us` | **0.4444** | 57 | 0 | $0.00 | `KEEPALIVE_ONLY` |
 | 5 | `E5_high_dwell_planner_and_search_gap` | `E5_baipiaoji` | **0.4251** | 132 | 16 | $0.00 | `DEFEND_AND_MONETIZE` |
 | 6 | `E2_gsc_indexed_hub_authority_bridge` | `E2_siteready_b2b` | **0.4065** | 30 | 2 | $0.00 | `ACTIVE_SCALE` |

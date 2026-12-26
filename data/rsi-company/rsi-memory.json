@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine_version": "EVERGREEN_EVOLUTIONARY_FURNACE_V4_TRAFFIC_FAMINE",
-  "updated_at": "2026-12-26T11:56:52Z",
+  "updated_at": "2026-12-26T12:22:55Z",
   "phase_state": {
     "current_phase": "PHASE_A_COLD_START_FUNNEL_STATE_MACHINE",
     "phase_b_unlock_rule": "Unlock hierarchical exposure-clock Thompson Sampling per engine once 7d_denoised_human_visits >= 100 OR verified_paid_orders >= 3",
@@ -76,15 +76,15 @@
     "E2_b2b_prefilled_audit_to_creem": {
       "engine_id": "E2_siteready_b2b",
       "carrier": "TIER1_PREFILLED_PLG_CHECKOUT",
-      "alpha": 2.356,
-      "beta": 2.498,
-      "posterior_win_prob": 0.4854,
+      "alpha": 2.4896,
+      "beta": 3.0731,
+      "posterior_win_prob": 0.4476,
       "cumulative_human_exposures": 30,
       "last_clock_tick_exposures": 20,
-      "l2_conversions": 1,
+      "l2_conversions": 6,
       "l1_net_usd_equiv": 0.0,
       "status": "ACTIVE_PRIORITY_CLOSER",
-      "last_update_reason": "FROZEN_AWAITING_HUMAN_EXPOSURE_STEP"
+      "last_update_reason": "EXPOSURE_TICK(ticks=1,reward=0.275)"
     },
     "E2_gsc_indexed_hub_authority_bridge": {
       "engine_id": "E2_siteready_b2b",
@@ -257,17 +257,6 @@
     }
   ],
   "cycle_history": [
-    {
-      "date_utc": "2026-12-20",
-      "at": "2026-12-20T15:30:16Z",
-      "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
-      "top_1_next_pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
-      "ratchet_passed": 35,
-      "genome_mutations": [],
-      "creem_net_usd": 0.0,
-      "eco_de_eur": 30.83,
-      "rollbacks": 0
-    },
     {
       "date_utc": "2026-12-20",
       "at": "2026-12-20T16:20:27Z",
@@ -614,12 +603,24 @@
       "creem_net_usd": 0.0,
       "eco_de_eur": 30.83,
       "rollbacks": 0
+    },
+    {
+      "date_utc": "2026-12-26",
+      "at": "2026-12-26T12:22:55Z",
+      "furnace_source": "embedded_v4_fallback",
+      "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
+      "top_1_next_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
+      "ratchet_passed": 71,
+      "genome_mutations": [],
+      "creem_net_usd": 0.0,
+      "eco_de_eur": 30.83,
+      "rollbacks": 0
     }
   ],
   "latest_summary": {
-    "evaluated_at": "2026-12-26T11:56:52Z",
+    "evaluated_at": "2026-12-26T12:22:55Z",
     "furnace_runtime_source": "embedded_v4_fallback (v0.3.0-embedded-v4)",
-    "rsi_ratchet": "73/73 PASS",
+    "rsi_ratchet": "71/73 PASS",
     "ratchet_two_tier": "hard=50/soft=23/stale=0",
     "ratchet_ossification_risk": false,
     "exposure_clock_locked_engines": [
@@ -655,15 +656,15 @@
     "top_1_winning_arm": "E1_de_clicked_guide_direct_dp",
     "top_1_win_prob": 0.6532,
     "top_1_next_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
-    "resolved_in_code_count": 7,
-    "deferred_cooldown_count": 0,
+    "resolved_in_code_count": 6,
+    "deferred_cooldown_count": 1,
     "rollbacks_triggered": [],
     "recommended_engine_allocation": {
-      "E1_getecoback_de_au": 13,
+      "E1_getecoback_de_au": 14,
       "E2_siteready_b2b": 55,
-      "E3_thedollscout_us": 13,
-      "E4_buysomething_sourceradar": 7,
-      "E5_baipiaoji": 12
+      "E3_thedollscout_us": 14,
+      "E4_buysomething_sourceradar": 6,
+      "E5_baipiaoji": 11
     }
   },
   "v3_furnace_gates": {
@@ -674,7 +675,7 @@
       "version": "0.3.0-embedded-v4",
       "commit_sha": null
     },
-    "evaluated_at": "2026-12-26T11:56:52Z",
+    "evaluated_at": "2026-12-26T12:22:55Z",
     "exposure_clock_hard_gate": {
       "b_min_14d": 15.0,
       "locked_distribution_only_engines": [
@@ -1563,8 +1564,8 @@
         "expected_stock_per_day": 0.0
       },
       "E2_siteready_b2b": {
-        "alpha": 2.356,
-        "beta": 2.498,
+        "alpha": 2.4896,
+        "beta": 3.0731,
         "expected_usd_per_day": 1.5067,
         "expected_stock_per_day": 0.0
       },

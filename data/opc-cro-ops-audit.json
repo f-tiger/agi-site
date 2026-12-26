@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-26T10:57:46Z",
+  "generated_at": "2026-12-26T12:22:51Z",
   "overall_status": "ACTION_NEEDED",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
@@ -13,9 +13,9 @@
   "counts": {
     "p0_critical": 0,
     "p1_high": 8,
-    "p2_medium": 2,
-    "info_optional_human_token": 0,
-    "autonomous_actionable_total": 10
+    "p2_medium": 1,
+    "info_optional_human_token": 1,
+    "autonomous_actionable_total": 9
   },
   "top_autonomous_action": {
     "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
@@ -74,16 +74,22 @@
       "dp_share_pct_28d": 23.1,
       "post_short_deploy_failed": false,
       "shorts_public_metrics": {
-        "generated_at": "2026-12-26T08:14:50Z",
+        "generated_at": "2026-12-26T12:22:45Z",
         "live_video_count": 16,
-        "unavailable_video_count": 7,
+        "unavailable_video_count": 0,
         "total_views_tracked": 2649,
         "median_views": 131.5,
         "top_winner_video_id": "yGdM8JrY268",
         "top_winner_views": 628,
         "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html"
       },
-      "channel_token_notes": [],
+      "channel_token_notes": [
+        {
+          "channel": "youtube_oauth",
+          "status": "UPLOAD_ONLY_SCOPE",
+          "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks commentThreads.insert / videos.update; public view-count telemetry is already automated via zero-token Atom RSS)."
+        }
+      ],
       "funnel_stage": "STAGE_2_CONVERSION_LEAK"
     },
     "E2_siteready_b2b": {
@@ -94,7 +100,7 @@
       "ga4_569305475_audit_engaged_28d": 12,
       "ga4_569305475_pricing_cta_clicked_28d": 1,
       "ga4_569305475_ext_users_7d": 32,
-      "checkout_starts_7d": 0,
+      "checkout_starts_7d": 5,
       "checkout_errors_7d": 0,
       "hard_bounce_rate_pct": 0.0,
       "paid_orders_creem": 0,
@@ -110,7 +116,7 @@
     "E5_baipiaoji": {
       "payment_rails_ok": true,
       "submit_post_views_7d": 4,
-      "raw_submit_post_views_7d": 82,
+      "raw_submit_post_views_7d": 85,
       "submit_actions_7d": 0,
       "submit_ctr_pct": 0.0,
       "funnel_stage": "STAGE_1_TRAFFIC_STARVED"
@@ -124,7 +130,7 @@
   },
   "customer_ux_audit": {
     "checked": true,
-    "generated_at": "2026-12-26T08:13:50.154Z",
+    "generated_at": "2026-12-26T12:22:45.414Z",
     "mode": "live",
     "probe_status": "ok",
     "total_checks": 27,
@@ -135,7 +141,7 @@
   "ga4_daily_operator_digest": {
     "checked": true,
     "schema_version": 2,
-    "age_hours": 0.0,
+    "age_hours": 1.4,
     "fresh_le_18h": true,
     "yesterday_fleet_external_users": 18,
     "yesterday_fleet_external_engaged": 5,
@@ -260,13 +266,11 @@
         "prev_7d": 12.0
       }
     ],
-    "active_engines_7d": 9,
-    "dormant_engines_7d": [
-      "ENG_10_EXPERIMENTS_GOVERNANCE"
-    ],
+    "active_engines_7d": 10,
+    "dormant_engines_7d": [],
     "final_grade": "F",
-    "max_single_engine_share_7d_pct": 17.9,
-    "recommended_grade_ceiling": "D"
+    "max_single_engine_share_7d_pct": 14.1,
+    "recommended_grade_ceiling": "C"
   },
   "auto_cro_actions": [
     {
@@ -312,15 +316,15 @@
       "verification_cmd": "python3 tools/fleet-analytics/coverage.py --site agiscorecard"
     },
     {
-      "id": "CRO_SR_GA4_ENGAGED_NO_PAID",
+      "id": "CRO_SR_CHECKOUT_START_NO_PAID",
       "severity": "P1",
       "engine": "E2_siteready_b2b",
       "leak_type": "CHECKOUT_PRE_PAY_FRICTION",
       "auto_owner": "morning_cro_0700",
-      "evidence": "GA4 Property 569305475 recorded sr_audit_viewed=30, sr_audit_engaged=12, sr_pricing_cta_clicked=1 (ext_users_7d=32) with 0 verified paid orders.",
-      "concrete_fix": "Surface /vs/profound self-serve rescue ($9.90/$29/$79/$499) and 1-click badge drawer next to live audit scorecards.",
+      "evidence": "SiteReady 7d externalCheckoutStartsOk=5 with 0 verified paid orders.",
+      "concrete_fix": "Audit pre-checkout proof strip, SKU rescue path ($79/$499), and mobile Creem handoff on siteready.agiscorecard.com.",
       "target_files": [
-        "../siteready-cloud-private/apps/web/src/app/(marketing)/"
+        "../siteready-cloud-private/apps/web/src/app/(marketing)/eu-battery/EuBatteryCheckoutForm.tsx"
       ],
       "verification_cmd": "gh run list -R f-tiger/siteready-cloud-private --workflow ci.yml -L 2"
     },
@@ -390,19 +394,18 @@
       "verification_cmd": "python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read"
     },
     {
-      "id": "CRO_OPS_DORMANT_ENGINES_7D",
-      "severity": "P2",
-      "engine": "FLEET_10_ENGINE_OPS",
-      "leak_type": "DORMANT_OPS_ENGINES",
-      "auto_owner": "morning_cro_0700",
-      "evidence": "1/10 AI-native ops engines had 0 actions in 7d: ['ENG_10_EXPERIMENTS_GOVERNANCE'].",
-      "concrete_fix": "Dispatch ops-ai-distribution-atomizer & ops-revenue-lifecycle-conversion against top PAIN-OPS-ENG* tasks.",
+      "id": "TOKEN_OPT_YOUTUBE_FORCE_SSL",
+      "severity": "INFO",
+      "engine": "E1_getecoback_de_au",
+      "leak_type": "OPTIONAL_EXTERNAL_SCOPE_LIMITED",
+      "auto_owner": "optional_human_token",
+      "evidence": "Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS).",
+      "concrete_fix": "Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait).",
       "target_files": [
-        "data/opc-cro-coo-scorecard.json",
-        "data/rsi-company/pain-ledger.json"
+        "ecoback_shorts/run_daily_short.py"
       ],
-      "verification_cmd": "python3 tools/fleet/opc_rsi_pain_miner.py --write"
+      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
     }
   ],
-  "gh_probe_checked": false
+  "gh_probe_checked": true
 }
