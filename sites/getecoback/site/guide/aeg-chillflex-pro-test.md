@@ -8,7 +8,7 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 
 Der AEG ChillFlex Pro taucht auf diesem Portal regelmäßig als Leise-Alternative in der Klasse des Pinguino PAC EX105 auf — Grund genug, ihm eine eigene Seite zu geben. Wir testen nicht selbst: Diese Seite fasst zusammen, was öffentliche Tests und Datenblätter zur ChillFlex-Pro-Familie sagen, und ordnet die Zahlen für konkrete Räume ein.
 
-**Kurz gesagt:** ChillFlex Pro ist eine **Modellfamilie** — am häufigsten getestet ist der **AXP26U338CW** (9.000 BTU, Energieeffizienzklasse A). In öffentlichen Messungen: rund **64 dB(A) im Normalbetrieb** (oberes Mittelfeld der Monoblöcke), aber **ca. 52 dB(A) im Schlafmodus** — genau darauf stützt sich sein Ruf als Schlafzimmer-Gerät. Preisband ca. 350–500 €. Schwächen: keine Fensterabdichtung im Karton, keine App. Kleiner Raum + knappes Budget → Comfee MPPH-09CRN7; über 30 m² → Klarstein 12K; maximale Ruhe → Midea PortaSplit.
+**Kurz gesagt:** ChillFlex Pro ist eine **Modellfamilie** — am häufigsten getestet ist der **AXP26U338CW** (9.000 BTU, Energieeffizienzklasse A). In öffentlichen Messungen: rund **64 dB(A) im Normalbetrieb** (oberes Mittelfeld der Monoblöcke), aber **ca. 52 dB(A) im Schlafmodus** — genau darauf stützt sich sein Ruf als Schlafzimmer-Gerät. Preisband Aktuellen Tagespreis prüfen. Schwächen: keine Fensterabdichtung im Karton, keine App. Kleiner Raum + knappes Budget → Comfee MPPH-09CRN7; über 30 m² → Klarstein 12K; maximale Ruhe → Midea PortaSplit.
 
 ## Erst die Varianten-Frage: welcher ChillFlex Pro?
 
@@ -32,7 +32,7 @@ Der AXP26U338CW wird in Test-Aggregationen mit der Gesamtnote **2,4 („gut“)*
 | ✓ Gemessener Verbrauch 718–990 W je nach Modus und Außentemperatur | Was das pro Sommer kostet, steht im [Stromkosten-Ratgeber](https://getecoback.com/guide/klimaanlage-stromkosten.html) |
 | ✓ Gleichmäßige Temperaturverteilung im Raum, gut lesbares Bedienfeld | Solide Grundtugenden, kein Alleinstellungsmerkmal |
 | ✕ Rund 64 dB(A) im Normalbetrieb | Oberes Mittelfeld der Monoblock-Klasse — der Leise-Ruf gilt nur für den Schlafmodus |
-| ✕ Keine Fensterabdichtung im Lieferumfang | Ohne Abdichtung verliert jeder Monoblock den Großteil seiner Wirkung — Kit (15–30 €) direkt mitbestellen: [welches passt zu welchem Fenster](https://getecoback.com/guide/fensterabdichtung-klimaanlage.html) |
+| ✕ Keine Fensterabdichtung im Lieferumfang | Ohne Abdichtung verliert jeder Monoblock den Großteil seiner Wirkung — Kit direkt mitbestellen: [welches passt zu welchem Fenster](https://getecoback.com/guide/fensterabdichtung-klimaanlage.html) |
 | ✕ Keine App-Steuerung | Bedienung am Gerät oder per Fernbedienung; für Smart-Home-Automatik die falsche Wahl |
 
 ## Für welchen Raum reicht er?
@@ -79,7 +79,7 @@ Mit der Faustregel von rund 340 BTU pro m² ist die 9.000-BTU-Variante AXP26U338
 **Was sind die Schwächen des AEG ChillFlex Pro?**
 Öffentliche Tests nennen vor allem drei Punkte: Eine Fensterabdichtung liegt nicht bei und muss separat gekauft werden, obwohl sie für die Kühlleistung entscheidend ist. Eine App-Steuerung fehlt — bedient wird am Gerät oder per Fernbedienung. Und im Normalbetrieb ist er mit rund 64 dB(A) kein besonders leises Gerät; die Leise-Stärke liegt allein im Schlafmodus. Das Gewicht von rund 31,5 kg ist klassentypisch — Treppen bleiben eine Zwei-Personen-Aufgabe.
 
-**Aktuellen Preis prüfen** — Preisband zuletzt ca. 350–500 € je nach Variante, in Hitzewellen schnell vergriffen. Die Suche zeigt alle Varianten: auf die Modellnummer achten.
+**Aktuellen Preis prüfen** — Preisband zuletzt Aktuellen Tagespreis prüfen je nach Variante, in Hitzewellen schnell vergriffen. Die Suche zeigt alle Varianten: auf die Modellnummer achten.
 
 Anzeige · Affiliate-Link — du zahlst denselben Preis
 

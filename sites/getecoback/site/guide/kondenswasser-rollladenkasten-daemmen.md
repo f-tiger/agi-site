@@ -4,7 +4,7 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/kondenswasser-rollladenkasten-daemmen.html
 
-Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
 
 ## Diagnose am Rollladenkasten (Eigentum vs. Mietwohnung)
 

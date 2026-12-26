@@ -29,7 +29,7 @@ Come in ogni split, il compressore rumoroso sta fuori (balcone, terrazzo, davanz
 | --- | --- | --- |
 | Rumore in stanza | ~35–42 dB (da camera da letto) | ~55–65 dB |
 | Efficienza | Più alta (vero split) | Più bassa |
-| Prezzo | ~800–1.300 € | ~250–600 € |
+| Prezzo | Aktuellen Tagespreis prüfen | Aktuellen Tagespreis prüfen |
 | Montaggio | Da soli, ~1–2 ore | Da soli, ~10 minuti |
 | Serve un modulo esterno? | Sì (balcone/davanzale) | No, solo il tubo di scarico |
 | Funzione riscaldamento | Quasi sempre (pompa di calore) | A volte |

@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/eu-batteriepass-2027-qr-code-pflicht-ebike-haendler.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/strom
+
 ## Schnell-Check: Ist mein E-Bike-Shop ab 18.02.2027 betroffen?
 
 ## Richtwerte & Beispielrechnung 2027

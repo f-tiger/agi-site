@@ -1035,7 +1035,10 @@ DEVICE_MODELS_EN = {
 
 def device_of(slug):
     s = slug
-    if s.startswith(("balkonkraftwerk-", "balkonspeicher-", "growatt-", "zendure-")):
+    if (s.startswith(("balkonkraftwerk-", "balkonspeicher-", "growatt-", "zendure-"))
+            or "balkonkraftwerk" in s
+            or "batteriepass" in s
+            or "batterieverordnung" in s):
         return "storage"
     # Blackout/grid-outage pages are battery pages, not cooling pages. Without
     # this "stromausfall-heizen" falls through to "ac" and a page about getting
@@ -1102,9 +1105,15 @@ def device_of(slug):
             # the laundry's water goes, so it is a humidity page; without this the
             # slug (no humidity token) falls through to "ac" — the sixth misfile
             # this default would have produced. Its shelf is set in CONTEXT_MODELS.
-            or "waeschestaender" in s):
+            or "waeschestaender" in s
+            # Moisture/dehumidifier authority & model-cost guides (2026-12-26 audit)
+            # that previously fell through to "ac" and carried portable AC shelves.
+            or "adsorptionsentfeuchter" in s
+            or s.startswith(("comfee-mddf-", "meaco-arete-", "meaco-dd8l-", "trotec-ttk-"))
+            or "kondenswasser" in s
+            or "trockene-heizungsluft" in s):
         return "dehum"
-    if "heizkoerperthermostat" in s:
+    if "heizkoerperthermostat" in s or "danfoss-ventil" in s or "fritz-smart-thermo" in s:
         return "thermostat"
     if "luftreiniger" in s:
         return "purifier"
@@ -1131,6 +1140,7 @@ def device_of(slug):
             # land in "heater" so the cooling components stay off it; its own
             # CONTEXT_MODELS overrides the card grid with the renter product set.
             or "senken-als-mieter" in s
+            or "heizoel" in s
             or "heizfunktion" in s or "heizdecke" in s or "heizkissen" in s):
         return "heater"
     if "thermovorhang" in s or "hitzeschutz" in s or "beschatten" in s:
@@ -1173,7 +1183,31 @@ SKIP_MODELS = {"saugroboter-kaufberatung", "luftbefeuchter-ratgeber", "luftbefeu
                # Outside condensation on well-insulated glass (2026-09-24) is a
                # good sign with nothing to buy; the humidity family would put a
                # dehumidifier shelf on a page whose answer is "wait an hour".
-               "fenster-beschlagen-aussen"}
+               "fenster-beschlagen-aussen",
+               # Vertical authority & Kurz-Auswahl moisture pages already carry
+               # dedicated dehumidifier offer blocks (no double-stacked generic shelf).
+               "adsorptionsentfeuchter-vs-kompressor-keller",
+               "comfee-mddf-16den7-vs-meaco-arete-vergleich",
+               "meaco-arete-hepa-filter-wechselintervall-kosten",
+               "trotec-ttk-32-e-vs-ttk-53-e-vs-ttk-66-e",
+               "kondenswasser-rollladenkasten-daemmen",
+               "meaco-dd8l-junior-test",
+               # Non-AC guides that previously fell through to the portable-AC shelf.
+               "trockene-heizungsluft-unter-30-prozent",
+               "heizoel-oder-strom-zuheizen-rechner",
+               "danfoss-ventil-adapter-erkennen",
+               "fritz-smart-thermo-302-batterie-leer",
+               "bosch-waeschesaeule-wtz27400-wtz27410",
+               "waermepumpentrockner-filter-reinigen-stromverbrauch",
+               "kaercher-sc3-sc1-entkalkungskartusche",
+               "kaercher-wd3-wd4-filterbeutel",
+               "kaffeevollautomat-wasserfilter-zuordnung",
+               "standby-stromfresser-messen-checkliste",
+               "grundversorgung-strom-kuendigen-ersparnis-rechner-2027",
+               "oekostrom-wechseln-rechner-mieter",
+               "strom-sparen-haushalt",
+               "strompreis-radar",
+               "stromvergleich-check"}
 # EN qm twins were briefly in SKIP_MODELS on 2026-08-28 (DEVICE_MODELS_EN had
 # no heater set, and models_block falls back to AC cards). Same day the EN
 # dehum/heater card sets were added, so the injectors now serve these pages

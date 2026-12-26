@@ -1,35 +1,34 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-26T14:03:58Z",
-  "overall_status": "ACTION_NEEDED",
+  "generated_at": "2026-12-26T15:37:33Z",
+  "overall_status": "CRITICAL_LEAK",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
-    "E2_siteready_b2b": "STAGE_2_CONVERSION_LEAK",
+    "E2_siteready_b2b": "STAGE_0_PIPE_BROKEN",
     "E4_buysomething_sourceradar": "STAGE_1_TRAFFIC_STARVED",
     "E5_baipiaoji": "STAGE_1_TRAFFIC_STARVED",
     "E3_thedollscout_us": "STAGE_2_CONVERSION_LEAK"
   },
   "counts": {
-    "p0_critical": 0,
+    "p0_critical": 1,
     "p1_high": 8,
     "p2_medium": 1,
     "info_optional_human_token": 0,
-    "autonomous_actionable_total": 9
+    "autonomous_actionable_total": 10
   },
   "top_autonomous_action": {
-    "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
-    "severity": "P1",
-    "engine": "E1_getecoback_de_au",
-    "leak_type": "AFFILIATE_SEARCH_LEAKAGE",
+    "id": "CRO_SR_OUTREACH_BOUNCE_WARN",
+    "severity": "P0",
+    "engine": "E2_siteready_b2b",
+    "leak_type": "OUTREACH_DELIVERABILITY_RISK",
     "auto_owner": "morning_cro_0700",
-    "evidence": "getecoback 28d direct /dp/ click share is 23.1% (3/13 clicks < 50% target).",
-    "concrete_fix": "Audit top-clicked German pages in fleet-money.json and replace remaining /s?k= links with 5-gate verified /dp/ ASINs.",
+    "evidence": "Hard email bounce rate is 6.0% (gold standard <2.0%, hard red line 6.0%).",
+    "concrete_fix": "Tighten MX/SMTP recipient hygiene in siteready-lead-radar before next non-DE batch.",
     "target_files": [
-      "sites/getecoback/tools/apply_winter_cro_v3.py",
-      "sites/getecoback/data/winter-products-de.json"
+      "../siteready-cloud-private/tools/siteready-lead-radar/"
     ],
-    "verification_cmd": "python3 tools/verify_getecoback.py"
+    "verification_cmd": "gh run list -R f-tiger/siteready-cloud-private --workflow gtm-governance-cron.yml -L 2"
   },
   "engines": {
     "E1_getecoback_de_au": {
@@ -44,8 +43,8 @@
       "recent_landing_dp_checks": [
         {
           "path": "/guide/adsorptionsentfeuchter-vs-kompressor-keller.html",
-          "dp_links": 21,
-          "search_links": 5
+          "dp_links": 5,
+          "search_links": 0
         },
         {
           "path": "/guide/heizluefter-stromverbrauch.html",
@@ -96,9 +95,9 @@
       "ga4_569305475_ext_users_7d": 32,
       "checkout_starts_7d": 5,
       "checkout_errors_7d": 0,
-      "hard_bounce_rate_pct": 0.0,
+      "hard_bounce_rate_pct": 6.0,
       "paid_orders_creem": 0,
-      "funnel_stage": "STAGE_2_CONVERSION_LEAK"
+      "funnel_stage": "STAGE_0_PIPE_BROKEN"
     },
     "E4_buysomething_sourceradar": {
       "card_checkout_ok": true,
@@ -135,7 +134,7 @@
   "ga4_daily_operator_digest": {
     "checked": true,
     "schema_version": 2,
-    "age_hours": 0.0,
+    "age_hours": 1.6,
     "fresh_le_18h": true,
     "yesterday_fleet_external_users": 18,
     "yesterday_fleet_external_engaged": 5,
@@ -263,10 +262,23 @@
     "active_engines_7d": 10,
     "dormant_engines_7d": [],
     "final_grade": "F",
-    "max_single_engine_share_7d_pct": 14.7,
+    "max_single_engine_share_7d_pct": 17.9,
     "recommended_grade_ceiling": "C"
   },
   "auto_cro_actions": [
+    {
+      "id": "CRO_SR_OUTREACH_BOUNCE_WARN",
+      "severity": "P0",
+      "engine": "E2_siteready_b2b",
+      "leak_type": "OUTREACH_DELIVERABILITY_RISK",
+      "auto_owner": "morning_cro_0700",
+      "evidence": "Hard email bounce rate is 6.0% (gold standard <2.0%, hard red line 6.0%).",
+      "concrete_fix": "Tighten MX/SMTP recipient hygiene in siteready-lead-radar before next non-DE batch.",
+      "target_files": [
+        "../siteready-cloud-private/tools/siteready-lead-radar/"
+      ],
+      "verification_cmd": "gh run list -R f-tiger/siteready-cloud-private --workflow gtm-governance-cron.yml -L 2"
+    },
     {
       "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
       "severity": "P1",

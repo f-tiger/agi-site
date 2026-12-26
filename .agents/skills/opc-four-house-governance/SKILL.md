@@ -54,11 +54,11 @@ Never rely solely on a local desktop cron or interactive IDE session staying awa
 
 > Automatically synthesized by the Four-House Skill Evolution Loop from denoised GA4 `v2`, settled payment/affiliate ledgers, `T+1/T+3/T+7` experiment verdicts, `PPoS < 0.08` early-stops, and monotonic `RATCHET-*` locks. Never wait for manual prompt updates — apply these live empirical rules immediately.
 
-- **Monotonic Institutional Memory**: `73` active ratchets (latest: `RATCHET-070, RATCHET-071, RATCHET-072, RATCHET-073`) | **Active Caps**: `CAP_4_REPUTATION_ANTI_SLOP_BREAKER` (Ceiling `C`)
+- **Monotonic Institutional Memory**: `76` active ratchets (latest: `RATCHET-073, RATCHET-074, RATCHET-075, RATCHET-076`) | **Active Caps**: `CAP_4_REPUTATION_ANTI_SLOP_BREAKER` (Ceiling `C`)
 - **Current MOSS-CEO Spearhead Directive**: `E2_siteready_b2b (55%)` (secondary sites on `05:25 UTC` zero-human cloud autopilot).
 - **Latest Multi-Conversation Casebook Anchors**:
-  - `IND-ZERO-002`: Starter Story & Plausible Analytics Breakout: 95%-Value-In-Post Native Empirical Inve
-  - `IND-ZERO-003`: Insites (Silktide Prospect) & AccessGO Agency Multiplier: 1 Web Agency = 30 Merchant 
   - `IND-ZERO-004`: Bannerbear (Jon Yongfook) & Pieter Levels Rule: Sequential Single-Wedge Concentration
-  - `CASE-FAMINE-001`: 733-PR Internal Repo Churn & DR-90 Unicorn Casebook Mismatch Trap (274 Ext Engaged /
+  - `CASE-FAMINE-001`: 733-PR Internal Repo Churn & DR-90 Unicorn Casebook Mismatch Trap (274 Ext Engaged / 
+  - `CASE-BOT-007`: Zero-Click GET Checkout Link Crawler Prefetch Illusion (5/5 SiteReady Benchmark Check
+  - `IND-GEO-005`: 2026-2027 Dual-Anchor GEO Rebalance (ChatGPT -82% Reddit Shift vs Google AIO) & Dedic
 <!-- AUTO_EVOLVED_OPERATIONAL_MEMORY:END -->

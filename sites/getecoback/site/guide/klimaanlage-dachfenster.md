@@ -1,6 +1,6 @@
 # Mobile Klimaanlage am Dachfenster: so abdichten (2026)
 
-> Mobile Klimaanlage am Dachfenster (Velux & Co.): welche Abdichtung am Schrägfenster hält — Stoff-Kit ab ca. 20 €, Acrylglas nach Maß oder Klemm-Platte.
+> Mobile Klimaanlage am Dachfenster (Velux & Co.): welche Abdichtung am Schrägfenster hält — Stoff-Kit Aktuellen Tagespreis prüfen, Acrylglas nach Maß oder Klemm-Platte.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/klimaanlage-dachfenster.html
 
@@ -8,7 +8,7 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 
 Ausgerechnet dort, wo es im Sommer am heißesten wird — im Dachgeschoss — ist die Installation der mobilen Klimaanlage am kniffligsten: Schwing- und Klapp-Schwing-Fenster (Velux, Roto & Co.) öffnen um eine Mittelachse, und das flache Standard-Fensterkit aus dem Karton hat daran keine Chance. Die gute Nachricht: Mit der richtigen Abdichtung läuft der Abluftschlauch auch am Dachfenster dicht und zuverlässig.
 
-**Auf einen Blick:** Stoff-Abdichtung speziell für Dachfenster (ca. 20–35 €) = Standardlösung · Acrylglas-Platte nach Maß (ca. 50–90 €) = beste Dichtwirkung, jeden Sommer wiederverwendbar · zugeschnittene XPS-/Kunststoffplatte (ca. 10–20 €) = Budget-Klemmlösung · Dachgeschoss braucht eine BTU-Stufe mehr als die Fläche vorgibt.
+**Auf einen Blick:** Stoff-Abdichtung speziell für Dachfenster (Aktuellen Tagespreis prüfen) = Standardlösung · Acrylglas-Platte nach Maß (Aktuellen Tagespreis prüfen) = beste Dichtwirkung, jeden Sommer wiederverwendbar · zugeschnittene XPS-/Kunststoffplatte (Aktuellen Tagespreis prüfen) = Budget-Klemmlösung · Dachgeschoss braucht eine BTU-Stufe mehr als die Fläche vorgibt.
 
 ## Warum das Standard-Kit am Dachfenster scheitert
 
@@ -22,7 +22,7 @@ Dachfenster-Abdichtungen auf Amazon.de ansehen →
 
 ## Lösung 2: Acrylglas-Platte nach Maß (beste Dichtwirkung)
 
-Die stabilste Lösung ist eine auf dein Fenstermaß zugeschnittene Acrylglas- oder Kunststoffplatte mit eingelassener Schlauchdurchführung, die in den Öffnungsspalt geklemmt wird. Vorteile: beste Dichtwirkung, lässt weiter Tageslicht durch, hält Wind stand und ist jeden Sommer wiederverwendbar. Nachteil: mit ca. 50–90 € die teuerste Variante, und du musst vorher sauber Maß nehmen. Bei stark geneigten Schwingfenstern die Platte zusätzlich mit Klemmhaltern sichern, damit sie spannungsfrei sitzt.
+Die stabilste Lösung ist eine auf dein Fenstermaß zugeschnittene Acrylglas- oder Kunststoffplatte mit eingelassener Schlauchdurchführung, die in den Öffnungsspalt geklemmt wird. Vorteile: beste Dichtwirkung, lässt weiter Tageslicht durch, hält Wind stand und ist jeden Sommer wiederverwendbar. Nachteil: mit Aktuellen Tagespreis prüfen die teuerste Variante, und du musst vorher sauber Maß nehmen. Bei stark geneigten Schwingfenstern die Platte zusätzlich mit Klemmhaltern sichern, damit sie spannungsfrei sitzt.
 
 ## Lösung 3: XPS-/Kunststoffplatte selbst zuschneiden (Budget)
 

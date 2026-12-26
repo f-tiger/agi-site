@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/gs1-digital-link-01-batteriepass-shopify-woocommerce.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/strom
+
 ## Readiness-Check: SKU-Umfang für Shop-Integration
 
 ## Richtwerte & Beispielrechnung 2027

@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/balkonkraftwerk-3kwh-vs-5kwh-speicher-kosten-vergleich.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/strom
+
 ## Vergleichsrechner: 3 kWh vs. 5 kWh Speicher
 
 ## Richtwerte & Beispielrechnung 2027

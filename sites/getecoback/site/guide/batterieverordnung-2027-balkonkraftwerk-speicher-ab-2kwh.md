@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/batterieverordnung-2027-balkonkraftwerk-speicher-ab-2kwh.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/strom
+
 ## Risiko-Rechner: Lieferwert ohne gültigen /01/ Batteriepass-QR
 
 ## Richtwerte & Beispielrechnung 2027

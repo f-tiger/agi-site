@@ -1,11 +1,16 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc": "2026-12-26T14:11:32Z",
+  "updated_at_utc": "2026-12-26T15:39:01Z",
   "roles": {
     "opc-ic": {
       "last_completed_date_utc": "2026-12-26",
       "completed_at_utc": "2026-12-26T14:11:32Z",
       "note": ""
+    },
+    "opc-moss": {
+      "last_completed_date_utc": "2026-12-26",
+      "completed_at_utc": "2026-12-26T15:39:01Z",
+      "note": "Loop1-4 DB_EU forensics + Cap4 6.0% P0 truth + dual-host GA4 d783217331d0 + 82 agi pages & 20+ eco guides fixed (redteam VETO cleared)"
     }
   }
 }

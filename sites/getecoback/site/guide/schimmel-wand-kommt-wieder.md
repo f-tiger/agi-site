@@ -28,7 +28,7 @@ Und genau deshalb reicht Putzen nicht. Das Entfernen beseitigt den Belag. An der
 
 ## Erst messen: die Zahl, die entscheidet
 
-Bevor du irgendetwas kaufst, brauchst du eine Zahl. Ein einfaches digitales Hygrometer kostet rund 10 € und beantwortet in ein paar Tagen, ob dein Problem überhaupt in der Luft steckt. Entscheidend ist dabei **wo** du misst: nicht in der Zimmermitte, sondern an der kalten Stelle — in der Ecke, hinter dem Schrank, an der Laibung. Der Wert in der Raummitte kann harmlos aussehen, während an der Wand längst Kondensat steht.
+Bevor du irgendetwas kaufst, brauchst du eine Zahl. Ein einfaches digitales Hygrometer zeigt in ein paar Tagen, ob dein Problem überhaupt in der Luft steckt. Entscheidend ist dabei **wo** du misst: nicht in der Zimmermitte, sondern an der kalten Stelle — in der Ecke, hinter dem Schrank, an der Laibung. Der Wert in der Raummitte kann harmlos aussehen, während an der Wand längst Kondensat steht.
 
 - **40–60 % relative Luftfeuchtigkeit:** grüner Bereich. Hier hat Schimmel kaum eine Chance.
 

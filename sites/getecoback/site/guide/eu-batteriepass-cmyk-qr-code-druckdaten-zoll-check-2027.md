@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/eu-batteriepass-cmyk-qr-code-druckdaten-zoll-check-2027.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/strom
+
 ## Container- & Drucklauf-Check (CNY-Freeze 06.02.2027)
 
 ## Richtwerte & Beispielrechnung 2027

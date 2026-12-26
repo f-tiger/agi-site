@@ -348,6 +348,10 @@ test('Four standardized GA4 key conversion events require human interaction and 
   'key:siteready_audit_launch:homepage_launchpad:siteready.agiscorecard.com',
   'key:quota_vendor_outbound:quota_board:cursor.com',
  ]);
+ bpj.sitereadyClick({surface:'bpj_launchpad', href:'https://siteready-eu.com/?url=https%3A%2F%2Fexample.com&utm_source=bpj&utm_medium=prescan'});
+ assert.equal(keyPosts().at(-1), 'key:siteready_audit_launch:homepage_launchpad:siteready-eu.com');
+ assert.equal(sitereadySurface('agi_banner', 'https://siteready-eu.com/ai-agent-readiness-checker'), 'agi_banner');
+ assert.equal(bpjOutboundAction('https://siteready-eu.com/pricing', 'product_card'), null);
  assert.deepEqual(campaignFields('?utm_source=bpj&utm_medium=prescan'), {campaign_source:'bpj', campaign_medium:'prescan'});
 });
 

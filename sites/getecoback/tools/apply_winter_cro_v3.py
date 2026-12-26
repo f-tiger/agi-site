@@ -753,6 +753,34 @@ def clean_uwg_and_friction_copy(html: str, rel_path: str) -> str:
         flags=re.I | re.S,
     )
 
+    # 0b. Self-heal legacy wrong-product B09T3K8HFN (TFA Thermo-Hygrometer) links on non-hygrometer rows/CTAs.
+    if rel_path == "guide/fensterabdichtung-selber-bauen.html":
+        html = re.sub(
+            r'(<strong>Hohlkammerplatte</strong>\s*\(alternativ Acrylglas\)\s*<a\b[^>]*?href=")https://www\.amazon\.de/dp/B09T3K8HFN\?tag=getecoback-21("[^>]*?data-slug=")b09t3k8hfn(")',
+            r'\1https://www.amazon.de/s?k=R%C3%B6hm+Hohlkammerplatte+Zuschnitt&amp;tag=getecoback-21\2roehm-hohlkammerplatte-zuschnitt\3',
+            html,
+            flags=re.I,
+        )
+        html = re.sub(
+            r'(<strong>Schaumstoff-Dichtungsband</strong>\s*<a\b[^>]*?href=")https://www\.amazon\.de/dp/B09T3K8HFN\?tag=getecoback-21("[^>]*?data-slug=")b09t3k8hfn(")',
+            r'\1https://www.amazon.de/s?k=tesamoll+Schaumstoff+Dichtungsband+Fenster&amp;tag=getecoback-21\2tesamoll-schaumstoff-dichtungsband-fenster\3',
+            html,
+            flags=re.I,
+        )
+        html = re.sub(
+            r'(<a\b[^>]*?href=")https://www\.amazon\.de/dp/B09T3K8HFN\?tag=getecoback-21("[^>]*?data-slug=")b09t3k8hfn("[^>]*?>Hohlkammerplatten\s*→</a>)',
+            r'\1https://www.amazon.de/s?k=R%C3%B6hm+Hohlkammerplatte+Zuschnitt&amp;tag=getecoback-21\2roehm-hohlkammerplatte-zuschnitt\3',
+            html,
+            flags=re.I,
+        )
+    elif rel_path == "guide/infrarotheizung-standgeraet.html":
+        html = re.sub(
+            r'(<a\b[^>]*?href=")https://www\.amazon\.de/dp/B09T3K8HFN\?tag=getecoback-21("[^>]*?data-slug=")b09t3k8hfn("[^>]*?>Infrarotheizung mit Standfuß ansehen\s*→</a>)',
+            r'\1https://www.amazon.de/s?k=K%C3%B6nighaus+Standf%C3%BC%C3%9Fe+P600+Infrarotheizung&amp;tag=getecoback-21\2koenighaus-standfuesse-p600-infrarotheizung\3',
+            html,
+            flags=re.I,
+        )
+
     # 1. Remove Auf YouTube ansehen external escape link
     html = re.sub(
         r'<a\b[^>]*href=["\']https://www\.youtube\.com/shorts/[^"\']+["\'][^>]*>\s*Auf YouTube ansehen\s*</a>',

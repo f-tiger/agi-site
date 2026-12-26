@@ -4,8 +4,6 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/danfoss-ventil-adapter-erkennen.html
 
-Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
-
 ## Interaktiver Ventil-Flansch-Rechner (Millimeter → Adaptertyp)
 
 Standard M30 × 1,5 mm (z. B. Heimeier). FRITZ!Smart Thermo 302, tado° X und Homematic IP passen direkt ohne Adapter.

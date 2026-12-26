@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/balkonkraftwerk-2kwh-speicher-amortisation-ohne-foerderung.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/strom
+
 ## ROI-Rechner: 2 kWh Balkonkraftwerk-Speicher
 
 ## Richtwerte & Beispielrechnung 2027

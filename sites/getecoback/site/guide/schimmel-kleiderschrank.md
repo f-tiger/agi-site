@@ -58,7 +58,7 @@ Ein Teil der Feuchte ist hausgemacht und lässt sich an der Quelle abstellen. We
 
 ## Erst messen, dann kaufen
 
-Bevor du irgendetwas kaufst, brauchst du eine Zahl. Ein digitales Hygrometer kostet rund 10 € und beantwortet in ein paar Tagen die Frage, die sonst geraten wird. Ab etwa **70–80 % relativer Luftfeuchtigkeit an der Oberfläche** keimen die Sporen — an der Oberfläche, nicht in der Zimmermitte.
+Bevor du irgendetwas kaufst, brauchst du eine Zahl. Ein digitales Hygrometer zeigt in ein paar Tagen die Frage, die sonst geraten wird. Ab etwa **70–80 % relativer Luftfeuchtigkeit an der Oberfläche** keimen die Sporen — an der Oberfläche, nicht in der Zimmermitte.
 
 - **40–60 %:** grüner Bereich. Hier hat Schimmel kaum eine Chance.
 

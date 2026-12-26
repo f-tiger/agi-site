@@ -84,7 +84,7 @@ Ein dritter Hebel, der oft übersehen wird: warme Flächen beschlagen nicht. Wen
 
 ## Was du messen kannst, bevor du irgendwas kaufst
 
-Ein digitales Hygrometer kostet rund 10 € und beantwortet die Frage, ob du ein Feuchtigkeitsproblem oder ein Trocknungsproblem hast. Stell es ins Bad, nicht direkt neben Dusche oder Heizung, und lies zweimal ab: einmal irgendwann tagsüber, einmal eine halbe Stunde nach dem Duschen. Interessant ist nicht der Spitzenwert — der ist beim Duschen immer hoch —, sondern **wie schnell er wieder fällt**.
+Ein digitales Hygrometer zeigt die Frage, ob du ein Feuchtigkeitsproblem oder ein Trocknungsproblem hast. Stell es ins Bad, nicht direkt neben Dusche oder Heizung, und lies zweimal ab: einmal irgendwann tagsüber, einmal eine halbe Stunde nach dem Duschen. Interessant ist nicht der Spitzenwert — der ist beim Duschen immer hoch —, sondern **wie schnell er wieder fällt**.
 
 - **40–60 % relative Luftfeuchtigkeit:** grüner Bereich. Wenn dein Bad da eine halbe Stunde nach dem Duschen wieder landet, funktioniert deine Lüftung. Dann ist die Fuge ein Reinigungs- oder Materialthema, kein Klimathema.
 
@@ -96,7 +96,7 @@ Diese Messung ist billiger als jeder Fehlkauf. Sie sagt dir vor allem, ob dein P
 
 **Erst messen, dann kaufen** — ein einfaches digitales Hygrometer für den Innenraum.
 
-Rund 10 €, mehr braucht es nicht. Modelle mit Min-/Max-Speicher zeigen zusätzlich den Spitzenwert nach dem Duschen. Nicht selbst getestet — aus öffentlichen Angaben zusammengestellt.
+Ein einfaches Gerät reicht. Modelle mit Min-/Max-Speicher zeigen zusätzlich den Spitzenwert nach dem Duschen. Nicht selbst getestet — aus öffentlichen Angaben zusammengestellt.
 
 Hygrometer auf Amazon.de ansehen →
 

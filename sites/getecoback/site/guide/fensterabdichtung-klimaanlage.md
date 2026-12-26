@@ -63,7 +63,7 @@ In Käuferbewertungen scheitern Stoffabdichtungen fast nie am Stoff — sondern 
 
 ## Häufige Fragen
 
-**Welche Fensterabdichtung ist die beste für Kippfenster?**Für gelegentliche Nutzung der universelle Klett-Stoff (ab ca. 15–25 €): Er umschließt den gekippten Flügel komplett und lässt sich rückstandslos entfernen. Wer das Gerät den ganzen Sommer am selben Fenster betreibt, fährt mit einer starren Platte bzw. einem Auslass-Panel besser — es dichtet besser, das Fenster bleibt fast geschlossen, kostet aber mehr und muss zur Fenstergröße passen.
+**Welche Fensterabdichtung ist die beste für Kippfenster?**Für gelegentliche Nutzung der universelle Klett-Stoff (Aktuellen Tagespreis prüfen): Er umschließt den gekippten Flügel komplett und lässt sich rückstandslos entfernen. Wer das Gerät den ganzen Sommer am selben Fenster betreibt, fährt mit einer starren Platte bzw. einem Auslass-Panel besser — es dichtet besser, das Fenster bleibt fast geschlossen, kostet aber mehr und muss zur Fenstergröße passen.
 
 **Welche Länge muss die Fensterabdichtung haben?**Bei einem rechteckigen Flügel von 60 × 140 cm beträgt der Vierseitenumfang 400 cm. Nutze diesen Wert, wenn die Anleitung des konkreten Sets vier Seiten verlangt, und prüfe die Zuordnung in dessen Größentabelle. Für Dachfenster ist vor allem die Montagezeichnung für die konkrete Öffnungsart wichtig.
 

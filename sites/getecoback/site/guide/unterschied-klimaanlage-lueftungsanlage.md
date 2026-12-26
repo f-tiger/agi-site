@@ -8,7 +8,7 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 
 „Wir haben doch eine Lüftungsanlage — warum ist es trotzdem 30 °C in der Wohnung?" Diese Frage taucht in jedem heißen Sommer wieder auf, und die Antwort ist einfach: Eine Lüftungsanlage ist keine Klimaanlage. Die beiden Systeme sehen für Laien ähnlich aus (Gerät, Rohre, Luft strömt), lösen aber komplett unterschiedliche Probleme. Hier steht klipp und klar, was welches System kann, was es kostet — und welches sich nachrüsten lässt.
 
-**Auf einen Blick:** Klimaanlage = kühlt und entfeuchtet über einen Kältekreislauf, Temperatur sinkt spürbar (oft 5–10 °C) · Lüftungsanlage = tauscht verbrauchte Luft gegen Frischluft, führt CO₂ und Feuchte ab, kühlt aber nicht nennenswert · Wärmerückgewinnung spart Heizkosten, ersetzt aber keine Kühlung · beides kombinierbar · für Mieter ist die mobile Klimaanlage die einfachste Nachrüstung (ab ca. 300 €).
+**Auf einen Blick:** Klimaanlage = kühlt und entfeuchtet über einen Kältekreislauf, Temperatur sinkt spürbar (oft 5–10 °C) · Lüftungsanlage = tauscht verbrauchte Luft gegen Frischluft, führt CO₂ und Feuchte ab, kühlt aber nicht nennenswert · Wärmerückgewinnung spart Heizkosten, ersetzt aber keine Kühlung · beides kombinierbar · für Mieter ist die mobile Klimaanlage die einfachste Nachrüstung (zum aktuellen Angebotspreis).
 
 ## Was eine Klimaanlage macht: Wärme aktiv nach draußen schaffen
 
@@ -29,7 +29,7 @@ Aber: Die Zuluft ist im Kern Außenluft. Wenn es draußen 34 °C hat, kommen —
 | **Zweck** | Kühlen & Entfeuchten | Luftaustausch (Frischluft, CO₂-Abfuhr) |
 | **Temperatur** | sinkt spürbar (5–10 °C) | bleibt nahe Außentemperatur |
 | **Feuchte** | entfeuchtet beim Kühlen | führt Feuchte ab (Schimmelschutz) |
-| **Kosten** | mobil ab ca. 300 €, Split ab ca. 1.500–3.000 € installiert | dezentral ab ca. 400 €/Raum, zentral 5.000–15.000 € |
+| **Kosten** | mobil zum aktuellen Angebotspreis, Split Aktuellen Tagespreis prüfen installiert | dezentral je nach Raum und Einbau, zentral Aktuellen Tagespreis prüfen |
 | **Nachrüstbar?** | mobil: sofort, ohne Genehmigung | zentral kaum, dezentral mit Wanddurchbruch |
 
 Kurz gesagt: Die Klimaanlage verändert den Zustand der Luft (kälter, trockener), die Lüftungsanlage verändert die Zusammensetzung (frischer, weniger CO₂ und Feuchte).

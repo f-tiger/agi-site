@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/oekostrom-wechseln-rechner-mieter.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+
 ## Stromwechsel-Ersparnis-Rechner (Mieter 2027)
 
 ## Richtwerte & Beispielrechnung 2027

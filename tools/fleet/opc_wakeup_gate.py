@@ -254,7 +254,11 @@ def evaluate_wakeup_gate(
     wd_sev = str(watchdog.get("severity") or "GREEN").upper()
     fatal_rail = bool(((watchdog.get("infra_and_workflows") or {}).get("fatal_payment_rail_down")))
 
-    sr_gtm = ((cmo_latest.get("d1") or {}).get("sitereadyGtm")) or {}
+    sr_gtm = (
+        cmo_latest.get("sitereadyGtm")
+        if isinstance(cmo_latest.get("sitereadyGtm"), dict) and cmo_latest.get("sitereadyGtm")
+        else ((cmo_latest.get("d1") or {}).get("sitereadyGtm")) or {}
+    )
     hard_bounce_pct = _safe_float(
         sr_gtm.get("hardBounceRatePct"),
         _safe_float(((scorecard.get("activity_summary") or {}).get("hard_bounce_pct")), 0.0),
@@ -704,7 +708,25 @@ def selftest() -> int:
     assert overdue_res["action_mode"] == MODE_FULL_SURGERY, overdue_res
     assert "eco-akku-heizluefter-1225" in overdue_res["triggers"]["t4_due_settlement_or_t7_kill"]["overdue_open_bets"]
 
-    print("ok: opc_wakeup_gate selftest passed (sticky-bounce guard, 28d leak watermark, cold-start split-brain, surgery unlock)")
+    # 4. Top-level cmo.sitereadyGtm (live cmo-monitor/latest.json schema) populates real 50:3:1 fingerprint & 6.0% bounce
+    top_gtm_res = evaluate_wakeup_gate(
+        now_utc=mon_now,
+        ga4_truth=base_ga4,
+        cmo_latest={"sitereadyGtm": {"sentRolling50": 50, "bouncedRolling50": 3, "hardBounceRatePct": 6.0, "complaintsTotal": 1}},
+        scorecard={"outbound_auto_paused": False},
+        watchdog={"severity": "YELLOW"},
+        ux_audit={"summary": {"p0_critical": 0}},
+        live_verify={"fail_count": 0},
+        fleet_bets={"bets": []},
+        experiments=[],
+        prev_gate={},
+        git_activity={"offsite_ammo_staleness_hours": 10.0},
+    )
+    assert top_gtm_res["breaker_ack"]["fingerprint"] == "CAP4_DELIV:sitereadyGtm:50:3:1", top_gtm_res["breaker_ack"]
+    assert top_gtm_res["breaker_ack"]["hard_bounce_pct"] == 6.0, top_gtm_res["breaker_ack"]
+    assert top_gtm_res["breaker_ack"]["status"] == "UNACKED_BREACH_ACTION_REQUIRED", top_gtm_res["breaker_ack"]
+
+    print("ok: opc_wakeup_gate selftest passed (sticky-bounce guard, 28d leak watermark, cold-start split-brain, surgery unlock, top-level sitereadyGtm)")
     return 0
 
 

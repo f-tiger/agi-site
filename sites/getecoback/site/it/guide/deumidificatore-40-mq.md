@@ -29,7 +29,7 @@ Il tipo giusto per queste dimensioni è un **deumidificatore a compressore da 25
 
 | Modello | Ruolo | Punto di forza | Fascia di prezzo |
 | --- | --- | --- | --- |
-| **Comfee MDDF-20DEN7** | Qualità-prezzo | Deumidificatore collaudato per ambienti abitativi, buon rapporto qualità-prezzo; in funzione è udibile | €€ · ca. 150–200 € |
+| **Comfee MDDF-20DEN7** | Qualità-prezzo | Deumidificatore collaudato per ambienti abitativi, buon rapporto qualità-prezzo; in funzione è udibile | €€ · Aktuellen Tagespreis prüfen |
 | **MeacoDry Arete One 20L** | Silenzioso & bucato | Dato del produttore 20 l/giorno, filtro HEPA e modalità asciugatura bucato; nei test pubblici lodato soprattutto per la silenziosità | €€€ · prezzo da verificare |
 | **Per la cantina** | Uso continuo | Modelli con tubo di scarico per il funzionamento continuo, senza svuotare il serbatoio | Secondo la dimensione |
 

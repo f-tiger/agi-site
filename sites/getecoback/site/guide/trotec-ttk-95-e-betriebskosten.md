@@ -7,6 +7,7 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-95-e-bet
 Herstellerdaten → eigene Entscheidung
 
 # TTK 95 E: Stromkosten und Tank richtig einschätzen
+
 Veröffentlicht: 2026-10-18 · Inhaltlich aktualisiert: 2026-10-18
 Die Herstellerangabe von 500 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 4,00 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 1,40 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 

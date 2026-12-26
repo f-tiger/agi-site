@@ -32,7 +32,7 @@ Wenige Minuten mit weit geöffneten Fenstern tauschen mehr Luft aus als ein stun
 
 Reiner Durchzug braucht Wind. In einer windstillen Nacht bewegt sich kaum Luft — und dann dauert der Austausch ewig. Ein Ventilator, den du nachts **ins offene Fenster stellst**, macht daraus einen aktiven Luftwechsel: Er zieht die kühle Außenluft herein (oder drückt in einem zweiten Fenster die warme Luft heraus) und tauscht die Raumluft in wenigen Minuten. Ein leiser Nachtventilator wie der MeacoFan 1056 stört den Schlaf dabei kaum. Für breite Fensterbänke und mehr Reichweite eignet sich ein Standventilator wie der Rowenta VU5690.
 
-Der ehrliche Punkt zum Timing: Der beste Ventilator hilft nur, wenn draußen wirklich kühler ist. Ein günstiges **Thermometer innen/außen** (Funk-Hygrometer mit Außensender) zeigt dir auf einen Blick, ob sich das Lüften gerade lohnt — statt zu raten. Solche Geräte kosten meist 15–25 € und sind der ehrlichste Weg, den richtigen Moment zu treffen: Thermometer innen/außen bei Amazon.
+Der ehrliche Punkt zum Timing: Der beste Ventilator hilft nur, wenn draußen wirklich kühler ist. Ein günstiges **Thermometer innen/außen** (Funk-Hygrometer mit Außensender) zeigt dir auf einen Blick, ob sich das Lüften gerade lohnt — statt zu raten. Solche Geräte sind der ehrlichste Weg, den richtigen Moment zu treffen: Thermometer innen/außen bei Amazon.
 
 Hinweis: Wir haben diese Geräte nicht selbst getestet, sondern fassen öffentliche Testergebnisse und Nutzererfahrungen zusammen.
 

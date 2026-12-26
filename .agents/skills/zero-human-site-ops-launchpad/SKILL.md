@@ -82,6 +82,6 @@ PYTHONPATH=. python3 tools/fleet/opc_site_launchpad.py --audit-fleet --write
 
 > Automatically synthesized by the Four-House Skill Evolution Loop from denoised GA4 `v2`, settled payment/affiliate ledgers, `T+1/T+3/T+7` experiment verdicts, `PPoS < 0.08` early-stops, and monotonic `RATCHET-*` locks. Never wait for manual prompt updates — apply these live empirical rules immediately.
 
-- **Live 6-Domain Fleet Readiness Benchmark**: `95.42/100` (`Grade A/A+`) | **Replication Unlock Gate**: Spearhead `E2_siteready_b2b (55%)` clears `>=$100/30d` (or `>=3` paid orders) or explicit founder launch command.
+- **Live 6-Domain Fleet Readiness Benchmark**: `94.97/100` (`Grade A/A+`) | **Replication Unlock Gate**: Spearhead `E2_siteready_b2b (55%)` clears `>=$100/30d` (or `>=3` paid orders) or explicit founder launch command.
 - **Latest Hardened Pre-Launch Guards**: Enforce `llms.txt` v2.1 (zero `## Optional`), WAF Rule 01 `<32-hex>.txt` + `/api/creem/checkout` allowlist, `/.well-known/ucp` + `/pricing.md` + SSR `Offer` JSON-LD, and `CASE-BOT-005` automated submitter filtering.
 <!-- AUTO_EVOLVED_OPERATIONAL_MEMORY:END -->

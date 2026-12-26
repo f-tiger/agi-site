@@ -126,15 +126,16 @@ if (!excluded && !document.getElementById('fleet-analytics-settings')) {
     const target = human && bridgeTarget(a.getAttribute?.('data-matrix-bridge'), a.href);
     if (target && choice === 'granted') { accept({name:'bridge:'+target}); funnel('matrix_bridge_click', target); }
     const rawSiteready = a.getAttribute?.('data-siteready-cta');
-    let isSitereadyHref = false;
-    try { const su = new URL(a.href); isSitereadyHref = su.protocol === 'https:' && su.hostname === 'siteready.agiscorecard.com'; } catch {}
+    let srHost = '';
+    try { const su = new URL(a.href); if (su.protocol === 'https:' && !su.username && !su.password && (su.hostname === 'siteready-eu.com' || su.hostname === 'siteready.agiscorecard.com')) srHost = su.hostname; } catch {}
+    const isSitereadyHref = Boolean(srHost);
     if (human && choice === 'granted' && (rawSiteready !== null && rawSiteready !== undefined || isSitereadyHref)) {
       const srSurface = sitereadySurface(rawSiteready !== null && rawSiteready !== undefined ? rawSiteready : 'inline', a.href);
       if (srSurface) {
         accept({name:'siteready:'+srSurface});
         funnel('siteready_audit_cta_click', srSurface);
         const srSlot = a.getAttribute?.('data-slot-position') || srSlotMap[srSurface] || 'inline';
-        const srKey = keyConversionAction('siteready_audit_launch', {targetDomain:'siteready.agiscorecard.com', slotPosition:srSlot});
+        const srKey = keyConversionAction('siteready_audit_launch', {targetDomain:srHost || 'siteready-eu.com', slotPosition:srSlot});
         if (srKey) accept(srKey);
       }
     }
@@ -175,7 +176,7 @@ if (!excluded && !document.getElementById('fleet-analytics-settings')) {
       const isVendorOut=Boolean(a.getAttribute?.('data-tool')||a.getAttribute?.('data-db-out')!==null&&a.getAttribute?.('data-db-out')!==undefined||a.getAttribute?.('data-vendor-outbound')!==null&&a.getAttribute?.('data-vendor-outbound')!==undefined);
       if (isVendorOut && !isSitereadyHref) {
         const vDomain=cleanPublicDomain(a.getAttribute?.('data-target-domain')||a.href);
-        if (vDomain && vDomain !== 'baipiaoji.com' && vDomain !== 'siteready.agiscorecard.com') {
+        if (vDomain && vDomain !== 'baipiaoji.com' && vDomain !== 'siteready.agiscorecard.com' && vDomain !== 'siteready-eu.com') {
           const rawPlace=a.getAttribute?.('data-slot-position')||a.getAttribute?.('data-place')||a.getAttribute?.('data-slot')||'';
           const vSlot=vendorSlotMap[rawPlace]||(a.closest?.('.ticket')?'product_card':a.closest?.('table, .limits-table')?'comparison_table':a.closest?.('.db-options')?'dev_buying':'inline');
           const vKey=keyConversionAction('quota_vendor_outbound',{targetDomain:vDomain,slotPosition:vSlot});
@@ -199,15 +200,16 @@ if (!excluded && !document.getElementById('fleet-analytics-settings')) {
     if (!form) return;
     const actionAttr = form.getAttribute?.('action') || '';
     const rawSiteready = form.getAttribute?.('data-siteready-cta');
-    let actionHref = '', isSitereadyHref = false;
-    try { const su = new URL(actionAttr, location.href); actionHref = su.href; isSitereadyHref = su.protocol === 'https:' && su.hostname === 'siteready.agiscorecard.com'; } catch {}
+    let actionHref = '', srHost = '';
+    try { const su = new URL(actionAttr, location.href); actionHref = su.href; if (su.protocol === 'https:' && !su.username && !su.password && (su.hostname === 'siteready-eu.com' || su.hostname === 'siteready.agiscorecard.com')) srHost = su.hostname; } catch {}
+    const isSitereadyHref = Boolean(srHost);
     if (actionHref && (rawSiteready !== null && rawSiteready !== undefined || isSitereadyHref)) {
       const srSurface = sitereadySurface(rawSiteready !== null && rawSiteready !== undefined ? rawSiteready : 'inline', actionHref);
       if (srSurface) {
         accept({name:'siteready:'+srSurface});
         funnel('siteready_audit_cta_click', srSurface);
         const srSlot = form.getAttribute?.('data-slot-position') || srSlotMap[srSurface] || 'inline';
-        const srKey = keyConversionAction('siteready_audit_launch', {targetDomain:'siteready.agiscorecard.com', slotPosition:srSlot});
+        const srKey = keyConversionAction('siteready_audit_launch', {targetDomain:srHost || 'siteready-eu.com', slotPosition:srSlot});
         if (srKey) accept(srKey);
       }
     }

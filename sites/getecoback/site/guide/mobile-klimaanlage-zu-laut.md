@@ -8,7 +8,7 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 
 Du hast dir eine mobile Klimaanlage gekauft, endlich ist es kühl — aber an Schlafen oder konzentriertes Arbeiten ist neben dem Gerät kaum zu denken. Damit bist du nicht allein: Das Lärmproblem ist die häufigste Beschwerde über Monoblock-Klimageräte überhaupt. Hier bekommst du die ehrliche Antwort: was ein paar Dezibel bringt, was verschwendetes Geld ist und wann nur ein anderes Gerätekonzept hilft.
 
-**Kurz gesagt:** Monoblöcke sind laut, weil der **Kompressor mit im Raum steht** — 55–65 dB sind normal, kein Defekt. Wirklich helfen: **Antivibrationsmatte** (10–20 €), fester Untergrund statt Holzdielen, **Nachtmodus**, **Timer zum Vorkühlen**, Abstand + Türspalt-Management, Filter reinigen. **Nicht** helfen: Einhausungen und Schaumstoffboxen (Überhitzungsgefahr!). Wenn Lärm das K.-o.-Kriterium ist, hilft nur eine leisere Geräteklasse.
+**Kurz gesagt:** Monoblöcke sind laut, weil der **Kompressor mit im Raum steht** — 55–65 dB sind normal, kein Defekt. Wirklich helfen: **Antivibrationsmatte**, fester Untergrund statt Holzdielen, **Nachtmodus**, **Timer zum Vorkühlen**, Abstand + Türspalt-Management, Filter reinigen. **Nicht** helfen: Einhausungen und Schaumstoffboxen (Überhitzungsgefahr!). Wenn Lärm das K.-o.-Kriterium ist, hilft nur eine leisere Geräteklasse.
 
 ## Warum Monoblöcke laut sind — Physik, kein Defekt
 
@@ -18,7 +18,7 @@ Diese Einordnung ist wichtig, bevor du Geld ausgibst: Die Maßnahmen unten könn
 
 ## Was wirklich hilft
 
-- **Antivibrationsmatte unterlegen (10–20 €):** Der günstigste wirksame Hebel. Eine Gummi- bzw. Antivibrationsmatte entkoppelt das Gerät vom Boden und schluckt das tieffrequente Brummen, das sonst durch Dielen und Wände wandert — gerade in Mietwohnungen auch den Nachbarn zuliebe. Antivibrationsmatten ansehen →
+- **Antivibrationsmatte unterlegen:** Der günstigste wirksame Hebel. Eine Gummi- bzw. Antivibrationsmatte entkoppelt das Gerät vom Boden und schluckt das tieffrequente Brummen, das sonst durch Dielen und Wände wandert — gerade in Mietwohnungen auch den Nachbarn zuliebe. Antivibrationsmatten ansehen →
 
 - **Fester, ebener Untergrund:** Auf schwingenden Holzdielen wird jedes Gerät zum Resonanzkörper. Fliesen oder Estrich sind besser; das Gerät muss exakt gerade stehen, sonst läuft der Lüfter unwuchtig.
 

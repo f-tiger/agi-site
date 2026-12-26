@@ -1035,7 +1035,38 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
     e3_clicks_28d = float((((ga4_engines.get("E3_thedollscout_us") or {}).get("commercial_events_28d") or {}).get("affiliate_click")) or 0.0)
     e4_ext_28d = float((((ga4_engines.get("E4_buysomething_sourceradar") or {}).get("external_28d") or {}).get("engagedSessions")) or 0.0)
 
-    if bpj_badges_7d < 3 and bpj_submit_views >= 20:
+    # CASE-BOT-005 / RATCHET-072..073: cross-cap raw D1 submitPostViews (80-90% AI browser agents) against denoised GA4 /submit humans
+    e5_ga4_doc = ga4_engines.get("E5_baipiaoji") if isinstance(ga4_engines.get("E5_baipiaoji"), dict) else {}
+    e5_sprout = e5_ga4_doc.get("sprouting_external_pages_7d") or []
+    fd_sprout = ((ga4_truth.get("fleet_diagnostics") or {}).get("top_fleet_sprouting_pages_7d")) or []
+    submit_paths = {"/submit", "/submit.html", "/en/submit", "/en/submit.html"}
+    ga4_bpj_submit_7d: int | None = None
+    seen_submit_p: set[str] = set()
+    for row in list(e5_sprout) + [r for r in fd_sprout if isinstance(r, dict) and r.get("engine_id") == "E5_baipiaoji"]:
+        if not isinstance(row, dict):
+            continue
+        pp_raw = str(row.get("page_path") or row.get("pagePath") or "").strip()
+        pp_norm = pp_raw.rstrip("/") or "/"
+        if pp_norm in submit_paths and pp_norm not in seen_submit_p:
+            seen_submit_p.add(pp_norm)
+            ga4_bpj_submit_7d = (ga4_bpj_submit_7d or 0) + int(row.get("ext_users_7d") or row.get("users_7d") or 0)
+    if ga4_bpj_submit_7d is None and e5_ga4_doc:
+        # GA4 v2 present for E5 with zero /submit rows -> fail closed to 0 real humans (never trust raw D1 bots)
+        ga4_bpj_submit_7d = 0
+    if ga4_bpj_submit_7d is not None and ga4_bpj_submit_7d < 15:
+        deferred_cooldown.append(
+            {
+                "pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
+                "engine_id": "E5_baipiaoji",
+                "reason": (
+                    f"CASE-BOT-005 guardrail: raw D1 submitPostViews={bpj_submit_views} cross-capped to "
+                    f"denoised GA4 /submit ext_users_7d={ga4_bpj_submit_7d} (<15/7d threshold); "
+                    "keep /submit gate passive and focus E5 on DR96 verified-ai-free-tiers & human /c/api pages."
+                ),
+            }
+        )
+    elif bpj_badges_7d < 3 and (ga4_bpj_submit_7d if ga4_bpj_submit_7d is not None else bpj_submit_views) >= 20:
+        real_submit_views = ga4_bpj_submit_7d if ga4_bpj_submit_7d is not None else bpj_submit_views
         raw_candidates.append(
             {
                 "pain_id": "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001",
@@ -1045,13 +1076,13 @@ def mine_live_buyer_pains(root: Path = ROOT, *, today_override: dt.date | None =
                 "bandit_arm": "E5_high_dwell_planner_and_search_gap",
                 "direction_id": "baipiaoji_bc_badge_conversion_and_dr96_oss_sync",
                 "specialist_agent_id": "surgeon-bpj-tds-monetizer",
-                "title": f"Unlock Sleeping {bpj_submit_views}/wk Real SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
+                "title": f"Unlock Sleeping {real_submit_views}/wk GA4-Verified SaaS Submitter Backlink Flywheel (b_c=0 -> >=3 Verified Badges) + DR96 OSS Sync",
                 "buyer_pain": (
-                    f"{bpj_submit_views} real AI tool founders view baipiaoji.com/submit every 7d, yet badgeVerifiedCount={bpj_badges_7d}. "
-                    "Even a 3-5% 1-click badge embed yields 20+ real external SaaS domain backlinks/month to lift fleet Google DR."
+                    f"{real_submit_views} GA4-denoised AI tool founders view baipiaoji.com/submit every 7d (raw D1={bpj_submit_views}), yet badgeVerifiedCount={bpj_badges_7d}. "
+                    "Even a 3-5% 1-click badge embed yields real external SaaS domain backlinks/month to lift fleet Google DR."
                 ),
                 "attached_trafficked_hub": "https://baipiaoji.com/submit & https://github.com/f-tiger/verified-ai-free-tiers",
-                "expected_14d_human_exposures": max(120, bpj_submit_views),
+                "expected_14d_human_exposures": max(15, real_submit_views * 2),
                 "expected_delta_daily_arrival_rate": 2.8,
                 "expected_delta_stock": 4.0,
                 "action_kind": "external_acquisition",
@@ -1501,9 +1532,13 @@ def selftest() -> int:
     assert all(p["specialist_agent_id"] in valid_specs for p in ops_pains), ops_pains
     assert PII_OR_SECRET_PAT.search(json.dumps(ops_pains, ensure_ascii=False)) is None
 
+    # 8. CASE-BOT-005 guardrail must defer PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001 when GA4 /submit 7d < 15
+    assert "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001" not in [p["pain_id"] for p in live.get("ranked_pains", [])], live.get("ranked_pains", [])
+    assert any(d.get("pain_id") == "PAIN-FAMINE-E5-BC-RECIPROCAL-FLYWHEEL-001" for d in live.get("deferred_open_bet_cooldown", [])), live.get("deferred_open_bet_cooldown", [])
+
     print(
         f"ok: opc_rsi_pain_miner traffic-famine selftest passed "
-        f"(7/7 invariants, active={live['accepted_count']}, top1={live['top_1_pain_id']}, resolved={live['resolved_in_code_count']})"
+        f"(8/8 invariants, active={live['accepted_count']}, top1={live['top_1_pain_id']}, resolved={live['resolved_in_code_count']})"
     )
     return 0
 
