@@ -1,12 +1,12 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-26T12:23:02Z",
+  "generated_at": "2026-12-26T14:10:06Z",
   "maturity_level": "L3",
   "maturity_label": "Disciplined Closed-Loop Growth System",
-  "raw_score": 71.7,
+  "raw_score": 69.2,
   "score_ceiling": 74.9,
   "level_ceiling": "L3",
-  "final_score": 71.7,
+  "final_score": 69.2,
   "caps_triggered": [
     "CAP_L3_ZERO_VERIFIED_REVENUE_30D"
   ],
@@ -25,11 +25,11 @@
   },
   "dimensions": {
     "D1_data_truth_and_causal_ordering": {
-      "score": 14.0,
+      "score": 11.5,
       "max": 15.0,
       "sub": {
         "d1a_fresh_perception_and_cron": 6.0,
-        "d1b_causal_timestamp_order": 5.0,
+        "d1b_causal_timestamp_order": 2.5,
         "d1c_actor_attribution_hygiene": 3.0
       }
     },

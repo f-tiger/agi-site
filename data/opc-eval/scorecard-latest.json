@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T12:15:59Z",
+  "generated_at": "2026-12-26T14:10:06Z",
   "latest_episode_id": "ep-2026-12-26",
   "episodes_recorded": 15,
   "t7_resolved_episodes": 11,
@@ -66,7 +66,7 @@
         "industry_archetype": "HubSpot/Ahrefs PLG (6.2%) + <200 B2B Outbound (>=4% reply, <2% bounce)",
         "primary_kpi": "Verified Net USD (30d) & Checkout Starts (7d)",
         "live_value": 0.0,
-        "live_display": "$0.00 net (7d ext checkout=5; bounce=4.0%; Google GSC 1/44)",
+        "live_display": "$0.00 net (7d ext checkout=5; bounce=6.0%; Google GSC 1/44)",
         "industry_p50": 79.0,
         "industry_p90": 499.0,
         "unit": "USD",
@@ -318,7 +318,7 @@
       "version": "0.3.0-embedded-v4",
       "commit_sha": null
     },
-    "evaluated_at": "2026-12-26T11:56:52Z",
+    "evaluated_at": "2026-12-26T12:22:55Z",
     "exposure_clock_hard_gate": {
       "b_min_14d": 15.0,
       "locked_distribution_only_engines": [
@@ -1207,8 +1207,8 @@
         "expected_stock_per_day": 0.0
       },
       "E2_siteready_b2b": {
-        "alpha": 2.356,
-        "beta": 2.498,
+        "alpha": 2.4896,
+        "beta": 3.0731,
         "expected_usd_per_day": 1.5067,
         "expected_stock_per_day": 0.0
       },

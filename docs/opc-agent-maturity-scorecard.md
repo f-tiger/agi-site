@@ -1,8 +1,8 @@
 # OPC Four-House + Watchdog Multi-Agent System Maturity Scorecard (`L1–L5`)
 
-- **Generated At**: `2026-12-26T12:23:02Z`
+- **Generated At**: `2026-12-26T14:10:06Z`
 - **Maturity Level**: **`L3` — Disciplined Closed-Loop Growth System**
-- **Final Score**: **`71.7 / 100.0`** (Raw: `71.7`, Ceiling: `74.9` / `L3`)
+- **Final Score**: **`69.2 / 100.0`** (Raw: `69.2`, Ceiling: `74.9` / `L3`)
 - **Active Split-Brain Action Mode**: `MODE_FULL_SURGERY`
 - **Active Hard Ceilings**: `CAP_L3_ZERO_VERIFIED_REVENUE_30D`
 
@@ -10,7 +10,7 @@
 
 | Dimension | Score | Max | Sub-Metrics |
 | :--- | :---: | :---: | :--- |
-| `D1_data_truth_and_causal_ordering` | **14.0** | `15.0` | `d1a_fresh_perception_and_cron=6.0`, `d1b_causal_timestamp_order=5.0`, `d1c_actor_attribution_hygiene=3.0` |
+| `D1_data_truth_and_causal_ordering` | **11.5** | `15.0` | `d1a_fresh_perception_and_cron=6.0`, `d1b_causal_timestamp_order=2.5`, `d1c_actor_attribution_hygiene=3.0` |
 | `D2_true_chamber_autonomy` | **11.0** | `15.0` | `d2a_zero_timestamp_forgery=7.0`, `d2b_dual_track_sla_honesty=4.0`, `timestamp_spoofing_detected=False` |
 | `D3_anti_idle_spin_efficiency` | **18.5** | `20.0` | `d3a_split_brain_and_watermarks=6.0`, `d3b_famine_onsite_lock_compliance=8.0`, `d3c_offsite_acquisition_ratio=4.5`, `onsite_unpowered_commits_7d=0` |
 | `D4_closed_loop_experiment_hygiene` | **15.0** | `15.0` | `d4a_zero_overdue_bets=6.0`, `d4b_checkpoint_and_kill_closure=5.0`, `d4c_statistical_power_honesty=4.0` |

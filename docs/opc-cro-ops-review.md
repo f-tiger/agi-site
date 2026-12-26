@@ -1,7 +1,7 @@
 # OPC 5-Engine Automated CRO Operations & Funnel Review
 
-- **Generated (UTC)**: `2026-12-26T12:22:51Z`
-- **Overall Status**: `ACTION_NEEDED` (P0=`0`, P1=`8`, P2=`1`, Optional Token Info=`1`)
+- **Generated (UTC)**: `2026-12-26T14:03:58Z`
+- **Overall Status**: `ACTION_NEEDED` (P0=`0`, P1=`8`, P2=`1`, Optional Token Info=`0`)
 - **GitHub Actions Deep Probe**: `True`
 
 ## V34 Three-Stage Funnel Router (`FUNNEL_STAGE_GATE_V34`)
@@ -25,7 +25,6 @@
 | `P1` | `F0_agiscorecard_feeder` | `morning_cro_0700` | `CRO_GA4_WOW_CONTRACTION_F0` | F0_agiscorecard_feeder external engaged sessions contracted -25.0% WoW (prev_7d=12). **Fix:** Clone top sprouting external queries, verify IndexNow/crawl-diet, and ship an off-site DR96/viral artifact drop. |
 | `P1` | `FLEET_10_ENGINE_OPS` | `morning_cro_0700` | `CRO_OPS_STAGNATION_PIVOT_REQUIRED` | Engines stuck >=14d in SEVERE_TRAFFIC_FAMINE with flat/negative GA4: ['E3_thedollscout_us', 'E4_buysomething_sourceradar']. **Fix:** Register and ship an explicit offer/channel pivot experiment (is_pivot_experiment=true) via opc_experiment_ledger.py. |
 | `P2` | `E5_baipiaoji` | `morning_cro_0700` | `CRO_GA4_MOBILE_ENGAGEMENT_DROP_E5` | GA4 v2 device split shows mobile carries 42.7% of external users on E5_baipiaoji but <45% of desktop average dwell. **Fix:** Audit top mobile landing URLs at 375px/360px so primary calculator/action card appears above the first mobile fold. |
-| `INFO` | `E1_getecoback_de_au` | `optional_human_token` | `TOKEN_OPT_YOUTUBE_FORCE_SSL` | Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS). **Fix:** Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait). |
 
 ## 5-Engine Funnel Snapshot
 

@@ -1,6 +1,6 @@
 # OPC Tri-Cameral Eval Scorecard & Gap-to-Industry Radar
 
-- **Generated (UTC)**: `2026-12-26T12:15:59Z` | **Latest Episode**: `ep-2026-12-26` (15 episodes, 11 T+7d resolved)
+- **Generated (UTC)**: `2026-12-26T14:10:06Z` | **Latest Episode**: `ep-2026-12-26` (15 episodes, 11 T+7d resolved)
 - **Industry Benchmark Next Quarterly Review**: `2027-03-22`
 
 ## 1. Vending-Bench 2 Settled Cash Headline (Unsold Pages / Emails = $0)
@@ -18,7 +18,7 @@
 | Rank | Engine | Industry Archetype | Live Reading | Industry P50 | Industry P90 | Pull Score |
 | ---: | --- | --- | --- | --- | --- | ---: |
 | 1 | `E1_getecoback` | Wirecutter + NerdWallet + 2026 Amazon Affiliate | 23.08% (4/18 clicks; 0 Direct orders; €30.83 indirect; EnWG partner=off) | `70.0 %` | `90.0 %` | `80.7` |
-| 2 | `E2_siteready` | HubSpot/Ahrefs PLG (6.2%) + <200 B2B Outbound (>=4% reply, <2% bounce) | $0.00 net (7d ext checkout=5; bounce=4.0%; Google GSC 1/44) | `79.0 USD` | `499.0 USD` | `79.0` |
+| 2 | `E2_siteready` | HubSpot/Ahrefs PLG (6.2%) + <200 B2B Outbound (>=4% reply, <2% bounce) | $0.00 net (7d ext checkout=5; bounce=6.0%; Google GSC 1/44) | `79.0 USD` | `499.0 USD` | `79.0` |
 | 3 | `E4_buysomething` | ImportYeti Data Moat + 2026 GEO (2.2x AEO) + 3-SKU Usage Gate | $0.00 net (Creem Card live; weekly 31-SKU JSON + 10-row sample CSV active) | `29.0 USD` | `156.0 USD` | `63.8` |
 | 4 | `E5_baipiaoji` | TAAFT 3-Rail Distribution Spotlight + Pallyy 20-30% Recurring Affiliates | $0.00 net (7d drafts=0; OAuth paywall live; 0/700 affiliate links) | `29.0 USD` | `158.0 USD` | `58.0` |
 | 5 | `E3_thedollscout` | Active Amazon US Collector Guide (5-8% CVR) | 0/3 orders (28d clicks=0; /dp/ coverage=84.7%) | `3 orders` | `10 orders` | `54.0` |
