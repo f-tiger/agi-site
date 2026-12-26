@@ -18,7 +18,14 @@ Open, reproducible **China → US landed-cost & regulatory dataset** maintained 
 | `datasets/s301-ladder.json` | `77` official USITC Chapter 99 subchapter III headings (`7.5%, 10%, 15%, 25%, 50%, 100%` additional duty tiers) | `hts.usitc.gov` REST export (`2026-12-05`) |
 | `datasets/recalls.json` | 365-day CPSC recall keyword hits across `31` product categories (`11` categories with >=1 hit) | `saferproducts.gov` REST API (`2026-12-21`) |
 | `datasets/import-rule-changes.json` | `26` recent Federal Register documents affecting general US import rules | Federal Register API (`2026-12-21`) |
+| `templates/google-sheets/hts-section-301-ai-audit-3000.csv` | Formula-injection-safe **Google Sheets `Fill with Gemini` & `=AI()` 3,000-SKU bulk tariff triage CSV** (`=AI(G2)` populates up to 3,000 rows per request with clickable cell-level web source citations) | First-party workflow template |
 | `datapackage.json` | Frictionless Open Data Package metadata with SHA-256 checksums | Auto-generated |
+
+## Bulk 3,000-SKU Audit in Google Sheets (`=AI()` + Web Citations)
+
+1. Import [`templates/google-sheets/hts-section-301-ai-audit-3000.csv`](./templates/google-sheets/hts-section-301-ai-audit-3000.csv) (or download [`/packs/sample-sheets-ai-3000-hts-triage.csv`](https://source.agiscorecard.com/packs/sample-sheets-ai-3000-hts-triage.csv)) into Google Sheets.
+2. In Column `H2`, enter `=AI(G2)` and drag/fill across your PO sheet (Google Sheets `Fill with Gemini` processes up to **3,000 cells per request** with clickable cell-level web citations on Google AI Pro/Ultra & Workspace Business/Enterprise Standard/Plus).
+3. Need all 31 verified USITC HTS8 + Section 301 + CPSC recall CSV/JSON benchmarks (`$29`) or a 50-SKU custom catalog compiler (`$39`)? Unlock instantly at [`https://source.agiscorecard.com/packs`](https://source.agiscorecard.com/packs).
 
 ## Latest Free 10-SKU Snapshot (`2026-W52`)
 

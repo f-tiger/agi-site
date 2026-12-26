@@ -231,7 +231,14 @@ Open, reproducible **China → US landed-cost & regulatory dataset** maintained 
 | `datasets/s301-ladder.json` | `{ladder.get('headings', 0)}` official USITC Chapter 99 subchapter III headings (`{rates_text}` additional duty tiers) | `hts.usitc.gov` REST export (`{ladder.get('generated', '')}`) |
 | `datasets/recalls.json` | 365-day CPSC recall keyword hits across `{len(recalls.get('picks', {}))}` product categories (`{len(recall_hits)}` categories with >=1 hit) | `saferproducts.gov` REST API (`{recalls.get('generated', '')}`) |
 | `datasets/import-rule-changes.json` | `{rules.get('count', 0)}` recent Federal Register documents affecting general US import rules | Federal Register API (`{rules.get('generated', '')}`) |
+| `templates/google-sheets/hts-section-301-ai-audit-3000.csv` | Formula-injection-safe **Google Sheets `Fill with Gemini` & `=AI()` 3,000-SKU bulk tariff triage CSV** (`=AI(G2)` populates up to 3,000 rows per request with clickable cell-level web source citations) | First-party workflow template |
 | `datapackage.json` | Frictionless Open Data Package metadata with SHA-256 checksums | Auto-generated |
+
+## Bulk 3,000-SKU Audit in Google Sheets (`=AI()` + Web Citations)
+
+1. Import [`templates/google-sheets/hts-section-301-ai-audit-3000.csv`](./templates/google-sheets/hts-section-301-ai-audit-3000.csv) (or download [`/packs/sample-sheets-ai-3000-hts-triage.csv`]({SOURCE_BASE}/packs/sample-sheets-ai-3000-hts-triage.csv)) into Google Sheets.
+2. In Column `H2`, enter `=AI(G2)` and drag/fill across your PO sheet (Google Sheets `Fill with Gemini` processes up to **3,000 cells per request** with clickable cell-level web citations on Google AI Pro/Ultra & Workspace Business/Enterprise Standard/Plus).
+3. Need all 31 verified USITC HTS8 + Section 301 + CPSC recall CSV/JSON benchmarks (`$29`) or a 50-SKU custom catalog compiler (`$39`)? Unlock instantly at [`{SOURCE_BASE}/packs`]({SOURCE_BASE}/packs).
 
 ## Latest Free 10-SKU Snapshot (`{latest_week}`)
 
@@ -326,6 +333,17 @@ def export_dataset(site_dir: Path, out_dir: Path) -> dict[str, Any]:
         # Validate JSON integrity
         json.loads(raw.decode("utf-8"))
         write_bytes(f"datasets/{fname}", raw, "json", desc)
+
+    sheets_tpl_src = site_dir / "packs" / "sample-sheets-ai-3000-hts-triage.csv"
+    if sheets_tpl_src.exists():
+        clean_sheets_tpl = sanitize_csv_text(sheets_tpl_src.read_text(encoding="utf-8"))
+        assert not HTS_10_DIGIT_RE.search(clean_sheets_tpl), "Unexpected 10-digit HTS in Sheets =AI() template"
+        write_bytes(
+            "templates/google-sheets/hts-section-301-ai-audit-3000.csv",
+            clean_sheets_tpl.encode("utf-8"),
+            "csv",
+            "Formula-injection-safe Google Sheets =AI() 3,000-SKU China->US HTS8, Section 301 & CPSC recall triage CSV template with cell-level web citation prompts",
+        )
 
     datapackage = {
         "profile": "data-package",

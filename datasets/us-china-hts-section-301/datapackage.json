@@ -87,6 +87,14 @@
       "description": "Federal Register general US import rule changes (last 120 days)",
       "bytes": 25190,
       "sha256": "2687f8ea89c1f754f446f041d8f33e007621a2b6a9b59a8a268c26a742c39f7c"
+    },
+    {
+      "name": "hts-section-301-ai-audit-3000",
+      "path": "templates/google-sheets/hts-section-301-ai-audit-3000.csv",
+      "format": "csv",
+      "description": "Formula-injection-safe Google Sheets =AI() 3,000-SKU China->US HTS8, Section 301 & CPSC recall triage CSV template with cell-level web citation prompts",
+      "bytes": 2227,
+      "sha256": "fd5e951aade8b383722a5e3fb8d958f7ae6952d372fb95bca193793e32fde7f4"
     }
   ]
 }
