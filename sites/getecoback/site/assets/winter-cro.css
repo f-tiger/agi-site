@@ -508,10 +508,15 @@
     line-height: 1.2 !important;
     margin: 6px 0 4px !important;
   }
-  header:has(.eb-kurz-auswahl) .cro-answer {
-    font-size: 0.92rem !important;
-    line-height: 1.35 !important;
+  header:has(.eb-kurz-auswahl) .cro-answer,
+  .winter-hero:has(.eb-kurz-auswahl) .winter-lead,
+  .winter-hero:has(.eb-kurz-auswahl) .winter-note {
+    font-size: 0.88rem !important;
+    line-height: 1.32 !important;
     margin: 4px 0 !important;
+  }
+  .winter-hero:has(.eb-kurz-mjump) .winter-button {
+    display: none !important;
   }
   header:has(.eb-kurz-mjump) .cro-routes {
     flex-wrap: nowrap !important;

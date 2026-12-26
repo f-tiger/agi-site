@@ -836,6 +836,8 @@ MOBILE_JUMP_BY_SLUG: dict[str, tuple[str, str, str, str]] = {
     "heizung-20-qm": ("#eb-models", "↓ Alle 5 Modelle (20 m²)", "ir600", "600 W Paneel prüfen *"),
     "infrarotheizung-watt-rechner": ("#watt-rechner-raumgroesse-und-daemmung-eingeben", "↓ Zum Watt-Rechner", "ir600", "600 W Paneel prüfen *"),
     "heizluefter-stromverbrauch": ("#eb-heater-cost", "↓ Zum Kostenrechner", "stadler-anna", "Heizlüfter prüfen *"),
+    "homeoffice-warm-bleiben": ("#entscheidung", "↓ 4-Schritte-Check", "hd75", "100-W-Wärmedecke prüfen *"),
+    "waesche-trocknen-wohnung": ("#eb-moisture-choice", "↓ Zum Feuchte-Check", "meaco-two-12", "136-W-Entfeuchter prüfen *"),
 }
 
 
