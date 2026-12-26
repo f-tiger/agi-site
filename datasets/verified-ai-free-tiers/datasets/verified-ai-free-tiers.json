@@ -1,0 +1,148 @@
+{
+  "count": 13,
+  "items": [
+    {
+      "category": "coding",
+      "id": "codex",
+      "name": "OpenAI Codex",
+      "operator": "OpenAI",
+      "access_type": "subscription",
+      "status": "reviewed",
+      "checked_at": "2026-10-04",
+      "official_url": "https://developers.openai.com/codex/pricing",
+      "summary_en": "Sign in with your own ChatGPT account and check the plan’s current Codex access."
+    },
+    {
+      "category": "coding",
+      "id": "claude",
+      "name": "Claude Code / Claude",
+      "operator": "Anthropic",
+      "access_type": "subscription",
+      "status": "reviewed",
+      "checked_at": "2026-11-03",
+      "official_url": "https://claude.com/pricing",
+      "summary_en": "Claude Free can be used without a paid subscription in supported regions. Pro, Max and Ultra are auto-renewing paid plans that include Claude Code."
+    },
+    {
+      "category": "coding",
+      "id": "deepseek",
+      "name": "DeepSeek API",
+      "operator": "DeepSeek",
+      "access_type": "compatible",
+      "status": "reviewed",
+      "checked_at": "2026-10-04",
+      "official_url": "https://platform.deepseek.com",
+      "summary_en": "The official Anthropic-compatible API can connect Claude Code to DeepSeek models."
+    },
+    {
+      "category": "coding",
+      "id": "glm",
+      "name": "GLM Coding Plan",
+      "operator": "Zhipu AI",
+      "access_type": "compatible",
+      "status": "reviewed",
+      "checked_at": "2026-10-04",
+      "official_url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
+      "summary_en": "Subscribe to a GLM coding plan and use GLM models in supported tools such as Claude Code."
+    },
+    {
+      "category": "coding",
+      "id": "minimax",
+      "name": "MiniMax Token Plan",
+      "operator": "MiniMax",
+      "access_type": "compatible",
+      "status": "reviewed",
+      "checked_at": "2026-10-04",
+      "official_url": "https://platform.minimax.cn/docs/token-plan/intro",
+      "summary_en": "The former Coding Plan documentation now redirects to Token Plan. Follow each tool’s MiniMax integration guide."
+    },
+    {
+      "category": "coding",
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "operator": "OpenRouter",
+      "access_type": "relay",
+      "status": "pending",
+      "checked_at": "2026-11-03",
+      "official_url": "https://openrouter.ai",
+      "summary_en": "A third-party API aggregation candidate; check model, protocol, region and payment support."
+    },
+    {
+      "category": "coding",
+      "id": "packycode",
+      "name": "PackyCode / PackyAPI",
+      "operator": "Third party",
+      "access_type": "relay",
+      "status": "reviewed",
+      "checked_at": "2026-10-31",
+      "official_url": "https://www.packyapi.com",
+      "summary_en": "The former PackyCode site redirects to PackyAPI; its documentation lists Claude Code and Codex relay integrations."
+    },
+    {
+      "category": "coding",
+      "id": "anyrouter",
+      "name": "AnyRouter (anyrouter.top)",
+      "operator": "Third party",
+      "access_type": "relay",
+      "status": "pending",
+      "checked_at": "2026-11-03",
+      "official_url": "https://anyrouter.top",
+      "summary_en": "A community-mentioned public relay with community adapters for Claude Code and Codex."
+    },
+    {
+      "category": "coding",
+      "id": "88code",
+      "name": "88Code",
+      "operator": "Third party",
+      "access_type": "relay",
+      "status": "pending",
+      "checked_at": "2026-11-03",
+      "official_url": "https://www.88code.ai",
+      "summary_en": "The former 88code.org redirects to 88code.ai; older official documentation lists Claude Code and Codex integrations."
+    },
+    {
+      "category": "coding",
+      "id": "aicodemirror",
+      "name": "AICodeMirror",
+      "operator": "Third party",
+      "access_type": "relay",
+      "status": "reviewed",
+      "checked_at": "2026-10-31",
+      "official_url": "https://www.aicodemirror.ai",
+      "summary_en": "The former .com site redirects to .ai. The public site lists Claude Code and Codex; detailed installation guides require login."
+    },
+    {
+      "category": "coding",
+      "id": "yescode",
+      "name": "YesCode",
+      "operator": "Third party",
+      "access_type": "relay",
+      "status": "pending",
+      "checked_at": "2026-11-03",
+      "official_url": "https://co.yes.vg",
+      "summary_en": "Community discussions cover its relay; indexed provider pages list Claude Code, Codex and Gemini integrations."
+    },
+    {
+      "category": "coding",
+      "id": "aigocode",
+      "name": "AIGoCode",
+      "operator": "Third party",
+      "access_type": "relay",
+      "status": "reviewed",
+      "checked_at": "2026-10-31",
+      "official_url": "https://aigocode.com",
+      "summary_en": "Publishes Claude Code and Codex integration guides; current terms explicitly exclude commercial API service for users in mainland China."
+    },
+    {
+      "category": "coding",
+      "id": "duckcoding",
+      "name": "DuckCoding",
+      "operator": "Third party",
+      "access_type": "relay",
+      "status": "pending",
+      "checked_at": "2026-11-03",
+      "official_url": "https://www.duckcoding.ai",
+      "summary_en": "A community-mentioned Claude Code / Codex relay with a current .ai entry; old .com documentation prices are not carried forward."
+    }
+  ]
+}

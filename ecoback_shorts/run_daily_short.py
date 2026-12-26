@@ -470,6 +470,70 @@ def default_pinned_comment(target_url: str, has_calculator: bool = True, short_c
     )
 
 
+BOFU_PUBLISHED_PATH = Path(__file__).resolve().parent.parent / "data" / "youtube-bofu-published.json"
+
+
+def resolve_topic_matched_bofu_video_id(
+    target_url: str,
+    explicit_id: str | None = None,
+    *,
+    ledger_path: Path | None = None,
+) -> str:
+    """Resolve the best topic-matched 16:9 BOFU YouTube video ID from data/youtube-bofu-published.json."""
+    if explicit_id is not None:
+        return str(explicit_id).strip()
+
+    path = ledger_path or BOFU_PUBLISHED_PATH
+    records: list[dict] = []
+    if path.is_file():
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                records = [
+                    r
+                    for r in (raw.get("records") or [])
+                    if isinstance(r, dict)
+                    and re.fullmatch(r"[A-Za-z0-9_-]{6,20}", str(r.get("video_id") or "").strip())
+                ]
+        except Exception:
+            records = []
+
+    if records:
+        norm_target = normalize_url(target_url).lower()
+        # 1. Exact target_guide_url match (newest record wins)
+        for rec in reversed(records):
+            rec_guide = normalize_url(str(rec.get("target_guide_url") or "")).lower()
+            if rec_guide and rec_guide == norm_target:
+                return str(rec["video_id"]).strip()
+
+        # 2. Topic keyword overlap against TOPIC_PRESETS (excluding generic 'hub' unless directly matched)
+        try:
+            from ecoback_shorts.build_hub_video import TOPIC_PRESETS
+
+            best_vid = ""
+            best_score = 0
+            for rec in reversed(records):
+                t_key = str(rec.get("topic") or "").strip()
+                preset = TOPIC_PRESETS.get(t_key) or {}
+                kws = [str(k).lower() for k in (preset.get("match_keywords") or []) if str(k).strip()]
+                score = sum(1 for kw in kws if kw in norm_target)
+                if score > best_score:
+                    best_score = score
+                    best_vid = str(rec["video_id"]).strip()
+            if best_score > 0 and best_vid:
+                return best_vid
+        except Exception:
+            pass
+
+        # 3. Fallback: prefer 'hub' 16:9 bridge video if present, else newest 16:9 BOFU video
+        for rec in reversed(records):
+            if str(rec.get("topic") or "") == "hub":
+                return str(rec["video_id"]).strip()
+        return str(records[-1]["video_id"]).strip()
+
+    return os.environ.get("YOUTUBE_RELATED_VIDEO_ID", "").strip()
+
+
 def ensure_above_fold_description(
     desc: str,
     target_url: str,
@@ -491,9 +555,7 @@ def ensure_above_fold_description(
         else f"📲 Alle Checks{code_tag} & geprüften Geräte aus diesem Short: {BIO_GO_YOUTUBE_URL}"
     )
     header = f"{lead}\n📐 Direkter Fachratgeber: {target_url}"
-    rel_vid = str(
-        related_video_id if related_video_id is not None else os.environ.get("YOUTUBE_RELATED_VIDEO_ID", "")
-    ).strip()
+    rel_vid = resolve_topic_matched_bofu_video_id(target_url, explicit_id=related_video_id)
     if rel_vid and re.fullmatch(r"[A-Za-z0-9_-]{6,20}", rel_vid):
         header = f"{header}\n🎥 Ausführlicher Live-Rechner-Test (klickbare Links): https://www.youtube.com/watch?v={rel_vid}"
     q_clean = re.sub(r"\s+", " ", str(question_lead or "")).strip()

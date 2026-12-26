@@ -1,0 +1,39 @@
+{
+  "profile": "data-package",
+  "name": "ai-agent-workflows-40",
+  "title": "Verified AI Agent Production Workflows & Failure Modes (n=40)",
+  "description": "40 primary-source verified AI agent workflows across coding, DevOps, data, security, and commerce with production failure modes.",
+  "homepage": "https://agiscorecard.com/use-cases.html",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "AGI Scorecard Research",
+      "role": "publisher",
+      "path": "https://agiscorecard.com/use-cases.html"
+    }
+  ],
+  "resources": [
+    {
+      "name": "ai-agent-workflows",
+      "path": "datasets/ai-agent-workflows.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 17279,
+      "hash": "sha256:2847f7e31b5da91cf4230c4767635dfb5b682ce187ba6fdbfcc211a5c43a51c7"
+    },
+    {
+      "name": "use-cases",
+      "path": "datasets/use-cases.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 114063,
+      "hash": "sha256:d4709e9e8a7e0b13f04d71e90164bb281bf9231f46b1f5a7fbd189f9a04c04b3"
+    }
+  ]
+}

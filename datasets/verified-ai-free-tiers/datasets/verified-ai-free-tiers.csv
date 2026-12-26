@@ -1,0 +1,14 @@
+category,id,name,operator,access_type,status,checked_at,official_url,summary_en
+coding,codex,OpenAI Codex,OpenAI,subscription,reviewed,2026-10-04,https://developers.openai.com/codex/pricing,Sign in with your own ChatGPT account and check the plan’s current Codex access.
+coding,claude,Claude Code / Claude,Anthropic,subscription,reviewed,2026-11-03,https://claude.com/pricing,"Claude Free can be used without a paid subscription in supported regions. Pro, Max and Ultra are auto-renewing paid plans that include Claude Code."
+coding,deepseek,DeepSeek API,DeepSeek,compatible,reviewed,2026-10-04,https://platform.deepseek.com,The official Anthropic-compatible API can connect Claude Code to DeepSeek models.
+coding,glm,GLM Coding Plan,Zhipu AI,compatible,reviewed,2026-10-04,https://docs.bigmodel.cn/cn/coding-plan/overview,Subscribe to a GLM coding plan and use GLM models in supported tools such as Claude Code.
+coding,minimax,MiniMax Token Plan,MiniMax,compatible,reviewed,2026-10-04,https://platform.minimax.cn/docs/token-plan/intro,The former Coding Plan documentation now redirects to Token Plan. Follow each tool’s MiniMax integration guide.
+coding,openrouter,OpenRouter,OpenRouter,relay,pending,2026-11-03,https://openrouter.ai,"A third-party API aggregation candidate; check model, protocol, region and payment support."
+coding,packycode,PackyCode / PackyAPI,Third party,relay,reviewed,2026-10-31,https://www.packyapi.com,The former PackyCode site redirects to PackyAPI; its documentation lists Claude Code and Codex relay integrations.
+coding,anyrouter,AnyRouter (anyrouter.top),Third party,relay,pending,2026-11-03,https://anyrouter.top,A community-mentioned public relay with community adapters for Claude Code and Codex.
+coding,88code,88Code,Third party,relay,pending,2026-11-03,https://www.88code.ai,The former 88code.org redirects to 88code.ai; older official documentation lists Claude Code and Codex integrations.
+coding,aicodemirror,AICodeMirror,Third party,relay,reviewed,2026-10-31,https://www.aicodemirror.ai,The former .com site redirects to .ai. The public site lists Claude Code and Codex; detailed installation guides require login.
+coding,yescode,YesCode,Third party,relay,pending,2026-11-03,https://co.yes.vg,"Community discussions cover its relay; indexed provider pages list Claude Code, Codex and Gemini integrations."
+coding,aigocode,AIGoCode,Third party,relay,reviewed,2026-10-31,https://aigocode.com,Publishes Claude Code and Codex integration guides; current terms explicitly exclude commercial API service for users in mainland China.
+coding,duckcoding,DuckCoding,Third party,relay,pending,2026-11-03,https://www.duckcoding.ai,A community-mentioned Claude Code / Codex relay with a current .ai entry; old .com documentation prices are not carried forward.

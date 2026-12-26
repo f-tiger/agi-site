@@ -1,0 +1,39 @@
+{
+  "profile": "data-package",
+  "name": "verified-ai-free-tiers",
+  "title": "Verified AI Free Tiers & Developer Quota Benchmark Dataset",
+  "description": "First-party verified directory of official AI coding, LLM, image, and developer free tiers.",
+  "homepage": "https://baipiaoji.com/en/",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "BaiPiaoJi Open Quota Lab",
+      "role": "publisher",
+      "path": "https://baipiaoji.com/en/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "verified-ai-free-tiers",
+      "path": "datasets/verified-ai-free-tiers.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 2794,
+      "hash": "sha256:b4f3a40ab2cdd35e995940b61997d8b42d48245b17e8fad47ebdb55a917f9987"
+    },
+    {
+      "name": "verified-ai-free-tiers",
+      "path": "datasets/verified-ai-free-tiers.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 5343,
+      "hash": "sha256:362eafe376f50deb6ec1c5acd4a78b30bdc2c8d9028a1439b3571ac6703fc864"
+    }
+  ]
+}

@@ -45,8 +45,8 @@
       "path": "datasets/sample-2026-W52.csv",
       "format": "csv",
       "description": "Free 10-SKU public sample (sample-2026-W52) with 1688 FOB bands, landed cost, candidate HTS8 & CPSC recalls",
-      "bytes": 2321,
-      "sha256": "7a903479568ada85f361d6b5fe21709da7f92842f4b2e2465283969a06451cc7"
+      "bytes": 2563,
+      "sha256": "7182d0153ba406b87bf654fa5d39b6ded92d7d28ca6cf8e886b79cccb3cb8fc5"
     },
     {
       "name": "tariff-history",
@@ -54,7 +54,7 @@
       "format": "csv",
       "description": "Longitudinal weekly tariff & landed-cost tracker across all public categories",
       "bytes": 7393,
-      "sha256": "55ebc3a0b2819535ff6bb5dd086f3b7e9548be8adb480377d18529ff699759b5"
+      "sha256": "49c0c430a8c8f159c3b300da2999e01a305c6baea8a28c27ef63b6818be79dd5"
     },
     {
       "name": "duty-stack",

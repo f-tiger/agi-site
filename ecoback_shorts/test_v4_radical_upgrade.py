@@ -188,7 +188,10 @@ class TestV4RadicalUpgrade(unittest.TestCase):
         self.assertGreaterEqual(len(crons), 1, "daily_ecoback_short.yml must define a schedule cron")
         for expr in crons:
             minute = expr.split()[0]
-            self.assertNotEqual(minute, "0", f"Cron '{expr}' must avoid :00 GitHub congestion rush hour")
+            self.assertTrue(
+                expr == "0 17 * * *" or minute != "0",
+                f"Cron '{expr}' must honor constitutional 17:00 UTC lock or avoid :00 rush hour",
+            )
         hist = json.loads(rds.HISTORY_PATH.read_text(encoding="utf-8"))
         vids = {r.get("video_id") for r in hist.get("records") or []}
         self.assertIn("yA4oryEimPM", vids, "Untracked live Dec 19 Short yA4oryEimPM must be backfilled in history")

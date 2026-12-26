@@ -1,0 +1,85 @@
+name: OPC Zero-Human Open-Data & 6-Domain Discovery Autopilot
+
+on:
+  schedule:
+    # Mon/Wed/Fri 06:25 UTC (off :00 rush hour; zero-LLM, zero recurring cost, zero human dependency).
+    - cron: '25 6 * * 1,3,5'
+  workflow_dispatch:
+    inputs:
+      force_atomize:
+        description: 'Force rebuild of current ISO week 1-to-N flagship atomizer pack'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: opc-zero-human-autopilot
+  cancel-in-progress: false
+
+jobs:
+  run-zero-human-autopilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run zero-human autopilot selftests
+        run: |
+          PYTHONPATH=. python3 -m unittest tools/fleet/test_opc_zero_human_autopilot.py
+          PYTHONPATH=. python3 tools/fleet/opc_zero_human_autopilot.py --selftest
+          PYTHONPATH=. python3 tools/fleet/opc_content_atomizer.py --selftest
+
+      - name: Export 5 DR96 datasets, compile weekly 1-to-N pack, push 6-domain delta IndexNow + WebSub & grade experiments
+        env:
+          PYTHONPATH: .
+          FORCE_ATOMIZE: ${{ inputs.force_atomize || 'false' }}
+        run: |
+          EXTRA=()
+          if [ "$FORCE_ATOMIZE" = "true" ]; then
+            EXTRA+=(--force-atomize)
+          fi
+          python3 tools/fleet/opc_zero_human_autopilot.py --write --push-network "${EXTRA[@]}"
+
+      - name: Commit updated datasets, atomizer pack & 6-domain IndexNow ledger ([skip ci])
+        run: |
+          set -euo pipefail
+          git add datasets/ data/opc-atomizer-packs/ data/autopilot/six-domain-indexnow-ledger.json data/opc-experiment-ledger.jsonl docs/opc-experiment-ledger.md
+          if git diff --cached --quiet; then
+            echo "No autopilot file diffs to commit."
+            exit 0
+          fi
+          git stash push --keep-index -m "autopilot-temp" >/dev/null 2>&1 || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(autopilot): autonomous DR96 open-data, 1-to-N atomizer & 6-domain delta IndexNow sync [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              break
+            fi
+            sleep $((attempt * 3))
+          done
+
+      - name: Publish/update weekly CC-BY-4.0 DR96 Open-Data GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ISO_TAG="datasets-$(date -u +%G-W%V)"
+          ZIP_PATH="/tmp/${ISO_TAG}-cc-by-4.0.tar.gz"
+          tar -czf "$ZIP_PATH" datasets/
+          NOTES="Autonomous CC-BY-4.0 Open Benchmark & Compliance Dataset Bundle (${ISO_TAG}) across SourceRadar (US-China HTS Section 301), TheDollScout (28-Series Pull Odds), EcoBack DE (10C Basement Dehumidifier 3-Yr TCO), AGI Scorecard (40 Production Agent Workflows), and BaiPiaoJi (Verified AI Free Tiers)."
+          if gh release view "$ISO_TAG" >/dev/null 2>&1; then
+            gh release upload "$ISO_TAG" "$ZIP_PATH" --clobber
+          else
+            gh release create "$ISO_TAG" "$ZIP_PATH" \
+              --title "CC-BY-4.0 Open Benchmark Datasets (${ISO_TAG})" \
+              --notes "$NOTES"
+          fi

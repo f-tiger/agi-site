@@ -61,6 +61,7 @@ export const RULE_SPECS = [
       '/use-cases.json', '/use-cases.md', '/use-cases-feed.xml', '/feed.xml',
       '/data.json', '/pricing.md', '/limits.json',
       '/16507d8e1997c4be371f5fbaf7ac1985.txt',
+      '/e8a4f92c1b7d4e6a9c3f0b2d5e7a8c1f.txt',
       '/eff219820305c3a59bff78b81c57ffe9.txt',
       '/dc2860e32f47689a11c7bc07a21f6ffb.txt',
       '/0252657e77641154c50b39045dc829f8.txt',

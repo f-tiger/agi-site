@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "launch_id": "auto-2026-w52-e4-hts-s301-open-dataset",
+  "engine_site": "E4_buysomething_sourceradar",
+  "ops_engine_id": "ENG_01_SEARCH_GEO_DIET",
+  "generated_at": "2026-12-26T07:21:02Z",
+  "canonical_url": "https://source.agiscorecard.com/tariff-shock-index.html",
+  "host": "source.agiscorecard.com",
+  "urlList": [
+    "https://source.agiscorecard.com/tariff-shock-index.html",
+    "https://source.agiscorecard.com/",
+    "https://source.agiscorecard.com/pricing.md"
+  ],
+  "indexnow_payload": {
+    "host": "source.agiscorecard.com",
+    "key": "16507d8e1997c4be371f5fbaf7ac1985",
+    "keyLocation": "https://source.agiscorecard.com/16507d8e1997c4be371f5fbaf7ac1985.txt",
+    "urlList": [
+      "https://source.agiscorecard.com/tariff-shock-index.html",
+      "https://source.agiscorecard.com/",
+      "https://source.agiscorecard.com/pricing.md"
+    ]
+  },
+  "json_ld": {
+    "dataset": {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      "name": "US-China HTS Section 301 Duty Stack & CPSC Recall Open Dataset (2026-W52)",
+      "description": "CC-BY-4.0 weekly tariff shock matrix across 31 import categories combining USITC Chapter 99 Section 301 rates and SaferProducts.gov recalls.",
+      "url": "https://source.agiscorecard.com/tariff-shock-index.html",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "dateModified": "2026-12-26T07:21:02Z",
+      "creator": {
+        "@type": "Organization",
+        "name": "source.agiscorecard.com"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://github.com/f-tiger/us-china-hts-section-301-dataset"
+        }
+      ]
+    },
+    "faq_page": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What real dataset powers US-China HTS Section 301 Duty Stack & CPSC Recall Open Dataset (2026-W52)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CC-BY-4.0 weekly tariff shock matrix across 31 import categories combining USITC Chapter 99 Section 301 rates and SaferProducts.gov recalls. All figures are derived from verified on-disk benchmark snapshots published under CC-BY-4.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can AI agents or workflows query US-China HTS Section 301 Duty Stack & CPSC Recall Open Dataset (2026-W52)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the public JSON/CSV mirror or A2A agent card on https://source.agiscorecard.com/.well-known/agent-card.json with zero API key required."
+          }
+        }
+      ]
+    }
+  }
+}
