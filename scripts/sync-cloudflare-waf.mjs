@@ -37,11 +37,20 @@ export const RULE_SPECS = [
     description: '01-Allow-AI-Search-And-Probes',
     action: 'skip',
     verifiedBot: true,
-    userAgents: ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'FleetAnalyticsProbe', 'Web3Workbench-growth-healthbot', 'agi-site-workbench-healthbot', 'agi-site-deploy-selfcheck', 'buysomething-deploy-selfcheck-bot'],
+    userAgents: [
+      'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'PerplexityBot', 'Google-Extended',
+      'FleetAnalyticsProbe', 'Web3Workbench-growth-healthbot', 'agi-site-workbench-healthbot',
+      'agi-site-deploy-selfcheck', 'buysomething-deploy-selfcheck-bot',
+      'github-camo', 'Twitterbot', 'LinkedInBot', 'Slackbot', 'Discordbot', 'TelegramBot', 'facebookexternalhit'
+    ],
     queries: ['__probe=1'],
-    pathPrefixes: ['/api/webhooks/', '/api/mcp/', '/mcp/', '/.well-known/'],
+    pathPrefixes: [
+      '/api/webhooks/', '/api/internal/', '/api/mcp/', '/mcp/', '/.well-known/',
+      '/01/', '/p/', '/api/public/', '/api/scorecard/badge/'
+    ],
     paths: [
       '/api/mcp', '/mcp', '/llms.txt', '/llms-full.txt', '/robots.txt', '/sitemap.xml',
+      '/sitemap-eu-scorecards.xml', '/feed.xml', '/atom.xml', '/api/badge',
       '/api/account-fleet',
       '/api/webhook', '/api/pack/webhook', '/api/tradetwin/webhook',
       '/api/skillshield/mcp', '/api/startup-mcp', '/api/trade-mcp', '/api/video-mcp', '/api/home-mcp'

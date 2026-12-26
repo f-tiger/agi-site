@@ -41,8 +41,17 @@ test('evaluation order: verified bots and probes skip, scanners block, legacy/cl
   assert.equal(evaluate({ua: 'Mozilla/5.0 FleetAnalyticsProbe/1.0 (release verification)', asn: 396982}), 'skip');
   assert.equal(evaluate({ua: MAC, query: 'x=1&__probe=1', asn: 16509}), 'skip');
   assert.equal(evaluate({ua: 'GPTBot/1.2', path: '/wp-login.php'}), 'skip', 'first match wins (documented spoofing limit)');
-  for (const path of ['/mcp', '/mcp/v1', '/api/mcp', '/api/skillshield/mcp', '/api/tradetwin/webhook', '/api/pack/webhook', '/api/webhook', '/api/webhooks/creem', '/.well-known/mcp.json', '/llms.txt']) {
+  for (const path of [
+    '/mcp', '/mcp/v1', '/api/mcp', '/api/skillshield/mcp', '/api/tradetwin/webhook', '/api/pack/webhook',
+    '/api/webhook', '/api/webhooks/creem', '/.well-known/mcp.json', '/llms.txt',
+    '/sitemap-eu-scorecards.xml', '/feed.xml', '/atom.xml', '/api/badge',
+    '/api/scorecard/badge/shengmilo-bikes.com.svg', '/api/public/fleet-promo-feed',
+    '/01/04012345678903/21/SN01', '/p/brand/sku', '/api/internal/gtm-telemetry'
+  ]) {
     assert.equal(evaluate({ua: '', path, asn: 16509}), 'skip', path);
+  }
+  for (const ua of ['github-camo (a1b2c3d4)', 'Twitterbot/1.0', 'LinkedInBot/1.0', 'Slackbot-LinkExpanding 1.0', 'Discordbot/2.0', 'TelegramBot (like TwitterBot)', 'facebookexternalhit/1.1']) {
+    assert.equal(evaluate({ua, path: '/vs/profound', asn: 16509}), 'skip', ua);
   }
   for (const ua of ['', 'Mozilla/5.0 HeadlessChrome/131.0', 'python-requests/2.32', 'Go-http-client/1.1', 'Scrapy/2.11', 'Mozilla/5.0 (compatible; Bytespider)', 'PetalBot']) assert.equal(evaluate({ua}), 'block', ua);
   for (const path of ['/wp-admin/', '/index.php', '/.env', '/.git/config']) assert.equal(evaluate({ua: MAC, path}), 'block', path);

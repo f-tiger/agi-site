@@ -47,7 +47,7 @@ jobs:
             --write-digest data/community-combat-digest.json \
             --write-markdown docs/opc-community-combat-card.md || echo "Non-fatal: keeping last-good community-combat-digest.json"
           python3 tools/fleet/opc_chairman_20min_ammo.py --selftest
-          python3 tools/fleet/opc_chairman_20min_ammo.py --live-scan --write || python3 tools/fleet/opc_chairman_20min_ammo.py --offline --write
+          python3 tools/fleet/opc_chairman_20min_ammo.py --live-scan --auto-indexnow --write || python3 tools/fleet/opc_chairman_20min_ammo.py --offline --write
 
       - name: Commit refreshed GA4-First v2 daily operator truth & 20-min ammo pack [skip ci]
         run: |

@@ -8097,6 +8097,23 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
     if(!cleanOrigin||!targetEl)return;
     var hostLabel='';
     try{hostLabel=new URL(cleanOrigin).hostname.replace(/^www\\./,'');}catch(e){return;}
+    function appendInlinePreflightCta(label){
+      var actionRow=document.createElement('div');
+      actionRow.style.marginTop='8px';
+      actionRow.style.display='flex';
+      actionRow.style.flexWrap='wrap';
+      actionRow.style.gap='8px';
+      var inlineLink=document.createElement('a');
+      inlineLink.id='livePreflightInlineCta';
+      inlineLink.className='receipt-btn-secondary';
+      inlineLink.href=(ctaBtnEl&&ctaBtnEl.href)||(SR_BASE_POST+'&url='+encodeURIComponent(cleanOrigin));
+      inlineLink.target='_blank';
+      inlineLink.rel='noopener';
+      inlineLink.setAttribute('data-siteready-cta','bpj_submit_inline');
+      inlineLink.textContent=label;
+      actionRow.appendChild(inlineLink);
+      targetEl.appendChild(actionRow);
+    }
     targetEl.className='receipt-diag-box';
     targetEl.hidden=false;
     targetEl.textContent=ZH
@@ -8106,9 +8123,13 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
       .then(function(r){return r.json().catch(function(){return{ok:false}})})
       .then(function(d){
         if(!d||!d.ok){
-          targetEl.textContent=ZH
+          targetEl.textContent='';
+          var fallbackLine=document.createElement('div');
+          fallbackLine.textContent=ZH
             ?('💡 已为 '+hostLabel+' 准备好无障碍合规（WCAG 2.2 AA）与 Nov 2026 llms.txt v2.1 免费预检报告：')
             :('💡 Free WCAG 2.2 AA & Nov 2026 llms.txt v2.1 preflight report is ready for '+hostLabel+':');
+          targetEl.appendChild(fallbackLine);
+          appendInlinePreflightCta(ZH?'🔍 免费查看官网预检报告 ↗':'🔍 View free site preflight report ↗');
           return;
         }
         if(!qaVisit&&window.bpjEv)bpjEv('biz','/biz/preflight/ok');
@@ -8116,9 +8137,10 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
         var passed=Number(d.passedChecks)||0, total=Number(d.totalChecks)||6;
         var hasLlms=d.hasNativeLlmsTxt===true, missingLlms=d.hasNativeLlmsTxt===false;
         var totalIssues=errs+warns+(missingLlms?1:0);
-        if(ctaBtnEl)ctaBtnEl.textContent=formatPreflightButtonLabel(totalIssues);
+        var btnLabel=formatPreflightButtonLabel(totalIssues);
+        if(ctaBtnEl)ctaBtnEl.textContent=btnLabel;
         var sideBtn=document.getElementById('submitPreflightCta');
-        if(sideBtn)sideBtn.textContent=formatPreflightButtonLabel(totalIssues);
+        if(sideBtn)sideBtn.textContent=btnLabel;
 
         var isAllClean=(errs===0&&warns===0&&hasLlms);
         targetEl.className=isAllClean?'receipt-diag-box is-clean':'receipt-diag-box';
@@ -8162,6 +8184,7 @@ curl -s 'https://baipiaoji.com/api/limits?slug=kimi'              # ${zh ? '这�
             :('• WCAG 2.2 AA / EU BFSG DOM Compliance: ✅ Passed '+passed+'/'+total+' automated DOM checks with 0 errors');
         }
         targetEl.appendChild(row2);
+        appendInlinePreflightCta(btnLabel);
       })
       .catch(function(){
         targetEl.hidden=true;

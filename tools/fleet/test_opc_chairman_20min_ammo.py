@@ -157,6 +157,41 @@ class TestOpcChairman20MinAmmo(unittest.TestCase):
         for token in ("273", "202", "177", "92.7%", "10.9%", "74.8%", "3686"):
             self.assertIn(token, combined, f"Expected verbatim benchmark token {token} in native posts")
 
+    def test_autonomous_indexnow_filters_noindex_and_negative_icp(self) -> None:
+        captured: dict[str, object] = {}
+
+        def fake_post(endpoint: str, body: bytes, headers: dict[str, str]) -> int:
+            captured["endpoint"] = endpoint
+            captured["payload"] = json.loads(body.decode("utf-8"))
+            captured["headers"] = headers
+            return 202
+
+        mixed_urls = [
+            "https://siteready.agiscorecard.com/benchmark",
+            "https://siteready.agiscorecard.com/vs/profound",
+            "https://siteready.agiscorecard.com/scorecard/eu-audit/shengmilo-bikes.com",
+            "https://siteready.agiscorecard.com/01/04012345678903/21/SN01",
+            "https://siteready.agiscorecard.com/p/brand/sku",
+            "https://siteready.agiscorecard.com/workspace",
+            "https://siteready.agiscorecard.com/benchmark?ci_audit=1",
+            "https://baipiaoji.com/",
+        ]
+        res = ammo.submit_siteready_indexnow(mixed_urls, post_fn=fake_post)
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["http_status"], 202)
+        self.assertEqual(res["submitted_count"], 2)
+        payload = captured["payload"]
+        assert isinstance(payload, dict)
+        self.assertEqual(payload["host"], "siteready.agiscorecard.com")
+        self.assertEqual(
+            payload["urlList"],
+            [
+                "https://siteready.agiscorecard.com/benchmark",
+                "https://siteready.agiscorecard.com/vs/profound",
+            ],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
+
