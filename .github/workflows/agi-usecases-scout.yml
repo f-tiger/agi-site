@@ -41,7 +41,7 @@ jobs:
           git checkout -B "$BRANCH"
           git add sites/agiscorecard/data/use-cases-candidates.json
           git commit -m "chore(agiscorecard): queue verified AI agent use-case candidates for review [skip ci]"
-          git push --force-with-lease origin "$BRANCH"
+          git push --force origin "$BRANCH"
           if ! gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q '[0-9]'; then
             gh pr create --base main --head "$BRANCH" \
               --title "chore(agiscorecard): New primary-source AI agent use-case candidates" \
