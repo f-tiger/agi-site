@@ -1,10 +1,36 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "note": "官方来源页令牌集合连续两日与基线不同 = 漂移确认。只是「该去核」的信号,不是事实;limits.checked 推进到确认日后自动撤下。",
-  "fetched_ok": 106,
-  "fetched_fail": 21,
-  "pending": 11,
+  "fetched_ok": 105,
+  "fetched_fail": 22,
+  "pending": 8,
   "items": [
+    {
+      "slug": "deepl",
+      "url": "https://www.deepl.com/pricing",
+      "confirmed": "2026-12-26",
+      "first_seen": "2026-12-25",
+      "added": [
+        "21b"
+      ],
+      "removed": [
+        "1mb"
+      ],
+      "checked_then": "2026-09-21"
+    },
+    {
+      "slug": "elevenlabs",
+      "url": "https://elevenlabs.io/pricing",
+      "confirmed": "2026-12-26",
+      "first_seen": "2026-12-25",
+      "added": [],
+      "removed": [
+        "10minutes",
+        "250seconds",
+        "5minutes"
+      ],
+      "checked_then": "2026-08-02"
+    },
     {
       "slug": "ollama",
       "url": "https://github.com/ollama/ollama",
@@ -132,24 +158,6 @@
         "8m"
       ],
       "checked_then": "2026-08-03"
-    },
-    {
-      "slug": "deepl",
-      "url": "https://www.deepl.com/pricing",
-      "confirmed": "2026-12-23",
-      "first_seen": "2026-12-22",
-      "added": [
-        "1k",
-        "1mb",
-        "3gb"
-      ],
-      "removed": [
-        "0k",
-        "211m",
-        "80m",
-        "86b"
-      ],
-      "checked_then": "2026-09-21"
     },
     {
       "slug": "framer",
@@ -332,21 +340,6 @@
       ],
       "removed": [],
       "checked_then": "2026-08-04"
-    },
-    {
-      "slug": "elevenlabs",
-      "url": "https://elevenlabs.io/pricing",
-      "confirmed": "2026-12-19",
-      "first_seen": "2026-12-18",
-      "added": [
-        "10minutes",
-        "250seconds",
-        "5minutes"
-      ],
-      "removed": [
-        "$990,"
-      ],
-      "checked_then": "2026-08-02"
     },
     {
       "slug": "cerebras",

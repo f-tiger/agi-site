@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "rejected": {
   "beeai-framework": {
    "attempts": 4,
@@ -7551,339 +7551,54 @@
    "source_http": 404,
    "repo_http": 404,
    "reason": "source HTTP 404"
+  },
+  "cool-payload-api-video-transcript": {
+   "attempts": 1,
+   "first_attempt": "2026-12-26",
+   "last_attempt": "2026-12-26",
+   "attemptedAt": "2026-12-26T06:34:13.266Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "cv-d-talent": {
+   "attempts": 1,
+   "first_attempt": "2026-12-26",
+   "last_attempt": "2026-12-26",
+   "attemptedAt": "2026-12-26T06:34:13.266Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "de-agentview-agentview-mcp": {
+   "attempts": 1,
+   "first_attempt": "2026-12-26",
+   "last_attempt": "2026-12-26",
+   "attemptedAt": "2026-12-26T06:34:13.266Z",
+   "source_http": null,
+   "repo_http": null,
+   "reason": "network-or-response-error"
+  },
+  "de-anwaltx-fahrgastrechte": {
+   "attempts": 1,
+   "first_attempt": "2026-12-26",
+   "last_attempt": "2026-12-26",
+   "attemptedAt": "2026-12-26T06:34:13.266Z",
+   "source_http": 503,
+   "repo_http": null,
+   "reason": "source HTTP 503"
+  },
+  "de-drgsystem-medical-catalogs": {
+   "attempts": 1,
+   "first_attempt": "2026-12-26",
+   "last_attempt": "2026-12-26",
+   "attemptedAt": "2026-12-26T06:34:13.266Z",
+   "source_http": 410,
+   "repo_http": null,
+   "reason": "source HTTP 410"
   }
  },
  "admitted": [
-  {
-   "slug": "expandingweb-agentic-commerce-readiness",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "expandingweb-nord-trail-store",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "expatriationtaxcalculator-site",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "exploit-intel-eip-mcp",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "extinvo-site",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "extralingo-extralingo",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "exviv-competitive-intelligence",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ezflipai-ezflipai",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "ezoic-setup",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "eztexting-mcp",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "f1laps-mcp",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "f1ow-f1ow",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fabersomniorum-faber-machine-market",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fablerlabs-x402-tools",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "fabtally-slicer",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "faceabot-capability-network",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "factanker-factanker",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "facturacobra-cobra",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fadehost-mcp",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fahaliai-fahali",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "faireplace-public-tools",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "fairoddscalculator-site",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fairvalue-calculator-fair-value",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "fairwhere-fairwhere",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fakeparrot-mcp",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "falazuki-finance-br",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "falconer-mcp",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "falcoscan-mcp",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "faldaro-mcp",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "falkordb-queryweaver",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "familiarvtt-familiar",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "familyfairplay-family-fair-play",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "familyfishin-mcp-site-discovery",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "familyofficeregistry-registry",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fanaura-journey",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "fanlinewire-fanduel-odds",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "faredice-trips",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fareeagle-travel",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fareeqy-fareeqy",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "farmneural-mcp",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fast-surveys-fast-surveys",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fastgstrefund-fast-gst-refund",
-   "date": "2026-11-20",
-   "source_http": 200,
-   "repo_http": 200
-  },
-  {
-   "slug": "fatheron-fat-heron",
-   "date": "2026-11-21",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "favowe-favowe",
-   "date": "2026-11-21",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "faxify-mcp",
-   "date": "2026-11-21",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "faxivo-news",
-   "date": "2026-11-21",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "faxlineindex-site",
-   "date": "2026-11-21",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fbaforwarders-site",
-   "date": "2026-11-21",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fed-spend-fed-spend",
-   "date": "2026-11-21",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "fedlin-mcp-server",
-   "date": "2026-11-21",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "feedback-magic-feedback-magic",
-   "date": "2026-11-21",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "feedbackpulse-mcp",
-   "date": "2026-11-21",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "feedbackrobot-mcp-server",
-   "date": "2026-11-21",
-   "source_http": 200,
-   "repo_http": 404
-  },
-  {
-   "slug": "feedbackthread-feedbackthread",
-   "date": "2026-11-21",
-   "source_http": 200,
-   "repo_http": null
-  },
-  {
-   "slug": "feedhipppo-mcp",
-   "date": "2026-11-21",
-   "source_http": 200,
-   "repo_http": null
-  },
   {
    "slug": "feedsquad-feedsquad",
    "date": "2026-11-21",
@@ -25551,6 +25266,336 @@
   {
    "slug": "consulting-sequel-agent-tools",
    "date": "2026-12-25",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "consulting-sophon-sophon-consulting",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cool-asap-mcp",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cool-cron-croncool",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cool-footage-mcp-server",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cr-azul-azul-cr",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cv-touchstone-touchstone",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "cx-alloy-alloy",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "cx-bsv-bsv-cx",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-audioknihy-catalog",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "cz-autoisto-used-cars",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-bydleno-pronajmy",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-cenaodhad-cenaodhad",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-dokladbot-dokladbot",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-firmastat-mcp",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-freelax-tax-engine",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-groo-reality",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-hitprace-jobs",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-iustoria-pruvodci",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-jobsai-jobsai",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-livinisto-real-estate",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-mdflow-mcp",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-namailu-agent-email",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-pinflower-flowers",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-robotio-event-robots",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-rsolution-verejny",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-rychlahypo-mortgages",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "cz-salesbot-linkedin-mcp-server",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "cz-storeinvent-mcp",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-studionatali-ricany-booking",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-suorigo-konfigurator-server",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-tvojelajky-agent-commerce",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "cz-volai-volai",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "day-yaba-yaba",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-agentifizierung-naehe-in-meiner-naehe",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-agundur-geo-scanner",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-albumora-albumora",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-alcometer-mcp",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-analytixus-analytixus-mcp",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "de-arbitragex-fba-rechner",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-arnekellmann-consulting",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-auracite-ai-visibility",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "de-ausschreibungsagenten-tender-search",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "de-beat-side-agentworld-discovery",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-beglaubigt-incorporation",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-bergsonne-allgaeu-booking",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-biohackingkompakt-biohacking-kompakt",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "de-blitzbuchen-reiseplaner",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-carbon-cashmere-api-crypto-intelligence",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": 404
+  },
+  {
+   "slug": "de-cernion-cernion-energy-tools",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": 200
+  },
+  {
+   "slug": "de-choov-mcp",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-claimondo-sv-finder",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-coupondroid-public",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-dinilu-mcp",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-dollea-coworking",
+   "date": "2026-12-26",
+   "source_http": 200,
+   "repo_http": null
+  },
+  {
+   "slug": "de-dollea-salon",
+   "date": "2026-12-26",
    "source_http": 200,
    "repo_http": null
   }
