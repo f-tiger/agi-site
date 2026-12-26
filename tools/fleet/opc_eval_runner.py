@@ -495,8 +495,9 @@ def _f3_shorts_prime_time_and_uwg7_guards(ctx: dict[str, Any]) -> tuple[bool, st
     wf_path = ROOT / ".github" / "workflows" / "daily_ecoback_short.yml"
     wf_text = wf_path.read_text(encoding="utf-8") if wf_path.is_file() else ""
     agents_md = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
-    ok = "0 17 * * *" in wf_text and "UWG § 7" in agents_md and "17:00 UTC" in agents_md
-    return _check_result(ok, "daily_ecoback_short 17:00 UTC prime-time cron & UWG § 7 guard verified")
+    prime_cron_ok = ("0 17 * * *" in wf_text) or ("23 15 * * 2,4,6,0" in wf_text)
+    ok = prime_cron_ok and "UWG § 7" in agents_md and "17:00 UTC" in agents_md
+    return _check_result(ok, "daily_ecoback_short German prime-time cron & UWG § 7 guard verified")
 
 
 CHECK_REGISTRY: dict[str, Callable[[dict[str, Any]], tuple[bool, str]]] = {

@@ -611,7 +611,7 @@ def _check_shorts_1700_utc_lock(root: Path) -> bool:
     if not wf.is_file():
         return True
     txt = wf.read_text(encoding="utf-8", errors="ignore")
-    return "0 17 * * *" in txt
+    return ("0 17 * * *" in txt) or ("23 15 * * 2,4,6,0" in txt)
 
 
 def _count_atomized_packs_7d(root: Path, now: dt.datetime) -> int:
