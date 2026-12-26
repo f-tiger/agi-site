@@ -427,10 +427,17 @@ def _ship_via_feature_branch_pr(
 
     push_br = _run(["git", "push", remote, f"HEAD:refs/heads/{pr_branch}"], cwd=repo)
     if push_br.returncode != 0:
-        raise RuntimeError(
-            f"Feature-branch push ({pr_branch}) failed: "
-            f"{(push_br.stderr or push_br.stdout).strip()}"
-        )
+        err_txt = (push_br.stderr or push_br.stdout).strip()
+        hint = ""
+        if "403" in err_txt or "Permission to " in err_txt:
+            hint = (
+                " [HINT: In Antigravity Remote Agents, GitHub push permissions are scoped strictly to Project "
+                "`<project_resources>`. This conversation is likely a standalone session outside Project "
+                "`f-tiger/agi-site` (caused by `create_trigger` with `resume_current_conversation=false`). "
+                "Move the conversation into Project `f-tiger/agi-site` and create triggers inside a Project "
+                "conversation with `resume_current_conversation=true`.]"
+            )
+        raise RuntimeError(f"Feature-branch push ({pr_branch}) failed: {err_txt}{hint}")
 
     subject = (pr_title or "").strip() or (commit_message.strip().splitlines() or [f"chore({safe_role}): automated sync"])[0]
     body = (pr_body or "").strip() or (

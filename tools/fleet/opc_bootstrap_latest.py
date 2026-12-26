@@ -327,11 +327,36 @@ def bootstrap_role(role: str, *, allow_network: bool = True, check_gate: bool = 
     for rname in COMPANION_REPOS:
         rpath = ROOT if rname == "agi-site" else (WORKSPACE_OWNER_DIR / rname)
         state = _sync_mounted_repo(rpath, allow_network=allow_network)
-        if not state["mounted"] and rname in ("evolutionary-furnace", "siteready-cloud-private"):
+        if not state["mounted"] and allow_network and gh_auth_ok:
+            rem_sha = _probe_remote_repo_head(f"f-tiger/{rname}", allow_network=allow_network)
+            if rem_sha is not None:
+                try:
+                    WORKSPACE_OWNER_DIR.mkdir(parents=True, exist_ok=True)
+                    cl = subprocess.run(
+                        ["gh", "repo", "clone", f"f-tiger/{rname}", str(rpath), "--", "--depth=50"],
+                        capture_output=True,
+                        timeout=45,
+                        check=False,
+                    )
+                    if cl.returncode == 0 and (rpath / ".git").exists():
+                        state = _sync_mounted_repo(rpath, allow_network=False)
+                        state["auto_cloned"] = True
+                except Exception:
+                    pass
+            if not state["mounted"]:
+                state["remote_gh_api_head_sha"] = rem_sha
+                state["remote_reachable"] = rem_sha is not None
+        elif not state["mounted"] and rname in ("evolutionary-furnace", "siteready-cloud-private"):
             rem_sha = _probe_remote_repo_head(f"f-tiger/{rname}", allow_network=allow_network)
             state["remote_gh_api_head_sha"] = rem_sha
             state["remote_reachable"] = rem_sha is not None
         repo_states[rname] = state
+
+    private_ok = any(
+        bool(repo_states.get(priv, {}).get("mounted")) or bool(repo_states.get(priv, {}).get("remote_reachable"))
+        for priv in ("evolutionary-furnace", "siteready-cloud-private")
+    )
+    project_scope_ok = True if not allow_network else private_ok
 
     furnace_meta = furnace_v3.load_latest_furnace_runtime(
         force_offline=not allow_network,
@@ -360,6 +385,7 @@ def bootstrap_role(role: str, *, allow_network: bool = True, check_gate: bool = 
         "bootstrap_protocol": "EVERGREEN_VERSION_AGNOSTIC_LATEST_MAIN",
         "role": role,
         "gh_auth_ok": gh_auth_ok,
+        "project_scope_ok": project_scope_ok,
         "active_charter_id": charter_id,
         "moss_governance_mode": moss_mode,
         "furnace_runtime": furnace_meta,
@@ -375,6 +401,13 @@ def bootstrap_role(role: str, *, allow_network: bool = True, check_gate: bool = 
             ),
         },
     }
+    if not project_scope_ok:
+        manifest["project_scope_warning"] = (
+            "STANDALONE_CONVERSATION_OUTSIDE_PROJECT: Private companion repos returned HTTP 403, meaning this "
+            "conversation is NOT attached to Project 'f-tiger/agi-site' (<project_resources>) and `git push` will "
+            "fail with HTTP 403. Recreate scheduled triggers inside Project 'f-tiger/agi-site' with "
+            "`resume_current_conversation=true` (or move this conversation via `move_conversation_to_project`)."
+        )
     if check_gate:
         manifest["step0_execution_permit"] = evaluate_step0_execution_permit(role, now_utc=ref_now)
     return manifest
