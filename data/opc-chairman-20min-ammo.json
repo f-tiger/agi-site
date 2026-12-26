@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T15:02:01Z",
+  "generated_at": "2026-12-26T02:32:17Z",
   "mode": "read_only_human_review",
   "auto_post_allowed": false,
   "de_uwg_section_7_cold_email_allowed": false,
   "negative_icp_22_giants_blocked": true,
   "scan_mode": "live_http",
-  "days_until_eu_battery_dpp_2027_02_18": 55,
+  "days_until_eu_battery_dpp_2027_02_18": 54,
   "spearhead_engine": "E2_siteready_b2b",
   "hibernated_engines": [
     "E1_getecoback_de_au",
@@ -15,12 +15,12 @@
     "E5_baipiaoji"
   ],
   "north_star_scoreboard": {
-    "ga4_generated_at": "2026-12-25T11:30:13Z",
-    "d1_ext_users": 6,
-    "w7_ext_users": 26,
-    "m28_ext_users": 45,
-    "sr_audit_viewed_28d": 26,
-    "sr_audit_engaged_28d": 8,
+    "ga4_generated_at": "2026-12-26T02:32:09Z",
+    "d1_ext_users": 9,
+    "w7_ext_users": 32,
+    "m28_ext_users": 54,
+    "sr_audit_viewed_28d": 30,
+    "sr_audit_engaged_28d": 12,
     "sr_pricing_cta_clicked_28d": 1,
     "creem_settled_usd": 0.0,
     "stage_targets_30d": {
@@ -31,42 +31,39 @@
   },
   "slot_a_10min_pre_scanned_teardowns": [
     {
-      "target_id": "agency-uk-bao",
-      "name": "By Association Only (UK Luxury Shopify Plus Agency)",
-      "target_url": "https://byassociationonly.com",
-      "domain": "byassociationonly.com",
-      "jurisdiction": "UK",
+      "target_id": "agency-nl-askphill",
+      "name": "Ask Phill (Amsterdam Shopify Plus Agency)",
+      "target_url": "https://askphill.com",
+      "domain": "askphill.com",
+      "jurisdiction": "NL",
       "wedge": "AGENCY_1_TO_30_EAA_AI_SHOPPING",
-      "channel_action": "LinkedIn / X Agency Tech Teardown (Client Portfolio EAA & AI Search Audit)",
+      "channel_action": "LinkedIn / X Peer Note to Agency Tech Lead (Non-DE B2B Partner)",
       "cash_sku": "SiteReady $99 Agency Audit Pack",
-      "discuss_url": "https://byassociationonly.com",
+      "discuss_url": "https://askphill.com",
       "scan_status": "live_http_verified",
       "verified_findings": [
-        "5 anchor link(s) lack descriptive text or `aria-label` (WCAG 2.2 AA 2.4.4 Link Purpose)",
-        "DOM structure exhibits skipped heading hierarchy (<h2> -> <h5>) (WCAG 2.2 AA 1.3.1 / 2.4.6)",
-        "Document lacks a `<main>` structural landmark (WCAG 2.2 AA 2.4.1)"
+        "10 anchor link(s) lack descriptive text or `aria-label` (WCAG 2.2 AA 2.4.4 Link Purpose)",
+        "No detectable Accessibility Statement / EAA / BFSG § 14 link found on initial HTML document"
       ],
-      "zero_reentry_check_url": "https://siteready.agiscorecard.com/check/byassociationonly.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30",
-      "peer_reply_draft": "Quick engineering note while reviewing EU storefront compliance stacks for By Association Only (UK Luxury Shopify Plus Agency) (`byassociationonly.com`): an unauthenticated static DOM/AI-discovery check surfaced (1) 5 anchor link(s) lack descriptive text or `aria-label` (WCAG 2.2 AA 2.4.4 Link Purpose); (2) DOM structure exhibits skipped heading hierarchy (<h2> -> <h5>) (WCAG 2.2 AA 1.3.1 / 2.4.6). Across our n=202 EU SMB storefront benchmark, 89.1% still lack EAA/BFSG § 14 links — many Shopify/Woo agencies are turning this exact pre-audit into a billable EUR 500-1,500 client remediation package. Zero-login prefilled technical breakdown if useful for your client audits: https://siteready.agiscorecard.com/check/byassociationonly.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30"
+      "zero_reentry_check_url": "https://siteready.agiscorecard.com/check/askphill.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30",
+      "peer_reply_draft": "Quick engineering note while reviewing EU storefront compliance stacks for Ask Phill (Amsterdam Shopify Plus Agency) (`askphill.com`): an unauthenticated static DOM/AI-discovery check surfaced (1) 10 anchor link(s) lack descriptive text or `aria-label` (WCAG 2.2 AA 2.4.4 Link Purpose); (2) No detectable Accessibility Statement / EAA / BFSG § 14 link found on initial HTML document. Across our n=202 EU SMB storefront benchmark, 89.1% still lack EAA/BFSG § 14 links — many Shopify/Woo agencies are turning this exact pre-audit into a billable EUR 500-1,500 client remediation package. Zero-login prefilled technical breakdown if useful for your client audits: https://siteready.agiscorecard.com/check/askphill.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30"
     },
     {
-      "target_id": "d2c-uk-chillys",
-      "name": "Chilly's (UK/EU Cross-Border D2C Storefront)",
-      "target_url": "https://www.chillys.com",
-      "domain": "chillys.com",
-      "jurisdiction": "UK",
-      "wedge": "EAA_WCAG_AND_LLMS_TXT_V21",
-      "channel_action": "Public X / IndieHackers 'Roast My Storefront Compliance' Teardown Thread",
-      "cash_sku": "SiteReady $29 Pro Fix Pack",
-      "discuss_url": "https://www.chillys.com",
+      "target_id": "d2c-be-cowboy",
+      "name": "Cowboy (Belgium Independent Connected E-Bike D2C)",
+      "target_url": "https://cowboy.com",
+      "domain": "cowboy.com",
+      "jurisdiction": "BE",
+      "wedge": "EU_BATTERY_DPP_LMT_2027_02_18",
+      "channel_action": "Public X / LinkedIn Engineering Teardown (LMT Battery DPP /01/ GS1 & EAA)",
+      "cash_sku": "SiteReady $79 Carton QR Lock / $499 Single DPP",
+      "discuss_url": "https://cowboy.com",
       "scan_status": "live_http_verified",
       "verified_findings": [
-        "1 anchor link(s) lack descriptive text or `aria-label` (WCAG 2.2 AA 2.4.4 Link Purpose)",
-        "1 form `<input>` control(s) lack programmatic `<label for>` or `aria-label` (WCAG 2.2 AA 3.3.2)",
-        "1 `<img>` element(s) missing `alt` attributes (WCAG 2.2 AA 1.1.1 Non-text Content)"
+        "No detectable Accessibility Statement / EAA / BFSG § 14 link found on initial HTML document"
       ],
-      "zero_reentry_check_url": "https://siteready.agiscorecard.com/check/chillys.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30",
-      "peer_reply_draft": "Ran a quick read-only static HTML & AI-crawler check on `chillys.com`: (1) 1 anchor link(s) lack descriptive text or `aria-label` (WCAG 2.2 AA 2.4.4 Link Purpose); (2) 1 form `<input>` control(s) lack programmatic `<label for>` or `aria-label` (WCAG 2.2 AA 3.3.2). Fixing those directly in SSR templates avoids runtime JS overlay bloat while unblocking both WCAG 2.2 AA and AI shopping crawlers. Prefilled zero-login diagnostic report here if helpful: https://siteready.agiscorecard.com/check/chillys.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30"
+      "zero_reentry_check_url": "https://siteready.agiscorecard.com/check/cowboy.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30",
+      "peer_reply_draft": "Engineering heads-up for `cowboy.com` ahead of Regulation (EU) 2023/1542 (`54` days until the 2027-02-18 mandatory cutoff, where 0/177 EU battery-bearing storefronts we benchmarked have a live `/01/{gtin14}` GS1 route yet): our static HTTP check on `cowboy.com` also flagged (1) No detectable Accessibility Statement / EAA / BFSG § 14 link found on initial HTML document. Full zero-cookie technical breakdown & GS1/EAA pre-check (no login): https://siteready.agiscorecard.com/check/cowboy.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30"
     },
     {
       "target_id": "hn_50955175",
@@ -89,34 +86,34 @@
   ],
   "slot_a_live_community_threads": [
     {
-      "title": "Platform accessibility statement",
-      "discuss_url": "https://github.com/ConductionNL/pipelinq/issues/5611",
+      "title": "[PDF/A11y] PDF/UA- und Archivkonformität für alle amtlichen Exporte nachweisen",
+      "discuss_url": "https://github.com/derdigitalaffine/beschlussmanufaktur/issues/124",
       "window": "GOLDEN_6H",
       "reply_hint": "Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.",
       "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
     },
     {
-      "title": "Roadmap page: /roadmap built from the shipments data file, every milestone linked",
-      "discuss_url": "https://github.com/The-AIOS/site/issues/34",
+      "title": "Observed mount evidence: refuse incomplete mountinfo tables",
+      "discuss_url": "https://github.com/Egrit-AI/egrit-preflight/issues/301",
       "window": "GOLDEN_6H",
-      "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
-      "landing_url": "https://siteready.agiscorecard.com/benchmarks"
+      "reply_hint": "Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.",
+      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
     },
     {
-      "title": "Decide which passport members beside the product data belong in the AAS export",
-      "discuss_url": "https://github.com/odal-node/dpp-core/issues/898",
+      "title": "Digital Product Passport (EU ESPR): research and features to help produce and publish product passports",
+      "discuss_url": "https://github.com/endora-commerce/endora-commerce/issues/1238",
       "window": "ACTIVE_48H",
       "reply_hint": "Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pure-black CMYK K100 GS1 Digital Link QR vectors on a brand-owned CNAME before carton printing.",
       "landing_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker"
     }
   ],
   "slot_b_10min_featured_native_post": {
-    "day_slot": 5,
-    "arena": "Reddit r/de_EDV (100% Pure German Technical Discussion — Zero Commercial Links in Body)",
-    "Inspiration_Case": "Plausible Analytics — High-Trust European Privacy/Compliance Engineering Ethos",
-    "title": "18 Monate nach BFSG-Inkrafttreten: Statische DOM-Auswertung von 202 EU-Onlineshops (nur 10,9 % mit §-14-Erklärung, 5,4 % ohne WCAG-DOM-Fehler)",
-    "body": "Wir haben 202 europäische KMU-Onlineshops (124 Shopify, 22 WooCommerce, 56 Custom-Stacks) per statischem HTTP/DOM-Snapshot gegen 6 deterministische WCAG-2.2-AA-Regeln geprüft (keine Rechtsberatung, ca. 35 % automatisierbare Abdeckung):\n\n- **Erkennbare Barrierefreiheitserklärung (§ 14 BFSG)**: nur 22 von 202 Shops (10.9 %; bei Shopify sogar nur 8.1 %)\n- **0 Fehler über alle 6 Basis-DOM-Checks**: 11 von 202 (5.4 %; Median 9.5 Fehler pro Startseite)\n- **JS-Overlay-Widgets**: Auf 3 Shops gefunden — 0 davon hatten fehlerfreies SSR-HTML\n- **EU-Batterieverordnung (EU) 2023/1542 (Stichtag 18.02.2027, noch 55 Tage)**: Von 177 Shops mit E-Bikes, Balkonkraftwerk-Speichern oder Powerstations hatte **kein einziger (0 %)** einen aktiven GS1-Digital-Link-Endpunkt (`/01/{gtin14}`).\n\nDie häufigsten technischen Ursachen im Theme-HTML sind simpel: leere SVG-Icon-Links im Header ohne `aria-label` (74,8 %), Überschriftensprünge H1->H3/H4 (61,9 %), fehlende `alt`-Attribute (44,6 %) und Newsletter-Inputs ohne `<label for>` (38,6 %). Wie geht ihr in euren Agentur-/Shop-Projekten aktuell mit § 14 BFSG und dem Februar-Stichtag der Batterieverordnung um?",
-    "first_comment_optional": "Rohdaten (CC-BY-4.0 JSON) und statischer MIT-CLI-Prüfer liegen offen auf GitHub unter `f-tiger/siteready-ai` (keine Cookies, kein Tracking)."
+    "day_slot": 6,
+    "arena": "X & IndieHackers (Founder Build-in-Public Anti-Trap Post-Mortem)",
+    "Inspiration_Case": "Senja (Olly Meakings) & Bannerbear (Jon Yongfook) — Radical Founder Honesty Magnet",
+    "title": "I merged 733 PRs across 6 automated micro-sites and got 5 engaged visitors yesterday ($0 MRR). Today I froze 5 sites to do 30 days of manual teardowns on 1 B2B product.",
+    "body": "Brutal indie hacker confession:\n\nOver the past months I built an autonomous AI engineering pipeline that shipped 733+ PRs, multi-viewport Playwright UX gates, cookieless analytics, and 20 internal growth experiments in 7 days across 6 websites.\n\nYesterday's denoised external engaged humans across the entire 6-site fleet? **5 people.** Settled SaaS revenue? **$0.**\n(SiteReady AI last 7d: 32 external visitors, 30 28d audit views, 1 pricing click.)\n\nWhy? Because I was copying DR-90 unicorn playbooks (shipping comparison pages, A2A JSONs, and badge loops) on DR-0 domains where `0 hosts * viral_coefficient = 0`.\n\nWhat changes today for the next 30 days (copying Olly Meakings' 500-teardown Senja breakout & Jon Yongfook's single-wedge rule):\n1. Put 5 of my 6 sites into 0-commit hibernation.\n2. Focus 100% on **SiteReady AI** (EU EAA/BFSG + `54`-day Feb 18, 2027 EU Battery Passport & AI-shopping readiness).\n3. Spend 20 mins/day sending 3 real, pre-scanned DOM/GS1 teardowns to EU/UK Shopify agencies & merchants.\n\nIf you run an EU/UK Shopify or WooCommerce store (or agency), drop your URL below — I'll reply with a manual 3-point WCAG 2.2 AA + `/llms.txt` + EU compliance teardown for free.",
+    "first_comment_optional": "Bookmarking this thread to post honest T+7, T+14, and T+30 GA4 + Creem revenue numbers whether it hits $500 or $0."
   },
   "slot_b_weekly_native_post_rotation": [
     {
@@ -124,15 +121,15 @@
       "arena": "Hacker News (Show HN / Empirical Data Post)",
       "Inspiration_Case": "Plausible Analytics (Marko Saric) — HN Front-Page Empirical Post -> DR 70+ & $1M+ ARR",
       "title": "We audited 273 EU sites: 92.7% of Shopify stores have /llms.txt, but 0/177 battery shops are ready for Feb 2027 DPP",
-      "body": "Over the past month we ran a deterministic static HTTP/DOM & endpoint benchmark across n=273 European endpoints (202 EU SMB e-commerce storefronts: 124 Shopify, 22 WooCommerce, 56 custom stacks; plus 71 OSS docs sites).\n\nThree findings surprised us:\n1. Regulation (EU) 2023/1542 Battery Passport (55 days until 2027-02-18): across n=177 battery-bearing EU storefronts (140 LMT e-bike/e-scooter, 94 balcony solar/home storage >2 kWh, 42 portable power <=2 kWh), exactly 0 (0%) resolve a live GS1 Digital Link `/01/{gtin14}` route.\n2. German BFSG Section 14 & WCAG 2.2 AA (already in force since 2025-06-28): only 22/202 (10.9%) EU SMB storefronts expose a detectable accessibility statement link, and only 11/202 (5.4%) had zero automated DOM errors (median 9.5 errors/page; 0/3 sites running JS overlay widgets passed).\n3. `/llms.txt` adoption vs v2.1 compliance: 99.2% of Shopify EU stores now serve `/llms.txt` (92.7% default Shopify UCP boilerplate), compared to 50% missing on WooCommerce and 82.1% missing on custom stacks — yet 0/273 passed strict Nov 2026 v2.1 validation.\n\nLimitations: static single-page HTTP snapshots (~35% automated WCAG coverage; interactive chat disclosures excluded; not legal advice).\nDe-identified CC-BY-4.0 JSON/CSV & MIT CLI validator: https://github.com/f-tiger/siteready-ai",
+      "body": "Over the past month we ran a deterministic static HTTP/DOM & endpoint benchmark across n=273 European endpoints (202 EU SMB e-commerce storefronts: 124 Shopify, 22 WooCommerce, 56 custom stacks; plus 71 OSS docs sites).\n\nThree findings surprised us:\n1. Regulation (EU) 2023/1542 Battery Passport (54 days until 2027-02-18): across n=177 battery-bearing EU storefronts (140 LMT e-bike/e-scooter, 94 balcony solar/home storage >2 kWh, 42 portable power <=2 kWh), exactly 0 (0%) resolve a live GS1 Digital Link `/01/{gtin14}` route.\n2. German BFSG Section 14 & WCAG 2.2 AA (already in force since 2025-06-28): only 22/202 (10.9%) EU SMB storefronts expose a detectable accessibility statement link, and only 11/202 (5.4%) had zero automated DOM errors (median 9.5 errors/page; 0/3 sites running JS overlay widgets passed).\n3. `/llms.txt` adoption vs v2.1 compliance: 99.2% of Shopify EU stores now serve `/llms.txt` (92.7% default Shopify UCP boilerplate), compared to 50% missing on WooCommerce and 82.1% missing on custom stacks — yet 0/273 passed strict Nov 2026 v2.1 validation.\n\nLimitations: static single-page HTTP snapshots (~35% automated WCAG coverage; interactive chat disclosures excluded; not legal advice).\nDe-identified CC-BY-4.0 JSON/CSV & MIT CLI validator: https://github.com/f-tiger/siteready-ai",
       "first_comment_optional": "If anyone wants to test their own domain without installing Node/CLI, the stateless zero-cookie web checker is at https://siteready.agiscorecard.com/benchmark?utm_source=hn&utm_medium=empirical_post"
     },
     {
       "day_slot": 2,
       "arena": "Reddit r/shopify & r/ecommerce (95% Value Inside Self-Post)",
       "Inspiration_Case": "Starter Story (Pat Walls) — 95%-In-Post Native Breakdown -> 35,000 Single-Day Visitors",
-      "title": "PSA for EU Shopify merchants selling e-bikes, power banks, or solar batteries: 55 days until Feb 18, 2027 EU Battery Passport, and 0 out of 177 stores we checked are ready (DIY checklist inside)",
-      "body": "We just finished auditing 124 EU Shopify stores (and 177 battery-carrying EU stores total) for two regulations actively hitting EU merchants right now. Putting the full technical checklist directly here so nobody gets blindsided:\n\n1. **EU Battery Passport — Regulation (EU) 2023/1542 (Mandatory Feb 18, 2027 — 55 days away)**:\n   - LMT (e-bike / e-scooter) batteries have **zero 2 kWh exemption** (Article 77 item-level `/01/{gtin14}/21/{serial}` digital passport required).\n   - Home/balcony storage >2 kWh also requires item-level `/01/{gtin14}/21/{serial}`; portable batteries <=2 kWh require batch QR `/01/{gtin14}/10/{batch}`.\n   - Across 177 EU battery storefronts we tested, **0 (0.0%)** had a working GS1 Digital Link route.\n   - *DIY Carton Tip*: Print pure-black CMYK K100 QR codes pointing to a brand-owned subdomain CNAME (`id.yourbrand.eu/01/...`) BEFORE carton printing so you never have to recall boxes if software vendors change.\n\n2. **EAA / German BFSG § 14 Accessibility (Already enforceable since June 28, 2025)**:\n   - Only **8.1% (10/124)** of EU Shopify stores had a detectable Accessibility Statement link.\n   - Median Shopify page had **11 automated WCAG 2.2 AA DOM errors** (top culprits: empty icon links without `aria-label` at 74.8%, skipped heading levels at 61.9%, missing image `alt` at 44.6%, and newsletter/drawer inputs without `<label for>` at 38.6%).\n   - Do NOT buy $50/mo JS accessibility overlay widgets thinking they make you compliant — 0/3 overlay stores in our sample achieved zero DOM errors.\n\nHappy to share the MIT open-source Liquid block / checker in comments if anyone is fixing their theme this week (not legal advice).",
+      "title": "PSA for EU Shopify merchants selling e-bikes, power banks, or solar batteries: 54 days until Feb 18, 2027 EU Battery Passport, and 0 out of 177 stores we checked are ready (DIY checklist inside)",
+      "body": "We just finished auditing 124 EU Shopify stores (and 177 battery-carrying EU stores total) for two regulations actively hitting EU merchants right now. Putting the full technical checklist directly here so nobody gets blindsided:\n\n1. **EU Battery Passport — Regulation (EU) 2023/1542 (Mandatory Feb 18, 2027 — 54 days away)**:\n   - LMT (e-bike / e-scooter) batteries have **zero 2 kWh exemption** (Article 77 item-level `/01/{gtin14}/21/{serial}` digital passport required).\n   - Home/balcony storage >2 kWh also requires item-level `/01/{gtin14}/21/{serial}`; portable batteries <=2 kWh require batch QR `/01/{gtin14}/10/{batch}`.\n   - Across 177 EU battery storefronts we tested, **0 (0.0%)** had a working GS1 Digital Link route.\n   - *DIY Carton Tip*: Print pure-black CMYK K100 QR codes pointing to a brand-owned subdomain CNAME (`id.yourbrand.eu/01/...`) BEFORE carton printing so you never have to recall boxes if software vendors change.\n\n2. **EAA / German BFSG § 14 Accessibility (Already enforceable since June 28, 2025)**:\n   - Only **8.1% (10/124)** of EU Shopify stores had a detectable Accessibility Statement link.\n   - Median Shopify page had **11 automated WCAG 2.2 AA DOM errors** (top culprits: empty icon links without `aria-label` at 74.8%, skipped heading levels at 61.9%, missing image `alt` at 44.6%, and newsletter/drawer inputs without `<label for>` at 38.6%).\n   - Do NOT buy $50/mo JS accessibility overlay widgets thinking they make you compliant — 0/3 overlay stores in our sample achieved zero DOM errors.\n\nHappy to share the MIT open-source Liquid block / checker in comments if anyone is fixing their theme this week (not legal advice).",
       "first_comment_optional": "Open-source MIT Shopify OS 2.0 zero-cookie Liquid block & WooCommerce plugin if anyone needs it: https://github.com/f-tiger/shopify-woocommerce-eu-battery-dpp (and instant browser checker: https://siteready.agiscorecard.com/eu-battery?utm_source=reddit_shopify&utm_medium=native_post)"
     },
     {
@@ -148,7 +145,7 @@
       "arena": "LinkedIn & X (B2B Shopify / WooCommerce Agency Multiplier Thread)",
       "Inspiration_Case": "Insites (Silktide Prospect) — 1 Web Agency Partner = 30 Merchant Audits",
       "title": "Why EU/UK Shopify & WooCommerce Agencies Are Leaving EUR 15,000+ in Q1 Compliance Retainers on the Table",
-      "body": "We audited 202 European online stores (124 on Shopify, 22 on WooCommerce).\n\nLook at the gap across live production themes:\n• 91.9% of EU Shopify stores lack a detectable BFSG § 14 / EAA accessibility statement link\n• 93.5% of EU Shopify stores have machine-detectable WCAG 2.2 AA DOM errors (median: 11 errors on the homepage alone)\n• 50.0% of EU WooCommerce stores have no `/llms.txt` AI catalog index at all\n• 0 out of 177 e-bike, solar, and portable-battery stores have a live `/01/` GS1 Digital Link route with 55 days left until Feb 18, 2027\n\nIf you run a Shopify or WooCommerce agency with 30 past client builds:\n1. Pre-scan your portfolio stores in 10 seconds (no login): https://siteready.agiscorecard.com/bfsg-accessibility-checker?utm_source=linkedin&utm_medium=agency_post\n2. Send each client their concrete DOM + `/llms.txt` + GS1 gap report\n3. Close a fixed-fee EUR 500-1,500 theme remediation sprint before Q1 enforcement tightens.",
+      "body": "We audited 202 European online stores (124 on Shopify, 22 on WooCommerce).\n\nLook at the gap across live production themes:\n• 91.9% of EU Shopify stores lack a detectable BFSG § 14 / EAA accessibility statement link\n• 93.5% of EU Shopify stores have machine-detectable WCAG 2.2 AA DOM errors (median: 11 errors on the homepage alone)\n• 50.0% of EU WooCommerce stores have no `/llms.txt` AI catalog index at all\n• 0 out of 177 e-bike, solar, and portable-battery stores have a live `/01/` GS1 Digital Link route with 54 days left until Feb 18, 2027\n\nIf you run a Shopify or WooCommerce agency with 30 past client builds:\n1. Pre-scan your portfolio stores in 10 seconds (no login): https://siteready.agiscorecard.com/bfsg-accessibility-checker?utm_source=linkedin&utm_medium=agency_post\n2. Send each client their concrete DOM + `/llms.txt` + GS1 gap report\n3. Close a fixed-fee EUR 500-1,500 theme remediation sprint before Q1 enforcement tightens.",
       "first_comment_optional": "If you run a Shopify/Woo agency and want 3 of your portfolio stores pre-scanned for a client pitch deck, reply or DM the public domains and I will send back the prefilled technical breakdowns."
     },
     {
@@ -156,7 +153,7 @@
       "arena": "Reddit r/de_EDV (100% Pure German Technical Discussion — Zero Commercial Links in Body)",
       "Inspiration_Case": "Plausible Analytics — High-Trust European Privacy/Compliance Engineering Ethos",
       "title": "18 Monate nach BFSG-Inkrafttreten: Statische DOM-Auswertung von 202 EU-Onlineshops (nur 10,9 % mit §-14-Erklärung, 5,4 % ohne WCAG-DOM-Fehler)",
-      "body": "Wir haben 202 europäische KMU-Onlineshops (124 Shopify, 22 WooCommerce, 56 Custom-Stacks) per statischem HTTP/DOM-Snapshot gegen 6 deterministische WCAG-2.2-AA-Regeln geprüft (keine Rechtsberatung, ca. 35 % automatisierbare Abdeckung):\n\n- **Erkennbare Barrierefreiheitserklärung (§ 14 BFSG)**: nur 22 von 202 Shops (10.9 %; bei Shopify sogar nur 8.1 %)\n- **0 Fehler über alle 6 Basis-DOM-Checks**: 11 von 202 (5.4 %; Median 9.5 Fehler pro Startseite)\n- **JS-Overlay-Widgets**: Auf 3 Shops gefunden — 0 davon hatten fehlerfreies SSR-HTML\n- **EU-Batterieverordnung (EU) 2023/1542 (Stichtag 18.02.2027, noch 55 Tage)**: Von 177 Shops mit E-Bikes, Balkonkraftwerk-Speichern oder Powerstations hatte **kein einziger (0 %)** einen aktiven GS1-Digital-Link-Endpunkt (`/01/{gtin14}`).\n\nDie häufigsten technischen Ursachen im Theme-HTML sind simpel: leere SVG-Icon-Links im Header ohne `aria-label` (74,8 %), Überschriftensprünge H1->H3/H4 (61,9 %), fehlende `alt`-Attribute (44,6 %) und Newsletter-Inputs ohne `<label for>` (38,6 %). Wie geht ihr in euren Agentur-/Shop-Projekten aktuell mit § 14 BFSG und dem Februar-Stichtag der Batterieverordnung um?",
+      "body": "Wir haben 202 europäische KMU-Onlineshops (124 Shopify, 22 WooCommerce, 56 Custom-Stacks) per statischem HTTP/DOM-Snapshot gegen 6 deterministische WCAG-2.2-AA-Regeln geprüft (keine Rechtsberatung, ca. 35 % automatisierbare Abdeckung):\n\n- **Erkennbare Barrierefreiheitserklärung (§ 14 BFSG)**: nur 22 von 202 Shops (10.9 %; bei Shopify sogar nur 8.1 %)\n- **0 Fehler über alle 6 Basis-DOM-Checks**: 11 von 202 (5.4 %; Median 9.5 Fehler pro Startseite)\n- **JS-Overlay-Widgets**: Auf 3 Shops gefunden — 0 davon hatten fehlerfreies SSR-HTML\n- **EU-Batterieverordnung (EU) 2023/1542 (Stichtag 18.02.2027, noch 54 Tage)**: Von 177 Shops mit E-Bikes, Balkonkraftwerk-Speichern oder Powerstations hatte **kein einziger (0 %)** einen aktiven GS1-Digital-Link-Endpunkt (`/01/{gtin14}`).\n\nDie häufigsten technischen Ursachen im Theme-HTML sind simpel: leere SVG-Icon-Links im Header ohne `aria-label` (74,8 %), Überschriftensprünge H1->H3/H4 (61,9 %), fehlende `alt`-Attribute (44,6 %) und Newsletter-Inputs ohne `<label for>` (38,6 %). Wie geht ihr in euren Agentur-/Shop-Projekten aktuell mit § 14 BFSG und dem Februar-Stichtag der Batterieverordnung um?",
       "first_comment_optional": "Rohdaten (CC-BY-4.0 JSON) und statischer MIT-CLI-Prüfer liegen offen auf GitHub unter `f-tiger/siteready-ai` (keine Cookies, kein Tracking)."
     },
     {
@@ -164,7 +161,7 @@
       "arena": "X & IndieHackers (Founder Build-in-Public Anti-Trap Post-Mortem)",
       "Inspiration_Case": "Senja (Olly Meakings) & Bannerbear (Jon Yongfook) — Radical Founder Honesty Magnet",
       "title": "I merged 733 PRs across 6 automated micro-sites and got 5 engaged visitors yesterday ($0 MRR). Today I froze 5 sites to do 30 days of manual teardowns on 1 B2B product.",
-      "body": "Brutal indie hacker confession:\n\nOver the past months I built an autonomous AI engineering pipeline that shipped 733+ PRs, multi-viewport Playwright UX gates, cookieless analytics, and 20 internal growth experiments in 7 days across 6 websites.\n\nYesterday's denoised external engaged humans across the entire 6-site fleet? **5 people.** Settled SaaS revenue? **$0.**\n(SiteReady AI last 7d: 26 external visitors, 26 28d audit views, 1 pricing click.)\n\nWhy? Because I was copying DR-90 unicorn playbooks (shipping comparison pages, A2A JSONs, and badge loops) on DR-0 domains where `0 hosts * viral_coefficient = 0`.\n\nWhat changes today for the next 30 days (copying Olly Meakings' 500-teardown Senja breakout & Jon Yongfook's single-wedge rule):\n1. Put 5 of my 6 sites into 0-commit hibernation.\n2. Focus 100% on **SiteReady AI** (EU EAA/BFSG + `55`-day Feb 18, 2027 EU Battery Passport & AI-shopping readiness).\n3. Spend 20 mins/day sending 3 real, pre-scanned DOM/GS1 teardowns to EU/UK Shopify agencies & merchants.\n\nIf you run an EU/UK Shopify or WooCommerce store (or agency), drop your URL below — I'll reply with a manual 3-point WCAG 2.2 AA + `/llms.txt` + EU compliance teardown for free.",
+      "body": "Brutal indie hacker confession:\n\nOver the past months I built an autonomous AI engineering pipeline that shipped 733+ PRs, multi-viewport Playwright UX gates, cookieless analytics, and 20 internal growth experiments in 7 days across 6 websites.\n\nYesterday's denoised external engaged humans across the entire 6-site fleet? **5 people.** Settled SaaS revenue? **$0.**\n(SiteReady AI last 7d: 32 external visitors, 30 28d audit views, 1 pricing click.)\n\nWhy? Because I was copying DR-90 unicorn playbooks (shipping comparison pages, A2A JSONs, and badge loops) on DR-0 domains where `0 hosts * viral_coefficient = 0`.\n\nWhat changes today for the next 30 days (copying Olly Meakings' 500-teardown Senja breakout & Jon Yongfook's single-wedge rule):\n1. Put 5 of my 6 sites into 0-commit hibernation.\n2. Focus 100% on **SiteReady AI** (EU EAA/BFSG + `54`-day Feb 18, 2027 EU Battery Passport & AI-shopping readiness).\n3. Spend 20 mins/day sending 3 real, pre-scanned DOM/GS1 teardowns to EU/UK Shopify agencies & merchants.\n\nIf you run an EU/UK Shopify or WooCommerce store (or agency), drop your URL below — I'll reply with a manual 3-point WCAG 2.2 AA + `/llms.txt` + EU compliance teardown for free.",
       "first_comment_optional": "Bookmarking this thread to post honest T+7, T+14, and T+30 GA4 + Creem revenue numbers whether it hits $500 or $0."
     }
   ],
