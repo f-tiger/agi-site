@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T05:55:40Z",
+  "generated_at": "2026-12-26T05:57:28Z",
   "mode": "read_only_human_review",
   "auto_post_allowed": false,
   "de_uwg_section_7_cold_email_allowed": false,
@@ -15,7 +15,7 @@
     "E5_baipiaoji"
   ],
   "north_star_scoreboard": {
-    "ga4_generated_at": "2026-12-26T05:55:35Z",
+    "ga4_generated_at": "2026-12-26T05:57:21Z",
     "d1_ext_users": 9,
     "w7_ext_users": 32,
     "m28_ext_users": 54,
@@ -93,18 +93,18 @@
       "landing_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker"
     },
     {
-      "title": "locodeck in many languages, Vietnamese first",
-      "discuss_url": "https://github.com/dan-tech-academy/locodeck/issues/81",
+      "title": "private を外して 0.0.1 を公開する",
+      "discuss_url": "https://github.com/nagashima-toru/kumiko/issues/74",
       "window": "GOLDEN_6H",
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
     {
-      "title": "Battery values that contradict each other raise no question",
-      "discuss_url": "https://github.com/odal-node/dpp-core/issues/922",
-      "window": "ACTIVE_48H",
-      "reply_hint": "Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pure-black CMYK K100 GS1 Digital Link QR vectors on a brand-owned CNAME before carton printing.",
-      "landing_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker"
+      "title": "locodeck in many languages, Vietnamese first",
+      "discuss_url": "https://github.com/dan-tech-academy/locodeck/issues/81",
+      "window": "GOLDEN_6H",
+      "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
+      "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     }
   ],
   "slot_b_10min_featured_native_post": {

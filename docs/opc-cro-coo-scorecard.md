@@ -1,6 +1,6 @@
 # OPC Anti-Goodhart CRO/COO 10-Engine KPI Scorecard
 
-- **Generated (UTC)**: `2026-12-26T05:55:43Z`
+- **Generated (UTC)**: `2026-12-26T05:57:32Z`
 - **Final Grade**: **`C-`** (Raw: `C-` · Programmatic Ceiling: `A+`)
 - **Final Multiplicative KPI Score**: **`55.9/100`** (`base=55.9` × `multiplier=1.0`)
 - **Mandatory Consequence Action**: `OFFER_OR_CHANNEL_PIVOT_REQUIRED` | `outbound_auto_paused=False` | `kpi_miss_streak_days=3`

@@ -1,7 +1,7 @@
 # OPC Community Combat Card (Auto-Generated Read-Only Human Review)
 
-- **Generated (UTC)**: `2026-12-26T05:55:40Z`
-- **Scanned Candidates**: `177` | **Qualified**: `8` | **Golden 6h / Active 48h**: `1` / `3`
+- **Generated (UTC)**: `2026-12-26T05:57:28Z`
+- **Scanned Candidates**: `201` | **Qualified**: `9` | **Golden 6h / Active 48h**: `2` / `3`
 - **Compliance**: Strictly READ-ONLY discovery (`auto_post_allowed: false`) — human CEO reviews & posts manually (0 fake accounts, 0 auto-posting, Negative ICP 22 giants blocked).
 
 ## 1. Top Golden-Window Reply Opportunities (20-30s Manual Peer Reply)
@@ -21,6 +21,20 @@
 | Carbon & Recycled Fields | Deferred (Nov 2026 EU v4 note) | Schema-ready slot pending implementing act |
 
 ### #2 [GOLDEN_6H · 70pt · SiteReady AI ($9.90-$99 GEO/llms)] (github/llms-txt, 0.0h ago)
+- **Title**: private を外して 0.0.1 を公開する
+- **Discuss URL**: https://github.com/nagashima-toru/kumiko/issues/74
+- **Zero-Link Proof Draft (AutoMod-Safe)**: One hidden trap we keep seeing across 273 audited domains: publishing /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves HTTP 403 to AI crawlers — and Ahrefs' Nov 2026 137K-domain study showed standalone llms.txt gets zero value unless paired with SSR Product JSON-LD (gtin13/14 + offers) and Nov 2026 llmstxt.org v2.1 sections.
+- **Peer Reply Hint**: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).
+- **Optional Reference Tool (only if asked in follow-up)**: https://siteready.agiscorecard.com/benchmarks
+
+**Paste-Ready Native Reddit Markdown Table:**
+| AI Discovery Signal (2026 Data) | Measured Impact | Common Production Failure |
+| --- | --- | --- |
+| Reddit / Third-Party Citations | `r = 0.75` AI visibility (Ahrefs 260M) | Zero off-site benchmark proof |
+| YouTube BOFU Walkthroughs | `75.1%` Google AIO citation share (Grizzle) | Corporate demo title with ` - ` (`0.44x`) |
+| `/llms.txt` v2.1 + Crawler WAF | Grounding index for allowed bots | Cloudflare Bot Fight serving `403` to OAI-SearchBot |
+
+### #3 [GOLDEN_6H · 70pt · SiteReady AI ($9.90-$99 GEO/llms)] (github/llms-txt, 0.0h ago)
 - **Title**: locodeck in many languages, Vietnamese first
 - **Discuss URL**: https://github.com/dan-tech-academy/locodeck/issues/81
 - **Zero-Link Proof Draft (AutoMod-Safe)**: One hidden trap we keep seeing across 273 audited domains: publishing /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves HTTP 403 to AI crawlers — and Ahrefs' Nov 2026 137K-domain study showed standalone llms.txt gets zero value unless paired with SSR Product JSON-LD (gtin13/14 + offers) and Nov 2026 llmstxt.org v2.1 sections.
@@ -34,7 +48,7 @@
 | YouTube BOFU Walkthroughs | `75.1%` Google AIO citation share (Grizzle) | Corporate demo title with ` - ` (`0.44x`) |
 | `/llms.txt` v2.1 + Crawler WAF | Grounding index for allowed bots | Cloudflare Bot Fight serving `403` to OAI-SearchBot |
 
-### #3 [ACTIVE_48H · 65pt · SiteReady AI ($79-$499 EU DPP)] (github/battery-dpp, 9.5h ago)
+### #4 [ACTIVE_48H · 65pt · SiteReady AI ($79-$499 EU DPP)] (github/battery-dpp, 9.5h ago)
 - **Title**: Battery values that contradict each other raise no question
 - **Discuss URL**: https://github.com/odal-node/dpp-core/issues/922
 - **Zero-Link Proof Draft (AutoMod-Safe)**: Quick compliance check on Regulation (EU) 2023/1542 (cutoff Feb 18, 2027): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), whereas Nov 2026 EU v4 guidance defers carbon-footprint & recycled-content fields until implementing acts finalize. Print pure-black CMYK K100 GS1 Digital Link QR vectors (/01/<GTIN>/21/<Serial>) on a brand-owned subdomain and keep the statutory passport route 100% cookie-free (we open-sourced the GS1/Zod validator in siteready-ai on GitHub).
@@ -48,7 +62,7 @@
 | Industrial > 2 kWh | Mandatory | Zero-cookie statutory public passport route |
 | Carbon & Recycled Fields | Deferred (Nov 2026 EU v4 note) | Schema-ready slot pending implementing act |
 
-### #4 [ACTIVE_48H · 62pt · SiteReady AI ($9.90-$99 GEO/llms)] (hn/ai-shopping-llms, 17.5h ago)
+### #5 [ACTIVE_48H · 62pt · SiteReady AI ($9.90-$99 GEO/llms)] (hn/ai-shopping-llms, 17.5h ago)
 - **Title**: Show HN: AgentVitrina – make a WooCommerce store readable by AI (llms.txt)
 - **Discuss URL**: https://news.ycombinator.com/item?id=51048790
 - **Zero-Link Proof Draft (AutoMod-Safe)**: One hidden trap we keep seeing across 273 audited domains: publishing /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves HTTP 403 to AI crawlers — and Ahrefs' Nov 2026 137K-domain study showed standalone llms.txt gets zero value unless paired with SSR Product JSON-LD (gtin13/14 + offers) and Nov 2026 llmstxt.org v2.1 sections.
@@ -61,20 +75,6 @@
 | Reddit / Third-Party Citations | `r = 0.75` AI visibility (Ahrefs 260M) | Zero off-site benchmark proof |
 | YouTube BOFU Walkthroughs | `75.1%` Google AIO citation share (Grizzle) | Corporate demo title with ` - ` (`0.44x`) |
 | `/llms.txt` v2.1 + Crawler WAF | Grounding index for allowed bots | Cloudflare Bot Fight serving `403` to OAI-SearchBot |
-
-### #5 [ARCHIVE · 61pt · SiteReady AI ($29/$99 BFSG)] (hn/wcag-overlay, 179.6h ago)
-- **Title**: Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised
-- **Discuss URL**: https://news.ycombinator.com/item?id=50955175
-- **Zero-Link Proof Draft (AutoMod-Safe)**: Engineering breakdown from auditing 273 EU SMB themes: runtime JS accessibility overlays mutate DOM nodes after hydration without fixing missing native <label for>, aria-label, or keyboard focus traps under German BFSG / EN 301 549, while adding third-party script supply-chain surface. Patching native semantic HTML + static automated WCAG 2.2 AA checks (like the open SiteReady AI benchmark suite) eliminates overlay dependency completely.
-- **Peer Reply Hint**: Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.
-- **Optional Reference Tool (only if asked in follow-up)**: https://siteready.agiscorecard.com/bfsg-accessibility-checker
-
-**Paste-Ready Native Reddit Markdown Table:**
-| Check Layer | JS Overlay Widget | Native HTML + Static Audit |
-| --- | --- | --- |
-| Missing `<label for>` / `aria-label` | Patched late post-hydration | Fixed in SSR / source HTML |
-| Third-party script risk | External runtime JS bundle | Zero runtime script |
-| BFSG / EN 301 549 auditability | Often flagged in manual review | Deterministic DOM + keyboard pass |
 
 ## 2. Weekly Trojan-Horse Original Post Slot (`2026-W52`)
 

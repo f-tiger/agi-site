@@ -1,6 +1,6 @@
 # SiteReady AI · 创始人每日 20 分钟破局弹药舱 (95% AI 预制 · 100% 真人审阅外发)
 
-- **Generated (UTC)**: `2026-12-26T05:55:40Z` | **Scan Mode**: `live_http` | **EU Battery DPP (2027-02-18) Countdown**: **`54 days`**
+- **Generated (UTC)**: `2026-12-26T05:57:28Z` | **Scan Mode**: `live_http` | **EU Battery DPP (2027-02-18) Countdown**: **`54 days`**
 - **Focus Contract**: `E2_siteready_b2b = 55% SCALE` (唯一主动破局尖刀) · 其余 4 站 `KEEPALIVE_ONLY` 零维护静默
 - **Compliance Guardrails**: `read_only_human_review` · `auto_post_allowed=false` · 22 Negative-ICP Giants Blocked · 严禁德国 `UWG § 7` 终端冷邮件
 
@@ -64,12 +64,12 @@ Ran a quick read-only static HTML & AI-crawler check on `blog.report-uri.com`: (
 - **[ACTIVE_48H] Digital Product Passport (EU ESPR): research and features to help produce and publish product passports** — https://github.com/endora-commerce/endora-commerce/issues/1238
   - *Peer Note*: `Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pure-black CMYK K100 GS1 Digital Link QR vectors on a brand-owned CNAME before carton printing.`
   - *Optional Ref*: https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker
+- **[GOLDEN_6H] private を外して 0.0.1 を公開する** — https://github.com/nagashima-toru/kumiko/issues/74
+  - *Peer Note*: `Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).`
+  - *Optional Ref*: https://siteready.agiscorecard.com/benchmarks
 - **[GOLDEN_6H] locodeck in many languages, Vietnamese first** — https://github.com/dan-tech-academy/locodeck/issues/81
   - *Peer Note*: `Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).`
   - *Optional Ref*: https://siteready.agiscorecard.com/benchmarks
-- **[ACTIVE_48H] Battery values that contradict each other raise no question** — https://github.com/odal-node/dpp-core/issues/922
-  - *Peer Note*: `Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pure-black CMYK K100 GS1 Digital Link QR vectors on a brand-owned CNAME before carton printing.`
-  - *Optional Ref*: https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker
 
 ---
 

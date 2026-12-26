@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-26T05:55:43Z",
+ "last_reconciled_at": "2026-12-26T05:57:31Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -256,9 +256,9 @@
     "d1_verdict": "warning",
     "d1_steady_le_50pct_ok": true,
     "check_bets_exit_code": 0,
-    "check_master_run_exit_code": 1,
-    "heartbeat_code_gates_ok": false,
-    "status": "action_required"
+    "check_master_run_exit_code": 0,
+    "heartbeat_code_gates_ok": true,
+    "status": "all_green"
    }
   }
  },
@@ -571,7 +571,7 @@
   },
   {
    "date": "2026-12-26",
-   "at": "2026-12-26T05:55:43Z",
+   "at": "2026-12-26T05:57:31Z",
    "ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
    "g1_net_usd": 0.0,
    "g1_buysomething_usd": 0.0,
@@ -588,7 +588,7 @@
    "g4_verify_fail": 0,
    "g4_d1_yesterday_pct": 33.4,
    "g4_d1_today_pace_pct": 44.6,
-   "g4_gates_ok": false
+   "g4_gates_ok": true
   }
  ],
  "active_ic_directive": {
@@ -611,10 +611,10 @@
   "de_winter_uncaptured_models_count": 8
  },
  "community_combat_desk": {
-  "generated_at": "2026-12-26T05:55:40Z",
+  "generated_at": "2026-12-26T05:57:28Z",
   "mode": "read_only_human_review",
-  "qualified_cards": 8,
-  "golden_6h_count": 1,
+  "qualified_cards": 9,
+  "golden_6h_count": 2,
   "active_48h_count": 3,
   "weekly_trojan_horse_engine": "GetEcoBack DE (Amazon.de /dp/ + EnWG § 20a)"
  },
