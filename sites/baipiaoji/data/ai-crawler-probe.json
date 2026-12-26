@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "origin": "https://baipiaoji.com",
   "valid": true,
   "blocked": [],
@@ -11,15 +11,15 @@
       "byPath": {
         "/": {
           "status": 200,
-          "ms": 92
+          "ms": 80
         },
         "/llms.txt": {
           "status": 200,
-          "ms": 53
+          "ms": 50
         },
         "/en/c/coding.html": {
           "status": 200,
-          "ms": 229
+          "ms": 256
         }
       }
     },
@@ -30,15 +30,15 @@
       "byPath": {
         "/": {
           "status": 200,
-          "ms": 33
+          "ms": 34
         },
         "/llms.txt": {
           "status": 200,
-          "ms": 27
+          "ms": 22
         },
         "/en/c/coding.html": {
           "status": 200,
-          "ms": 57
+          "ms": 51
         }
       }
     },
@@ -49,15 +49,15 @@
       "byPath": {
         "/": {
           "status": 200,
-          "ms": 29
+          "ms": 33
         },
         "/llms.txt": {
           "status": 200,
-          "ms": 32
+          "ms": 60
         },
         "/en/c/coding.html": {
           "status": 200,
-          "ms": 63
+          "ms": 52
         }
       }
     },
@@ -68,26 +68,7 @@
       "byPath": {
         "/": {
           "status": 200,
-          "ms": 29
-        },
-        "/llms.txt": {
-          "status": 200,
-          "ms": 33
-        },
-        "/en/c/coding.html": {
-          "status": 200,
-          "ms": 61
-        }
-      }
-    },
-    {
-      "agent": "Perplexity-User",
-      "who": "Perplexity 用户即时取页",
-      "blocked": false,
-      "byPath": {
-        "/": {
-          "status": 200,
-          "ms": 49
+          "ms": 27
         },
         "/llms.txt": {
           "status": 200,
@@ -100,46 +81,8 @@
       }
     },
     {
-      "agent": "ClaudeBot",
-      "who": "Anthropic 抓取",
-      "blocked": false,
-      "byPath": {
-        "/": {
-          "status": 200,
-          "ms": 30
-        },
-        "/llms.txt": {
-          "status": 200,
-          "ms": 24
-        },
-        "/en/c/coding.html": {
-          "status": 200,
-          "ms": 62
-        }
-      }
-    },
-    {
-      "agent": "Claude-User",
-      "who": "Claude 用户即时取页",
-      "blocked": false,
-      "byPath": {
-        "/": {
-          "status": 200,
-          "ms": 32
-        },
-        "/llms.txt": {
-          "status": 200,
-          "ms": 36
-        },
-        "/en/c/coding.html": {
-          "status": 200,
-          "ms": 48
-        }
-      }
-    },
-    {
-      "agent": "Google-Extended",
-      "who": "Google AI 概览（沿用 Googlebot UA）",
+      "agent": "Perplexity-User",
+      "who": "Perplexity 用户即时取页",
       "blocked": false,
       "byPath": {
         "/": {
@@ -152,7 +95,64 @@
         },
         "/en/c/coding.html": {
           "status": 200,
-          "ms": 53
+          "ms": 58
+        }
+      }
+    },
+    {
+      "agent": "ClaudeBot",
+      "who": "Anthropic 抓取",
+      "blocked": false,
+      "byPath": {
+        "/": {
+          "status": 200,
+          "ms": 35
+        },
+        "/llms.txt": {
+          "status": 200,
+          "ms": 51
+        },
+        "/en/c/coding.html": {
+          "status": 200,
+          "ms": 91
+        }
+      }
+    },
+    {
+      "agent": "Claude-User",
+      "who": "Claude 用户即时取页",
+      "blocked": false,
+      "byPath": {
+        "/": {
+          "status": 200,
+          "ms": 26
+        },
+        "/llms.txt": {
+          "status": 200,
+          "ms": 29
+        },
+        "/en/c/coding.html": {
+          "status": 200,
+          "ms": 52
+        }
+      }
+    },
+    {
+      "agent": "Google-Extended",
+      "who": "Google AI 概览（沿用 Googlebot UA）",
+      "blocked": false,
+      "byPath": {
+        "/": {
+          "status": 200,
+          "ms": 30
+        },
+        "/llms.txt": {
+          "status": 200,
+          "ms": 22
+        },
+        "/en/c/coding.html": {
+          "status": 200,
+          "ms": 66
         }
       }
     },
@@ -163,15 +163,15 @@
       "byPath": {
         "/": {
           "status": 200,
-          "ms": 27
+          "ms": 35
         },
         "/llms.txt": {
           "status": 200,
-          "ms": 22
+          "ms": 24
         },
         "/en/c/coding.html": {
           "status": 200,
-          "ms": 55
+          "ms": 66
         }
       }
     },
@@ -182,15 +182,15 @@
       "byPath": {
         "/": {
           "status": 200,
-          "ms": 29
+          "ms": 32
         },
         "/llms.txt": {
           "status": 200,
-          "ms": 25
+          "ms": 23
         },
         "/en/c/coding.html": {
           "status": 200,
-          "ms": 56
+          "ms": 51
         }
       }
     }
