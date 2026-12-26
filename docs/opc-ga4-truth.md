@@ -1,14 +1,14 @@
 # OPC GA4-First Daily Page-Level Operator Report (4-House Mandatory Deep-Dive)
 
-- **Generated (UTC)**: `2026-12-26T02:32:09Z` | **Schema**: `v2` | **Status**: `success`
-- **Fleet Daily Pulse (Closed UTC)**: Yesterday (D-1) = **`20`** ext users (`4` engaged) | 7d Engaged = **`37`** (WoW `-9.8%` vs prev 7d `41`)
+- **Generated (UTC)**: `2026-12-26T05:55:35Z` | **Schema**: `v2` | **Status**: `success`
+- **Fleet Daily Pulse (Closed UTC)**: Yesterday (D-1) = **`20`** ext users (`5` engaged) | 7d Engaged = **`37`** (WoW `-9.8%` vs prev 7d `41`)
 - **Residual Bot Filter**: `Direct + Windows + 1920x1080` cluster = `485` users/28d (stripped from primary external decisions — `E1:66u/0eng`, `E3:73u/1eng`, `E5:230u/63eng`, `F0:116u/4eng`).
 
 ## 1. Executive Engine Pulse (D-1 Yesterday · 7d WoW · 28d MoM · Bayesian Cash EV)
 
 | Engine | D-1 Yest (u/eng) | 7d Ext Users (WoW) | 28d Ext Users (MoM) | Ext Engaged 28d | Avg Dwell | Google Org | Commercial Events (28d) | P(>=1/30d) | E[USD/mo] |
 | --- | :---: | :---: | :---: | ---: | ---: | ---: | --- | ---: | ---: |
-| `E1_getecoback_de_au` | **2** / 0 | **11** (-8%) | **57** (-33.7%) | 51 | 116.2s | 2 | `affiliate_click:8, affiliate_outbound_click:4, popup_click:2, tool_complete:2` | **27.8%** | **$0.54** |
+| `E1_getecoback_de_au` | **2** / 1 | **11** (-8%) | **57** (-33.7%) | 51 | 116.2s | 2 | `affiliate_click:8, affiliate_outbound_click:4, popup_click:2, tool_complete:2` | **27.8%** | **$0.54** |
 | `E2_siteready_b2b` *(cookieless)* | **9** / 0 | **32** (+46%) | **54** | 0 | 1.3s | 0 | `sr_audit_viewed:30, sr_audit_engaged:12, sr_pricing_cta_clicked:1` | **26.0%** | **$45.20** |
 | `E3_thedollscout_us` | **1** / 1 | **5** (-50%) | **44** (+131.6%) | 24 | 24.9s | 32 | `collector_checklist_save:3, collector_odds_complete:1, fleet_account_entry:4` | **2.0%** | **$0.02** |
 | `E4_buysomething_sourceradar` | **0** / 0 | **1** (+0%) | **7** | 8 | 235.4s | 0 | `none` | **12.5%** | **$4.29** |
@@ -38,10 +38,10 @@
 | `E1_getecoback_de_au` | `/guide/was-bedeutet-btu.html` | **2** | 7 | 314.0s | `bing / organic (1u), de.search.yahoo.com / referral (1u)` | 0 |
 | `E5_baipiaoji` | `/c/api` | **2** | 0 | 114.0s | `(not set) (1u), chatgpt.com / ai-assistant (1u)` | 5 |
 | `F0_agiscorecard_feeder` | `/aschenbrenner-q3-2026-letter` | **2** | 8 | 70.0s | `cn.bing.com / referral (1u), duckduckgo / organic (1u)` | 0 |
-| `E1_getecoback_de_au` | `/` | **2** | 3 | 46.0s | `(not set) (1u), tiktok.com / referral (1u)` | 0 |
 | `F0_agiscorecard_feeder` | `/how-fast-is-ai-improving` | **2** | 4 | 34.2s | `bing / organic (1u), cn.bing.com / referral (1u)` | 0 |
 | `E5_baipiaoji` | `/tools/marscode` | **2** | 2 | 29.0s | `cn.bing.com / referral (2u)` | 0 |
 | `E2_siteready_b2b` | `/benchmarks` | **2** | 2 | 0.0s | `(unassigned imported) / (unassigned imported) (2u)` | 0 |
+| `E2_siteready_b2b` | `/bfsg-accessibility-checker` | **2** | 3 | 0.0s | `(unassigned imported) / (unassigned imported) (2u)` | 0 |
 
 ## 4. High-Dwell Zero-Action Leak URLs (`>=2` Ext Users & `>=30s` Dwell With `0` Commercial Clicks)
 
@@ -55,7 +55,7 @@
 | `E5_baipiaoji` | `/tools/consensus` | **4** | **49.2s** | 197.0s | `cn.bing.com / referral (4u)` | Surface intent-matched above-fold `/dp/` or 0-hop Creem/badge CTA |
 | `E1_getecoback_de_au` | `/en/guide/portable-ac-leaking-water.html` | **3** | **59.3s** | 178.0s | `bing / organic (3u)` | Surface intent-matched above-fold `/dp/` or 0-hop Creem/badge CTA |
 | `E1_getecoback_de_au` | `/guide/heizluefter-stromverbrauch.html` | **2** | **71.5s** | 143.0s | `de.search.yahoo.com / referral (2u)` | Surface intent-matched above-fold `/dp/` or 0-hop Creem/badge CTA |
-| `E1_getecoback_de_au` | `/` | **3** | **46.0s** | 138.0s | `(not set) (1u), tiktok.com / referral (1u), youtube.com / referral (1u)` | Surface intent-matched above-fold `/dp/` or 0-hop Creem/badge CTA |
+| `E1_getecoback_de_au` | `/` | **2** | **69.0s** | 138.0s | `tiktok.com / referral (1u), youtube.com / referral (1u)` | Surface intent-matched above-fold `/dp/` or 0-hop Creem/badge CTA |
 | `F0_agiscorecard_feeder` | `/how-fast-is-ai-improving` | **4** | **34.2s** | 137.0s | `bing / organic (2u), ecosia.org / organic (2u)` | Surface intent-matched above-fold `/dp/` or 0-hop Creem/badge CTA |
+| `E1_getecoback_de_au` | `/guide/klimaanlage-40-qm.html` | **2** | **68.0s** | 136.0s | `ch.search.yahoo.com / referral (1u), duckduckgo / organic (1u)` | Surface intent-matched above-fold `/dp/` or 0-hop Creem/badge CTA |
 | `F0_agiscorecard_feeder` | `/cn` | **3** | **36.3s** | 109.0s | `baipiaoji / referral (1u), chatgpt.com / ai-assistant (1u), cn.bing.com / referral (1u)` | Surface intent-matched above-fold `/dp/` or 0-hop Creem/badge CTA |
-| `F0_agiscorecard_feeder` | `/who-is-leopold-aschenbrenner` | **3** | **33.3s** | 100.0s | `bing / organic (3u)` | Surface intent-matched above-fold `/dp/` or 0-hop Creem/badge CTA |

@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T06:34:17Z",
+  "generated_at": "2026-12-26T05:55:43Z",
   "scanned_repos": [
     "agi-site"
   ],
   "score_breakdown": {
-    "revenue_pipeline": 11.2,
+    "revenue_pipeline": 11.48,
     "revenue_pipeline_max": 35.0,
-    "ext_traffic_citations_bc": 10.71,
+    "ext_traffic_citations_bc": 9.46,
     "ext_traffic_citations_bc_max": 30.0,
     "ten_engine_launch_ops": 20.0,
     "ten_engine_launch_ops_max": 20.0,
     "eng07_video_pts_capped": 2.0,
     "eng07_video_pts_max": 2.0,
-    "reliability_compliance": 10.0,
+    "reliability_compliance": 15.0,
     "reliability_compliance_max": 15.0,
-    "base_score": 51.9
+    "base_score": 55.9
   },
   "multipliers": {
     "m_diversity": 1.0,
-    "m_reputation": 0.5,
+    "m_reputation": 1.0,
     "m_experiment_closure": 1.0,
-    "anti_goodhart_multiplier": 0.5
+    "anti_goodhart_multiplier": 1.0
   },
-  "final_kpi_score": 25.9,
-  "raw_grade": "F",
-  "recommended_grade_ceiling": "C",
-  "final_grade": "F",
-  "mandatory_consequence_action": "PAUSE_OUTBOUND_AND_REPAIR_REPUTATION",
-  "outbound_auto_paused": true,
+  "final_kpi_score": 55.9,
+  "raw_grade": "C-",
+  "recommended_grade_ceiling": "A+",
+  "final_grade": "C-",
+  "mandatory_consequence_action": "OFFER_OR_CHANNEL_PIVOT_REQUIRED",
+  "outbound_auto_paused": false,
   "kpi_miss_streak_days": 3,
   "hard_caps": {
     "zero_ops_output_24h": false,
@@ -37,17 +37,11 @@
     "video_tunnel_vision_violated_24h": false,
     "stagnation_auto_pivot_triggered": true,
     "stagnation_repeating_without_pivot": false,
-    "reputation_anti_slop_breaker_tripped": true,
+    "reputation_anti_slop_breaker_tripped": false,
     "redline_breach": false,
     "weekly_ship_loudly_missed_7d": false
   },
-  "active_caps": [
-    {
-      "cap_id": "CAP_4_REPUTATION_ANTI_SLOP_BREAKER",
-      "ceiling": "C",
-      "reason": "Reputation/anti-slop breaker tripped (siteready_paused=False, bpj_breaker=True, bounce=0.0%, complaint=0.0%, telemetry_malformed=False, un_noindexed_filler=False, shorts_off_1700_utc=False, redline_breach=False); outbound_auto_paused=True."
-    }
-  ],
+  "active_caps": [],
   "zero_ops_output_24h": false,
   "zero_micro_ui_cap_violated_24h": false,
   "single_channel_concentration_violated_7d": false,
@@ -58,40 +52,41 @@
     "E4_buysomething_sourceradar"
   ],
   "unpivoted_stagnation_engines": [],
-  "reputation_anti_slop_breaker_tripped": true,
+  "reputation_anti_slop_breaker_tripped": false,
   "weekly_ship_loudly_missed_7d": false,
   "activity_summary": {
-    "total_non_bot_commits_24h": 8,
-    "external_dist_or_revenue_commits_24h": 6,
+    "total_non_bot_commits_24h": 1,
+    "external_dist_or_revenue_commits_24h": 1,
     "video_only_commits_24h": 0,
-    "total_non_bot_commits_7d": 39,
-    "total_engine_actions_7d": 105,
+    "total_non_bot_commits_7d": 1,
+    "total_engine_actions_7d": 34,
     "active_engines_7d": 10,
-    "dominant_engine_7d": "ENG_01_SEARCH_GEO_DIET",
-    "max_single_engine_share_7d_pct": 18.1,
-    "atomized_launches_7d": 1,
+    "dominant_engine_7d": "ENG_05_VIRAL_ARTIFACTS_BC",
+    "max_single_engine_share_7d_pct": 17.6,
+    "atomized_launches_7d": 2,
     "due_t7_experiments": 0,
     "graded_due_t7_experiments": 0,
     "experiment_closure_rate_pct": 100.0,
-    "fleet_wow_engaged_delta_pct": -17.4,
+    "fleet_wow_engaged_delta_pct": -9.8,
     "hard_bounce_pct": 0.0,
     "complaint_rate_pct": 0.0,
     "siteready_system_paused": false,
     "bpj_circuit_breaker_tripped": true,
+    "bpj_cold_outreach_retired_stoploss": true,
     "shorts_locked_1700_utc": true
   },
   "active_engines_7d": 10,
   "dormant_engines_7d": [],
-  "max_single_engine_share_7d_pct": 18.1,
+  "max_single_engine_share_7d_pct": 17.6,
   "engines_10": {
     "ENG_01_SEARCH_GEO_DIET": {
       "engine_id": "ENG_01_SEARCH_GEO_DIET",
       "label": "Search + AI-Search GEO/AEO + Crawl-Budget Diet",
-      "actions_24h": 4,
-      "actions_7d": 19,
-      "share_7d_pct": 18.1,
-      "pts_awarded": 2.0,
-      "max_pts": 2.0,
+      "actions_24h": 1,
+      "actions_7d": 3,
+      "share_7d_pct": 8.8,
+      "pts_awarded": 5.0,
+      "max_pts": 5.0,
       "status": "ACTIVE",
       "repos_touched": [
         "agi-site"
@@ -101,10 +96,10 @@
       "engine_id": "ENG_02_PROTOCOL_AGENT_DIST",
       "label": "Protocol & Agent-Led Distribution (MCP/A2A/SKILL/CLI/Action)",
       "actions_24h": 1,
-      "actions_7d": 8,
-      "share_7d_pct": 7.6,
-      "pts_awarded": 2.0,
-      "max_pts": 2.0,
+      "actions_7d": 4,
+      "share_7d_pct": 11.8,
+      "pts_awarded": 5.0,
+      "max_pts": 5.0,
       "status": "ACTIVE",
       "repos_touched": [
         "agi-site"
@@ -114,10 +109,10 @@
       "engine_id": "ENG_03_WORKFLOW_TEMPLATES",
       "label": "Workflow & Template Marketplace (n8n / GH Actions / Kits)",
       "actions_24h": 1,
-      "actions_7d": 6,
-      "share_7d_pct": 5.7,
-      "pts_awarded": 2.0,
-      "max_pts": 2.0,
+      "actions_7d": 4,
+      "share_7d_pct": 11.8,
+      "pts_awarded": 5.0,
+      "max_pts": 5.0,
       "status": "ACTIVE",
       "repos_touched": [
         "agi-site"
@@ -126,11 +121,11 @@
     "ENG_04_OSS_LEADERBOARDS": {
       "engine_id": "ENG_04_OSS_LEADERBOARDS",
       "label": "Open-Source Wedge & Public Live Leaderboards (DR96)",
-      "actions_24h": 3,
-      "actions_7d": 14,
-      "share_7d_pct": 13.3,
-      "pts_awarded": 2.0,
-      "max_pts": 2.0,
+      "actions_24h": 1,
+      "actions_7d": 4,
+      "share_7d_pct": 11.8,
+      "pts_awarded": 5.0,
+      "max_pts": 5.0,
       "status": "ACTIVE",
       "repos_touched": [
         "agi-site"
@@ -139,11 +134,11 @@
     "ENG_05_VIRAL_ARTIFACTS_BC": {
       "engine_id": "ENG_05_VIRAL_ARTIFACTS_BC",
       "label": "Artifact-as-Distribution & Viral Embed Flywheel (b_c > 0)",
-      "actions_24h": 2,
-      "actions_7d": 14,
-      "share_7d_pct": 13.3,
-      "pts_awarded": 2.0,
-      "max_pts": 2.0,
+      "actions_24h": 1,
+      "actions_7d": 6,
+      "share_7d_pct": 17.6,
+      "pts_awarded": 5.0,
+      "max_pts": 5.0,
       "status": "ACTIVE",
       "repos_touched": [
         "agi-site"
@@ -152,11 +147,11 @@
     "ENG_06_ATOMIZER_SHIP_LOUDLY": {
       "engine_id": "ENG_06_ATOMIZER_SHIP_LOUDLY",
       "label": "1-to-N Content Atomization & Ship-Loudly Social/RSS",
-      "actions_24h": 2,
-      "actions_7d": 8,
-      "share_7d_pct": 7.6,
-      "pts_awarded": 2.0,
-      "max_pts": 2.0,
+      "actions_24h": 1,
+      "actions_7d": 3,
+      "share_7d_pct": 8.8,
+      "pts_awarded": 5.0,
+      "max_pts": 5.0,
       "status": "ACTIVE",
       "repos_touched": [
         "agi-site"
@@ -166,8 +161,8 @@
       "engine_id": "ENG_07_AI_VIDEO_SPOKE",
       "label": "AI Video Spoke (Shorts/TikTok 17:00 UTC — Capped <= 2/20)",
       "actions_24h": 1,
-      "actions_7d": 5,
-      "share_7d_pct": 4.8,
+      "actions_7d": 2,
+      "share_7d_pct": 5.9,
       "pts_awarded": 2.0,
       "max_pts": 2.0,
       "status": "ACTIVE",
@@ -179,10 +174,10 @@
       "engine_id": "ENG_08_COMPETITOR_VACUUM",
       "label": "Competitor-Vacuum & High-Intent Comparison Warfare",
       "actions_24h": 1,
-      "actions_7d": 9,
-      "share_7d_pct": 8.6,
-      "pts_awarded": 2.0,
-      "max_pts": 2.0,
+      "actions_7d": 3,
+      "share_7d_pct": 8.8,
+      "pts_awarded": 5.0,
+      "max_pts": 5.0,
       "status": "ACTIVE",
       "repos_touched": [
         "agi-site"
@@ -191,11 +186,11 @@
     "ENG_09_MONETIZATION_LIFECYCLE": {
       "engine_id": "ENG_09_MONETIZATION_LIFECYCLE",
       "label": "Full-Funnel Monetization, Price Ladder & Lifecycle Ops",
-      "actions_24h": 3,
-      "actions_7d": 14,
-      "share_7d_pct": 13.3,
-      "pts_awarded": 2.0,
-      "max_pts": 2.0,
+      "actions_24h": 1,
+      "actions_7d": 4,
+      "share_7d_pct": 11.8,
+      "pts_awarded": 5.0,
+      "max_pts": 5.0,
       "status": "ACTIVE",
       "repos_touched": [
         "agi-site"
@@ -204,11 +199,11 @@
     "ENG_10_EXPERIMENTS_GOVERNANCE": {
       "engine_id": "ENG_10_EXPERIMENTS_GOVERNANCE",
       "label": "Closed-Loop Experiment Ledger & Anti-Goodhart Governance",
-      "actions_24h": 2,
-      "actions_7d": 8,
-      "share_7d_pct": 7.6,
-      "pts_awarded": 2.0,
-      "max_pts": 2.0,
+      "actions_24h": 1,
+      "actions_7d": 1,
+      "share_7d_pct": 2.9,
+      "pts_awarded": 2.5,
+      "max_pts": 5.0,
       "status": "ACTIVE",
       "repos_touched": [
         "agi-site"

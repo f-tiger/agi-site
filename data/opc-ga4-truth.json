@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T02:32:09Z",
+  "generated_at": "2026-12-26T05:55:35Z",
   "status": "success",
   "window": {
     "yesterday": "yesterday..yesterday",
@@ -12,7 +12,7 @@
   "governance_mandate": "Owner directives 2026-12-20 & 2026-12-21: All 4 OPC houses (21:00 Rainmaker, 22:00 IC, 23:00 MOSS-CEO, 07:00 CRO) MUST perform a DAILY PAGE-LEVEL GA4 operator deep-dive (D-1 yesterday delta, 7d WoW sprouting URLs, high-dwell zero-action leak URLs, and mobile vs desktop gaps) BEFORE choosing priorities, scoring bets, or allocating compute.",
   "fleet_diagnostics": {
     "yesterday_fleet_external_users": 20,
-    "yesterday_fleet_external_engaged": 4,
+    "yesterday_fleet_external_engaged": 5,
     "curr_7d_fleet_external_engaged": 37,
     "prev_7d_fleet_external_engaged": 41,
     "fleet_wow_engaged_delta_pct": -9.8,
@@ -253,30 +253,6 @@
         "commercial_action_count_28d": 0
       },
       {
-        "engine_id": "E1_getecoback_de_au",
-        "page_path": "/",
-        "ext_users_28d": 3,
-        "ext_engaged_28d": 7,
-        "ext_pv_28d": 9,
-        "ext_users_7d": 2,
-        "ext_engaged_7d": 5,
-        "avg_dwell_sec": 46.0,
-        "attention_sec_28d": 138.0,
-        "recent_7d_share": 0.67,
-        "top_sources_28d": [
-          "(not set) (1u)",
-          "tiktok.com / referral (1u)",
-          "youtube.com / referral (1u)"
-        ],
-        "top_sources_7d": [
-          "(not set) (1u)",
-          "tiktok.com / referral (1u)"
-        ],
-        "primary_source": "(not set)",
-        "commercial_events_28d": {},
-        "commercial_action_count_28d": 0
-      },
-      {
         "engine_id": "F0_agiscorecard_feeder",
         "page_path": "/how-fast-is-ai-improving",
         "ext_users_28d": 4,
@@ -401,6 +377,27 @@
           "(unassigned imported) / (unassigned imported) (2u)"
         ],
         "primary_source": "(unassigned imported) / (unassigned imported)",
+        "commercial_events_28d": {},
+        "commercial_action_count_28d": 0
+      },
+      {
+        "engine_id": "E4_buysomething_sourceradar",
+        "page_path": "/",
+        "ext_users_28d": 7,
+        "ext_engaged_28d": 8,
+        "ext_pv_28d": 13,
+        "ext_users_7d": 1,
+        "ext_engaged_7d": 1,
+        "avg_dwell_sec": 229.6,
+        "attention_sec_28d": 1607.0,
+        "recent_7d_share": 0.14,
+        "top_sources_28d": [
+          "chatgpt.com / ai-assistant (7u)"
+        ],
+        "top_sources_7d": [
+          "chatgpt.com / ai-assistant (1u)"
+        ],
+        "primary_source": "chatgpt.com / ai-assistant",
         "commercial_events_28d": {},
         "commercial_action_count_28d": 0
       }
@@ -576,24 +573,22 @@
       {
         "engine_id": "E1_getecoback_de_au",
         "page_path": "/",
-        "ext_users_28d": 3,
+        "ext_users_28d": 2,
         "ext_engaged_28d": 7,
         "ext_pv_28d": 9,
-        "ext_users_7d": 2,
+        "ext_users_7d": 1,
         "ext_engaged_7d": 5,
-        "avg_dwell_sec": 46.0,
+        "avg_dwell_sec": 69.0,
         "attention_sec_28d": 138.0,
-        "recent_7d_share": 0.67,
+        "recent_7d_share": 0.5,
         "top_sources_28d": [
-          "(not set) (1u)",
           "tiktok.com / referral (1u)",
           "youtube.com / referral (1u)"
         ],
         "top_sources_7d": [
-          "(not set) (1u)",
           "tiktok.com / referral (1u)"
         ],
-        "primary_source": "(not set)",
+        "primary_source": "tiktok.com / referral",
         "commercial_events_28d": {},
         "commercial_action_count_28d": 0
       },
@@ -617,6 +612,26 @@
           "cn.bing.com / referral (1u)"
         ],
         "primary_source": "bing / organic",
+        "commercial_events_28d": {},
+        "commercial_action_count_28d": 0
+      },
+      {
+        "engine_id": "E1_getecoback_de_au",
+        "page_path": "/guide/klimaanlage-40-qm.html",
+        "ext_users_28d": 2,
+        "ext_engaged_28d": 2,
+        "ext_pv_28d": 2,
+        "ext_users_7d": 0,
+        "ext_engaged_7d": 0,
+        "avg_dwell_sec": 68.0,
+        "attention_sec_28d": 136.0,
+        "recent_7d_share": 0.0,
+        "top_sources_28d": [
+          "ch.search.yahoo.com / referral (1u)",
+          "duckduckgo / organic (1u)"
+        ],
+        "top_sources_7d": [],
+        "primary_source": "ch.search.yahoo.com / referral",
         "commercial_events_28d": {},
         "commercial_action_count_28d": 0
       },
@@ -698,26 +713,6 @@
         "primary_source": "duckduckgo / organic",
         "commercial_events_28d": {},
         "commercial_action_count_28d": 0
-      },
-      {
-        "engine_id": "E1_getecoback_de_au",
-        "page_path": "/en/guide/portable-ac-not-cooling.html",
-        "ext_users_28d": 2,
-        "ext_engaged_28d": 2,
-        "ext_pv_28d": 2,
-        "ext_users_7d": 0,
-        "ext_engaged_7d": 0,
-        "avg_dwell_sec": 41.0,
-        "attention_sec_28d": 82.0,
-        "recent_7d_share": 0.0,
-        "top_sources_28d": [
-          "bing / organic (1u)",
-          "duckduckgo / organic (1u)"
-        ],
-        "top_sources_7d": [],
-        "primary_source": "bing / organic",
-        "commercial_events_28d": {},
-        "commercial_action_count_28d": 0
       }
     ]
   },
@@ -736,7 +731,7 @@
       "strict_28d_users": 139,
       "external_yesterday": {
         "activeUsers": 2,
-        "engagedSessions": 0,
+        "engagedSessions": 1,
         "screenPageViews": 1,
         "avgEngagementSeconds": 2.5,
         "vs_7d_daily_avg_ratio": 1.27
@@ -794,14 +789,14 @@
         {
           "date": "2026-12-25",
           "activeUsers": 2,
-          "engagedSessions": 0,
+          "engagedSessions": 1,
           "screenPageViews": 1,
           "avgEngagementSeconds": 2.5
         }
       ],
       "external_28d": {
         "activeUsers": 57,
-        "sessions": 68,
+        "sessions": 67,
         "engagedSessions": 51,
         "avgEngagementSeconds": 116.2,
         "screenPageViews": 87
@@ -952,30 +947,6 @@
         },
         {
           "engine_id": "E1_getecoback_de_au",
-          "page_path": "/",
-          "ext_users_28d": 3,
-          "ext_engaged_28d": 7,
-          "ext_pv_28d": 9,
-          "ext_users_7d": 2,
-          "ext_engaged_7d": 5,
-          "avg_dwell_sec": 46.0,
-          "attention_sec_28d": 138.0,
-          "recent_7d_share": 0.67,
-          "top_sources_28d": [
-            "(not set) (1u)",
-            "tiktok.com / referral (1u)",
-            "youtube.com / referral (1u)"
-          ],
-          "top_sources_7d": [
-            "(not set) (1u)",
-            "tiktok.com / referral (1u)"
-          ],
-          "primary_source": "(not set)",
-          "commercial_events_28d": {},
-          "commercial_action_count_28d": 0
-        },
-        {
-          "engine_id": "E1_getecoback_de_au",
           "page_path": "/en/guide/portable-ac-leaking-water.html",
           "ext_users_28d": 3,
           "ext_engaged_28d": 3,
@@ -992,6 +963,48 @@
             "bing / organic (1u)"
           ],
           "primary_source": "bing / organic",
+          "commercial_events_28d": {},
+          "commercial_action_count_28d": 0
+        },
+        {
+          "engine_id": "E1_getecoback_de_au",
+          "page_path": "/",
+          "ext_users_28d": 2,
+          "ext_engaged_28d": 7,
+          "ext_pv_28d": 9,
+          "ext_users_7d": 1,
+          "ext_engaged_7d": 5,
+          "avg_dwell_sec": 69.0,
+          "attention_sec_28d": 138.0,
+          "recent_7d_share": 0.5,
+          "top_sources_28d": [
+            "tiktok.com / referral (1u)",
+            "youtube.com / referral (1u)"
+          ],
+          "top_sources_7d": [
+            "tiktok.com / referral (1u)"
+          ],
+          "primary_source": "tiktok.com / referral",
+          "commercial_events_28d": {},
+          "commercial_action_count_28d": 0
+        },
+        {
+          "engine_id": "E1_getecoback_de_au",
+          "page_path": "/guide/klimaanlage-40-qm.html",
+          "ext_users_28d": 2,
+          "ext_engaged_28d": 2,
+          "ext_pv_28d": 2,
+          "ext_users_7d": 0,
+          "ext_engaged_7d": 0,
+          "avg_dwell_sec": 68.0,
+          "attention_sec_28d": 136.0,
+          "recent_7d_share": 0.0,
+          "top_sources_28d": [
+            "ch.search.yahoo.com / referral (1u)",
+            "duckduckgo / organic (1u)"
+          ],
+          "top_sources_7d": [],
+          "primary_source": "ch.search.yahoo.com / referral",
           "commercial_events_28d": {},
           "commercial_action_count_28d": 0
         },
@@ -1140,52 +1153,9 @@
           "primary_source": "duckduckgo / organic",
           "commercial_events_28d": {},
           "commercial_action_count_28d": 0
-        },
-        {
-          "engine_id": "E1_getecoback_de_au",
-          "page_path": "/guide/dachgeschoss-kuehlen.html",
-          "ext_users_28d": 1,
-          "ext_engaged_28d": 1,
-          "ext_pv_28d": 1,
-          "ext_users_7d": 0,
-          "ext_engaged_7d": 0,
-          "avg_dwell_sec": 227.0,
-          "attention_sec_28d": 227.0,
-          "recent_7d_share": 0.0,
-          "top_sources_28d": [
-            "bing / organic (1u)"
-          ],
-          "top_sources_7d": [],
-          "primary_source": "bing / organic",
-          "commercial_events_28d": {},
-          "commercial_action_count_28d": 0
         }
       ],
       "sprouting_external_pages_7d": [
-        {
-          "engine_id": "E1_getecoback_de_au",
-          "page_path": "/",
-          "ext_users_28d": 3,
-          "ext_engaged_28d": 7,
-          "ext_pv_28d": 9,
-          "ext_users_7d": 2,
-          "ext_engaged_7d": 5,
-          "avg_dwell_sec": 46.0,
-          "attention_sec_28d": 138.0,
-          "recent_7d_share": 0.67,
-          "top_sources_28d": [
-            "(not set) (1u)",
-            "tiktok.com / referral (1u)",
-            "youtube.com / referral (1u)"
-          ],
-          "top_sources_7d": [
-            "(not set) (1u)",
-            "tiktok.com / referral (1u)"
-          ],
-          "primary_source": "(not set)",
-          "commercial_events_28d": {},
-          "commercial_action_count_28d": 0
-        },
         {
           "engine_id": "E1_getecoback_de_au",
           "page_path": "/guide/was-bedeutet-btu.html",
@@ -1284,6 +1254,28 @@
             "duckduckgo / organic (1u)"
           ],
           "primary_source": "duckduckgo / organic",
+          "commercial_events_28d": {},
+          "commercial_action_count_28d": 0
+        },
+        {
+          "engine_id": "E1_getecoback_de_au",
+          "page_path": "/",
+          "ext_users_28d": 2,
+          "ext_engaged_28d": 7,
+          "ext_pv_28d": 9,
+          "ext_users_7d": 1,
+          "ext_engaged_7d": 5,
+          "avg_dwell_sec": 69.0,
+          "attention_sec_28d": 138.0,
+          "recent_7d_share": 0.5,
+          "top_sources_28d": [
+            "tiktok.com / referral (1u)",
+            "youtube.com / referral (1u)"
+          ],
+          "top_sources_7d": [
+            "tiktok.com / referral (1u)"
+          ],
+          "primary_source": "tiktok.com / referral",
           "commercial_events_28d": {},
           "commercial_action_count_28d": 0
         },
@@ -1402,24 +1394,42 @@
         {
           "engine_id": "E1_getecoback_de_au",
           "page_path": "/",
-          "ext_users_28d": 3,
+          "ext_users_28d": 2,
           "ext_engaged_28d": 7,
           "ext_pv_28d": 9,
-          "ext_users_7d": 2,
+          "ext_users_7d": 1,
           "ext_engaged_7d": 5,
-          "avg_dwell_sec": 46.0,
+          "avg_dwell_sec": 69.0,
           "attention_sec_28d": 138.0,
-          "recent_7d_share": 0.67,
+          "recent_7d_share": 0.5,
           "top_sources_28d": [
-            "(not set) (1u)",
             "tiktok.com / referral (1u)",
             "youtube.com / referral (1u)"
           ],
           "top_sources_7d": [
-            "(not set) (1u)",
             "tiktok.com / referral (1u)"
           ],
-          "primary_source": "(not set)",
+          "primary_source": "tiktok.com / referral",
+          "commercial_events_28d": {},
+          "commercial_action_count_28d": 0
+        },
+        {
+          "engine_id": "E1_getecoback_de_au",
+          "page_path": "/guide/klimaanlage-40-qm.html",
+          "ext_users_28d": 2,
+          "ext_engaged_28d": 2,
+          "ext_pv_28d": 2,
+          "ext_users_7d": 0,
+          "ext_engaged_7d": 0,
+          "avg_dwell_sec": 68.0,
+          "attention_sec_28d": 136.0,
+          "recent_7d_share": 0.0,
+          "top_sources_28d": [
+            "ch.search.yahoo.com / referral (1u)",
+            "duckduckgo / organic (1u)"
+          ],
+          "top_sources_7d": [],
+          "primary_source": "ch.search.yahoo.com / referral",
           "commercial_events_28d": {},
           "commercial_action_count_28d": 0
         },

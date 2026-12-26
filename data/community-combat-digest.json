@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-26T02:32:16Z",
+  "generated_at": "2026-12-26T05:55:40Z",
   "mode": "read_only_human_review",
   "live_fetch_enabled": true,
   "providers": {
     "hn_algolia": {
-      "fetched": 13,
+      "fetched": 10,
       "errors": 0
     },
     "github": {
-      "fetched": 40,
-      "errors": 0
+      "fetched": 16,
+      "errors": 3
     },
     "stackexchange": {
       "fetched": 0,
@@ -24,42 +24,16 @@
       "errors": 0
     }
   },
-  "live_fetch_errors": [],
-  "total_scanned": 204,
-  "qualified_cards": 9,
-  "golden_6h_count": 2,
+  "live_fetch_errors": [
+    "github/bfsg-wcag:HTTP_403",
+    "github/tariff-s301:HTTP_403",
+    "github/ai-free-tier:HTTP_403"
+  ],
+  "total_scanned": 177,
+  "qualified_cards": 8,
+  "golden_6h_count": 1,
   "active_48h_count": 3,
   "top_cards": [
-    {
-      "thread_id": "gh_6375363483",
-      "provider": "github",
-      "source": "github/bfsg-wcag",
-      "title": "[PDF/A11y] PDF/UA- und Archivkonformität für alle amtlichen Exporte nachweisen",
-      "url": "https://github.com/derdigitalaffine/beschlussmanufaktur/issues/124",
-      "discuss_url": "https://github.com/derdigitalaffine/beschlussmanufaktur/issues/124",
-      "rule_id": "siteready_overlay_breach",
-      "cash_line": "SiteReady AI ($29/$99 BFSG)",
-      "score": 81,
-      "window": "GOLDEN_6H",
-      "age_hours": 0.2,
-      "reply_hint": "Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.",
-      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
-    },
-    {
-      "thread_id": "gh_7282632686",
-      "provider": "github",
-      "source": "github/bfsg-wcag",
-      "title": "Observed mount evidence: refuse incomplete mountinfo tables",
-      "url": "https://github.com/Egrit-AI/egrit-preflight/issues/301",
-      "discuss_url": "https://github.com/Egrit-AI/egrit-preflight/issues/301",
-      "rule_id": "siteready_overlay_breach",
-      "cash_line": "SiteReady AI ($29/$99 BFSG)",
-      "score": 73,
-      "window": "GOLDEN_6H",
-      "age_hours": 0.0,
-      "reply_hint": "Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.",
-      "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
-    },
     {
       "thread_id": "gh_6395380622",
       "provider": "github",
@@ -71,9 +45,28 @@
       "cash_line": "SiteReady AI ($79-$499 EU DPP)",
       "score": 73,
       "window": "ACTIVE_48H",
-      "age_hours": 6.6,
+      "age_hours": 10.0,
       "reply_hint": "Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pure-black CMYK K100 GS1 Digital Link QR vectors on a brand-owned CNAME before carton printing.",
+      "zero_link_proof_draft": "Quick compliance check on Regulation (EU) 2023/1542 (cutoff Feb 18, 2027): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), whereas Nov 2026 EU v4 guidance defers carbon-footprint & recycled-content fields until implementing acts finalize. Print pure-black CMYK K100 GS1 Digital Link QR vectors (/01/<GTIN>/21/<Serial>) on a brand-owned subdomain and keep the statutory passport route 100% cookie-free (we open-sourced the GS1/Zod validator in siteready-ai on GitHub).",
+      "reddit_markdown_table": "| Battery Category (EU 2023/1542) | 2027-02-18 DPP Cutoff | Key Technical Requirement |\n| --- | --- | --- |\n| LMT / E-Bike Batteries | Mandatory (0 kWh exemption) | Pure-black CMYK K100 GS1 QR (`/01/GTIN/21/SN`) |\n| Industrial > 2 kWh | Mandatory | Zero-cookie statutory public passport route |\n| Carbon & Recycled Fields | Deferred (Nov 2026 EU v4 note) | Schema-ready slot pending implementing act |",
       "landing_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker"
+    },
+    {
+      "thread_id": "gh_7282584372",
+      "provider": "github",
+      "source": "github/llms-txt",
+      "title": "locodeck in many languages, Vietnamese first",
+      "url": "https://github.com/dan-tech-academy/locodeck/issues/81",
+      "discuss_url": "https://github.com/dan-tech-academy/locodeck/issues/81",
+      "rule_id": "siteready_llms_waf",
+      "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
+      "score": 70,
+      "window": "GOLDEN_6H",
+      "age_hours": 0.0,
+      "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
+      "zero_link_proof_draft": "One hidden trap we keep seeing across 273 audited domains: publishing /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves HTTP 403 to AI crawlers — and Ahrefs' Nov 2026 137K-domain study showed standalone llms.txt gets zero value unless paired with SSR Product JSON-LD (gtin13/14 + offers) and Nov 2026 llmstxt.org v2.1 sections.",
+      "reddit_markdown_table": "| AI Discovery Signal (2026 Data) | Measured Impact | Common Production Failure |\n| --- | --- | --- |\n| Reddit / Third-Party Citations | `r = 0.75` AI visibility (Ahrefs 260M) | Zero off-site benchmark proof |\n| YouTube BOFU Walkthroughs | `75.1%` Google AIO citation share (Grizzle) | Corporate demo title with ` - ` (`0.44x`) |\n| `/llms.txt` v2.1 + Crawler WAF | Grounding index for allowed bots | Cloudflare Bot Fight serving `403` to OAI-SearchBot |",
+      "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
     {
       "thread_id": "gh_7270417341",
@@ -86,8 +79,10 @@
       "cash_line": "SiteReady AI ($79-$499 EU DPP)",
       "score": 65,
       "window": "ACTIVE_48H",
-      "age_hours": 6.1,
+      "age_hours": 9.5,
       "reply_hint": "Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pure-black CMYK K100 GS1 Digital Link QR vectors on a brand-owned CNAME before carton printing.",
+      "zero_link_proof_draft": "Quick compliance check on Regulation (EU) 2023/1542 (cutoff Feb 18, 2027): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), whereas Nov 2026 EU v4 guidance defers carbon-footprint & recycled-content fields until implementing acts finalize. Print pure-black CMYK K100 GS1 Digital Link QR vectors (/01/<GTIN>/21/<Serial>) on a brand-owned subdomain and keep the statutory passport route 100% cookie-free (we open-sourced the GS1/Zod validator in siteready-ai on GitHub).",
+      "reddit_markdown_table": "| Battery Category (EU 2023/1542) | 2027-02-18 DPP Cutoff | Key Technical Requirement |\n| --- | --- | --- |\n| LMT / E-Bike Batteries | Mandatory (0 kWh exemption) | Pure-black CMYK K100 GS1 QR (`/01/GTIN/21/SN`) |\n| Industrial > 2 kWh | Mandatory | Zero-cookie statutory public passport route |\n| Carbon & Recycled Fields | Deferred (Nov 2026 EU v4 note) | Schema-ready slot pending implementing act |",
       "landing_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker"
     },
     {
@@ -101,8 +96,10 @@
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 62,
       "window": "ACTIVE_48H",
-      "age_hours": 14.1,
+      "age_hours": 17.5,
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
+      "zero_link_proof_draft": "One hidden trap we keep seeing across 273 audited domains: publishing /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves HTTP 403 to AI crawlers — and Ahrefs' Nov 2026 137K-domain study showed standalone llms.txt gets zero value unless paired with SSR Product JSON-LD (gtin13/14 + offers) and Nov 2026 llmstxt.org v2.1 sections.",
+      "reddit_markdown_table": "| AI Discovery Signal (2026 Data) | Measured Impact | Common Production Failure |\n| --- | --- | --- |\n| Reddit / Third-Party Citations | `r = 0.75` AI visibility (Ahrefs 260M) | Zero off-site benchmark proof |\n| YouTube BOFU Walkthroughs | `75.1%` Google AIO citation share (Grizzle) | Corporate demo title with ` - ` (`0.44x`) |\n| `/llms.txt` v2.1 + Crawler WAF | Grounding index for allowed bots | Cloudflare Bot Fight serving `403` to OAI-SearchBot |",
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
     {
@@ -116,8 +113,10 @@
       "cash_line": "SiteReady AI ($29/$99 BFSG)",
       "score": 61,
       "window": "ARCHIVE",
-      "age_hours": 176.2,
+      "age_hours": 179.6,
       "reply_hint": "Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.",
+      "zero_link_proof_draft": "Engineering breakdown from auditing 273 EU SMB themes: runtime JS accessibility overlays mutate DOM nodes after hydration without fixing missing native <label for>, aria-label, or keyboard focus traps under German BFSG / EN 301 549, while adding third-party script supply-chain surface. Patching native semantic HTML + static automated WCAG 2.2 AA checks (like the open SiteReady AI benchmark suite) eliminates overlay dependency completely.",
+      "reddit_markdown_table": "| Check Layer | JS Overlay Widget | Native HTML + Static Audit |\n| --- | --- | --- |\n| Missing `<label for>` / `aria-label` | Patched late post-hydration | Fixed in SSR / source HTML |\n| Third-party script risk | External runtime JS bundle | Zero runtime script |\n| BFSG / EN 301 549 auditability | Often flagged in manual review | Deterministic DOM + keyboard pass |",
       "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
     },
     {
@@ -131,8 +130,10 @@
       "cash_line": "SiteReady AI ($29/$99 BFSG)",
       "score": 61,
       "window": "ARCHIVE",
-      "age_hours": 199.7,
+      "age_hours": 203.1,
       "reply_hint": "Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.",
+      "zero_link_proof_draft": "Engineering breakdown from auditing 273 EU SMB themes: runtime JS accessibility overlays mutate DOM nodes after hydration without fixing missing native <label for>, aria-label, or keyboard focus traps under German BFSG / EN 301 549, while adding third-party script supply-chain surface. Patching native semantic HTML + static automated WCAG 2.2 AA checks (like the open SiteReady AI benchmark suite) eliminates overlay dependency completely.",
+      "reddit_markdown_table": "| Check Layer | JS Overlay Widget | Native HTML + Static Audit |\n| --- | --- | --- |\n| Missing `<label for>` / `aria-label` | Patched late post-hydration | Fixed in SSR / source HTML |\n| Third-party script risk | External runtime JS bundle | Zero runtime script |\n| BFSG / EN 301 549 auditability | Often flagged in manual review | Deterministic DOM + keyboard pass |",
       "landing_url": "https://siteready.agiscorecard.com/bfsg-accessibility-checker"
     },
     {
@@ -146,8 +147,10 @@
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 58,
       "window": "ARCHIVE",
-      "age_hours": 192.3,
+      "age_hours": 195.7,
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
+      "zero_link_proof_draft": "One hidden trap we keep seeing across 273 audited domains: publishing /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves HTTP 403 to AI crawlers — and Ahrefs' Nov 2026 137K-domain study showed standalone llms.txt gets zero value unless paired with SSR Product JSON-LD (gtin13/14 + offers) and Nov 2026 llmstxt.org v2.1 sections.",
+      "reddit_markdown_table": "| AI Discovery Signal (2026 Data) | Measured Impact | Common Production Failure |\n| --- | --- | --- |\n| Reddit / Third-Party Citations | `r = 0.75` AI visibility (Ahrefs 260M) | Zero off-site benchmark proof |\n| YouTube BOFU Walkthroughs | `75.1%` Google AIO citation share (Grizzle) | Corporate demo title with ` - ` (`0.44x`) |\n| `/llms.txt` v2.1 + Crawler WAF | Grounding index for allowed bots | Cloudflare Bot Fight serving `403` to OAI-SearchBot |",
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
     {
@@ -163,6 +166,8 @@
       "window": "ARCHIVE",
       "age_hours": null,
       "reply_hint": "Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pure-black CMYK K100 GS1 Digital Link QR vectors on a brand-owned CNAME before carton printing.",
+      "zero_link_proof_draft": "Quick compliance check on Regulation (EU) 2023/1542 (cutoff Feb 18, 2027): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), whereas Nov 2026 EU v4 guidance defers carbon-footprint & recycled-content fields until implementing acts finalize. Print pure-black CMYK K100 GS1 Digital Link QR vectors (/01/<GTIN>/21/<Serial>) on a brand-owned subdomain and keep the statutory passport route 100% cookie-free (we open-sourced the GS1/Zod validator in siteready-ai on GitHub).",
+      "reddit_markdown_table": "| Battery Category (EU 2023/1542) | 2027-02-18 DPP Cutoff | Key Technical Requirement |\n| --- | --- | --- |\n| LMT / E-Bike Batteries | Mandatory (0 kWh exemption) | Pure-black CMYK K100 GS1 QR (`/01/GTIN/21/SN`) |\n| Industrial > 2 kWh | Mandatory | Zero-cookie statutory public passport route |\n| Carbon & Recycled Fields | Deferred (Nov 2026 EU v4 note) | Schema-ready slot pending implementing act |",
       "landing_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker"
     }
   ],
@@ -177,10 +182,29 @@
       ],
       "headline": "3-Jahres-Stromkosten-Matrix für 12 Luftentfeuchter (BDEW 37 ct/kWh): Warum Wattaufnahme den Kaufpreis schlägt",
       "evidence_url": "https://getecoback.com/leaderboard/tco-entfeuchter-2026.html",
+      "zero_link_proof_draft": "Reale 3-Jahres-Rechnung bei 37 ct/kWh (3.240 Betriebsstunden über 3 Winter): Ein sparsamer 136-W-Kompressor (~441 kWh = ~163 € Strom) und ein 440-W-Gerät (~1.426 kWh = ~528 € Strom) liegen beim Stromverbrauch über 360 € auseinander — oft mehr als der doppelte Kaufpreis. Ausnahme kalter Keller (5–12 °C): Dort brechen Kompressoren ein und Adsorptionsentfeuchter (wie in der EcoBack 3-Jahres-TCO-Matrix gemessen) gewinnen.",
+      "reddit_markdown_table": "| Gerätetyp (3.240 h / 3 Winter · 37 ct/kWh) | Reale Leistungsaufnahme | 3-Jahres-Stromkosten | Optimaler Einsatzbereich |\n| --- | ---: | ---: | --- |\n| Effizienter 12L Kompressor (z.B. 136 W) | ~136 W | ~163 € (`441 kWh`) | Wohnraum & Bad (`16–22 °C`) |\n| Standard-Kompressor Mittelklasse (240 W) | ~240 W | ~288 € (`778 kWh`) | Übergangsräume (`>= 15 °C`) |\n| Leistungsstarker Alt-/Großkompressor (440 W) | ~440 W | ~528 € (`1.426 kWh`) | Nur große/warme Trocknung |\n| Adsorptionsentfeuchter (Kaltkeller) | ~330–650 W | Höher, aber vereist nicht | Kalter Keller (`5–12 °C`) |",
       "live_facts": [
         "3.240 h über 3 Winter: 136 W (MeacoDry Arete Two 12L, ~441 kWh) vs 440 W (Trotec TTK 66 E, ~1.426 kWh).",
         "Kalter Keller (5-12 °C): Adsorptionsentfeuchter (z.B. Meaco DD8L Junior) arbeiten stabil, wenn Kompressoren vereisen.",
         "EnWG § 20a 24h-Wechsel: Alttarif ~37-42 ct vs Neukunde ~29,4 ct spart bei 3.000-3.500 kWh oft 360-540 €/Jahr."
+      ]
+    },
+    "feeder_hub_companion_slot": {
+      "engine": "AGI Scorecard ($49/$99 Sponsor + Verified Agent Use-Case Directory)",
+      "target_boards": [
+        "r/AI_Agents",
+        "r/mcp",
+        "r/singularity"
+      ],
+      "headline": "We catalogued 40 production AI agent workflows with exact failure modes & primary sources — top 3 silent traps that break autonomous loops",
+      "evidence_url": "https://agiscorecard.com/use-cases/",
+      "zero_link_proof_draft": "In production agent workflows, happy-path prompts rarely fail first — silent failure modes do (unbounded tool-call loops, unvetted third-party MCP servers reading env vars, or context truncation dropping constraints). Pair every workflow prompt with a hard step budget, static SkillShield MCP audit, and deterministic output schema (documented across 40 primary-source workflows in the AGI Scorecard Use-Case Directory).",
+      "reddit_markdown_table": "| Production Agent Gate | Naive Prompt Setup | Hardened Workflow Standard (`agiscorecard`) |\n| --- | --- | --- |\n| Third-Party MCP Server | Blind `npx` install with full env | Static SkillShield supply-chain scan first |\n| Multi-Step Tool Loop | Unbounded retries | Hard step cap + deterministic schema check |\n| Citation / Grounding | Unverified LLM memory | Primary-source URL + explicit failure-mode check |",
+      "live_facts": [
+        "40 trilingual (EN/ZH/JA) primary-source agent workflows with 1-click copyable prompts and explicit failure-mode warnings.",
+        "Static SkillShield MCP supply-chain check gates third-party MCP servers before exposing local filesystem or environment secrets.",
+        "Keyless read-only MCP endpoint (/mcp) + Weekly 5 double-opt-in digest."
       ]
     },
     "all_slots": [
@@ -193,6 +217,8 @@
         ],
         "headline": "54 days to the Feb 18, 2027 EU Battery Passport cutoff — engineering checklist for small e-bike & >2kWh brands (LMT has zero 2 kWh exemption)",
         "evidence_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker",
+        "zero_link_proof_draft": "Quick compliance check on Regulation (EU) 2023/1542 (cutoff Feb 18, 2027): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), whereas Nov 2026 EU v4 guidance defers carbon-footprint & recycled-content fields until implementing acts finalize. Print pure-black CMYK K100 GS1 Digital Link QR vectors (/01/<GTIN>/21/<Serial>) on a brand-owned subdomain and keep the statutory passport route 100% cookie-free (we open-sourced the GS1/Zod validator in siteready-ai on GitHub).",
+        "reddit_markdown_table": "| Battery Category (EU 2023/1542) | 2027-02-18 DPP Cutoff | Key Technical Requirement |\n| --- | --- | --- |\n| LMT / E-Bike Batteries | Mandatory (0 kWh exemption) | Pure-black CMYK K100 GS1 QR (`/01/GTIN/21/SN`) |\n| Industrial > 2 kWh | Mandatory | Zero-cookie statutory public passport route |\n| Carbon & Recycled Fields | Deferred (Nov 2026 EU v4 note) | Schema-ready slot pending implementing act |",
         "live_facts": [
           "T-54 days to Regulation (EU) 2023/1542 Art. 77 effective date (2027-02-18).",
           "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules (not legal advice).",
@@ -202,12 +228,15 @@
       {
         "engine": "BuySomething / SourceRadar ($29/$39 Creem)",
         "target_boards": [
+          "r/Importing",
           "r/FulfillmentByAmazon",
           "r/AmazonSeller"
         ],
         "headline": "Worst-case 2026 US tariff landed cost across 31 common 1688 SKUs (2026-W52) — top >3x survivors vs wiped-out bulky items",
         "evidence_url": "https://source.agiscorecard.com/tariff-shock-index",
         "free_sample_csv": "https://source.agiscorecard.com/packs/sample-2026-W52.csv",
+        "zero_link_proof_draft": "Run worst-case landed cost math before wiring any deposit: Landed = high_FOB * (1 + MFN + Section_301 + Section_232) + MPF/HMF + unit_freight after the 2026 IEEPA ruling and $800 de minimis suspension. Across 31 common 1688 SKUs tracked in the SourceRadar Tariff Shock Index, compact sub-$5 FOB items with >=3.0x conservative spread survive while bulky low-multiple SKUs turn cash-negative.",
+        "reddit_markdown_table": "| Archetype (2026 US Import Stack) | Duty Stack (MFN + Sec 301) | De Minimis $800 | Conservative Spread Rule |\n| --- | --- | --- | --- |\n| Compact sub-$5 FOB accessory | Full MFN + Section 301 + MPF | Suspended (2026-06-24) | Survives at `>= 3.0x` retail/landed |\n| Mid-weight electronics / battery | MFN + Sec 301 + compliance | Suspended | Requires SKU-level HTS + sea LCL |\n| Bulky low-multiple home goods | Full duty + volumetric freight | Suspended | High wipeout risk below `2.2x` |",
         "top_spreads": [
           {
             "name": "14-in-1 Vegetable Chopper",
@@ -294,6 +323,8 @@
         ],
         "headline": "3-Jahres-Stromkosten-Matrix für 12 Luftentfeuchter (BDEW 37 ct/kWh): Warum Wattaufnahme den Kaufpreis schlägt",
         "evidence_url": "https://getecoback.com/leaderboard/tco-entfeuchter-2026.html",
+        "zero_link_proof_draft": "Reale 3-Jahres-Rechnung bei 37 ct/kWh (3.240 Betriebsstunden über 3 Winter): Ein sparsamer 136-W-Kompressor (~441 kWh = ~163 € Strom) und ein 440-W-Gerät (~1.426 kWh = ~528 € Strom) liegen beim Stromverbrauch über 360 € auseinander — oft mehr als der doppelte Kaufpreis. Ausnahme kalter Keller (5–12 °C): Dort brechen Kompressoren ein und Adsorptionsentfeuchter (wie in der EcoBack 3-Jahres-TCO-Matrix gemessen) gewinnen.",
+        "reddit_markdown_table": "| Gerätetyp (3.240 h / 3 Winter · 37 ct/kWh) | Reale Leistungsaufnahme | 3-Jahres-Stromkosten | Optimaler Einsatzbereich |\n| --- | ---: | ---: | --- |\n| Effizienter 12L Kompressor (z.B. 136 W) | ~136 W | ~163 € (`441 kWh`) | Wohnraum & Bad (`16–22 °C`) |\n| Standard-Kompressor Mittelklasse (240 W) | ~240 W | ~288 € (`778 kWh`) | Übergangsräume (`>= 15 °C`) |\n| Leistungsstarker Alt-/Großkompressor (440 W) | ~440 W | ~528 € (`1.426 kWh`) | Nur große/warme Trocknung |\n| Adsorptionsentfeuchter (Kaltkeller) | ~330–650 W | Höher, aber vereist nicht | Kalter Keller (`5–12 °C`) |",
         "live_facts": [
           "3.240 h über 3 Winter: 136 W (MeacoDry Arete Two 12L, ~441 kWh) vs 440 W (Trotec TTK 66 E, ~1.426 kWh).",
           "Kalter Keller (5-12 °C): Adsorptionsentfeuchter (z.B. Meaco DD8L Junior) arbeiten stabil, wenn Kompressoren vereisen.",
@@ -309,6 +340,8 @@
         ],
         "headline": "Blind-box secret pull math (1:72 to 1:720) + 8-point Labubu authenticity matrix & 28-series checklist",
         "evidence_url": "https://thedollscout.com/leaderboard/pull-odds",
+        "zero_link_proof_draft": "Exact binomial math for loose blind boxes: P(at least 1 secret) = 1 - (1 - 1/N)^k. On 1:72 secret odds, 12 loose boxes only give 15.45% (you need 50 loose boxes just to cross 50.2%). On 1:144 Smiski/Sonny Angel secrets, 12 loose boxes = 8.02% and 100 boxes = 50.2%. Full sealed cases avoid duplicate variance; for loose boxes verify the 9-tooth mold, UV foot stamp, and official fwsy seal (tracked in TheDollScout Pull-Odds dataset).",
+        "reddit_markdown_table": "| Secret Pull Ratio | 1 Loose Box | 12 Loose Boxes | Boxes Needed for >=50% Odds |\n| --- | ---: | ---: | ---: |\n| `1 : 72` (Standard Series Secret) | `1.39%` | `15.45%` | `50` loose boxes (`50.28%`) |\n| `1 : 144` (Smiski / Sonny Extended) | `0.69%` | `8.02%` | `100` loose boxes (`50.19%`) |\n| `1 : 720` (Super Secret Chase) | `0.14%` | `1.65%` | `499` loose boxes (`50.02%`) |",
         "live_facts": [
           "Independent loose pulls follow 1 - (1 - 1/N)^k: on 1:72 odds, 12 boxes = 15.45%, 50 boxes = 50% threshold, 165 boxes = 90%.",
           "On 1:144 extended sets (SMISKI / Sonny Angel), 12 boxes = 8.02% and 100 boxes = 50% threshold.",
@@ -319,19 +352,191 @@
         "engine": "BaiPiaoJi ($29/$79 Fast-Track + Verified AI Free Tiers)",
         "target_boards": [
           "r/LocalLLaMA",
-          "r/SideProject",
-          "r/artificial"
+          "r/ClaudeAI",
+          "r/ChatGPTCoding"
         ],
         "headline": "AI Free-Tier Shrinkflation Index (2026-12-25): 47 verified official allowance changes + 55 pricing-page drift signals",
         "evidence_url": "https://baipiaoji.com/en/leaderboard/shrinkflation",
+        "zero_link_proof_draft": "Watch out for stale blog lists — vendors silently switch fixed monthly quotas to rolling dynamic windows or strip commercial-use rights on free tiers (especially AI video/voice). Always verify two things directly on the live pricing page: (1) hard numeric reset cadence vs rolling cap, and (2) commercial output license (we log timestamped official diffs in the open verified-ai-free-tiers dataset on GitHub).",
+        "reddit_markdown_table": "| Verification Dimension | Typical Blog Folklore | Verified Dataset Standard (`verified-ai-free-tiers`) |\n| --- | --- | --- |\n| Quota Window | Vague 'free credits' | Exact daily/monthly vs rolling dynamic cap |\n| Commercial Rights | Assumed allowed | Explicit free-tier commercial license check |\n| Silent Shrinkflation | Outdated for months | Two-day official pricing-page drift detection |",
         "live_facts": [
           "47 verified allowance updates tracked in data/limits-history.json against official vendor pricing pages (updated 2026-12-25).",
           "55 official pricing pages currently show two-day token drift awaiting manual re-verification (strictly separated from verified cuts).",
           "Keyless 16-tool Streamable HTTP MCP (/api/mcp) + CC-BY-4.0 CSV/JSON dataset mirror (f-tiger/verified-ai-free-tiers)."
         ]
+      },
+      {
+        "engine": "AGI Scorecard ($49/$99 Sponsor + Verified Agent Use-Case Directory)",
+        "target_boards": [
+          "r/AI_Agents",
+          "r/mcp",
+          "r/singularity"
+        ],
+        "headline": "We catalogued 40 production AI agent workflows with exact failure modes & primary sources — top 3 silent traps that break autonomous loops",
+        "evidence_url": "https://agiscorecard.com/use-cases/",
+        "zero_link_proof_draft": "In production agent workflows, happy-path prompts rarely fail first — silent failure modes do (unbounded tool-call loops, unvetted third-party MCP servers reading env vars, or context truncation dropping constraints). Pair every workflow prompt with a hard step budget, static SkillShield MCP audit, and deterministic output schema (documented across 40 primary-source workflows in the AGI Scorecard Use-Case Directory).",
+        "reddit_markdown_table": "| Production Agent Gate | Naive Prompt Setup | Hardened Workflow Standard (`agiscorecard`) |\n| --- | --- | --- |\n| Third-Party MCP Server | Blind `npx` install with full env | Static SkillShield supply-chain scan first |\n| Multi-Step Tool Loop | Unbounded retries | Hard step cap + deterministic schema check |\n| Citation / Grounding | Unverified LLM memory | Primary-source URL + explicit failure-mode check |",
+        "live_facts": [
+          "40 trilingual (EN/ZH/JA) primary-source agent workflows with 1-click copyable prompts and explicit failure-mode warnings.",
+          "Static SkillShield MCP supply-chain check gates third-party MCP servers before exposing local filesystem or environment secrets.",
+          "Keyless read-only MCP endpoint (/mcp) + Weekly 5 double-opt-in digest."
+        ]
       }
     ],
-    "anti_ban_cadence": "Max 1 original Trojan-Horse post per community per 14 days; stagger cross-posts by >=48h; human manual publish only (ZERO bots/fake accounts)."
+    "anti_ban_cadence": "Max 1 original Trojan-Horse post per community per 14 days; zero naked promo links in OP body (IND-YTR-001); stagger cross-posts by >=48h; human manual publish only (ZERO bots/fake accounts)."
   },
-  "telegram_preview": "OPC Community Combat Desk (Read-Only Human Review — Zero Auto-Post)\nTop 3 golden-window threads ready for 30s manual reply:\n\n1. [GOLDEN_6H | 81pt | SiteReady AI ($29/$99 BFSG)] (github/bfsg-wcag, 0.2h ago)\n   Title: [PDF/A11y] PDF/UA- und Archivkonformität für alle amtlichen Exporte nachweisen\n   Discuss: https://github.com/derdigitalaffine/beschlussmanufaktur/issues/124\n   Peer Hint: Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML \n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker\n\n2. [GOLDEN_6H | 73pt | SiteReady AI ($29/$99 BFSG)] (github/bfsg-wcag, 0.0h ago)\n   Title: Observed mount evidence: refuse incomplete mountinfo tables\n   Discuss: https://github.com/Egrit-AI/egrit-preflight/issues/301\n   Peer Hint: Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML \n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/bfsg-accessibility-checker\n\n3. [ACTIVE_48H | 73pt | SiteReady AI ($79-$499 EU DPP)] (github/battery-dpp, 6.6h ago)\n   Title: Digital Product Passport (EU ESPR): research and features to help produce and publish product passports\n   Discuss: https://github.com/endora-commerce/endora-commerce/issues/1238\n   Peer Hint: Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pu\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker"
+  "serp_ranked_reddit_audit": [
+    {
+      "property_id": "E2_siteready",
+      "cash_line": "SiteReady AI ($9.90-$499 BFSG / EU Battery DPP / GEO)",
+      "subreddit_portfolio": [
+        "r/shopify",
+        "r/ecommerce",
+        "r/ebikes",
+        "r/accessibility",
+        "r/LegaladviceGerman"
+      ],
+      "serp_audit_queries": [
+        {
+          "query": "site:reddit.com \"BFSG\" OR \"European Accessibility Act\" shopify accessibility",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22BFSG%22+OR+%22European+Accessibility+Act%22+shopify+accessibility"
+        },
+        {
+          "query": "site:reddit.com \"battery passport\" OR \"Batteriepass\" 2027",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22battery+passport%22+OR+%22Batteriepass%22+2027"
+        },
+        {
+          "query": "site:reddit.com \"UserWay\" OR \"accessiBe\" alternative native HTML",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22UserWay%22+OR+%22accessiBe%22+alternative+native+HTML"
+        },
+        {
+          "query": "site:reddit.com \"llms.txt\" OR \"AI Overviews\" SaaS citations",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22llms.txt%22+OR+%22AI+Overviews%22+SaaS+citations"
+        }
+      ]
+    },
+    {
+      "property_id": "E1_getecoback",
+      "cash_line": "GetEcoBack DE (Amazon.de /dp/ + 3-Yr TCO Index)",
+      "subreddit_portfolio": [
+        "r/wohnen",
+        "r/Energiewende",
+        "r/heimwerken",
+        "r/Finanzen",
+        "r/selbermachen"
+      ],
+      "serp_audit_queries": [
+        {
+          "query": "site:reddit.com \"Luftentfeuchter\" Stromverbrauch Keller Empfehlung",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22Luftentfeuchter%22+Stromverbrauch+Keller+Empfehlung"
+        },
+        {
+          "query": "site:reddit.com \"Heizlüfter\" OR \"Infrarotheizung\" Stromkosten Winter",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22Heizl%C3%BCfter%22+OR+%22Infrarotheizung%22+Stromkosten+Winter"
+        },
+        {
+          "query": "site:reddit.com \"Schimmel\" Schlafzimmer Luftfeuchtigkeit Taupunkt",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22Schimmel%22+Schlafzimmer+Luftfeuchtigkeit+Taupunkt"
+        }
+      ]
+    },
+    {
+      "property_id": "E4_buysomething",
+      "cash_line": "SourceRadar / BuySomething ($29/$39 US Tariff Landed-Cost)",
+      "subreddit_portfolio": [
+        "r/Importing",
+        "r/FulfillmentByAmazon",
+        "r/AmazonSeller",
+        "r/supplychain"
+      ],
+      "serp_audit_queries": [
+        {
+          "query": "site:reddit.com \"Section 301\" tariff landed cost calculator 2026",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22Section+301%22+tariff+landed+cost+calculator+2026"
+        },
+        {
+          "query": "site:reddit.com \"de minimis\" 1688 OR Alibaba margin FBA",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22de+minimis%22+1688+OR+Alibaba+margin+FBA"
+        },
+        {
+          "query": "site:reddit.com \"HTS code\" duty stack China import",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22HTS+code%22+duty+stack+China+import"
+        }
+      ]
+    },
+    {
+      "property_id": "E5_baipiaoji",
+      "cash_line": "BaiPiaoJi ($29/$79 Fast-Track + Verified AI Free Tiers)",
+      "subreddit_portfolio": [
+        "r/LocalLLaMA",
+        "r/ClaudeAI",
+        "r/ChatGPTCoding",
+        "r/cursor"
+      ],
+      "serp_audit_queries": [
+        {
+          "query": "site:reddit.com \"free tier\" LLM API rate limits 2026",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22free+tier%22+LLM+API+rate+limits+2026"
+        },
+        {
+          "query": "site:reddit.com free AI coding API alternative quota",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+free+AI+coding+API+alternative+quota"
+        },
+        {
+          "query": "site:reddit.com AI video generator free commercial use limit",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+AI+video+generator+free+commercial+use+limit"
+        }
+      ]
+    },
+    {
+      "property_id": "E3_thedollscout",
+      "cash_line": "TheDollScout US (Amazon US Collector Keepalive)",
+      "subreddit_portfolio": [
+        "r/smiski",
+        "r/SonnyAngel",
+        "r/PopMart",
+        "r/labubu",
+        "r/Designertoys"
+      ],
+      "serp_audit_queries": [
+        {
+          "query": "site:reddit.com \"Smiski\" secret odds weight tips where to buy",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22Smiski%22+secret+odds+weight+tips+where+to+buy"
+        },
+        {
+          "query": "site:reddit.com \"Labubu\" real vs fake check authentic",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22Labubu%22+real+vs+fake+check+authentic"
+        },
+        {
+          "query": "site:reddit.com \"Sonny Angel\" secret pull rate",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22Sonny+Angel%22+secret+pull+rate"
+        }
+      ]
+    },
+    {
+      "property_id": "F0_agiscorecard",
+      "cash_line": "AGI Scorecard ($49/$99 Self-Serve Sponsor + Agent Use-Case Directory)",
+      "subreddit_portfolio": [
+        "r/AI_Agents",
+        "r/mcp",
+        "r/singularity",
+        "r/artificial"
+      ],
+      "serp_audit_queries": [
+        {
+          "query": "site:reddit.com \"MCP server\" security audit supply chain",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+%22MCP+server%22+security+audit+supply+chain"
+        },
+        {
+          "query": "site:reddit.com Claude Code OR Cursor agent workflow failure mode",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+Claude+Code+OR+Cursor+agent+workflow+failure+mode"
+        },
+        {
+          "query": "site:reddit.com real AI agent use cases production 2026",
+          "google_serp_url": "https://www.google.com/search?q=site%3Areddit.com+real+AI+agent+use+cases+production+2026"
+        }
+      ]
+    }
+  ],
+  "telegram_preview": "OPC Community Combat Desk (Read-Only Human Review — Zero Auto-Post)\nTop 3 golden-window threads ready for 30s manual reply:\n\n1. [ACTIVE_48H | 73pt | SiteReady AI ($79-$499 EU DPP)] (github/battery-dpp, 10.0h ago)\n   Title: Digital Product Passport (EU ESPR): research and features to help produce and publish product passports\n   Discuss: https://github.com/endora-commerce/endora-commerce/issues/1238\n   Peer Hint: Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pu\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker\n\n2. [GOLDEN_6H | 70pt | SiteReady AI ($9.90-$99 GEO/llms)] (github/llms-txt, 0.0h ago)\n   Title: locodeck in many languages, Vietnamese first\n   Discuss: https://github.com/dan-tech-academy/locodeck/issues/81\n   Peer Hint: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/benchmarks\n\n3. [ACTIVE_48H | 65pt | SiteReady AI ($79-$499 EU DPP)] (github/battery-dpp, 9.5h ago)\n   Title: Battery values that contradict each other raise no question\n   Discuss: https://github.com/odal-node/dpp-core/issues/922\n   Peer Hint: Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pu\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker"
 }
