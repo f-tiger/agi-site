@@ -5,7 +5,7 @@
  "require_daily_revenue_bearing_ship": true,
  "cold_start_grace_days": 14,
  "playbook_id": "rainmaker-v30-2026-12-26",
- "generated_at": "2026-12-26T08:09:04Z",
+ "generated_at": "2026-12-26T08:12:19Z",
  "tri_cameral_stage": "21:00_RAINMAKER_TO_22:00_IC_AND_07:00_CRO",
  "moss_ceo_charter": {
   "charter_id": "moss-2026-12-25-siteready-55pct-single-spearhead-breakout",
@@ -21,7 +21,7 @@
   "rainmaker_focus_override": "DUAL-CADENCE 10-ENGINE AI-NATIVE WAR ROOM: Inspect docs/opc-ga4-truth.md (v2 <=18h), docs/opc-cro-coo-scorecard.md, and docs/opc-experiment-ledger.md first; run opc_rsi_pain_miner.py --write; prioritize 95% new-value launch innovation across >=3 distinct non-video AI-native engines (DR96 live leaderboards, Dual A2A/SKILL/GET/PR-bot, n8n templates, viral SVG badges b_c>0, /vs/profound vacuum, and >=1 weekly 8-output Ship-Loudly atomized drop); NEVER propose zero-traffic micro-UI churn or video-only monoculture.",
   "cro_priority_override": "DUAL-CADENCE 10-ENGINE EXECUTION (Daily Heartbeat + Mandatory Weekly Ship-Loudly Launch Sprint): Activate >=3 distinct AI-native engines per 7d window (Dual A2A cards, SKILL.md, n8n templates, live CC-BY-4.0 leaderboards, viral SVG badges b_c>0, /vs/profound vacuum, Creem $9.90-$1,499 ladder), compile >=1 weekly flagship drop via opc_content_atomizer.py (8 native outputs), register every campaign in opc_experiment_ledger.py for T+1/T+3/T+7 grading, and never ship video-only or 0-traffic micro-UI cycles."
  },
- "bound_ic_directive_id": "ic-2026-12-23-v33-2-anti-goodhart-wow-cap4-audit",
+ "bound_ic_directive_id": "ic-2026-12-26-zero-human-cloud-governance",
  "bound_ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
  "execution_lane": "REVENUE_FIRST_CONVERSION_UNLOCK",
  "ui_code_mutation_blocked": false,
@@ -354,7 +354,7 @@
   }
  },
  "s4_lean_fulfillment_gate": {
-  "active_ic_directive_id": "ic-2026-12-23-v33-2-anti-goodhart-wow-cap4-audit",
+  "active_ic_directive_id": "ic-2026-12-26-zero-human-cloud-governance",
   "active_ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "governance_paradigm": "V30_MOSS_GOVERNED_5ENGINE",
   "sre_budget_cap_pct": 20,
@@ -821,38 +821,13 @@
   },
   "bloomberg_empirical_benchmark_hook": {
    "source_file": "gh:f-tiger/siteready-cloud-private/apps/web/src/data/benchmark-snapshot.json",
-   "audited_at": "2026-12-25T19:21:25.158Z",
-   "sample_size": 12,
-   "sites_with_automated_wcag_dom_errors": 7,
-   "failure_rate_pct": 58.3,
-   "sites_missing_native_llms_txt": 6,
-   "notable_findings": [
-    {
-     "domain": "nodejs.org",
-     "automated_wcag_errors": 7,
-     "warnings": 0,
-     "has_llms_txt": true
-    },
-    {
-     "domain": "react.dev",
-     "automated_wcag_errors": 6,
-     "warnings": 1,
-     "has_llms_txt": true
-    },
-    {
-     "domain": "vite.dev",
-     "automated_wcag_errors": 4,
-     "warnings": 0,
-     "has_llms_txt": true
-    },
-    {
-     "domain": "example.com",
-     "automated_wcag_errors": 2,
-     "warnings": 1,
-     "has_llms_txt": false
-    }
-   ],
-   "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 58.3% (7/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+   "audited_at": null,
+   "sample_size": 0,
+   "sites_with_automated_wcag_dom_errors": 0,
+   "failure_rate_pct": 0.0,
+   "sites_missing_native_llms_txt": 0,
+   "notable_findings": [],
+   "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 0.0% (0/0) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
    "mandatory_legal_disclaimer": "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice; manual assistive-technology testing is required for full conformance."
   }
  },
@@ -869,34 +844,9 @@
     "Reddit r/webdev & r/de_EDV",
     "IndieHackers"
    ],
-   "headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 58.3% (7/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+   "headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 0.0% (0/0) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
    "evidence_url": "https://siteready.agiscorecard.com/benchmarks",
-   "key_data_points": [
-    {
-     "domain": "nodejs.org",
-     "automated_wcag_errors": 7,
-     "warnings": 0,
-     "has_llms_txt": true
-    },
-    {
-     "domain": "react.dev",
-     "automated_wcag_errors": 6,
-     "warnings": 1,
-     "has_llms_txt": true
-    },
-    {
-     "domain": "vite.dev",
-     "automated_wcag_errors": 4,
-     "warnings": 0,
-     "has_llms_txt": true
-    },
-    {
-     "domain": "example.com",
-     "automated_wcag_errors": 2,
-     "warnings": 1,
-     "has_llms_txt": false
-    }
-   ],
+   "key_data_points": [],
    "mandatory_disclaimer": "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice; manual assistive-technology testing is required for full conformance."
   }
  },

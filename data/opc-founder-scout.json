@@ -1,6 +1,6 @@
 {
  "schema_version": 32,
- "generated_at": "2026-12-26T08:09:04Z",
+ "generated_at": "2026-12-26T08:12:19Z",
  "methodology": "V32 MOSS-Governed 5-Engine Anti-Bot, Automated CRO Ops Review & Zero-Registration Active Distribution Flywheel",
  "commercial_flywheel_6stage": {
   "S1_bleeding_neck_demand": {
@@ -221,7 +221,7 @@
     "cmo_monitor_generated_at": "2026-12-26T06:02:00.685Z",
     "d1_budget_generated_at": "2026-12-26T05:58:47Z",
     "live_verify_generated_at": "2026-12-26T07:56:48.899350+00:00",
-    "sr_benchmark_generated_at": "2026-12-25T19:21:25.158Z"
+    "sr_benchmark_generated_at": null
    },
    "cash_register_forensics": {
     "creem_verified_net_usd": 0.0,
@@ -498,7 +498,7 @@
    }
   },
   "S4_lean_fulfillment_gate": {
-   "active_ic_directive_id": "ic-2026-12-23-v33-2-anti-goodhart-wow-cap4-audit",
+   "active_ic_directive_id": "ic-2026-12-26-zero-human-cloud-governance",
    "active_ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
    "governance_paradigm": "V30_MOSS_GOVERNED_5ENGINE",
    "sre_budget_cap_pct": 20,
@@ -706,38 +706,13 @@
    },
    "bloomberg_empirical_benchmark_hook": {
     "source_file": "gh:f-tiger/siteready-cloud-private/apps/web/src/data/benchmark-snapshot.json",
-    "audited_at": "2026-12-25T19:21:25.158Z",
-    "sample_size": 12,
-    "sites_with_automated_wcag_dom_errors": 7,
-    "failure_rate_pct": 58.3,
-    "sites_missing_native_llms_txt": 6,
-    "notable_findings": [
-     {
-      "domain": "nodejs.org",
-      "automated_wcag_errors": 7,
-      "warnings": 0,
-      "has_llms_txt": true
-     },
-     {
-      "domain": "react.dev",
-      "automated_wcag_errors": 6,
-      "warnings": 1,
-      "has_llms_txt": true
-     },
-     {
-      "domain": "vite.dev",
-      "automated_wcag_errors": 4,
-      "warnings": 0,
-      "has_llms_txt": true
-     },
-     {
-      "domain": "example.com",
-      "automated_wcag_errors": 2,
-      "warnings": 1,
-      "has_llms_txt": false
-     }
-    ],
-    "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 58.3% (7/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+    "audited_at": null,
+    "sample_size": 0,
+    "sites_with_automated_wcag_dom_errors": 0,
+    "failure_rate_pct": 0.0,
+    "sites_missing_native_llms_txt": 0,
+    "notable_findings": [],
+    "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 0.0% (0/0) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
     "mandatory_legal_disclaimer": "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice; manual assistive-technology testing is required for full conformance."
    }
   },
