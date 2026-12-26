@@ -24,7 +24,7 @@
   }
  },
  "reconciler_command": "python3 tools/fleet/opc_okr_reconcile.py --write",
- "last_reconciled_at": "2026-12-26T05:57:31Z",
+ "last_reconciled_at": "2026-12-26T10:57:46Z",
  "goals": {
   "G1_b2b_net_usd": {
    "id": "G1_b2b_net_usd",
@@ -142,8 +142,8 @@
      "bpjWeb3OrdersIntent": 0,
      "badgeVerifiedCount": 0,
      "postSubmitActionCtrPct": 0.0,
-     "actualAuditToolCalls7d": 68,
-     "handshakeAndListCalls7d": 1783
+     "actualAuditToolCalls7d": 67,
+     "handshakeAndListCalls7d": 1750
     },
     "status": "pre_revenue"
    }
@@ -173,7 +173,7 @@
     "leading": {
      "tds_affiliate_click_28d": 0,
      "partnernet_us_clicks_cumulative": 25,
-     "us_dp_coverage_pct": 84.4,
+     "us_dp_coverage_pct": 84.7,
      "us_dp_coverage_ge_80pct": true
     },
     "status": "dp_green_needs_us_clicks_and_orders"
@@ -213,7 +213,7 @@
      "affiliate_click_28d": 13,
      "product_dp_clicks_28d": 3,
      "search_fallback_clicks_28d": 10,
-     "core_dp_coverage_pct": 85.3,
+     "core_dp_coverage_pct": 86.0,
      "core_dp_coverage_ge_68pct": true,
      "enwg_20a_module_live": true,
      "tariff_partner_url_configured": false
@@ -252,13 +252,13 @@
     "live_verify_threshold_ok": true,
     "live_verify_80_80_ok": false,
     "d1_yesterday_pct": 33.4,
-    "d1_today_pace_pct": 44.6,
-    "d1_verdict": "warning",
-    "d1_steady_le_50pct_ok": true,
+    "d1_today_pace_pct": 69.6,
+    "d1_verdict": "error",
+    "d1_steady_le_50pct_ok": false,
     "check_bets_exit_code": 0,
     "check_master_run_exit_code": 0,
     "heartbeat_code_gates_ok": true,
-    "status": "all_green"
+    "status": "d1_post_cache_decay_watch"
    }
   }
  },
@@ -571,7 +571,7 @@
   },
   {
    "date": "2026-12-26",
-   "at": "2026-12-26T05:57:31Z",
+   "at": "2026-12-26T10:57:46Z",
    "ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
    "g1_net_usd": 0.0,
    "g1_buysomething_usd": 0.0,
@@ -579,22 +579,22 @@
    "g1_badge_verified_7d": 0,
    "g2_us_orders": 0,
    "g2_tds_clicks_28d": 0,
-   "g2_us_dp_pct": 84.4,
+   "g2_us_dp_pct": 84.7,
    "g3_de_net_eur": 30.83,
    "g3_de_direct_orders": 0,
    "g3_eco_clicks_28d": 13,
-   "g3_de_dp_pct": 85.3,
+   "g3_de_dp_pct": 86.0,
    "g4_verify_pass": 77,
    "g4_verify_fail": 0,
    "g4_d1_yesterday_pct": 33.4,
-   "g4_d1_today_pace_pct": 44.6,
+   "g4_d1_today_pace_pct": 69.6,
    "g4_gates_ok": true
   }
  ],
  "active_ic_directive": {
-  "directive_id": "ic-2026-12-23-v33-2-anti-goodhart-wow-cap4-audit",
-  "issued_at": "2026-12-23T09:05:00Z",
-  "cro_last_commit_grade": "C",
+  "directive_id": "ic-2026-12-26-zero-human-cloud-governance",
+  "issued_at": "2026-12-26T10:35:29Z",
+  "cro_last_commit_grade": "F",
   "directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "revert_commits": [],
   "mandatory_next_focus": "ENFORCE V33.2/V34 + 2026-12-22 10-ENGINE ANTI-GOODHART REVENUE_FIRST_CONVERSION_UNLOCK (ZERO global freeze; 0h on 25 frozen subsites; respect 7 resolved_in_code items & 2 cooldown bets; ZERO micro-UI tweaks on SEVERE_TRAFFIC_FAMINE engines E2/E3/E4; keep DB_EU & BPJ outreach auto-paused until rolling 14d clears; DO NOT dispatch daily_ecoback_short.yml off-peak 17:00 UTC): (1) [<=20% P0 Telemetry/CI/Cap-4 Blind-Spot Repair — MUST NOT replace external acquisition ship] (a) Wire live DB_EU.gtm_autonomy_state (system_paused, 14d complaint %, rolling-50 bounce %) and cmo-monitor outreach.circuitBreakerTripped into tools/fleet/opc_cro_coo_scorecard.py & opc_ic_audit_pack.py so Cap 4 stops showing false 0.0% complaint/bounce green while outbound is auto-paused; (b) Diagnose & repair fleet-heartbeat.yml step 27 (2nd consecutive fail: 51095778306, 2026-12-22T15:27:24Z; fleet-d1-budget.json now 17.6h old) and verify daily_ecoback_short.yml turns green at scheduled 17:00 UTC cron post-0b18575; (c) Honestly settle 2026-12-23 due bets once fresh heartbeat lands: tds-aggregate-cache-d1-1223 (103,104 <= 220k = WON, do NOT futility-stop), agi-owner-alerts-d1-cache-1223 (379,241 vs 625,483 = -39.4%), bpj-sr-creem-tax-inclusive-recovery-1223 ($0 paid = NO win yet); (d) Monitor baipiaoji-hits (980,966 = 41.3% of 2.38M D1) and keep steady D1 <=50%. (2) [>=80% P0 WoW Contraction Breakout & High-Dwell GA4-v2 URL Leak Closing across >=3 AI-Native Engines] (a) E2 SiteReady B2B (30% | TOP-1 PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001, $31.91/mo, SEVERE_TRAFFIC_FAMINE B_eff=9.0/15.0, DB_EU paused 0.68% complaint): keep DB_EU paused strictly per Cap 4 (do NOT blast cold mail), drive external DR96 GitHub OSS / Action / n8n / /vs/profound rescue / 273-site Dataset citations to break GSC 1/44 & convert sr_audit_viewed=18 -> first Creem $9.90/$29/$79/$499 order; also wire F0 agiscorecard BOFU bridges on high-dwell zero-click articles (/aschenbrenner-q3-2026-letter 7u/78.9s, /situational-awareness-predictions 5u/50.6s, /how-fast-is-ai-improving 4u/59.2s, /dario-amodei-agi-prediction 3u/75.0s, /cn 3u/36.3s) to stem F0 -64.3% WoW drop; (b) E1 GetEcoBack DE/AU (25% | B_eff=27.0/15.0, STAGE_2, -31.5% MoM, 4/16=25.0% /dp/ share): surface intent-matched 5-gate /dp/ quick-pick & mobile-fold calculator CTA on EXACT GA4-v2 high-dwell 0-click URLs (/guide/was-bedeutet-btu.html 6u/354.0s, /en/guide/portable-ac-leaking-water.html 4u/49.0s, /guide/heizung-20-qm.html 2u/93.0s, /guide/heizluefter-stromverbrauch.html 2u/71.5s) to fix mobile WARN_DROP (31.1%) & push /dp/ share 25%->50%+ while strictly preserving fenster-beschlagen-aussen 0-Amazon & storage_veto.txt; (c) E3 TheDollScout US (20% | SEVERE_TRAFFIC_FAMINE B_eff=11.5/15.0, #1 Google Org 34u +150% MoM, 0 clicks / 0/3 orders): fix shopping-growth.js blind spot (missing SHOPPING_BRAND_PATHS & /series/*) + add series-matrix to llms.txt, keep above-fold US /dp/ active on sprouting /brands/smiski (5u/14.1s Google) & /series (2u/11.0s Google) with zero micro-UI churn, and register/execute pivot-safe collector distribution toward >=3 orders/180d floor; (d) E4 BuySomething/SourceRadar (15% | SEVERE_TRAFFIC_FAMINE B_eff=4.0/15.0, 235.4s ChatGPT dwell, / 7u/229.6s 0 actions): verify f-tiger/us-china-hts-section-301-dataset push (e02ca07, CC-BY-4.0 public rows only — zero paid JSON) once repo token attached, push Bing/ChatGPT IndexNow on fresh weekly CSV & /tariff-shock-index.html, and eliminate 0-action leakage on / for ChatGPT importers toward Creem $29/$39 card checkout; (e) E5 BaiPiaoJi (10% | B_eff=62.5/15.0, -37.5% WoW engaged, 0/152 submit CTR, 0/700 affiliate wired): close /tools/consensus (4u/49.2s cn.bing) & /tools/google-flow (2u/8.0s sprouting) conversion & mobile-fold gaps (43.7% WARN_DROP), convert 152/wk real /submit founders into verified external SVG badges (b_c > 0; zero cold emails to /submit rows!), keep pilot_990_v2_fasttrack circuit breaker halted pending offer/subject overhaul, and verify live deploy-baipiaoji badge telemetry. (3) [Dual-Cadence & Read-Only Safety] Keep >=3 distinct AI-native engines active, maintain >=1 weekly 8-output Ship-Loudly atomized pack (strictly read-only Community Combat Desk, zero auto-post), ensure opc-moss-watchdog refreshes GA4 v2 & live 27-viewport Chromium audits, and pass 65/65 RSI ratchets before every ship.",
@@ -602,8 +602,8 @@
  },
  "active_rainmaker_playbook": {
   "schema_version": 30,
-  "playbook_id": "rainmaker-v30-2026-12-23",
-  "generated_at": "2026-12-23T23:18:04Z",
+  "playbook_id": "rainmaker-v30-2026-12-26",
+  "generated_at": "2026-12-26T10:35:29Z",
   "execution_lane": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "ui_code_mutation_blocked": false,
   "closing_surgery_exemption_request": null,
@@ -611,9 +611,9 @@
   "de_winter_uncaptured_models_count": 8
  },
  "community_combat_desk": {
-  "generated_at": "2026-12-26T05:57:28Z",
+  "generated_at": "2026-12-26T10:57:43Z",
   "mode": "read_only_human_review",
-  "qualified_cards": 9,
+  "qualified_cards": 8,
   "golden_6h_count": 2,
   "active_48h_count": 3,
   "weekly_trojan_horse_engine": "GetEcoBack DE (Amazon.de /dp/ + EnWG § 20a)"

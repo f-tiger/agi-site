@@ -1,12 +1,12 @@
 # OPC Community Combat Card (Auto-Generated Read-Only Human Review)
 
-- **Generated (UTC)**: `2026-12-26T05:57:28Z`
-- **Scanned Candidates**: `201` | **Qualified**: `9` | **Golden 6h / Active 48h**: `2` / `3`
+- **Generated (UTC)**: `2026-12-26T10:57:43Z`
+- **Scanned Candidates**: `161` | **Qualified**: `8` | **Golden 6h / Active 48h**: `2` / `3`
 - **Compliance**: Strictly READ-ONLY discovery (`auto_post_allowed: false`) — human CEO reviews & posts manually (0 fake accounts, 0 auto-posting, Negative ICP 22 giants blocked).
 
 ## 1. Top Golden-Window Reply Opportunities (20-30s Manual Peer Reply)
 
-### #1 [ACTIVE_48H · 73pt · SiteReady AI ($79-$499 EU DPP)] (github/battery-dpp, 10.0h ago)
+### #1 [ACTIVE_48H · 73pt · SiteReady AI ($79-$499 EU DPP)] (github/battery-dpp, 15.0h ago)
 - **Title**: Digital Product Passport (EU ESPR): research and features to help produce and publish product passports
 - **Discuss URL**: https://github.com/endora-commerce/endora-commerce/issues/1238
 - **Zero-Link Proof Draft (AutoMod-Safe)**: Quick compliance check on Regulation (EU) 2023/1542 (cutoff Feb 18, 2027): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), whereas Nov 2026 EU v4 guidance defers carbon-footprint & recycled-content fields until implementing acts finalize. Print pure-black CMYK K100 GS1 Digital Link QR vectors (/01/<GTIN>/21/<Serial>) on a brand-owned subdomain and keep the statutory passport route 100% cookie-free (we open-sourced the GS1/Zod validator in siteready-ai on GitHub).
@@ -21,8 +21,8 @@
 | Carbon & Recycled Fields | Deferred (Nov 2026 EU v4 note) | Schema-ready slot pending implementing act |
 
 ### #2 [GOLDEN_6H · 70pt · SiteReady AI ($9.90-$99 GEO/llms)] (github/llms-txt, 0.0h ago)
-- **Title**: private を外して 0.0.1 を公開する
-- **Discuss URL**: https://github.com/nagashima-toru/kumiko/issues/74
+- **Title**: 官网去掉「免费试用 14 天」：改为先订阅、14 天内全额退款，并给出自托管链接
+- **Discuss URL**: https://github.com/orbi-build/orbi-website/issues/1792
 - **Zero-Link Proof Draft (AutoMod-Safe)**: One hidden trap we keep seeing across 273 audited domains: publishing /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves HTTP 403 to AI crawlers — and Ahrefs' Nov 2026 137K-domain study showed standalone llms.txt gets zero value unless paired with SSR Product JSON-LD (gtin13/14 + offers) and Nov 2026 llmstxt.org v2.1 sections.
 - **Peer Reply Hint**: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).
 - **Optional Reference Tool (only if asked in follow-up)**: https://siteready.agiscorecard.com/benchmarks
@@ -34,9 +34,9 @@
 | YouTube BOFU Walkthroughs | `75.1%` Google AIO citation share (Grizzle) | Corporate demo title with ` - ` (`0.44x`) |
 | `/llms.txt` v2.1 + Crawler WAF | Grounding index for allowed bots | Cloudflare Bot Fight serving `403` to OAI-SearchBot |
 
-### #3 [GOLDEN_6H · 70pt · SiteReady AI ($9.90-$99 GEO/llms)] (github/llms-txt, 0.0h ago)
-- **Title**: locodeck in many languages, Vietnamese first
-- **Discuss URL**: https://github.com/dan-tech-academy/locodeck/issues/81
+### #3 [GOLDEN_6H · 70pt · SiteReady AI ($9.90-$99 GEO/llms)] (github/llms-txt, 0.1h ago)
+- **Title**: Aggiornare ruolo e descrizioni
+- **Discuss URL**: https://github.com/Allan-Nava/Allan-Nava.github.io/issues/218
 - **Zero-Link Proof Draft (AutoMod-Safe)**: One hidden trap we keep seeing across 273 audited domains: publishing /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves HTTP 403 to AI crawlers — and Ahrefs' Nov 2026 137K-domain study showed standalone llms.txt gets zero value unless paired with SSR Product JSON-LD (gtin13/14 + offers) and Nov 2026 llmstxt.org v2.1 sections.
 - **Peer Reply Hint**: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).
 - **Optional Reference Tool (only if asked in follow-up)**: https://siteready.agiscorecard.com/benchmarks
@@ -48,7 +48,7 @@
 | YouTube BOFU Walkthroughs | `75.1%` Google AIO citation share (Grizzle) | Corporate demo title with ` - ` (`0.44x`) |
 | `/llms.txt` v2.1 + Crawler WAF | Grounding index for allowed bots | Cloudflare Bot Fight serving `403` to OAI-SearchBot |
 
-### #4 [ACTIVE_48H · 65pt · SiteReady AI ($79-$499 EU DPP)] (github/battery-dpp, 9.5h ago)
+### #4 [ACTIVE_48H · 65pt · SiteReady AI ($79-$499 EU DPP)] (github/battery-dpp, 14.5h ago)
 - **Title**: Battery values that contradict each other raise no question
 - **Discuss URL**: https://github.com/odal-node/dpp-core/issues/922
 - **Zero-Link Proof Draft (AutoMod-Safe)**: Quick compliance check on Regulation (EU) 2023/1542 (cutoff Feb 18, 2027): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), whereas Nov 2026 EU v4 guidance defers carbon-footprint & recycled-content fields until implementing acts finalize. Print pure-black CMYK K100 GS1 Digital Link QR vectors (/01/<GTIN>/21/<Serial>) on a brand-owned subdomain and keep the statutory passport route 100% cookie-free (we open-sourced the GS1/Zod validator in siteready-ai on GitHub).
@@ -62,7 +62,7 @@
 | Industrial > 2 kWh | Mandatory | Zero-cookie statutory public passport route |
 | Carbon & Recycled Fields | Deferred (Nov 2026 EU v4 note) | Schema-ready slot pending implementing act |
 
-### #5 [ACTIVE_48H · 62pt · SiteReady AI ($9.90-$99 GEO/llms)] (hn/ai-shopping-llms, 17.5h ago)
+### #5 [ACTIVE_48H · 62pt · SiteReady AI ($9.90-$99 GEO/llms)] (hn/ai-shopping-llms, 22.5h ago)
 - **Title**: Show HN: AgentVitrina – make a WooCommerce store readable by AI (llms.txt)
 - **Discuss URL**: https://news.ycombinator.com/item?id=51048790
 - **Zero-Link Proof Draft (AutoMod-Safe)**: One hidden trap we keep seeing across 273 audited domains: publishing /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves HTTP 403 to AI crawlers — and Ahrefs' Nov 2026 137K-domain study showed standalone llms.txt gets zero value unless paired with SSR Product JSON-LD (gtin13/14 + offers) and Nov 2026 llmstxt.org v2.1 sections.

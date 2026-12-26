@@ -1,6 +1,6 @@
 # SiteReady AI · 创始人每日 20 分钟破局弹药舱 (95% AI 预制 · 100% 真人审阅外发)
 
-- **Generated (UTC)**: `2026-12-26T07:25:19Z` | **Scan Mode**: `offline_deterministic` | **EU Battery DPP (2027-02-18) Countdown**: **`54 days`**
+- **Generated (UTC)**: `2026-12-26T10:57:43Z` | **Scan Mode**: `live_http` | **EU Battery DPP (2027-02-18) Countdown**: **`54 days`**
 - **Focus Contract**: `E2_siteready_b2b = 55% SCALE` (唯一主动破局尖刀) · 其余 4 站 `KEEPALIVE_ONLY` 零维护静默
 - **Compliance Guardrails**: `read_only_human_review` · `auto_post_allowed=false` · 22 Negative-ICP Giants Blocked · 严禁德国 `UWG § 7` 终端冷邮件
 - **Zero-Human Autonomy Status**: `OPTIONAL_0_MIN_REQUIRED` (`zero_human_autopilot_active=true`) — 全站分发已由 `opc-zero-human-autopilot.yml`、`auto-youtube-bofu-16x9.yml`、公仓拉取同步及 4 个 L4 定时智能体全自动运行；本卡仅作可选备查，**0 分钟人工强依赖**。
@@ -24,32 +24,40 @@
 ### Card #1: Ask Phill (Amsterdam Shopify Plus Agency) (`askphill.com` · `NL` · `SiteReady $99 Agency Audit Pack`)
 - **Target URL**: https://askphill.com
 - **Channel Action**: LinkedIn / X Peer Note to Agency Tech Lead (Non-DE B2B Partner)
-- **Static Probe Status**: `offline_seed_pending_live_scan`
+- **Static Probe Status**: `live_http_verified`
 - **Zero-Re-Entry Check URL**: https://siteready.agiscorecard.com/check/askphill.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30
+- **Verified Static HTTP/DOM Findings**:
+  - 10 anchor link(s) lack descriptive text or `aria-label` (WCAG 2.2 AA 2.4.4 Link Purpose)
+  - No detectable Accessibility Statement / EAA / BFSG § 14 link found on initial HTML document
 - **Copy-Paste Peer Engineering Draft**:
 ```text
-Peer engineering note for Ask Phill (Amsterdam Shopify Plus Agency) (`askphill.com`): across 124 EU Shopify storefronts we audited (CC-BY-4.0 benchmark), 92.7% serve default `/llms.txt` boilerplate while 91.9% still lack a detectable EAA/BFSG § 14 accessibility statement and average 20.9 WCAG 2.2 AA DOM errors. If your team audits client themes for EAA or AI-shopping readiness, here is a zero-login prefilled live checker for `askphill.com` (or any client store): https://siteready.agiscorecard.com/check/askphill.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30
+Quick engineering note while reviewing EU storefront compliance stacks for Ask Phill (Amsterdam Shopify Plus Agency) (`askphill.com`): an unauthenticated static DOM/AI-discovery check surfaced (1) 10 anchor link(s) lack descriptive text or `aria-label` (WCAG 2.2 AA 2.4.4 Link Purpose); (2) No detectable Accessibility Statement / EAA / BFSG § 14 link found on initial HTML document. Across our n=202 EU SMB storefront benchmark, 89.1% still lack EAA/BFSG § 14 links — many Shopify/Woo agencies are turning this exact pre-audit into a billable EUR 500-1,500 client remediation package. Zero-login prefilled technical breakdown if useful for your client audits: https://siteready.agiscorecard.com/check/askphill.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30
 ```
 
 ### Card #2: Cowboy (Belgium Independent Connected E-Bike D2C) (`cowboy.com` · `BE` · `SiteReady $79 Carton QR Lock / $499 Single DPP`)
 - **Target URL**: https://cowboy.com
 - **Channel Action**: Public X / LinkedIn Engineering Teardown (LMT Battery DPP /01/ GS1 & EAA)
-- **Static Probe Status**: `offline_seed_pending_live_scan`
+- **Static Probe Status**: `live_http_verified`
 - **Zero-Re-Entry Check URL**: https://siteready.agiscorecard.com/check/cowboy.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30
+- **Verified Static HTTP/DOM Findings**:
+  - No detectable Accessibility Statement / EAA / BFSG § 14 link found on initial HTML document
 - **Copy-Paste Peer Engineering Draft**:
 ```text
-Peer engineering note for `cowboy.com`: with `54` days left until the 2027-02-18 EU Battery Passport (Reg 2023/1542) cutoff, 0 of 177 battery-bearing EU storefronts in our public benchmark have a live GS1 Digital Link `/01/` route yet, and 89.1% of EU SMB stores lack BFSG § 14 links. You can run a stateless 10-second live DOM & GS1 readiness check on `cowboy.com` (zero login, zero cookies) here: https://siteready.agiscorecard.com/check/cowboy.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30
+Engineering heads-up for `cowboy.com` ahead of Regulation (EU) 2023/1542 (`54` days until the 2027-02-18 mandatory cutoff, where 0/177 EU battery-bearing storefronts we benchmarked have a live `/01/{gtin14}` GS1 route yet): our static HTTP check on `cowboy.com` also flagged (1) No detectable Accessibility Statement / EAA / BFSG § 14 link found on initial HTML document. Full zero-cookie technical breakdown & GS1/EAA pre-check (no login): https://siteready.agiscorecard.com/check/cowboy.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30
 ```
 
 ### Card #3: Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised (`blog.report-uri.com` · `EU` · `SiteReady AI ($29/$99 BFSG)`)
 - **Target URL**: https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/
 - **Discuss Thread URL**: https://news.ycombinator.com/item?id=50955175
 - **Channel Action**: Public Community Peer Thread Reply (Read-Only Manual)
-- **Static Probe Status**: `offline_seed_pending_live_scan`
+- **Static Probe Status**: `live_http_verified`
 - **Zero-Re-Entry Check URL**: https://siteready.agiscorecard.com/check/blog.report-uri.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30
+- **Verified Static HTTP/DOM Findings**:
+  - DOM structure exhibits skipped heading hierarchy (<h1> -> <h4>) (WCAG 2.2 AA 1.3.1 / 2.4.6)
+  - No detectable Accessibility Statement / EAA / BFSG § 14 link found on initial HTML document
 - **Copy-Paste Peer Engineering Draft**:
 ```text
-Peer engineering note for `blog.report-uri.com`: with `54` days left until the 2027-02-18 EU Battery Passport (Reg 2023/1542) cutoff, 0 of 177 battery-bearing EU storefronts in our public benchmark have a live GS1 Digital Link `/01/` route yet, and 89.1% of EU SMB stores lack BFSG § 14 links. You can run a stateless 10-second live DOM & GS1 readiness check on `blog.report-uri.com` (zero login, zero cookies) here: https://siteready.agiscorecard.com/check/blog.report-uri.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30
+Ran a quick read-only static HTML & AI-crawler check on `blog.report-uri.com`: (1) DOM structure exhibits skipped heading hierarchy (<h1> -> <h4>) (WCAG 2.2 AA 1.3.1 / 2.4.6); (2) No detectable Accessibility Statement / EAA / BFSG § 14 link found on initial HTML document. Fixing those directly in SSR templates avoids runtime JS overlay bloat while unblocking both WCAG 2.2 AA and AI shopping crawlers. Prefilled zero-login diagnostic report here if helpful: https://siteready.agiscorecard.com/check/blog.report-uri.com?utm_source=founder_20m&utm_medium=peer_teardown&utm_campaign=sprint30
 ```
 
 ### 附：实时公开技术讨论黄金窗口（来自 `community-combat-digest.json`）
@@ -57,10 +65,10 @@ Peer engineering note for `blog.report-uri.com`: with `54` days left until the 2
 - **[ACTIVE_48H] Digital Product Passport (EU ESPR): research and features to help produce and publish product passports** — https://github.com/endora-commerce/endora-commerce/issues/1238
   - *Peer Note*: `Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pure-black CMYK K100 GS1 Digital Link QR vectors on a brand-owned CNAME before carton printing.`
   - *Optional Ref*: https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker
-- **[GOLDEN_6H] private を外して 0.0.1 を公開する** — https://github.com/nagashima-toru/kumiko/issues/74
+- **[GOLDEN_6H] 官网去掉「免费试用 14 天」：改为先订阅、14 天内全额退款，并给出自托管链接** — https://github.com/orbi-build/orbi-website/issues/1792
   - *Peer Note*: `Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).`
   - *Optional Ref*: https://siteready.agiscorecard.com/benchmarks
-- **[GOLDEN_6H] locodeck in many languages, Vietnamese first** — https://github.com/dan-tech-academy/locodeck/issues/81
+- **[GOLDEN_6H] Aggiornare ruolo e descrizioni** — https://github.com/Allan-Nava/Allan-Nava.github.io/issues/218
   - *Peer Note*: `Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).`
   - *Optional Ref*: https://siteready.agiscorecard.com/benchmarks
 

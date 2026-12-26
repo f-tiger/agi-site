@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-26T08:14:55Z",
+  "generated_at": "2026-12-26T10:57:46Z",
   "overall_status": "ACTION_NEEDED",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
@@ -13,9 +13,9 @@
   "counts": {
     "p0_critical": 0,
     "p1_high": 8,
-    "p2_medium": 1,
-    "info_optional_human_token": 1,
-    "autonomous_actionable_total": 9
+    "p2_medium": 2,
+    "info_optional_human_token": 0,
+    "autonomous_actionable_total": 10
   },
   "top_autonomous_action": {
     "id": "CRO_ECO_LOW_DP_CLICK_SHARE",
@@ -83,13 +83,7 @@
         "top_winner_views": 628,
         "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html"
       },
-      "channel_token_notes": [
-        {
-          "channel": "youtube_oauth",
-          "status": "UPLOAD_ONLY_SCOPE",
-          "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks commentThreads.insert / videos.update; public view-count telemetry is already automated via zero-token Atom RSS)."
-        }
-      ],
+      "channel_token_notes": [],
       "funnel_stage": "STAGE_2_CONVERSION_LEAK"
     },
     "E2_siteready_b2b": {
@@ -266,11 +260,13 @@
         "prev_7d": 12.0
       }
     ],
-    "active_engines_7d": 10,
-    "dormant_engines_7d": [],
+    "active_engines_7d": 9,
+    "dormant_engines_7d": [
+      "ENG_10_EXPERIMENTS_GOVERNANCE"
+    ],
     "final_grade": "F",
-    "max_single_engine_share_7d_pct": 14.9,
-    "recommended_grade_ceiling": "C"
+    "max_single_engine_share_7d_pct": 17.9,
+    "recommended_grade_ceiling": "D"
   },
   "auto_cro_actions": [
     {
@@ -394,18 +390,19 @@
       "verification_cmd": "python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read"
     },
     {
-      "id": "TOKEN_OPT_YOUTUBE_FORCE_SSL",
-      "severity": "INFO",
-      "engine": "E1_getecoback_de_au",
-      "leak_type": "OPTIONAL_EXTERNAL_SCOPE_LIMITED",
-      "auto_owner": "optional_human_token",
-      "evidence": "Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS).",
-      "concrete_fix": "Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait).",
+      "id": "CRO_OPS_DORMANT_ENGINES_7D",
+      "severity": "P2",
+      "engine": "FLEET_10_ENGINE_OPS",
+      "leak_type": "DORMANT_OPS_ENGINES",
+      "auto_owner": "morning_cro_0700",
+      "evidence": "1/10 AI-native ops engines had 0 actions in 7d: ['ENG_10_EXPERIMENTS_GOVERNANCE'].",
+      "concrete_fix": "Dispatch ops-ai-distribution-atomizer & ops-revenue-lifecycle-conversion against top PAIN-OPS-ENG* tasks.",
       "target_files": [
-        "ecoback_shorts/run_daily_short.py"
+        "data/opc-cro-coo-scorecard.json",
+        "data/rsi-company/pain-ledger.json"
       ],
-      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
+      "verification_cmd": "python3 tools/fleet/opc_rsi_pain_miner.py --write"
     }
   ],
-  "gh_probe_checked": true
+  "gh_probe_checked": false
 }

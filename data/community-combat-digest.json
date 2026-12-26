@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T05:57:28Z",
+  "generated_at": "2026-12-26T10:57:43Z",
   "mode": "read_only_human_review",
   "live_fetch_enabled": true,
   "providers": {
@@ -20,13 +20,15 @@
       "errors": 0
     },
     "eur_lex": {
-      "fetched": 40,
-      "errors": 0
+      "fetched": 0,
+      "errors": 1
     }
   },
-  "live_fetch_errors": [],
-  "total_scanned": 201,
-  "qualified_cards": 9,
+  "live_fetch_errors": [
+    "eur-lex/official-journal:TimeoutError"
+  ],
+  "total_scanned": 161,
+  "qualified_cards": 8,
   "golden_6h_count": 2,
   "active_48h_count": 3,
   "top_cards": [
@@ -41,19 +43,19 @@
       "cash_line": "SiteReady AI ($79-$499 EU DPP)",
       "score": 73,
       "window": "ACTIVE_48H",
-      "age_hours": 10.0,
+      "age_hours": 15.0,
       "reply_hint": "Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pure-black CMYK K100 GS1 Digital Link QR vectors on a brand-owned CNAME before carton printing.",
       "zero_link_proof_draft": "Quick compliance check on Regulation (EU) 2023/1542 (cutoff Feb 18, 2027): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), whereas Nov 2026 EU v4 guidance defers carbon-footprint & recycled-content fields until implementing acts finalize. Print pure-black CMYK K100 GS1 Digital Link QR vectors (/01/<GTIN>/21/<Serial>) on a brand-owned subdomain and keep the statutory passport route 100% cookie-free (we open-sourced the GS1/Zod validator in siteready-ai on GitHub).",
       "reddit_markdown_table": "| Battery Category (EU 2023/1542) | 2027-02-18 DPP Cutoff | Key Technical Requirement |\n| --- | --- | --- |\n| LMT / E-Bike Batteries | Mandatory (0 kWh exemption) | Pure-black CMYK K100 GS1 QR (`/01/GTIN/21/SN`) |\n| Industrial > 2 kWh | Mandatory | Zero-cookie statutory public passport route |\n| Carbon & Recycled Fields | Deferred (Nov 2026 EU v4 note) | Schema-ready slot pending implementing act |",
       "landing_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker"
     },
     {
-      "thread_id": "gh_7242905485",
+      "thread_id": "gh_7282989914",
       "provider": "github",
       "source": "github/llms-txt",
-      "title": "private を外して 0.0.1 を公開する",
-      "url": "https://github.com/nagashima-toru/kumiko/issues/74",
-      "discuss_url": "https://github.com/nagashima-toru/kumiko/issues/74",
+      "title": "官网去掉「免费试用 14 天」：改为先订阅、14 天内全额退款，并给出自托管链接",
+      "url": "https://github.com/orbi-build/orbi-website/issues/1792",
+      "discuss_url": "https://github.com/orbi-build/orbi-website/issues/1792",
       "rule_id": "siteready_llms_waf",
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 70,
@@ -65,17 +67,17 @@
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
     },
     {
-      "thread_id": "gh_7282584372",
+      "thread_id": "gh_7288872195",
       "provider": "github",
       "source": "github/llms-txt",
-      "title": "locodeck in many languages, Vietnamese first",
-      "url": "https://github.com/dan-tech-academy/locodeck/issues/81",
-      "discuss_url": "https://github.com/dan-tech-academy/locodeck/issues/81",
+      "title": "Aggiornare ruolo e descrizioni",
+      "url": "https://github.com/Allan-Nava/Allan-Nava.github.io/issues/218",
+      "discuss_url": "https://github.com/Allan-Nava/Allan-Nava.github.io/issues/218",
       "rule_id": "siteready_llms_waf",
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 70,
       "window": "GOLDEN_6H",
-      "age_hours": 0.0,
+      "age_hours": 0.1,
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
       "zero_link_proof_draft": "One hidden trap we keep seeing across 273 audited domains: publishing /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves HTTP 403 to AI crawlers — and Ahrefs' Nov 2026 137K-domain study showed standalone llms.txt gets zero value unless paired with SSR Product JSON-LD (gtin13/14 + offers) and Nov 2026 llmstxt.org v2.1 sections.",
       "reddit_markdown_table": "| AI Discovery Signal (2026 Data) | Measured Impact | Common Production Failure |\n| --- | --- | --- |\n| Reddit / Third-Party Citations | `r = 0.75` AI visibility (Ahrefs 260M) | Zero off-site benchmark proof |\n| YouTube BOFU Walkthroughs | `75.1%` Google AIO citation share (Grizzle) | Corporate demo title with ` - ` (`0.44x`) |\n| `/llms.txt` v2.1 + Crawler WAF | Grounding index for allowed bots | Cloudflare Bot Fight serving `403` to OAI-SearchBot |",
@@ -92,7 +94,7 @@
       "cash_line": "SiteReady AI ($79-$499 EU DPP)",
       "score": 65,
       "window": "ACTIVE_48H",
-      "age_hours": 9.5,
+      "age_hours": 14.5,
       "reply_hint": "Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pure-black CMYK K100 GS1 Digital Link QR vectors on a brand-owned CNAME before carton printing.",
       "zero_link_proof_draft": "Quick compliance check on Regulation (EU) 2023/1542 (cutoff Feb 18, 2027): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), whereas Nov 2026 EU v4 guidance defers carbon-footprint & recycled-content fields until implementing acts finalize. Print pure-black CMYK K100 GS1 Digital Link QR vectors (/01/<GTIN>/21/<Serial>) on a brand-owned subdomain and keep the statutory passport route 100% cookie-free (we open-sourced the GS1/Zod validator in siteready-ai on GitHub).",
       "reddit_markdown_table": "| Battery Category (EU 2023/1542) | 2027-02-18 DPP Cutoff | Key Technical Requirement |\n| --- | --- | --- |\n| LMT / E-Bike Batteries | Mandatory (0 kWh exemption) | Pure-black CMYK K100 GS1 QR (`/01/GTIN/21/SN`) |\n| Industrial > 2 kWh | Mandatory | Zero-cookie statutory public passport route |\n| Carbon & Recycled Fields | Deferred (Nov 2026 EU v4 note) | Schema-ready slot pending implementing act |",
@@ -109,7 +111,7 @@
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 62,
       "window": "ACTIVE_48H",
-      "age_hours": 17.5,
+      "age_hours": 22.5,
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
       "zero_link_proof_draft": "One hidden trap we keep seeing across 273 audited domains: publishing /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves HTTP 403 to AI crawlers — and Ahrefs' Nov 2026 137K-domain study showed standalone llms.txt gets zero value unless paired with SSR Product JSON-LD (gtin13/14 + offers) and Nov 2026 llmstxt.org v2.1 sections.",
       "reddit_markdown_table": "| AI Discovery Signal (2026 Data) | Measured Impact | Common Production Failure |\n| --- | --- | --- |\n| Reddit / Third-Party Citations | `r = 0.75` AI visibility (Ahrefs 260M) | Zero off-site benchmark proof |\n| YouTube BOFU Walkthroughs | `75.1%` Google AIO citation share (Grizzle) | Corporate demo title with ` - ` (`0.44x`) |\n| `/llms.txt` v2.1 + Crawler WAF | Grounding index for allowed bots | Cloudflare Bot Fight serving `403` to OAI-SearchBot |",
@@ -126,7 +128,7 @@
       "cash_line": "SiteReady AI ($29/$99 BFSG)",
       "score": 61,
       "window": "ARCHIVE",
-      "age_hours": 179.7,
+      "age_hours": 184.7,
       "reply_hint": "Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.",
       "zero_link_proof_draft": "Engineering breakdown from auditing 273 EU SMB themes: runtime JS accessibility overlays mutate DOM nodes after hydration without fixing missing native <label for>, aria-label, or keyboard focus traps under German BFSG / EN 301 549, while adding third-party script supply-chain surface. Patching native semantic HTML + static automated WCAG 2.2 AA checks (like the open SiteReady AI benchmark suite) eliminates overlay dependency completely.",
       "reddit_markdown_table": "| Check Layer | JS Overlay Widget | Native HTML + Static Audit |\n| --- | --- | --- |\n| Missing `<label for>` / `aria-label` | Patched late post-hydration | Fixed in SSR / source HTML |\n| Third-party script risk | External runtime JS bundle | Zero runtime script |\n| BFSG / EN 301 549 auditability | Often flagged in manual review | Deterministic DOM + keyboard pass |",
@@ -143,7 +145,7 @@
       "cash_line": "SiteReady AI ($29/$99 BFSG)",
       "score": 61,
       "window": "ARCHIVE",
-      "age_hours": 203.1,
+      "age_hours": 208.1,
       "reply_hint": "Peer engineering note: Runtime JS accessibility overlays add third-party supply-chain risk and mutate the DOM after hydration without fixing missing native <label for>, aria-label, or modal focus traps required under BFSG / EN 301 549. Patching the theme HTML directly eliminates both third-party script weight and overlay exposure.",
       "zero_link_proof_draft": "Engineering breakdown from auditing 273 EU SMB themes: runtime JS accessibility overlays mutate DOM nodes after hydration without fixing missing native <label for>, aria-label, or keyboard focus traps under German BFSG / EN 301 549, while adding third-party script supply-chain surface. Patching native semantic HTML + static automated WCAG 2.2 AA checks (like the open SiteReady AI benchmark suite) eliminates overlay dependency completely.",
       "reddit_markdown_table": "| Check Layer | JS Overlay Widget | Native HTML + Static Audit |\n| --- | --- | --- |\n| Missing `<label for>` / `aria-label` | Patched late post-hydration | Fixed in SSR / source HTML |\n| Third-party script risk | External runtime JS bundle | Zero runtime script |\n| BFSG / EN 301 549 auditability | Often flagged in manual review | Deterministic DOM + keyboard pass |",
@@ -160,28 +162,11 @@
       "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
       "score": 58,
       "window": "ARCHIVE",
-      "age_hours": 195.7,
+      "age_hours": 200.8,
       "reply_hint": "Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with nested offers & gtin13/14 matters alongside Nov 2026 llmstxt.org v2.1 compliance (no deprecated ## Optional).",
       "zero_link_proof_draft": "One hidden trap we keep seeing across 273 audited domains: publishing /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves HTTP 403 to AI crawlers — and Ahrefs' Nov 2026 137K-domain study showed standalone llms.txt gets zero value unless paired with SSR Product JSON-LD (gtin13/14 + offers) and Nov 2026 llmstxt.org v2.1 sections.",
       "reddit_markdown_table": "| AI Discovery Signal (2026 Data) | Measured Impact | Common Production Failure |\n| --- | --- | --- |\n| Reddit / Third-Party Citations | `r = 0.75` AI visibility (Ahrefs 260M) | Zero off-site benchmark proof |\n| YouTube BOFU Walkthroughs | `75.1%` Google AIO citation share (Grizzle) | Corporate demo title with ` - ` (`0.44x`) |\n| `/llms.txt` v2.1 + Crawler WAF | Grounding index for allowed bots | Cloudflare Bot Fight serving `403` to OAI-SearchBot |",
       "landing_url": "https://siteready.agiscorecard.com/benchmarks"
-    },
-    {
-      "thread_id": "eurlex_bd61bffd66d7e218",
-      "provider": "eur_lex",
-      "source": "eur-lex/official-journal",
-      "title": "CELEX:52026PC1184: Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL establishing rules for product compliance, accreditation, and market surveillance, amendi",
-      "url": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:52026PC1184",
-      "discuss_url": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:52026PC1184",
-      "rule_id": "siteready_battery_dpp",
-      "cash_line": "SiteReady AI ($79-$499 EU DPP)",
-      "score": 53,
-      "window": "ARCHIVE",
-      "age_hours": null,
-      "reply_hint": "Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pure-black CMYK K100 GS1 Digital Link QR vectors on a brand-owned CNAME before carton printing.",
-      "zero_link_proof_draft": "Quick compliance check on Regulation (EU) 2023/1542 (cutoff Feb 18, 2027): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), whereas Nov 2026 EU v4 guidance defers carbon-footprint & recycled-content fields until implementing acts finalize. Print pure-black CMYK K100 GS1 Digital Link QR vectors (/01/<GTIN>/21/<Serial>) on a brand-owned subdomain and keep the statutory passport route 100% cookie-free (we open-sourced the GS1/Zod validator in siteready-ai on GitHub).",
-      "reddit_markdown_table": "| Battery Category (EU 2023/1542) | 2027-02-18 DPP Cutoff | Key Technical Requirement |\n| --- | --- | --- |\n| LMT / E-Bike Batteries | Mandatory (0 kWh exemption) | Pure-black CMYK K100 GS1 QR (`/01/GTIN/21/SN`) |\n| Industrial > 2 kWh | Mandatory | Zero-cookie statutory public passport route |\n| Carbon & Recycled Fields | Deferred (Nov 2026 EU v4 note) | Schema-ready slot pending implementing act |",
-      "landing_url": "https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker"
     }
   ],
   "weekly_trojan_horse": {
@@ -368,12 +353,12 @@
           "r/ClaudeAI",
           "r/ChatGPTCoding"
         ],
-        "headline": "AI Free-Tier Shrinkflation Index (2026-12-25): 47 verified official allowance changes + 55 pricing-page drift signals",
+        "headline": "AI Free-Tier Shrinkflation Index (2026-12-26): 47 verified official allowance changes + 55 pricing-page drift signals",
         "evidence_url": "https://baipiaoji.com/en/leaderboard/shrinkflation",
         "zero_link_proof_draft": "Watch out for stale blog lists — vendors silently switch fixed monthly quotas to rolling dynamic windows or strip commercial-use rights on free tiers (especially AI video/voice). Always verify two things directly on the live pricing page: (1) hard numeric reset cadence vs rolling cap, and (2) commercial output license (we log timestamped official diffs in the open verified-ai-free-tiers dataset on GitHub).",
         "reddit_markdown_table": "| Verification Dimension | Typical Blog Folklore | Verified Dataset Standard (`verified-ai-free-tiers`) |\n| --- | --- | --- |\n| Quota Window | Vague 'free credits' | Exact daily/monthly vs rolling dynamic cap |\n| Commercial Rights | Assumed allowed | Explicit free-tier commercial license check |\n| Silent Shrinkflation | Outdated for months | Two-day official pricing-page drift detection |",
         "live_facts": [
-          "47 verified allowance updates tracked in data/limits-history.json against official vendor pricing pages (updated 2026-12-25).",
+          "47 verified allowance updates tracked in data/limits-history.json against official vendor pricing pages (updated 2026-12-26).",
           "55 official pricing pages currently show two-day token drift awaiting manual re-verification (strictly separated from verified cuts).",
           "Keyless 16-tool Streamable HTTP MCP (/api/mcp) + CC-BY-4.0 CSV/JSON dataset mirror (f-tiger/verified-ai-free-tiers)."
         ]
@@ -551,5 +536,5 @@
       ]
     }
   ],
-  "telegram_preview": "OPC Community Combat Desk (Read-Only Human Review — Zero Auto-Post)\nTop 3 golden-window threads ready for 30s manual reply:\n\n1. [ACTIVE_48H | 73pt | SiteReady AI ($79-$499 EU DPP)] (github/battery-dpp, 10.0h ago)\n   Title: Digital Product Passport (EU ESPR): research and features to help produce and publish product passports\n   Discuss: https://github.com/endora-commerce/endora-commerce/issues/1238\n   Peer Hint: Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pu\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker\n\n2. [GOLDEN_6H | 70pt | SiteReady AI ($9.90-$99 GEO/llms)] (github/llms-txt, 0.0h ago)\n   Title: private を外して 0.0.1 を公開する\n   Discuss: https://github.com/nagashima-toru/kumiko/issues/74\n   Peer Hint: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/benchmarks\n\n3. [GOLDEN_6H | 70pt | SiteReady AI ($9.90-$99 GEO/llms)] (github/llms-txt, 0.0h ago)\n   Title: locodeck in many languages, Vietnamese first\n   Discuss: https://github.com/dan-tech-academy/locodeck/issues/81\n   Peer Hint: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/benchmarks"
+  "telegram_preview": "OPC Community Combat Desk (Read-Only Human Review — Zero Auto-Post)\nTop 3 golden-window threads ready for 30s manual reply:\n\n1. [ACTIVE_48H | 73pt | SiteReady AI ($79-$499 EU DPP)] (github/battery-dpp, 15.0h ago)\n   Title: Digital Product Passport (EU ESPR): research and features to help produce and publish product passports\n   Discuss: https://github.com/endora-commerce/endora-commerce/issues/1238\n   Peer Hint: Peer engineering note on Regulation (EU) 2023/1542 (2027-02-18 cutoff): LMT / e-bike batteries have zero 2 kWh exemption (100% mandatory), while Nov 2026 EU v4 guidance defers carbon footprint & recycled content fields until implementing acts finalize. Lock pu\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/eu-battery/tools/gs1-battery-qr-checker\n\n2. [GOLDEN_6H | 70pt | SiteReady AI ($9.90-$99 GEO/llms)] (github/llms-txt, 0.0h ago)\n   Title: 官网去掉「免费试用 14 天」：改为先订阅、14 天内全额退款，并给出自托管链接\n   Discuss: https://github.com/orbi-build/orbi-website/issues/1792\n   Peer Hint: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/benchmarks\n\n3. [GOLDEN_6H | 70pt | SiteReady AI ($9.90-$99 GEO/llms)] (github/llms-txt, 0.1h ago)\n   Title: Aggiornare ruolo e descrizioni\n   Discuss: https://github.com/Allan-Nava/Allan-Nava.github.io/issues/218\n   Peer Hint: Peer engineering note: Adding /llms.txt and allowing OAI-SearchBot in robots.txt still fails when Cloudflare default Bot Fight / JS Challenge serves a 403 challenge page to those exact crawlers — and for ecommerce discovery, SSR Schema.org Product JSON-LD with\n   Reference Tool (optional if asked): https://siteready.agiscorecard.com/benchmarks"
 }
