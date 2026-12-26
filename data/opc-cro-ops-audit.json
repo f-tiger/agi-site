@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-26T05:57:32Z",
+  "generated_at": "2026-12-26T06:03:17Z",
   "overall_status": "ACTION_NEEDED",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
@@ -14,7 +14,7 @@
     "p0_critical": 0,
     "p1_high": 9,
     "p2_medium": 1,
-    "info_optional_human_token": 0,
+    "info_optional_human_token": 1,
     "autonomous_actionable_total": 10
   },
   "top_autonomous_action": {
@@ -74,16 +74,22 @@
       "dp_share_pct_28d": 23.1,
       "post_short_deploy_failed": false,
       "shorts_public_metrics": {
-        "generated_at": "2026-12-25T13:58:06Z",
-        "live_video_count": 15,
+        "generated_at": "2026-12-26T06:03:00Z",
+        "live_video_count": 16,
         "unavailable_video_count": 7,
-        "total_views_tracked": 2639,
-        "median_views": 139.0,
+        "total_views_tracked": 2649,
+        "median_views": 131.5,
         "top_winner_video_id": "yGdM8JrY268",
         "top_winner_views": 628,
         "top_winner_guide_path": "/guide/heizkosten-vergleich-rechner.html"
       },
-      "channel_token_notes": [],
+      "channel_token_notes": [
+        {
+          "channel": "youtube_oauth",
+          "status": "UPLOAD_ONLY_SCOPE",
+          "detail": "YOUTUBE_REFRESH_TOKEN has youtube.upload-only scope (blocks commentThreads.insert / videos.update; public view-count telemetry is already automated via zero-token Atom RSS)."
+        }
+      ],
       "funnel_stage": "STAGE_2_CONVERSION_LEAK"
     },
     "E2_siteready_b2b": {
@@ -123,7 +129,7 @@
   },
   "customer_ux_audit": {
     "checked": true,
-    "generated_at": "2026-12-24T06:32:57.224Z",
+    "generated_at": "2026-12-26T06:01:39.735Z",
     "mode": "live",
     "probe_status": "ok",
     "total_checks": 27,
@@ -262,7 +268,7 @@
     "active_engines_7d": 10,
     "dormant_engines_7d": [],
     "final_grade": "C-",
-    "max_single_engine_share_7d_pct": 17.6,
+    "max_single_engine_share_7d_pct": 15.8,
     "recommended_grade_ceiling": "A+"
   },
   "auto_cro_actions": [
@@ -399,7 +405,20 @@
         "tools/fleet/opc_customer_ux_audit.py"
       ],
       "verification_cmd": "python3 tools/fleet/opc_customer_ux_audit.py --mode ci-read"
+    },
+    {
+      "id": "TOKEN_OPT_YOUTUBE_FORCE_SSL",
+      "severity": "INFO",
+      "engine": "E1_getecoback_de_au",
+      "leak_type": "OPTIONAL_EXTERNAL_SCOPE_LIMITED",
+      "auto_owner": "optional_human_token",
+      "evidence": "Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS).",
+      "concrete_fix": "Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait).",
+      "target_files": [
+        "ecoback_shorts/run_daily_short.py"
+      ],
+      "verification_cmd": "gh run list --workflow daily_ecoback_short.yml -L 1"
     }
   ],
-  "gh_probe_checked": false
+  "gh_probe_checked": true
 }

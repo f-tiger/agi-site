@@ -1,6 +1,6 @@
 # OPC Multi-Viewport Customer UX & Config-Drift Audit
 
-- **Generated (UTC)**: `2026-12-24T06:32:57.224Z`
+- **Generated (UTC)**: `2026-12-26T06:01:39.735Z`
 - **Mode**: `live` | **Browser Probe**: `ok`
 - **Viewports**: desktop_web (1440x900), mobile_web (375x812), app_webview_360 (360x740)
 - **Summary**: `P0=0`, `P1=0`, `P2=0` across `27` rendered viewport checks
@@ -32,12 +32,12 @@
 | `baipiaoji.com` | `submit_zh` | `desktop_web` | 0px | 69px | 1 | 0 | 0 | 2/5 | PASS |
 | `baipiaoji.com` | `submit_zh` | `mobile_web` | 0px | 65px | 0 | 0 | 0 | 2/4 | PASS |
 | `baipiaoji.com` | `submit_zh` | `app_webview_360` | 0px | 63px | 0 | 0 | 0 | 2/4 | PASS |
-| `agiscorecard.com` | `home_en` | `desktop_web` | 0px | 73px | 0 | 0 | 0 | 3/5 | PASS |
-| `agiscorecard.com` | `home_en` | `mobile_web` | 0px | 95px | 0 | 0 | 0 | 3/5 | PASS |
-| `agiscorecard.com` | `home_en` | `app_webview_360` | 0px | 95px | 0 | 0 | 0 | 3/5 | PASS |
-| `agiscorecard.com` | `home_cn` | `desktop_web` | 0px | 73px | 0 | 0 | 0 | 2/3 | PASS |
-| `agiscorecard.com` | `home_cn` | `mobile_web` | 0px | 95px | 0 | 0 | 0 | 2/3 | PASS |
-| `agiscorecard.com` | `home_cn` | `app_webview_360` | 0px | 95px | 0 | 0 | 0 | 2/3 | PASS |
+| `agiscorecard.com` | `home_en` | `desktop_web` | 0px | 73px | 0 | 0 | 0 | 1/3 | PASS |
+| `agiscorecard.com` | `home_en` | `mobile_web` | 0px | 95px | 0 | 0 | 0 | 1/3 | PASS |
+| `agiscorecard.com` | `home_en` | `app_webview_360` | 0px | 95px | 0 | 0 | 0 | 1/3 | PASS |
+| `agiscorecard.com` | `home_cn` | `desktop_web` | 0px | 73px | 0 | 0 | 0 | 1/3 | PASS |
+| `agiscorecard.com` | `home_cn` | `mobile_web` | 0px | 95px | 0 | 0 | 0 | 1/3 | PASS |
+| `agiscorecard.com` | `home_cn` | `app_webview_360` | 0px | 95px | 0 | 0 | 0 | 1/3 | PASS |
 | `siteready.agiscorecard.com` | `home_marketing` | `desktop_web` | 0px | 65px | 0 | 0 | 0 | 0/0 | PASS |
 | `siteready.agiscorecard.com` | `home_marketing` | `mobile_web` | 0px | 65px | 0 | 0 | 0 | 0/0 | PASS |
 | `siteready.agiscorecard.com` | `home_marketing` | `app_webview_360` | 0px | 65px | 0 | 0 | 0 | 0/0 | PASS |

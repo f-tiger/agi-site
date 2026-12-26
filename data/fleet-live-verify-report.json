@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T06:32:34.338045+00:00",
+  "generatedAt": "2026-12-26T06:01:18.488140+00:00",
   "selectedModules": [
     "funnel",
     "siteready",
@@ -156,7 +156,7 @@
         {
           "status": "PASS",
           "name": "siteready_deep_url_200",
-          "detail": "HTTP 200 len=107025"
+          "detail": "HTTP 200 len=113395"
         },
         {
           "status": "PASS",
@@ -166,7 +166,7 @@
         {
           "status": "PASS",
           "name": "siteready_api_audit_ssrf_400",
-          "detail": "HTTP 400 body={\"error\":\"Access to host \\\"127.0.0.1\\\" is blocked by SSRF policy.\",\"code\":\"BLOCKED_HOST\"}"
+          "detail": "HTTP 400 body={\"error\":\"Direct IPv4 literals are not allowed. Enter a public storefront domain name.\",\"code\":\"BLOCKED_IP_LITERAL\"}"
         }
       ]
     },
@@ -177,10 +177,10 @@
         "FAIL": 0
       },
       "metrics": {
-        "dp_links": 110,
-        "search_links": 19,
+        "dp_links": 111,
+        "search_links": 18,
         "total_amazon_links": 129,
-        "dp_coverage_pct": 85.27,
+        "dp_coverage_pct": 86.05,
         "unique_asins": 59,
         "per_page": {
           "/": {
@@ -212,8 +212,8 @@
             "sk": 0
           },
           "/guide/midea-portasplit-ausverkauft-alternativen.html": {
-            "dp": 13,
-            "sk": 3
+            "dp": 14,
+            "sk": 2
           }
         }
       },
@@ -266,7 +266,7 @@
         {
           "status": "PASS",
           "name": "eco_dp_coverage_ge_60pct",
-          "detail": "dp=110, search=19, dp_ratio=85.3% (min 60.0%), unique_asins=59"
+          "detail": "dp=111, search=18, dp_ratio=86.0% (min 60.0%), unique_asins=59"
         },
         {
           "status": "PASS",
@@ -302,10 +302,10 @@
         "FAIL": 0
       },
       "metrics": {
-        "dp_links": 92,
+        "dp_links": 94,
         "search_links": 17,
-        "total_amazon_links": 109,
-        "dp_coverage_pct": 84.4,
+        "total_amazon_links": 111,
+        "dp_coverage_pct": 84.68,
         "unique_asins": 34,
         "mcp_tool_count": 8,
         "per_page": {
@@ -322,7 +322,7 @@
             "sk": 0
           },
           "/brands/sonny-angel.html": {
-            "dp": 9,
+            "dp": 11,
             "sk": 0
           },
           "/fake-check.html": {
@@ -370,7 +370,7 @@
         {
           "status": "PASS",
           "name": "tds_us_dp_coverage_ge_75pct",
-          "detail": "dp=92/109 (84.4%), unique_asins=34"
+          "detail": "dp=94/111 (84.7%), unique_asins=34"
         },
         {
           "status": "PASS",

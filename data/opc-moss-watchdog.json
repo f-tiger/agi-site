@@ -1,21 +1,21 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-24T06:34:22Z",
-  "severity": "YELLOW",
+  "generated_at": "2026-12-26T06:03:21Z",
+  "severity": "RED",
   "moss_wakeup_recommended": true,
-  "emergency_takeover_authorized": false,
+  "emergency_takeover_authorized": true,
   "summary_reasons": [
-    "CRO_KPI_MISS_STREAK:streak=3,ceiling=C",
-    "STAGNATION_14D_AUTO_PIVOT:['E3_thedollscout_us', 'E4_buysomething_sourceradar']"
+    "CHAMBER_STALLED_48H: ['rainmaker_2100', 'ic_supervisor_2200']"
   ],
   "wakeup_reasons": [
-    "CRO_KPI_MISS_STREAK:streak=3,ceiling=C",
+    "CHAMBER_STALLED_48H: ['rainmaker_2100', 'ic_supervisor_2200']",
+    "CRO_KPI_MISS_STREAK:streak=3,ceiling=A+",
     "STAGNATION_14D_AUTO_PIVOT:['E3_thedollscout_us', 'E4_buysomething_sourceradar']"
   ],
   "constitution_check": {
     "valid": true,
     "constitution_version": "V31_MOSS_FULL_AUTONOMY_CONSTITUTION_1",
-    "charter_id": "moss-2026-12-22-dual-cadence-10engine-anti-goodhart",
+    "charter_id": "moss-2026-12-25-siteready-55pct-single-spearhead-breakout",
     "mode": "FULL_AUTONOMOUS_EXECUTION",
     "weight_sum": 100,
     "errors": [],
@@ -27,23 +27,26 @@
     "chambers": {
       "rainmaker_2100": {
         "last_seen_utc": "2026-12-23T23:18:04Z",
-        "age_hours": 7.27,
-        "status": "HEALTHY"
+        "age_hours": 54.75,
+        "status": "STALLED_48H"
       },
       "ic_supervisor_2200": {
         "last_seen_utc": "2026-12-23T09:05:56Z",
-        "age_hours": 21.47,
-        "status": "HEALTHY"
+        "age_hours": 68.96,
+        "status": "STALLED_48H"
       },
       "morning_cro_0700": {
-        "last_seen_utc": "2026-12-23T23:21:26Z",
-        "age_hours": 7.22,
+        "last_seen_utc": "2026-12-26T05:57:31Z",
+        "age_hours": 0.1,
         "status": "HEALTHY"
       }
     },
     "stale_chambers_28h": [],
-    "stalled_chambers_48h": [],
-    "any_stalled_48h": false
+    "stalled_chambers_48h": [
+      "rainmaker_2100",
+      "ic_supervisor_2200"
+    ],
+    "any_stalled_48h": true
   },
   "schema_and_prompt_drift": {
     "drift_count": 0,
@@ -58,7 +61,7 @@
     "engines_due_for_pivot_review": []
   },
   "portfolio_and_regression": {
-    "sprint_day": 16,
+    "sprint_day": 18,
     "sprint_window_days": 30,
     "current_metrics": {
       "g1_b2b_net_usd": 0.0,
@@ -67,30 +70,30 @@
       "g2_tds_clicks_28d": 0,
       "g3_de_net_eur": 30.83,
       "g3_de_direct_orders": 0,
-      "g3_eco_clicks_28d": 14,
-      "g3_eco_dp_clicks_28d": 4
+      "g3_eco_clicks_28d": 13,
+      "g3_eco_dp_clicks_28d": 3
     },
     "engines_summary": {
       "E1_getecoback_de_au": {
-        "weight_pct": 25,
+        "weight_pct": 15,
         "de_net_eur_cumulative": 30.83,
         "de_direct_orders": 0,
-        "clicks_28d": 14,
-        "dp_clicks_28d": 4
+        "clicks_28d": 13,
+        "dp_clicks_28d": 3
       },
       "E2_siteready_b2b": {
-        "weight_pct": 30,
+        "weight_pct": 55,
         "creem_core_usd": 0.0,
         "creem_dpp_usd": 0.0,
         "checkout_starts_7d": 0
       },
       "E3_thedollscout_us": {
-        "weight_pct": 20,
+        "weight_pct": 15,
         "us_orders_180d": 0,
         "clicks_28d": 0
       },
       "E4_buysomething_sourceradar": {
-        "weight_pct": 15,
+        "weight_pct": 5,
         "creem_usd": 0.0,
         "card_checkout_rail_ok": true
       },
@@ -100,8 +103,10 @@
         "web3_paid_orders": 0
       }
     },
-    "overdue_open_bets": [],
-    "combat_desk_age_hours": 19.58,
+    "overdue_open_bets": [
+      "eco-akku-heizluefter-1225"
+    ],
+    "combat_desk_age_hours": 0.1,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
     "charter_regression_detail": "insufficient_elapsed_days"
@@ -114,7 +119,7 @@
     "live_verify_fail": 0,
     "live_verify_min_required": 77,
     "live_verify_ok": true,
-    "d1_steady_pct": 56.4,
+    "d1_steady_pct": 33.4,
     "d1_telemetry_malformed": false,
     "d1_hard_quota_p0": false,
     "workflows": {
@@ -122,7 +127,14 @@
       "agi_site": {
         "checked": true,
         "workflows_checked": 8,
-        "failed_workflows": []
+        "failed_workflows": [
+          {
+            "repo": "f-tiger/agi-site",
+            "workflow": "fleet-heartbeat.yml",
+            "created_at": "2026-12-26T05:58:09Z",
+            "url": "https://github.com/f-tiger/agi-site/actions/runs/51906070205"
+          }
+        ]
       },
       "siteready_ai": {
         "checked": true,
@@ -140,25 +152,32 @@
         },
         "failed_workflows": []
       },
-      "failed_workflows": []
+      "failed_workflows": [
+        {
+          "repo": "f-tiger/agi-site",
+          "workflow": "fleet-heartbeat.yml",
+          "created_at": "2026-12-26T05:58:09Z",
+          "url": "https://github.com/f-tiger/agi-site/actions/runs/51906070205"
+        }
+      ]
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-24T06:34:17Z",
+    "generated_at": "2026-12-26T06:03:17Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
-    "p1_high": 8,
+    "p1_high": 9,
     "top_autonomous_action_id": "CRO_ECO_LOW_DP_CLICK_SHARE"
   },
   "cro_coo_scorecard": {
     "checked": true,
-    "generated_at": "2026-12-24T06:34:17Z",
-    "final_kpi_score": 25.9,
-    "final_grade": "F",
-    "recommended_grade_ceiling": "C",
+    "generated_at": "2026-12-26T06:03:16Z",
+    "final_kpi_score": 55.9,
+    "final_grade": "C-",
+    "recommended_grade_ceiling": "A+",
     "kpi_miss_streak_days": 3,
     "active_engines_7d": 10,
-    "mandatory_consequence_action": "PAUSE_OUTBOUND_AND_REPAIR_REPUTATION",
+    "mandatory_consequence_action": "OFFER_OR_CHANNEL_PIVOT_REQUIRED",
     "hard_caps": {
       "zero_ops_output_24h": false,
       "zero_micro_ui_cap_violated_24h": false,
@@ -166,23 +185,23 @@
       "video_tunnel_vision_violated_24h": false,
       "stagnation_auto_pivot_triggered": true,
       "stagnation_repeating_without_pivot": false,
-      "reputation_anti_slop_breaker_tripped": true,
+      "reputation_anti_slop_breaker_tripped": false,
       "redline_breach": false,
       "weekly_ship_loudly_missed_7d": false
     },
-    "fleet_wow_engaged_delta_pct": -17.4
+    "fleet_wow_engaged_delta_pct": -9.8
   },
   "experiment_ledger": {
     "checked": true,
-    "total_campaigns": 20,
+    "total_campaigns": 24,
     "due_t7_count": 0,
     "graded_due_t7_count": 0,
     "closure_rate_pct": 100.0,
-    "atomized_launches_7d": 1
+    "atomized_launches_7d": 2
   },
   "rsi_company_os": {
     "ratchet_ok": true,
-    "ratchet_checked_rules": 69,
+    "ratchet_checked_rules": 71,
     "ratchet_failures": [],
     "furnace_runtime": {
       "framework_repo": "f-tiger/evolutionary-furnace",
@@ -191,11 +210,15 @@
       "commit_sha": null
     },
     "early_stop_futility_bets": [
-      "agi-brier-n20-1231"
+      "v27-buysomething-creem-card-1231",
+      "v31-moss-buysomething-modal-0101",
+      "v33-rsi-e4-modal-direct-creem-0102",
+      "moss-2026-12-19-e4-hts-0hop-creem-0102",
+      "cro-2026-12-19-e4-q1688-dataset-geo-0102"
     ],
     "early_abort_zero_arrival_bets": [],
     "top_1_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
-    "resolved_in_code_count": 7,
-    "deferred_cooldown_count": 2
+    "resolved_in_code_count": 6,
+    "deferred_cooldown_count": 1
   }
 }

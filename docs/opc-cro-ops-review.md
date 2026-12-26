@@ -1,8 +1,8 @@
 # OPC 5-Engine Automated CRO Operations & Funnel Review
 
-- **Generated (UTC)**: `2026-12-26T05:57:32Z`
-- **Overall Status**: `ACTION_NEEDED` (P0=`0`, P1=`9`, P2=`1`, Optional Token Info=`0`)
-- **GitHub Actions Deep Probe**: `False`
+- **Generated (UTC)**: `2026-12-26T06:03:17Z`
+- **Overall Status**: `ACTION_NEEDED` (P0=`0`, P1=`9`, P2=`1`, Optional Token Info=`1`)
+- **GitHub Actions Deep Probe**: `True`
 
 ## V34 Three-Stage Funnel Router (`FUNNEL_STAGE_GATE_V34`)
 
@@ -26,10 +26,11 @@
 | `P1` | `F0_agiscorecard_feeder` | `morning_cro_0700` | `CRO_GA4_WOW_CONTRACTION_F0` | F0_agiscorecard_feeder external engaged sessions contracted -25.0% WoW (prev_7d=12). **Fix:** Clone top sprouting external queries, verify IndexNow/crawl-diet, and ship an off-site DR96/viral artifact drop. |
 | `P1` | `FLEET_10_ENGINE_OPS` | `morning_cro_0700` | `CRO_OPS_STAGNATION_PIVOT_REQUIRED` | Engines stuck >=14d in SEVERE_TRAFFIC_FAMINE with flat/negative GA4: ['E3_thedollscout_us', 'E4_buysomething_sourceradar']. **Fix:** Register and ship an explicit offer/channel pivot experiment (is_pivot_experiment=true) via opc_experiment_ledger.py. |
 | `P2` | `E5_baipiaoji` | `morning_cro_0700` | `CRO_GA4_MOBILE_ENGAGEMENT_DROP_E5` | GA4 v2 device split shows mobile carries 42.2% of external users on E5_baipiaoji but <45% of desktop average dwell. **Fix:** Audit top mobile landing URLs at 375px/360px so primary calculator/action card appears above the first mobile fold. |
+| `INFO` | `E1_getecoback_de_au` | `optional_human_token` | `TOKEN_OPT_YOUTUBE_FORCE_SSL` | Latest daily_ecoback_short.yml log reported upload-only YouTube scope (comment_id=null; public view counts already collected via zero-token Atom RSS). **Fix:** Optional non-blocking: add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN only if you want auto-posted first comments or videos.update edits (MOSS/CRO do not wait). |
 
 ## 5-Engine Funnel Snapshot
 
-- **E1 GetEcoBack (`STAGE_2_CONVERSION_LEAK`)**: latest Short=`oLmydJ_qED4` -> `https://getecoback.com/guide/adsorptionsentfeuchter-vs-kompressor-keller.html`; `/go.html` missing=`[]`; `casefold_ok=True`; 28d `/dp/` clicks=`3/13` (`23.1%`); public Shorts=`15` live / `2639` views (top=`yGdM8JrY268` `628` views).
+- **E1 GetEcoBack (`STAGE_2_CONVERSION_LEAK`)**: latest Short=`oLmydJ_qED4` -> `https://getecoback.com/guide/adsorptionsentfeuchter-vs-kompressor-keller.html`; `/go.html` missing=`[]`; `casefold_ok=True`; 28d `/dp/` clicks=`3/13` (`23.1%`); public Shorts=`16` live / `2649` views (top=`yGdM8JrY268` `628` views).
 - **E2 SiteReady B2B (`STAGE_2_CONVERSION_LEAK`)**: 7d scans(fused)=`8` (D1=`0`, GA4 `569305475` audit_viewed_28d=`30`, engaged_28d=`12`, pricing_cta_28d=`1`, ext_users_7d=`32`), checkout_starts=`0`, errors=`0`, bounce=`0.0%`, paid=`0`.
 - **E4 BuySomething (`STAGE_1_TRAFFIC_STARVED`)**: `card_checkout_ok=True`, newest CSV=`sample-2026-W51.csv` (`0.0d`), paid=`0`.
 - **E5 BaiPiaoJi (`STAGE_2_CONVERSION_LEAK`)**: `rails_ok=True`, post-submit CTR=`0.0%` (`0/86`).
