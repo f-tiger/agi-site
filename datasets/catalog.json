@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "license": "CC-BY-4.0",
+  "package_count": 5,
+  "packages": [
+    {
+      "name": "us-china-hts-section-301",
+      "title": "US-China HTS Tariff, Section 301 Duty Stack & CPSC Recall Dataset",
+      "homepage": "https://source.agiscorecard.com/tariff-shock-index.html",
+      "path": "datasets/us-china-hts-section-301",
+      "latest_week": "2026-W52",
+      "datapackage_sha256": "89a6db3a3036c38fbbced7b203114d986d009cbf7803d53560cb28d7060bd896"
+    },
+    {
+      "name": "blind-box-pull-rates",
+      "title": "28-Series Blind-Box Binomial Pull-Odds & Counterfeit Signals Dataset",
+      "homepage": "https://thedollscout.com/leaderboard/pull-odds.html",
+      "path": "datasets/blind-box-pull-rates",
+      "datapackage_sha256": "e1f316ec3fbdacb27f261d14a1ac9957dfb521517765b0538ff298991d351977"
+    },
+    {
+      "name": "de-winter-energy-tco-2027",
+      "title": "German Winter Dehumidifier 10C TCO & Heating COP Benchmark Dataset (2027)",
+      "homepage": "https://getecoback.com/leaderboard/tco-entfeuchter-2026.html",
+      "path": "datasets/de-winter-energy-tco-2027",
+      "resource_count": 3,
+      "datapackage_sha256": "b9a4e6397acfa08101d66b9a91cc23d019853a1df13bd2ceef5ed214da2a5968"
+    },
+    {
+      "name": "ai-agent-workflows-40",
+      "title": "Verified AI Agent Production Workflows & Failure Modes (n=40)",
+      "homepage": "https://agiscorecard.com/use-cases.html",
+      "path": "datasets/ai-agent-workflows-40",
+      "resource_count": 2,
+      "datapackage_sha256": "d4071e4c1a54d61c6da6f8fc9368e7f8d5ddb0aa7329b881bf53d0eeb69b62a3"
+    },
+    {
+      "name": "verified-ai-free-tiers",
+      "title": "Verified AI Free Tiers & Developer Quota Benchmark Dataset",
+      "homepage": "https://baipiaoji.com/en/",
+      "path": "datasets/verified-ai-free-tiers",
+      "resource_count": 2,
+      "datapackage_sha256": "a98a22a5b3236c702bf2742c666e5b9e661f7e497905addd1c8d4fc1c6daabf1"
+    }
+  ]
+}

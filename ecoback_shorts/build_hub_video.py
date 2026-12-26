@@ -62,6 +62,8 @@ TOPIC_PRESETS: dict[str, dict[str, object]] = {
     "hub": {
         "title": HUB_TITLE,
         "primary_url": "https://getecoback.com/go-youtube",
+        "target_guide_url": "https://getecoback.com/go.html",
+        "match_keywords": ["go.html", "tools.html"],
         "primary_cta_line": "📲 ALLE KOSTENLOSEN RECHNER AUS UNSEREN SHORTS (ohne Anmeldung, 100 % kostenlos):",
         "thumb_headline": "444 € vs. 148 €",
         "thumb_subheadline": "ECHTE WINTER-RECHNER",
@@ -78,6 +80,8 @@ TOPIC_PRESETS: dict[str, dict[str, object]] = {
     "tco_keller_10c": {
         "title": "Ich habe 12 Entfeuchter bei 10 °C (361 € vs. 120 €) getestet [2027]",
         "primary_url": "https://getecoback.com/tco-youtube",
+        "target_guide_url": "https://getecoback.com/leaderboard/tco-entfeuchter-2026.html",
+        "match_keywords": ["keller", "entfeuchter", "adsorption", "taupunkt", "schimmel", "feucht"],
         "primary_cta_line": "📲 10-°C-KELLER 3-JAHRES-TCO BESTENLISTE (live mit eigenem ct/kWh-Tarif):",
         "thumb_headline": "361 € vs. 120 €",
         "thumb_subheadline": "10 °C KELLER-TCO CHECK",
@@ -86,14 +90,78 @@ TOPIC_PRESETS: dict[str, dict[str, object]] = {
         "thumb_right": ("10-°C-EFFIZIENZGERÄT", "120 € / 3 Jahre"),
         "chapter_labels": [
             "Warum 30-°C-Prospektdaten im 10-°C-Keller täuschen",
-            "Strompreis-Hebel live mit 37 ct/kWh prüfen",
             "Taupunkt, Schimmelgrenze & Adsorption vs. Kompressor",
+            "Strompreis-Hebel live mit 37 ct/kWh prüfen",
             "3-Jahres-TCO Bestenliste direkt im Browser öffnen",
+        ],
+        "scenes": [
+            {
+                "id": "cinema_hook",
+                "mode": "veo_cinema",
+                "scenario": None,
+                "badge": "10-°C-KELLER TCO-TEST · 12 GERÄTE",
+                "url_display": "getecoback.com/tco-youtube",
+                "headline": "361 € vs. 120 € im kalten Keller: 12 Entfeuchter geprüft",
+                "subline": "Echte 10-°C-Leistung statt 30-°C-Prospekt · Klicklink direkt unten ↓",
+                "caption_bar": "3-Jahres-TCO Tabelle (12 Geräte) im 1. Link unter diesem Video ↓",
+                "is_cta": False,
+                "narration": (
+                    "20 Liter pro Tag auf dem Karton — aber im zehn Grad kalten Keller bleiben bei billigen Kompressoren "
+                    "oft keine zwei Liter übrig! Wir haben zwölf Luftentfeuchter bei zehn Grad und 37 Cent Strompreis über drei Jahre durchgerechnet."
+                ),
+            },
+            {
+                "id": "feuchte",
+                "mode": "live_browser",
+                "scenario": "feuchte",
+                "badge": "SCHRITT 1/3 · TAUPUNKT & 10-°C-GRENZE",
+                "url_display": "getecoback.com/feuchte-entfeuchtung.html",
+                "headline": "Kompressor ab 12–15 °C vs. Adsorption unter 10 °C",
+                "subline": "Raumtemperatur & % RH live prüfen -> Fehlkauf sicher vermeiden",
+                "caption_bar": "Unter 10–12 °C bricht Kompressor-Entzug ein -> Taupunkt & Geräteklasse live prüfen",
+                "is_cta": False,
+                "narration": (
+                    "Im Feuchte-Rechner siehst du sofort: Unter zehn bis zwölf Grad vereist ein Standard-Kompressor ständig, "
+                    "während ein Adsorptionsgerät durchläuft — ab fünfzehn Grad dreht sich der Stromverbrauch komplett um."
+                ),
+            },
+            {
+                "id": "heizkosten",
+                "mode": "live_browser",
+                "scenario": "heizkosten",
+                "badge": "SCHRITT 2/3 · 37 ct/kWh STROMPREIS-HEBEL",
+                "url_display": "getecoback.com/guide/heizkosten-vergleich-rechner.html",
+                "headline": "361 € Stromfresser vs. 120 € Sparsieger über 3 Winter",
+                "subline": "Eigenen ct/kWh-Tarif eintragen -> echte Gesamtkosten sofort ablesen",
+                "caption_bar": "241 € Unterschied allein durch Watt pro real entzogenem Liter Wasser",
+                "is_cta": False,
+                "narration": (
+                    "Bei 37 Cent pro Kilowattstunde kostet derselbe trockene Keller über drei Jahre entweder 361 Euro Strom "
+                    "oder nur 120 Euro mit einem geprüften 136-Watt-Hygrostat-Gerät."
+                ),
+            },
+            {
+                "id": "go_hub",
+                "mode": "live_browser",
+                "scenario": "go_hub",
+                "badge": "SCHRITT 3/3 · LIVE TCO-TABELLE ÖFFNEN",
+                "url_display": "getecoback.com/tco-youtube",
+                "headline": "Alle 12 Geräte mit eigenem Strompreis live filtern",
+                "subline": "Unter dem Video auf „Mehr“ -> 1. Link: getecoback.com/tco-youtube",
+                "caption_bar": "↓ 1. Link in der Videobeschreibung: getecoback.com/tco-youtube",
+                "is_cta": True,
+                "narration": (
+                    "Klicke jetzt direkt unter diesem Video auf den ersten Link getecoback.com/tco-youtube, "
+                    "trag deine Kellertemperatur ein und vergleiche alle zwölf Modelle kostenlos ohne Anmeldung."
+                ),
+            },
         ],
     },
     "heizkosten_444_vs_148": {
         "title": "Ich habe Heizlüfter vs. Split-Klima (444 € vs. 148 €) geprüft [2027]",
         "primary_url": "https://getecoback.com/guide/heizkosten-vergleich-rechner.html",
+        "target_guide_url": "https://getecoback.com/guide/heizkosten-vergleich-rechner.html",
+        "match_keywords": ["heiz", "infrarot", "split", "klimaanlage", "btu", "waerme", "homeoffice"],
         "primary_cta_line": "📲 HEIZKOSTEN-VERGLEICHSRECHNER (Heizlüfter vs. Infrarot vs. Split-Klima):",
         "thumb_headline": "444 € vs. 148 €",
         "thumb_subheadline": "COP 1 vs. COP 3 RECHNER",
@@ -103,8 +171,310 @@ TOPIC_PRESETS: dict[str, dict[str, object]] = {
         "chapter_labels": [
             "444 € vs. 148 € bei gleicher Wärmemenge im Winter",
             "Eigener ct/kWh-Tarif & Heizstunden live im Rechner",
-            "Feuchte- & Taupunkt-Nebeneffekt im kalten Zimmer",
+            "Thermostat-Abschaltung & Altbau-Ventil gegen Dauerlauf",
             "Kostenlosen Vergleichsrechner sofort ohne Login nutzen",
+        ],
+        "scenes": [
+            {
+                "id": "cinema_hook",
+                "mode": "veo_cinema",
+                "scenario": None,
+                "badge": "WINTER-HEIZKOSTEN 2027 · COP 1 vs. COP 3",
+                "url_display": "getecoback.com/go",
+                "headline": "444 € Heizlüfter vs. 148 € Split-Klima bei gleicher Wärme",
+                "subline": "Reale 1.200 kWh Wärmebedarf mit 37 ct/kWh live nachgerechnet",
+                "caption_bar": "Direktlink zum Heizkosten-Rechner im 1. Link unter diesem Video ↓",
+                "is_cta": False,
+                "narration": (
+                    "Spart ein Keramik-Heizlüfter wirklich Strom gegenüber einer Split-Klimaanlage oder Infrarot? "
+                    "Wir rechnen exakt dieselben 1.200 Kilowattstunden Wärme bei 37 Cent Strompreis live im Browser durch."
+                ),
+            },
+            {
+                "id": "heizkosten",
+                "mode": "live_browser",
+                "scenario": "heizkosten",
+                "badge": "LIVE-RECHNER 1/3 · COP-HEBEL PRÜFEN",
+                "url_display": "getecoback.com/guide/heizkosten-vergleich-rechner.html",
+                "headline": "COP 1 Direktstrom (444 €) vs. COP 3 Wärmepumpe (148 €)",
+                "subline": "Eigenen Tarif & tägliche Stunden eintragen -> 296 € Differenz sehen",
+                "caption_bar": "Jedes Direktstrom-Heizgerät hat COP 1 -> erst Wärmepumpe oder Zonenwärme senkt kWh",
+                "is_cta": False,
+                "narration": (
+                    "Im Vergleichsrechner siehst du schwarz auf weiß: Jeder 2.000-Watt-Heizlüfter macht aus einer Kilowattstunde Strom "
+                    "genau eine Kilowattstunde Wärme für 444 Euro — mit COP drei sinkt die Rechnung auf 148 Euro."
+                ),
+            },
+            {
+                "id": "thermostat",
+                "mode": "live_browser",
+                "scenario": "thermostat",
+                "badge": "LIVE-RECHNER 2/3 · THERMOSTAT & VENTIL",
+                "url_display": "getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
+                "headline": "Zentralheizung zeitsteuern statt teurem 2.000-W-Dauerlauf",
+                "subline": "M30 × 1,5 Gewinde & Nachtabsenkung realistisch prüfen",
+                "caption_bar": "Thermostat schaltet am Sollwert ab statt den ganzen Raum mit Direktstrom zu heizen",
+                "is_cta": False,
+                "narration": (
+                    "Und falls du zur Miete ohne Split-Gerät wohnst: Prüfe zuerst Ventilgewinde und Zeitsteuerung an der Zentralheizung "
+                    "oder 60-Watt-Zonenwärme am Schreibtisch statt 2.000 Watt Dauerlauf."
+                ),
+            },
+            {
+                "id": "go_hub",
+                "mode": "live_browser",
+                "scenario": "go_hub",
+                "badge": "LIVE-RECHNER 3/3 · SOFORT SELBST RECHNEN",
+                "url_display": "getecoback.com/go-youtube",
+                "headline": "Deinen eigenen ct/kWh-Tarif in 3 Sekunden testen",
+                "subline": "1. Link unter diesem Video anklicken -> sofort ohne Anmeldung",
+                "caption_bar": "↓ Klicklink direkt in Zeile 1 der Videobeschreibung öffnen",
+                "is_cta": True,
+                "narration": (
+                    "Öffne jetzt den ersten Link direkt unter diesem Video, setze deinen eigenen Stromtarif ein "
+                    "und vergleiche Heizlüfter, Infrarot und Split-Klima kostenlos für dein Zimmer."
+                ),
+            },
+        ],
+    },
+    "thermostat_ventil_2027": {
+        "title": "Ich habe 5 smarte Thermostate (180 € vs. 45 €) geprüft [2027]",
+        "primary_url": "https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
+        "target_guide_url": "https://getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
+        "match_keywords": ["thermostat", "ventil", "danfoss", "fritz", "tado", "homematic", "nachtabsenkung"],
+        "primary_cta_line": "📲 VENTIL-ADAPTER & THERMOSTAT-AMORTISATIONS-CHECK (M30 × 1,5 vs. Danfoss RA):",
+        "thumb_headline": "180 € vs. 45 €",
+        "thumb_subheadline": "THERMOSTAT & VENTIL CHECK",
+        "thumb_kicker": "M30 vs. DANFOSS RA",
+        "thumb_left": ("OHNE BRIDGE (DECT)", "ab 1 Heizkörper"),
+        "thumb_right": ("STARTER-KIT BRIDGE", "180 € Systempreis"),
+        "chapter_labels": [
+            "Warum Plastik-Adapter an Altbau-Ventilen oft rutschen",
+            "M30 × 1,5 vs. Danfoss RA/RAV live im Ventil-Check",
+            "Ehrliche Amortisation mit eigenem Heizkosten-Abschlag",
+            "Ventil- & Thermostat-Rechner direkt kostenlos öffnen",
+        ],
+        "scenes": [
+            {
+                "id": "cinema_hook",
+                "mode": "veo_cinema",
+                "scenario": None,
+                "badge": "ALTBAU-VENTIL & THERMOSTAT-CHECK 2027",
+                "url_display": "getecoback.com/thermostat-check",
+                "headline": "5 smarte Heizkörperthermostate: Erst das Ventil prüfen!",
+                "subline": "M30 × 1,5 vs. Danfoss RA Metalladapter & echte Amortisation",
+                "caption_bar": "Kostenloser Ventil- & Thermostat-Check im 1. Link unter dem Video ↓",
+                "is_cta": False,
+                "narration": (
+                    "Bevor du 180 Euro für smarte Heizkörperthermostate ausgibst, prüfe in dreißig Sekunden dein Ventilgewinde — "
+                    "sonst schließt der Stift im Altbau nicht und der Heizkörper heizt nachts heimlich weiter."
+                ),
+            },
+            {
+                "id": "thermostat",
+                "mode": "live_browser",
+                "scenario": "thermostat",
+                "badge": "SCHRITT 1/3 · VENTIL & BRIDGE-VERGLEICH",
+                "url_display": "getecoback.com/guide/smarte-heizkoerperthermostate-lohnen-sich.html",
+                "headline": "FRITZ!Box DECT ohne Extra-Bridge vs. Matter-Starter-Kit",
+                "subline": "Vorhandenen Router & Ventilbauform vor dem Kauf abgleichen",
+                "caption_bar": "Mit vorhandener FRITZ!Box sparst du dir oft eine zusätzliche Funk-Bridge",
+                "is_cta": False,
+                "narration": (
+                    "Im Thermostat-Ratgeber vergleichst du direkt: Hast du bereits eine FRITZ!Box, läuft ein DECT-Thermostat "
+                    "komplett ohne Zusatz-Bridge — bei Danfoss-RA-Ventilen sitzt ein Metalladapter dauerhaft fest."
+                ),
+            },
+            {
+                "id": "heizkosten",
+                "mode": "live_browser",
+                "scenario": "heizkosten",
+                "badge": "SCHRITT 2/3 · EHRLICHE ERSPARNIS RECHNEN",
+                "url_display": "getecoback.com/guide/heizkosten-vergleich-rechner.html",
+                "headline": "Reale Heizstunden statt übertriebener 30-%-Werbeversprechen",
+                "subline": "Nur echte Abwesenheits-Stunden sparen tatsächlich Heizenergie",
+                "caption_bar": "Ehrliche Amortisation in Jahren statt geschönter Hersteller-Prozente",
+                "is_cta": False,
+                "narration": (
+                    "Statt pauschaler dreißig Prozent Werbeversprechen rechnest du mit deinen echten Heizkosten und Abwesenheitszeiten "
+                    "aus, ab wie vielen Wintern sich die Anschaffung wirklich bezahlt macht."
+                ),
+            },
+            {
+                "id": "go_hub",
+                "mode": "live_browser",
+                "scenario": "go_hub",
+                "badge": "SCHRITT 3/3 · VENTIL-CHECK STARTEN",
+                "url_display": "getecoback.com/go-youtube",
+                "headline": "Ventil-Typ & passende Modelle direkt unter dem Video prüfen",
+                "subline": "1. Link in der Beschreibung anklicken -> 100 % kostenlos",
+                "caption_bar": "↓ Direktlink zum Ventil- & Thermostat-Check in Zeile 1 unten",
+                "is_cta": True,
+                "narration": (
+                    "Klicke jetzt auf den ersten Link in der Videobeschreibung, prüfe dein Ventil vor der Bestellung "
+                    "und vermeide Fehlkäufe am Heizkörper."
+                ),
+            },
+        ],
+    },
+    "waesche_trockner_entfeuchter_2027": {
+        "title": "Ich habe Trockner vs. Entfeuchter (66 € vs. 37 €) getestet [2027]",
+        "primary_url": "https://getecoback.com/guide/waermepumpentrockner-vs-luftentfeuchter-stromkosten-2027.html",
+        "target_guide_url": "https://getecoback.com/guide/waermepumpentrockner-vs-luftentfeuchter-stromkosten-2027.html",
+        "match_keywords": ["waesche", "trockner", "laundry"],
+        "primary_cta_line": "📲 WÄSCHE-STROMKOSTEN-RECHNER 2027 (Trockner vs. Luftentfeuchter pro Ladung):",
+        "thumb_headline": "157 € vs. 37 €",
+        "thumb_subheadline": "WÄSCHE IM WINTER TROCKNEN",
+        "thumb_kicker": "112 LADUNGEN / JAHR",
+        "thumb_left": ("ALT-TROCKNER (3,8 kWh)", "157 € / Winter"),
+        "thumb_right": ("136-W-ENTFEUCHTER", "37 € + Schimmelschutz"),
+        "chapter_labels": [
+            "Warum Wäscheständer ohne Entfeuchter Heizwärme & Wände kosten",
+            "Taupunkt & Kondenswasser beim Wäschetrocknen in der Wohnung",
+            "0,33 € vs. 0,59 € vs. 1,41 € je Ladung bei 37 ct/kWh",
+            "Eigenen Wochen-Waschplan kostenlos im Rechner prüfen",
+        ],
+        "scenes": [
+            {
+                "id": "cinema_hook",
+                "mode": "veo_cinema",
+                "scenario": None,
+                "badge": "WINTER-WÄSCHETEST 2027 · 37 ct/kWh",
+                "url_display": "getecoback.com/waesche-kosten",
+                "headline": "Wäsche im Winter trocknen: 157 €, 66 € oder 37 € Strom?",
+                "subline": "Alttrockner vs. Wärmepumpentrockner vs. 136-W-Luftentfeuchter",
+                "caption_bar": "Rechner pro Wäscheladung im 1. Link direkt unter diesem Video ↓",
+                "is_cta": False,
+                "narration": (
+                    "Zwei Liter Wasser stecken in jeder nassen Waschmaschinenladung! Wir vergleichen bei 37 Cent Strompreis, "
+                    "ob Wärmepumpentrockner oder ein 136-Watt-Luftentfeuchter deine Wäsche im Winter günstiger und schimmelfrei trocknet."
+                ),
+            },
+            {
+                "id": "feuchte",
+                "mode": "live_browser",
+                "scenario": "feuchte",
+                "badge": "SCHRITT 1/3 · SCHIMMELSCHUTZ AN DER WAND",
+                "url_display": "getecoback.com/feuchte-entfeuchtung.html",
+                "headline": "2 Liter Wäschefeuchte sicher im Tank statt an der Außenwand",
+                "subline": "Kein teures Dauerlüften aufgeheizter Zimmerluft bei Frost",
+                "caption_bar": "Geschlossene Tür + Hygrostat-Entfeuchter schützt kalte Zimmerecken vor Kondenswasser",
+                "is_cta": False,
+                "narration": (
+                    "Trocknest du auf dem Ständer ohne Gerät, steigt die Raumfeuchte rasch über siebzig Prozent — "
+                    "ein leiser Kompressor-Entfeuchter holt das Wasser für rund dreiunddreißig Cent pro Ladung direkt in den Tank."
+                ),
+            },
+            {
+                "id": "heizkosten",
+                "mode": "live_browser",
+                "scenario": "heizkosten",
+                "badge": "SCHRITT 2/3 · JAHRESKOSTEN NACH LADUNGEN",
+                "url_display": "getecoback.com/guide/waermepumpentrockner-vs-luftentfeuchter-stromkosten-2027.html",
+                "headline": "112 Winterladungen: 37 € Entfeuchter vs. 66 € Wärmepumpe",
+                "subline": "Alter Kondenstrockner verbraucht für dieselbe Wäsche 157 €",
+                "caption_bar": "Ab 6+ Familienladungen punktet Wärmepumpe bei Tempo, darunter spart der Entfeuchter",
+                "is_cta": False,
+                "narration": (
+                    "Über vier Ladungen pro Woche summiert sich ein alter Kondenstrockner auf 157 Euro pro Winter, "
+                    "ein moderner Wärmepumpentrockner auf 66 Euro und der 136-Watt-Entfeuchter auf nur 37 Euro."
+                ),
+            },
+            {
+                "id": "go_hub",
+                "mode": "live_browser",
+                "scenario": "go_hub",
+                "badge": "SCHRITT 3/3 · EIGENE LADUNGEN RECHNEN",
+                "url_display": "getecoback.com/go-youtube",
+                "headline": "Mit deiner eigenen Waschfrequenz & Tarif nachrechnen",
+                "subline": "1. Link unter diesem Video öffnen -> sofort ohne Login",
+                "caption_bar": "↓ Direktlink zum Wäsche-Stromkosten-Rechner in Zeile 1 unten",
+                "is_cta": True,
+                "narration": (
+                    "Klicke jetzt auf den ersten Link unter diesem Video, trag deine Ladungen pro Woche ein "
+                    "und finde die günstigste Lösung für deine Wohnung."
+                ),
+            },
+        ],
+    },
+    "oekostrom_mieter_2027": {
+        "title": "Ich habe 41 ct vs. 28 ct Stromtarife (325 € sparen) geprüft [2027]",
+        "primary_url": "https://getecoback.com/guide/oekostrom-wechseln-rechner-mieter.html",
+        "target_guide_url": "https://getecoback.com/guide/oekostrom-wechseln-rechner-mieter.html",
+        "match_keywords": ["strom", "tarif", "oekostrom", "kwh", "grundversorgung", "balkonkraftwerk"],
+        "primary_cta_line": "📲 STROMTARIF-ERSPARNIS-RECHNER FÜR MIETER (Grundversorgung vs. Sondertarif):",
+        "thumb_headline": "41 ct vs. 28 ct",
+        "thumb_subheadline": "325 € STROM SPAREN 2027",
+        "thumb_kicker": "MIETER-TARIFCHECK",
+        "thumb_left": ("GRUNDVERSORGUNG", "41 ct/kWh · teuer"),
+        "thumb_right": ("12M PREISGARANTIE", "28 ct/kWh · -325 €"),
+        "chapter_labels": [
+            "41 ct Grundversorgung vs. 28 ct Neuvertrag für Mieter",
+            "Was 13 ct/kWh Tarifunterschied bei Heizung & Entfeuchter ausmachen",
+            "Grundpreis + Arbeitspreis ehrlich auf Jahres-kWh umrechnen",
+            "Tarif-Ersparnis mit eigenem Zählerstand kostenlos prüfen",
+        ],
+        "scenes": [
+            {
+                "id": "cinema_hook",
+                "mode": "veo_cinema",
+                "scenario": None,
+                "badge": "MIETER-STROMCHECK 2027 · 41 ct vs. 28 ct",
+                "url_display": "getecoback.com/go",
+                "headline": "325 € pro Jahr sparen ohne ein einziges neues Gerät",
+                "subline": "Grundversorgung (41 ct) vs. 12-Monats-Preisgarantie (28 ct) für Mieter",
+                "caption_bar": "Mieter-Stromtarif-Rechner im 1. Link direkt unter diesem Video ↓",
+                "is_cta": False,
+                "narration": (
+                    "Der größte Stromspar-Hebel für Mieter kostet null Euro Anschaffung: Wer noch mit 41 Cent in der Grundversorgung hängt, "
+                    "zahlt bei 2.500 Kilowattstunden über 325 Euro im Jahr zu viel!"
+                ),
+            },
+            {
+                "id": "heizkosten",
+                "mode": "live_browser",
+                "scenario": "heizkosten",
+                "badge": "SCHRITT 1/3 · TARIF-EFFEKT AUF JEDES GERÄT",
+                "url_display": "getecoback.com/guide/heizkosten-vergleich-rechner.html",
+                "headline": "28 ct statt 41 ct senkt jede einzelne Gerätestunde um 31 %",
+                "subline": "Arbeitspreis + monatlichen Grundpreis ehrlich kombinieren",
+                "caption_bar": "Zwei Wochen Kündigungsfrist aus der Grundversorgung — ohne Versorgungsunterbrechung",
+                "is_cta": False,
+                "narration": (
+                    "Mit 28 statt 41 Cent pro Kilowattstunde sinken deine laufenden Kosten für Waschmaschine, Kühlschrank, "
+                    "Homeoffice und Luftentfeuchter sofort um fast ein Drittel — bei gesetzlich garantierter lückenloser Versorgung."
+                ),
+            },
+            {
+                "id": "feuchte",
+                "mode": "live_browser",
+                "scenario": "feuchte",
+                "badge": "SCHRITT 2/3 · GERÄTEVERBRAUCH GEGENPRÜFEN",
+                "url_display": "getecoback.com/feuchte-entfeuchtung.html",
+                "headline": "Tarif senken + heimliche Dauerläufer per Hygrostat stoppen",
+                "subline": "Beide Hebel zusammen halbieren typische Winter-Stromspitzen",
+                "caption_bar": "Erst kWh-Preis senken, dann Dauerläufer im Keller & Bad begrenzen",
+                "is_cta": False,
+                "narration": (
+                    "Kombinierst du den günstigeren Arbeitspreis mit einem Hygrostat-Zielwert im Keller oder Trockenraum, "
+                    "schneidest du beide Kostentreiber gleichzeitig ab."
+                ),
+            },
+            {
+                "id": "go_hub",
+                "mode": "live_browser",
+                "scenario": "go_hub",
+                "badge": "SCHRITT 3/3 · JAHRESVERBRAUCH EINTRAGEN",
+                "url_display": "getecoback.com/go-youtube",
+                "headline": "Letzte Stromrechnung nehmen & Jahresersparnis sofort sehen",
+                "subline": "1. Link unter diesem Video anklicken -> ohne Anmeldung",
+                "caption_bar": "↓ Direktlink zum Mieter-Stromtarif-Rechner in Zeile 1 unten",
+                "is_cta": True,
+                "narration": (
+                    "Öffne jetzt den ersten Link direkt unter diesem Video, gib deinen Jahresverbrauch von der letzten Abrechnung ein "
+                    "und prüfe deine genaue Ersparnis in Sekunden."
+                ),
+            },
         ],
     },
 }
@@ -837,7 +1207,8 @@ def build_hub_video(
         wdir = Path(tmp)
 
         # 1. Synthesize crisp German narration for all 4 scenes so visual durations match speech 1:1
-        mp3s = asyncio.run(_synth_scene_audio([s["narration"] for s in HUB_SCENES], wdir))
+        active_scenes: list[dict] = list(preset.get("scenes") or HUB_SCENES)  # type: ignore[arg-type]
+        mp3s = asyncio.run(_synth_scene_audio([s["narration"] for s in active_scenes], wdir))
         audio_chunks: list[np.ndarray] = []
         scene_durs: list[float] = []
         scene_starts: list[float] = []
@@ -881,7 +1252,7 @@ def build_hub_video(
         live_browser_scenes = 0
         scene_intervals: list[tuple[str, float, float]] = []
 
-        for idx, (scene, dur, st) in enumerate(zip(HUB_SCENES, scene_durs, scene_starts)):
+        for idx, (scene, dur, st) in enumerate(zip(active_scenes, scene_durs, scene_starts)):
             overlay_png = wdir / f"overlay_{idx}.png"
             seg_mp4 = wdir / f"seg_{idx}.mp4"
             scene_intervals.append((scene["id"], st, st + dur))

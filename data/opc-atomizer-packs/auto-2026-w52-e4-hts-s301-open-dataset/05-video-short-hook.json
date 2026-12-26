@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "launch_id": "auto-2026-w52-e4-hts-s301-open-dataset",
+  "engine_site": "E4_buysomething_sourceradar",
+  "ops_engine_id": "ENG_07_AI_VIDEO_SPOKE",
+  "spoke_only_notice": "AI Video is strictly 1 of 10 engines (hard-capped <=2.0/20 ops pts). Never run video-only cycles.",
+  "schedule_utc": "17:00 UTC",
+  "off_peak_dispatch_forbidden": true,
+  "short_code": "23",
+  "cta_label": "Launch #23",
+  "cta_url": "https://source.agiscorecard.com/tariff-shock-index.html",
+  "target_url": "https://source.agiscorecard.com/tariff-shock-index.html",
+  "utm_campaign": "atomizer-auto-2026-w52-e4-hts-s301-open-dataset",
+  "opening_hook_3s": "Import SKU Categories: 31 categories — check the live verified breakdown on source.agiscorecard.com (#23).",
+  "visual_bridge_overlay": "source.agiscorecard.com · Launch #23",
+  "duration_target_sec": 35,
+  "scenes": [
+    {
+      "scene": 1,
+      "sec": "0-3",
+      "cue": "Hook stat overlay: Import SKU Categories: 31 categories"
+    },
+    {
+      "scene": 2,
+      "sec": "3-18",
+      "cue": "Screen walkthrough of https://source.agiscorecard.com/tariff-shock-index.html verified table"
+    },
+    {
+      "scene": 3,
+      "sec": "18-35",
+      "cue": "Persistent CTA: https://source.agiscorecard.com/tariff-shock-index.html (#23)"
+    }
+  ],
+  "youtube_bofu_16x9_hub": {
+    "bofu_16x9_title": "I Tested 31 categories US China HTS Section 301 Duty [2026 Data]",
+    "bofu_title_audit": {
+      "title": "I Tested 31 categories US China HTS Section 301 Duty [2026 Data]",
+      "format": "long_form_bofu",
+      "char_length": 64,
+      "passed": true,
+      "estimated_peak_multiplier": 4.9,
+      "winning_signals": [
+        "first_person_4.90x_aio_4x",
+        "brackets_promise_2.98x"
+      ],
+      "anti_patterns": [],
+      "hard_violations": []
+    },
+    "bofu_16x9_description": "📲 Run the free live checker & download the verified dataset (source.agiscorecard.com):\n👉 https://source.agiscorecard.com/tariff-shock-index.html\n\n⏱️ Kapitel / Key Moments:\n00:00 Headline benchmark (31 categories)\n00:18 Live interactive tool walkthrough on source.agiscorecard.com\n00:42 Worst-case traps & CC-BY-4.0 dataset verification\n\n🔗 Direkte Tools & Datensätze:\n• Raw CC-BY-4.0 Dataset: https://github.com/f-tiger/us-china-hts-section-301-dataset\n\n⚙️ Methodik & Datenquelle: Deterministic first-party benchmark data; zero fabricated rows.\n",
+    "chapters": [
+      {
+        "index": 0,
+        "start_sec": 0,
+        "timestamp": "00:00",
+        "label": "Headline benchmark (31 categories)"
+      },
+      {
+        "index": 1,
+        "start_sec": 18,
+        "timestamp": "00:18",
+        "label": "Live interactive tool walkthrough on source.agiscorecard.com"
+      },
+      {
+        "index": 2,
+        "start_sec": 42,
+        "timestamp": "00:42",
+        "label": "Worst-case traps & CC-BY-4.0 dataset verification"
+      }
+    ],
+    "thumbnail_triple_spec": {
+      "dimensions": "1280x720",
+      "style": "creator_high_contrast_triple_2.04x",
+      "hero_number": "31 categories",
+      "headline": "US China HTS Section 301 Duty",
+      "avatar_badge": "VERIFIED LAB"
+    },
+    "shorts_companion": {
+      "recommended_duration_sec": "15-22",
+      "punchy_description_1_10_words": "Full live benchmark & free calculator in the linked video.",
+      "description_audit": {
+        "word_count": 10,
+        "bucket": "punchy_1_10w",
+        "multiplier_vs_baseline": 1.74,
+        "is_optimal_or_acceptable": true
+      },
+      "related_video_bridge_required": true
+    }
+  }
+}

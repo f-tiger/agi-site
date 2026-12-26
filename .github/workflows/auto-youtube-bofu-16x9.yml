@@ -1,0 +1,127 @@
+name: Autonomous YouTube 16x9 BOFU Search Video
+
+on:
+  schedule:
+    # Twice-weekly German afternoon search-video cadence (Tue & Sat 15:15 UTC = 16:15 CET; off :00 rush hour, isolated from daily_ecoback_short.yml).
+    - cron: '15 15 * * 2,6'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Render 16:9 Veo + Playwright BOFU video & QA artifacts without uploading to YouTube'
+        required: false
+        default: 'false'
+      topic:
+        description: 'Optional topic preset override (leave empty for autonomous rotation)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: ecoback-bofu-16x9
+  cancel-in-progress: false
+
+jobs:
+  publish-bofu-16x9:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Authenticate to Google Cloud (Vertex AI Veo 3.1)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: 'projects/724581859627/locations/global/workloadIdentityPools/github-pool/providers/github-oidc'
+          service_account: 'ecoback-vertex@bpj-website-510603.iam.gserviceaccount.com'
+
+      - name: Set up Node.js 22 & Playwright Chromium
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright Chromium for 16:9 Live-Calculator Walkthroughs
+        run: |
+          npm ci --prefix tools/revenue-studio --ignore-scripts
+          DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a node tools/revenue-studio/node_modules/playwright/cli.js install --with-deps chromium --only-shell
+
+      - name: Ensure ffmpeg & DejaVu fonts
+        run: |
+          if ! command -v ffmpeg >/dev/null || [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ]; then
+            sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get update
+            sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Install Python dependencies & run BOFU 16:9 unit tests
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r ecoback_shorts/requirements.txt
+          PYTHONPATH=. python -m unittest ecoback_shorts/test_v4_radical_upgrade.py ecoback_shorts/test_auto_bofu_16x9.py
+          PYTHONPATH=. python ecoback_shorts/auto_bofu_16x9.py --selftest
+
+      - name: Render & publish next 16:9 BOFU YouTube Search Video
+        env:
+          PYTHONPATH: .
+          GOOGLE_CLOUD_PROJECT: bpj-website-510603
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          INPUT_TOPIC: ${{ inputs.topic || '' }}
+        run: |
+          EXTRA_ARGS=()
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            EXTRA_ARGS+=(--dry-run)
+          fi
+          if [ -n "$INPUT_TOPIC" ]; then
+            EXTRA_ARGS+=(--topic "$INPUT_TOPIC")
+          fi
+          python ecoback_shorts/auto_bofu_16x9.py --out-dir /tmp/ecoback-bofu-16x9 "${EXTRA_ARGS[@]}"
+
+      - name: Upload 16:9 BOFU Contact Sheet, Thumbnail & Metadata Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecoback-bofu-16x9-evidence-${{ github.run_id }}
+          path: |
+            /tmp/ecoback-bofu-16x9/hub_qa_contact_sheet.jpg
+            /tmp/ecoback-bofu-16x9/hub_thumb.jpg
+            /tmp/ecoback-bofu-16x9/ecoback_hub_thumbnail_1280x720.png
+            /tmp/ecoback-bofu-16x9/hub_video_meta.json
+          retention-days: 21
+          if-no-files-found: warn
+
+      - name: Commit updated data/youtube-bofu-published.json to main ([skip ci])
+        if: ${{ github.event_name == 'schedule' || inputs.dry_run != 'true' }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/youtube-bofu-published.json; then
+            echo "No new 16:9 BOFU ledger entry to commit."
+            exit 0
+          fi
+          cp data/youtube-bofu-published.json /tmp/youtube-bofu-published.next.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/youtube-bofu-published.next.json data/youtube-bofu-published.json
+            git add data/youtube-bofu-published.json
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -m "chore(bofu-16x9): record autonomous 16:9 YouTube BOFU video receipt [skip ci]"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((attempt * 4))
+          done
+          exit 1

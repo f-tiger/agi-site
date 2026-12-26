@@ -27,13 +27,13 @@ Open, reproducible **China → US landed-cost & regulatory dataset** maintained 
 | `veg-chopper` | 14-in-1 Vegetable Chopper | Kitchen | `8210.00.00` | 3.7% | 33% | $5.92 | $25–$35 | 4.22x | 0 | [`/hts/veg-chopper`](https://source.agiscorecard.com/hts/veg-chopper) |
 | `heatless-curler` | Heatless Curling Set | Hair Tools | `9615.90.60` | 11% | 38% | $3.01 | $12–$25 | 3.99x | 0 | [`/hts/heatless-curler`](https://source.agiscorecard.com/hts/heatless-curler) |
 | `flip-straw-bottle` | Flip-Straw Dual-Lid Water Bottle | Drinkware | `3924.10.40` | 3.4% | 33% | $6.99 | $22–$40 | 3.15x | 1 | [`/hts/flip-straw-bottle`](https://source.agiscorecard.com/hts/flip-straw-bottle) |
-| `vac-consumables` | Robot-Vacuum Compatible Consumables Kit | Home Cleaning | `8508.70.00` | Free | 33% | $4.96 | $15–$35 | 3.02x | 1 | [Calculator](https://source.agiscorecard.com/landed-cost) |
+| `vac-consumables` | Robot-Vacuum Compatible Consumables Kit | Home Cleaning | `8508.70.00` | Free | 33% | $4.96 | $15–$35 | 3.02x | 1 | [`/hts/vac-consumables`](https://source.agiscorecard.com/hts/vac-consumables) |
 | `massage-gun` | Mini Massage Gun (Type-C) | Recovery & Wellness | `9019.10.60` | Free | 33% | $9.98 | $30–$100 | 3.01x | 0 | [`/hts/massage-gun`](https://source.agiscorecard.com/hts/massage-gun) |
 | `cosmetic-organizer` | Rotating Clear Cosmetics Organizer | Home Storage | `3924.90.56` | 3.4% | 33% | $6.99 | $18–$35 | 2.58x | 0 | [`/hts/cosmetic-organizer`](https://source.agiscorecard.com/hts/cosmetic-organizer) |
-| `walking-pad` | Foldable Walking Pad | Home Fitness | `9506.91.00` | 4.6% | 33% | $162.63 | $199–$299 | 1.22x | 1 | [Calculator](https://source.agiscorecard.com/landed-cost) |
-| `mamian-skirt` | Modern Mamian (Horse-Face) Skirt | New Chinese Style | `6204.59.30` | 16% | 40% | $17.40 | $20–$60 | 1.15x | 0 | [Calculator](https://source.agiscorecard.com/landed-cost) |
-| `car-fridge` | Compressor Car Fridge (Dual-Zone) | Auto & Overlanding | `8418.69.01` | Free | 33% | $178.25 | $199–$399 | 1.12x | 0 | [Calculator](https://source.agiscorecard.com/landed-cost) |
-| `aroma-diffuser` | Smart Aroma Diffuser + Car Vent Clip | Home Fragrance | `8509.80.50` | 4.2% | 33% | $23.31 | $25–$129 | 1.07x | 0 | [Calculator](https://source.agiscorecard.com/landed-cost) |
+| `walking-pad` | Foldable Walking Pad | Home Fitness | `9506.91.00` | 4.6% | 33% | $162.63 | $199–$299 | 1.22x | 1 | [`/hts/walking-pad`](https://source.agiscorecard.com/hts/walking-pad) |
+| `mamian-skirt` | Modern Mamian (Horse-Face) Skirt | New Chinese Style | `6204.59.30` | 16% | 40% | $17.40 | $20–$60 | 1.15x | 0 | [`/hts/mamian-skirt`](https://source.agiscorecard.com/hts/mamian-skirt) |
+| `car-fridge` | Compressor Car Fridge (Dual-Zone) | Auto & Overlanding | `8418.69.01` | Free | 33% | $178.25 | $199–$399 | 1.12x | 0 | [`/hts/car-fridge`](https://source.agiscorecard.com/hts/car-fridge) |
+| `aroma-diffuser` | Smart Aroma Diffuser + Car Vent Clip | Home Fragrance | `8509.80.50` | 4.2% | 33% | $23.31 | $25–$129 | 1.07x | 0 | [`/hts/aroma-diffuser`](https://source.agiscorecard.com/hts/aroma-diffuser) |
 
 ## Post-IEEPA Superseded Figures (Do Not Use in 2026 Margin Models)
 
@@ -51,12 +51,12 @@ Open, reproducible **China → US landed-cost & regulatory dataset** maintained 
 | `robot-pet` | 3 | [`/hts/robot-pet`](https://source.agiscorecard.com/hts/robot-pet) |
 | `smart-plug` | 2 | [`/hts/smart-plug`](https://source.agiscorecard.com/hts/smart-plug) |
 | `blender-bottle` | 1 | [`/hts/blender-bottle`](https://source.agiscorecard.com/hts/blender-bottle) |
-| `bottle-warmer` | 1 | [Margins](https://source.agiscorecard.com/sourcing-margins) |
+| `bottle-warmer` | 1 | [`/hts/bottle-warmer`](https://source.agiscorecard.com/hts/bottle-warmer) |
 | `flip-straw-bottle` | 1 | [`/hts/flip-straw-bottle`](https://source.agiscorecard.com/hts/flip-straw-bottle) |
 | `leg-boots` | 1 | [`/hts/leg-boots`](https://source.agiscorecard.com/hts/leg-boots) |
 | `solar-camp-lights` | 1 | [`/hts/solar-camp-lights`](https://source.agiscorecard.com/hts/solar-camp-lights) |
-| `vac-consumables` | 1 | [Margins](https://source.agiscorecard.com/sourcing-margins) |
-| `walking-pad` | 1 | [Margins](https://source.agiscorecard.com/sourcing-margins) |
+| `vac-consumables` | 1 | [`/hts/vac-consumables`](https://source.agiscorecard.com/hts/vac-consumables) |
+| `walking-pad` | 1 | [`/hts/walking-pad`](https://source.agiscorecard.com/hts/walking-pad) |
 
 > Official CPSC keyword matches flag category risk (`365d` window) — a hit means the product keyword appeared in a recall title, not that a specific supplier or SKU is recalled.
 
@@ -70,10 +70,13 @@ Open, reproducible **China → US landed-cost & regulatory dataset** maintained 
 
 Full list: `datasets/import-rule-changes.json` and [`source.agiscorecard.com/import-rule-changes`](https://source.agiscorecard.com/import-rule-changes).
 
-## Live Category HTS8 & Section 301 Tear-Down Calculators (`20` pages)
+## Live Category HTS8 & Section 301 Tear-Down Calculators (`31` pages)
 
+- [`/hts/aroma-diffuser`](https://source.agiscorecard.com/hts/aroma-diffuser)
 - [`/hts/blender-bottle`](https://source.agiscorecard.com/hts/blender-bottle)
+- [`/hts/bottle-warmer`](https://source.agiscorecard.com/hts/bottle-warmer)
 - [`/hts/cable-powerbank`](https://source.agiscorecard.com/hts/cable-powerbank)
+- [`/hts/car-fridge`](https://source.agiscorecard.com/hts/car-fridge)
 - [`/hts/carpet-cleaner`](https://source.agiscorecard.com/hts/carpet-cleaner)
 - [`/hts/cosmetic-organizer`](https://source.agiscorecard.com/hts/cosmetic-organizer)
 - [`/hts/flip-straw-bottle`](https://source.agiscorecard.com/hts/flip-straw-bottle)
@@ -82,16 +85,24 @@ Full list: `datasets/import-rule-changes.json` and [`source.agiscorecard.com/imp
 - [`/hts/led-mask`](https://source.agiscorecard.com/hts/led-mask)
 - [`/hts/leg-boots`](https://source.agiscorecard.com/hts/leg-boots)
 - [`/hts/litter-box`](https://source.agiscorecard.com/hts/litter-box)
+- [`/hts/mamian-skirt`](https://source.agiscorecard.com/hts/mamian-skirt)
 - [`/hts/massage-gun`](https://source.agiscorecard.com/hts/massage-gun)
 - [`/hts/moon-chair`](https://source.agiscorecard.com/hts/moon-chair)
+- [`/hts/panku-shirt`](https://source.agiscorecard.com/hts/panku-shirt)
 - [`/hts/pet-feeder`](https://source.agiscorecard.com/hts/pet-feeder)
 - [`/hts/pet-fountain`](https://source.agiscorecard.com/hts/pet-fountain)
+- [`/hts/pill-organizer`](https://source.agiscorecard.com/hts/pill-organizer)
+- [`/hts/pruning-set`](https://source.agiscorecard.com/hts/pruning-set)
 - [`/hts/robot-pet`](https://source.agiscorecard.com/hts/robot-pet)
+- [`/hts/rollator`](https://source.agiscorecard.com/hts/rollator)
 - [`/hts/smart-plug`](https://source.agiscorecard.com/hts/smart-plug)
 - [`/hts/solar-camp-lights`](https://source.agiscorecard.com/hts/solar-camp-lights)
 - [`/hts/solar-storage`](https://source.agiscorecard.com/hts/solar-storage)
 - [`/hts/spin-scrubber`](https://source.agiscorecard.com/hts/spin-scrubber)
+- [`/hts/tea-set`](https://source.agiscorecard.com/hts/tea-set)
+- [`/hts/vac-consumables`](https://source.agiscorecard.com/hts/vac-consumables)
 - [`/hts/veg-chopper`](https://source.agiscorecard.com/hts/veg-chopper)
+- [`/hts/walking-pad`](https://source.agiscorecard.com/hts/walking-pad)
 
 ## Citation
 

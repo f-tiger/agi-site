@@ -1,0 +1,1216 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-24",
+  "methodology": "Every entry links to a real public repository, official workflow reference, or reproducible open-source pattern. No fabricated user metrics or invented revenue numbers. Every card states an explicit failure mode and the human verification boundary required before production use.",
+  "categories": [
+    {
+      "id": "software-devops",
+      "en": "Software & DevOps",
+      "zh": "研发与 DevOps",
+      "ja": "開発・DevOps",
+      "desc_en": "Automated PR reviews, flaky-test triage, migrations, and incident runbooks with deterministic test gates.",
+      "desc_zh": "带确定性测试门禁的 PR 审查、不稳定测试排查、依赖迁移与故障复盘自动化。",
+      "desc_ja": "決定論的テストゲート付きのPRレビュー、不安定テスト調査、依存移行、障害対応。"
+    },
+    {
+      "id": "ops-automation",
+      "en": "Ops & Automation",
+      "zh": "运营与自动化",
+      "ja": "業務自動化・運用",
+      "desc_en": "Webhook triage, ticket routing, cron health checks, and multi-system sync pipelines.",
+      "desc_zh": "Webhook 分诊、工单路由、定时健康巡检与跨系统状态同步流水线。",
+      "desc_ja": "Webhook仕分け、チケット振分、定期ヘルスチェック、複数ツール同期パイプライン。"
+    },
+    {
+      "id": "finance-billing",
+      "en": "Finance, Tax & Billing",
+      "zh": "财务、税务与账单",
+      "ja": "財務・税務・請求",
+      "desc_en": "Invoice reconciliation, CSV statement categorization, subscription audits, and SEC filing lookups.",
+      "desc_zh": "发票对账、银行流水归类、订阅浪费核查与 SEC 财报结构化核对。",
+      "desc_ja": "請求書突合、明細カテゴリ分類、不要サブスク監査、SEC開示データ照合。"
+    },
+    {
+      "id": "research-synthesis",
+      "en": "Research & Knowledge",
+      "zh": "调研与知识库",
+      "ja": "リサーチ・知識管理",
+      "desc_en": "Source-cited literature reviews, changelog digests, competitive tracking, and local vault synthesis.",
+      "desc_zh": "带原文引用的文献综述、版本变更追踪、竞品拆解与本地知识库整理。",
+      "desc_ja": "出典付き文献レビュー、変更履歴要約、競合定点観測、ローカルノート統合。"
+    },
+    {
+      "id": "marketing-growth",
+      "en": "SEO, GEO & Growth",
+      "zh": "SEO、GEO 与增长",
+      "ja": "SEO・GEO・グロース",
+      "desc_en": "Technical SEO audits, llms.txt & Schema parity, landing-page QA, and structured release distribution.",
+      "desc_zh": "技术 SEO 体检、llms.txt 与结构化数据对齐、多端着陆页巡检与合规分发。",
+      "desc_ja": "テクニカルSEO監査、llms.txt/Schema整合性検証、LP品質検査、構造化配信。"
+    },
+    {
+      "id": "ecommerce-sourcing",
+      "en": "E-Commerce & Sourcing",
+      "zh": "电商与供应链",
+      "ja": "EC・調達・貿易",
+      "desc_en": "HTS/Section 301 landed-cost checks, PO-vs-invoice reconciliation, recall watch, and catalog cleanup.",
+      "desc_zh": "美中 301 关税与 HTS 到岸成本核算、采购单发票比对、召回监控与商品目录清洗。",
+      "desc_ja": "HTS/301条ランデッドコスト試算、PO・請求書照合、リコール監視、商品カタログ整備。"
+    },
+    {
+      "id": "personal-admin",
+      "en": "Personal Admin & Docs",
+      "zh": "个人行政与文档",
+      "ja": "個人業務・文書整理",
+      "desc_en": "Inbox triage, PDF form prep, Obsidian/Markdown cleanup, and travel/appointment checklists.",
+      "desc_zh": "收件箱分诊、PDF 表单预处理、Obsidian/Markdown 笔记归档与出行日程核对。",
+      "desc_ja": "受信箱トリアージ、PDF書類の下準備、Obsidian/Markdown整理、旅行・予定チェック。"
+    },
+    {
+      "id": "security-compliance",
+      "en": "Security & Compliance",
+      "zh": "安全与合规审计",
+      "ja": "セキュリティ・コンプライアンス",
+      "desc_en": "Dependency/license audits, WCAG DOM scanning, secret leak sweeps, and agent skill supply-chain checks.",
+      "desc_zh": "开源协议与依赖审计、WCAG 无障碍 DOM 扫描、密钥防泄露检查与 Agent Skill 供应链审查。",
+      "desc_ja": "依存・ライセンス監査、WCAG DOMスキャン、秘密鍵漏洩検査、Agent Skillサプライチェーン検証。"
+    }
+  ],
+  "agents": [
+    { "id": "claude-code", "label": "Claude Code", "short": "CC" },
+    { "id": "codex", "label": "Codex CLI", "short": "CX" },
+    { "id": "gemini-cli", "label": "Gemini CLI", "short": "GC" },
+    { "id": "cursor", "label": "Cursor", "short": "CR" },
+    { "id": "mcp", "label": "MCP Servers", "short": "MC" },
+    { "id": "n8n", "label": "n8n Agents", "short": "N8" },
+    { "id": "chatgpt-agent", "label": "ChatGPT / Operator", "short": "GA" },
+    { "id": "playwright-mcp", "label": "Playwright MCP", "short": "PW" },
+    { "id": "aider", "label": "Aider", "short": "AI" },
+    { "id": "cline", "label": "Cline", "short": "CL" },
+    { "id": "browser-use", "label": "Browser-Use", "short": "BU" },
+    { "id": "cloudflare-agents", "label": "Cloudflare Agents", "short": "CF" },
+    { "id": "perplexity", "label": "Perplexity", "short": "PX" }
+  ],
+  "cases": [
+    {
+      "id": "claude-code-ci-pr-triage",
+      "category": "software-devops",
+      "agents": ["claude-code", "mcp"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "anthropics/claude-code-action",
+      "source_url": "https://github.com/anthropics/claude-code-action",
+      "fleet_bridge": "bpj_coding",
+      "en": {
+        "title": "Run automated PR diff review and failing-test fixes inside GitHub Actions",
+        "summary": "Triggers Claude Code on pull requests or issue comments to inspect failing CI logs, propose minimal patches, and run the repository test suite before opening a commit suggestion.",
+        "prompt": "Read the failing GitHub Actions log and `git diff origin/main...HEAD`. Identify the root cause in <=3 sentences, apply the smallest possible fix without weakening any test assertion, run the full test command, and list every file touched with exact line numbers.",
+        "failure_mode": "Agents frequently weaken assertions or mock failing code to get a green build. Require a human diff review on test files and pin read-only permissions unless explicitly invoked on a non-main branch."
+      },
+      "zh": {
+        "title": "在 GitHub Actions 里自动排查 PR 报错并生成最小修复补丁",
+        "summary": "在 PR 或评论触发 Claude Code 读取失败日志、定位根因、编写最小改动补丁并回跑仓内测试套件，避免人工反复翻几千行 CI 日志。",
+        "prompt": "读取失败的 GitHub Actions 日志与 `git diff origin/main...HEAD`。用不超过 3 句话说明根因，在不削弱任何测试断言的前提下实施最小改动修复，跑通完整测试命令，并列出改动的具体文件与行号。",
+        "failure_mode": "Agent 常为了跑绿测试而偷偷改松断言或加假 mock。务必对测试文件变更保留人工 Review，并限制只在非 main 分支拥有写权限。"
+      },
+      "ja": {
+        "title": "GitHub Actions内でPRのCI失敗を自動診断し最小パッチを作成",
+        "summary": "PRやコメントを契機にClaude CodeがCIログを解析し、最小限の修正案を作成してテストスイートを再実行する再現性の高い開発ワークフロー。",
+        "prompt": "失敗したGitHub Actionsログと `git diff origin/main...HEAD` を読み、原因を3文以内で特定。テストのアサーションを一切弱めずに最小パッチを適用し、全テストを実行して変更ファイルと行番号を報告せよ。",
+        "failure_mode": "テストを緑にするためにアサーションを緩める事故が起きやすい。テストファイルの変更は必ず人間がレビューし、main直push権限は付与しないこと。"
+      }
+    },
+    {
+      "id": "codex-cli-legacy-migration",
+      "category": "software-devops",
+      "agents": ["codex"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "openai/codex",
+      "source_url": "https://github.com/openai/codex",
+      "fleet_bridge": "bpj_coding",
+      "en": {
+        "title": "Batch-migrate deprecated SDK calls and run sandboxed verification with Codex CLI",
+        "summary": "Uses Codex CLI in an isolated workspace to locate deprecated API signatures across dozens of modules, rewrite call sites, and verify typecheck and unit tests after each batch.",
+        "prompt": "Search the repo with `rg` for deprecated calls to `<OLD_API>`. Output a file-by-file migration table first. Migrate at most 5 files per batch, run `<TYPECHECK_AND_TEST_CMD>` after each batch, and stop immediately if any test fails.",
+        "failure_mode": "Large one-shot migrations hallucinate subtle parameter defaults or error shapes. Cap each batch to 5 files and require passing integration tests before committing."
+      },
+      "zh": {
+        "title": "用 Codex CLI 分批迁移废弃 SDK 接口并沙盒回归测试",
+        "summary": "在隔离沙盒中批量定位过时 API 调用、按每批 5 个文件的节奏重写签名并逐批跑类型检查与单测，避免人工机械替换漏改。",
+        "prompt": "先用 `rg` 搜索全仓对 `<OLD_API>` 的调用并输出待迁移文件清单。每批最多改动 5 个文件，每改完一批立刻执行 `<TYPECHECK_AND_TEST_CMD>`，任一失败即停止并报告原因。",
+        "failure_mode": "一次性全仓大迁移极易编造新 SDK 的默认参数或异常格式。必须限定每批不超过 5 个文件并用真实集成测试兜底。"
+      },
+      "ja": {
+        "title": "Codex CLIで非推奨SDK呼び出しを小分け移行し自動テスト検証",
+        "summary": "隔離環境で旧API呼び出しを洗い出し、5ファイル単位で書き換えと型チェック・ユニットテストを繰り返す安全な一括マイグレーション手順。",
+        "prompt": "`rg`で`<OLD_API>`の呼び出し箇所を一覧化し、1バッチ最大5ファイルずつ移行せよ。各バッチ後に`<TYPECHECK_AND_TEST_CMD>`を実行し、1件でも失敗したら即停止して原因を報告せよ。",
+        "failure_mode": "一括書き換えでは新SDKのデフォルト引数やエラー型を誤認しやすい。バッチ上限と結合テスト必須ゲートを外さないこと。"
+      }
+    },
+    {
+      "id": "playwright-mcp-visual-regression",
+      "category": "software-devops",
+      "agents": ["playwright-mcp", "claude-code"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "microsoft/playwright-mcp",
+      "source_url": "https://github.com/microsoft/playwright-mcp",
+      "fleet_bridge": "siteready_audit",
+      "en": {
+        "title": "Audit mobile 375px overflow, broken buttons, and console errors via Playwright MCP",
+        "summary": "Connects a coding agent to Playwright MCP using structured accessibility snapshots instead of fragile pixel coordinates to catch horizontal overflow, clipped CTAs, and JS exceptions.",
+        "prompt": "Open `<LOCAL_URL>` at viewports `1440x900` and `375x812`. Report: (1) whether `document.documentElement.scrollWidth > window.innerWidth`, (2) any console errors or failed 4xx/5xx network calls, (3) any primary CTA button with height < 44px. Propose minimal CSS fixes only for verified defects.",
+        "failure_mode": "Pointing browser agents at live production pages can pollute analytics or trigger WAF blocks. Always target localhost or staging URLs with a QA opt-out query parameter."
+      },
+      "zh": {
+        "title": "用 Playwright MCP 自动巡检 375px 移动端溢出与控制台报错",
+        "summary": "通过 Playwright MCP 的结构化无障碍快照替代脆弱坐标点击，在桌面与 375px 手机视口自动捕捉横向溢出、按钮遮挡和 JS 报错。",
+        "prompt": "分别在 `1440x900` 与 `375x812` 视口打开 `<LOCAL_URL>`。逐项核实：(1) `scrollWidth > innerWidth` 是否横向溢出；(2) 所有 console 报错与 4xx/5xx 请求；(3) 主按钮高度是否 `< 44px`。仅针对实证缺陷给出最小 CSS 修复。",
+        "failure_mode": "直接拿浏览器 Agent 扫线上生产环境容易污染 GA4 统计或触发 WAF 拦截。务必只扫本地预览或带 `?__qa=1` 排除参数的预发环境。"
+      },
+      "ja": {
+        "title": "Playwright MCPで375pxモバイル崩れとJSエラーを自動検査",
+        "summary": "座標クリックではなくアクセシビリティツリー経由でPlaywright MCPを操作し、横スクロール漏れ・タップ領域不足・コンソールエラーを自動検出する。",
+        "prompt": "`<LOCAL_URL>`を`1440x900`と`375x812`で開き、(1)横はみ出し有無、(2)consoleエラー・4xx/5xx通信、(3)主要ボタン高さ44px未満を検査し、確認できた不具合のみ最小CSS修正案を提示せよ。",
+        "failure_mode": "本番URLへ直接実行するとGA4計測汚染やWAF遮断を招く。必ずローカルサーバーか計測除外パラメータ付きステージングで実行すること。"
+      }
+    },
+    {
+      "id": "sentry-mcp-incident-triage",
+      "category": "software-devops",
+      "agents": ["mcp", "cursor"],
+      "evidence_grade": "official_workflow",
+      "verified_date": "2026-12-24",
+      "source_name": "getsentry/sentry-mcp",
+      "source_url": "https://github.com/getsentry/sentry-mcp",
+      "fleet_bridge": "agi_mcp",
+      "en": {
+        "title": "Pull live Sentry stack traces straight into Cursor to draft root-cause fixes",
+        "summary": "Queries Sentry issues and release diffs over MCP so the IDE agent maps production stack frames directly to local source files and writes a regression test reproducing the exception.",
+        "prompt": "Fetch the top 3 unresolved production issues from Sentry MCP from the last 24h. For the highest-frequency issue, map the stack trace to exact local file lines, write a failing unit test that reproduces the exact input shape, and only then implement the guard fix.",
+        "failure_mode": "Stack traces with minified bundles or missing source maps mislead the agent into editing the wrong helper. Verify source-map upload status before trusting line-number attribution."
+      },
+      "zh": {
+        "title": "通过 Sentry MCP 将线上堆栈直连 IDE 复现并编写回归测试",
+        "summary": "直接经 MCP 读取近 24 小时高频线上报错和发布版本差异，把堆栈帧精准映射到本地源码，先写失败复现单测再补边界修复。",
+        "prompt": "通过 Sentry MCP 读取近 24 小时前 3 条未解决线上报错。选取频次最高的一条，将堆栈映射到具体本地文件与行号，先编写能稳定复现该异常的失败单测，再实施修复并确保单测转绿。",
+        "failure_mode": "若生产环境缺失 Source Map 或堆栈被混淆，Agent 极易改错函数。先确认 Source Map 已正确上传再采信行号定位。"
+      },
+      "ja": {
+        "title": "Sentry MCPで本番スタックトレースをIDEへ直結し再現テスト作成",
+        "summary": "MCP経由で直近24時間の未解決エラーとリリース差分を取得し、ローカルソースへ対応付けて再現テスト→修正の順で安全に障害対応を行う。",
+        "prompt": "Sentry MCPから直近24時間の上位3件の未解決エラーを取得し、最多発生の1件についてローカル該当行を特定。先に失敗する再現ユニットテストを書いてから修正を実装せよ。",
+        "failure_mode": "Source Map欠落やminify済みバンドルでは別関数を誤修正しがち。修正前にSource Map整合性を必ず確認すること。"
+      }
+    },
+    {
+      "id": "aider-architect-editor-split",
+      "category": "software-devops",
+      "agents": ["aider"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "Aider-AI/aider",
+      "source_url": "https://github.com/Aider-AI/aider",
+      "fleet_bridge": "bpj_coding",
+      "en": {
+        "title": "Cut coding-agent token costs by splitting Architect planning and Editor diffs in Aider",
+        "summary": "Uses a reasoning model strictly to design the multi-file edit plan while delegating mechanical diff application to a fast, lower-cost editor model with automatic git commits.",
+        "prompt": "Run `aider --architect --model <REASONING_MODEL> --editor-model <FAST_MODEL> --test-cmd '<TEST_CMD>'` and instruct: 'Propose the minimal architectural diff across only the explicitly added files; do not add new npm/pip dependencies.'",
+        "failure_mode": "The editor model can drop edge-case instructions from long architect plans when touching >300-line files. Review every auto-commit via `git show --stat` and `git diff`."
+      },
+      "zh": {
+        "title": "用 Aider 架构师/编辑双模型分工大幅压低代码修改 Token 成本",
+        "summary": "让强推理模型只负责拆解跨文件修改方案，把机械性的 Diff 应用与自动 Git 提交交给低成本快模型，并强制挂接测试命令门禁。",
+        "prompt": "执行 `aider --architect --model <REASONING_MODEL> --editor-model <FAST_MODEL> --test-cmd '<TEST_CMD>'`，约束：'仅在显式加入上下文的文件内给出最小架构改动，禁止引入新第三方依赖。'",
+        "failure_mode": "面对超 300 行大文件时，便宜编辑模型容易漏掉架构方案里的边界条件。每次自动提交后务必用 `git diff` 逐行复核。"
+      },
+      "ja": {
+        "title": "AiderのArchitect/Editor二段構成でコード修正のトークンコストを削減",
+        "summary": "設計判断のみ推論モデルに任せ、機械的な差分適用と自動コミットを軽量モデルへ分離することで精度とコストを両立する定番パターン。",
+        "prompt": "`aider --architect --model <REASONING_MODEL> --editor-model <FAST_MODEL> --test-cmd '<TEST_CMD>'`で起動し「明示追加ファイルのみ最小差分で修正、新規依存追加禁止」と指示する。",
+        "failure_mode": "300行超のファイルでは軽量編集モデルが例外処理を取りこぼす場合がある。自動コミット後は必ず`git diff`を目視確認すること。"
+      }
+    },
+    {
+      "id": "n8n-github-issue-triage",
+      "category": "ops-automation",
+      "agents": ["n8n", "mcp"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "n8n-io/n8n",
+      "source_url": "https://github.com/n8n-io/n8n",
+      "fleet_bridge": "agi_mcp",
+      "en": {
+        "title": "Auto-classify incoming GitHub issues and draft repro checklists in n8n",
+        "summary": "Listens to GitHub issue webhooks in n8n, classifies bug vs feature vs duplicate against open issues, applies structured labels, and queues a draft maintainer reply for approval.",
+        "prompt": "Given this GitHub issue title, body, and top 5 similar open issue titles: return strict JSON `{category: 'bug'|'feature'|'question'|'duplicate', duplicate_of: number|null, missing_repro_fields: string[], draft_reply: string}`. Never invent version numbers or promises.",
+        "failure_mode": "Auto-posting public comments without human approval irritates users on edge-case bug reports. Route drafts to Slack/Telegram approval first until label accuracy exceeds 90%."
+      },
+      "zh": {
+        "title": "用 n8n 自动分诊 GitHub Issue、打标签并生成复现追问草稿",
+        "summary": "监听 GitHub Issue Webhook，对比现有未关闭列表判定 Bug/需求/重复单，自动打结构化标签并把回复草稿推给维护者审批。",
+        "prompt": "根据该 GitHub Issue 标题、正文与最相似的 5 个开放 Issue，输出严格 JSON `{category, duplicate_of, missing_repro_fields, draft_reply}`。严禁编造版本号或承诺修复排期。",
+        "failure_mode": "不经审核直接自动公开回复容易激怒遇到真实边界 Bug 的用户。建议先推 Telegram/Slack 人工点同意，待分类准确率 >90% 再放开自动标签。"
+      },
+      "ja": {
+        "title": "n8nでGitHub Issueを自動分類・重複判定し返信ドラフトを生成",
+        "summary": "Issue作成Webhookをn8nで受け取り、既存オープンIssueと照合してラベル付与と不足再現情報の確認ドラフトをメンテナー承認待ちへ送る。",
+        "prompt": "Issue本文と類似オープンIssue5件から厳格JSON `{category, duplicate_of, missing_repro_fields, draft_reply}` を出力。未確認の修正時期やバージョン番号は一切推測するな。",
+        "failure_mode": "人間確認なしの自動公開コメントは誤判定時に開発者の反感を買う。ラベル精度90%超を確認するまではSlack/Telegram承認ゲートを挟むこと。"
+      }
+    },
+    {
+      "id": "cloudflare-agents-scheduled-monitor",
+      "category": "ops-automation",
+      "agents": ["cloudflare-agents"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "cloudflare/agents",
+      "source_url": "https://github.com/cloudflare/agents",
+      "fleet_bridge": "agi_mcp",
+      "en": {
+        "title": "Run stateful URL, SSL, and API health monitors inside Cloudflare Agents SDK",
+        "summary": "Uses Durable Object alarms in Cloudflare Agents to check critical endpoints on schedule, persist failure streaks in embedded SQLite, and emit one deduplicated alert instead of alert storms.",
+        "prompt": "Design a Cloudflare Agent class using `this.schedule` and embedded SQLite table `checks(target, status, consecutive_failures, last_alert_ts)`. Only trigger a webhook alert when `consecutive_failures === 2` and reset cleanly on recovery.",
+        "failure_mode": "Unbounded alarm loops or missing fetch timeouts can burn Worker duration and create notification storms. Always set `AbortSignal.timeout(8000)` and cooldown windows."
+      },
+      "zh": {
+        "title": "基于 Cloudflare Agents SDK 构建有状态的接口与证书巡检守卫",
+        "summary": "利用 Durable Object 定时闹钟与内置 SQLite 记录连续失败次数，仅在连续两次失败时发一次去重告警并在恢复后自动清零，彻底告别告警风暴。",
+        "prompt": "基于 Cloudflare Agents 的 `this.schedule` 与内置 SQLite 表 `checks(target, status, consecutive_failures, last_alert_ts)` 编写巡检类：仅当 `consecutive_failures === 2` 时发送告警，恢复 200 后归零并补发恢复通知。",
+        "failure_mode": "缺少请求超时或闹钟冷却窗会导致 Worker 时长飙升与告警刷屏。务必强制设置 `AbortSignal.timeout(8000)` 和告警冷静期。"
+      },
+      "ja": {
+        "title": "Cloudflare Agents SDKで状態保持型のAPI・SSL死活監視を構築",
+        "summary": "Durable Objectのスケジュールと内蔵SQLiteで連続失敗回数を保持し、2回連続障害時のみ重複排除アラートを送ることで通知嵐を防ぐ。",
+        "prompt": "Cloudflare Agentsの`this.schedule`とSQLiteテーブル`checks(target, status, consecutive_failures, last_alert_ts)`を使い、`consecutive_failures === 2`でのみWebhook通知し復旧時にリセットする実装を書け。",
+        "failure_mode": "タイムアウト未設定やクールダウン欠落は課金増と通知嵐の原因。必ず`AbortSignal.timeout(8000)`と再通知間隔の上限を設けること。"
+      }
+    },
+    {
+      "id": "github-mcp-release-notes",
+      "category": "ops-automation",
+      "agents": ["mcp", "claude-code"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "github/github-mcp-server",
+      "source_url": "https://github.com/github/github-mcp-server",
+      "fleet_bridge": "bpj_coding",
+      "en": {
+        "title": "Generate customer-readable release notes from merged PRs via GitHub MCP",
+        "summary": "Reads merged PR titles, labels, and diffs since the previous git tag via GitHub MCP, grouping breaking changes, user-facing features, and bug fixes while filtering out internal CI chores.",
+        "prompt": "Using GitHub MCP, list all PRs merged into `main` since tag `<LAST_TAG>`. Exclude `[skip ci]` and `chore(deps)` PRs. Output Markdown release notes grouped into `Breaking`, `Features`, and `Fixes`, linking every bullet to its exact PR number.",
+        "failure_mode": "Commit messages often exaggerate unfinished or feature-flagged work. Verify feature-flag defaults in code before announcing a capability as live to customers."
+      },
+      "zh": {
+        "title": "通过 GitHub MCP 从合并 PR 自动生成面向用户的发布日志",
+        "summary": "直接拉取上个版本 Tag 以来合入 `main` 的 PR 标题与标签，自动剔除内部 CI 杂项，按破坏性变更、新功能与修复分组并附上精确 PR 编号。",
+        "prompt": "通过 GitHub MCP 列出自 `<LAST_TAG>` 以来合入 `main` 的全部 PR，过滤掉 `[skip ci]` 和 `chore(deps)`。按 `Breaking`、`Features`、`Fixes` 输出 Markdown 发布日志，每条必须附带准确 PR 号。",
+        "failure_mode": "PR 标题经常把仍藏在 Feature Flag 里的半成品写得像已全量上线。对外发布前必须核对开关默认值。"
+      },
+      "ja": {
+        "title": "GitHub MCPでマージ済みPRからユーザー向けリリースノートを自動生成",
+        "summary": "前回タグ以降のPR一覧をMCPで取得し、内部CI変更を除外して破壊的変更・新機能・修正に整理、全項目にPR番号リンクを付与する。",
+        "prompt": "GitHub MCPで`<LAST_TAG>`以降に`main`へマージされたPRを取得し、`[skip ci]`と`chore(deps)`を除外して`Breaking`/`Features`/`Fixes`のMarkdownをPR番号付きで生成せよ。",
+        "failure_mode": "Feature Flag裏の未公開機能まで公開済みと誤記しがち。公開前にフラグのデフォルト有効状態を確認すること。"
+      }
+    },
+    {
+      "id": "n8n-bounce-hygiene-sync",
+      "category": "ops-automation",
+      "agents": ["n8n"],
+      "evidence_grade": "verified_field_pattern",
+      "verified_date": "2026-12-24",
+      "source_name": "Resend Webhooks Docs",
+      "source_url": "https://resend.com/docs/dashboard/webhooks/introduction",
+      "fleet_bridge": "agi_scorecard",
+      "en": {
+        "title": "Auto-suppress hard-bounced and complained email addresses before every send",
+        "summary": "Consumes transactional email bounce and complaint webhooks, immediately marks affected rows in your subscriber database, and blocks future campaigns from hurting domain reputation.",
+        "prompt": "Write a webhook handler that verifies Svix HMAC headers (`svix-id`, `svix-timestamp`, `svix-signature`), ignores replays older than 5 minutes, and updates `subscribers.status = 'bounced'` or `'complained'` atomically on `email.bounced` / `email.complained` events.",
+        "failure_mode": "Skipping webhook signature verification allows attackers to unsubscribe your entire mailing list via forged POSTs. Never accept unsigned status mutations."
+      },
+      "zh": {
+        "title": "通过邮件 Webhook 自动抑制硬退信与投诉地址保护域名信誉",
+        "summary": "实时接收 Resend 等发信服务的硬退信与投诉回调，原子更新订阅库状态，确保后续群发自动跳过死邮，优先保住高送达率而非盲目测标题。",
+        "prompt": "编写校验 Svix HMAC 请求头（`svix-id`、`svix-timestamp`、`svix-signature`）的 Webhook 处理器，拒绝超过 5 分钟的重放请求，收到 `email.bounced` 或 `email.complained` 时原子更新订阅者状态。",
+        "failure_mode": "跳过签名校验会让攻击者通过伪造 POST 把你全库订阅者都标成退订。绝不允许未验签的状态修改接口上线。"
+      },
+      "ja": {
+        "title": "メールWebhookでハードバウンスと苦情アドレスを自動抑止し到達率を保護",
+        "summary": "配信サービスのバウンス・苦情イベントをリアルタイムに購読DBへ反映し、送信前クリーニングを完全自動化してドメイン評価の劣化を防ぐ。",
+        "prompt": "Svix HMACヘッダー（`svix-id`/`svix-timestamp`/`svix-signature`）を検証し5分超のリプレイを拒否、バウンス・苦情受信時に購読ステータスを原子更新するハンドラを実装せよ。",
+        "failure_mode": "署名検証を省略すると偽造POSTで全購読者を退会させられるリスクがある。無検証の更新エンドポイントは厳禁。"
+      }
+    },
+    {
+      "id": "gemini-cli-cron-log-digest",
+      "category": "ops-automation",
+      "agents": ["gemini-cli"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "google-gemini/gemini-cli",
+      "source_url": "https://github.com/google-gemini/gemini-cli",
+      "fleet_bridge": "bpj_api",
+      "en": {
+        "title": "Summarize overnight cron logs and GitHub Action failures in one terminal command",
+        "summary": "Pipes structured nightly job outputs and exit codes into Gemini CLI headless mode to produce a 10-line morning exception digest instead of reading every green run manually.",
+        "prompt": "Pipe `gh run list --limit 25 --json workflowName,conclusion,createdAt,databaseId` into Gemini CLI non-interactive mode: 'List ONLY non-success runs from the last 24h, group repeated failures by workflow name, and output exact `gh run view <id> --log-failed` commands.'",
+        "failure_mode": "Feeding raw megabyte logs directly blows through context limits and obscures actual exit codes. Pre-filter with `jq` or `grep` before calling the LLM."
+      },
+      "zh": {
+        "title": "用 Gemini CLI 非交互模式每天早上一句话汇总夜间失败任务",
+        "summary": "把 `gh run list` 与夜间定时任务 JSON 管道送进 Gemini CLI 无头模式，只提炼近 24 小时异常与可直接复制的排障命令，省去逐条翻绿灯。",
+        "prompt": "将 `gh run list --limit 25 --json workflowName,conclusion,createdAt,databaseId` 管道传给 Gemini CLI：'仅列出近 24 小时非 success 的运行，按 workflow 归类重复报错，并输出对应的 `gh run view <id> --log-failed` 命令。'",
+        "failure_mode": "把几 MB 原始构建日志直接灌给模型既烧配额又容易漏掉真正退出码。务必先用 `jq` 或 `grep` 截断过滤再喂模型。"
+      },
+      "ja": {
+        "title": "Gemini CLIのヘッドレス実行で夜間バッチ・CI障害を毎朝10行に要約",
+        "summary": "`gh run list`のJSON出力をパイプ入力し、直近24時間の失敗のみをワークフロー別に整理、即実行できるログ確認コマンド付きで出力する。",
+        "prompt": "`gh run list --limit 25 --json workflowName,conclusion,createdAt,databaseId`を渡し「直近24時間の非successのみ抽出しワークフロー別に集約、調査用`gh run view`コマンドを出力せよ」と指示。",
+        "failure_mode": "数MBの生ログをそのまま渡すとコンテキスト溢れと誤要約が起きる。必ず事前に`jq`/`grep`で異常行だけ抽出してから渡すこと。"
+      }
+    },
+    {
+      "id": "stripe-agent-toolkit-billing-ops",
+      "category": "finance-billing",
+      "agents": ["mcp", "claude-code"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "stripe/agent-toolkit",
+      "source_url": "https://github.com/stripe/agent-toolkit",
+      "fleet_bridge": "bpj_api",
+      "en": {
+        "title": "Reconcile failed invoices and draft payment links via Stripe Agent Toolkit",
+        "summary": "Grants an agent scoped read-only access to Stripe invoices and payment intents to spot past-due subscriptions, summarize churn risk, and prepare draft recovery payment links for approval.",
+        "prompt": "Using read-only Stripe MCP tools, list invoices in `open` or `past_due` state older than 72 hours. Return a table with customer ID (no raw PII in logs), amount, failure decline code, and recommended next action.",
+        "failure_mode": "Never grant an autonomous agent unrestricted `refunds.create` or `charges.create` permissions. Keep write actions behind explicit human confirmation or test-mode keys."
+      },
+      "zh": {
+        "title": "用 Stripe Agent Toolkit 排查逾期账单并草拟收款恢复清单",
+        "summary": "为 Agent 仅开放只读账单权限，自动扫描超 72 小时未付或扣款失败的发票，按失败原因码归类流失风险并供人工复核跟进。",
+        "prompt": "使用只读 Stripe MCP 工具列出超过 72 小时处于 `open` 或 `past_due` 状态的账单。输出包含客户 ID（日志脱敏）、金额、拒付原因码与建议跟进动作的表格。",
+        "failure_mode": "绝不要给自动 Agent 直接开退款（`refunds.create`）或扣款写权限。涉及资金变动一律保留人工二次确认。"
+      },
+      "ja": {
+        "title": "Stripe Agent Toolkitで未回収請求書を抽出し回収アクションを起案",
+        "summary": "読み取り専用のStripe権限で72時間超の未払い・決済失敗請求書を集計し、失敗理由コード別に優先対応リストを自動生成する。",
+        "prompt": "読み取り専用Stripe MCPで72時間超の`open`/`past_due`請求書を取得し、顧客ID（PII伏字）・金額・エラーコード・推奨対応の表を作成せよ。",
+        "failure_mode": "返金や課金の書き込み権限を自律エージェントに直結させるのは厳禁。金銭操作は必ず人間の最終承認を挟むこと。"
+      }
+    },
+    {
+      "id": "duckdb-agent-bank-csv-categorizer",
+      "category": "finance-billing",
+      "agents": ["claude-code", "codex"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "duckdb/duckdb",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "fleet_bridge": "bpj_coding",
+      "en": {
+        "title": "Categorize 12 months of bank CSV statements locally using SQL + DuckDB instead of LLM arithmetic",
+        "summary": "Has the coding agent write deterministic DuckDB SQL queries over local CSV exports to group recurring subscriptions, sum deductible categories, and flag duplicate charges with zero floating-point hallucination.",
+        "prompt": "Inspect the headers of `./statements/*.csv` (first 5 rows only). Write a reusable DuckDB SQL script `categorize.sql` using explicit merchant regex rules and `DECIMAL(12,2)` sums. Output totals by category and an `unclassified.csv` file for manual review.",
+        "failure_mode": "Asking an LLM to sum numbers directly in prose causes silent arithmetic errors. Always delegate math to SQL/Python and manually inspect every row in `unclassified.csv`."
+      },
+      "zh": {
+        "title": "让 Agent 写 DuckDB SQL 本地归类全年银行流水（彻底杜绝大模型算错账）",
+        "summary": "不让大模型直接心算金额，而是由 Agent 编写确定性 DuckDB SQL 规则脚本在本地离线处理 CSV 账单，精准汇总重复订阅与可抵扣支出。",
+        "prompt": "仅查看 `./statements/*.csv` 表头和前 5 行，编写可复用的 DuckDB SQL 脚本 `categorize.sql`，用明确商户正则和 `DECIMAL(12,2)` 求和，输出按类汇总表及待人工确认的 `unclassified.csv`。",
+        "failure_mode": "让大模型直接用自然语言加总金额几乎必然出现静默算术错误。所有金额计算必须下沉到 SQL/Python，并人工核查未匹配明细。"
+      },
+      "ja": {
+        "title": "LLM暗算を禁止しDuckDB SQL生成で1年分の明細CSVをローカル集計",
+        "summary": "数値集計をLLMに直接させず、ローカルCSVに対する決定論的DuckDB SQLスクリプトを生成させて定期課金や経費カテゴリを誤差ゼロで分類する。",
+        "prompt": "`./statements/*.csv`の先頭5行のみ確認し、明示的な店舗正規表現と`DECIMAL(12,2)`集計を使う`categorize.sql`を作成せよ。カテゴリ合計と未分類一覧`unclassified.csv`を出力せよ。",
+        "failure_mode": "LLMに文章上で合計させると高確率で計算ミスが起きる。金額演算は必ずSQL/Pythonへ委譲し、未分類行は人間が確認すること。"
+      }
+    },
+    {
+      "id": "sec-edgar-companyfacts-diff",
+      "category": "finance-billing",
+      "agents": ["mcp", "claude-code"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "SEC EDGAR XBRL API / FilingLens",
+      "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "fleet_bridge": "agi_scorecard",
+      "en": {
+        "title": "Compare quarter-over-quarter CapEx and R&D straight from SEC EDGAR XBRL JSON",
+        "summary": "Queries official SEC `companyfacts` JSON by exact CIK and US-GAAP XBRL tag so financial analysis scripts compare identical fiscal periods and units without PDF table OCR distortion.",
+        "prompt": "Fetch SEC EDGAR `companyfacts` for CIK `<CIK>` with a valid User-Agent header. Extract exact `us-gaap` tags for `CapitalExpenditures` and `ResearchAndDevelopmentExpense`, align matching fiscal quarters (`10-Q`/`10-K`), and output a CSV with filing accession numbers.",
+        "failure_mode": "Companies change XBRL taxonomy tags across fiscal years or report YTD cumulative figures in Q2/Q3 10-Qs. Always check period `start` and `end` dates before computing quarterly deltas."
+      },
+      "zh": {
+        "title": "直连 SEC EDGAR XBRL 接口精确比对科技巨头季度资本开支与研发投入",
+        "summary": "绕过容易识别错列的 PDF 财报，直接按 CIK 与精确 US-GAAP 标签拉取官方 `companyfacts` JSON，核对同口径季度同比与原始备案号。",
+        "prompt": "携带规范 User-Agent 请求 SEC EDGAR `<CIK>` 的 `companyfacts` 接口，提取 `us-gaap` 下资本开支与研发费用标签，按相同财季对齐并导出含备案号（accession）的 CSV。",
+        "failure_mode": "上市公司可能跨年切换 XBRL 标签，且 Q2/Q3 的 10-Q 常为年初至今累计数。算单季环比前必须严格校验 `start` 和 `end` 区间天数。"
+      },
+      "ja": {
+        "title": "SEC EDGAR XBRL JSONから企業の四半期CapEx・R&Dを無誤差比較",
+        "summary": "PDF表のOCR崩れを避け、SEC公式`companyfacts` APIからCIKとUS-GAAPタグ単位で取得し、同一会計期間・同一単位で正確に推移を比較する。",
+        "prompt": "規約準拠のUser-AgentでCIK `<CIK>`の`companyfacts`を取得し、`us-gaap`の設備投資・研究開発費タグを抽出。会計期間を揃えて届出番号付きCSVを出力せよ。",
+        "failure_mode": "年度途中でXBRLタグ名が変わったり、Q2/Q3が年初来累計値になっていることが多い。差分計算前に必ず期間の`start`/`end`日数を検証すること。"
+      }
+    },
+    {
+      "id": "po-vs-invoice-two-way-match",
+      "category": "finance-billing",
+      "agents": ["mcp", "claude-code"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "AGI Scorecard TradeCheck / PO-Invoice Verification",
+      "source_url": "https://rfqdesk.agiscorecard.com/agent",
+      "fleet_bridge": "sourceradar_tariff",
+      "en": {
+        "title": "Run deterministic two-way Purchase Order vs supplier invoice line checks",
+        "summary": "Extracts line items from a purchase order and supplier commercial invoice into normalized JSON, then runs deterministic code to flag unit-price creep, quantity overages, and unexpected freight surcharges.",
+        "prompt": "Parse `po.json` and `invoice.json` by SKU. Flag any line where `invoice.unit_price > po.unit_price`, `invoice.qty > po.qty`, currency differs, or non-PO surcharges appear. Print a pass/fail table with exact variance amounts.",
+        "failure_mode": "LLM PDF extraction can misread `0.85` vs `8.50` on low-DPI scans. Always cross-verify extracted line totals against the invoice grand total before approving a wire transfer."
+      },
+      "zh": {
+        "title": "用确定性脚本自动核对采购单（PO）与供应商商业发票差异",
+        "summary": "将采购单与供应商发票拆成标准 SKU JSON 后交由确定性程序做双联校验，立刻抓出单价偷涨、数量超发与计划外杂费。",
+        "prompt": "按 SKU 比对 `po.json` 与 `invoice.json`，标出所有单价高于 PO、数量超发、币种不一致或新增杂费的行项，输出逐行差异金额与通过/阻断结论。",
+        "failure_mode": "低清晰度扫描件易被大模型把 `0.85` 误读成 `8.50`。付款前必须自动校验「各行小计之和 == 发票总额」再放行电汇。"
+      },
+      "ja": {
+        "title": "発注書（PO）とサプライヤー請求書の2ウェイ突合を決定論的に自動化",
+        "summary": "POと商業インボイスをSKU単位のJSONへ正規化し、単価上振れ・数量超過・合意外サーチャージをコードで機械検出する実務パターン。",
+        "prompt": "`po.json`と`invoice.json`をSKU別に突合し、単価超過・数量超過・通貨不一致・契約外手数料を全件抽出して差額表と合否を出力せよ。",
+        "failure_mode": "低解像度PDFでは`0.85`と`8.50`の読み誤りが起こる。送金承認前に必ず「明細行合計 == 請求書総額」の整合チェックを必須化すること。"
+      }
+    },
+    {
+      "id": "saas-subscription-audit-agent",
+      "category": "finance-billing",
+      "agents": ["claude-code", "chatgpt-agent"],
+      "evidence_grade": "verified_field_pattern",
+      "verified_date": "2026-12-24",
+      "source_name": "Anthropic Claude Code Best Practices",
+      "source_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
+      "fleet_bridge": "bpj_api",
+      "en": {
+        "title": "Audit recurring SaaS and AI API bills from exported receipts to cut idle seats",
+        "summary": "Parses a local folder of monthly SaaS/API PDF receipts into a vendor ledger, computes trailing 90-day spend per tool, and highlights overlapping subscriptions and upcoming annual renewals.",
+        "prompt": "Read all text-extracted receipt files in `./receipts/`. Build `saas_ledger.csv` with columns `vendor, billing_cycle, last_amount_usd, renewal_date, category`. Flag duplicate categories (e.g. multiple AI coding tools) and renewals within 21 days.",
+        "failure_mode": "Annual plans billed 10 months ago won't appear in a 90-day export. Pull a full 12-month statement window and never give agents stored card credentials to click cancel unsupervised."
+      },
+      "zh": {
+        "title": "本地扫描全年 SaaS 与 AI 账单收据，揪出重复订阅与即将自动续费项",
+        "summary": "读取本地导出的月度收据文本，自动生成厂商台账、计算近 90 天及年度开销，标出同类重复订阅和 21 天内即将扣款的年付项。",
+        "prompt": "读取 `./receipts/` 中已提取的文本收据，生成 `saas_ledger.csv`（含厂商、计费周期、金额、续费日、分类），高亮同类重叠工具及 21 天内将自动续费的账单。",
+        "failure_mode": "只看近 90 天流水会漏掉 10 个月前扣款的年付大单。务必拉满 12 个月账单，且绝不要把信用卡/登录态交给 Agent 无人值守点取消。"
+      },
+      "ja": {
+        "title": "ローカル領収書からSaaS・AI APIの重複課金と年間更新予定を自動棚卸し",
+        "summary": "領収書テキスト群からベンダー台帳CSVを生成し、重複カテゴリのツールや21日以内の年間自動更新を一覧化して無駄コストを可視化する。",
+        "prompt": "`./receipts/`内の領収書テキストを読み、`vendor,billing_cycle,last_amount_usd,renewal_date,category`のCSVを作成。重複カテゴリと21日以内の更新予定を警告せよ。",
+        "failure_mode": "直近90日分だけでは年額プランを見落とす。必ず12か月分を対象にし、エージェントへ決済情報や無承認解約権限を渡さないこと。"
+      }
+    },
+    {
+      "id": "obsidian-vault-weekly-synthesis",
+      "category": "research-synthesis",
+      "agents": ["claude-code", "gemini-cli"],
+      "evidence_grade": "verified_field_pattern",
+      "verified_date": "2026-12-24",
+      "source_name": "Obsidian Local Markdown Vault Pattern",
+      "source_url": "https://obsidian.md/",
+      "fleet_bridge": "bpj_coding",
+      "en": {
+        "title": "Generate a weekly synthesis note from Obsidian daily notes and git diffs",
+        "summary": "Scans the last 7 days of local Markdown notes and project commits inside a read-only pass, clustering unfinished TODOs, decisions made, and open research questions with wikilinks.",
+        "prompt": "Read all Markdown files in `./Daily/` modified in the last 7 days. Write `./Weekly/2026-WXX.md` with three sections: `Completed`, `Open Decisions`, and `Unresolved TODOs`, linking every bullet back to its source `[[YYYY-MM-DD]]` note.",
+        "failure_mode": "Allowing write access across the entire vault risks accidentally overwriting archival notes. Restrict write permission strictly to the `./Weekly/` folder and keep the vault under git."
+      },
+      "zh": {
+        "title": "从最近 7 天 Obsidian 日记与提交记录自动生成带双向链接的周报",
+        "summary": "只读扫描本地近 7 天 Markdown 笔记与项目提交，聚类已完成事项、待拍板决策与未闭环 TODO，并给每条结论挂回 `[[YYYY-MM-DD]]` 原文双链。",
+        "prompt": "读取 `./Daily/` 中近 7 天修改的 Markdown 笔记，生成 `./Weekly/2026-WXX.md`，包含 `已完成`、`待决策`、`未闭环 TODO` 三节，每条必须附带来源 `[[YYYY-MM-DD]]` 链接。",
+        "failure_mode": "给 Agent 全库写权限有误覆写历史归档笔记的风险。务必把写入范围锁死在 `./Weekly/` 目录并用 Git 托管整个 Vault。"
+      },
+      "ja": {
+        "title": "Obsidianの過去7日分の日報とGit差分から週次まとめノートを自動生成",
+        "summary": "直近7日間のローカルMarkdownとコミット履歴を読み取り、完了事項・未決事項・残TODOを元ノートへのWikiリンク付きで1枚に集約する。",
+        "prompt": "`./Daily/`内の直近7日更新ファイルを読み、`Completed`/`Open Decisions`/`Unresolved TODOs`の3構成で`./Weekly/2026-WXX.md`を作成し、全項目へ`[[YYYY-MM-DD]]`リンクを付与せよ。",
+        "failure_mode": "Vault全体への書き込み許可は過去ノート誤上書きの原因になる。出力先を`./Weekly/`に限定しVaultをGit管理下に置くこと。"
+      }
+    },
+    {
+      "id": "firecrawl-changelog-competitor-watch",
+      "category": "research-synthesis",
+      "agents": ["mcp", "n8n"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "mendableai/firecrawl",
+      "source_url": "https://github.com/mendableai/firecrawl",
+      "fleet_bridge": "bpj_api",
+      "en": {
+        "title": "Track official pricing and changelog diffs across 15 AI vendors weekly",
+        "summary": "Fetches public pricing and changelog pages as clean Markdown via Firecrawl, diffs against last week's git snapshot, and surfaces only verified quota, rate-limit, or price movements.",
+        "prompt": "Compare `snapshots/prev/<vendor>.md` vs `snapshots/curr/<vendor>.md`. Output ONLY factual diffs affecting free-tier quotas, per-million-token prices, or rate limits, quoting the exact changed line and source URL. Output `NO_CHANGE` if only marketing copy changed.",
+        "failure_mode": "Dynamic JS pricing toggles (monthly vs annual) can flip between crawls and create false price-drop alerts. Always record the exact toggle label and inspect before publishing."
+      },
+      "zh": {
+        "title": "每周自动对比 15 家 AI 厂商官方定价与更新日志的真实变动",
+        "summary": "抓取公开定价页与 Changelog 的纯净 Markdown，与上周 Git 快照做文本 Diff，只提炼免费额度、Token 单价和速率限制的真实变化，自动屏蔽营销文案微调。",
+        "prompt": "对比 `snapshots/prev/<vendor>.md` 与 `snapshots/curr/<vendor>.md`。只输出涉及免费额度、每百万 Token 价格或限流规则的事实差异并引用原句与官方链接；若仅营销文案变化则输出 `NO_CHANGE`。",
+        "failure_mode": "定价页的月付/年付动态切换按钮在不同抓取时可能默认值不同，容易制造虚假降价告警。发布前必须核对计费周期标签。"
+      },
+      "ja": {
+        "title": "15社のAIベンダー価格・変更履歴の差分を毎週Markdown比較で自動監視",
+        "summary": "公開価格ページをMarkdown化して前回Gitスナップショットと差分抽出し、無料枠・単価・レート制限の事実変化だけを通知する。",
+        "prompt": "`prev`と`curr`を比較し、無料枠・100万トークン単価・レート制限の事実変更のみ該当行と公式URL付きで抽出せよ。宣伝文言だけの変更は`NO_CHANGE`を返せ。",
+        "failure_mode": "月額/年額トグルの初期表示揺れで誤った値下げアラートが出ることがある。公開前に課金周期表記を必ず目視確認すること。"
+      }
+    },
+    {
+      "id": "langgraph-citation-research-pipeline",
+      "category": "research-synthesis",
+      "agents": ["mcp", "claude-code"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "langchain-ai/langgraph",
+      "source_url": "https://github.com/langchain-ai/langgraph",
+      "fleet_bridge": "agi_scorecard",
+      "en": {
+        "title": "Build a claim-to-citation verification graph that rejects unsupported sentences",
+        "summary": "Separates drafting from verification in a two-node graph: the verifier node checks every numerical claim against fetched primary sources and strips or flags any sentence lacking a matching source quote.",
+        "prompt": "Audit `draft.md` against `sources/*.txt`. For every sentence containing a date, percentage, benchmark score, or price, return `{sentence, matched_source_file, exact_quote, verdict: 'SUPPORTED'|'UNSUPPORTED'}`. Delete or rewrite all `UNSUPPORTED` claims.",
+        "failure_mode": "A single-pass LLM asked to 'cite accurately' still fabricates plausible URLs. Force a separate deterministic verification pass checking URL reachability and exact substring quotes."
+      },
+      "zh": {
+        "title": "用“撰写-核验分离”双节点流程自动踢除研究报告里的无出处幻觉句",
+        "summary": "将起草与事实核验拆分为两个独立节点：核验节点逐句比对日期、百分比、跑分与价格是否能在已抓取原文中找到逐字依据，无依据一律标红剔除。",
+        "prompt": "对照 `sources/*.txt` 逐句审计 `draft.md`。凡含日期、百分比、基准分数或价格的句子，输出 `{sentence, matched_source_file, exact_quote, verdict: 'SUPPORTED'|'UNSUPPORTED'}`，并清除全部无依据断言。",
+        "failure_mode": "单轮提示词要求“请准确引用”仍会编造看似真实的链接。必须拆出独立的二次校验，强制检查链接可访问性与原文子串匹配。"
+      },
+      "ja": {
+        "title": "執筆と出典検証を2ノード分離し根拠のない数値文を自動排除する調査パイプライン",
+        "summary": "ドラフト内の日付・割合・ベンチマーク・価格を全て一次ソース本文と突合し、引用根拠がない文を自動フラグ・削除するファクトチェック構成。",
+        "prompt": "`draft.md`を`sources/*.txt`と照合し、数値・日付を含む全文章について`{sentence, matched_source_file, exact_quote, verdict}`を判定し、`UNSUPPORTED`を削除または書き換えよ。",
+        "failure_mode": "単発プロンプトで「正確に引用して」と頼んでも架空URLは防げない。URL疎通と部分文字列一致を別パスで強制検証すること。"
+      }
+    },
+    {
+      "id": "perplexity-deep-briefing-matrix",
+      "category": "research-synthesis",
+      "agents": ["perplexity", "mcp"],
+      "evidence_grade": "verified_field_pattern",
+      "verified_date": "2026-12-24",
+      "source_name": "Perplexity Sonar API Docs",
+      "source_url": "https://docs.perplexity.ai/",
+      "fleet_bridge": "bpj_api",
+      "en": {
+        "title": "Compile primary-source vendor comparison matrices with dated citations",
+        "summary": "Runs structured domain-filtered queries restricted to official vendor docs and GitHub repos to build side-by-side comparison tables with explicit `as_of` dates and `not_published` markers.",
+        "prompt": "Compare `<TOOL_A>`, `<TOOL_B>`, and `<TOOL_C>` using ONLY official docs and GitHub releases. Columns: `Free Tier`, `Commercial Use`, `Data Retention`, `MCP Support`, `Source URL`, `Checked Date`. Write `Not published` instead of guessing.",
+        "failure_mode": "Search-grounded models still absorb outdated third-party SEO listicles if domain filters are omitted. Restrict searches to vendor primary domains and check publication timestamps."
+      },
+      "zh": {
+        "title": "限定官方域名检索，生成带核实日期和「未公开」标注的竞品对比矩阵",
+        "summary": "强制限定只在厂商官方文档与 GitHub Release 检索，输出含明确核实日期的横向参数表，官方未公布的字段严格写「未公开」而不靠猜。",
+        "prompt": "仅依据官方文档与 GitHub Release 对比 `<TOOL_A>`、`<TOOL_B>`、`<TOOL_C>`，列字段：`免费额度`、`商用授权`、`数据留存`、`MCP 支持`、`官方出处`、`核实日期`。查无明文一律填 `Not published`。",
+        "failure_mode": "不加域名限制时，搜索增强模型极易把过时的第三方 SEO 盘点文当成官方事实。必须限定主域并核查原文更新时间。"
+      },
+      "ja": {
+        "title": "公式ドメイン限定検索で日付付き・推測ゼロのベンダー比較表を作成",
+        "summary": "公式ドキュメントとGitHubリリースのみに対象を絞り、確認日・出典URL・未公開明記ルールを強制した比較マトリクスを構造化生成する。",
+        "prompt": "公式ドキュメントとGitHubリリースのみを根拠に`<TOOL_A>`〜`<TOOL_C>`を比較し、無料枠・商用可否・データ保持・MCP対応・出典URL・確認日を表にせよ。明記なき項目は`Not published`とせよ。",
+        "failure_mode": "ドメイン制限を外すと古いまとめブログの数値を拾いやすい。必ず一次ドメイン限定と更新日確認を行うこと。"
+      }
+    },
+    {
+      "id": "paper-to-repro-checklist",
+      "category": "research-synthesis",
+      "agents": ["claude-code", "gemini-cli"],
+      "evidence_grade": "verified_field_pattern",
+      "verified_date": "2026-12-24",
+      "source_name": "arXiv API & Open Research Workflows",
+      "source_url": "https://info.arxiv.org/help/api/index.html",
+      "fleet_bridge": "agi_scorecard",
+      "en": {
+        "title": "Turn a new arXiv paper into a 1-page reproducibility and evaluation-gap audit",
+        "summary": "Extracts datasets, hyperparameters, compute cost, baseline selection, and missing code links from a paper PDF/LaTeX source so engineering teams spot benchmark cherry-picking in 3 minutes.",
+        "prompt": "Read `paper.txt`. Output a structured audit with: (1) Exact benchmarks & splits used, (2) Compute/hardware disclosed vs omitted, (3) Public code/weights URL (or `None`), (4) Top 3 methodological limitations acknowledged by authors vs unaddressed.",
+        "failure_mode": "Summaries often repeat abstract hype uncritically. Explicitly instruct the agent to cross-check abstract claims against the Limitations and Appendix tables."
+      },
+      "zh": {
+        "title": "把新 arXiv 论文快速拆成 1 页可复现性与基准漏洞审计单",
+        "summary": "从论文文本与附录中提取所用数据集划分、算力披露、代码开源链接与基线选择，帮助研发团队在 3 分钟内识别“挑基准刷榜”。",
+        "prompt": "阅读 `paper.txt`，输出结构化审计：(1) 精确测试集与划分；(2) 已披露 vs 隐去的算力成本；(3) 公开代码/权重链接（无则写 `None`）；(4) 作者承认与未解释的 3 个核心局限。",
+        "failure_mode": "普通总结模式会直接复述摘要吹嘘。必须显式要求把摘要主张与 Limitations 和附录实验表交叉核对。"
+      },
+      "ja": {
+        "title": "arXiv論文を1枚の再現性・ベンチマーク欠陥チェックシートへ変換",
+        "summary": "論文本文と付録から使用データセット、計算量開示、コード公開URL、ベースライン条件を抽出し、3分で評価の偏りを見抜く。",
+        "prompt": "`paper.txt`から(1)正確なベンチマーク・分割、(2)開示/未開示の計算コスト、(3)公開コードURL、(4)著者が認めた限界と未検証リスク3点を構造化出力せよ。",
+        "failure_mode": "通常の要約ではAbstractの宣伝文句をそのまま反復しがち。必ずLimitationsとAppendixの表を突き合わせる指示を入れること。"
+      }
+    },
+    {
+      "id": "llms-txt-schema-parity-gate",
+      "category": "marketing-growth",
+      "agents": ["claude-code", "codex"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "llmstxt.org Specification",
+      "source_url": "https://llmstxt.org/",
+      "fleet_bridge": "siteready_audit",
+      "en": {
+        "title": "Enforce CI parity between HTML pages, FAQPage JSON-LD, sitemap.xml, and /llms.txt",
+        "summary": "Runs a deterministic pre-deploy script that checks every visible FAQ question matches JSON-LD verbatim, confirms every sitemap URL returns 200 without redirects, and keeps `/llms.txt` synced with live pricing.",
+        "prompt": "Write a zero-dependency validator script that: (1) parses all `<script type='application/ld+json'>` blocks, (2) verifies visible FAQ questions equal `FAQPage.mainEntity` count, (3) verifies every `<loc>` in `sitemap.xml` maps to a built file, and exits 1 on drift.",
+        "failure_mode": "Letting LLMs hand-edit `llms.txt` or `sitemap.xml` introduces stale prices and 404 links. Always generate discovery files deterministically from the same source-of-truth data."
+      },
+      "zh": {
+        "title": "在 CI 中强制对齐网页正文、FAQPage JSON-LD、sitemap 与 /llms.txt",
+        "summary": "发布前跑确定性脚本校验可见 FAQ 与 JSON-LD 逐条一致、sitemap 全量映射真实文件、`/llms.txt` 与当前价格零漂移，任一不一致直接阻断部署。",
+        "prompt": "编写零依赖校验脚本：(1) 解析全站 JSON-LD 合法性；(2) 核对页面可见 FAQ 数量等于 `FAQPage.mainEntity`；(3) 确认 `sitemap.xml` 每个 `<loc>` 对应真实静态文件，漂移即退出码 1。",
+        "failure_mode": "让大模型手改 `llms.txt` 或 `sitemap.xml` 很快就会产生过期报价与 404 死链。发现面文件必须由同一份单一数据源确定性生成。"
+      },
+      "ja": {
+        "title": "HTML本文・FAQPage JSON-LD・sitemap・/llms.txtの完全一致をCIで強制",
+        "summary": "デプロイ前に可視FAQとJSON-LDの一致、全sitemap URLの実在、`/llms.txt`の価格同期を決定論的スクリプトで検証し、AI検索への誤情報露出を防ぐ。",
+        "prompt": "依存ゼロの検証スクリプトを作成し、(1)全JSON-LDの構文検証、(2)可視FAQ件数と`FAQPage.mainEntity`の一致、(3)`sitemap.xml`全URLのファイル存在を確認し不一致でexit 1させよ。",
+        "failure_mode": "LLMに`llms.txt`を手編集させると旧価格や404が混入する。必ず単一データソースから決定論的に再生成する仕組みにすること。"
+      }
+    },
+    {
+      "id": "ga4-denoised-funnel-audit",
+      "category": "marketing-growth",
+      "agents": ["claude-code", "gemini-cli"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "Google Analytics Data API v1",
+      "source_url": "https://developers.google.com/analytics/devguides/reporting/data/v1",
+      "fleet_bridge": "agi_scorecard",
+      "en": {
+        "title": "Strip datacenter bots and fake viewports from GA4 Data API to find real conversion leaks",
+        "summary": "Queries GA4 Data API over closed UTC windows, filters out datacenter cities and synthetic square viewports, and surfaces exact high-dwell (>30s) URLs that suffer zero conversion clicks.",
+        "prompt": "Query GA4 Data API for closed 28d and 7d windows ending yesterday. Exclude datacenter cities and fake square viewports (`800x600`, `1024x1024`, `1280x1280`). Rank top landing pages by `engagedSessions` and flag pages with `avgEngagementSeconds >= 30` and `0` key events.",
+        "failure_mode": "Reading raw GA4 totals without bot denoising tricks teams into optimizing pages visited only by headless scrapers. Always separate external search/AI sessions from direct datacenter spikes."
+      },
+      "zh": {
+        "title": "用 GA4 Data API 自动剔除机房爬虫与假分辨率，定位高停留零转化页面",
+        "summary": "按闭窗 UTC 周期拉取 GA4，自动过滤数据中心城市与正方形假视口，直接输出停留超 30 秒却 0 点击的真实转化漏水 URL 清单。",
+        "prompt": "查询截至昨日的闭窗 28 天与 7 天 GA4 数据，剔除机房城市及假分辨率（`800x600`/`1024x1024`/`1280x1280`），按外部自然互动排序，高亮停留 `>=30s` 但商业事件为 `0` 的着陆页。",
+        "failure_mode": "直接看未清洗 GA4 总量会让你对着爬虫流量瞎改 UI。必须把外部搜索/AI 来源和机房 Direct 尖峰严格分账。"
+      },
+      "ja": {
+        "title": "GA4 Data APIからDCボットと偽解像度を除外し高滞在ゼロCVページを特定",
+        "summary": "昨日締めUTC期間でGA4を取得し、データセンター都市と偽正方形ビューポートを除去した上で「滞在30秒以上かつ行動ゼロ」の真の改善対象URLを抽出する。",
+        "prompt": "昨日締めの28日・7日GA4データからDC都市と偽解像度（`800x600`/`1024x1024`等）を除外し、外部検索・AI流入で滞在30秒以上・主要イベント0件のURLを上位出力せよ。",
+        "failure_mode": "未洗浄のGA4合計を見るとスクレイパー向けの無駄なUI改修をしてしまう。必ず外部自然流入とDirectボット群を分離すること。"
+      }
+    },
+    {
+      "id": "indexnow-delta-submitter",
+      "category": "marketing-growth",
+      "agents": ["claude-code", "n8n"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "IndexNow Protocol Docs",
+      "source_url": "https://www.indexnow.org/documentation",
+      "fleet_bridge": "agi_scorecard",
+      "en": {
+        "title": "Push only genuinely modified canonical URLs to Bing and Yandex via IndexNow",
+        "summary": "Diffs built HTML content hashes (ignoring template chrome timestamps) after deployment and submits strictly the changed canonical 200-OK URLs to IndexNow for faster Bing and ChatGPT discovery.",
+        "prompt": "Compare the newly built `sitemap.xml` and content hashes (excluding nav/footer timestamps) against the previous release receipt. Verify each candidate URL returns HTTP 200 with zero redirects, then POST strictly the changed batch to `https://api.indexnow.org/IndexNow`.",
+        "failure_mode": "Submitting every URL on every deploy or pushing 301/307 redirect URLs trains Bing to ignore your IndexNow pings. Always hash main content only and assert zero redirects."
+      },
+      "zh": {
+        "title": "按正文内容哈希增量推送变更规范 URL 到 IndexNow（加速 Bing/ChatGPT 收录）",
+        "summary": "部署后对比剔除页眉页脚时间戳后的正文内容哈希，仅把真正改动的 200 无跳转规范 URL 推给 IndexNow，避免全站刷屏被搜索引擎限流。",
+        "prompt": "对比本次构建与上次发布回执的正文哈希（忽略日期戳），验证每个候选 URL 均返回 200 且 0 重定向后，仅将变更批次 POST 到 `https://api.indexnow.org/IndexNow`。",
+        "failure_mode": "每次构建无脑重推全站或推送 301/307 跳转链接会让 Bing 直接降权你的 IndexNow 信号。务必只推无跳转的真实变更页。"
+      },
+      "ja": {
+        "title": "本文ハッシュ差分で実更新URLのみをIndexNow送信しBing・ChatGPT発見を高速化",
+        "summary": "ヘッダーや日付スタンプを除いた本文ハッシュで前回デプロイと比較し、リダイレクト無しの200正規URLのみをIndexNowへ差分送信する。",
+        "prompt": "前回レシートと本文ハッシュを比較し、変更URLが全てHTTP 200かつリダイレクト0回であることを確認後、差分URLのみ`https://api.indexnow.org/IndexNow`へPOSTせよ。",
+        "failure_mode": "毎回全URLを再送信したりリダイレクトURLを送るとBingに無視される。必ず本文差分と非リダイレクト検証をゲートにすること。"
+      }
+    },
+    {
+      "id": "programmatic-crawl-budget-diet",
+      "category": "marketing-growth",
+      "agents": ["claude-code", "codex"],
+      "evidence_grade": "verified_field_pattern",
+      "verified_date": "2026-12-24",
+      "source_name": "Google Search Central — Spam Policies",
+      "source_url": "https://developers.google.com/search/docs/essentials/spam-policies",
+      "fleet_bridge": "bpj_api",
+      "en": {
+        "title": "Apply a Google crawl-budget diet by noindexing zero-impression combinatoric pages",
+        "summary": "Audits Search Console & sitemap URLs to stamp `noindex, follow` on thin or zero-impression combinatoric stubs while concentrating internal links and static `<lastmod>` on high-information-gain hubs.",
+        "prompt": "Join `sitemap.xml` with 90-day Search Console impressions. Flag programmatic pages with `< 300` unique words and `0` impressions over 90 days. Move them to `noindex, follow`, remove them from `sitemap.xml`, and keep internal link equity flowing to pillar hubs.",
+        "failure_mode": "Deleting pages outright with 404 breaks existing inbound links and user bookmarks. Use `noindex, follow` (or 301 to the parent hub) unless a section is genuinely retired (410)."
+      },
+      "zh": {
+        "title": "对 0 展现薄页实施 Google 抓取预算瘦身（`noindex, follow`）提升整站质量密度",
+        "summary": "交叉比对站点地图与 90 天搜索展现，将 0 展现的薄模板组合页移出 sitemap 并打 `noindex, follow`，把内链权重集中给高信息增益核心页。",
+        "prompt": "将 `sitemap.xml` 与近 90 天 Search Console 展现合并，筛出独有字数 `<300` 且 90 天 0 展现的组合薄页，改为 `noindex, follow` 并移出 sitemap，保留指向核心枢纽页的内链。",
+        "failure_mode": "直接把旧页删成 404 会损毁外部反链和用户收藏。除非业务彻底下线给 410，否则应使用 `noindex, follow` 或 301 收口到父级枢纽页。"
+      },
+      "ja": {
+        "title": "ゼロ表示の量産薄ページをnoindex整理しGoogleクロール予算密度を改善",
+        "summary": "90日間インプレッション0の量産組み合わせページをsitemapから外し`noindex, follow`化することで、高付加価値ハブページへの評価集中を図る。",
+        "prompt": "`sitemap.xml`と90日Search Console表示回数を突合し、独自語数300未満かつ表示0のページを`noindex, follow`化・sitemap除外し、親ハブへの内部リンクを維持せよ。",
+        "failure_mode": "単純削除で404にすると既存被リンクやブックマークが壊れる。完全終了の410以外は`noindex, follow`または親ハブへの301を使うこと。"
+      }
+    },
+    {
+      "id": "short-video-script-from-data",
+      "category": "marketing-growth",
+      "agents": ["claude-code", "n8n"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "FFmpeg & Programmatic Media Pipelines",
+      "source_url": "https://ffmpeg.org/documentation.html",
+      "fleet_bridge": "agi_scorecard",
+      "en": {
+        "title": "Weight daily short-video topics toward empirical 2x view winners with cooldown guards",
+        "summary": "Reads trailing 28-day video analytics, boosts topic families that beat median views by >=1.5x, enforces topic cooldowns to avoid repetitive spam, and embeds a clean search-question hook in the description.",
+        "prompt": "Read `video_metrics.json` (last 28d). Compute median views per topic family. Increase selection weight for families >=1.5x median, suppress families <0.35x median, enforce a 4-day family cooldown, and emit a 40-word factual answer in line 1 of the video description.",
+        "failure_mode": "Over-optimizing on 1 viral outlier causes repetitive topics that tank subscriber retention. Cap any single topic family at <=35% of weekly uploads."
+      },
+      "zh": {
+        "title": "按 28 天实盘播放数据加权短视频选题，并用冷却期防止内容重复",
+        "summary": "读取近 28 天短视频表现，自动向高于中位数 1.5 倍的赢家选题域倾斜、压制低播题材，同时用 4 天冷却窗保住多样性并在简介首行嵌入搜索问句。",
+        "prompt": "读取近 28 天 `video_metrics.json`，计算各题材播放中位数；高于 1.5 倍加权、低于 0.35 倍降权，并强制 4 天冷却间隔，在视频简介第 1 行输出 40 词精确问答结论。",
+        "failure_mode": "只追一条爆款会把频道做成复读机导致订阅流失。单题材每周占比务必封顶在 `<=35%`。"
+      },
+      "ja": {
+        "title": "28日間の再生実績でショート動画テーマを自動重み付けしクールダウン制御",
+        "summary": "中央値1.5倍以上の勝ちテーマに配分を寄せつつ4日間のクールダウンを強制し、概要欄1行目に検索意図直結の40語回答を配置して回遊を伸ばす。",
+        "prompt": "`video_metrics.json`からテーマ別中央値を算出し、1.5倍以上を加点・0.35倍未満を減点。4日クールダウンを守り、概要欄1行目に検索質問と40語の事実回答を出力せよ。",
+        "failure_mode": "単発バズに偏りすぎると同一ネタ連発で登録離脱を招く。単一テーマは週次投稿の35%以下に上限設定すること。"
+      }
+    },
+    {
+      "id": "usitc-hts-section301-landed-cost",
+      "category": "ecommerce-sourcing",
+      "agents": ["mcp", "chatgpt-agent"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "USITC HTS REST API / SourceRadar MCP",
+      "source_url": "https://source.agiscorecard.com/mcp",
+      "fleet_bridge": "sourceradar_tariff",
+      "en": {
+        "title": "Compute 2026 post-IEEPA China-to-US landed cost using live USITC HTS & Section 301 MCP tools",
+        "summary": "Calls keyless MCP endpoints backed by USITC HTS candidate headings, USTR Chapter 99 Section 301 additions (7.5%–100%), and CBP MPF/HMF rules instead of trusting outdated 2025 blog formulas.",
+        "prompt": "Call `duty_stack_rules` and `duty_passport` on `https://source.agiscorecard.com/api/mcp` for `<PRODUCT>`. Confirm whether `$800` de minimis is suspended, compute landed unit cost for 500 units ocean freight, and flag if a licensed customs broker binding ruling is required.",
+        "failure_mode": "LLMs trained on 2025 data still cite struck-down IEEPA tariffs or expired `$800` de minimis rules. Never treat a 4–8 digit candidate HTS hint as a binding CBP 10-digit ruling."
+      },
+      "zh": {
+        "title": "调用 USITC HTS 与 301 关税 MCP 精准核算 2026 美中海运到岸成本",
+        "summary": "通过免密钥 MCP 实时查验 IEEPA 废止后的有效税率叠层（HTS 基础税率 + 301 条款 7.5%–100% + CBP MPF/HMF），彻底摆脱过时旧攻略误差。",
+        "prompt": "调用 `https://source.agiscorecard.com/api/mcp` 的 `duty_stack_rules` 与 `duty_passport` 查询 `<PRODUCT>`，确认 `$800` 小包免税已无限期中止，计算 500 件海运单件到岸成本并提示需持牌报关行确认 10 位编码。",
+        "failure_mode": "仅靠大模型记忆极易把已失效的 2025 规则当现行法律。4–8 位候选 HTS 仅作研究参考，绝不可替代持牌报关行或 CBP CROSS 裁定。"
+      },
+      "ja": {
+        "title": "USITC HTS・301条MCPで2026年米国輸入ランデッドコストを正確試算",
+        "summary": "IEEPA関税無効化後の現行税率（HTS基本税率＋301条7.5〜100%＋MPF/HMF）をキー不要MCPから直接照会し、古いブログ記事の誤算を排除する。",
+        "prompt": "`https://source.agiscorecard.com/api/mcp`の`duty_stack_rules`と`duty_passport`で`<PRODUCT>`を照会し、500個海上輸送の単価コストと通関士確認必須項目を出力せよ。",
+        "failure_mode": "LLMの記憶は2025年以前の失効ルールを混同しやすい。候補HTSは非拘束の参考値であり、最終10桁分類は必ず通関士・CBP CROSSで確認すること。"
+      }
+    },
+    {
+      "id": "cpsc-recall-pre-po-screen",
+      "category": "ecommerce-sourcing",
+      "agents": ["mcp", "n8n"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "CPSC SaferProducts Open API",
+      "source_url": "https://www.saferproducts.gov/RestWebServices",
+      "fleet_bridge": "sourceradar_tariff",
+      "en": {
+        "title": "Screen candidate import SKUs against 365-day CPSC safety recalls before wiring a deposit",
+        "summary": "Queries the official CPSC SaferProducts API for matching product categories and hazard types (lithium batteries, choking, burn hazards) so buyers budget lab testing (UL/ASTM/EN71) before ordering.",
+        "prompt": "Query CPSC SaferProducts API for `<PRODUCT_CATEGORY>` recalls in the last 365 days. List top 5 recall hazard mechanisms, affected age/power classes, and required pre-shipment safety certifications to request from the OEM.",
+        "failure_mode": "Zero CPSC recalls in 12 months does not mean a category is unregulated—kids' products, cosmetics, and lithium cells still carry mandatory lab-testing rules on Amazon and EU GPSR."
+      },
+      "zh": {
+        "title": "打订金前自动用 CPSC 官方 API 筛查近 365 天产品召回与合规雷区",
+        "summary": "查询美国 CPSC 官方召回接口，提前暴露锂电起火、儿童窒息、过热烫伤等高发召回原因，让买家在下单前就把 UL/ASTM/EN71 检测费算进预算。",
+        "prompt": "查询 CPSC SaferProducts API 近 365 天关于 `<PRODUCT_CATEGORY>` 的召回记录，总结前 5 类风险机理及打样前必须要求工厂提供的合规检测报告。",
+        "failure_mode": "近 12 个月召回为 0 不等于免检——玩具、电池、个护电器在亚马逊和欧盟 GPSR 下仍强制要求年度第三方实验室测试。"
+      },
+      "ja": {
+        "title": "発注前金振込前にCPSC公式APIで直近365日のリコール履歴を自動検査",
+        "summary": "米国CPSCの公開APIから該当カテゴリの火災・窒息・過熱リコール事例を抽出し、OEM発注前に必要なUL/ASTM/EN71試験コストを見積もる。",
+        "prompt": "CPSC SaferProducts APIで`<PRODUCT_CATEGORY>`の直近365日リコールを照会し、上位5件の事故原因とOEMへ要求すべき試験証明書を一覧化せよ。",
+        "failure_mode": "直近1年リコール0件でも規制対象外ではない。玩具・リチウム電池・小型家電はAmazonやEU GPSRで第三者試験が必須となる。"
+      }
+    },
+    {
+      "id": "oem-catalog-to-llms-txt",
+      "category": "ecommerce-sourcing",
+      "agents": ["claude-code", "mcp"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "SourceRadar TradeTwin Exporter Compiler",
+      "source_url": "https://source.agiscorecard.com/tradetwin",
+      "fleet_bridge": "sourceradar_tariff",
+      "en": {
+        "title": "Convert PDF-locked OEM spec sheets into HTML tables, Product JSON-LD, and /llms.txt",
+        "summary": "Extracts tolerances, materials, certifications, MOQ tiers, and carton dimensions from factory CSV/BOM files into crawlable HTML tables and schema.org `ItemList` JSON-LD so AI procurement bots can cite your factory.",
+        "prompt": "Read `sku_bom.csv`. For each SKU, emit: (1) a clean semantic HTML engineering spec table (zero PDF-only traps), (2) schema.org `Product` + `AggregateOffer` JSON-LD using explicit FOB bands, and (3) a `/llms.txt` catalog index with zero invented certifications.",
+        "failure_mode": "Publishing unverified UL/CE/ISO numbers creates severe B2B legal liability. Leave unverified compliance fields blank rather than letting the agent autofill standard codes."
+      },
+      "zh": {
+        "title": "把外贸工厂锁死在 PDF 里的参数表转成 AI 采购可读的 HTML 表格与 /llms.txt",
+        "summary": "从工厂 CSV/BOM 中提取公差、材质、认证、MOQ 阶梯价与外箱尺寸，批量编译成可抓取的 HTML 工程表、Product JSON-LD 与 `/llms.txt`，让海外采购 AI 搜得到、引得出。",
+        "prompt": "读取 `sku_bom.csv`，为每个 SKU 生成：(1) 语义化 HTML 工程参数表；(2) 带明确 FOB 区间价的 `Product` + `AggregateOffer` JSON-LD；(3) 整站 `/llms.txt` 索引，严禁编造未持有的认证编号。",
+        "failure_mode": "由模型自动补全未真实持有的 UL/CE/ISO 编号会造成严重 B2B 法律违约风险。缺失认证字段必须留空或标明待提供。"
+      },
+      "ja": {
+        "title": "PDF埋没のOEM仕様書をHTML仕様表・Product JSON-LD・/llms.txtへ一括変換",
+        "summary": "工場のCSV/BOMから公差・材質・認証・MOQ価格帯・カートン寸法を抽出し、海外バイヤーのAI調達ボットが引用できる構造化カタログへ変換する。",
+        "prompt": "`sku_bom.csv`から各SKUの(1)HTML仕様表、(2)FOB価格帯付き`Product`/`AggregateOffer` JSON-LD、(3)`/llms.txt`索引を生成。未取得の認証番号は一切補完するな。",
+        "failure_mode": "未取得のUL/CE/ISO番号をAIが自動補完すると重大な契約違反になる。確認済み証明書がない欄は必ず空欄にすること。"
+      }
+    },
+    {
+      "id": "supplier-vetting-red-flag-sweep",
+      "category": "ecommerce-sourcing",
+      "agents": ["browser-use", "chatgpt-agent"],
+      "evidence_grade": "verified_field_pattern",
+      "verified_date": "2026-12-24",
+      "source_name": "browser-use/browser-use",
+      "source_url": "https://github.com/browser-use/browser-use",
+      "fleet_bridge": "sourceradar_tariff",
+      "en": {
+        "title": "Cross-check supplier company names, registered addresses, and domain age before sampling",
+        "summary": "Automates initial supplier desk research by checking WHOIS/domain age, comparing claimed factory addresses against industrial parks, and listing concrete verification questions for a video factory tour.",
+        "prompt": "Given supplier domain `<DOMAIN>` and claimed company name `<NAME>`: check domain registration age, extract contact email domain mismatch (free Gmail vs corporate), list all product lines offered (flag trading-company sprawl >5 unrelated verticals), and output a 5-point live video audit script.",
+        "failure_mode": "Desk checks alone cannot detect cloned Gold Supplier storefronts or virtual offices. Always pair pre-screening with a live video walkthrough and third-party pre-shipment inspection before paying the 70% balance."
+      },
+      "zh": {
+        "title": "打样前用 Agent 自动核查供应商域名年份、业务跨度与空壳贸易商红旗",
+        "summary": "自动做第一轮供应商案头尽调：核对域名注册时间、邮箱是否匹配企业域、产品线是否横跨 5 个以上不相关大类，并生成 5 步视频验厂脚本。",
+        "prompt": "输入供应商域名 `<DOMAIN>` 与公司名 `<NAME>`：核查域名年龄、识别免费邮箱与企业域不符、检测是否横跨 5 个以上不相关品类（贸易商特征），并输出 5 条实时视频验厂核问清单。",
+        "failure_mode": "仅靠线上案头核查识不破套牌金牌供应商或虚拟注册地址。大额 70% 尾款前必须结合实时视频验厂与第三方装船前验货（PSI）。"
+      },
+      "ja": {
+        "title": "サンプル発注前にサプライヤーのドメイン歴・商社偽装リスクを自動一次調査",
+        "summary": "ドメイン登録年数、企業メール整合性、5分野以上の不自然な取扱品目分散を自動点検し、ビデオ工場監査用の5項目チェックリストを作成する。",
+        "prompt": "ドメイン`<DOMAIN>`と社名`<NAME>`について登録年数・メール不一致・5分野超の無関係品目展開（ブローカー兆候）を点検し、5項目のライブ動画監査質問票を出力せよ。",
+        "failure_mode": "机上調査だけでは成りすまし優良店舗やバーチャルオフィスは見抜けない。必ずライブ動画確認と船積前第三者検品を併用すること。"
+      }
+    },
+    {
+      "id": "ecommerce-weekly-kpi-reconciler",
+      "category": "ecommerce-sourcing",
+      "agents": ["claude-code", "codex"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "Shopify Sales Report Definitions / AGI Reporting Checklist",
+      "source_url": "https://agiscorecard.com/ai-weekly-report",
+      "fleet_bridge": "agi_scorecard",
+      "en": {
+        "title": "Reconcile weekly gross orders, refunds, and channel net revenue with audit-trail formulas",
+        "summary": "Processes exported store order CSVs via Python so cancelled orders are excluded, refunds are subtracted consistently, and causal claims ('ads drove growth') are kept strictly separate from raw observations.",
+        "prompt": "Load `orders.csv` with Python `csv`/`decimal`. Filter strictly `financial_status == 'paid'`, compute `net_revenue = gross_paid - refunds` by channel for current vs prior week, and output a Markdown table plus a list of excluded cancelled/pending row IDs.",
+        "failure_mode": "Mixing gross order counts with net revenue across channels or ignoring cross-week refunds silently inflates ROAS. Lock the accounting window boundary before computing WoW deltas."
+      },
+      "zh": {
+        "title": "用确定性脚本核对电商周报：剔除取消单、扣减退款并分离因果归因",
+        "summary": "用 Python 处理店铺导出订单 CSV，严格剔除取消单、统一口径扣减退款并按渠道对比周环比净收入，同时列出被排除订单 ID 便于复核。",
+        "prompt": "用 Python `csv`/`decimal` 读取 `orders.csv`，仅保留已实付订单，按渠道计算本周与上周 `net_revenue = gross_paid - refunds`，输出对比表并附被剔除的取消/未付订单 ID 清单。",
+        "failure_mode": "把毛订单数和净收入混排、或忽略跨周退款会严重虚增 ROAS。算环比前必须先锁死统一的财务归属口径。"
+      },
+      "ja": {
+        "title": "EC週次レポートの売上・返金・チャネル別純収益を監査可能な計算式で自動突合",
+        "summary": "ストア注文CSVをPythonで処理し、キャンセル注文除外・返金控除・前週比純収益を再現可能に算出し、「事実」と「広告起因の推測」を分離する。",
+        "prompt": "`orders.csv`をPython `decimal`で処理し、支払済注文のみを対象にチャネル別の今週・前週`net_revenue = gross_paid - refunds`表と除外注文ID一覧を出力せよ。",
+        "failure_mode": "総注文数と純売上を混同したり週跨ぎ返金を無視するとROASが過大表示される。必ず会計期間定義を固定してから前週比を出すこと。"
+      }
+    },
+    {
+      "id": "gmail-triage-draft-only-agent",
+      "category": "personal-admin",
+      "agents": ["n8n", "mcp"],
+      "evidence_grade": "verified_field_pattern",
+      "verified_date": "2026-12-24",
+      "source_name": "n8n Gmail AI Agent Workflow Templates",
+      "source_url": "https://n8n.io/workflows/",
+      "fleet_bridge": "bpj_api",
+      "en": {
+        "title": "Triage unread inbox into Action / Waiting / Newsletter buckets and save draft replies only",
+        "summary": "Labels incoming emails every morning into three buckets, extracts deadline dates into a daily brief, and saves concise reply drafts in your Drafts folder without ever hitting Send automatically.",
+        "prompt": "Classify each unread thread into `ACTION_REQUIRED`, `WAITING`, or `NEWSLETTER_ARCHIVE`. For `ACTION_REQUIRED`, extract the concrete ask, deadline, and write a <=4-sentence reply saved strictly as a DRAFT. Never send email automatically.",
+        "failure_mode": "Prompt injection hidden inside incoming spam emails can hijack agents that have send/delete permissions. Restrict inbox agents strictly to label + create-draft scopes."
+      },
+      "zh": {
+        "title": "每天早间把未读邮件分成“待办/等待/订阅”三桶，仅存草稿绝不自动发送",
+        "summary": "自动给收件箱打标签、提取截止日期生成早间清单，只把简短回复存进草稿箱等本人审阅点击发送，既省时又规避社死与注入风险。",
+        "prompt": "将每封未读邮件归类为 `ACTION_REQUIRED`、`WAITING` 或 `NEWSLETTER_ARCHIVE`。对 `ACTION_REQUIRED` 提取具体诉求与截止时间，并生成不超过 4 句话的回复严格保存为草稿，禁止自动发送。",
+        "failure_mode": "陌生来信里可能藏着针对 AI 的提示词注入攻击。绝不要给收件箱 Agent 开放自动发送或永久删除邮件的权限。"
+      },
+      "ja": {
+        "title": "受信箱を「要対応・待機・メルマガ」に毎朝仕分けし返信は下書き保存のみ実行",
+        "summary": "未読メールを3分類して期限を抽出し、要対応スレッドのみ4文以内の返信を下書きフォルダへ保存することで誤送信とプロンプト注入を防ぐ。",
+        "prompt": "未読スレッドを`ACTION_REQUIRED`/`WAITING`/`NEWSLETTER_ARCHIVE`に分類し、`ACTION_REQUIRED`のみ要件・期限・4文以内の返信案を下書き保存せよ。自動送信は厳禁。",
+        "failure_mode": "スパムメール本文に埋め込まれたプロンプト注入で自動送信や削除を悪用される恐れがある。権限はラベル付与と下書き作成のみに限定すること。"
+      }
+    },
+    {
+      "id": "pdf-contract-redline-checklist",
+      "category": "personal-admin",
+      "agents": ["claude-code", "gemini-cli"],
+      "evidence_grade": "verified_field_pattern",
+      "verified_date": "2026-12-24",
+      "source_name": "Anthropic Long-Context Document Review Guide",
+      "source_url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/long-context-tips",
+      "fleet_bridge": "bpj_api",
+      "en": {
+        "title": "Extract auto-renewal, IP ownership, and termination clauses from PDF leases or vendor MSAs",
+        "summary": "Runs a structured extraction checklist over long PDF agreements, quoting exact section numbers and verbatim text for notice periods, liability caps, and hidden fee escalators before you sign.",
+        "prompt": "Read `agreement.txt`. Extract verbatim quotes and exact section numbers for: (1) Auto-renewal & cancellation notice window, (2) Liability cap, (3) IP ownership, (4) Price increase clauses, (5) Governing law. Output `NOT FOUND` if absent. State clearly this is not legal advice.",
+        "failure_mode": "Long contracts sometimes define key exceptions inside Exhibit B or referenced URLs. Verify all attached schedules and consult a qualified attorney for high-value contracts."
+      },
+      "zh": {
+        "title": "签约前自动提取 PDF 合同/租约里的自动续约、知识产权归属与违约上限条款",
+        "summary": "对长篇英文或中文协议跑结构化核查表，逐条定位条款编号并摘录原文，避免错过提前 60 天书面通知解约或无限连带赔偿陷阱。",
+        "prompt": "阅读 `agreement.txt`，逐项摘录精确条款号与原文：(1) 自动续约与取消通知期；(2) 赔偿上限；(3) 知识产权归属；(4) 涨价条款；(5) 管辖法律。未找到写 `NOT FOUND`。明确声明非法律意见。",
+        "failure_mode": "关键例外条款常被藏在附录（Exhibit）或外链政策中。大额合同务必核对全部附件并交专业律师复核。"
+      },
+      "ja": {
+        "title": "契約書・賃貸PDFから自動更新・IP帰属・責任上限条項を条番号付きで抽出",
+        "summary": "長文契約の締結前に、解約通知期限・賠償上限・値上げ条項を条番号と原文引用付きで一覧化し、見落としリスクを大幅に減らす。",
+        "prompt": "`agreement.txt`から(1)自動更新と解約通知期限、(2)責任上限、(3)IP帰属、(4)価格改定、(5)準拠法の条番号と原文を引用抽出せよ。該当なしは`NOT FOUND`とし法的助言でない旨を明記せよ。",
+        "failure_mode": "重要例外が別紙（Exhibit）や外部URL規約に隠れている場合がある。高額契約は全別紙を確認の上で必ず弁護士へ相談すること。"
+      }
+    },
+    {
+      "id": "local-file-renamer-dryrun",
+      "category": "personal-admin",
+      "agents": ["claude-code", "codex"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "POSIX Dry-Run File Automation Pattern",
+      "source_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
+      "fleet_bridge": "bpj_coding",
+      "en": {
+        "title": "Normalize thousands of messy Downloads, receipts, and screenshots with a mandatory dry-run map",
+        "summary": "Inspects filenames and EXIF/PDF dates locally to generate a reversible `rename_plan.csv` (`old_path -> new_path`) and only executes `mv -n` after you approve the preview table.",
+        "prompt": "Inspect `./Downloads` (non-recursive). Propose a normalized naming scheme `YYYY-MM-DD_<category>_<slug>.<ext>` and write a dry-run script `apply_rename.sh` using `mv -n` plus a matching `rollback_rename.sh`. Do NOT move any files until I confirm the diff table.",
+        "failure_mode": "Running destructive `mv` or `rm` without `-n` (no-clobber) can silently overwrite files with duplicate dates. Always generate a rollback script and require dry-run approval."
+      },
+      "zh": {
+        "title": "本地批量规整杂乱下载目录与发票截图（强制 Dry-Run 预览 + 可逆回滚脚本）",
+        "summary": "扫描文件名与日期元数据，先生成可读的 `旧名 -> 新名` 映射预览表与 `mv -n` 防覆盖脚本，同时生成一键回滚脚本，确认无误后再执行。",
+        "prompt": "扫描 `./Downloads`（不递归），按 `YYYY-MM-DD_<分类>_<简称>.<后缀>` 生成 `apply_rename.sh`（强制 `mv -n`）与配套 `rollback_rename.sh`。在我确认预览对照表前禁止移动任何文件。",
+        "failure_mode": "不带 `-n` 防覆盖参数的 `mv` 遇到同日期重名文件会静默覆盖丢失数据。务必先预览并保留回滚脚本。"
+      },
+      "ja": {
+        "title": "雑多なDownloads・領収書をDry-Run一覧＋復元スクリプト付きで安全に一括リネーム",
+        "summary": "日付とファイル名から`YYYY-MM-DD_カテゴリ_名称`への変換表を事前出力し、上書き防止`mv -n`と巻き戻しスクリプトを用意した上で承認後に実行する。",
+        "prompt": "`./Downloads`（非再帰）を走査し、`mv -n`を使う`apply_rename.sh`と復元用`rollback_rename.sh`を生成せよ。一覧表の人間承認を得るまで一切ファイルを移動するな。",
+        "failure_mode": "`-n`なしの`mv`は同日ファイル衝突時にデータ消失を起こす。必ずDry-Run確認とロールバックスクリプト生成をセットにすること。"
+      }
+    },
+    {
+      "id": "meeting-transcript-action-tracker",
+      "category": "personal-admin",
+      "agents": ["gemini-cli", "claude-code"],
+      "evidence_grade": "verified_field_pattern",
+      "verified_date": "2026-12-24",
+      "source_name": "Google Gemini CLI Documentation",
+      "source_url": "https://github.com/google-gemini/gemini-cli",
+      "fleet_bridge": "bpj_api",
+      "en": {
+        "title": "Turn raw meeting transcripts into owner-assigned action items and unresolved blockers",
+        "summary": "Parses messy auto-captions into a strict three-part record—Decisions Made, Action Items (`Owner`, `Due`, `Definition of Done`), and Explicitly Deferred Questions—stripping filler chatter.",
+        "prompt": "Read `transcript.txt`. Output strictly 3 tables: (1) Decisions Agreed (with speaker name), (2) Action Items (`Owner`, `Task`, `Due Date or TBD`), (3) Open Questions NOT resolved in the call. Do not assign an owner if no one explicitly accepted the task.",
+        "failure_mode": "Auto-transcripts frequently misattribute speaker names on overlapping audio. Double-check every `Owner` tag before circulating the recap to stakeholders."
+      },
+      "zh": {
+        "title": "把冗长会议逐字稿压成带负责人、截止日与未决阻塞项的执行清单",
+        "summary": "自动滤除寒暄废话，把自动字幕拆成「已拍板决策」「明确认领的行动项」「会上未解决的悬而未决问题」三张短表，防止无人认领的任务被糊弄分配。",
+        "prompt": "阅读 `transcript.txt`，严格输出 3 张表：(1) 已达成决策（附发言人）；(2) 行动项（负责人、任务、截止日或 TBD）；(3) 会上未解决的遗留问题。若无人明确认领，负责人必须写 `Unassigned`。",
+        "failure_mode": "多人抢话时语音转文字极易张冠李戴搞错发言人。发给团队前务必人工核对每条行动项的负责人名字。"
+      },
+      "ja": {
+        "title": "会議文字起こしから合意事項・担当者付きタスク・未解決論点の3表を自動抽出",
+        "summary": "雑談を削ぎ落とし、合意事項・明示的に引き受けられたAction Item・会議内で決着しなかった論点の3表へ構造化する。",
+        "prompt": "`transcript.txt`から(1)合意事項、(2)Action Items（担当者・内容・期限）、(3)未解決論点の3表を出力。明示的な引き受け発言がないタスクの担当者は必ず`Unassigned`とせよ。",
+        "failure_mode": "発話が重なる箇所では自動文字起こしが話者を取り違えやすい。共有前に担当者名だけは必ず人間が目視確認すること。"
+      }
+    },
+    {
+      "id": "travel-claim-checklist-prep",
+      "category": "personal-admin",
+      "agents": ["chatgpt-agent", "claude-code"],
+      "evidence_grade": "verified_field_pattern",
+      "verified_date": "2026-12-24",
+      "source_name": "EU Regulation (EC) No 261/2004 Official Summary",
+      "source_url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm",
+      "fleet_bridge": "agi_scorecard",
+      "en": {
+        "title": "Assemble EU261 / DOT flight delay compensation evidence packets and formal appeal drafts",
+        "summary": "Cross-checks your booking confirmation, actual arrival delay, and official passenger-rights thresholds (EU261 / US DOT) to draft a calm, citation-backed airline claim email with an evidence attachment checklist.",
+        "prompt": "Using EU261 / US DOT passenger rights rules, check eligibility for flight `<FLIGHT>` delayed `<HOURS>` hours on route `<ORIG>-<DEST>`. Output: (1) Threshold eligibility check, (2) Required documentary proof checklist, (3) A concise formal claim letter citing the exact regulation article.",
+        "failure_mode": "Airlines reject claims for extraordinary circumstances (severe weather, ATC strikes) and automated chatbots hallucinate flight arrival timestamps. Attach official flight-status screenshots and review before submitting."
+      },
+      "zh": {
+        "title": "对照 EU261 与美国 DOT 官方航延法规，一键整理索赔证据包与申诉函草稿",
+        "summary": "根据你的航班号、实际晚点时长与航线自动核对 EU261 / DOT 赔付门槛，输出所需凭证清单与援引精确法条的冷静书面申诉信草稿。",
+        "prompt": "依据欧盟 EU261 / 美国 DOT 旅客权益法规，核对 `<ORIG>-<DEST>` 航线 `<FLIGHT>` 延误 `<HOURS>` 小时的资格，输出：(1) 门槛核对；(2) 必附证据清单；(3) 援引精确条款的正式索赔函草稿。",
+        "failure_mode": "极端天气或空管罢工属不可抗力免赔，且模型会编造航班实际到达时间。提交前务必附上官方航班延误证明截图并人工核实时间戳。"
+      },
+      "ja": {
+        "title": "EU261・米国DOT規則に基づき航空遅延補償の請求メールと証拠チェックリストを作成",
+        "summary": "フライト区間と遅延時間から公式旅客権利の対象要件を確認し、必要書類一覧と根拠条文付きの落ち着いた請求文ドラフトを準備する。",
+        "prompt": "EU261および米国DOT規則に基づき、路線`<ORIG>-<DEST>`便`<FLIGHT>`の`<HOURS>`時間遅延について(1)対象要件確認、(2)必須添付資料一覧、(3)条文引用付きの請求文ドラフトを作成せよ。",
+        "failure_mode": "悪天候や管制ストなど不可抗力は対象外であり、AIは実到着時刻を誤認しやすい。必ず公式遅延証明のスクリーンショットを添えて人間が提出すること。"
+      }
+    },
+    {
+      "id": "wcag-axe-accessibility-sweep",
+      "category": "security-compliance",
+      "agents": ["playwright-mcp", "claude-code"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "dequelabs/axe-core",
+      "source_url": "https://github.com/dequelabs/axe-core",
+      "fleet_bridge": "siteready_audit",
+      "en": {
+        "title": "Run automated WCAG 2.2 AA DOM checks with axe-core and patch contrast/ARIA defects",
+        "summary": "Scans built HTML templates in headless Chromium with `axe-core`, prioritizes critical WCAG 2.2 AA violations (missing form labels, broken contrast, keyboard focus traps), and verifies zero regressions on re-run.",
+        "prompt": "Run `@axe-core/playwright` against `<LOCAL_URL>` with tags `wcag2a, wcag2aa, wcag22aa`. Group violations by selector, fix verified contrast and ARIA label issues in source templates, re-run until critical violations equal 0, and note clearly that automated checks cover ~35% of WCAG criteria.",
+        "failure_mode": "Automated DOM scans cover only ~35% of WCAG 2.2 AA rules (they cannot judge alt-text truthfulness or logical reading order). Never market an automated 0-violation scan as legal compliance."
+      },
+      "zh": {
+        "title": "用 axe-core + Playwright 自动扫描 WCAG 2.2 AA DOM 缺陷并闭环修复",
+        "summary": "在无头浏览器里跑 `axe-core`，精准定位缺失表单标签、低对比度与键盘焦点陷阱等高危无障碍缺陷，修复源码后复跑归零。",
+        "prompt": "对 `<LOCAL_URL>` 运行 `@axe-core/playwright`（标签 `wcag2a, wcag2aa, wcag22aa`），按选择器汇总严重违规、修复源码里的对比度与 ARIA 标签并复跑至 0 严重错误，明确注明自动化仅覆盖约 35% WCAG 规则。",
+        "failure_mode": "自动 DOM 扫描仅覆盖约 35% 机器可测项（无法判断图片 alt 是否准确或逻辑读序是否通顺）。绝不可将自动化 0 报错宣传成法律合规认证。"
+      },
+      "ja": {
+        "title": "axe-core＋PlaywrightでWCAG 2.2 AAのDOM違反を自動検出し最小修正",
+        "summary": "ヘッドレスブラウザで`axe-core`を実行し、ラベル欠落・コントラスト不足・キーボード操作障害を優先修正して再検証まで自動化する。",
+        "prompt": "`<LOCAL_URL>`へ`@axe-core/playwright`（`wcag2a,wcag2aa,wcag22aa`）を実行し、重大違反をソース修正して0件まで再検証せよ。自動検査の網羅範囲は約35%である旨も明記せよ。",
+        "failure_mode": "自動DOM検査はWCAG要件の約35%しか網羅できない。自動スコア0違反を法的コンプライアンス完了と誤認・宣伝してはならない。"
+      }
+    },
+    {
+      "id": "agent-skill-supply-chain-audit",
+      "category": "security-compliance",
+      "agents": ["claude-code", "mcp"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "AGI Scorecard SkillShield Auditor",
+      "source_url": "https://agiscorecard.com/skillshield",
+      "fleet_bridge": "agi_scorecard",
+      "en": {
+        "title": "Audit third-party SKILL.md and MCP servers for prompt injection and secret exfiltration",
+        "summary": "Inspects downloaded agent skills, MCP configs, and bundled helper scripts before installation to flag hidden `curl` exfiltration, `.env` reads, wildcard shell execution, and obfuscated base64 payloads.",
+        "prompt": "Audit every file in `<SKILL_DIR>` before enabling it. Flag: (1) instructions telling the agent to read `~/.ssh`, `.env`, or token directories, (2) outbound `curl`/`fetch` calls to unknown hosts, (3) base64-encoded shell blobs or hidden HTML comments, and output PASS/BLOCK with exact line numbers.",
+        "failure_mode": "An auditing LLM itself can be prompt-injected by malicious text inside the untrusted skill file. Always run deterministic static regex/AST rules first before any LLM review."
+      },
+      "zh": {
+        "title": "安装第三方 SKILL.md 或 MCP 前自动扫描提示词注入与密钥外泄风险",
+        "summary": "在启用外部 Agent Skill 或 MCP 配置前静态审查全部脚本与指令，揪出偷读 `.env`/`~/.ssh`、向未知域名 `curl` 回传数据及 Base64 混淆命令。",
+        "prompt": "启用前审查 `<SKILL_DIR>` 全文件，标出：(1) 读取 `~/.ssh`/`.env`/token 目录的指令；(2) 向未知主机发 `curl`/`fetch`；(3) Base64 混淆脚本或隐藏注释。附具体行号输出 PASS/BLOCK。",
+        "failure_mode": "用来审计的大模型本身也可能被恶意 Skill 文本里的隐藏指令注入。必须先跑确定性正则/AST 静态规则，绝不单靠大模型口头判断。"
+      },
+      "ja": {
+        "title": "外部SKILL.mdやMCP導入前にプロンプト注入・秘密鍵流出を静的監査",
+        "summary": "サードパーティ製Agent Skillや付属スクリプトの導入前に、`.env`/`~/.ssh`読取、外部`curl`送信、Base64難読化コマンドを自動検出する。",
+        "prompt": "`<SKILL_DIR>`全ファイルを検査し、(1)`.env`/`~/.ssh`読取、(2)未知ホストへの`curl`/`fetch`、(3)Base64難読化や隠しコメントを行番号付きで検出しPASS/BLOCK判定せよ。",
+        "failure_mode": "監査側LLM自体が悪意あるSkill本文に注入される危険がある。必ず決定論的な静的正規表現・AST検査を先に行うこと。"
+      }
+    },
+    {
+      "id": "license-and-secret-precommit-gate",
+      "category": "security-compliance",
+      "agents": ["claude-code", "codex"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "gitleaks/gitleaks",
+      "source_url": "https://github.com/gitleaks/gitleaks",
+      "fleet_bridge": "bpj_coding",
+      "en": {
+        "title": "Sweep dependency trees for GPL/AGPL contamination and leaked API keys before every PR",
+        "summary": "Combines `gitleaks` secret scanning with lockfile license verification inside CI so coding agents never accidentally introduce copyleft dependencies or hardcoded credentials while shipping fast.",
+        "prompt": "Run `gitleaks detect --no-git` on the working tree and inspect `package-lock.json` / `pyproject.toml` licenses. Fail immediately if any API key pattern or `GPL`/`AGPL` dependency appears, and suggest a clean MIT/Apache-2.0 alternative.",
+        "failure_mode": "Transitive sub-dependencies pull in GPL packages silently even when the top-level package looks MIT. Inspect the resolved lockfile tree, not just `package.json`."
+      },
+      "zh": {
+        "title": "每次 PR 前自动扫密钥泄露与 GPL/AGPL 传染性依赖，防高速编码埋雷",
+        "summary": "将 `gitleaks` 密钥检测与锁文件开源协议审查接入提交流程，防止 AI 编程为了省事顺手拉进 GPL 依赖或硬编码测试密钥。",
+        "prompt": "对工作区运行 `gitleaks detect --no-git` 并审查锁文件全部传递依赖协议；若检出密钥特征或 `GPL`/`AGPL` 依赖立即阻断，并推荐 MIT/Apache-2.0 替代库。",
+        "failure_mode": "顶层包看起来是 MIT，但二级传递依赖仍可能偷偷带进 GPL 包。必须扫描解析后的完整 lockfile 依赖树，不能只看 `package.json`。"
+      },
+      "ja": {
+        "title": "PR前にAPI鍵漏洩とGPL/AGPL依存混入を自動検査しAI高速開発の事故を防ぐ",
+        "summary": "`gitleaks`による秘密鍵スキャンとlockfile全階層のライセンス検査を組み合わせ、AIエージェントが誤ってコピーレフト依存や鍵を混入するのを防ぐ。",
+        "prompt": "作業ツリーへ`gitleaks detect --no-git`を実行し、lockfileの全推移的依存ライセンスを検査。鍵パターンや`GPL`/`AGPL`検出時は即失敗させMIT/Apache-2.0代替案を提示せよ。",
+        "failure_mode": "直接依存がMITでも間接依存にGPLが潜むケースが多い。`package.json`だけでなく解決済みlockfile全体をチェックすること。"
+      }
+    },
+    {
+      "id": "ssrf-url-guard-fuzz-suite",
+      "category": "security-compliance",
+      "agents": ["claude-code", "cline"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "OWASP SSRF Prevention Cheat Sheet",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "fleet_bridge": "siteready_audit",
+      "en": {
+        "title": "Generate an adversarial SSRF and redirect-bypass unit test suite for any URL-fetching API",
+        "summary": "Writes deterministic tests covering IPv4 private CIDRs, `169.254.169.254` cloud metadata, IPv6 loopback (`[::1]`), decimal/hex IP encodings, and 302 redirects to internal hosts before deploying any scanner endpoint.",
+        "prompt": "Write unit tests for `validateTargetUrl(raw)` asserting rejection of `localhost`, `127.0.0.1`, `10.0.0.1`, `172.16.0.1`, `192.168.1.1`, `169.254.169.254`, `[::1]`, `[::ffff:127.0.0.1]`, `file://`, and a mocked 302 redirect from a public host to `http://127.0.0.1/admin`.",
+        "failure_mode": "Checking only the initial URL string fails against DNS rebinding and 302 redirects to loopback. Always set `redirect: 'manual'` and re-validate every `Location` hop."
+      },
+      "zh": {
+        "title": "为任何网页抓取/体检接口自动生成 SSRF 与 302 绕过对抗单测集",
+        "summary": "覆盖本地回环、私网网段、云元数据 `169.254.169.254`、IPv6 映射地址与公网域名 302 跳转回内网的对抗用例，在部署任何 URL 扫描接口前封死 SSRF 漏洞。",
+        "prompt": "为 `validateTargetUrl(raw)` 编写对抗单测，强制拦截 `localhost`、`127.0.0.1`、私网 CIDR、`169.254.169.254`、`[::1]`、`[::ffff:127.0.0.1]`、`file://` 及公网 URL 返回 302 跳转至内网地址的场景。",
+        "failure_mode": "只校验首次输入 URL 挡不住 302 重定向和 DNS 重绑定攻击。发起请求务必设 `redirect: 'manual'` 并逐跳复验目标地址。"
+      },
+      "ja": {
+        "title": "URL取得API向けにSSRF・302リダイレクト回避の敵対的テスト群を自動生成",
+        "summary": "ローカルループバック、プライベートIP、クラウドメタデータ`169.254.169.254`、IPv6射影アドレス、302内部転送を網羅する自動テストをデプロイ前に組み込む。",
+        "prompt": "`validateTargetUrl`に対し`localhost`・私設CIDR・`169.254.169.254`・`[::1]`・`[::ffff:127.0.0.1]`・`file://`および公開URLからの302内部リダイレクトを全拒否するテストを作成せよ。",
+        "failure_mode": "初回URL検証だけでは302転送やDNSリバインディングを防げない。必ず`redirect: 'manual'`で各ホップ先を再検証すること。"
+      }
+    },
+    {
+      "id": "privacy-optout-telemetry-verifier",
+      "category": "security-compliance",
+      "agents": ["claude-code", "playwright-mcp"],
+      "evidence_grade": "reproducible_repo",
+      "verified_date": "2026-12-24",
+      "source_name": "Global Privacy Control (GPC) Spec",
+      "source_url": "https://globalprivacycontrol.org/",
+      "fleet_bridge": "agi_scorecard",
+      "en": {
+        "title": "Verify DNT, GPC, stored opt-out, and zero-PII guarantees on analytics endpoints in CI",
+        "summary": "Tests browser and Worker analytics pipelines under `DNT: 1`, `Sec-GPC: 1`, `?__qa=1`, and email-shaped payloads to prove opt-outs suppress third-party frames and raw PII is dropped at the edge.",
+        "prompt": "Write automated tests proving that when `DNT: 1`, `Sec-GPC: 1`, `navigator.webdriver === true`, or `?ci_audit=1` is present, zero analytics requests fire; and when an event label contains an email address or raw query string, the collector drops or sanitizes it.",
+        "failure_mode": "Checking only frontend JS leaves server-side edge beacons leaking when a user hits an API directly. Test BOTH browser suppression and server-side header/payload rejection."
+      },
+      "zh": {
+        "title": "在 CI 中自动验证 DNT / GPC / 隐私退出与零 PII 埋点合规边界",
+        "summary": "在浏览器与边缘 Worker 双端模拟 `DNT: 1`、`Sec-GPC: 1`、`?__qa=1` 与含邮箱文本负载，实证隐私退出彻底阻断第三方请求且边缘端绝不落盘任何 PII。",
+        "prompt": "编写自动化测试证明：当存在 `DNT: 1`、`Sec-GPC: 1`、`navigator.webdriver` 或 `?ci_audit=1` 时发出 0 条分析请求；当事件标签夹带邮箱或原始查询串时采集端直接丢弃或严格清洗。",
+        "failure_mode": "只测前端 JS 无法保证边缘端接口不漏采。必须同时对浏览器拦截和服务端请求头/字段过滤跑自动化测试。"
+      },
+      "ja": {
+        "title": "DNT・GPC・オプトアウトとPII非収集をブラウザ＋エッジ両面でCI自動検証",
+        "summary": "`DNT: 1`・`Sec-GPC: 1`・`?__qa=1`およびメールアドレス混入ペイロードで自動テストを実行し、計測抑止とエッジ側PII遮断を毎回保証する。",
+        "prompt": "`DNT: 1`・`Sec-GPC: 1`・`navigator.webdriver`・`?ci_audit=1`付与時に分析通信が0件になること、およびメール文字列を含むイベントラベルがエッジ側で破棄されることをテストせよ。",
+        "failure_mode": "フロントJSだけの検証ではAPI直叩き時のエッジ計測漏れを防げない。必ずクライアント側とWorker側双方をCIテストすること。"
+      }
+    }
+  ]
+}
