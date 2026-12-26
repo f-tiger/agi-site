@@ -67,9 +67,9 @@ export const RULE_SPECS = [
       '/52ffc803781c1d19da8ebcb389ca4904.txt',
       '/0f74dbb0390c418e07ceaf696f0aad88.txt',
       '/fdbfa4b38443d799aba748f3be1d5221.txt',
-      '/api/account-fleet',
+      '/api/account-fleet', '/api/public/audit-json',
       '/api/webhook', '/api/pack/webhook', '/api/tradetwin/webhook',
-      '/api/skillshield/mcp', '/api/startup-mcp', '/api/trade-mcp', '/api/video-mcp', '/api/home-mcp'
+      '/api/skillshield/mcp', '/api/ai-mcp', '/api/startup-mcp', '/api/trade-mcp', '/api/video-mcp', '/api/home-mcp'
     ]
   },
   {

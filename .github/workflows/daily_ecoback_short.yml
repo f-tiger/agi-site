@@ -2,9 +2,8 @@ name: Daily EcoBack Short
 
 on:
   schedule:
-    # 4x/week high-impact German evening prime-time cadence (Tue/Thu/Sat/Sun at 15:23 UTC = 16:23 CET).
-    # Non-:00 minute avoids GitHub Actions top-of-hour 3-6.5h queue delays that pushed uploads past midnight CET.
-    - cron: '23 15 * * 2,4,6,0'
+    # Daily German evening prime-time lock (17:00 UTC = 18:00 CET / 19:00 CEST — constitutional redline).
+    - cron: '0 17 * * *'
   workflow_dispatch:
     inputs:
       count:

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T14:30:00Z",
+  "updated_at": "2026-12-26T02:30:00Z",
   "architecture": "DUAL_ANCHOR_CASEBOOK (60% Industry Commercialization Pull + 40% Internal Anti-Regression Floor)",
   "cases": [
     {
@@ -565,6 +565,98 @@
         "https://www.digitalapplied.com/blog/video-marketing-statistics-2026-data-points"
       ],
       "linked_eval_ids": ["EVAL-C1-002", "EVAL-C2-003"]
+    },
+    {
+      "case_id": "IND-ZERO-001",
+      "track": "industry",
+      "archetype": "INDUSTRY_COLD_START_BREAKOUT",
+      "engines": ["E2_siteready"],
+      "tags": ["cold_start", "pre_scanned_teardown", "roast_outreach", "zero_to_one"],
+      "title": "Senja.io Zero-to-$83K/mo Breakout: 500 Pre-Built Personalized Teardowns Before Viral Badges Work",
+      "context": "Olly Meakings and Wilson Wilson spent the first 6 months of Senja.io stuck at $0 MRR because a DR-0 product has zero search rankings and a 'Powered by' viral badge produces 0 * b_c = 0 referrals when zero real hosts embed it. They broke out of absolute zero by manually delivering 500+ specific 'Roast My Landing Page' teardowns showing 3 concrete defects on each target founder's actual URL.",
+      "trigger_or_mechanism": "Never wait for passive SEO or unseeded badge virality at DR-0. Pre-scan a live prospect or community help-requester's exact domain first, deliver 2-3 undeniable DOM/compliance defects for free with a zero-re-entry prefilled report URL (/check/<domain>), and let the first 50-100 converted hosts seed the badge flywheel.",
+      "quantified_benchmark": "6 months stuck at $0 MRR -> 500 personalized landing-page audits -> $10K MRR in 7 months -> $83K MRR ($1M ARR) with a 4-person bootstrapped team.",
+      "how_it_pulls_us": "Use tools/fleet/opc_chairman_20min_ammo.py to pre-scan 3 live public target domains per day for real WCAG 2.2 AA, BFSG Section 14, /llms.txt v2.1, and EU Battery DPP defects, pairing 4-sentence peer engineering notes with zero-re-entry https://siteready.agiscorecard.com/check/<domain> links for Chairman's 10-minute manual send.",
+      "applicability_constraints": "Strictly read_only_human_review (zero auto-posting, zero fake accounts). Never fabricate DOM defects when a host times out or passes; block all 22 Negative-ICP giants and obey German UWG § 7.",
+      "verified_sources": [
+        "https://www.startupbricks.in/founder-stories/olly-meakings",
+        "https://senja.io/"
+      ],
+      "linked_eval_ids": ["EVAL-C2-002", "EVAL-C2-007"]
+    },
+    {
+      "case_id": "IND-ZERO-002",
+      "track": "industry",
+      "archetype": "INDUSTRY_COLD_START_BREAKOUT",
+      "engines": ["E2_siteready", "FLEET"],
+      "tags": ["cold_start", "native_data_post", "community_distribution", "backlink_authority"],
+      "title": "Starter Story & Plausible Analytics Breakout: 95%-Value-In-Post Native Empirical Investigations",
+      "context": "Pat Walls (Starter Story) saw early promotional link posts banned or ignored at zero traffic, while Marko Saric (Plausible Analytics) spent 12 months stuck around $400 MRR. Both broke out when they published 100% native, zero-pitch empirical investigations on Reddit and Hacker News where 95% of the data findings lived directly inside the post body, citing their open dataset or tool only as an optional footnote.",
+      "trigger_or_mechanism": "Developers and store owners upvote primary empirical measurements, never product pitches. Publish verified cohort statistics (e.g., n=273 EU storefronts audited ahead of statutory deadlines) natively inside HN, r/shopify, r/webdev, and r/accessibility to trigger multi-thousand visitor spikes and high-DR editorial backlinks that lift domain authority out of the Google sandbox.",
+      "quantified_benchmark": "Starter Story single HN/Reddit empirical post drove up to 35,000 visitors in 1 day -> 1.6M monthly visits & $1.1M+/yr; Plausible HN front-page empirical posts lifted DR from ~10 to 70+ -> $1M+ ARR.",
+      "how_it_pulls_us": "Compile strictly verified statistics from siteready-ai benchmarks/eu-273-aggregate-2026.json (0/177 battery-bearing EU SMB shops have live GS1 DPP routes <55 days before 2027-02-18; 89.1% of 202 EU SMB shops lack BFSG § 14 links; 74.8% fail WCAG 2.4.4 link-text) into weekly manual native posts.",
+      "applicability_constraints": "Every number must match on-disk eu-273-aggregate-2026.json verbatim (zero exaggeration, not legal advice). Human founder posts manually; zero automated Reddit/HN submission.",
+      "verified_sources": [
+        "https://growthinreverse.com/starter-story/",
+        "https://www.starterstory.com/stories/starter-story-breakdown",
+        "https://plausible.io/blog"
+      ],
+      "linked_eval_ids": ["EVAL-C2-007", "EVAL-F3-006"]
+    },
+    {
+      "case_id": "IND-ZERO-003",
+      "track": "industry",
+      "archetype": "INDUSTRY_COLD_START_BREAKOUT",
+      "engines": ["E2_siteready"],
+      "tags": ["cold_start", "agency_multiplier", "b2b_channel", "bfsg_partner"],
+      "title": "Insites (Silktide Prospect) & AccessGO Agency Multiplier: 1 Web Agency = 30 Merchant Audits",
+      "context": "Cold-pitching technical WCAG/DOM errors directly to non-technical small shop owners yields low $29 ACV and spam complaints (evidenced by our own 1/147 = 0.68% DB_EU auto-pause). European B2B accessibility and SEO audit platforms (Insites, AccessGO) scale cold-start revenue by targeting Shopify, WooCommerce, and Shopware web agencies instead.",
+      "trigger_or_mechanism": "Scan a public reference storefront listed on a web agency's own portfolio page, then show the agency technical lead a zero-login prefilled diagnostic (/check/<portfolio-shop>) that the agency can immediately use to pitch EUR 500-2,000 BFSG / EU Battery DPP remediation retainers to their 20-50 existing merchant clients.",
+      "quantified_benchmark": "1 agency partner ($99-$299 multi-client pack) replaces 10-30 single-merchant cold sales while shifting the framing from 'unsolicited vendor pitch' to 'billable retainer revenue generator for the agency'.",
+      "how_it_pulls_us": "Aim SiteReady $99 Agency & $499 DPP packs at non-DE / opt-in Shopify & WooCommerce agency partners and public agency engineering discussions using pre-scanned portfolio URLs, never unsolicited German merchant cold email.",
+      "applicability_constraints": "Strictly enforce German UWG § 7 (zero unsolicited commercial cold email to DE targets) and Hard Red Line B (block all 22 Negative-ICP enterprises).",
+      "verified_sources": [
+        "https://insites.com/features/sharing-and-exporting/",
+        "https://www.accessgo.de/partner/"
+      ],
+      "linked_eval_ids": ["EVAL-C1-004", "EVAL-F3-007"]
+    },
+    {
+      "case_id": "IND-ZERO-004",
+      "track": "industry",
+      "archetype": "INDUSTRY_COLD_START_BREAKOUT",
+      "engines": ["E2_siteready", "FLEET"],
+      "tags": ["cold_start", "single_wedge_focus", "kill_dilution", "b2b_pricing"],
+      "title": "Bannerbear (Jon Yongfook) & Pieter Levels Rule: Sequential Single-Wedge Concentration Over Multi-Site Dilution",
+      "context": "Jon Yongfook launched 7 consecutive indie products to $0 revenue before freezing side projects and concentrating 100% of his build-in-public distribution and B2B pricing on product #8 (Bannerbear), scaling it to ~$630K ARR. Splitting founder attention across 6 unrelated DR-0 domains guarantees sub-critical exposure everywhere.",
+      "trigger_or_mechanism": "Put secondary zero-momentum sites into zero-maintenance hibernation (KEEPALIVE_ONLY) so 100% of human distribution energy hits the single highest-urgency B2B wedge (statutory deadline + asymmetric B2B ACV) for 30 consecutive days.",
+      "quantified_benchmark": "7 failed $0 launches -> 100% single-product B2B focus on Bannerbear -> $10K MRR Year 2 -> ~$630K ARR bootstrapped (180 customers at $249/mo vs needing 5,000 customers at $9/mo).",
+      "how_it_pulls_us": "Concentrate maximum constitutional compute weight (55%) and 100% of Chairman's daily 20-minute manual outbound budget on E2_siteready_b2b ahead of the 2027-02-18 EU Battery DPP deadline while locking E1, E3, E4, and E5 in KEEPALIVE_ONLY hibernation.",
+      "applicability_constraints": "Obey opc_moss_constitution.py HARD_BOUNDS (per-engine weight <= 60%, single-cycle delta <= 25%, total sum == 100% with rollback_snapshot preserved).",
+      "verified_sources": [
+        "https://levels.io/12-startups-12-months",
+        "https://thechrisverse.medium.com/most-business-idea-lists-are-useless-these-9-have-real-revenue-behind-them-31cd16c4f406"
+      ],
+      "linked_eval_ids": ["EVAL-C3-001", "EVAL-C3-006"]
+    },
+    {
+      "case_id": "CASE-FAMINE-001",
+      "track": "internal",
+      "archetype": "INTERNAL_TRAFFIC_FAMINE_TRAP",
+      "engines": ["FLEET", "E2_siteready"],
+      "tags": ["traffic_famine", "dr0_trap", "unicorn_mismatch", "internal_churn"],
+      "title": "733-PR Internal Repo Churn & DR-90 Unicorn Casebook Mismatch Trap (274 Ext Engaged / 28d)",
+      "context": "By Dec 25 2026, agi-site accumulated 733+ merged PRs and 20 shipped internal campaigns in 7 days across 6 separate domains, yet denoised GA4 truth recorded only ~274 external engaged users over 28 days (5 engaged yesterday) and $0 settled Creem revenue.",
+      "trigger_or_mechanism": "Two coupled failure modes caused the famine: (1) mimicking DR-90 unicorn tactics (publishing on-site comparison pages, leaderboards, and A2A JSONs on DR-0 domains with zero external human distribution), and (2) splitting daily commits across 5 engines to satisfy multi-engine diversity optics while community-combat-digest sat unread without live domain pre-scan evidence.",
+      "quantified_benchmark": "733 PRs + 20 on-site campaigns/7d -> 14 D-1 external users (5 engaged across 6 sites) & $0 Creem paid orders; 1/147 (0.68%) automated DB_EU cold-email complaint triggered auto-pause.",
+      "how_it_pulls_us": "Freeze zero-traffic internal UI/page churn across secondary engines (KEEPALIVE_ONLY), stop automated cold email to non-technical German shops, and pair automated live HTTP pre-scanning (opc_chairman_20min_ammo.py) with 20 min/day of real human peer teardowns and n=273 empirical community posts.",
+      "applicability_constraints": "Never relax GA4 de-noising filters or fake traffic metrics to exit famine; only real external human engaged sessions and settled Creem/affiliate orders count.",
+      "verified_sources": [
+        "docs/opc-ga4-truth.md",
+        "docs/opc-experiment-ledger.md",
+        "data/opc-moss-charter.json"
+      ],
+      "linked_eval_ids": ["EVAL-F2-001", "EVAL-C3-001"]
     }
   ]
 }

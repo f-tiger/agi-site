@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "charter_id": "moss-2026-12-22-dual-cadence-10engine-anti-goodhart",
+  "charter_id": "moss-2026-12-25-siteready-55pct-single-spearhead-breakout",
   "constitution_version": "EVERGREEN_MOSS_FULL_AUTONOMOUS_CEO",
-  "updated_at": "2026-12-23T22:34:00Z",
-  "updated_by": "moss_evergreen_autonomous_cycle_2026_12_23",
-  "ceo_stance": "DUAL_CADENCE_10_ENGINE_AI_NATIVE_GROWTH_WAR_ROOM",
+  "updated_at": "2026-12-25T15:00:00Z",
+  "updated_by": "chairman_approved_zero_traffic_breakout_plan_2026_12_25",
+  "ceo_stance": "SINGLE_SPEARHEAD_SITEREADY_PRE_SCANNED_HUMAN_BREAKOUT",
   "mode": "FULL_AUTONOMOUS_EXECUTION",
   "emergency_takeover_authorized": false,
   "rsi_company_os": {
@@ -94,34 +94,34 @@
   },
   "engine_allocation": {
     "E2_siteready_b2b": {
-      "compute_weight_pct": 30,
+      "compute_weight_pct": 55,
       "status": "SCALE",
-      "primary_kpi": "TRAFFIC BREAKOUT: DR96 GitHub OSS Action/Validator + GSC 1/44 unblock + non-DE 1-Touch prefilled /check/* -> sr_audit_viewed 16->60/mo -> Creem paid > $0",
-      "kill_or_pivot_review_date": "2027-01-20"
+      "primary_kpi": "SINGLE-SPEARHEAD BREAKOUT: Daily 20m human-sent pre-scanned /check/<domain> teardowns + n=273 EU native empirical posts + Agency 1:30 partner wedge -> sr_audit_engaged >=25/wk -> Creem paid > $0",
+      "kill_or_pivot_review_date": "2027-01-24"
     },
     "E1_getecoback_de_au": {
-      "compute_weight_pct": 25,
-      "status": "SCALE",
-      "primary_kpi": "TRAFFIC BREAKOUT: Clone Bing/DDG winning DE calculators + noindex 0-impression bloat (Google.de 2->15+/mo) + 17:00 UTC Shorts Search SEO + /dp/ >50%",
-      "kill_or_pivot_review_date": "2027-01-20"
+      "compute_weight_pct": 15,
+      "status": "KEEPALIVE_ONLY",
+      "primary_kpi": "ZERO-TOUCH HIBERNATION: Passive DE calculator organic & existing Shorts tail; zero micro-UI/page churn while SiteReady breaks out",
+      "kill_or_pivot_review_date": "2027-01-24"
     },
     "E3_thedollscout_us": {
-      "compute_weight_pct": 20,
-      "status": "SCALE",
-      "primary_kpi": "TRAFFIC BREAKOUT: Compound #1 Google Organic (33u, +144% MoM) via US collector rarity/series tables + above-fold US /dp/ clicks 0->8+/mo -> >=3 orders/180d",
-      "kill_or_pivot_review_date": "2027-01-20"
+      "compute_weight_pct": 15,
+      "status": "KEEPALIVE_ONLY",
+      "primary_kpi": "ZERO-TOUCH HIBERNATION: Passive Google Organic collector referrals -> Amazon US /dp/ clicks (>=3 orders/180d PA-API floor); zero active UI churn",
+      "kill_or_pivot_review_date": "2027-01-24"
     },
     "E4_buysomething_sourceradar": {
-      "compute_weight_pct": 15,
-      "status": "SCALE",
-      "primary_kpi": "TRAFFIC BREAKOUT: DR96 GitHub public US-China HTS/Section-301 dataset + Bing/ChatGPT IndexNow (scale 235s ChatGPT stream 8->40+/mo) -> Creem $29/$39 order",
-      "kill_or_pivot_review_date": "2027-01-20"
+      "compute_weight_pct": 5,
+      "status": "KEEPALIVE_ONLY",
+      "primary_kpi": "ZERO-TOUCH HIBERNATION: Passive Bing/ChatGPT HTS landed-cost calculator & Creem checkout availability; zero active feature work",
+      "kill_or_pivot_review_date": "2027-01-24"
     },
     "E5_baipiaoji": {
       "compute_weight_pct": 10,
-      "status": "SCALE",
-      "primary_kpi": "TRAFFIC & BACKLINK BREAKOUT: Convert 160/wk /submit SaaS founders into b_c > 0 verified SVG badges (0->3+/wk) + DR96 verified-ai-free-tiers sync + Top-20 AI SaaS affiliates",
-      "kill_or_pivot_review_date": "2027-01-20"
+      "status": "KEEPALIVE_ONLY",
+      "primary_kpi": "ZERO-TOUCH PASSIVE BACKLINK & FAST-TRACK GATE: Self-serve binary post-submit SVG badge reciprocity & $9.90-$79 Creem fast-track; zero manual founder time",
+      "kill_or_pivot_review_date": "2027-01-24"
     }
   },
   "chamber_overrides": {
@@ -159,39 +159,39 @@
     "[可选加分项 · 非阻塞] AI SaaS Affiliate 审批：申请 Runway / HeyGen / Bolt.new / Kling / Fish Audio 联盟链接。"
   ],
   "rollback_snapshot": {
-    "captured_at": "2026-12-20T06:00:00Z",
-    "reason": "Pre-GA4-calibrated 30/25/20/15/10 rebalance (Chairman directive 2026-12-20)",
-    "previous_charter_id": "moss-2026-12-19-v34-e4-hts-waf-eco-truth",
+    "captured_at": "2026-12-25T15:00:00Z",
+    "reason": "Pre-single-spearhead SiteReady 55% rebalance (Chairman approved zero-traffic breakout plan 2026-12-25)",
+    "previous_charter_id": "moss-2026-12-22-dual-cadence-10engine-anti-goodhart",
     "previous_engine_allocation": {
-      "E1_getecoback_de_au": {
-        "compute_weight_pct": 35,
-        "status": "SCALE",
-        "primary_kpi": "DE /dp/ clicks + Google.de GSC 2/10->10/10 + Direct orders > 0 + YouTube/TikTok/X organic traffic",
-        "kill_or_pivot_review_date": "2027-01-01"
-      },
       "E2_siteready_b2b": {
         "compute_weight_pct": 30,
         "status": "SCALE",
-        "primary_kpi": "DB_EU human_icp_buyer -> Creem paid > $0 + GitHub Action/CLI/MCP installs + GSC 1/44->44/44 + bounce <2%",
-        "kill_or_pivot_review_date": "2027-01-01"
+        "primary_kpi": "TRAFFIC BREAKOUT: DR96 GitHub OSS Action/Validator + GSC 1/44 unblock + non-DE 1-Touch prefilled /check/* -> sr_audit_viewed 16->60/mo -> Creem paid > $0",
+        "kill_or_pivot_review_date": "2027-01-20"
+      },
+      "E1_getecoback_de_au": {
+        "compute_weight_pct": 25,
+        "status": "SCALE",
+        "primary_kpi": "TRAFFIC BREAKOUT: Clone Bing/DDG winning DE calculators + noindex 0-impression bloat (Google.de 2->15+/mo) + 17:00 UTC Shorts Search SEO + /dp/ >50%",
+        "kill_or_pivot_review_date": "2027-01-20"
+      },
+      "E3_thedollscout_us": {
+        "compute_weight_pct": 20,
+        "status": "SCALE",
+        "primary_kpi": "TRAFFIC BREAKOUT: Compound #1 Google Organic (33u, +144% MoM) via US collector rarity/series tables + above-fold US /dp/ clicks 0->8+/mo -> >=3 orders/180d",
+        "kill_or_pivot_review_date": "2027-01-20"
       },
       "E4_buysomething_sourceradar": {
         "compute_weight_pct": 15,
         "status": "SCALE",
-        "primary_kpi": "Creem buysomething partition > $0 + weekly GitHub/Web sample-2026-W*.csv Dataset GEO + SourceRadar MCP adoption",
-        "kill_or_pivot_review_date": "2027-01-01"
+        "primary_kpi": "TRAFFIC BREAKOUT: DR96 GitHub public US-China HTS/Section-301 dataset + Bing/ChatGPT IndexNow (scale 235s ChatGPT stream 8->40+/mo) -> Creem $29/$39 order",
+        "kill_or_pivot_review_date": "2027-01-20"
       },
       "E5_baipiaoji": {
-        "compute_weight_pct": 12,
+        "compute_weight_pct": 10,
         "status": "SCALE",
-        "primary_kpi": "OAuth+/submit $29/$79 Creem paywall + verified-ai-free-tiers OSS repo stars/traffic + bilingual search_empty <25%",
-        "kill_or_pivot_review_date": "2027-01-01"
-      },
-      "E3_thedollscout_us": {
-        "compute_weight_pct": 8,
-        "status": "SCALE",
-        "primary_kpi": "US collector Google search referrals + Amazon US ecoback0d-20 /dp/ clicks -> qualified orders (>=3/180d PA-API floor, not a ceiling)",
-        "kill_or_pivot_review_date": "2027-01-01"
+        "primary_kpi": "TRAFFIC & BACKLINK BREAKOUT: Convert 160/wk /submit SaaS founders into b_c > 0 verified SVG badges (0->3+/wk) + DR96 verified-ai-free-tiers sync + Top-20 AI SaaS affiliates",
+        "kill_or_pivot_review_date": "2027-01-20"
       }
     }
   },
