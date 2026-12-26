@@ -1,6 +1,6 @@
 {
   "note": "结构化自 tools.json 中 video 类的已核实 limits 散文——同一批事实的机器可读形态，不新增任何数字。每条 slug 指回工具条目，来源与核实日期以该条目为准。kind 分五型：daily（每日刷新）/ monthly（每月刷新）/ one_time（一次性额度）/ unlimited_queued（官方口径不限量、以排队限流）/ unstated（官方未公布数额）。conversion 只收录官方明示的折算（几积分换几秒视频），官方没给的不代算。",
-  "derived": "2026-08-08",
+  "derived": "2026-12-26",
   "entries": [
     {
       "slug": "kling",
@@ -156,6 +156,15 @@
       "caveat_zh": "14 天试用、12 积分不累积；试用档水印为全屏覆盖（官方明示），产出仅限个人使用、不得商用",
       "caveat_en": "A 14-day trial with 12 non-accumulating credits; the trial watermark covers the whole frame (stated officially), and output is personal-use only, no commercial use",
       "minutes_total": 3
+    },
+    {
+      "slug": "google-vids",
+      "kind": "monthly",
+      "unit": "videos",
+      "per_month": 25,
+      "clips_per_month": 25,
+      "caveat_zh": "季节性提额至 2027 年 1 月 31 日：个人 Google 或 Workspace 账号每月免费最多 25 条 AI 视频（从常规每月 4 条提升逾 6 倍），由 Gemini Omni 1.2 Flash 驱动并支持 1080p 放大；Google AI Ultra / Workspace AI Ultra 每月最高 1,000 条",
+      "caveat_en": "Seasonal boost through 2027-01-31: up to 25 free AI video generations/month for any personal Google or Workspace account (up 6x from the 4/month baseline), powered by Gemini Omni 1.2 Flash with 1080p upscaling; Google AI Ultra / Workspace AI Ultra reach 1,000/month"
     }
   ]
 }

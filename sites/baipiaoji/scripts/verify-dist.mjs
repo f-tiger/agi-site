@@ -123,9 +123,10 @@ let staleCount = 0;
 {
   const all = JSON.parse(readFileSync(join(repoRoot, 'data/tools.json'), 'utf8'));
   const nLim = all.filter((t) => t.limits).length;
-  // 三个合法的规模数，全部派生自同一数据源：收录数、已核实数、及其差
+  const nPaid = all.filter((t) => t.limits?.paid).length;
+  // 四个合法的规模数，全部派生自同一数据源：收录数、已核实数、已核实付费档数（/upgrade/）、及其差
   // （「其余 N 个工具追不到官方出处」——报告页在用，它和前两者一样每日重算）。
-  const ok = new Set([all.length, nLim, all.length - nLim]);
+  const ok = new Set([all.length, nLim, nPaid, all.length - nLim]);
   // Category sizes are computed from the same data (e.g. /c/coding "30 个工具"). They stayed under the <30 floor until 2026-09-25,
   // when coding reached 30 and a correct, data-driven number started failing this gate.
   for (const c of new Set(all.map((t) => t.category))) { const xs = all.filter((t) => t.category === c); ok.add(xs.length); ok.add(xs.filter((t) => t.limits).length); }

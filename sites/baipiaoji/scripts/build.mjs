@@ -6381,10 +6381,10 @@ if (VIDQ) {
     if (!l || !VERDICT[l.verdict]) return { cls: 'v-un', txt: zh ? '授权未核实' : 'Licence unverified', v: 'un' };
     return { cls: VERDICT[l.verdict].cls, txt: zh ? VERDICT[l.verdict].zh : VERDICT[l.verdict].en, v: l.verdict };
   };
-  const h1 = zh ? '视频生成免费额度对照板：13 家给多少、换多少、能不能商用' : 'Free AI video quota board: what 13 vendors grant, what it buys, and whether you may publish';
+  const h1 = zh ? `视频生成免费额度对照板：${rows.length} 家给多少、换多少、能不能商用` : `Free AI video quota board: what ${rows.length} vendors grant, what it buys, and whether you may publish`;
   const answer = zh
-    ? `13 家视频生成工具的免费额度逐条核实到官方来源：${rows.filter((r) => r.per_day || r.per_day_range).length} 家按日刷新、${rows.filter((r) => r.per_month || r.per_month_contradiction || (r.kind === 'monthly')).length} 家按月、${rows.filter((r) => r.kind === 'one_time').length} 家一次性、${rows.filter((r) => r.kind === 'unstated').length} 家官方根本没公布数字——「不知道」也如实写。积分换算只用官方折算；商用判定来自逐条核实的官方条款。每行带核实日期与工具页回链。`
-    : `The free tiers of 13 AI video tools, each verified against an official source: ${rows.filter((r) => r.per_day || r.per_day_range).length} refresh daily, ${rows.filter((r) => r.kind === 'monthly').length} monthly, ${rows.filter((r) => r.kind === 'one_time').length} are one-off grants, and ${rows.filter((r) => r.kind === 'unstated').length} publish no figure at all — "unknown" is stated as such. Conversions are official-only; commercial-use verdicts come from the vendors' own terms. Every row carries its check date and a link back to the tool page.`;
+    ? `${rows.length} 家视频生成工具的免费额度逐条核实到官方来源：${rows.filter((r) => r.per_day || r.per_day_range).length} 家按日刷新、${rows.filter((r) => r.per_month || r.per_month_contradiction || (r.kind === 'monthly')).length} 家按月、${rows.filter((r) => r.kind === 'one_time').length} 家一次性、${rows.filter((r) => r.kind === 'unstated').length} 家官方根本没公布数字——「不知道」也如实写。积分换算只用官方折算；商用判定来自逐条核实的官方条款。每行带核实日期与工具页回链。`
+    : `The free tiers of ${rows.length} AI video tools, each verified against an official source: ${rows.filter((r) => r.per_day || r.per_day_range).length} refresh daily, ${rows.filter((r) => r.kind === 'monthly').length} monthly, ${rows.filter((r) => r.kind === 'one_time').length} are one-off grants, and ${rows.filter((r) => r.kind === 'unstated').length} publish no figure at all — "unknown" is stated as such. Conversions are official-only; commercial-use verdicts come from the vendors' own terms. Every row carries its check date and a link back to the tool page.`;
   const desc = answer;
   const body = `${railOf()}
 <main class="stage">
@@ -6426,14 +6426,14 @@ if (VIDQ) {
   <style>.vq-compare-callout{margin:20px 0;padding:16px 18px;border:1px solid rgba(37,99,235,.22);border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.04)}.vq-compare-callout h2{font-size:16px;line-height:1.35;margin:0 0 6px}.vq-compare-callout p{font-size:13.5px;line-height:1.55;margin:0 0 10px}.vq-quick-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.vq-quick-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1px solid rgba(15,23,42,.2);border-radius:8px;background:#fff;color:#0f172a;font-size:13px;font-weight:600;text-decoration:none}.vq-quick-jumps a:hover{border-color:#2563eb;color:#1d4ed8}.vq-compare-note{font-size:12.5px;color:#475569}.vq-sr-cta{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;background:#2563eb;color:#fff!important;font-size:13px;font-weight:600;text-decoration:none!important}.vq-sr-cta:hover{opacity:.92}</style>
   <aside class="vq-compare-callout" aria-label="${zh ? '官方直达与透明说明' : 'Direct official jumps and transparency'}">
     ${(() => { const hasAff = rows.some((r) => Boolean(r.t.affiliate)); return `<h2>${zh ? (hasAff ? '一键直达热门视频平台（含透明返利说明）' : '一键直达热门视频平台官方页（零中转、当前零联盟佣金）') : (hasAff ? 'Jump straight to top video tools (zero re-entry, transparent links)' : 'Jump straight to top video tools (zero re-entry, zero active commissions)')}</h2>
-    <div class="vq-quick-jumps">${['kling', 'runway', 'pixverse', 'heygen'].map((slug) => rows.find((r) => r.slug === slug)).filter(Boolean).map((r) => `<a href="${esc(outLink(r.t))}" target="_blank" rel="${toolRel(r.t)}" data-tool="${esc(r.slug)}" data-target-domain="${esc(outDomain(r.t))}" data-cat="${esc(r.t.category)}" data-aff="${r.t.affiliate ? 1 : 0}"${r.t.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="video_planner_callout"' : ''} data-place="video_planner_callout">${esc(r.t.name)} ↗</a>`).join('')}</div>
+    <div class="vq-quick-jumps">${['google-vids', 'kling', 'runway', 'pixverse', 'heygen'].map((slug) => rows.find((r) => r.slug === slug)).filter(Boolean).map((r) => `<a href="${esc(outLink(r.t))}" target="_blank" rel="${toolRel(r.t)}" data-tool="${esc(r.slug)}" data-target-domain="${esc(outDomain(r.t))}" data-cat="${esc(r.t.category)}" data-aff="${r.t.affiliate ? 1 : 0}"${r.t.affiliate ? ' data-affiliate-event="affiliate_outbound_click" data-slot="video_planner_callout"' : ''} data-place="video_planner_callout">${esc(r.t.name)} ↗</a>`).join('')}</div>
     <p class="vq-compare-note">${zh ? (hasAff ? '透明声明：部分链接可能带有联盟追踪标识并产生佣金，不影响您的价格与站内排序。' : '透明声明：本页全部工具直链当前均为无佣金官方地址，排序与收录不因合作关系改变。') : (hasAff ? 'Transparency note: some links may earn an affiliate commission at zero extra cost to you. Rankings never change for partnerships.' : 'Transparency note: every outbound link on this board currently goes directly to the vendor with zero active affiliate commission. Rankings never change for partnerships.')}</p>`; })()}
     <p>${zh ? '正在做 AI 视频或 SaaS 产品？用 SiteReady AI 免费 10 秒检查官网是否被 ChatGPT / Google AI 购物爬虫正常读取：' : 'Building an AI video or SaaS product listed here? Run a free 10s AI crawler &amp; shopping readiness check on SiteReady AI:'}</p>
     <a class="vq-sr-cta" href="https://siteready.agiscorecard.com/?utm_source=baipiaoji&amp;utm_medium=video_quota_planner&amp;utm_campaign=maker_funnel" target="_blank" rel="noopener" data-siteready-cta="bpj_video_planner">${zh ? '免费运行 SiteReady AI 预检 ↗' : 'Run free SiteReady AI check ↗'}</a>
   </aside>
   ${subInlineOf({
     seed: rows.map((r) => r.slug),
-    title: zh ? '这 13 家的额度都会变——变了要不要告诉你？' : 'All 13 of these allowances will move — want to hear when they do?',
+    title: zh ? `这 ${rows.length} 家的额度都会变——变了要不要告诉你？` : `All ${rows.length} of these allowances will move — want to hear when they do?`,
     line: zh
       ? '视频类免费额度变得比谁都勤（海螺按活动浮动、Haiper 官方自述定价正在调整、Vidu 两口径矛盾还没收敛）。留个邮箱，当场拿这张对照板的一页版；哪家缩水，我们直接写信说哪家。'
       : "Video free tiers move faster than any other category (Hailuo floats with promotions, Haiper says its own pricing is in flux, Vidu’s two conflicting figures still haven’t converged). Leave an email, get this board as a one-pager now; when one shrinks, we write to you naming it.",
@@ -6477,7 +6477,7 @@ if (VIDQ) {
     { q: 'How should I compare paid AI video plans once the free tier runs out?', a: 'Check whether the subscription fee actually includes generation credits, whether unused credits expire monthly, and how retry rates affect effective cost per second — see each row\'s "Paid tiers" link or the AI video cost ledger.' },
   ];
   writeFileSync(join(dist, ...(L.dir ? [L.dir.slice(1)] : []), 'video-quota-planner.html'), layout({
-    title: zh ? `视频生成免费额度对照板：13 家官方数字、折算与商用判定一页看全 - ${NAME}` : `Free AI video quota board: 13 vendors' official figures, conversions and licence verdicts on one page - ${NAME}`,
+    title: zh ? `视频生成免费额度对照板：${rows.length} 家官方数字、折算与商用判定一页看全 - ${NAME}` : `Free AI video quota board: ${rows.length} vendors' official figures, conversions and licence verdicts on one page - ${NAME}`,
     description: desc,
     path: '/video-quota-planner.html',
     wide: true,

@@ -635,5 +635,19 @@
     "liability_zh": "服务停运后不存在「免费档能否商用」的问题；已导出文件按原条款下既有权利处理",
     "liability_en": "With the service gone the free-tier question is moot; exported files are governed by the rights you already held",
     "checked": "2026-08-06"
+  },
+  "gemma-4": {
+    "verdict": "yes",
+    "scope_zh": "全部权重（E2B / E4B / 12B / 26B MoE / 31B Dense）",
+    "scope_en": "All open weights (E2B / E4B / 12B / 26B MoE / 31B Dense)",
+    "obligations_zh": [
+      "遵守 Apache 2.0 许可证（保留版权、许可与修改声明；不授予 Google 商标权）"
+    ],
+    "obligations_en": [
+      "Comply with the Apache 2.0 licence (retain copyright, licence, and modification notices; no Google trademark grant)"
+    ],
+    "liability_zh": "Google 官方明确以商业友好的 Apache 2.0 开源许可证发布 Gemma 4，允许在本地或云端自由商用与微调分发",
+    "liability_en": "Google explicitly releases Gemma 4 under the commercially permissive Apache 2.0 licence for unrestricted on-prem or cloud commercial deployment and fine-tuning",
+    "checked": "2026-12-26"
   }
 }

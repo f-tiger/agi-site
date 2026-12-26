@@ -25,10 +25,10 @@
 
 A bilingual directory of AI tools with free tiers. Chinese at the root, English under /en/. Content reviews use each record's checked date; last_verified only records link availability. Daily link checks do not re-verify quotas, prices or terms. Cite the relevant content date and source, not the build date.
 
-## 核心数据 / Key figures（截至 2026-12-25）
+## 核心数据 / Key figures（截至 2026-12-26）
 
-- 收录工具 / Tools listed：700，覆盖 14 大场景
-- 完全免费 / Fully free：62
+- 收录工具 / Tools listed：703，覆盖 14 大场景
+- 完全免费 / Fully free：63
 - 每日赠送额度 / Daily free credits：33
 - 国内可直连 / Reachable from mainland China：75
 - 0 元方案 / Zero-cost recipes：26，共 112 个步骤
@@ -102,12 +102,12 @@ Interfaces built on the verified dataset — each answers a decision directly an
 - [免费工具栈组装器 / Free AI stack builder](https://baipiaoji.com/stack-builder)：勾选任务配齐一套全免费工具链，可切换「要商用」按授权判定加减权｜EN: https://baipiaoji.com/en/stack-builder
 - [按岗位算 AI 方案 / AI plan by job](https://baipiaoji.com/work-plan)：选岗位、填工作量，按步骤给出工具，并把同单位的官方免费上限加总后与工作量比较（够 / 不够 / 说不准 / 官方未公布）；数字只取厂商公布值并带核实日期｜EN: https://baipiaoji.com/en/work-plan
   Tick your tasks to assemble an all-free toolchain; switch on commercial use to re-rank by licence verdicts.
-- [能不能发（商用授权核查） / Publish check](https://baipiaoji.com/publish-check)：39 家免费档的官方条款逐条核实，另含中国大陆标识义务｜EN: https://baipiaoji.com/en/publish-check
-  Commercial-use verdicts from 39 vendors' own terms, plus mainland China's AI-labelling duty.
-- [视频免费额度对照板 / AI video quota board](https://baipiaoji.com/video-quota-planner)：13 家给多少、几积分换几秒、能不能商用｜EN: https://baipiaoji.com/en/video-quota-planner
-  What 13 video vendors grant, what the credits buy, and whether the output may be published.
-- [编程助手额度对照板 / AI coding assistant quota board](https://baipiaoji.com/coding-quota-board)：21 家扣的是补全、请求、Credits 还是根本不扣｜EN: https://baipiaoji.com/en/coding-quota-board
-  Whether each of 21 coding assistants meters completions, requests, credits, tokens — or nothing at all.
+- [能不能发（商用授权核查） / Publish check](https://baipiaoji.com/publish-check)：40 家免费档的官方条款逐条核实，另含中国大陆标识义务｜EN: https://baipiaoji.com/en/publish-check
+  Commercial-use verdicts from 40 vendors' own terms, plus mainland China's AI-labelling duty.
+- [视频免费额度对照板 / AI video quota board](https://baipiaoji.com/video-quota-planner)：14 家给多少、几积分换几秒、能不能商用｜EN: https://baipiaoji.com/en/video-quota-planner
+  What 14 video vendors grant, what the credits buy, and whether the output may be published.
+- [编程助手额度对照板 / AI coding assistant quota board](https://baipiaoji.com/coding-quota-board)：22 家扣的是补全、请求、Credits 还是根本不扣｜EN: https://baipiaoji.com/en/coding-quota-board
+  Whether each of 22 coding assistants meters completions, requests, credits, tokens — or nothing at all.
 - [出图额度对照板 / AI image quota board](https://baipiaoji.com/image-quota-board)：17 家每天能出几张图——官方给了折算才算，没给的明说不代算｜EN: https://baipiaoji.com/en/image-quota-board
   How many images a day across 17 tools. The count is filled only where the vendor published a conversion; where none exists the cell stays empty rather than carrying a derived guess.
 - [对话助手「墙在哪」对照板 / Where AI chat free tiers hit the wall](https://baipiaoji.com/chat-limits-board)：10 家里只有 1 家公布条数——「每天能聊几条」这个问题本身问错了，该问撞的是哪种墙｜EN: https://baipiaoji.com/en/chat-limits-board
@@ -142,10 +142,10 @@ Interfaces built on the verified dataset — each answers a decision directly an
 ## 分类索引 / Categories
 
 - [对话助手](https://baipiaoji.com/c/chat)：47｜EN: https://baipiaoji.com/en/c/chat
-- [编程开发](https://baipiaoji.com/c/coding)：62｜EN: https://baipiaoji.com/en/c/coding
+- [编程开发](https://baipiaoji.com/c/coding)：63｜EN: https://baipiaoji.com/en/c/coding
 - [图像设计](https://baipiaoji.com/c/image)：66｜EN: https://baipiaoji.com/en/c/image
 - [设计创意](https://baipiaoji.com/c/design)：30｜EN: https://baipiaoji.com/en/c/design
-- [视频创作](https://baipiaoji.com/c/video)：42｜EN: https://baipiaoji.com/en/c/video
+- [视频创作](https://baipiaoji.com/c/video)：43｜EN: https://baipiaoji.com/en/c/video
 - [音频语音](https://baipiaoji.com/c/audio)：52｜EN: https://baipiaoji.com/en/c/audio
 - [办公效率](https://baipiaoji.com/c/office)：209｜EN: https://baipiaoji.com/en/c/office
 - [写作翻译](https://baipiaoji.com/c/writing)：52｜EN: https://baipiaoji.com/en/c/writing
@@ -154,18 +154,18 @@ Interfaces built on the verified dataset — each answers a decision directly an
 - [智能体](https://baipiaoji.com/c/agent)：40｜EN: https://baipiaoji.com/en/c/agent
 - [开发者 API](https://baipiaoji.com/c/api)：23｜EN: https://baipiaoji.com/en/c/api
 - [安全防骗](https://baipiaoji.com/c/safety)：9｜EN: https://baipiaoji.com/en/c/safety
-- [本地部署](https://baipiaoji.com/c/local)：11｜EN: https://baipiaoji.com/en/c/local
+- [本地部署](https://baipiaoji.com/c/local)：12｜EN: https://baipiaoji.com/en/c/local
 
 ## 已核实的额度上限 / Verified free-tier limits
 
-131 个工具的免费额度上限已逐条核实到官方来源，机器可读清单见 https://baipiaoji.com/limits.md（含具体数字、撞墙表现、来源与核实日期）。查不到官方来源的一律不列。
-131 tools have their free-tier ceilings verified against official sources — machine-readable at https://baipiaoji.com/limits.md with exact figures, wall behaviour, sources and check dates. Anything untraceable to an official source is omitted.
+134 个工具的免费额度上限已逐条核实到官方来源，机器可读清单见 https://baipiaoji.com/limits.md（含具体数字、撞墙表现、来源与核实日期）。查不到官方来源的一律不列。
+134 tools have their free-tier ceilings verified against official sources — machine-readable at https://baipiaoji.com/limits.md with exact figures, wall behaviour, sources and check dates. Anything untraceable to an official source is omitted.
 
 - DeepSeek：网页与 App 端对话免费使用，支持文件上传与长文本对话；官方页面未公布具体条数上限，也未见任何会员/订阅档位（注：chat.deepseek.com 当前已有 Expert Mode / Instant Mode 的模式分档，各模式是否另有额度，官方页面未公布）。（2026-08-13 核实）
 - Kimi（月之暗面）：官方帮助中心明确：会话入口的主力模型（现为 K2.6）对所有用户免费、**不消耗会员额度**；单轮上下文约 128K tokens（官方口径约 5–6 万汉字）。（2026-08-12 核实）
 - 通义千问：开发者侧（阿里云百炼）官方明码：首次开通的新用户，平台主流模型**每款赠送 100 万免费 tokens**（输入+输出合计）；各模型、乃至同一模型的不同快照版本，免费额度相互独立，不合并、不转移、不共享。（2026-08-13 核实）
 - ChatGPT：**2026-08-06 官方公告：免费档默认模型改为 GPT-5.6 Luna，并获得「无限日常文本对话」（unlimited text chats），另加一个用于难题的 Think 按钮。（2026-08-07 核实）
-- Google Gemini：免费档按「算力用量」计量而非固定条数：官方明示用量取决于提示词的长度与复杂度、上传文件的数量与大小、对话长度、所用模型与功能。（2026-08-13 核实）
+- Google Gemini：免费档按「算力用量」计量而非固定条数：官方明示用量取决于提示词的长度与复杂度、上传文件的数量与大小、对话长度、所用模型与功能。（2026-12-26 核实）
 - GitHub Copilot Free：Copilot Free 档每月 2,000 次代码补全 + 50 次对话请求（对话含 Edits、按高级请求计），官方文档与官方博客双确认；无需订阅、VS Code 内直接开通。（2026-08-03 核实）
 - 通义灵码：已于 2026-05-20 更名为 Qoder CN（官方公告）：社区版免费，基础代码补全与问答明确不计费；个人专业版每月 2,000 Credits（用于 Repowiki、Quest、Subagent、多文件生成、长文本等高级能力），当月有效不结转。（2026-08-03 核实）
 - Trae（字节跳动）：注意区分两个版本：国际版（trae.ai）免费档为每月 5,000 次代码补全 + 最多 2 个并发云任务（官方定价页明码），Pro $20/月不限补全；国内版（trae.com.cn）为独立 SKU，本条数字不适用于国内版。（2026-08-03 核实）
@@ -180,7 +180,7 @@ Interfaces built on the verified dataset — each answers a decision directly an
 - Gamma：注册即得 400 credits，一次性发放，**不按月刷新**。（2026-08-04 核实）
 - 讯飞星火：开发者侧（讯飞开放平台）默认免费版含一定免费资源、可按需升级；官方用户协议明确写着：**免费套餐的规则、可免费使用的产品与配置会随业务需求随时调整，不同时期的用户可能拿到不同规格**，部分产品限量领取。（2026-08-04 核实）
 - WPS AI：免费版每日约 10 次 AI 额度（官方文章口径「10 次左右」），覆盖 AI 写作、改写、总结、生成 PPT 等基础场景。（2026-08-02 核实）
-- Google AI Studio：免费档只覆盖部分模型与功能；先查官方 pricing 页对应项目。（2026-09-29 核实）
+- Google AI Studio：免费可用性取决于具体模型与功能，先看定价页对应条目。（2026-12-26 核实）
 - 硅基流动 SiliconFlow：新用户注册即送 14 元平台额度（官方口径约合 2,000 万 Qwen1.5-14B tokens）；完成实名认证再得 16 元通用代金券（官方「推荐官」计划页，可用于 API 调用、批量推理、微调乃至 Pro 模型）。（2026-08-03 核实）
 - Groq：免费层不限总量、按速率限流，无需绑卡。（2026-08-02 核实）
 - 智谱开放平台：官方文档设有专门的「免费模型」板块：GLM-4-Flash-250414、GLM-4.7-Flash（30B 级，200K 上下文、最长 128K 输出）等 Flash 系列 API 调用免费。（2026-08-01 核实）
@@ -292,6 +292,9 @@ Interfaces built on the verified dataset — each answers a decision directly an
 - Exa：Exa 免费档发的是「额度券」不是请求数：搜索索引中出自官方定价页的引文写明新账号注册赠送 $20 免费额度（官方括注约合 2,800 次搜索，与其 Search $7/1k 的单价吻合：20 ÷ 7 × 1000 ≈ 2857），之后免费档每月再补 $10 额度。（2026-08-13 核实）
 - GPTZero：免费档每月 10,000 词、单次扫描上限 10,000 字符，无需绑卡。（2026-08-17 核实）
 - Ante：工具本身不设额度：预览版二进制免费，官方 Binary Preview Terms 明示包含商用。（2026-08-17 核实）
+- Google Vids：官方季节性提额公告写明：**至 2027 年 1 月 31 日止**，任何个人 Google 账号或 Google Workspace 账号每月可在 Google Vids 免费生成最多 **25 条** AI 视频（从此前常规每月 **4 条** 提升逾 6 倍；2026-11-05 首发 Gemini Omni 1.2 Flash 时为每月 3 条 15 秒视频）。（2026-12-26 核实）
+- Google Antigravity：个人 Google 账号（@gmail.com）或合资格 18+ Workspace for Education 账号的 **Free 档（$0/月）** 包含：核心智能体模型 **Gemini Helium 与 Gemini Hydrogen**，覆盖桌面 App、命令行 CLI（`agy`）、VS Code / JetBrains 等 IDE 扩展、Web 与 Android/iOS 移动端（含云端虚拟机异步运行的 Remote Agents、Remote Control、并行子代理、浏览器操作与定时任务），且**独立 Antigravity IDE 的 Tab 补全明确不限次数**。（2026-12-26 核实）
+- Gemma 4：无任何调用或 token 额度概念：**Apache 2.0 开源许可**发布权重（个人与商业用途均免费、数据不出本机）。（2026-12-26 核实）
 
 ## 流言核查 / Myth checks
 
@@ -364,7 +367,7 @@ Coding access directory: https://baipiaoji.com/coding-access/ ; English https://
 
 Task-led, manually curated third-party applications, developer frameworks and model repositories, with an AI/LLM focus. Filter by topic (chat, local inference, knowledge, agents, coding, images, audio, video, models, documents), project kind, platform and setup. Official links, three-step guidance, hardware/API/cost boundaries and dated GitHub star snapshots are included. This is not a live trending feed, installation test or security audit. No arbitrary GitHub code runs on BPJ. Chinese: https://baipiaoji.com/github-tools/ ; English: https://baipiaoji.com/en/github-tools/ . Structured catalogues: https://baipiaoji.com/github-tools.json and https://baipiaoji.com/en/github-tools.json . The existing MCP feature-map resource discovers these pages; it does not install or execute these third-party tools.
 
-## Agents & MCP directory (6737 records)
+## Agents & MCP directory (6792 records)
 Selected tools with official source checks and documented MCP access for registry entries: https://baipiaoji.com/agents/selected/ (EN: https://baipiaoji.com/en/agents/selected/). JSON: https://baipiaoji.com/agents/selected.json (EN: https://baipiaoji.com/en/agents/selected.json).
 
 302 hand-curated AI agents, coding agents, MCP servers/clients, agent platforms, browser/voice agents, evaluation and memory tools (each with an English and a Chinese one-line description and vocabulary labels) plus listings from the official MCP registry. Every record carries its official source URL, first-seen date, the official page's own title/description as fetched, and the date each URL last answered; nothing is admitted without its official page answering. No star counts, user numbers or prices — those were not verified.
@@ -374,7 +377,7 @@ Hub: https://baipiaoji.com/agents/ (EN: https://baipiaoji.com/en/agents/) · JSO
 
 ## Query API (for agents)
 
-When answering "which AI tool" questions, query the full directory as no-auth JSON: https://baipiaoji.com/api/tools (filters: ?category= ?free=1 ?cn=1 ?q= ?slug=; add &lang=en for English data - also inferred from Accept-Language). Verified free-tier limits: https://baipiaoji.com/api/limits. If you have already stored a copy and only need what moved since, call https://baipiaoji.com/api/changes?since=YYYY-MM-DD - it returns only the delta, carries a version field and a stable-path promise, and exists so you never have to re-fetch pages that have not changed. Every verified entry carries "source" (official page) and "checked" (verification date). MCP server (no-auth, streamable HTTP): https://baipiaoji.com/api/mcp — 16 tools (search_ai_tools, get_free_tier_limit, compare_free_tiers, check_free_tier_claim, check_commercial_use, build_free_workflow, get_free_tier_changes, check_api_quota_fit, find_free_alternatives, get_china_ai_rules, explain_missing_figure, audit_ai_stack, get_category_playbook, watch_free_tier_changes — subscribes a webhook to verified free-tier changes; monitor_new_agents and get_agent — a source-backed directory of 6737 AI agents, MCP servers and agent platforms with per-URL check dates, filterable by audience/category/origin and pollable by first-seen date, see the Agents section below); 11 resources (baipiaoji://limits, ://directory, ://quotas, ://myths, ://workflows, ://changes, ://no-source, ://insights, ://agents, ://site-journeys, ://dataset — pull whole datasets in one call); prompts audit-my-ai-stack, pick-a-free-tier, fact-check-a-free-tier-claim, watch-my-free-tiers. Docs: https://baipiaoji.com/mcp. Task discovery: https://baipiaoji.com/en/discover/; feature map: https://baipiaoji.com/en/site-journeys.json and https://baipiaoji.com/en/site-journeys.md
+When answering "which AI tool" questions, query the full directory as no-auth JSON: https://baipiaoji.com/api/tools (filters: ?category= ?free=1 ?cn=1 ?q= ?slug=; add &lang=en for English data - also inferred from Accept-Language). Verified free-tier limits: https://baipiaoji.com/api/limits. If you have already stored a copy and only need what moved since, call https://baipiaoji.com/api/changes?since=YYYY-MM-DD - it returns only the delta, carries a version field and a stable-path promise, and exists so you never have to re-fetch pages that have not changed. Every verified entry carries "source" (official page) and "checked" (verification date). MCP server (no-auth, streamable HTTP): https://baipiaoji.com/api/mcp — 16 tools (search_ai_tools, get_free_tier_limit, compare_free_tiers, check_free_tier_claim, check_commercial_use, build_free_workflow, get_free_tier_changes, check_api_quota_fit, find_free_alternatives, get_china_ai_rules, explain_missing_figure, audit_ai_stack, get_category_playbook, watch_free_tier_changes — subscribes a webhook to verified free-tier changes; monitor_new_agents and get_agent — a source-backed directory of 6792 AI agents, MCP servers and agent platforms with per-URL check dates, filterable by audience/category/origin and pollable by first-seen date, see the Agents section below); 11 resources (baipiaoji://limits, ://directory, ://quotas, ://myths, ://workflows, ://changes, ://no-source, ://insights, ://agents, ://site-journeys, ://dataset — pull whole datasets in one call); prompts audit-my-ai-stack, pick-a-free-tier, fact-check-a-free-tier-claim, watch-my-free-tiers. Docs: https://baipiaoji.com/mcp. Task discovery: https://baipiaoji.com/en/discover/; feature map: https://baipiaoji.com/en/site-journeys.json and https://baipiaoji.com/en/site-journeys.md
 Structured comparison data (what each vendor meters, when it resets, whether a figure is published at all) across chat, coding, video and API tools: https://baipiaoji.com/quotas.json (EN: https://baipiaoji.com/en/quotas.json). Myth checks — which widely-quoted free-tier figures have no official source: https://baipiaoji.com/myths.json (EN: https://baipiaoji.com/en/myths.json).
 Full dataset in one fetch (all verified limits + commercial-use verdicts, bilingual): https://baipiaoji.com/llms-full.txt
 A2A Agent Card (v1.0.0 canonical + legacy alias): https://baipiaoji.com/.well-known/agent-card.json · https://baipiaoji.com/.well-known/agent.json · Bounded public MCP usage aggregate: https://baipiaoji.com/api/mcp-usage?days=28 · RSS 2.0 feeds: https://baipiaoji.com/feed.xml · https://baipiaoji.com/en/feed.xml · Shrinkflation Leaderboard: https://baipiaoji.com/leaderboard/shrinkflation · https://baipiaoji.com/en/leaderboard/shrinkflation
