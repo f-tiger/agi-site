@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T15:22:42Z",
+ "generated": "2026-12-26T05:44:58Z",
  "status": "ok",
  "plan": "workers-free",
  "limit": 5000000,
@@ -10,130 +10,125 @@
  },
  "token_env": "CLOUDFLARE_API_TOKEN",
  "yesterday": {
-  "date": "2026-12-24",
-  "rows_read": 2361356,
-  "rows_written": 46646,
-  "read_queries": 23636,
-  "pct_of_limit": 47.2,
+  "date": "2026-12-25",
+  "rows_read": 1670747,
+  "rows_written": 47573,
+  "read_queries": 18731,
+  "pct_of_limit": 33.4,
   "by_db": {
-   "baipiaoji-hits": {
-    "rows_read": 813671,
-    "rows_written": 9298,
-    "read_queries": 14001
-   },
    "ecoback-events": {
-    "rows_read": 798870,
-    "rows_written": 12599,
-    "read_queries": 4882
+    "rows_read": 1036091,
+    "rows_written": 18550,
+    "read_queries": 6606
    },
    "agiscorecard-events": {
-    "rows_read": 485080,
-    "rows_written": 18886,
-    "read_queries": 3346
+    "rows_read": 302083,
+    "rows_written": 18054,
+    "read_queries": 3325
+   },
+   "baipiaoji-hits": {
+    "rows_read": 219925,
+    "rows_written": 8423,
+    "read_queries": 8490
    },
    "after35-events": {
-    "rows_read": 97277,
-    "rows_written": 438,
-    "read_queries": 826
-   },
-   "dollscout-events": {
-    "rows_read": 90588,
-    "rows_written": 822,
-    "read_queries": 545
+    "rows_read": 54930,
+    "rows_written": 9,
+    "read_queries": 90
    },
    "goldrush-events": {
-    "rows_read": 29332,
-    "rows_written": 155,
-    "read_queries": 8
+    "rows_read": 18002,
+    "rows_written": 524,
+    "read_queries": 5
    },
-   "sourceradar-events": {
-    "rows_read": 21414,
-    "rows_written": 1697,
-    "read_queries": 25
-   },
-   "gamesledger-events": {
-    "rows_read": 12911,
-    "rows_written": 413,
-    "read_queries": 2
+   "dollscout-events": {
+    "rows_read": 15223,
+    "rows_written": 693,
+    "read_queries": 206
    },
    "gridlings-events": {
-    "rows_read": 12213,
-    "rows_written": 2338,
+    "rows_read": 11237,
+    "rows_written": 24,
+    "read_queries": 1
+   },
+   "sourceradar-events": {
+    "rows_read": 6948,
+    "rows_written": 1262,
+    "read_queries": 7
+   },
+   "gamesledger-events": {
+    "rows_read": 6308,
+    "rows_written": 34,
     "read_queries": 1
    }
   }
  },
  "today": {
-  "date": "2026-12-25",
-  "hours_elapsed": 15.38,
-  "rows_read_so_far": 1069200,
-  "rows_written_so_far": 37417,
-  "read_queries_so_far": 14529,
-  "pace_rows_read": 1668633,
-  "pct_of_limit_at_pace": 33.4,
+  "date": "2026-12-26",
+  "hours_elapsed": 5.75,
+  "rows_read_so_far": 534420,
+  "rows_written_so_far": 10127,
+  "read_queries_so_far": 5248,
+  "pace_rows_read": 2230838,
+  "pct_of_limit_at_pace": 44.6,
   "by_db": {
    "ecoback-events": {
-    "rows_read": 662726,
-    "rows_written": 15759,
-    "read_queries": 5449
-   },
-   "agiscorecard-events": {
-    "rows_read": 253358,
-    "rows_written": 14043,
-    "read_queries": 2712
+    "rows_read": 268562,
+    "rows_written": 4312,
+    "read_queries": 1921
    },
    "baipiaoji-hits": {
-    "rows_read": 131725,
-    "rows_written": 6032,
-    "read_queries": 6216
+    "rows_read": 95782,
+    "rows_written": 1364,
+    "read_queries": 2290
    },
-   "dollscout-events": {
-    "rows_read": 11183,
-    "rows_written": 615,
-    "read_queries": 83
+   "agiscorecard-events": {
+    "rows_read": 77762,
+    "rows_written": 3911,
+    "read_queries": 864
    },
    "after35-events": {
-    "rows_read": 9863,
-    "rows_written": 9,
-    "read_queries": 69
+    "rows_read": 58883,
+    "rows_written": 11,
+    "read_queries": 100
    },
    "sourceradar-events": {
-    "rows_read": 339,
-    "rows_written": 903,
-    "read_queries": 0
+    "rows_read": 15015,
+    "rows_written": 474,
+    "read_queries": 16
    },
    "gridlings-events": {
-    "rows_read": 5,
-    "rows_written": 20,
-    "read_queries": 0
-   },
-   "goldrush-events": {
-    "rows_read": 1,
-    "rows_written": 4,
-    "read_queries": 0
+    "rows_read": 11000,
+    "rows_written": 0,
+    "read_queries": 1
    },
    "gamesledger-events": {
-    "rows_read": 0,
-    "rows_written": 32,
-    "read_queries": 0
+    "rows_read": 6121,
+    "rows_written": 6,
+    "read_queries": 1
+   },
+   "dollscout-events": {
+    "rows_read": 1295,
+    "rows_written": 49,
+    "read_queries": 55
    }
   }
  },
  "top3": [
   {
-   "db": "baipiaoji-hits",
-   "rows_read_yesterday": 813671,
-   "rows_read_today": 131725
-  },
-  {
    "db": "ecoback-events",
-   "rows_read_yesterday": 798870,
-   "rows_read_today": 662726
+   "rows_read_yesterday": 1036091,
+   "rows_read_today": 268562
   },
   {
    "db": "agiscorecard-events",
-   "rows_read_yesterday": 485080,
-   "rows_read_today": 253358
+   "rows_read_yesterday": 302083,
+   "rows_read_today": 77762
+  },
+  {
+   "db": "baipiaoji-hits",
+   "rows_read_yesterday": 219925,
+   "rows_read_today": 95782
   }
  ],
  "unknown_database_ids": [],
