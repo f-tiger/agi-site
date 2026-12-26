@@ -103,7 +103,7 @@ export async function onRequestGet(ctx) {
     ctx,
     async () => {
       const ready = await memberReady(siteEnv('tds',env)).catch(() => null);
-      return json(await paidLaundryReport(env.HITS,ready));
+      return json(await paidLaundryReport(env.HITS,ready,ctx.now));
     },
     globalThis.caches?.default,
     {
