@@ -93,6 +93,18 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         f'{"AGI 2027 倒计时 Widget →" if lang == "zh" else ("AGI 2027 カウントダウン Widget →" if lang == "ja" else "AGI 2027 Countdown Widget →")}</a>'
     )
 
+    if lang == "zh":
+        sr_demo_label = "1 键免输网址实测样本：tailwindcss.com ↗"
+    elif lang == "ja":
+        sr_demo_label = "URL入力不要の1クリック実測サンプル: tailwindcss.com ↗"
+    else:
+        sr_demo_label = "1-Click Live Teardown Demo: tailwindcss.com ↗"
+
+    demo_pill = (
+        '<a href="https://siteready.agiscorecard.com/check/tailwindcss.com?utm_source=agiscorecard&amp;utm_medium=article_bofu_demo" '
+        f'target="_blank" rel="noopener" data-siteready-cta="inline" style="{pill_secondary_style}">{sr_demo_label}</a>'
+    )
+
     if cluster == "compute_tariff":
         if lang == "zh":
             kicker = "供应链与 AI 基础设施实战工具 · 零注册免登录"
@@ -140,7 +152,8 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         pills = (
             f'<a href="{tt_href}" target="_blank" rel="noopener" data-matrix-bridge="tradetwin" '
             f'style="{pill_primary_style}">{tt_label}</a>'
-            '<a href="https://source.agiscorecard.com/tariff-shock-index" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
+            + demo_pill
+            + '<a href="https://source.agiscorecard.com/tariff-shock-index" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
             f'style="{pill_secondary_style}">{tsi_label}</a>'
             '<a href="https://source.agiscorecard.com/hts" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
             f'style="{pill_secondary_style}">{hts_label}</a>'
@@ -199,7 +212,8 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         pills = (
             '<a href="https://siteready.agiscorecard.com/vs/profound" target="_blank" '
             f'rel="noopener" data-siteready-cta="inline" style="{pill_primary_style}">{sr_vs_label}</a>'
-            '<a href="https://siteready.agiscorecard.com/woocommerce-ai-shopping-rescue" target="_blank" '
+            + demo_pill
+            + '<a href="https://siteready.agiscorecard.com/woocommerce-ai-shopping-rescue" target="_blank" '
             f'rel="noopener" data-siteready-cta="inline" style="{pill_secondary_style}">{sr_woo_label}</a>'
             '<a href="https://siteready.agiscorecard.com/benchmarks" target="_blank" '
             f'rel="noopener" data-siteready-cta="inline" style="{pill_secondary_style}">{ds_label}</a>'

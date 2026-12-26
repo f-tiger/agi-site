@@ -305,13 +305,15 @@ export function deriveSiteReadyGtm(row, { configured = true, error = null } = {}
 }
 
 /**
- * Fetches `gtm_autonomy_state` (singleton_id=1) from the SiteReady EU D1 database (`ecoback-events` / `DB_EU`).
- * Gracefully degrades if the table is absent or the query errors so the CMO loop never crashes.
+ * Fetches `gtm_autonomy_state` (singleton_id=1) from the SiteReady EU D1 database (`ecoback-events` / `DB_EU`),
+ * falling back to the zero-PII edge endpoint `/api/public/gtm-health` when the Cloudflare REST token
+ * is scoped solely to `bpj-directory` (`D1 HTTP 403`). Gracefully degrades so the CMO loop never crashes.
  */
 export async function collectSiteReadyGtmState({
   accountId = DEFAULT_ACCOUNT_ID,
   databaseId = DEFAULT_SITEREADY_EU_D1_ID,
   cfApiToken = '',
+  publicHealthUrl = 'https://siteready.agiscorecard.com/api/public/gtm-health',
   fetchImpl = fetch,
 } = {}) {
   if (!cfApiToken) {
@@ -327,6 +329,42 @@ export async function collectSiteReadyGtmState({
     });
     return deriveSiteReadyGtm(rows[0] || null, { configured: true });
   } catch (err) {
+    if (publicHealthUrl) {
+      try {
+        const healthRes = await fetchImpl(publicHealthUrl, {
+          method: 'GET',
+          headers: {
+            Accept: 'application/json',
+            'User-Agent': 'FleetAnalyticsProbe/1.0',
+          },
+          signal: AbortSignal.timeout(10000),
+        });
+        if (healthRes.ok) {
+          const healthJson = await healthRes.json();
+          if (healthJson && typeof healthJson === 'object' && healthJson.ok === true) {
+            const base = deriveSiteReadyGtm(healthJson, { configured: true });
+            return {
+              ...base,
+              source: 'edge_public_gtm_health',
+              ...(typeof healthJson.queued_count === 'number'
+                ? { queuedCount: healthJson.queued_count }
+                : {}),
+              ...(typeof healthJson.sent_count === 'number'
+                ? { sentCount: healthJson.sent_count }
+                : {}),
+              ...(typeof healthJson.total_leads === 'number'
+                ? { totalLeads: healthJson.total_leads }
+                : {}),
+              ...(typeof healthJson.warm_visited_count === 'number'
+                ? { warmVisitedCount: healthJson.warm_visited_count }
+                : {}),
+            };
+          }
+        }
+      } catch {
+        // Fall through to structured gtm_autonomy_state_unavailable degradation
+      }
+    }
     return deriveSiteReadyGtm(null, {
       configured: true,
       error: err?.message ? `gtm_autonomy_state_unavailable:${String(err.message).slice(0, 80)}` : 'gtm_autonomy_state_unavailable',

@@ -49,9 +49,18 @@ jobs:
           python3 tools/fleet/opc_chairman_20min_ammo.py --selftest
           python3 tools/fleet/opc_chairman_20min_ammo.py --live-scan --auto-indexnow --write || python3 tools/fleet/opc_chairman_20min_ammo.py --offline --write
 
-      - name: Commit refreshed GA4-First v2 daily operator truth & 20-min ammo pack [skip ci]
+      - name: Reconcile daily OKR ledger, CRO/COO anti-Goodhart scorecard, and CRO ops funnel review
         run: |
-          TRACKED="data/opc-ga4-truth.json docs/opc-ga4-truth.md data/community-combat-digest.json docs/opc-community-combat-card.md data/opc-chairman-20min-ammo.json docs/opc-chairman-daily-20min-ammo.md"
+          python3 tools/fleet/opc_okr_reconcile.py --selftest
+          python3 tools/fleet/opc_okr_reconcile.py --write
+          python3 tools/fleet/opc_cro_coo_scorecard.py --selftest
+          python3 tools/fleet/opc_cro_coo_scorecard.py --write
+          python3 tools/fleet/opc_cro_ops_audit.py --selftest
+          python3 tools/fleet/opc_cro_ops_audit.py --write
+
+      - name: Commit refreshed GA4-First v2 daily operator truth, OKR ledger & 20-min ammo pack [skip ci]
+        run: |
+          TRACKED="data/opc-ga4-truth.json docs/opc-ga4-truth.md data/community-combat-digest.json docs/opc-community-combat-card.md data/opc-chairman-20min-ammo.json docs/opc-chairman-daily-20min-ammo.md data/opc-okr-ledger.json data/opc-cro-coo-scorecard.json docs/opc-cro-coo-scorecard.md data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md"
           if [ -z "$(git status --porcelain -- $TRACKED)" ]; then
             echo "No GA4 truth or ammo diff to commit."
             exit 0
