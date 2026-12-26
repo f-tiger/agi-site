@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T06:02:00.685Z",
+  "generatedAt": "2026-12-26T11:42:40.664Z",
   "creem": {
     "configured": true,
     "error": null,
@@ -42,13 +42,13 @@
     "submissions": {
       "last24h": "live_edge",
       "last7d": "live_edge",
-      "totalReal": 1005,
+      "totalReal": 1008,
       "sTierUnsentReady": 191
     },
     "submitFunnel7d": {
-      "submitPostViews": 82,
+      "submitPostViews": 85,
       "statusLookupViews": 0,
-      "vendorCardViews": 82,
+      "vendorCardViews": 85,
       "livePreflightScans": 0,
       "siteReadyClicks": 0,
       "badgeVerifiedCount": 0,
@@ -65,15 +65,15 @@
       "bpjWeb3PaidOrders": 0
     },
     "siteReadyMcp7d": {
-      "externalUnverifiedCalls": 1969,
-      "handshakeAndListCalls": 1750,
+      "externalUnverifiedCalls": 2046,
+      "handshakeAndListCalls": 1819,
       "actualAuditToolCalls": 67,
-      "unsupportedMethodCalls": 152,
-      "ciProbeCallsExcluded": 2706,
+      "unsupportedMethodCalls": 160,
+      "ciProbeCallsExcluded": 2822,
       "byTool": {
-        "initialize": 968,
-        "tools/list": 782,
-        "unsupported_method": 152,
+        "initialize": 1005,
+        "tools/list": 814,
+        "unsupported_method": 160,
         "get_fix_pack_options": 20,
         "audit_site_readiness": 16,
         "query_agentic_hardware_catalog": 9,
@@ -82,9 +82,9 @@
         "generate_german_bfsg_accessibility_statement": 5
       },
       "byClientSignal": {
-        "unknown": 1735,
-        "user_agent:python_runtime": 144,
-        "user_agent:node_runtime": 77,
+        "unknown": 1802,
+        "user_agent:python_runtime": 152,
+        "user_agent:node_runtime": 79,
         "client_info:mcp_sdk": 4,
         "user_agent:browser_runtime": 7,
         "user_agent:mcp_sdk": 2
@@ -93,7 +93,7 @@
     "siteReadyWeb7d": {
       "cleanSinceDayUtc": "2026-12-12",
       "externalScansOk": 0,
-      "externalCheckoutStartsOk": 0,
+      "externalCheckoutStartsOk": 5,
       "externalCheckoutErrors": 0,
       "externalUnlocksOk": 0,
       "emailS30Events": 0,
@@ -106,11 +106,11 @@
     "pauseReason": null,
     "warmupStartedAt": "2026-12-10T17:09:42.089Z",
     "sentRolling50": 50,
-    "bouncedRolling50": 2,
-    "hardBounceRatePct": 4,
+    "bouncedRolling50": 3,
+    "hardBounceRatePct": 6,
     "complaintsTotal": 1,
     "complaintRate14dPct": null,
-    "updatedAt": "2026-12-26T05:26:09.009Z",
+    "updatedAt": "2026-12-26T07:00:42.961Z",
     "source": "edge_public_gtm_health"
   },
   "railHealth": {
@@ -144,7 +144,7 @@
     "campaignSent": 30,
     "emailS30Conversions": 0,
     "alreadySentTotal": 105,
-    "remainingSTier": 19
+    "remainingSTier": 20
   },
   "actionsExecuted": [],
   "cmoDiagnosis": "OUTREACH CIRCUIT BREAKER TRIPPED (pilot_990_v2_fasttrack reached 30 sent with 0 email_s30 conversions): Sending halted to protect remaining S-Tier founder pool; review subject & offer before resuming."
