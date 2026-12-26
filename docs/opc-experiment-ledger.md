@@ -1,6 +1,6 @@
 # OPC Closed-Loop Experiment Attribution Ledger (`T+1 / T+3 / T+7`)
 
-- **Generated (UTC)**: `2026-12-26T07:25:19Z`
+- **Generated (UTC)**: `2026-12-26T07:38:11Z`
 - **Isolation Contract**: Stored strictly in `data/opc-experiment-ledger.jsonl` (zero coupling to `data/opc-eval/results/bet-outcomes.jsonl`).
 - **Total Campaigns**: `28` | **Due T+7**: `0` | **Graded Due T+7**: `0` (`100.0%` closure)
 - **Verdicts**: `WIN=0` · `FLAT=0` · `KILL=0` · `PENDING=28`
