@@ -16,7 +16,7 @@ name: Fleet heartbeat
 
 on:
   schedule:
-    - cron: "0 8 * * *"   # 每日 08:00 UTC = 16:00 北京,晚于所有站点的部署窗口
+    - cron: "30 8 * * *"   # 每日 08:30 UTC = 16:30 北京,晚于晨间 04:15-06:15 真相与看门狗窗口 (>=8.5h D1 稳态)
   workflow_dispatch: {}
 
 concurrency:

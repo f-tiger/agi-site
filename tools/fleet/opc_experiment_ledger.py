@@ -363,7 +363,8 @@ def _extract_observed_metrics(record: dict[str, Any], telemetry: dict[str, Any])
     eid = ENGINE_ALIAS_MAP.get(str(record.get("engine_site") or ""), str(record.get("engine_site") or ""))
     target = str(record.get("target_url_or_asset") or "").strip()
 
-    # Exposure metric (external 7d human sessions, with cookieless SiteReady fusion)
+    # Exposure metric (page-exact first when page breakdown exists; shared engine pool tagged for 1/N conservation)
+    attribution_scope = "ENGINE_SHARED_POOL"
     if eid == "FLEET":
         fd = ga4.get("fleet_diagnostics") if isinstance(ga4.get("fleet_diagnostics"), dict) else {}
         ext_7d = _safe_nonneg_float(fd.get("curr_7d_fleet_external_engaged"), 0.0)
@@ -376,11 +377,21 @@ def _extract_observed_metrics(record: dict[str, Any], telemetry: dict[str, Any])
             sr_audit_7d_est = _safe_nonneg_float(e2_ev.get("sr_audit_viewed"), 0.0) / 4.0
             sr_scans_d1 = _safe_nonneg_float(((d1.get("siteReadyWeb7d") or {}).get("externalScansOk")), 0.0)
             ext_7d = max(ext_7d, e2_users_7d, sr_audit_7d_est, sr_scans_d1)
-        elif target:
-            # Match normalized target path against sprouting 7d URLs without root "/" or "" substring false positives
-            target_path = _normalize_target_path(target)
-            if target_path:
-                for pg in g_eng.get("sprouting_external_pages_7d") or []:
+
+        target_path = _normalize_target_path(target) if target else None
+        is_offsite_target = bool(
+            target
+            and re.search(r"(?:github\.com|npmjs\.com|youtube\.com|youtu\.be|n8n\.io|smithery|glama)", target, re.I)
+        )
+        page_lists = [
+            g_eng.get(k)
+            for k in ("sprouting_external_pages_7d", "top_external_pages_7d", "top_pages_28d")
+            if isinstance(g_eng.get(k), list) and len(g_eng.get(k)) > 0
+        ]
+        if target_path and not is_offsite_target and page_lists:
+            matched_ext: float | None = None
+            for plist in page_lists:
+                for pg in plist or []:
                     if not isinstance(pg, dict):
                         continue
                     raw_pg = str(pg.get("page_path") or "").strip()
@@ -395,7 +406,15 @@ def _extract_observed_metrics(record: dict[str, Any], telemetry: dict[str, Any])
                     else:
                         matched_path = target_path == pg_norm or target_path.startswith(pg_norm + "/")
                     if matched_path:
-                        ext_7d = max(ext_7d, _safe_nonneg_float(pg.get("ext_engaged_7d") or pg.get("ext_users_7d"), 0.0))
+                        val = _safe_nonneg_float(pg.get("ext_engaged_7d") or pg.get("ext_users_7d"), 0.0)
+                        matched_ext = val if matched_ext is None else max(matched_ext, val)
+            # When live GA4 has page-level lists and target is a non-root on-site subpage, never leak sitewide traffic onto 0-hit subpages!
+            if matched_ext is not None:
+                ext_7d = matched_ext
+                attribution_scope = "PAGE_EXACT"
+            elif target_path != "/":
+                ext_7d = 0.0
+                attribution_scope = "PAGE_EXACT"
 
     # Verified conversion & protocol stock deltas
     sr_paid = _safe_nonneg_float((creem_parts.get("siteready_core") or {}).get("paidOrders"), 0.0) + _safe_nonneg_float(
@@ -439,6 +458,7 @@ def _extract_observed_metrics(record: dict[str, Any], telemetry: dict[str, Any])
         "verified_ide_calls_7d": round(ide_calls, 2),
         "badge_verified_7d": round(bpj_badges, 2),
         "paid_orders_7d": round(paid, 2),
+        "attribution_scope": attribution_scope,
     }
 
 
@@ -448,23 +468,43 @@ def grade_due_experiments(
     *,
     now_utc: dt.datetime | None = None,
 ) -> list[dict[str, Any]]:
-    """Deterministically populates T+1 (24h), T+3 (72h), and T+7 (168h) WIN/FLAT/KILL verdicts."""
+    """Deterministically populates T+1 (24h), T+3 (72h), and T+7 (168h) WIN/FLAT/KILL verdicts with 1/N shared-pool conservation."""
     now = (now_utc or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).replace(microsecond=0)
     now_iso = now.isoformat().replace("+00:00", "Z")
     graded: list[dict[str, Any]] = []
 
-    for raw in records:
-        rec = normalize_and_validate_record(raw, now_utc=now)
+    norm_records = [normalize_and_validate_record(raw, now_utc=now) for raw in records]
+    obs_by_idx = [_extract_observed_metrics(rec, telemetry) for rec in norm_records]
+
+    # Count concurrent active campaigns sharing unattributed engine-wide pools within trailing 14d
+    shared_pool_counts: dict[str, int] = {}
+    for rec, obs in zip(norm_records, obs_by_idx):
+        shipped = _parse_iso_utc(rec["shipped_utc"])
+        if shipped is None:
+            continue
+        age_h = (now - shipped).total_seconds() / 3600.0
+        if 0.0 <= age_h <= 336.0 and obs.get("attribution_scope") == "ENGINE_SHARED_POOL":
+            eid = ENGINE_ALIAS_MAP.get(str(rec.get("engine_site") or ""), str(rec.get("engine_site") or ""))
+            shared_pool_counts[eid] = shared_pool_counts.get(eid, 0) + 1
+
+    for rec, obs in zip(norm_records, obs_by_idx):
         shipped = _parse_iso_utc(rec["shipped_utc"])
         if shipped is None:
             graded.append(rec)
             continue
 
         elapsed_h = round(max(0.0, (now - shipped).total_seconds() / 3600.0), 2)
-        obs = _extract_observed_metrics(rec, telemetry)
+        eid = ENGINE_ALIAS_MAP.get(str(rec.get("engine_site") or ""), str(rec.get("engine_site") or ""))
+        n_shared = shared_pool_counts.get(eid, 1) if obs.get("attribution_scope") == "ENGINE_SHARED_POOL" else 1
+
         base = rec["baseline_t0"]
         base_exp = float(base.get("external_engaged_7d") or 0.0)
-        obs_exp = float(obs["external_engaged_7d"])
+        raw_obs_exp = float(obs["external_engaged_7d"])
+        if n_shared >= 2 and raw_obs_exp > base_exp:
+            obs_exp = round(base_exp + (raw_obs_exp - base_exp) / float(n_shared), 2)
+        else:
+            obs_exp = raw_obs_exp
+
         base_conv = max(
             float(base.get("verified_conversions_7d") or 0.0),
             float(base.get("badge_verified_7d") or 0.0)
@@ -479,6 +519,7 @@ def grade_due_experiments(
         else:
             lift_pct = 100.0 if obs_exp > 0.0 else 0.0
 
+        unattributed_multi_share = bool(n_shared >= 2 and conv_delta <= 0.0)
         chk = dict(rec["checkpoints"])
 
         if elapsed_h >= 24.0 and chk.get("t1") is None:
@@ -491,6 +532,14 @@ def grade_due_experiments(
             }
 
         if elapsed_h >= 72.0 and chk.get("t3") is None:
+            if unattributed_multi_share and obs_exp > 0:
+                early_sig = "UNATTRIBUTED_SHARED_POOL"
+            elif lift_pct >= 15.0 or conv_delta >= 1.0:
+                early_sig = "PROMISING"
+            elif obs_exp > 0:
+                early_sig = "FLAT"
+            else:
+                early_sig = "ZERO_SIGNAL"
             chk["t3"] = {
                 "checked_utc": now_iso,
                 "elapsed_hours": elapsed_h,
@@ -498,11 +547,11 @@ def grade_due_experiments(
                 "observed_conversions_7d": obs_conv,
                 "exposure_lift_pct": lift_pct,
                 "conversion_delta": conv_delta,
-                "early_signal": "PROMISING" if (lift_pct >= 15.0 or conv_delta >= 1.0) else ("FLAT" if obs_exp > 0 else "ZERO_SIGNAL"),
+                "early_signal": early_sig,
             }
 
         if elapsed_h >= 168.0 and (chk.get("t7") is None or rec["verdict"] == "PENDING"):
-            if conv_delta >= 1.0 or (obs_exp > 0.0 and lift_pct >= 25.0):
+            if conv_delta >= 1.0 or (not unattributed_multi_share and obs_exp > 0.0 and lift_pct >= 25.0):
                 verdict = "WIN"
                 action = "SCALE"
                 reason = (
@@ -519,9 +568,10 @@ def grade_due_experiments(
             else:
                 verdict = "FLAT"
                 action = "ITERATE_ONCE"
+                share_note = f" [shared_pool_partition=1/{n_shared}, 0_conversions]" if unattributed_multi_share else ""
                 reason = (
-                    f"T+7 FLAT: exposure_lift={lift_pct:+.1f}% (< +25% bar) with conv_delta={conv_delta:+g} "
-                    f"and positive exposures ({obs_exp:g})."
+                    f"T+7 FLAT: exposure_lift={lift_pct:+.1f}% (< +25% bar or shared unattributed pool) with conv_delta={conv_delta:+g} "
+                    f"and positive exposures ({obs_exp:g}).{share_note}"
                 )
             chk["t7"] = {
                 "checked_utc": now_iso,

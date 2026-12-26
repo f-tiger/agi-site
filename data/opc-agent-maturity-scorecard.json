@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-26T11:56:57Z",
+  "maturity_level": "L3",
+  "maturity_label": "Disciplined Closed-Loop Growth System",
+  "raw_score": 69.2,
+  "score_ceiling": 74.9,
+  "level_ceiling": "L3",
+  "final_score": 69.2,
+  "caps_triggered": [
+    "CAP_L3_ZERO_VERIFIED_REVENUE_30D"
+  ],
+  "action_mode_current": "MODE_FULL_SURGERY",
+  "commercial_truth_snapshot": {
+    "cash_30d_verified_usd": 0.0,
+    "creem_paid_orders": 0,
+    "de_direct_orders": 0,
+    "us_orders": 0,
+    "fleet_external_engaged_7d": 37.0,
+    "fleet_external_engaged_per_day": 5.29,
+    "mid_funnel_intent_index_7d": 0.6,
+    "unassigned_engaged_share_pct": 65.9,
+    "overdue_open_bets": [],
+    "empirical_pass_pow_7": 0.0199
+  },
+  "dimensions": {
+    "D1_data_truth_and_causal_ordering": {
+      "score": 14.0,
+      "max": 15.0,
+      "sub": {
+        "d1a_fresh_perception_and_cron": 6.0,
+        "d1b_causal_timestamp_order": 5.0,
+        "d1c_actor_attribution_hygiene": 3.0
+      }
+    },
+    "D2_true_chamber_autonomy": {
+      "score": 11.0,
+      "max": 15.0,
+      "sub": {
+        "d2a_zero_timestamp_forgery": 7.0,
+        "d2b_dual_track_sla_honesty": 4.0,
+        "timestamp_spoofing_detected": false
+      }
+    },
+    "D3_anti_idle_spin_efficiency": {
+      "score": 18.5,
+      "max": 20.0,
+      "sub": {
+        "d3a_split_brain_and_watermarks": 6.0,
+        "d3b_famine_onsite_lock_compliance": 8.0,
+        "d3c_offsite_acquisition_ratio": 4.5,
+        "onsite_unpowered_commits_7d": 0
+      }
+    },
+    "D4_closed_loop_experiment_hygiene": {
+      "score": 15.0,
+      "max": 15.0,
+      "sub": {
+        "d4a_zero_overdue_bets": 6.0,
+        "d4b_checkpoint_and_kill_closure": 5.0,
+        "d4c_statistical_power_honesty": 4.0
+      }
+    },
+    "D5_commercial_funnel_and_cash": {
+      "score": 1.62,
+      "max": 20.0,
+      "sub": {
+        "d5a_external_engaged_traffic": 1.32,
+        "d5b_mid_funnel_buyer_intent": 0.3,
+        "d5c_settled_verified_cash": 0.0
+      }
+    },
+    "D6_constitutional_and_pass_pow_k": {
+      "score": 9.1,
+      "max": 15.0,
+      "sub": {
+        "d6a_offline_eval_and_ratchets": 4.0,
+        "d6b_live_rails_and_ux_p0": 5.0,
+        "d6c_empirical_pass_pow_7": 0.1
+      }
+    }
+  },
+  "next_level_unlock_blockers": [
+    "Close first verified external paid order / affiliate commission (`Cash_30d > $0`) to unlock `L4 (75+)` ceiling.",
+    "Scale denoised external engaged sessions from `37/7d` to `>= 140/7d` (`>=20/day`) via off-site `DR 90+` wedges.",
+    "Reduce GA4 `(unassigned imported)` attribution blind-spot from `65.9%` to `<= 25%`."
+  ]
+}

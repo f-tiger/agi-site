@@ -2514,7 +2514,9 @@
    "win": "「物理天花板」页型(一个除法说清营销与批评为什么都对)在取暖簇也接得住读者 → 同法补下一个同形状词(先查 DE-QUEUE 读数)",
    "lose": "④ 成立但 ①<2 且 ②<8 → 该词 1,7 的量级对本站太薄,取暖簇不再按 rising 行补小词,只按 5 年峰值 ≥5 的词补;④ 不成立 → insufficient(发现面问题,见 eco-new-page-discovery-1020)",
    "source": "sites/getecoback/CLAUDE.md「按谷歌趋势补冬季品类(2026-09-27)」",
-   "status": "open"
+   "status": "insufficient",
+   "settled": "2026-12-26",
+   "reading": "Closed 28d 2026-11-28..12-25 GA4 v2: ① search+AI=2 (bing 1u + chatgpt.com 1u, ④ bing indexed=true), ② human_pv=2 (<20 win), ③ watt_calc=0 (<3); thin micro-keyword expansion halted under E1 15% keepalive"
   },
   {
    "id": "agi-opinion-exposure-0926",
@@ -2958,8 +2960,10 @@
    "win": "用 Creem 信用卡/Apple Pay 替代纯 BSC USDT 结账壁垒并补齐 31-SKU 即时下载 JSON+CSV 情报包，把 ChatGPT/Bing 商业意图访客转化为真实美元收入",
    "lose": "若 14 天内 /packs 与 /tradetwin 真人曝光 >= 50 但 0 结账拉起，复盘首屏样例预览深度与 $29/$39 价值主张",
    "source": "sites/buysomething/worker.js; sites/buysomething/tools/gen_idea_packs.py; tools/cmo-monitor/run_cmo_loop.mjs",
-   "status": "open",
-   "t0_2026-12-18": "Creem Live 双商品已建并生效（prod_4ZO9peMeuljWapzBTvjLpa $39 TradeTwin + prod_3B8Y0pHvBSRI0Thk0Kmcm8 $29 Pack），31-SKU 2026-W51 情报包已生成，deploy-buysomething 自动同步 Creem Worker 密钥；基线 buysomething paidOrders=0"
+   "status": "insufficient",
+   "t0_2026-12-18": "Creem Live 双商品已建并生效（prod_4ZO9peMeuljWapzBTvjLpa $39 TradeTwin + prod_3B8Y0pHvBSRI0Thk0Kmcm8 $29 Pack），31-SKU 2026-W51 情报包已生成，deploy-buysomething 自动同步 Creem Worker 密钥；基线 buysomething paidOrders=0",
+   "settled": "2026-12-26",
+   "reading": "Sequential PPoS < 0.08 early-stop futility under E4 5% traffic famine (7d ext_engaged=1, Creem paidOrders=0); retired to stop 5-way unattributed bet sprawl per Iron Law 7"
   },
   {
    "id": "v27-bpj-search-recovery-1231",
@@ -3018,8 +3022,10 @@
    "win": "Placing direct $29 Pack (#buyBtn), free sample-2026-W51.csv, and $39 TradeTwin CTAs inside the product modal converts 269.0s ChatGPT-referred visitors without leaving the card modal dead-end",
    "lose": "If modal CTR remains < 10% across >= 20 modal opens, embed an inline 1-click Creem card preview & HTS rate snippet directly inside the modal CTA block",
    "source": "sites/buysomething/site/app.js:271; sites/buysomething/worker.js:21",
-   "status": "open",
-   "t0_2026-12-18": "De-noised 28d GA4: source.agiscorecard.com 10 users avg 166.4s (60% from chatgpt.com avg 269.0s); D1 baseline pick_open=15 -> out_click=0; shipped 3-button modal CTA in app.js with checkout_quote_click telemetry"
+   "status": "insufficient",
+   "t0_2026-12-18": "De-noised 28d GA4: source.agiscorecard.com 10 users avg 166.4s (60% from chatgpt.com avg 269.0s); D1 baseline pick_open=15 -> out_click=0; shipped 3-button modal CTA in app.js with checkout_quote_click telemetry",
+   "settled": "2026-12-26",
+   "reading": "Sequential PPoS < 0.08 early-stop futility under E4 5% traffic famine (7d ext_engaged=1, Creem paidOrders=0); retired to stop 5-way unattributed bet sprawl per Iron Law 7"
   },
   {
    "id": "cro-eco-go-hub-sync-and-dp-0101",
@@ -3066,8 +3072,10 @@
    "win": "Solidify GENE_E4_MODAL_INLINE_CREEM_CHECKOUT (per-SKU HTS/Section 301 duty & net-margin proof + 0-hop server-side Creem 302 checkout) across all SourceRadar SKU calculators",
    "lose": "If >= 20 modal opens yield 0 direct Creem checkout launches, auto-rollback modal CTA layout via opc_rsi_evolution.py and test single-SKU micro-pack unlock pricing",
    "source": "sites/buysomething/site/app.js:183; sites/buysomething/worker.js:687; tools/fleet/opc_rsi_evolution.py:1",
-   "status": "open",
-   "t0_2026-12-19": "V33.1 RSI Cycle #1 (surgeon-sourceradar-inline-checkout): baseline 28d pick_open=15 (269.0s ChatGPT importers), Creem paid=$0.00; wired live per-SKU duty/margin proof + 1-click /api/creem/checkout?sku=pack ($29) & ?sku=tradetwin ($39) inside openModal() (210/210 TradeTwin assertions pass)"
+   "status": "insufficient",
+   "t0_2026-12-19": "V33.1 RSI Cycle #1 (surgeon-sourceradar-inline-checkout): baseline 28d pick_open=15 (269.0s ChatGPT importers), Creem paid=$0.00; wired live per-SKU duty/margin proof + 1-click /api/creem/checkout?sku=pack ($29) & ?sku=tradetwin ($39) inside openModal() (210/210 TradeTwin assertions pass)",
+   "settled": "2026-12-26",
+   "reading": "Sequential PPoS < 0.08 early-stop futility under E4 5% traffic famine (7d ext_engaged=1, Creem paidOrders=0); retired to stop 5-way unattributed bet sprawl per Iron Law 7"
   },
   {
    "id": "v33-rsi-e1-priority-dp-and-hub-bridge-0102",
@@ -3126,8 +3134,10 @@
    "win": "Keep 0-hop static Creem checkout + HTS real-rate calculator + CIDR-verified AI fetcher allowlist as default pattern across future data-tool pages",
    "lose": "If >= 30 human /hts/* + /packs exposures yield 0 creem_checkout_click, test lower $9.90 single-SKU duty dossier tripwire on top-clicked veg-chopper/led-mask pages",
    "source": "sites/buysomething/site/packs.html:39; sites/buysomething/tools/gen_hts_teardowns.py:1; sites/buysomething/worker.js:687; sites/buysomething/site/robots.txt:3",
-   "status": "open",
-   "t0_2026-12-19": "MOSS-CEO 2026-12-19 surgery (surgeon-sourceradar-inline-checkout + Red-Team PASS): packs.html static 0-hop Creem button, 20 HTS pages with real parsed USITC rates + CSV sample CTA + footer + 360px stacked table cards, 4 crawl bridges + top nav links, human-only Creem API/click gating (0 crawler API calls), robots.txt Disallow /api/creem/, and agiscorecard.com/baipiaoji.com WAF Rule 01 CIDR-verified Perplexity-User/Claude-SearchBot/Claude-User parity"
+   "status": "insufficient",
+   "t0_2026-12-19": "MOSS-CEO 2026-12-19 surgery (surgeon-sourceradar-inline-checkout + Red-Team PASS): packs.html static 0-hop Creem button, 20 HTS pages with real parsed USITC rates + CSV sample CTA + footer + 360px stacked table cards, 4 crawl bridges + top nav links, human-only Creem API/click gating (0 crawler API calls), robots.txt Disallow /api/creem/, and agiscorecard.com/baipiaoji.com WAF Rule 01 CIDR-verified Perplexity-User/Claude-SearchBot/Claude-User parity",
+   "settled": "2026-12-26",
+   "reading": "Sequential PPoS < 0.08 early-stop futility under E4 5% traffic famine (7d ext_engaged=1, Creem paidOrders=0); retired to stop 5-way unattributed bet sprawl per Iron Law 7"
   },
   {
    "id": "cro-2026-12-19-e4-q1688-dataset-geo-0102",
@@ -3138,8 +3148,10 @@
    "win": "Solidify full Dataset JSON-LD + sample CSV + 31/31 cnKeyword + 20 /hts/* tear-down + 0-hop Creem cross-link graph as weekly auto-refreshed default in deploy-buysomething.yml",
    "lose": "If >= 30 human exposures yield 0 checkout clicks and < 2 bridge clicks, test single-SKU $9.90 tariff dossier tripwire inline on top-viewed /hts/* pages",
    "source": "sites/buysomething/tools/gen_idea_packs.py:1; sites/buysomething/tools/gen_hts_teardowns.py:1; sites/buysomething/tools/gen_margin_page.py:1; .github/workflows/deploy-buysomething.yml:71",
-   "status": "open",
-   "t0_2026-12-19": "07:00 Morning CRO (surgeon-sourceradar-inline-checkout + redteam-gatekeeper PASS after 8-digit HTS fix): fixed silent empty q1688 bug (0/31 -> 31/31 from cnKeyword), stripped 10-digit HTS leaks from sample.json/2026-W51.json, expanded hts-crawl-bridge to 6 hubs incl. EN/ZH tradetwin, added Dataset JSON-LD + sample CSV + 0-hop Creem links on /sourcing-margins & /packs, wired deploy-buysomething.yml weekly CSV/HTS refresh (73/73 MCP + 211/211 TradeTwin + 12/12 pack selftests pass)"
+   "status": "insufficient",
+   "t0_2026-12-19": "07:00 Morning CRO (surgeon-sourceradar-inline-checkout + redteam-gatekeeper PASS after 8-digit HTS fix): fixed silent empty q1688 bug (0/31 -> 31/31 from cnKeyword), stripped 10-digit HTS leaks from sample.json/2026-W51.json, expanded hts-crawl-bridge to 6 hubs incl. EN/ZH tradetwin, added Dataset JSON-LD + sample CSV + 0-hop Creem links on /sourcing-margins & /packs, wired deploy-buysomething.yml weekly CSV/HTS refresh (73/73 MCP + 211/211 TradeTwin + 12/12 pack selftests pass)",
+   "settled": "2026-12-26",
+   "reading": "Sequential PPoS < 0.08 early-stop futility under E4 5% traffic famine (7d ext_engaged=1, Creem paidOrders=0); retired to stop 5-way unattributed bet sprawl per Iron Law 7"
   },
   {
    "id": "cro-2026-12-19-e3-tds-quickshop-0102",

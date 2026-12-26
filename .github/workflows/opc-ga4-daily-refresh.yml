@@ -49,7 +49,7 @@ jobs:
           python3 tools/fleet/opc_chairman_20min_ammo.py --selftest
           python3 tools/fleet/opc_chairman_20min_ammo.py --live-scan --auto-indexnow --write || python3 tools/fleet/opc_chairman_20min_ammo.py --offline --write
 
-      - name: Reconcile daily master-run heartbeat, OKR ledger, CRO/COO scorecard, and CRO ops review
+      - name: Reconcile daily master-run cloud heartbeat and OKR ledger
         run: |
           python3 - <<'PY'
           import datetime as dt, json, pathlib
@@ -66,8 +66,9 @@ jobs:
               "repo_ok": True,
               "pushed": True,
               "via": "opc-ga4-daily-refresh",
-              "blocks": "GA4v2-Truth,Community-Digest,Chairman-20m-Ammo,Auto-IndexNow,OKR-CRO-Reconcile",
-              "note": "Daily 04:15 UTC zero-AI operator loop refreshed GA4 v2 truth, community digest, 20m breakout ammo + IndexNow, and reconciled OKR & Anti-Goodhart CRO scorecards while remote LLM triggers remain paused.",
+              "actor_type": "cloud_autopilot",
+              "blocks": "GA4v2-Truth,Community-Digest,Chairman-20m-Ammo,Auto-IndexNow,OKR-Reconcile",
+              "note": "Daily 04:15 UTC deterministic cloud perception loop refreshed GA4 v2 truth, community digest, 20m breakout ammo + IndexNow, and OKR ledger (never counted as 07:00 LLM Operations House run).",
           })
           doc["runs"] = runs
           p.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -76,14 +77,10 @@ jobs:
           python3 tools/fleet/check_master_run.py
           python3 tools/fleet/opc_okr_reconcile.py --selftest
           python3 tools/fleet/opc_okr_reconcile.py --write
-          python3 tools/fleet/opc_cro_coo_scorecard.py --selftest
-          python3 tools/fleet/opc_cro_coo_scorecard.py --write
-          python3 tools/fleet/opc_cro_ops_audit.py --selftest
-          python3 tools/fleet/opc_cro_ops_audit.py --write
 
       - name: Commit refreshed GA4-First v2 daily operator truth, OKR ledger & 20-min ammo pack [skip ci]
         run: |
-          TRACKED="data/fleet-master-run.json data/opc-ga4-truth.json docs/opc-ga4-truth.md data/community-combat-digest.json docs/opc-community-combat-card.md data/opc-chairman-20min-ammo.json docs/opc-chairman-daily-20min-ammo.md data/opc-okr-ledger.json data/opc-cro-coo-scorecard.json docs/opc-cro-coo-scorecard.md data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md"
+          TRACKED="data/fleet-master-run.json data/opc-ga4-truth.json docs/opc-ga4-truth.md data/community-combat-digest.json docs/opc-community-combat-card.md data/opc-chairman-20min-ammo.json docs/opc-chairman-daily-20min-ammo.md data/opc-okr-ledger.json"
           if [ -z "$(git status --porcelain -- $TRACKED)" ]; then
             echo "No GA4 truth or ammo diff to commit."
             exit 0

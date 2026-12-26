@@ -146,9 +146,14 @@ FORBIDDEN_CEO_CODE_DELEGATION_PAT = re.compile(
     re.I,
 )
 
-BOT_AUTHOR_PAT = re.compile(r"github-actions\[bot\]|\AClaude\Z", re.I)
+BOT_AUTHOR_PAT = re.compile(
+    r"github-actions\[bot\]|\[bot\]\Z|(?:^|[-_])bot\Z|\AClaude\Z|\Atds-series-bot\Z",
+    re.I,
+)
 BOT_MSG_PAT = re.compile(
-    r"\Achore\((?:cmo-monitor|ga4-truth|fleet|trends|shorts|opc-ic|opc-rainmaker|benchmarks|agi)\):|\Achore: (?:daily data verification|page change manifest|traffic snapshot|AI crawler probe)",
+    r"\Achore\((?:cmo-monitor|ga4-truth|fleet|trends|shorts|opc-ic|opc-rainmaker|opc-moss|"
+    r"benchmarks|agi|tds|autopilot|bofu-16x9|skill-rsi|watchdog)\):|"
+    r"\Achore:\s*(?:daily data verification|page change manifest|traffic snapshot|AI crawler probe|daily trend radar)",
     re.I,
 )
 
@@ -233,11 +238,12 @@ INTERNAL_TELEMETRY_ONLY_FILE_PAT = re.compile(
     r"data/opc-(?!atomizer-packs/|moss-charter\.json\Z|eval/|experiment-ledger\.jsonl\Z)[^/]+\.json\Z|"
     r"data/rsi-company/(?!rsi-eval-ratchet\.json\Z)[^/]+\.json\Z|"
     r"docs/opc-[^/]+-review\.md\Z|"
-    r"docs/opc-(?:ga4-truth|cro-coo-scorecard|experiment-ledger)\.md\Z)",
+    r"docs/opc-(?:ga4-truth|cro-coo-scorecard|experiment-ledger|agent-maturity-scorecard|skill-evolution-report)\.md\Z)",
     re.I | re.S,
 )
 PURE_CSS_SRE_TEST_FILE_PAT = re.compile(
     r"(?:\.(?:css|scss)\Z|"
+    r"\A(?:\.agents/|\.claude/|\.cursor/|\.gemini/|(?:AGENTS|CLAUDE)\.md\Z)|"
     r"(?:^|/)\.(?:gitignore|editorconfig|prettierrc(?:\.[^/]*)?|eslintrc(?:\.[^/]*)?|npmrc|nvmrc)\Z|"
     r"(?:^|/)\.github/workflows/(?!daily_ecoback_short\.yml\Z|deploy-buysomething\.yml\Z|[^/]*indexnow[^/]*\.yml\Z)[^/]+\.ya?ml\Z|"
     r"(?:^|/)tools/verify_|(?:^|/)tools/fleet/(?:d1_budget|d1_ttl_archive|opc_ga4_truth|opc_customer_ux_audit)\.py\Z|"
@@ -1465,14 +1471,18 @@ def evaluate_cro_sre_cap_24h(
         }
     )
 
+    sc = cro_coo_scorecard if isinstance(cro_coo_scorecard, dict) else {}
+    sc_caps = sc.get("hard_caps") if isinstance(sc.get("hard_caps"), dict) else {}
+    hold_exempt_24h = bool(sc.get("observation_hold_exempt_24h", False) and total == 0)
+
     sre_ratio_pct = round((len(sre_only_shas) / total) * 100.0, 1) if total > 0 else 0.0
     rev_verified = len(revenue_bearing_shas) > 0
-    zero_ops_output_24h = total == 0
+    zero_ops_output_24h = (total == 0) and (not hold_exempt_24h)
     sre_violated = bool(total > 0 and len(sre_only_shas) > 0 and not rev_verified)
     famine_violated = bool(traffic_discipline.get("famine_discipline_violated"))
     zero_micro_ui_cap_violated_24h = bool(total > 0 and not rev_verified and (not sre_violated) and (not famine_violated))
 
-    ceilings: list[str] = ["A"]
+    ceilings: list[str] = ["B" if hold_exempt_24h else "A"]
     triggered_caps: list[str] = []
 
     def _add_cap(cap_id: str) -> None:
@@ -1490,13 +1500,11 @@ def evaluate_cro_sre_cap_24h(
             _add_cap("CAP_1B_TRAFFIC_FAMINE_UI_24H")
         if zero_micro_ui_cap_violated_24h:
             _add_cap("CAP_1B_ZERO_MICRO_UI_ONLY_24H")
-    disc_ceiling = str(traffic_discipline.get("recommended_grade_ceiling") or "A")
+    disc_ceiling = "B" if hold_exempt_24h else str(traffic_discipline.get("recommended_grade_ceiling") or "A")
     if disc_ceiling in _GRADE_ORDER_IC:
         ceilings.append(disc_ceiling)
 
     # Merge Anti-Goodhart 5 Hard Grade Caps from optional CRO/COO scorecard
-    sc = cro_coo_scorecard if isinstance(cro_coo_scorecard, dict) else {}
-    sc_caps = sc.get("hard_caps") if isinstance(sc.get("hard_caps"), dict) else {}
 
     single_channel_concentration_violated_7d = bool(
         sc_caps.get("single_channel_concentration_violated_7d", sc.get("single_channel_concentration_violated_7d", False))

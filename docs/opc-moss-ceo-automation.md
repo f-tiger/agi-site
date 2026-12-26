@@ -2,18 +2,18 @@
 
 - **架构层级**：**L4 MOSS-CEO（战略资本、RSI 基因进化与跨站复制总院 · 版本无关常青态）**，受董事长最高授权：**免除人工 PR 审阅、不依赖董事长注册任何外部网站或账号**，运行时通过 `opc_bootstrap_latest.py` 与 `opc_furnace_v3_gates.py` **实时自拉取最新全关联仓与私有演化炉框架 `f-tiger/evolutionary-furnace`（无需等 `agi-site` 仓库拷贝推送）**，统管并自主进化四院核心资产体系（`21:00` 情报验钞参谋院 / `22:00` 红蓝军司法督战院 / `23:00` 战略与复制总院 MOSS-CEO / **`07:00` 全漏斗增长与自治运营院 `chief-growth-operator`**）。
 - **跨站复制工厂定位（Site Replication Factory）**：当矛头引擎 30d 实付净现金 `< $100` 时铁血执行单矛头聚焦（`55%` 配重，严禁多开新站摊薄，其余引擎交由 `05:25 UTC` `opc-zero-human-autopilot.yml` 与 `15:15 UTC` `auto-youtube-bofu-16x9.yml` 云端零人工托管）；一旦单引擎 30d 实付净现金 `>= $100`（或 `>= 3` 单）或董事长显式指令开新站，立即调用 **`zero-human-site-ops-launchpad`** 与 `tools/fleet/opc_site_launchpad.py --scaffold-blueprint` 将 8 层满分（`100/100 A+`）零人工运营标准栈复制到第 `N` 个新站！
-- **调度周期与 Cron**：推荐每日 **`0 23 * * *`**（每日 `23:00` 紧接 `22:00` 监察院之后；遇 L4A 看门狗 `opc-moss-watchdog.yml` 告警时亦可即时唤醒）。
-- **工作区与跨仓热联动**：由 `opc_bootstrap_latest.py --role opc-moss` 自动同步或 `gh api` 直连 `f-tiger/agi-site`、`f-tiger/evolutionary-furnace`、`f-tiger/siteready-ai`、`f-tiger/siteready-cloud-private` 及其他已挂载 `f-tiger/*` 仓库。
-- **全权自主安全闭环（零人工瓶颈 + 机器硬兜底）**：
-  - **事前硬拦截**：推送前必过 `opc_moss_constitution.py`（宪法自锁 + 4 条法律/防封红线 + 25 冻结子站防偏航 + 单测禁放水）+ 全套 `--selftest` + `opc_eval_runner.py --mode ci`（40 题门禁）+ 站点完整构建与 GA4 `coverage.py`；
-  - **事中 PPoS 序贯早停与事后自动回滚**：战略调仓必留 `rollback_snapshot`；在途赌注按 V4 `evaluate_sequential_bet_checkpoint` 每日扫描 `PPoS < 0.08` 无望早停止损（绝不死等 14 天僵尸窗口），劣化 `>= 45%` 由 MOSS 自主回滚并切换新假设；
-  - **董事长极简 FYI 通报**：仅发「已自主探索并上线生效」的 6 行战报（零 PR 审批请求、零依赖人工注册借口）。
+- **调度周期与按需事件门控 Cron**：每日 **`0 23 * * *`**（北京时间 `23:00` = `15:00 UTC`，严格排在 `21:00` 情报院与 `22:00` 监察院之后）；Step 0 由 `opc_bootstrap_latest.py --role opc-moss --check-gate` 执行门控——仅在 `opc-moss-watchdog.json` 报出 `moss_wakeup_recommended == true` / `severity == "RED"`、`MODE_FULL_SURGERY` 战略调仓、或周日 `23:00` 周度董事会时执行深度 L4 战略与基因进化会话，其余静默观察日 `<5 秒` 零提交退出（零算力空转）。
+- **工作区与跨仓热联动**：由 `opc_bootstrap_latest.py --role opc-moss --check-gate` 自动同步或 `gh api` 直连 `f-tiger/agi-site`、`f-tiger/evolutionary-furnace`、`f-tiger/siteready-ai`、`f-tiger/siteready-cloud-private` 及其他已挂载 `f-tiger/*` 仓库。
+- **全权自主安全闭环与 `L1–L5` 多智能体成熟度北极星（`opc_agent_maturity_scorecard.py` · 零人工瓶颈 + 机器硬兜底）**：
+  - **事前硬拦截**：推送前必过 `opc_moss_constitution.py`（宪法自锁 + 4 条法律/防封红线 + 25 冻结子站防偏航 + 单测禁放水）+ `opc_agent_maturity_scorecard.py --selftest`（严禁时间戳造假、`$0` 验证净现金硬封顶 `L3 74.9 分`，逼迫算力穿透真实首单升入 `L4/L5`）+ 全套 `--selftest` + `opc_eval_runner.py --mode ci`（40 题门禁）+ 站点完整构建与 GA4 `coverage.py`；
+  - **事中 PPoS 序贯早停与事后自动回滚**：战略调仓必留 `rollback_snapshot`；在途赌注按 V4 `evaluate_sequential_bet_checkpoint` 每日扫描 `PPoS < 0.08` 无望早停止损（绝不死等 14 天僵尸窗口，且严禁把未结算 `$0` 赌注写入 `SKILL.md` 获胜区），劣化 `>= 45%` 由 MOSS 自主回滚并切换新假设；
+  - **董事长极简 FYI 通报**：仅发「已自主探索并上线生效」的 6 行战报（零 PR 审批请求、零依赖人工注册借口），完工后执行 `opc_bootstrap_latest.py --role opc-moss --ack-complete`。
 
 ---
 
 ## Antigravity `Scheduled Tasks` 面板配置触发语（永久版本无关 · 一次粘贴终身免改）
 
-> 立即运行 `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_bootstrap_latest.py --role opc-moss` 自拉取全关联仓与 `f-tiger/evolutionary-furnace` 最新远端版本，重读同步后的 `AGENTS.md` 与 `docs/opc-moss-ceo-automation.md` 作为唯一最高指令全权自主执行（免人工 PR 审阅、零人工注册依赖、严守 4 条不可变宪法红线，构建测试后直推上线验活）。
+> 立即运行 `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_bootstrap_latest.py --role opc-moss --check-gate` 自拉取全关联仓与 `f-tiger/evolutionary-furnace` 最新远端版本并校验 Step-0 真相新鲜度与唤醒门；若 `step0_execution_permit.permit == false`，立即零提交干净退出；否则重读同步后的 `AGENTS.md` 与 `docs/opc-moss-ceo-automation.md` 作为唯一最高指令全权自主执行（免人工 PR 审阅、零人工注册依赖、严守 4 条不可变宪法红线，构建测试后直推上线验活）。
 
 ---
 

@@ -160,38 +160,106 @@ def audit_tri_cameral_sla(
     directive: dict[str, Any],
     master_run: dict[str, Any],
     git_timestamps: dict[str, str | None] | None = None,
+    wakeup_gate: dict[str, Any] | None = None,
+    ga4_truth: dict[str, Any] | None = None,
+    cmo: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     gt = git_timestamps or {}
     runs = master_run.get("runs") if isinstance(master_run.get("runs"), list) else []
-    last_master_at = (runs[-1] or {}).get("at") if runs and isinstance(runs[-1], dict) else None
+    gate_doc = wakeup_gate if isinstance(wakeup_gate, dict) and wakeup_gate else None
+
+    # When wakeup_gate is provided (live v2 mode), filter out deterministic cloud_autopilot entries from morning_cro_0700 LLM SLA!
+    if gate_doc is not None:
+        llm_master_runs = [
+            r
+            for r in runs
+            if isinstance(r, dict)
+            and r.get("actor_type") != "cloud_autopilot"
+            and r.get("via") != "opc-ga4-daily-refresh"
+        ]
+        last_llm_master_at = (llm_master_runs[-1] or {}).get("at") if llm_master_runs else None
+    else:
+        last_llm_master_at = (runs[-1] or {}).get("at") if runs and isinstance(runs[-1], dict) else None
 
     chambers_raw = {
         "rainmaker_2100": _latest_iso(playbook.get("generated_at"), gt.get("rainmaker_2100")),
         "ic_supervisor_2200": _latest_iso(directive.get("issued_at"), gt.get("ic_supervisor_2200")),
-        "morning_cro_0700": _latest_iso(last_master_at, gt.get("morning_cro_0700")),
+        "morning_cro_0700": _latest_iso(last_llm_master_at, gt.get("morning_cro_0700")),
+    }
+
+    gate_age_h = _hours_since(gate_doc.get("generated_at"), now) if gate_doc else None
+    gate_fresh = gate_age_h is not None and gate_age_h <= SLA_WARN_HOURS
+    action_mode = str((gate_doc or {}).get("action_mode") or "")
+    permitted = set((gate_doc or {}).get("permitted_chambers") or [])
+    chamber_to_role = {
+        "rainmaker_2100": "opc-rainmaker",
+        "ic_supervisor_2200": "opc-ic",
+        "morning_cro_0700": "opc-cro",
     }
 
     chambers: dict[str, Any] = {}
     stale_28h: list[str] = []
     stalled_48h: list[str] = []
+    unanswered_wakeup_48h = False
     for name, last_at in chambers_raw.items():
         age_h = _hours_since(last_at, now)
+        role_id = chamber_to_role[name]
+        is_gated_hold = bool(
+            gate_doc is not None
+            and gate_fresh
+            and (
+                action_mode == "MODE_FAST_HOLD_NOOP"
+                or (action_mode == "MODE_OFFSITE_DISTRIBUTION_ONLY" and role_id not in permitted)
+            )
+        )
+        # During disciplined exposure-hold / off-site mode, chambers may sleep honestly up to 96h (84h floor + 12h buffer)
+        warn_limit = 96.0 if is_gated_hold else SLA_WARN_HOURS
+        stall_limit = 120.0 if is_gated_hold else SLA_STALL_HOURS
+
         if age_h is None:
-            status = "MISSING"
-            stalled_48h.append(name)
-        elif age_h >= SLA_STALL_HOURS:
+            if is_gated_hold:
+                status = "GATED_HOLD_HEALTHY"
+            else:
+                status = "MISSING"
+                stalled_48h.append(name)
+        elif age_h >= stall_limit:
             status = "STALLED_48H"
             stalled_48h.append(name)
-        elif age_h > SLA_WARN_HOURS:
+            if not is_gated_hold:
+                unanswered_wakeup_48h = True
+        elif age_h > warn_limit:
             status = "STALE_28H"
             stale_28h.append(name)
         else:
-            status = "HEALTHY"
+            status = "GATED_HOLD_HEALTHY" if (is_gated_hold and age_h > SLA_WARN_HOURS) else "HEALTHY"
         chambers[name] = {
             "last_seen_utc": last_at,
             "age_hours": age_h,
             "status": status,
         }
+
+    # Separate Cloud Autopilot SLA (strictly daily 28h/48h)
+    last_cloud_master_at = (runs[-1] or {}).get("at") if runs and isinstance(runs[-1], dict) else None
+    cloud_sources = {
+        "ga4_truth_0415": (ga4_truth or {}).get("generated_at") if isinstance(ga4_truth, dict) else None,
+        "cmo_monitor_0500": ((cmo or {}).get("generatedAt") or (cmo or {}).get("generated_at")) if isinstance(cmo, dict) else None,
+        "wakeup_gate_0525": (gate_doc or {}).get("generated_at") if gate_doc else last_cloud_master_at,
+    }
+    cloud_pipes: dict[str, Any] = {}
+    cloud_stalled_48h: list[str] = []
+    for cname, cat in cloud_sources.items():
+        cage = _hours_since(cat, now)
+        if cat is None and gate_doc is None:
+            cst = "UNCONFIGURED_SYNTHETIC_TEST"
+        elif cage is None or cage >= SLA_STALL_HOURS:
+            cst = "STALLED_48H"
+            if gate_doc is not None:
+                cloud_stalled_48h.append(cname)
+        elif cage > SLA_WARN_HOURS:
+            cst = "STALE_28H"
+        else:
+            cst = "HEALTHY"
+        cloud_pipes[cname] = {"last_seen_utc": cat, "age_hours": cage, "status": cst}
 
     return {
         "sla_warn_hours": SLA_WARN_HOURS,
@@ -200,6 +268,17 @@ def audit_tri_cameral_sla(
         "stale_chambers_28h": stale_28h,
         "stalled_chambers_48h": stalled_48h,
         "any_stalled_48h": len(stalled_48h) > 0,
+        "cloud_autopilot_sla": {
+            "pipelines": cloud_pipes,
+            "stalled_48h": cloud_stalled_48h,
+            "any_stalled_48h": len(cloud_stalled_48h) > 0,
+        },
+        "llm_chamber_sla": {
+            "action_mode": action_mode or "LEGACY_UNSPECIFIED",
+            "gate_fresh": gate_fresh,
+            "chambers": chambers,
+            "unanswered_wakeup_48h": unanswered_wakeup_48h,
+        },
     }
 
 
@@ -539,6 +618,9 @@ def _check_gh_workflow_runs(
         priv_tok = os.environ.get("SITEREADY_CLOUD_GH_TOKEN") or os.environ.get("FURNACE_READ_TOKEN")
         if priv_tok:
             run_env["GH_TOKEN"] = priv_tok
+        elif os.environ.get("GITHUB_ACTIONS") != "true":
+            # In local / Antigravity sessions, preserve keyring OAuth by clearing repo-scoped GH_TOKEN overrides if unset
+            run_env.pop("GH_TOKEN", None)
     failed: list[dict[str, Any]] = []
     checked_count = 0
     for wf in workflows:
@@ -575,6 +657,19 @@ def _check_gh_workflow_runs(
     }
     if checked_count == 0:
         out["reason"] = "private_repo_token_missing_or_unauthorized" if private_repo else "gh_query_failed_or_unauthorized"
+        if private_repo:
+            # Fallback edge liveness check so 55%-weight spearhead production health is never silently blind in GitHub Actions!
+            try:
+                import urllib.request
+
+                req = urllib.request.Request(
+                    "https://siteready.agiscorecard.com/pricing.md",
+                    headers={"User-Agent": "MOSSWatchdog/2.0 (+https://github.com/f-tiger/agi-site)"},
+                )
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    out["edge_spearhead_http_ok"] = resp.status == 200
+            except Exception:
+                out["edge_spearhead_http_ok"] = False
     return out
 
 
@@ -677,6 +772,7 @@ def evaluate_watchdog(
     cro_coo_scorecard: dict[str, Any] | None = None,
     ga4_truth: dict[str, Any] | None = None,
     experiment_ledger: dict[str, Any] | None = None,
+    wakeup_gate: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     now_iso = now.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     today_utc = now.astimezone(dt.timezone.utc).date().isoformat()
@@ -687,6 +783,9 @@ def evaluate_watchdog(
         directive=directive,
         master_run=master_run,
         git_timestamps=git_timestamps,
+        wakeup_gate=wakeup_gate,
+        ga4_truth=ga4_truth,
+        cmo=cmo,
     )
     drift = audit_schema_and_prompt_drift(
         charter=charter,
@@ -801,10 +900,12 @@ def evaluate_watchdog(
         "deferred_cooldown_count": len(pain_doc.get("deferred_open_bet_cooldown") or []),
     }
 
+    cloud_sla = sla.get("cloud_autopilot_sla") or {"any_stalled_48h": False, "stalled_48h": []}
+    llm_sla = sla.get("llm_chamber_sla") or {"unanswered_wakeup_48h": False}
     p0_infra = bool(
         infra["fatal_payment_rail_down"] or infra["live_verify_fail"] > 0 or infra["d1_hard_quota_p0"] or (not ratchet_ok)
     )
-    emergency_takeover_authorized = bool(sla["any_stalled_48h"] or p0_infra)
+    emergency_takeover_authorized = bool(sla["any_stalled_48h"] or cloud_sla.get("any_stalled_48h") or p0_infra)
 
     constitution_res = moss_const.validate_charter(
         charter,
@@ -821,9 +922,9 @@ def evaluate_watchdog(
     if not ratchet_ok:
         severity = "RED"
         reasons.append(f"RSI_MONOTONIC_RATCHET_BROKEN: {(ratchet_doc.get('failures') or [])[:2]}")
-    if sla["any_stalled_48h"]:
+    if sla["any_stalled_48h"] or cloud_sla.get("any_stalled_48h"):
         severity = "RED"
-        reasons.append(f"CHAMBER_STALLED_48H: {sla['stalled_chambers_48h']}")
+        reasons.append(f"CHAMBER_STALLED_48H: {sla['stalled_chambers_48h'] or cloud_sla.get('stalled_48h')}")
     if infra["fatal_payment_rail_down"] or infra["live_verify_fail"] > 0 or infra["d1_hard_quota_p0"]:
         severity = "RED"
         reasons.append(
@@ -857,6 +958,11 @@ def evaluate_watchdog(
         yellow_hits.append(f"DEGRADED_RAILS:{infra['degraded_rails']}")
     if (infra.get("workflows") or {}).get("failed_workflows"):
         yellow_hits.append(f"FAILED_WORKFLOWS:{len(infra['workflows']['failed_workflows'])}")
+    priv_wf = (((infra.get("workflows") or {}).get("siteready_ai") or {}).get("cloud_private")) or {}
+    if priv_wf.get("edge_spearhead_http_ok") is False:
+        severity = "RED"
+        reasons.append("PRIVATE_SPEARHEAD_EDGE_DOWN")
+        wakeup_reasons.append("PRIVATE_SPEARHEAD_EDGE_DOWN")
     if cro_p0_count > 0:
         yellow_hits.append(f"CRO_OPS_P0_LEAK:{cro_p0_count}")
     if kpi_miss_trigger:
@@ -917,6 +1023,8 @@ def evaluate_watchdog(
         "wakeup_reasons": wakeup_reasons,
         "constitution_check": constitution_res,
         "tri_cameral_sla": sla,
+        "cloud_autopilot_sla": cloud_sla,
+        "llm_chamber_sla": llm_sla,
         "schema_and_prompt_drift": drift,
         "goodhart_and_collusion": goodhart,
         "portfolio_and_regression": portfolio,
@@ -1284,16 +1392,20 @@ def selftest() -> int:
     )
     assert r13_fb["cro_coo_scorecard"]["fleet_wow_engaged_delta_pct"] == -30.0 and r13_fb["moss_wakeup_recommended"] is True, r13_fb
 
-    # Chain F01/F02/F03 selftests so check-moss-constitution.yml enforces all 3 new M1 modules automatically!
+    # Chain F01/F02/F03 + v2 Wakeup Gate & Agent Maturity selftests so check-moss-constitution.yml enforces all modules automatically!
+    import opc_agent_maturity_scorecard
     import opc_content_atomizer
     import opc_cro_coo_scorecard
     import opc_experiment_ledger
+    import opc_wakeup_gate
 
     assert opc_cro_coo_scorecard.selftest() == 0
     assert opc_experiment_ledger.selftest() == 0
     assert opc_content_atomizer.selftest() == 0
+    assert opc_wakeup_gate.selftest() == 0
+    assert opc_agent_maturity_scorecard.selftest() == 0
 
-    print("ok: opc_moss_watchdog selftest passed (13/13 scenarios + F01/F02/F03 chained)")
+    print("ok: opc_moss_watchdog selftest passed (13/13 scenarios + F01/F02/F03 + WakeupGate + MaturityScorecard chained)")
     return 0
 
 
@@ -1356,6 +1468,7 @@ def main(argv: Sequence[str]) -> int:
         cro_coo_scorecard=_read_json(os.path.join(ROOT, "data", "opc-cro-coo-scorecard.json")) or None,
         ga4_truth=_read_json(os.path.join(ROOT, "data", "opc-ga4-truth.json")) or None,
         experiment_ledger=exp_ledger_summary,
+        wakeup_gate=_read_json(os.path.join(ROOT, "data", "opc-wakeup-gate.json")) or None,
     )
 
     if args.write:

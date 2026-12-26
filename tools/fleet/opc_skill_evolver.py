@@ -133,26 +133,35 @@ def harvest_operational_signals(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
     experiments = _read_jsonl(repo_root / "data" / "opc-experiment-ledger.jsonl")
     bet_outcomes = _read_jsonl(repo_root / "data" / "opc-eval" / "results" / "bet-outcomes.jsonl")
 
-    # 1. Verified Wins (from experiment ledger, bet outcomes, and superior RSI checkpoints)
+    # 1. Verified Wins (strictly from outcome-verified experiments with conversion proof or settled won bets)
     verified_wins: list[str] = []
     for exp in reversed(experiments):
         verdict = str(exp.get("verdict") or exp.get("status") or "").upper()
         if verdict == "WIN":
-            eid = str(exp.get("experiment_id") or exp.get("id") or "exp")
-            title = str(exp.get("title") or exp.get("hypothesis") or "")[:110]
+            eid = str(exp.get("campaign_id") or exp.get("experiment_id") or exp.get("id") or "").strip()
+            if not eid:
+                continue
+            chk = exp.get("checkpoints")
+            t7_conv_delta = float((((chk or {}).get("t7") or {}).get("conversion_delta")) or 0.0) if isinstance(chk, dict) else 1.0
+            paid_ord = float(exp.get("verified_paid_orders") or 0.0)
+            if isinstance(chk, dict) and t7_conv_delta < 1.0 and paid_ord < 1.0:
+                continue
+            title = str(exp.get("channel_pillar") or exp.get("title") or exp.get("hypothesis") or exp.get("target_url_or_asset") or "")[:110]
             verified_wins.append(f"`{eid}` (`WIN`): {title}")
         if len(verified_wins) >= 4:
             break
 
     v3_gates = rsi_mem.get("v3_furnace_gates") if isinstance(rsi_mem.get("v3_furnace_gates"), dict) else {}
     seq_chk = v3_gates.get("sequential_bet_checkpoints") if isinstance(v3_gates.get("sequential_bet_checkpoints"), dict) else {}
-    for sup_id in (seq_chk.get("superiority_commit_bet_ids") or seq_chk.get("early_lock_superior_ids") or [])[:4]:
-        verified_wins.insert(0, f"`{sup_id}` (`SUPERIOR_PPOS_LOCK`): Proven high-signal operational lever — keep active & compound.")
+    # NOTE: Open in-flight bets (`superiority_commit_bet_ids`) are unsettled hypotheses and are NEVER promoted as verified wins!
 
     for bet in reversed(bet_outcomes):
         status = str(bet.get("outcome") or bet.get("status") or "").lower()
-        if status in ("won", "win", "superior_locked") and len(verified_wins) < 5:
-            bid = str(bet.get("bet_id") or bet.get("id") or "bet")
+        tier = str(bet.get("evidence_tier") or "L1_REVENUE").upper()
+        if status in ("won", "win") and tier in ("L1_REVENUE", "L2_COMMERCIAL_ACTION") and len(verified_wins) < 5:
+            bid = str(bet.get("bet_id") or bet.get("id") or "").strip()
+            if not bid:
+                continue
             note = str(bet.get("summary") or bet.get("evidence") or bet.get("metric") or "verified target hit")[:100]
             entry = f"`{bid}` (`WON`): {note}"
             if entry not in verified_wins:
@@ -167,8 +176,10 @@ def harvest_operational_signals(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
     for exp in reversed(experiments):
         verdict = str(exp.get("verdict") or exp.get("status") or "").upper()
         if verdict == "KILL":
-            eid = str(exp.get("experiment_id") or exp.get("id") or "exp")
-            title = str(exp.get("title") or exp.get("hypothesis") or "")[:100]
+            eid = str(exp.get("campaign_id") or exp.get("experiment_id") or exp.get("id") or "").strip()
+            if not eid:
+                continue
+            title = str(exp.get("channel_pillar") or exp.get("title") or exp.get("hypothesis") or exp.get("target_url_or_asset") or "")[:100]
             falsified_dead_ends.append(f"`{eid}` (`KILL`): {title}")
         if len(falsified_dead_ends) >= 5:
             break

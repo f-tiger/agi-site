@@ -76,7 +76,7 @@ Inspect every URL with `>=2` external human users, `>=30s` average dwell, and `0
   - `F0_agiscorecard_feeder` `/aschenbrenner-q3-2026-letter` (`8u`, `70s` dwell, `cn.bing.com / referral`, `0` clicks): Inject above-fold `$9.90` Tripwire / 0-hop Creem / 5-gate `/dp/`.
   - `F0_agiscorecard_feeder` `/situational-awareness-predictions` (`5u`, `51s` dwell, `chatgpt.com / ai-assistant`, `0` clicks): Inject above-fold `$9.90` Tripwire / 0-hop Creem / 5-gate `/dp/`.
 - **Retired Zero-Lift Tactics (Never Repeat During Famine)**:
-  - `v27-buysomething-creem-card-1231` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
-  - `v31-moss-buysomething-modal-0101` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
-  - `v33-rsi-e4-modal-direct-creem-0102` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
+  - `cmo-3line-creem-partition-1227` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
+  - `bpj-creem-29-79-auto-fulfill-1228` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
+  - `v26-eco-clicked-guides-dp-share-1231` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
 <!-- AUTO_EVOLVED_OPERATIONAL_MEMORY:END -->

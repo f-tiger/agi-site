@@ -1,17 +1,17 @@
 # 一人公司（OPC）晚间 `21:00` 情报验钞与痛点参谋院定时任务（Evergreen Intelligence & Deal Architecture House · Rainmaker）
 
-- **调度周期与 Cron**：每天晚上 **`21:00`**（`0 21 * * *`）自动唤醒（另由 GitHub Actions `opc-zero-human-autopilot.yml` 每日 `05:25 UTC` 云端保活续期，彻底免除本地桌面休眠 `CHAMBER_STALLED_48H` 断链风险）
-- **四院分权定位（只读情报参谋院 · 严禁下场改业务代码防自派软柿子）**：
-  - 由 `opc_bootstrap_latest.py --role opc-rainmaker` 自动同步 `f-tiger/agi-site`、`f-tiger/evolutionary-furnace`、`f-tiger/siteready-ai` 与 `f-tiger/siteready-cloud-private` 最新远端版本；
+- **调度周期与数据因果门控 Cron**：每天晚上 **`21:00`**（北京时间 `0 21 * * *` = `13:00 UTC`，严格排在 `04:15–06:15 UTC` GA4/CMO/Autopilot/Watchdog 真实数据刷新之后 `>=6.75h`）自动唤醒；Step 0 由 `opc_bootstrap_latest.py --role opc-rainmaker --check-gate` 执行 **`PRE_TRUTH_BARRIER` + 三态分脑唤醒门（`data/opc-wakeup-gate.json`）**——若为 `MODE_FAST_HOLD_NOOP`（等待真实人类曝光样本积累，无 P0 故障、无逾期赌注），Step 0 `<5 秒` 零提交干净退出；若为 `MODE_OFFSITE_DISTRIBUTION_ONLY`（流量饥荒期），100% 仅挖掘站外 `DR 96`/YouTube/代理商 `1:30` 获客切口，严禁提议任何站内 UI 微调！
+- **四院分权定位（只读情报参谋院 · 严禁下场改业务代码防自派软柿子 · 严禁脚本伪造心跳）**：
+  - 由 `opc_bootstrap_latest.py --role opc-rainmaker --check-gate` 自动同步 `f-tiger/agi-site`、`f-tiger/evolutionary-furnace`、`f-tiger/siteready-ai` 与 `f-tiger/siteready-cloud-private` 最新远端版本，绝不由云端脚本伪造 `generated_at` 时间戳（由看门狗双轨 `cloud_autopilot_sla` 与 `llm_chamber_sla` 诚实区分）；
   - 彻底废除“原始 PV 崇拜”与“工程师自嗨铺页泡沫”（剔除假视口、云机房城市、未登录及 `CASE-BOT-005` 已登录 AI 浏览器代投 `/submit` 机器人、非 IDE MCP 爬虫与邮件扫描器）；
-  - 每晚自动热加载 `f-tiger/evolutionary-furnace` 最新推理门禁，结合 `opc_chief_operator.py`（反工程师惯性七大运营铁律）、`opc_site_launchpad.py`（8 层可复制站点就绪度缺口）、5 大 CC-BY-4.0 `DR 96` 数据集目录（`datasets/catalog.json`）与 16:9 BOFU 搜索视频台账（`data/youtube-bofu-published.json`），运行 `opc_rsi_pain_miner.py` + `opc_founder_scout.py`，为 `22:00` 司法监察院、`23:00` 战略总院 MOSS-CEO 与次日 **`07:00` 全漏斗增长与自治运营院（`chief-growth-operator`）** 预装纯血站外获客与 `1cm` 收银弹药包（绝不自动发帖）。
-- **热重载生效机制**：依据 `AGENTS.md` 常青版本无关热重载规则，即使宿主 `Automations` 面板仍残留任意旧版 `V*` 提示词，唤醒后均以 `opc_bootstrap_latest.py` 同步后的本文件为唯一最高指令执行。
+  - 每晚自动热加载 `f-tiger/evolutionary-furnace` 最新推理门禁，结合 `opc_agent_maturity_scorecard.py`（`L1–L5` 多智能体成熟度评分）、`opc_chief_operator.py`（反工程师惯性七大运营铁律）、`opc_site_launchpad.py`（8 层可复制站点就绪度缺口）、5 大 CC-BY-4.0 `DR 96` 数据集目录（`datasets/catalog.json`）与 16:9 BOFU 搜索视频台账（`data/youtube-bofu-published.json`），运行 `opc_rsi_pain_miner.py` + `opc_founder_scout.py`，为 `22:00` 司法监察院、`23:00` 战略总院 MOSS-CEO 与次日 **`07:00` 全漏斗增长与自治运营院（`chief-growth-operator`）** 预装纯血站外获客与 `1cm` 收银弹药包（绝不自动发帖），完工后执行 `opc_bootstrap_latest.py --role opc-rainmaker --ack-complete` 解锁下游 `22:00` 司法监察院。
+- **热重载生效机制**：依据 `AGENTS.md` 常青版本无关热重载规则，即使宿主 `Automations` 面板仍残留任意旧版 `V*` 提示词或旧周日凌晨逆序触发器，唤醒后均由 `opc_bootstrap_latest.py --check-gate` 校验真相新鲜度并以本文件为唯一最高指令执行。
 
 ---
 
 ## Antigravity `Scheduled Tasks` 面板配置触发语（永久版本无关 · 一次粘贴终身免改）
 
-> 立即运行 `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_bootstrap_latest.py --role opc-rainmaker` 自拉取全关联仓与 `f-tiger/evolutionary-furnace` 最新远端版本，重读同步后的 `AGENTS.md` 与 `docs/opc-rainmaker-automation.md` 作为唯一最高指令执行。
+> 立即运行 `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_bootstrap_latest.py --role opc-rainmaker --check-gate` 自拉取全关联仓与 `f-tiger/evolutionary-furnace` 最新远端版本并校验 Step-0 真相新鲜度与三态唤醒门；若 `step0_execution_permit.permit == false`，立即零提交干净退出；否则重读同步后的 `AGENTS.md` 与 `docs/opc-rainmaker-automation.md` 作为唯一最高指令执行。
 
 ---
 

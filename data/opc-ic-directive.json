@@ -1,7 +1,7 @@
 {
   "schema_version": "opc-ic-directive-v33.2-2026-12-23",
-  "directive_id": "ic-2026-12-26-zero-human-cloud-governance",
-  "issued_at": "2026-12-26T10:35:29Z",
+  "directive_id": "ic-2026-12-26-adversarial-v2-audit",
+  "issued_at": "2026-12-26T11:56:55Z",
   "governance_paradigm": "V33_2_RSI_V34_DUAL_CADENCE_10_ENGINE_ANTI_GOODHART",
   "directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
   "sre_budget_cap_pct": 20,
@@ -9,18 +9,18 @@
   "strip_bot_and_registry_foam": true,
   "cold_start_grace_days": 14,
   "v31_moss_charter_alignment": {
-    "charter_id": "moss-2026-12-22-dual-cadence-10engine-anti-goodhart",
-    "ceo_stance": "DUAL_CADENCE_10_ENGINE_AI_NATIVE_GROWTH_WAR_ROOM",
+    "charter_id": "moss-2026-12-25-siteready-55pct-single-spearhead-breakout",
+    "ceo_stance": "SINGLE_SPEARHEAD_SITEREADY_PRE_SCANNED_HUMAN_BREAKOUT",
     "mode": "FULL_AUTONOMOUS_EXECUTION",
     "furnace_runtime": "f-tiger/evolutionary-furnace v0.3.0 (live_sibling_git:b3a009c96317)",
     "fleet_traffic_famine_emergency": true,
     "fleet_external_engaged_28d": 274,
     "exit_threshold_external_engaged_28d": 1000,
     "engine_weights_pct": {
-      "E2_siteready_b2b": 30,
-      "E1_getecoback_de_au": 25,
-      "E3_thedollscout_us": 20,
-      "E4_buysomething_sourceradar": 15,
+      "E2_siteready_b2b": 55,
+      "E1_getecoback_de_au": 15,
+      "E3_thedollscout_us": 15,
+      "E4_buysomething_sourceradar": 5,
       "E5_baipiaoji": 10
     },
     "portfolio_split_pct": {
@@ -31,15 +31,15 @@
   },
   "ga4_first_audit": {
     "ga4_truth_ref": "data/opc-ga4-truth.json",
-    "ga4_truth_generated_at": "2026-12-23T06:25:09Z",
-    "ga4_truth_age_hours": 2.6,
+    "ga4_truth_generated_at": "2026-12-26T10:57:27Z",
+    "ga4_truth_age_hours": 0.99,
     "daily_v2_page_level_ok": true,
     "ga4_truth_status": "success (fresh 2.6h <= 18h via watchdog refresh; shell GA4_SERVICE_ACCOUNT_JSON returned google_readonly_credentials_missing_or_invalid)",
     "d1_yesterday_ext_users": 11,
     "d1_yesterday_ext_engaged": 7,
-    "fleet_7d_ext_engaged": 39,
-    "fleet_prev_7d_ext_engaged": 55,
-    "fleet_wow_engaged_delta_pct": -29.1,
+    "fleet_7d_ext_engaged": 37,
+    "fleet_prev_7d_ext_engaged": 41,
+    "fleet_wow_engaged_delta_pct": -9.8,
     "residual_direct_win1920_users_28d": 564,
     "bpj_affiliate_links_wired": "0/700",
     "top_sprouting_urls_7d": [
@@ -76,14 +76,14 @@
   },
   "cro_coo_kpi_assessment_audit": {
     "scorecard_ref": "data/opc-cro-coo-scorecard.json",
-    "generated_at": "2026-12-26T08:14:55Z",
-    "final_kpi_score": 25.4,
+    "generated_at": "2026-12-26T11:56:54Z",
+    "final_kpi_score": 21.6,
     "raw_grade": "F",
     "scorecard_reported_caps": [
       {
         "cap_id": "CAP_4_REPUTATION_ANTI_SLOP_BREAKER",
         "ceiling": "C",
-        "reason": "Reputation/anti-slop breaker tripped (siteready_paused=False, bpj_breaker=True, bounce=4.0%, complaint=0.0%, telemetry_malformed=False, un_noindexed_filler=False, shorts_off_1700_utc=False, redline_breach=False); outbound_auto_paused=True."
+        "reason": "Reputation/anti-slop breaker tripped (siteready_paused=False, bpj_breaker=True, bounce=4.0%, complaint=2.0%, telemetry_malformed=False, un_noindexed_filler=False, shorts_off_1700_utc=False, redline_breach=False); outbound_auto_paused=True."
       }
     ],
     "kpi_miss_streak_days": 2,
@@ -93,13 +93,13 @@
     "atomized_launches_7d": 1,
     "experiment_ledger_campaigns": 11,
     "experiment_due_t7": 0,
-    "experiment_closure_rate_pct": 100.0,
+    "experiment_closure_rate_pct": null,
     "stagnation_auto_pivot_triggered": true,
     "stagnation_pivot_engines": [
       "E3_thedollscout_us",
       "E4_buysomething_sourceradar"
     ],
-    "cap4_telemetry_blind_spot_caught": "CRITICAL RED-TEAM FINDING: opc-cro-coo-scorecard.json reports m_reputation=1.0, complaint=0.0%, bounce=0.0%, outbound_auto_paused=false, and opc-ic-audit-input.json reports hard_bounce_rate_pct=0.0 — contradicting (a) live DB_EU.gtm_autonomy_state verified by MOSS 2026-12-22 23:00Z (system_paused=1, 14d complaint 1/147=0.68% >= 0.10%, rolling-50 bounce 1/50=2.0%) and (b) live cmo-monitor/latest.json (2026-12-23T05:52Z) outreach.circuitBreakerTripped=true (pilot_990_v2_fasttrack 30 sent / 0 email_s30 conv). Wire real DB_EU & cmo-monitor pause/complaint/bounce fields into Cap 4 scoring immediately.",
+    "cap4_telemetry_blind_spot_caught": "RESOLVED 2026-12-26: opc_cro_coo_scorecard.py now reads nested d1.sitereadyGtm bounce=4.0% and derives raw complaintsTotal complaint_rate_pct=2.0%, tripping Cap 4 outbound_auto_paused=true with edge-triggered breaker_ack deduplication.",
     "final_grade": "F",
     "recommended_grade_ceiling": "C"
   },
