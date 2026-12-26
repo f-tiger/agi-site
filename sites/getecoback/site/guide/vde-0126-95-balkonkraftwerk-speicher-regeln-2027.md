@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/vde-0126-95-balkonkraftwerk-speicher-regeln-2027.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/strom
+
 ## Ertrags- & Regel-Check: 800 VA Wechselrichter + Speicher
 
 ## Richtwerte & Beispielrechnung 2027

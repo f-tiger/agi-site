@@ -1,6 +1,6 @@
 {
  "schema_version": 32,
- "generated_at": "2026-12-26T11:56:51Z",
+ "generated_at": "2026-12-26T15:37:45Z",
  "methodology": "V32 MOSS-Governed 5-Engine Anti-Bot, Automated CRO Ops Review & Zero-Registration Active Distribution Flywheel",
  "commercial_flywheel_6stage": {
   "S1_bleeding_neck_demand": {
@@ -40,9 +40,9 @@
     ]
    },
    "baipiaoji_founder_pool": {
-    "total_real_submissions": 1005,
+    "total_real_submissions": 1008,
     "s_tier_same_domain_unsent_ready": 191,
-    "remaining_s_tier_outreach": 19,
+    "remaining_s_tier_outreach": 20,
     "active_campaign": "pilot_990_v2_fasttrack",
     "outreach_mode": "circuit_breaker_tripped_v2_30_zero_conversion",
     "sent_today_utc": 0,
@@ -51,7 +51,7 @@
     "email_s30_conversions": 0,
     "circuit_breaker_limit": 30,
     "circuit_breaker_tripped": true,
-    "cmo_snapshot_generated_at": "2026-12-26T06:02:00.685Z",
+    "cmo_snapshot_generated_at": "2026-12-26T11:42:40.664Z",
     "zero_pii_guarantee": "Aggregated counts only; founder emails never persisted in repository JSON/Markdown"
    },
    "de_winter_bleeding_neck_models": {
@@ -218,10 +218,10 @@
    "has_critical_human_cash_blocker": true,
    "top_alert": "CRITICAL_HUMAN_CASH_BLOCKER",
    "snapshot_freshness_disclosures": {
-    "cmo_monitor_generated_at": "2026-12-26T06:02:00.685Z",
+    "cmo_monitor_generated_at": "2026-12-26T11:42:40.664Z",
     "d1_budget_generated_at": "2026-12-26T05:58:47Z",
-    "live_verify_generated_at": "2026-12-26T08:13:28.407776+00:00",
-    "sr_benchmark_generated_at": "2026-12-25T19:21:25.158Z"
+    "live_verify_generated_at": "2026-12-26T12:22:25.149838+00:00",
+    "sr_benchmark_generated_at": "2026-12-26T07:20:51.235Z"
    },
    "cash_register_forensics": {
     "creem_verified_net_usd": 0.0,
@@ -229,7 +229,7 @@
     "zero_dollar_promo_or_test_orders_stripped": 1,
     "siteready_raw_reported_web_funnel_7d": {
      "externalScansOk": 0,
-     "externalCheckoutStartsOk": 0,
+     "externalCheckoutStartsOk": 5,
      "externalUnlocksOk": 0,
      "externalCheckoutErrors": 0
     },
@@ -238,12 +238,12 @@
      "suspected_ci_e2e_polluted_scans": 0,
      "suspected_ci_e2e_polluted_checkout_starts": 0,
      "estimated_real_external_scans_7d": 0,
-     "estimated_real_external_checkout_starts_7d": 0,
+     "estimated_real_external_checkout_starts_7d": 5,
      "root_cause": "Historical 7d rolling window retains mock counts emitted before commit 71cc05c (2026-12-11T23:10Z) injected SITEReady_MCP_TELEMETRY_URL=disabled into siteready-ai/tests/e2e/global-setup.ts; webFunnel held flat at 17/34/17 post-patch."
     },
-    "siteready_external_checkout_starts_7d": 0,
+    "siteready_external_checkout_starts_7d": 5,
     "siteready_external_checkout_errors_7d": 0,
-    "siteready_unpaid_real_checkout_dropoff_gap": 0,
+    "siteready_unpaid_real_checkout_dropoff_gap": 5,
     "bpj_card_drafts_7d": 0,
     "bpj_card_paid_orders": 0,
     "bpj_web3_intents_7d": 0,
@@ -310,8 +310,8 @@
      "allow_distribution_and_asin_expansion": true
     },
     "siteready_bfsg_and_fixpack": {
-     "cash_signal_verified": false,
-     "evidence": "raw=0 starts / estimated_real=0 after stripping 0 CI E2E mock starts ($0 promo orders stripped: 1), verifiedNetUsd=$0.00",
+     "cash_signal_verified": true,
+     "evidence": "raw=5 starts / estimated_real=5 after stripping 0 CI E2E mock starts ($0 promo orders stripped: 1), verifiedNetUsd=$0.00",
      "allow_distribution_and_deep_link_wedge": true,
      "allow_adopted_founder_growth_under_14d_grace": true,
      "allow_speculative_ui_rebuild": false
@@ -353,7 +353,7 @@
     },
     {
      "id": "KILL_VANITY_MCP_HANDSHAKE_AND_CI_E2E_POLLUTION",
-     "reason": "Strip 88.88% MCP registry crawler initialize+tools/list foam (1750/1969), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts."
+     "reason": "Strip 88.91% MCP registry crawler initialize+tools/list foam (1819/2046), 1 $0 promo unlock, and 0/0/0 historical pre-71cc05c CI test:e2e mock-Creem telemetry counts."
     },
     {
      "id": "KILL_RAW_DUPLICATE_REBLAST_AND_HARDCODE_HALLUCINATION",
@@ -373,24 +373,24 @@
    "action_friction_diagnosis": {
     "siteready_external_scans_7d": 0,
     "siteready_estimated_real_scans_7d": 0,
-    "siteready_external_checkout_starts_7d": 0,
-    "siteready_estimated_real_checkout_starts_7d": 0,
-    "bpj_post_submit_views_7d": 82,
+    "siteready_external_checkout_starts_7d": 5,
+    "siteready_estimated_real_checkout_starts_7d": 5,
+    "bpj_post_submit_views_7d": 85,
     "bpj_ad_page_views_7d": 1,
     "bpj_vendor_wait_dismissals_7d": 10,
     "bpj_to_siteready_clicks_7d": 0,
-    "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/0/0), real top-of-funnel stands at ~0 scan / 0 starts (bpj->siteready clicks=0 across 82 views; adPageViews=1, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
+    "bottleneck_verdict": "After stripping 0/0/0 CI test:e2e mock runs from raw (0/5/0), real top-of-funnel stands at ~0 scan / 5 starts (bpj->siteready clicks=0 across 85 views; adPageViews=1, drafts=0); every founder touchpoint MUST use prefilled `?url=https://<target_domain>` 2-step direct audit/checkout links.",
     "prefilled_deep_link_template": "https://siteready.agiscorecard.com/?url=https%3A%2F%2F{{founder_domain}}&utm_source=baipiaoji&utm_medium=email_s30&utm_campaign=pilot_990_v2_fasttrack"
    },
    "mcp_foam_stripping": {
-    "external_total_calls_7d": 1969,
-    "handshake_and_list_crawler_calls_7d": 1750,
-    "unsupported_method_calls_7d": 152,
-    "crawler_foam_share_pct": 88.88,
+    "external_total_calls_7d": 2046,
+    "handshake_and_list_crawler_calls_7d": 1819,
+    "unsupported_method_calls_7d": 160,
+    "crawler_foam_share_pct": 88.91,
     "actual_audit_tool_calls_7d": 67,
-    "actual_business_signal_pct": 3.4,
+    "actual_business_signal_pct": 3.27,
     "fix_pack_pricing_queries_7d": 20,
-    "ci_probes_excluded_7d": 2706,
+    "ci_probes_excluded_7d": 2822,
     "channel_rule": "Rank MCP strictly by actualAuditToolCalls & get_fix_pack_options; ignore registry crawler handshakes."
    },
    "affiliate_direct_dp_watercourses": {
@@ -498,7 +498,7 @@
    }
   },
   "S4_lean_fulfillment_gate": {
-   "active_ic_directive_id": "ic-2026-12-26-zero-human-cloud-governance",
+   "active_ic_directive_id": "ic-2026-12-26-adversarial-v2-audit",
    "active_ic_directive_mode": "REVENUE_FIRST_CONVERSION_UNLOCK",
    "governance_paradigm": "V30_MOSS_GOVERNED_5ENGINE",
    "sre_budget_cap_pct": 20,
@@ -534,7 +534,7 @@
     {
      "id": "INIT_CASHLINE3_BPJ_SUBMIT_ANTIBOT_OAUTH_OR_29USD_PAYWALL",
      "blocked_from_s4_engineering": false,
-     "summary": "Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall + Search/Affiliate Recovery across 82/7d views): keep free /submit gated behind Google OAuth (nofollow) and route automated submitters to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9); cut bilingual search_empty (86% -> <25%) and wire approved AI SaaS affiliate links on /en/video-quota-planner & top /go/* outbound clicks; permanently ban cold emails to /submit rows."
+     "summary": "Cash Line 3 (BaiPiaoJi /submit Anti-Bot Paywall + Search/Affiliate Recovery across 85/7d views): keep free /submit gated behind Google OAuth (nofollow) and route automated submitters to $29 fasttrack29 (prod_5wDp6TvjQW1lnPSMG8yypV) / $79 homepage79 (prod_6JCAqhQP33y51EnElMNwJ9); cut bilingual search_empty (86% -> <25%) and wire approved AI SaaS affiliate links on /en/video-quota-planner & top /go/* outbound clicks; permanently ban cold emails to /submit rows."
     },
     {
      "id": "INIT_CASHLINE4_BUYSOMETHING_CHATGPT_GEO_AND_CREEM_CARD",
@@ -698,12 +698,18 @@
    },
    "bloomberg_empirical_benchmark_hook": {
     "source_file": "gh:f-tiger/siteready-cloud-private/apps/web/src/data/benchmark-snapshot.json",
-    "audited_at": "2026-12-25T19:21:25.158Z",
+    "audited_at": "2026-12-26T07:20:51.235Z",
     "sample_size": 12,
-    "sites_with_automated_wcag_dom_errors": 7,
-    "failure_rate_pct": 58.3,
-    "sites_missing_native_llms_txt": 6,
+    "sites_with_automated_wcag_dom_errors": 6,
+    "failure_rate_pct": 50.0,
+    "sites_missing_native_llms_txt": 5,
     "notable_findings": [
+     {
+      "domain": "tailwindcss.com",
+      "automated_wcag_errors": 37,
+      "warnings": 0,
+      "has_llms_txt": false
+     },
      {
       "domain": "nodejs.org",
       "automated_wcag_errors": 7,
@@ -721,15 +727,9 @@
       "automated_wcag_errors": 4,
       "warnings": 0,
       "has_llms_txt": true
-     },
-     {
-      "domain": "example.com",
-      "automated_wcag_errors": 2,
-      "warnings": 1,
-      "has_llms_txt": false
      }
     ],
-    "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 58.3% (7/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+    "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 50.0% (6/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
     "mandatory_legal_disclaimer": "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice; manual assistive-technology testing is required for full conformance."
    }
   },

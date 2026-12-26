@@ -4,7 +4,7 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/adsorptionsentfeuchter-vs-kompressor-keller.html
 
-Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
 
 ## Kellertemperatur-Check: Kompressor oder Adsorption?
 

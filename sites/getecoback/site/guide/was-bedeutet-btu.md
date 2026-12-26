@@ -60,6 +60,8 @@ Comfee 9.000 BTU →
   De'Longhi Pinguino →
 
 **Weitere Ratgeber**
+[BTU in kW & Watt umrechnen: Rechner & Tabelle (5.000–24.000 BTU) →](https://getecoback.com/guide/btu-in-kw-umrechnen.html)
+[Monoblock oder mobile Split-Klimaanlage in der Mietwohnung? →](https://getecoback.com/guide/monoblock-oder-split-klimaanlage-miete.html)
 [Wie viel BTU brauche ich? Ratgeber nach Raumgröße →](https://getecoback.com/guide/wie-viel-btu-brauche-ich.html)
 [BTU-Rechner: Bedarf in 30 Sekunden berechnen →](https://getecoback.com/guide/btu-rechner.html)
 [Was kostet eine Klimaanlage an Strom? →](https://getecoback.com/guide/klimaanlage-stromkosten.html)

@@ -7,7 +7,8 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/trotec-ttk-127-e-be
 Herstellerdaten → eigene Entscheidung
 
 # TTK 127 E: Stromkosten und Tank richtig einschätzen
-Veröffentlicht: 2026-10-30 · Inhaltlich aktualisiert: 2026-12-01
+
+Veröffentlicht: 2026-10-30 · Inhaltlich aktualisiert: 2026-12-24
 Die Herstellerangabe von 1060 W ergibt bei acht Stunden mit konstant dieser Leistungsaufnahme 8,48 kWh. Bei der frei gewählten Beispielannahme von 0,35 €/kWh sind das 2,97 € pro Tag. Das ist ein Rechenfall, keine Messung und kein Versprechen für deinen Raum.
 
 ## Was der Leistungswert bedeutet
@@ -23,7 +24,7 @@ Der erfasste Tankwert lautet 6 L. Er beschreibt die Behältergröße, nicht die 
 Ein kontinuierlicher Ablauf ist in diesen erfassten Angaben nicht positiv bestätigt. Wenn Entleeren nicht praktikabel ist, zuerst Anleitung und Anschluss prüfen; kein Schlauch- oder Pumpenbetrieb auf Verdacht.Eine Tank-Voll-Abschaltung ist hier nicht ausreichend dokumentiert; vor dem Einsatz in der Anleitung verifizieren.
 
 ## Geräuschwerte fair vergleichen
-Der Hersteller nennt 50 dB(A) (Abstand 1 m). Messabstand, Betriebsart und Lüfterstufe gehören zum Vergleich. Fehlen diese Angaben, ist der Zahlenwert kein belastbarer Vergleich mit einem anders gemessenen Gerät. Das Geräusch am Bett oder Arbeitsplatz hängt zusätzlich von Abstand, Raum und Körperschall ab. Vor einem Kauf das Rückgaberecht prüfen; eine Dezibelangabe garantiert keinen ungestörten Schlaf.
+Der Hersteller nennt 50 dB(A) (Abstand 1 m; Max.). Messabstand, Betriebsart und Lüfterstufe gehören zum Vergleich. Fehlen diese Angaben, ist der Zahlenwert kein belastbarer Vergleich mit einem anders gemessenen Gerät. Das Geräusch am Bett oder Arbeitsplatz hängt zusätzlich von Abstand, Raum und Körperschall ab. Vor einem Kauf das Rückgaberecht prüfen; eine Dezibelangabe garantiert keinen ungestörten Schlaf.
 
 ## Drei Bedingungen für die engere Auswahl
 
@@ -47,7 +48,7 @@ Eine konkrete Steckerausführung oder Lieferberechtigung ist hier nicht verifizi
 | Betriebstemperatur höchstens | 32 °C | Nicht angegeben |
 | Betriebstemperatur mindestens | 5 °C | Nicht angegeben |
 | Entfeuchtung unter Prüfbedingungen | 46.8 L/24h | 30 °C / 80 % r.F. |
-| Geräuschangabe | 50 dB(A) | Abstand 1 m |
+| Geräuschangabe | 50 dB(A) | Abstand 1 m; Max. |
 
 ## Häufige Fragen
 Sind die berechneten Stromkosten eine Vorhersage?Die Rechnung setzt voraus, dass das Gerät die ganze gewählte Zeit 1060 W aufnimmt. Diese Herstellerangabe ist weder die gemessene mittlere Leistung bei dir zu Hause noch eine garantierte Obergrenze für alle Betriebsarten. Hygrostat, Abtauung, Lüfterstufe und Umgebung können den Betrieb verändern. Herstellerangabe; keine gemessene mittlere Nutzung
@@ -55,7 +56,7 @@ Wie oft muss der Tank geleert werden?Der erfasste Tankwert lautet 6 L. Er beschr
 Ist das ein Test oder eine Kaufempfehlung?Nein. EcoBack ordnet öffentlich zugängliche Herstellerdaten ein. Das Gerät wurde nicht von EcoBack getestet. Es gibt hier weder eine bestätigte Bestseller-Platzierung noch einen aktuellen Preis, eine Lieferzusage oder einen Partner-Kauflink.
 
 ## Quellen und Grenzen
-Herstellerdaten erfasst: 2026-12-01. Abrufdatum ist kein Produkttest und kein neuer Veröffentlichungszeitpunkt.
+Herstellerdaten erfasst: 2026-12-24. Abrufdatum ist kein Produkttest und kein neuer Veröffentlichungszeitpunkt.
 
 - https://de.trotec.com/shop/luftentfeuchter-ttk-127-e.html
 Transparenz: Dies ist eine Einordnung von Herstellerdaten, kein eigener Produkttest, kein Bestseller-Nachweis und keine aktuelle Preis- oder Verfügbarkeitsauskunft. Diese Seite enthält keine Partner-Kauflinks. EcoBack finanziert sich an anderer Stelle über gekennzeichnete Partnerlinks.

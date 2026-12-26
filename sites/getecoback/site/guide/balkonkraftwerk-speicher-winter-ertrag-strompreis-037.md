@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/balkonkraftwerk-speicher-winter-ertrag-strompreis-037.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/strom
+
 ## Winter-Ertragsrechner (Nov–Feb, 120 Tage)
 
 ## Richtwerte & Beispielrechnung 2027

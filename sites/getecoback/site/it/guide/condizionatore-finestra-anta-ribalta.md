@@ -1,6 +1,6 @@
 # Condizionatore con finestra ad anta-ribalta: come fare?
 
-> Condizionatore con finestra ad anta-ribalta: il kit in dotazione non sigilla — le 3 soluzioni da 15–30 € che chiudono lo spazio triangolare senza forare.
+> Condizionatore con finestra ad anta-ribalta: il kit in dotazione non sigilla — le 3 soluzioni che chiudono lo spazio triangolare senza forare.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/it/guide/condizionatore-finestra-anta-ribalta.html
 
@@ -13,7 +13,7 @@ La tenuta migliorePannello XPS su misura→
 
 🗓 Aggiornato il 28 agosto 2026 · Redazione EcoBack
 
-**Risposta rapida:** sì — un condizionatore portatile funziona con la finestra ad anta-ribalta; è il kit piatto in dotazione, pensato per le finestre scorrevoli, a non sigillare. Chiudi lo spazio triangolare dell'anta ribaltata con una di tre soluzioni adatte anche a chi è in affitto: un **kit di guarnizione in tessuto** (15–30 €, il migliore per la maggior parte delle persone), un **pannello acrilico/XPS tagliato su misura** (10–40 €, la tenuta migliore) o un **adattatore per vasistas**. Tutte e tre si rimuovono senza residui e senza forare. La lunghezza necessaria è pura aritmetica: **perimetro = 2 × (larghezza + altezza dell'anta)** — un'anta da 60 × 140 cm richiede 4,00 m.
+**Risposta rapida:** sì — un condizionatore portatile funziona con la finestra ad anta-ribalta; è il kit piatto in dotazione, pensato per le finestre scorrevoli, a non sigillare. Chiudi lo spazio triangolare dell'anta ribaltata con una di tre soluzioni adatte anche a chi è in affitto: un **kit di guarnizione in tessuto** (il migliore per la maggior parte delle persone), un **pannello acrilico/XPS tagliato su misura** (la tenuta migliore) o un **adattatore per vasistas**. Tutte e tre si rimuovono senza residui e senza forare. La lunghezza necessaria è pura aritmetica: **perimetro = 2 × (larghezza + altezza dell'anta)** — un'anta da 60 × 140 cm richiede 4,00 m.
 
 Le finestre ad anta-ribalta — quelle che si aprono in due modi: a battente verso l'interno oppure ribaltate in alto, a vasistas — sono lo standard dei serramenti moderni in mezza Europa, Italia compresa. E sono il motivo numero uno per cui l'installazione di un condizionatore portatile fallisce: il kit in dotazione non è fatto per loro. La buona notizia: funziona senza problemi, serve solo la guarnizione giusta. Ecco la guida pratica.
 
@@ -29,9 +29,9 @@ Non abbiamo testato queste unità noi stessi — riassumiamo test pubblici e fee
 
 | Metodo | Casa in affitto? | Prezzo | Ideale per |
 | --- | --- | --- | --- |
-| **Guarnizione in tessuto** (velcro + cerniera lampo) | ✔ senza residui | 15–30 € | La maggior parte delle persone — la più rapida, si adatta a qualsiasi anta-ribalta |
-| **Pannello acrilico/XPS** con foro per il tubo | ✔ a incastro, senza colla | 10–40 € | La tenuta e l'isolamento migliori; richiede misura e taglio |
-| **Adattatore per vasistas** (tipo Eurom Way-Out) | ✔ rimovibile | 30–60 € | La finestra resta quasi chiusa e bloccabile; la soluzione più ordinata per tutta l'estate |
+| **Guarnizione in tessuto** (velcro + cerniera lampo) | ✔ senza residui | Aktuellen Tagespreis prüfen | La maggior parte delle persone — la più rapida, si adatta a qualsiasi anta-ribalta |
+| **Pannello acrilico/XPS** con foro per il tubo | ✔ a incastro, senza colla | Aktuellen Tagespreis prüfen | La tenuta e l'isolamento migliori; richiede misura e taglio |
+| **Adattatore per vasistas** (tipo Eurom Way-Out) | ✔ rimovibile | Aktuellen Tagespreis prüfen | La finestra resta quasi chiusa e bloccabile; la soluzione più ordinata per tutta l'estate |
 
 ## La soluzione per la maggior parte: guarnizione in tessuto
 
@@ -82,7 +82,7 @@ Quando scegli l'apparecchio, controlla il diametro del tubo (di solito 13–15 c
 ## Domande frequenti
 
 **Si può usare un condizionatore portatile con una finestra ad anta-ribalta?**
-Sì. Il problema non è il condizionatore ma il kit piatto in dotazione, pensato per le finestre scorrevoli: con l'anta in posizione ribalta resta uno spazio triangolare che quel kit non può chiudere. Con un kit di guarnizione in tessuto (15–30 €), un pannello in acrilico o XPS tagliato su misura (10–40 €) o un adattatore per vasistas si porta fuori il tubo di scarico senza forare e senza lasciare residui.
+Sì. Il problema non è il condizionatore ma il kit piatto in dotazione, pensato per le finestre scorrevoli: con l'anta in posizione ribalta resta uno spazio triangolare che quel kit non può chiudere. Con un kit di guarnizione in tessuto, un pannello in acrilico o XPS tagliato su misura (10–40 €) o un adattatore per vasistas si porta fuori il tubo di scarico senza forare e senza lasciare residui.
 
 **Come sigillo la finestra a vasistas senza incollare niente?**
 Tre varianti funzionano completamente senza colla: un pannello in plastica realizzato su misura (circa 40–80 €) o un pannello in polistirolo/XPS ritagliato da te (circa 10 €), entrambi da incastrare nello spazio dell'anta ribaltata, oppure una bocchetta di scarico per vasistas che si aggancia soltanto. La tenuta migliore la dà il pannello su misura; la bocchetta è la soluzione più rapida ma anche la meno ermetica.

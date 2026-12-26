@@ -73,7 +73,7 @@ When delegating execution via Antigravity subagents, load `subagent_definition` 
 
 > Automatically synthesized by the Four-House Skill Evolution Loop from denoised GA4 `v2`, settled payment/affiliate ledgers, `T+1/T+3/T+7` experiment verdicts, `PPoS < 0.08` early-stops, and monotonic `RATCHET-*` locks. Never wait for manual prompt updates — apply these live empirical rules immediately.
 
-- **Active Single-Spearhead Allocation**: `E2_siteready_b2b (55%)` | **8-Layer Fleet Readiness**: `95.42/100`
+- **Active Single-Spearhead Allocation**: `E2_siteready_b2b (55%)` | **8-Layer Fleet Readiness**: `94.97/100`
 - **Active Anti-Goodhart Breakers**: `CAP_4_REPUTATION_ANTI_SLOP_BREAKER` (Ceiling `C`)
 - **Falsified Dead-Ends (`PPoS < 0.08` / `KILL` — Forbidden Engineer Reflexes)**:
   - `cmo-3line-creem-partition-1227` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.

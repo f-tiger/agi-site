@@ -10,15 +10,15 @@ Die Stoffabdichtung aus dem Set ist schnell montiert — aber wer sein Klimager�
 
 **Kurzantwort:** Miss zuerst die Öffnung am Fenster und prüfe den [Ausschnitt laut Anschlusszeichnung](https://getecoback.com/guide/fensterabdichtung-selber-bauen.html#abluft-ausschnitt-pruefen). Plane dann Plattenrand, Flansch und Befestigung. Eine herausnehmbare Platte eignet sich für einen festen Einsatzort. Warte mit dem Zuschnitt, bis Maße und Befestigung geklärt sind.
 
-## Die Einkaufsliste (10–40 €)
+## Die Einkaufsliste
 
 | Material | Wofür | Richtpreis |
 | --- | --- | --- |
-| **Hohlkammerplatte** (alternativ Acrylglas) ansehen → | Die Platte selbst — leicht, mit dem Cuttermesser schneidbar | 10–25 € |
-| **Acrylglas-Zuschnitt** (die durchsichtige Variante) ansehen → | Stabiler und lässt Licht durch — dafür teurer, Schneiden braucht Säge | 20–40 € |
-| **Magnetband selbstklebend** ansehen → | Befestigung ohne Bohren — Platte in Sekunden abnehmbar | 8–12 € |
-| **Schaumstoff-Dichtungsband** ansehen → | Randabdichtung — hier entscheidet sich die Dichtheit | 5–8 € |
-| **Alu-Klebeband** ansehen → | Schlauchdurchführung luftdicht anschließen | ~6 € |
+| **Hohlkammerplatte** (alternativ Acrylglas) ansehen → | Die Platte selbst — leicht, mit dem Cuttermesser schneidbar | Aktuellen Tagespreis prüfen |
+| **Acrylglas-Zuschnitt** (die durchsichtige Variante) ansehen → | Stabiler und lässt Licht durch — dafür teurer, Schneiden braucht Säge | Aktuellen Tagespreis prüfen |
+| **Magnetband selbstklebend** ansehen → | Befestigung ohne Bohren — Platte in Sekunden abnehmbar | Aktuellen Tagespreis prüfen |
+| **Schaumstoff-Dichtungsband** ansehen → | Randabdichtung — hier entscheidet sich die Dichtheit | Aktuellen Tagespreis prüfen |
+| **Alu-Klebeband** ansehen → | Schlauchdurchführung luftdicht anschließen | Aktuellen Tagespreis prüfen |
 
 Nicht auf der Liste: teure Spezialwerkzeuge. Hohlkammerplatten schneidet ein Cuttermesser mit Lineal; Acrylglas lässt du am besten gleich im Zuschnitt liefern oder im Baumarkt sägen. Bei Säge- und Schleifarbeiten Schutzbrille tragen — Plexiglas splittert.
 
@@ -64,7 +64,7 @@ Quellen, geprüft am 25.11.2026. [Trotec: Schlauchmaß und Adapterform](https://
 |  | Selbstbau-Platte | Stoff-Set (fertig) | Auslass-Panel (fertig) |
 | --- | --- | --- | --- |
 | **Dichtheit** | **Am besten** | Okay, nie ganz dicht | Gut |
-| **Kosten** | 10–40 € | 15–25 € | 40–60 € |
+| **Kosten** | Aktuellen Tagespreis prüfen | Aktuellen Tagespreis prüfen | Aktuellen Tagespreis prüfen |
 | **Zeit** | Ein Nachmittag | 15 Minuten | 15 Minuten |
 | **Fensterwechsel** | Nur passendes Fenster | **Flexibel** | Nur passende Größe |
 

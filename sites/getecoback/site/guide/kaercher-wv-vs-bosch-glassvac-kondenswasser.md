@@ -4,7 +4,7 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/kaercher-wv-vs-bosch-glassvac-kondenswasser.html
 
-Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
 
 ## Düsenbreiten-Check für deine Fensterscheiben
 

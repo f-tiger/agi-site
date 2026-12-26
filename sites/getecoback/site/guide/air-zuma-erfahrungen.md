@@ -56,7 +56,7 @@ Die Entscheidung hängt an einer einzigen Frage: **Soll der Raum kühler werden 
 
 - **Der Raum soll kühler werden:** Dann führt kein Weg an einem Gerät mit Wärmeabfuhr nach draußen vorbei — eine mobile Klimaanlage mit Abluftschlauch, dimensioniert mit rund **340 BTU pro m²**. Für ein typisches Schlafzimmer von 15–20 m² heißt das ein 9.000-BTU-Gerät wie das Comfee MPPH-09CRN7, für größere Räume eher ein De'Longhi Pinguino PAC EX105. Welche Größe dein Raum braucht: [BTU-Rechner](https://getecoback.com/guide/btu-rechner.html).
 
-- **Nur du sollst gekühlt werden** (Schreibtisch, Bett): Das leistet ein guter Ventilator für 20–50 € ehrlich und ohne Funnel-Preis — welcher Typ wofür taugt, steht im [Ventilator-Vergleich](https://getecoback.com/guide/turmventilator-vs-standventilator.html).
+- **Nur du sollst gekühlt werden** (Schreibtisch, Bett): Das leistet ein guter Ventilator zum Tagespreis ehrlich und ohne Funnel-Preis — welcher Typ wofür taugt, steht im [Ventilator-Vergleich](https://getecoback.com/guide/turmventilator-vs-standventilator.html).
 
 ## Häufige Fragen
 
@@ -67,13 +67,13 @@ Wir haben das Gerät nicht getestet und können den Anbieter nicht abschließend
 Nein. Kühlen heißt, Wärme aus dem Raum hinauszuschaffen — dafür braucht es einen Weg nach draußen: den Abluftschlauch einer Monoblock-Klimaanlage oder die Außeneinheit eines Splitgeräts. Der AirZuma ist nach den Angaben der Verkaufsseiten ein Verdunstungskühler mit 2–7 Watt Leistungsaufnahme: Er kann bestenfalls einen lokalen Kühleffekt direkt im Luftstrom erzeugen und erhöht dabei die Luftfeuchtigkeit. Die Raumtemperatur senkt er netto nicht.
 
 **Was kostet der AirZuma und wo gibt es ihn?**
-Laut den Shop-Seiten 99,99 € pro Stück („regulär 199,98 €“), mit Staffelrabatten beim Kauf von 2–3 Stück — ausschließlich online über mehrere gleichnamige Shop-Domains, nicht im stationären Handel. Der durchgestrichene Vergleichspreis und „nur beim Hersteller erhältlich“ sind typische Funnel-Muster. Zum Vergleich: Ein guter Ventilator mit demselben ehrlichen Personen-Kühleffekt kostet 20–50 €.
+Laut den Shop-Seiten 99,99 € pro Stück („regulär 199,98 €“), mit Staffelrabatten beim Kauf von 2–3 Stück — ausschließlich online über mehrere gleichnamige Shop-Domains, nicht im stationären Handel. Der durchgestrichene Vergleichspreis und „nur beim Hersteller erhältlich“ sind typische Funnel-Muster. Zum Vergleich: Ein guter Ventilator mit demselben ehrlichen Personen-Kühleffekt zum Tagespreis.
 
 **Warum sind alle „Testberichte“ zum AirZuma positiv?**
 Weil die ersten Treffer keine unabhängigen Tests sind. Die Seiten folgen demselben Bauplan: „getestet“-Behauptung ohne Messwerte, Rabatt-Hinweis mit der Empfehlung, nur direkt beim Hersteller zu bestellen, und jeder Link führt in denselben Shop. Mehrere dieser Portale bewarben zuvor mit identischem Aufbau den EpiCooler und den Coolizi Coolzy. Ein echter Test nennt Messaufbau und Messwerte und verlinkt nicht ausschließlich auf den Shop des Herstellers.
 
 **Was ist die ehrliche Alternative zum AirZuma?**
-Kommt auf das Ziel an. Soll der Raum wirklich kühler werden: eine mobile Klimaanlage mit Abluftschlauch, dimensioniert mit rund 340 BTU pro m². Geht es nur um Abkühlung am Schreibtisch oder im Bett: ein guter Ventilator für 20–50 € leistet den Personen-Kühleffekt ehrlich und ohne Funnel-Preis. Beides haben wir in eigenen Ratgebern mit konkreten Modellen aufgeschlüsselt.
+Kommt auf das Ziel an. Soll der Raum wirklich kühler werden: eine mobile Klimaanlage mit Abluftschlauch, dimensioniert mit rund 340 BTU pro m². Geht es nur um Abkühlung am Schreibtisch oder im Bett: ein guter Ventilator zum Tagespreis leistet den Personen-Kühleffekt ehrlich und ohne Funnel-Preis. Beides haben wir in eigenen Ratgebern mit konkreten Modellen aufgeschlüsselt.
 
 **Echte Raumkühlung statt Wunderfilter** — die bewährten Geräte nach Raumgröße:
 

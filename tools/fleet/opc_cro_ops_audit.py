@@ -478,7 +478,14 @@ def audit_other_four_engines(
     raw_sr_err = sr_web.get("externalCheckoutErrors")
     sr_errors_malformed = raw_sr_err not in (None, "") and _safe_float(raw_sr_err, None) is None
     sr_errors = _safe_int(raw_sr_err, 0)
+    sr_gtm = (
+        cmo.get("sitereadyGtm")
+        if isinstance(cmo.get("sitereadyGtm"), dict) and cmo.get("sitereadyGtm")
+        else (d1_cmo.get("sitereadyGtm") if isinstance(d1_cmo.get("sitereadyGtm"), dict) else {})
+    )
     raw_sr_bounce = outreach.get("hardBounceRatePct")
+    if raw_sr_bounce in (None, ""):
+        raw_sr_bounce = sr_gtm.get("hardBounceRatePct")
     sr_bounce_malformed = raw_sr_bounce not in (None, "") and _safe_float(raw_sr_bounce, None) is None
     sr_bounce = _safe_float(raw_sr_bounce, None) if raw_sr_bounce not in (None, "") else 0.0
     sr_paid = _safe_int((creem_parts.get("siteready_core") or {}).get("paidOrders"), 0) + _safe_int(
@@ -631,11 +638,12 @@ def audit_other_four_engines(
                 continue
             if row.get("engine_id") and row.get("engine_id") != "E5_baipiaoji":
                 continue
-            pp = str(row.get("pagePath") or row.get("page_path") or "").strip()
+            pp = (str(row.get("pagePath") or row.get("page_path") or "").strip().rstrip("/") or "/")
             if pp in ("/submit", "/submit.html", "/en/submit", "/en/submit.html") and pp not in seen_submit_paths:
                 seen_submit_paths.add(pp)
                 ga4_submit_users_7d += _safe_int(row.get("users_7d") or row.get("ext_users_7d"), 0)
-        human_submit_cap = ga4_submit_users_7d * 2 if seen_submit_paths else e5_site_users_7d
+        is_ga4_v2 = int((ga4_truth or {}).get("schema_version") or 0) >= 2 or isinstance(e5_ga4.get("sprouting_external_pages_7d"), list)
+        human_submit_cap = (ga4_submit_users_7d * 2) if (seen_submit_paths or is_ga4_v2) else e5_site_users_7d
         bpj_views = min(raw_bpj_views, max(0, human_submit_cap))
     bpj_drafts = _safe_int(((d1_cmo.get("checkoutIntentAndOrders") or {}).get("bpjCardDraftsCreated")), 0)
     bpj_actions = (
@@ -1629,7 +1637,46 @@ def selftest() -> int:
         assert mal_sum["dormant_engines_7d"] == [] and mal_sum["recommended_grade_ceiling"] == "A+", mal_sum
         assert mal_acts == [], mal_acts
 
-    print("ok: opc_cro_ops_audit selftest passed (22 leak detectors + E2 GA4 569305475 fusion + WoW/10-engine drought + malformed coercion + UX guard)")
+        # Top-level cmo.sitereadyGtm fallback must surface 6.0% bounce as P0 instead of false 0.0%
+        _, sr_gtm_acts = audit_other_four_engines(
+            cmo={
+                "d1": {"siteReadyWeb7d": {"externalScansOk": 0, "externalCheckoutStartsOk": 0, "externalCheckoutErrors": 0}, "submitFunnel7d": {}},
+                "outreach": {"circuitBreakerTripped": True},
+                "sitereadyGtm": {"configured": True, "systemPaused": False, "sentRolling50": 50, "bouncedRolling50": 3, "hardBounceRatePct": 6.0, "complaintsTotal": 1},
+                "railHealth": {"rails": {"buySomethingCardCheckout": True, "bpjDualRail990": True}},
+                "creem": {"summary": {"byPartition": {"siteready_core": {"paidOrders": 0}, "siteready_eu_battery_dpp": {"paidOrders": 0}}}},
+            },
+            money={"sites": []},
+            okr={"goals": {"G2_us_associates_keepalive": {"current": {"ordered_items_180d": 3}}}},
+            now=now,
+            buysomething_csv_paths=[csv_fresh],
+        )
+        bounce_act = next((a for a in sr_gtm_acts if a["id"] == "CRO_SR_OUTREACH_BOUNCE_WARN"), None)
+        assert bounce_act is not None and bounce_act["severity"] == "P0" and "6.0%" in bounce_act["evidence"], sr_gtm_acts
+
+        # Empty-dict top-level sitereadyGtm must still fall back to d1.sitereadyGtm AND CASE-BOT-005 must fail closed to 0
+        e5_cap_eng, e5_cap_acts = audit_other_four_engines(
+            cmo={
+                "d1": {
+                    "siteReadyWeb7d": {"externalScansOk": 0, "externalCheckoutStartsOk": 0, "externalCheckoutErrors": 0},
+                    "sitereadyGtm": {"hardBounceRatePct": 6.0},
+                    "submitFunnel7d": {"submitPostViews": 120, "badgeVerifiedCount": 0},
+                },
+                "sitereadyGtm": {},
+                "railHealth": {"rails": {"buySomethingCardCheckout": True, "bpjDualRail990": True}},
+                "creem": {"summary": {"byPartition": {"siteready_core": {"paidOrders": 0}, "siteready_eu_battery_dpp": {"paidOrders": 0}}}},
+            },
+            money={"sites": []},
+            okr={"goals": {"G2_us_associates_keepalive": {"current": {"ordered_items_180d": 3}}}},
+            now=now,
+            buysomething_csv_paths=[csv_fresh],
+            ga4_truth={"schema_version": 2, "engines": {"E5_baipiaoji": {"external_7d": {"activeUsers": 80}, "sprouting_external_pages_7d": []}}},
+        )
+        assert any(a["id"] == "CRO_SR_OUTREACH_BOUNCE_WARN" and a["severity"] == "P0" for a in e5_cap_acts), e5_cap_acts
+        assert e5_cap_eng["E5_baipiaoji"]["submit_post_views_7d"] == 0, e5_cap_eng["E5_baipiaoji"]
+        assert not any(a["id"] == "CRO_BPJ_POST_SUBMIT_LOW_CTR" for a in e5_cap_acts), e5_cap_acts
+
+    print("ok: opc_cro_ops_audit selftest passed (22 leak detectors + E2 GA4 569305475 fusion + WoW/10-engine drought + malformed coercion + UX guard + top-level sitereadyGtm P0 + CASE-BOT-005)")
     return 0
 
 

@@ -8,7 +8,7 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 
 In der Hitzewelle sind tragbare Klimaanlagen und Verdunstungs-Luftkühler die meistgekauften Kühlgeräte. Sie werden oft verwechselt, funktionieren aber grundverschieden — und das falsche Gerät für deine Situation ist rausgeworfenes Geld. Hier der ehrliche Vergleich.
 
-**Kurze Antwort:** Im Betrieb ist der **Luftkühler klar günstiger** — er zieht nur **60–120 Watt** (wie ein Ventilator), eine tragbare Klimaanlage dagegen **800–1.400 Watt**. Sie leisten aber Unterschiedliches: Nur die Klimaanlage (ab ~250 €) senkt die Raumtemperatur wirklich; der Luftkühler (ab ~60 €) kühlt bloß den Luftstrom um ein paar Grad und bringt Feuchtigkeit in den Raum. Wer die Temperatur wirklich senken will, zahlt beim Strom mehr; wer nur eine günstige Abkühlung sucht, fährt mit Luftkühler oder Ventilator billiger.
+**Kurze Antwort:** Im Betrieb ist der **Luftkühler klar günstiger** — er zieht nur **60–120 Watt** (wie ein Ventilator), eine tragbare Klimaanlage dagegen **800–1.400 Watt**. Sie leisten aber Unterschiedliches: Nur die Klimaanlage (Aktuellen Tagespreis prüfen) senkt die Raumtemperatur wirklich; der Luftkühler (Aktuellen Tagespreis prüfen) kühlt bloß den Luftstrom um ein paar Grad und bringt Feuchtigkeit in den Raum. Wer die Temperatur wirklich senken will, zahlt beim Strom mehr; wer nur eine günstige Abkühlung sucht, fährt mit Luftkühler oder Ventilator billiger.
 
 ## Der Kernunterschied
 
@@ -21,7 +21,7 @@ Eine **tragbare Klimaanlage** ist eine echte Klimaanlage: Sie entzieht dem Raum 
 | Stromverbrauch | ~800–1.400 W | ~60–120 W |
 | Betriebskosten | Höher | Deutlich niedriger |
 | Am besten bei | Jeder Hitze, auch schwül | Nur trockener Hitze |
-| Preis ab | ~250 € | ~60 € |
+| Preis ab | Aktuellen Tagespreis prüfen | Aktuellen Tagespreis prüfen |
 
 ## Was ist günstiger im Betrieb?
 
@@ -33,7 +33,7 @@ Der Luftkühler gewinnt bei den Betriebskosten deutlich — er verbraucht etwa s
 
 - **Tragbare Klimaanlage kaufen,** wenn du ein heißes Schlafzimmer wirklich kühlen musst oder dein Klima schwül ist (wo Verdunstungskühler kaum wirken). Tragbare Klimaanlagen auf Amazon.de →
 
-- **Kleinstes Budget?** Ein schlichter Turmventilator (~30 €) liefert einen Großteil des Luftkühler-Effekts für weniger Geld.
+- **Kleinstes Budget?** Ein schlichter Turmventilator (Aktuellen Tagespreis prüfen) liefert einen Großteil des Luftkühler-Effekts für weniger Geld.
 
 **Das passende Gerät finden — ehrlich empfohlen**
 

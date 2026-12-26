@@ -8,7 +8,7 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 
 „Ist diese billige Marke okay?" — das ist die Frage hinter jeder Comfee-Suche, und sie ist berechtigt: Die Geräte kosten oft die Hälfte dessen, was De'Longhi oder AEG aufrufen. Wir testen nicht selbst: Diese Seite fasst zusammen, was öffentliche Tests und Kundenbewertungen zur Marke sagen, und ordnet die beiden Comfee-Geräte ein, die auf diesem Portal empfohlen werden.
 
-**Kurz gesagt:** Comfee ist die **Budgetmarke der Midea Group** — keine No-Name-Bastelei, sondern Großserientechnik eines der größten Klimageräte-Hersteller der Welt. In öffentlichen Tests und Kundenbewertungen schneiden die Geräte als **solide Basisgeräte** ab: Kernfunktion erfüllt, Bedienung einfach, Preis niedrig (Klimagerät ca. 250–320 €, Luftentfeuchter ca. 150–200 €). Die Abstriche sind konsistent: **hörbarer Betrieb** (63 dB(A) beim MPPH-09CRN7 — der häufigste Kritikpunkt), Effizienzklasse A statt A+++, Fensterabdichtung für Kippfenster nicht im Karton und wiederkehrende Kritik an der Erreichbarkeit des Kundendienstes auf Beschwerdeportalen.
+**Kurz gesagt:** Comfee ist die **Budgetmarke der Midea Group** — keine No-Name-Bastelei, sondern Großserientechnik eines der größten Klimageräte-Hersteller der Welt. In öffentlichen Tests und Kundenbewertungen schneiden die Geräte als **solide Basisgeräte** ab: Kernfunktion erfüllt, Bedienung einfach, Preis niedrig (Klimagerät Aktuellen Tagespreis prüfen, Luftentfeuchter Aktuellen Tagespreis prüfen). Die Abstriche sind konsistent: **hörbarer Betrieb** (63 dB(A) beim MPPH-09CRN7 — der häufigste Kritikpunkt), Effizienzklasse A statt A+++, Fensterabdichtung für Kippfenster nicht im Karton und wiederkehrende Kritik an der Erreichbarkeit des Kundendienstes auf Beschwerdeportalen.
 
 ## Wer ist Comfee?
 
@@ -22,8 +22,8 @@ Wir empfehlen nicht „die Marke", sondern zwei konkrete Geräte, die in ihrer j
 
 | Gerät | Rolle | Raumgröße | Preisband | Links |
 | --- | --- | --- | --- | --- |
-| **Comfee MPPH-09CRN7** Mobiles Klimagerät, 9.000 BTU | Preis-Leistungs-Einstieg — meistgekauftes Klimagerät bei Amazon | 15–20 m² | ca. 250–320 € | [Test-Überblick](https://getecoback.com/guide/comfee-mpph-09crn7-test.html) · Preis auf Amazon |
-| **Comfee MDDF-20DEN7** Luftentfeuchter, 20 Liter/Tag | Preis-Leistungs-Wahl fürs Entfeuchten und Wäschetrocknen | bis ca. 20 m² pro Raum | ca. 150–200 € | [Einordnung nach Raumgröße](https://getecoback.com/guide/luftentfeuchter-20-qm.html) · Preis auf Amazon |
+| **Comfee MPPH-09CRN7** Mobiles Klimagerät, 9.000 BTU | Preis-Leistungs-Einstieg — meistgekauftes Klimagerät bei Amazon | 15–20 m² | Aktuellen Tagespreis prüfen | [Test-Überblick](https://getecoback.com/guide/comfee-mpph-09crn7-test.html) · Preis auf Amazon |
+| **Comfee MDDF-20DEN7** Luftentfeuchter, 20 Liter/Tag | Preis-Leistungs-Wahl fürs Entfeuchten und Wäschetrocknen | bis ca. 20 m² pro Raum | Aktuellen Tagespreis prüfen | [Einordnung nach Raumgröße](https://getecoback.com/guide/luftentfeuchter-20-qm.html) · Preis auf Amazon |
 
 Anzeige · Affiliate-Links — du zahlst denselben Preis. Nicht selbst getestet; Auswahl fasst öffentliche Tests zusammen.
 
@@ -37,7 +37,7 @@ Für andere Raumgrößen führt die Leiter weiter: beim Entfeuchten über die Ra
 
 - **Effizienz:** Energieeffizienzklasse **A statt A+++** — solide, aber kein Sparwunder. Beim Klimagerät sind das rund 1 kWh pro Stunde Kühlen, also etwa 0,30 € pro Stunde bei 0,30 €/kWh; Rechenweg im [Stromkosten-Ratgeber](https://getecoback.com/guide/klimaanlage-stromkosten.html).
 
-- **Ausstattung:** Dem Klimagerät liegt ein Schiebefenster-Set bei — für die in Deutschland üblichen **Kipp- und Flügelfenster braucht es eine separate Abdichtung** für 15–30 €: [welche zu welchem Fenster passt](https://getecoback.com/guide/fensterabdichtung-klimaanlage.html).
+- **Ausstattung:** Dem Klimagerät liegt ein Schiebefenster-Set bei — für die in Deutschland üblichen **Kipp- und Flügelfenster braucht es eine separate Abdichtung** zum Tagespreis: [welche zu welchem Fenster passt](https://getecoback.com/guide/fensterabdichtung-klimaanlage.html).
 
 - **Service-Erreichbarkeit:** Beschwerdeportale dokumentieren wiederkehrende Kritik daran, den Kundendienst im Garantiefall zu erreichen (siehe oben).
 
@@ -66,7 +66,7 @@ Comfee ist eine Marke der chinesischen Midea Group, gegründet 1968 und heute ei
 Das Comfee MPPH-09CRN7 steht mit 63 dB(A) im Datenblatt — und die Lautstärke ist in öffentlichen Tests und Käuferbewertungen der am häufigsten genannte Kritikpunkt an Comfee-Klimageräten. Zur Einordnung: Monoblöcke liegen bauartbedingt typisch bei 55–65 dB, ganz leise ist in dieser Bauart also niemand. Wer geräuschempfindlich schläft, fährt mit einem auf Laufruhe getrimmten Gerät wie dem De'Longhi Pinguino PAC EX105 besser — oder kühlt tagsüber vor und lässt das Gerät nachts aus.
 
 **Welche Comfee-Geräte lohnen sich?**
-Auf diesem Portal empfehlen wir zwei: das mobile Klimagerät MPPH-09CRN7 (9.000 BTU für 15–20 m², ca. 250–320 €, meistgekauftes Klimagerät bei Amazon) als Preis-Leistungs-Einstieg und den Luftentfeuchter MDDF-20DEN7 (20 Liter/Tag, ca. 150–200 €) als Preis-Leistungs-Wahl fürs Entfeuchten und Wäschetrocknen. Beide erfüllen die Kernfunktion zum niedrigen Preis; beide sind hörbar und keine Ausstattungswunder.
+Auf diesem Portal empfehlen wir zwei: das mobile Klimagerät MPPH-09CRN7 (9.000 BTU für 15–20 m², Aktuellen Tagespreis prüfen, meistgekauftes Klimagerät bei Amazon) als Preis-Leistungs-Einstieg und den Luftentfeuchter MDDF-20DEN7 (20 Liter/Tag, Aktuellen Tagespreis prüfen) als Preis-Leistungs-Wahl fürs Entfeuchten und Wäschetrocknen. Beide erfüllen die Kernfunktion zum niedrigen Preis; beide sind hörbar und keine Ausstattungswunder.
 
 **Wann sollte man lieber eine andere Marke wählen?**
 In drei Fällen: Wer nachts bei laufendem Gerät schlafen will oder Wert auf Effizienz legt, ist mit dem De'Longhi Pinguino PAC EX105 (A+++, in Messungen leiser als das Feld) besser bedient — er kostet aber deutlich mehr. Bei Räumen über 25–30 m² fehlt Comfees 9.000-BTU-Gerät die Reserve; dort ist ein 12.000-BTU-Gerät wie das Klarstein Kraftwerk Smart 12K die passendere Klasse. Und wer auf einen schnell erreichbaren Kundendienst angewiesen ist, sollte die wiederkehrende Kritik an der Service-Erreichbarkeit auf Beschwerdeportalen einkalkulieren.

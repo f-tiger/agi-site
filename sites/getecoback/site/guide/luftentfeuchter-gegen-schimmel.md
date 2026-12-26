@@ -16,9 +16,9 @@ Schimmelpilze brauchen zum Wachsen vor allem eines: dauerhaft Feuchtigkeit an ei
 
 Was er dagegen **nicht** kann: vorhandenen Schimmel beseitigen. Der Pilz sitzt mit seinem Myzel in oder auf dem Material — trockenere Luft stoppt zwar das weitere Wachstum, aber die Sporen und der Belag bleiben. Und wenn die Feuchtigkeit nicht aus der Raumluft kommt, sondern aus der Wand selbst — etwa durch eine undichte Stelle oder aufsteigende Feuchte —, dann läuft das Gerät im Dauerbetrieb gegen ein Leck an, das es nie schließen kann.
 
-## Erst messen, dann kaufen: das Hygrometer für 10 €
+## Erst messen, dann kaufen: das Hygrometer
 
-Bevor du Geld für ein Entfeuchtungsgerät ausgibst, brauchst du eine Zahl: Wie feucht ist der Raum wirklich? Ein einfaches digitales Hygrometer kostet rund 10 € und beantwortet das in ein paar Tagen. Stell es in den betroffenen Raum, möglichst nicht direkt neben Fenster oder Heizung, und notiere die Werte morgens und abends.
+Bevor du Geld für ein Entfeuchtungsgerät ausgibst, brauchst du eine Zahl: Wie feucht ist der Raum wirklich? Ein einfaches digitales Hygrometer zeigt das in ein paar Tagen. Stell es in den betroffenen Raum, möglichst nicht direkt neben Fenster oder Heizung, und notiere die Werte morgens und abends.
 
 - **40–60 % relative Luftfeuchtigkeit:** grüner Bereich. Schimmel hat hier kaum eine Chance — ein Luftentfeuchter ist unnötig.
 

@@ -181,7 +181,7 @@ class TestTier3CrossRepoAndViralWiring(unittest.TestCase):
         sw_readme = read_text_required(SHOPIFY_WOO_DPP / "README.md", self, feature="F10")
         self.assertIn("shopify-woocommerce-eu-battery-dpp", sr_readme)
         self.assertIn("github.com/f-tiger/siteready-ai", sw_readme)
-        self.assertIn("siteready.agiscorecard.com/eu-battery", sw_readme)
+        self.assertIn("siteready-eu.com/eu-battery", sw_readme)
 
         # Verify Shopify/WooCommerce drop-in templates preserve zero-cookie / zero external JS
         liquid = read_text_required(

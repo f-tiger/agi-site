@@ -8,9 +8,9 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 
 Eine echte Klimaanlage muss nicht 600 € kosten. Aber beim Sparen gibt es eine klare Grenze, unter der es keine echte Kühlung mehr gibt — nur Luftbewegung. Hier die ehrliche Orientierung: was du unter 300 € bekommst, welche Modelle sich lohnen und wo du besser nicht sparst.
 
-**Kurz gesagt:** Für echte Kühlung ist eine **Monoblock-Klimaanlage ab ~250 €** (7.000–9.000 BTU) die günstigste sinnvolle Wahl — Preis-Leistungs-Tipp: **Comfee MPPH-09CRN7**. Willst du weniger ausgeben, bekommst du keine echte Kühlung mehr, sondern einen **Luftkühler** (~60 €) oder **Ventilator** (~30 €).
+**Kurz gesagt:** Für echte Kühlung ist eine **Monoblock-Klimaanlage Aktuellen Tagespreis prüfen** (7.000–9.000 BTU) die günstigste sinnvolle Wahl — Preis-Leistungs-Tipp: **Comfee MPPH-09CRN7**. Willst du weniger ausgeben, bekommst du keine echte Kühlung mehr, sondern einen **Luftkühler** (Aktuellen Tagespreis prüfen) oder **Ventilator** (Aktuellen Tagespreis prüfen).
 
-## Preis-Leistungs-Tipp unter 300 €
+## Modell für ein kleines Budget
 
 Preis-Leistung · ~9.000 BTU
 **Comfee MPPH-09CRN7** — der Klassiker fürs kleine Budget: kühlt Schlafzimmer bis ~15 m² echt herunter, kompakt und häufig als Preis-Leistungs-Sieger genannt. Wir testen nicht selbst; die Auswahl fasst öffentliche Tests zusammen.
@@ -21,9 +21,9 @@ Preis auf Amazon.de ansehen →
 
 ## Die günstigen Alternativen (wenn 250 € zu viel sind)
 
-- **Luftkühler (ab ~60 €):** Verdunstungskühler helfen bei trockener Hitze spürbar, senken die Temperatur aber nicht wie eine Klimaanlage. Kein Abluftschlauch nötig. Luftkühler ansehen →
+- **Luftkühler (Aktuellen Tagespreis prüfen):** Verdunstungskühler helfen bei trockener Hitze spürbar, senken die Temperatur aber nicht wie eine Klimaanlage. Kein Abluftschlauch nötig. Luftkühler ansehen →
 
-- **Turmventilator (ab ~30 €):** Die günstigste Erleichterung — bewegt Luft, kühlt nicht, aber macht Hitze erträglicher. Turmventilatoren ansehen →
+- **Turmventilator (Aktuellen Tagespreis prüfen):** Die günstigste Erleichterung — bewegt Luft, kühlt nicht, aber macht Hitze erträglicher. Turmventilatoren ansehen →
 
 Ob sich der Aufpreis zur echten Klimaanlage lohnt, klärt der [Vergleich Klimaanlage vs. Luftkühler](https://getecoback.com/guide/klimaanlage-vs-luftkuehler.html).
 
@@ -37,9 +37,9 @@ Ob sich der Aufpreis zur echten Klimaanlage lohnt, klärt der [Vergleich Klimaan
 
 ## Häufige Fragen
 
-**Gibt es gute mobile Klimaanlagen unter 300 €?**Ja. Im Bereich um 250–300 € gibt es solide Monoblock-Geräte mit 7.000–9.000 BTU, die kleine bis mittlere Schlafzimmer echt kühlen. Als Preis-Leistungs-Tipp wird die Comfee MPPH-09CRN7 häufig genannt. Unter ~250 € wird die Kühlleistung meist zu schwach für echte Abkühlung.
+**Gibt es gute mobile Klimaanlagen unter 300 €?**Ja. Im Bereich der Einstiegsklasse gibt es solide Monoblock-Geräte mit 7.000–9.000 BTU, die kleine bis mittlere Schlafzimmer echt kühlen. Als Preis-Leistungs-Tipp wird die Comfee MPPH-09CRN7 häufig genannt. Unter Aktuellen Tagespreis prüfen wird die Kühlleistung meist zu schwach für echte Abkühlung.
 
-**Was ist die günstigste Möglichkeit, einen Raum zu kühlen?**Ein Turmventilator (ab ~30 €) ist am günstigsten, kühlt aber nicht, sondern bewegt nur Luft. Ein Luftkühler (ab ~60 €) hilft bei trockener Hitze etwas mehr. Nur eine Monoblock-Klimaanlage senkt die Temperatur wirklich — dafür beginnt der sinnvolle Einstieg bei rund 250 €.
+**Was ist die günstigste Möglichkeit, einen Raum zu kühlen?**Ein Turmventilator (Aktuellen Tagespreis prüfen) ist am günstigsten, kühlt aber nicht, sondern bewegt nur Luft. Ein Luftkühler (Aktuellen Tagespreis prüfen) hilft bei trockener Hitze etwas mehr. Nur eine Monoblock-Klimaanlage senkt die Temperatur wirklich — dafür beginnt der sinnvolle Einstieg bei rund 250 €.
 
 **Worauf sollte ich bei einer günstigen Klimaanlage achten?**Auf ausreichende BTU für die Raumgröße (nicht zu klein), eine passende Fensterabdichtung für Dreh-Kipp-Fenster, die Lautstärke in dB und einen Timer. Bei sehr billigen No-Name-Geräten sind oft Kühlleistung und Lautstärke die Schwachpunkte.
 

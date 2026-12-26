@@ -8,7 +8,7 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 
 Dreh-Kipp-Fenster sind in Deutschland und Österreich Standard — und der Grund Nummer eins, warum Leute an der Installation ihrer tragbaren Klimaanlage scheitern. Die gute Nachricht: Es funktioniert problemlos, du brauchst nur die richtige Abdichtung. Hier die praktische Anleitung.
 
-**Kurze Antwort:** Ja — eine mobile Klimaanlage funktioniert am Kippfenster; nur das mitgelieferte flache Schiebefenster-Kit dichtet nicht ab. Verschließe den dreieckigen Spalt des gekippten Flügels mit einer von drei mietertauglichen Lösungen: einer **Stoff-Fensterabdichtung** (15–30 €, für die meisten am besten), einer **zugeschnittenen Acryl-/XPS-Platte** (10–40 €, beste Dichtung) oder einem **Kippfenster-Abluftadapter**. Alle drei sind rückstandsfrei, hinterlassen keine Schäden und brauchen keine Vermieter-Erlaubnis.
+**Kurze Antwort:** Ja — eine mobile Klimaanlage funktioniert am Kippfenster; nur das mitgelieferte flache Schiebefenster-Kit dichtet nicht ab. Verschließe den dreieckigen Spalt des gekippten Flügels mit einer von drei mietertauglichen Lösungen: einer **Stoff-Fensterabdichtung** (für die meisten am besten), einer **zugeschnittenen Acryl-/XPS-Platte** (beste Dichtung) oder einem **Kippfenster-Abluftadapter**. Alle drei sind rückstandsfrei, hinterlassen keine Schäden und brauchen keine Vermieter-Erlaubnis.
 
 Warum das zählt: **69 % der deutschen Haushalte mit Klimaanlage nutzen ein mobiles Monoblock-Gerät** (Verivox, 2026) — und jedes davon muss den Abluftschlauch durch ein Fenster führen. In Deutschland und Österreich ist das fast immer ein Dreh-Kipp-Fenster, weshalb das mitgelieferte flache Kit selten richtig abdichtet.
 
@@ -26,13 +26,13 @@ Die meisten tragbaren Klimaanlagen kommen mit einem flachen Kit für Schiebefens
 
 | Methode | Mietwohnung? | Preis | Am besten für |
 | --- | --- | --- | --- |
-| **Stoff-Abdichtung** (Klett + Reißverschluss) | ✔ rückstandsfrei | 15–30 € | Die meisten — am schnellsten, passt an jedes Kippfenster |
-| **Kunststoff-/XPS-Platte** mit Schlauchloch | ✔ geklemmt, nicht geklebt | 10–40 € | Beste Dämmung; erfordert Messen und Zuschnitt |
-| **Kippfenster-Adapter** (z. B. Eurom Way-Out) | ✔ abnehmbar | 30–60 € | Fenster bleibt fast geschlossen & abschließbar |
+| **Stoff-Abdichtung** (Klett + Reißverschluss) | ✔ rückstandsfrei | Aktuellen Tagespreis prüfen | Die meisten — am schnellsten, passt an jedes Kippfenster |
+| **Kunststoff-/XPS-Platte** mit Schlauchloch | ✔ geklemmt, nicht geklebt | Aktuellen Tagespreis prüfen | Beste Dämmung; erfordert Messen und Zuschnitt |
+| **Kippfenster-Adapter** (z. B. Eurom Way-Out) | ✔ abnehmbar | Aktuellen Tagespreis prüfen | Fenster bleibt fast geschlossen & abschließbar |
 
 ## Die Lösung: eine universelle Stoff-Fensterabdichtung
 
-Die zuverlässige Lösung ist eine **Stoff-Fensterabdichtung** (Fensterabdichtung mit Reißverschluss). Das ist eine Stoffbahn mit Klettband, die die gesamte Fensteröffnung umschließt, mit einer Reißverschluss-Öffnung für den Abluftschlauch. Sie dichtet den dreieckigen Spalt ab, funktioniert bei gekipptem Fenster und kostet etwa 15–30 €.
+Die zuverlässige Lösung ist eine **Stoff-Fensterabdichtung** (Fensterabdichtung mit Reißverschluss). Das ist eine Stoffbahn mit Klettband, die die gesamte Fensteröffnung umschließt, mit einer Reißverschluss-Öffnung für den Abluftschlauch. Sie dichtet den dreieckigen Spalt ab, funktioniert bei gekipptem Fenster und zum Tagespreis.
 
 Fensterabdichtungen auf Amazon.de ansehen →
 
@@ -52,7 +52,7 @@ In der Mietwohnung soll die Abdichtung beim Auszug keine Spuren hinterlassen. Di
 
 - **Stoff-Abdichtung mit Klettband** (die Lösung von oben): Das Klettband klebt zwar am Rahmen, lässt sich aber in den meisten Fällen rückstandsfrei wieder abziehen. Ehrlich gesagt: Bei alten oder lackierten Rahmen vorher an einer unauffälligen Stelle testen — dort kann der Kleber den Lack anlösen. Klett-Fensterabdichtungen auf Amazon.de →
 
-- **Maßgefertigte Kunststoffplatte für den Kippspalt**: Eine auf dein Fenstermaß zugeschnittene Platte mit Schlauchdurchführung, die einfach in den gekippten Spalt geklemmt wird. Mit ca. 40–80 € die teuerste Variante, dafür die beste Dichtwirkung — komplett ohne Kleben, jeden Sommer wiederverwendbar.
+- **Maßgefertigte Kunststoffplatte für den Kippspalt**: Eine auf dein Fenstermaß zugeschnittene Platte mit Schlauchdurchführung, die einfach in den gekippten Spalt geklemmt wird. Mit Aktuellen Tagespreis prüfen die teuerste Variante, dafür die beste Dichtwirkung — komplett ohne Kleben, jeden Sommer wiederverwendbar.
 
 - **Styropor- oder XPS-Platte aus dem Baumarkt**: Die Budget-Variante für rund 10 €. Platte auf das Spaltmaß zuschneiden, Loch für den Abluftschlauch ausschneiden, einklemmen. Dichtet nicht so sauber wie die maßgefertigte Platte (Restspalten mit Schaumstoff ausstopfen), hinterlässt aber garantiert keine Rückstände. XPS-Platten auf Amazon.de →
 
@@ -67,7 +67,7 @@ Prüfe beim Gerät den Schlauchdurchmesser (meist 13–15 cm) und wähle eine pa
 ## Häufige Fragen
 
 **Wie dichte ich das Kippfenster ohne Kleben ab?**
-Drei Varianten kommen komplett ohne Kleben aus: eine maßgefertigte Kunststoffplatte (ca. 40–80 €) oder eine selbst zugeschnittene Styropor-/XPS-Platte aus dem Baumarkt (ca. 10 €), die jeweils in den Kippspalt geklemmt werden, sowie eine Fensterabluftdüse, die nur eingehängt wird. Die beste Dichtwirkung liefert die maßgefertigte Platte, die Abluftdüse ist die schnellste, aber am wenigsten dichte Lösung.
+Drei Varianten kommen komplett ohne Kleben aus: eine maßgefertigte Kunststoffplatte (Aktuellen Tagespreis prüfen) oder eine selbst zugeschnittene Styropor-/XPS-Platte aus dem Baumarkt (Aktuellen Tagespreis prüfen), die jeweils in den Kippspalt geklemmt werden, sowie eine Fensterabluftdüse, die nur eingehängt wird. Die beste Dichtwirkung liefert die maßgefertigte Platte, die Abluftdüse ist die schnellste, aber am wenigsten dichte Lösung.
 
 **Beschädigt die Fensterabdichtung den Rahmen (Mietwohnung)?**
 In der Regel nicht: Das Klettband der Stoff-Abdichtung lässt sich meist rückstandsfrei wieder abziehen. Bei alten oder lackierten Rahmen kann der Kleber aber den Lack anlösen — vorher an einer unauffälligen Stelle testen. Wer ganz sicher gehen will, wählt eine Klemm-Lösung ohne Kleben, etwa eine Kunststoff- oder XPS-Platte oder eine Fensterabluftdüse.

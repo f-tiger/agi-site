@@ -40,7 +40,7 @@ export function outboundAction(href,slot='inline') {
 export function bpjOutboundAction(href,slot='inline') {
  let url;try{url=new URL(href);}catch{return null;}
  const host=url.hostname.replace(/^www\./,'');
- if(url.protocol!=='https:' || url.username || url.password || host==='baipiaoji.com' || host.endsWith('.baipiaoji.com') || host==='siteready.agiscorecard.com')return null;
+ if(url.protocol!=='https:' || url.username || url.password || host==='baipiaoji.com' || host.endsWith('.baipiaoji.com') || host==='siteready.agiscorecard.com' || host==='siteready-eu.com')return null;
  return {name:'outbound:bpj:'+(OUTBOUND_SLOTS.includes(slot)?slot:'inline')};
 }
 export function outboundSlug(pathname) {

@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/grundversorgung-strom-kuendigen-ersparnis-rechner-2027.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+
 ## Rechner: Was kostet mich die Grundversorgung 2027?
 
 ## Richtwerte & Beispielrechnung 2027

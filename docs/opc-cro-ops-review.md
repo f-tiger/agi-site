@@ -1,13 +1,13 @@
 # OPC 5-Engine Automated CRO Operations & Funnel Review
 
-- **Generated (UTC)**: `2026-12-26T14:03:58Z`
-- **Overall Status**: `ACTION_NEEDED` (P0=`0`, P1=`8`, P2=`1`, Optional Token Info=`0`)
+- **Generated (UTC)**: `2026-12-26T15:37:33Z`
+- **Overall Status**: `CRITICAL_LEAK` (P0=`1`, P1=`8`, P2=`1`, Optional Token Info=`0`)
 - **GitHub Actions Deep Probe**: `True`
 
 ## V34 Three-Stage Funnel Router (`FUNNEL_STAGE_GATE_V34`)
 
 - **`E1_getecoback_de_au`**: `STAGE_2_CONVERSION_LEAK`
-- **`E2_siteready_b2b`**: `STAGE_2_CONVERSION_LEAK`
+- **`E2_siteready_b2b`**: `STAGE_0_PIPE_BROKEN`
 - **`E4_buysomething_sourceradar`**: `STAGE_1_TRAFFIC_STARVED`
 - **`E5_baipiaoji`**: `STAGE_1_TRAFFIC_STARVED`
 - **`E3_thedollscout_us`**: `STAGE_2_CONVERSION_LEAK`
@@ -16,6 +16,7 @@
 
 | Sev | Engine | Owner | Leak ID | Evidence & Auto-Fix |
 | :-: | :--- | :--- | :--- | :--- |
+| `P0` | `E2_siteready_b2b` | `morning_cro_0700` | `CRO_SR_OUTREACH_BOUNCE_WARN` | Hard email bounce rate is 6.0% (gold standard <2.0%, hard red line 6.0%). **Fix:** Tighten MX/SMTP recipient hygiene in siteready-lead-radar before next non-DE batch. |
 | `P1` | `E1_getecoback_de_au` | `morning_cro_0700` | `CRO_ECO_LOW_DP_CLICK_SHARE` | getecoback 28d direct /dp/ click share is 23.1% (3/13 clicks < 50% target). **Fix:** Audit top-clicked German pages in fleet-money.json and replace remaining /s?k= links with 5-gate verified /dp/ ASINs. |
 | `P1` | `E1_getecoback_de_au` | `morning_cro_0700` | `CRO_GA4_E1_HIGH_DWELL_ZERO_CLICK_URLS` | Live GA4 v2 caught high-dwell German/EN guides with 0 commercial clicks: /guide/was-bedeutet-btu.html (7u, 314.0s), /en/guide/portable-ac-leaking-water.html (3u, 59.3s), /guide/heizluefter-stromverbrauch.html (2u, 71.5s). **Fix:** Surface intent-matched verified /dp/ quick-pick cards and mobile-visible above-fold calculator CTA on these exact trafficked guides. |
 | `P1` | `E2_siteready_b2b` | `morning_cro_0700` | `CRO_GA4_F0_DEEP_ARTICLES_ZERO_BRIDGE_CLICKS` | Live GA4 v2 shows Bing/ChatGPT readers dwelling on agiscorecard deep articles with 0 BOFU bridge clicks: /aschenbrenner-q3-2026-letter (8u, 70.0s), /situational-awareness-predictions (5u, 50.6s), /dario-amodei-agi-prediction (3u, 75.0s). **Fix:** Inject contextual SiteReady AI-Readiness / SourceRadar BOFU bridge card onto top trafficked agiscorecard deep articles. |
@@ -29,7 +30,7 @@
 ## 5-Engine Funnel Snapshot
 
 - **E1 GetEcoBack (`STAGE_2_CONVERSION_LEAK`)**: latest Short=`oLmydJ_qED4` -> `https://getecoback.com/guide/adsorptionsentfeuchter-vs-kompressor-keller.html`; `/go.html` missing=`[]`; `casefold_ok=True`; 28d `/dp/` clicks=`3/13` (`23.1%`); public Shorts=`16` live / `2649` views (top=`yGdM8JrY268` `628` views).
-- **E2 SiteReady B2B (`STAGE_2_CONVERSION_LEAK`)**: 7d scans(fused)=`8` (D1=`0`, GA4 `569305475` audit_viewed_28d=`30`, engaged_28d=`12`, pricing_cta_28d=`1`, ext_users_7d=`32`), checkout_starts=`5`, errors=`0`, bounce=`0.0%`, paid=`0`.
+- **E2 SiteReady B2B (`STAGE_0_PIPE_BROKEN`)**: 7d scans(fused)=`8` (D1=`0`, GA4 `569305475` audit_viewed_28d=`30`, engaged_28d=`12`, pricing_cta_28d=`1`, ext_users_7d=`32`), checkout_starts=`5`, errors=`0`, bounce=`6.0%`, paid=`0`.
 - **E4 BuySomething (`STAGE_1_TRAFFIC_STARVED`)**: `card_checkout_ok=True`, newest CSV=`sample-2026-W51.csv` (`0.0d`), paid=`0`.
 - **E5 BaiPiaoJi (`STAGE_1_TRAFFIC_STARVED`)**: `rails_ok=True`, post-submit CTR=`0.0%` (`0/4`).
 - **E3 TheDollScout US (`STAGE_2_CONVERSION_LEAK`)**: `0/3` PA-API floor orders, 28d clicks=`0`.

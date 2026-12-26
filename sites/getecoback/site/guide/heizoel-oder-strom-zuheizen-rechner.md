@@ -4,8 +4,6 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/heizoel-oder-strom-zuheizen-rechner.html
 
-Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
-
 ## Zonenwärme vs. Raumheizung: 4-Stunden-Homeoffice-Vergleich
 
 Verbrauch in 4 h: ca. 0,20 bis 0,32 kWh (≈ 0,06 – 0,10 €). Wirtschaftlichste Lösung, wenn die Zentralheizung auf 17–18 °C Grundtemperatur abgesenkt bleibt.

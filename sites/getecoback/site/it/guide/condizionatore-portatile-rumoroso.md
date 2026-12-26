@@ -1,6 +1,6 @@
 # Condizionatore portatile troppo rumoroso: che fare?
 
-> Condizionatore portatile troppo rumoroso? 55–65 dB sono normali per un monoblocco: cosa aiuta davvero, dal tappetino antivibrazione da 10–20 € in su.
+> Condizionatore portatile troppo rumoroso? 55–65 dB sono normali per un monoblocco: cosa aiuta davvero, dal tappetino antivibrazione.
 
 Canonical (HTML, zitierfähig): https://getecoback.com/it/guide/condizionatore-portatile-rumoroso.html
 
@@ -13,7 +13,7 @@ La via davvero silenziosaMidea PortaSplit→
 
 🗓 Aggiornato il 28 agosto 2026 · Redazione EcoBack
 
-**Risposta rapida:** i monoblocchi sono rumorosi perché il **compressore sta nella stanza con te** — **55–65 dB sono normali**, non un difetto. Aiutano davvero: un **tappetino antivibrazione** (10–20 €), un pavimento solido e in piano, la **modalità notturna** (spesso 3–5 dB in meno), il **timer per preraffreddare** e poi spegnere, distanza dall'apparecchio e filtro pulito. **Non** aiutano: scatole insonorizzanti e rivestimenti in gommapiuma (rischio surriscaldamento!). Se il rumore resta il criterio decisivo, serve una classe di apparecchi più silenziosa: per la camera da letto i ricercatori sul rumore raccomandano meno di 30–40 dB.
+**Risposta rapida:** i monoblocchi sono rumorosi perché il **compressore sta nella stanza con te** — **55–65 dB sono normali**, non un difetto. Aiutano davvero: un **tappetino antivibrazione**, un pavimento solido e in piano, la **modalità notturna** (spesso 3–5 dB in meno), il **timer per preraffreddare** e poi spegnere, distanza dall'apparecchio e filtro pulito. **Non** aiutano: scatole insonorizzanti e rivestimenti in gommapiuma (rischio surriscaldamento!). Se il rumore resta il criterio decisivo, serve una classe di apparecchi più silenziosa: per la camera da letto i ricercatori sul rumore raccomandano meno di 30–40 dB.
 
 Hai comprato un condizionatore portatile, finalmente c'è fresco — ma dormire o concentrarsi accanto all'apparecchio è quasi impossibile. Non sei solo: il rumore è in assoluto la lamentela più frequente sui climatizzatori monoblocco. Qui trovi la risposta onesta: cosa fa guadagnare qualche decibel, cosa è denaro sprecato e quando aiuta solo un altro tipo di apparecchio.
 
@@ -37,7 +37,7 @@ Annuncio · link affiliati — il prezzo per te non cambia
 | **Pulizia del filtro** (ogni 2 settimane) | gratis | Un filtro intasato costringe la ventola a girare più forte — e si sente |
 | **Inscatolare / rivestire di gommapiuma** | — | Da non fare: blocca il flusso d'aria, l'apparecchio si surriscalda |
 
-- **Metti sotto un tappetino antivibrazione (10–20 €):** la leva efficace più economica. Un tappetino in gomma disaccoppia l'apparecchio dal pavimento e assorbe il ronzio a bassa frequenza che altrimenti viaggia per assi e pareti — in condominio anche per riguardo verso i vicini. Tappetini antivibrazione su Amazon →
+- **Metti sotto un tappetino antivibrazione:** la leva efficace più economica. Un tappetino in gomma disaccoppia l'apparecchio dal pavimento e assorbe il ronzio a bassa frequenza che altrimenti viaggia per assi e pareti — in condominio anche per riguardo verso i vicini. Tappetini antivibrazione su Amazon →
 
 - **Base solida e in piano:** su un pavimento in legno che vibra ogni apparecchio diventa una cassa di risonanza. Piastrelle o massetto sono meglio; l'apparecchio deve stare perfettamente in piano, altrimenti la ventola gira sbilanciata.
 

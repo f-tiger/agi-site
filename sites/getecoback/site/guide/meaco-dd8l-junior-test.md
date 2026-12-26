@@ -4,7 +4,7 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/meaco-dd8l-junior-test.html
 
-Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
 
 **Kurzfassung vorab:** Der **Meaco DD8L Junior** ist ein kältemittelfreier Adsorptionsentfeuchter mit Zeolith-Rotor (bis ~8 L/Tag laut Hersteller). Während klassische Kompressoren im 6- bis 12-Grad-Keller oder überwinterten Wohnmobil regelmäßig in die Abtaupause gehen, entzieht der DD8L Junior bereits ab **1 °C** zuverlässig Feuchtigkeit. Durch den **330-/650-W-Heizregisterbetrieb** ist er im warmen Wohnzimmer teurer pro Liter als ein [Arete One/Two Kompressor](https://getecoback.com/guide/meacodry-arete-one-test.html) — in unbeheizten Räumen unter 12 °C zahlt er seine Zuverlässigkeit jedoch aus.
 

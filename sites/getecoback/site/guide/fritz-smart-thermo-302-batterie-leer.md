@@ -4,8 +4,6 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/fritz-smart-thermo-302-batterie-leer.html
 
-Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/heat
-
 ## Schnelldiagnose für hohen Batterieverbrauch am FRITZ! 302
 
 Häufigster Fehlalarm! NiMH-Akkus starten bei ~1,25 V statt 1,5 V — die Batteriewarnung schlägt deshalb viel zu früh an. AVM sieht 3 × AA 1,5 V Alkaline-Mignon-Zellen vor.

@@ -411,10 +411,10 @@ def render_home_bofu_bridge(lang: str) -> str:
     return (
         f'<aside class="uc-bofu-strip" data-agi-bofu-bridge="1" aria-label="SiteReady AI Readiness Scanner">'
         f'<div class="uc-bofu-head">{escape(hd)}</div>'
-        f'<form class="uc-bofu-form" action="https://siteready.agiscorecard.com/" method="get" target="_blank">'
+        f'<form class="uc-bofu-form" action="https://siteready-eu.com/" method="get" target="_blank" rel="noopener" data-siteready-cta="agi_hero" data-slot-position="agi_hero">'
         f'<input type="text" inputmode="url" name="url" required placeholder="{ph}" aria-label="{escape(lbl)}">'
-        f'<button type="submit" class="uc-btn" data-siteready-cta="home_bridge">{escape(btn)}</button>'
-        f'<a class="uc-btn" href="https://siteready.agiscorecard.com/vs/profound" target="_blank" rel="noopener" data-siteready-cta="inline">vs. Profound ($9.90+) ↗</a>'
+        f'<button type="submit" class="uc-btn">{escape(btn)}</button>'
+        f'<a class="uc-btn" href="https://siteready-eu.com/vs/profound" target="_blank" rel="noopener" data-siteready-cta="inline">vs. Profound ($9.90+) ↗</a>'
         f'</form>'
         f'<p class="uc-bofu-note">{escape(note)}</p>'
         f'</aside>'
@@ -476,7 +476,7 @@ def render_footer(lang: str) -> str:
       <a href="/use-cases-feed.xml">RSS</a>
       <a href="/pricing.md">Pricing (.md)</a>
       <a href="/advertise">{escape(u['nav_sponsor'])}</a>
-      <a href="https://siteready.agiscorecard.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1" data-siteready-cta="agi_footer">SiteReady AI</a>
+      <a href="https://siteready-eu.com/" target="_blank" rel="noopener" data-rsi-sr-bofu-bridge="1" data-siteready-cta="agi_footer">SiteReady AI</a>
       <a href="/about">About</a>
       <a href="/privacy">Privacy</a>
     </nav>

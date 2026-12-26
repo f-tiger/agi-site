@@ -6,7 +6,7 @@ Canonical (HTML, zitierfähig): https://getecoback.com/guide/klimaanlage-oder-ve
 
 Die häufigste Frage in der Hitzewelle: Reicht ein günstiger Ventilator, oder brauchst du eine echte Klimaanlage? Die kurze Antwort hängt an einem entscheidenden Unterschied — und deinem Budget.
 
-**Kurz gesagt:** Ein **Ventilator** (ab ~30 €) kühlt den Raum nicht, macht die Hitze aber für wenig Geld und Strom erträglicher. Eine **Klimaanlage** (ab ~250 €) senkt die Temperatur wirklich — nötig, wenn du bei über 30 °C schlafen oder arbeiten musst. Für die meisten ist die beste Lösung: **beides kombinieren**.
+**Kurz gesagt:** Ein **Ventilator** (Aktuellen Tagespreis prüfen) kühlt den Raum nicht, macht die Hitze aber für wenig Geld und Strom erträglicher. Eine **Klimaanlage** (Aktuellen Tagespreis prüfen) senkt die Temperatur wirklich — nötig, wenn du bei über 30 °C schlafen oder arbeiten musst. Für die meisten ist die beste Lösung: **beides kombinieren**.
 
 ## Der entscheidende Unterschied
 
@@ -17,7 +17,7 @@ Ein Ventilator **bewegt nur Luft** — die Raumtemperatur bleibt gleich, aber de
 |  | Ventilator | Mobile Klimaanlage |
 | --- | --- | --- |
 | Senkt die Temperatur? | Nein (nur gefühlt) | Ja, wirklich |
-| Anschaffung | ab ~30 € | ab ~250 € |
+| Anschaffung | Aktuellen Tagespreis prüfen | Aktuellen Tagespreis prüfen |
 | Stromkosten | ~1,5 Cent/Std. | ~30 Cent/Std. |
 | Lautstärke | Leise–mittel | Mittel–laut |
 | Installation | Keine | Abluftschlauch ins Fenster |
@@ -55,7 +55,7 @@ Die effizienteste Lösung ist oft beides: Die Klimaanlage kühlt den Raum herunt
 
 **Kühlt ein Ventilator den Raum ab?**Nein. Ein Ventilator senkt die Raumtemperatur nicht, sondern bewegt die Luft. Durch den Luftzug verdunstet Schweiß schneller, sodass es sich kühler anfühlt. Die tatsächliche Temperatur bleibt gleich — nur eine Klimaanlage senkt sie wirklich.
 
-**Ist ein Ventilator günstiger als eine Klimaanlage?**Ja, deutlich. Ein Ventilator kostet ab ~30 € und zieht nur ~50 Watt (rund 1,5 Cent pro Stunde). Eine mobile Klimaanlage kostet ab ~250 € und rund 30 Cent pro Stunde. Für reine Erträglichkeit ist der Ventilator unschlagbar günstig.
+**Ist ein Ventilator günstiger als eine Klimaanlage?**Ja, deutlich. Ein Ventilator kostet Aktuellen Tagespreis prüfen und zieht nur ~50 Watt (rund 1,5 Cent pro Stunde). Eine mobile Klimaanlage kostet Aktuellen Tagespreis prüfen und rund 30 Cent pro Stunde. Für reine Erträglichkeit ist der Ventilator unschlagbar günstig.
 
 **Wann brauche ich statt Ventilator eine Klimaanlage?**Wenn du bei über 30 °C schlafen oder konzentriert arbeiten musst und der Luftzug allein nicht mehr reicht. Sobald die Raumtemperatur wirklich runter muss, führt kein Weg an einer Klimaanlage vorbei — der Ventilator kann sie dann sinnvoll ergänzen.
 

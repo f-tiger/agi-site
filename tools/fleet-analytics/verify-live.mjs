@@ -15,7 +15,7 @@ const names=['consent.mjs','collector.mjs','consent.css','frame.html','frame-loa
 const local=names.map(n=>fs.readFileSync(new URL(n,import.meta.url)));
 const staticRegistryBuf=Buffer.from(JSON.stringify(staticRegistry,null,2)+'\n');
 const version=createHash('sha256').update(Buffer.concat([...local,staticRegistryBuf])).digest('hex').slice(0,12);
-assert.equal(version,'6160451f437b','Static analytics release hash drifted: '+version);
+assert.equal(version,'d783217331d0','Static analytics release hash drifted: '+version);
 const allowed=Object.fromEntries(Object.values(staticRegistry).flatMap(c=>c.hosts.map(h=>[h,c.id])));
 const FOREIGN_FLEET_IDS=['G-E2V0Q9SJ9V','G-H79D948F4Z','G-2SEHFY33H8','G-0Z9Z1D3R98'];
 

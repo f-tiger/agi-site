@@ -50,12 +50,12 @@ test('siteready-entry renders crawlable BOFU direct checkers strip and preserves
   const {readFileSync}=await import('node:fs');
   const {sitereadySurface,bridgeTarget}=await import('../analytics-assets/business.mjs');
   const bofuUrls=[
-    'https://siteready.agiscorecard.com/woocommerce-ai-shopping-rescue',
-    'https://siteready.agiscorecard.com/benchmarks',
-    'https://siteready.agiscorecard.com/eu-battery',
-    'https://siteready.agiscorecard.com/bfsg-accessibility-checker',
-    'https://siteready.agiscorecard.com/ai-agent-readiness-checker',
-    'https://siteready.agiscorecard.com/llms-txt-generator'
+    'https://siteready-eu.com/woocommerce-ai-shopping-rescue',
+    'https://siteready-eu.com/benchmarks',
+    'https://siteready-eu.com/eu-battery',
+    'https://siteready-eu.com/bfsg-accessibility-checker',
+    'https://siteready-eu.com/ai-agent-readiness-checker',
+    'https://siteready-eu.com/llms-txt-generator'
   ];
   const e4BridgeUrls=[
     'https://source.agiscorecard.com/hts',
@@ -71,7 +71,7 @@ test('siteready-entry renders crawlable BOFU direct checkers strip and preserves
     const entryMatch=html.match(/<section[^>]*id="siteready-entry"[^>]*>([\s\S]*?)<\/section>/);
     assert.ok(entryMatch,`${file} renders #siteready-entry`);
     const entry=entryMatch[1];
-    assert.match(entry,/<form[^>]*action="https:\/\/siteready\.agiscorecard\.com\/"[^>]*method="get"/,`${file} preserves ?url= GET scanner form`);
+    assert.match(entry,/<form[^>]*action="https:\/\/siteready-eu\.com\/"[^>]*method="get"/,`${file} preserves ?url= GET scanner form`);
     assert.match(entry,/name="url"/,`${file} preserves ?url= input`);
     assert.match(entry,disclaimerRe,`${file} preserves ~35% WCAG 2.2 AA not-legal-advice disclaimer`);
     const stripMatch=entry.match(/<nav[^>]*data-rsi-sr-bofu-bridge="1"[^>]*>([\s\S]*?)<\/nav>/);
@@ -115,15 +115,18 @@ test('top external-search EN & ZH deep articles render topic-matched BOFU tool l
     const bridgeIdx=html.indexOf('data-agi-bofu-bridge="1"');
     assert.ok(h1Idx>0 && bridgeIdx>h1Idx,`${file} renders BOFU bridge strictly after </h1>`);
     assert.equal((html.match(/class="sr-companion-bridge"/g)||[]).length,0,`${file} does not double-stack legacy sr-companion-bridge`);
-    assert.equal(sitereadySurface('agi_banner','https://siteready.agiscorecard.com/ai-agent-readiness-checker'),'agi_banner');
+    assert.equal(sitereadySurface('agi_banner','https://siteready-eu.com/ai-agent-readiness-checker'),'agi_banner');
+    const primaryMatch=html.match(/<div class="agi-bofu-primary-ctas"[^>]*>([\s\S]*?)<\/div>/);
+    assert.ok(primaryMatch,`${file} renders concise primary BOFU CTA row`);
+    assert.equal((primaryMatch[1].match(/<a\b/gi)||[]).length,3,`${file} keeps exactly 3 primary CTA pills visible above secondary disclosure`);
     if(cluster==='compute'){
       assert.match(html,/data-matrix-bridge="tradetwin"/,`${file} includes TradeTwin matrix bridge`);
       assert.equal(bridgeTarget('tradetwin','https://source.agiscorecard.com/tradetwin'),'tradetwin');
     }else{
       assert.match(html,/woocommerce-ai-shopping-rescue/,`${file} includes WooCommerce AI Shopping Rescue link`);
     }
-    const untrackedFooterLinks=html.match(/<a\b(?![^>]*\bdata-siteready-cta=)[^>]*\bhref="https:\/\/siteready\.agiscorecard\.com\/[^"]*"[^>]*>/gi)||[];
-    assert.equal(untrackedFooterLinks.length,0,`${file} has zero untracked siteready.agiscorecard.com anchor links`);
+    const untrackedFooterLinks=html.match(/<a\b(?![^>]*\bdata-siteready-cta=)[^>]*\bhref="https:\/\/siteready(?:-eu\.com|\.agiscorecard\.com)\/[^"]*"[^>]*>/gi)||[];
+    assert.equal(untrackedFooterLinks.length,0,`${file} has zero untracked siteready-eu.com or siteready.agiscorecard.com anchor links`);
   }
 });
 

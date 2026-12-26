@@ -67,12 +67,13 @@ export function bridgeTarget(target, href) {
   } catch { return ''; }
 }
 export const SITEREADY_SURFACES = Object.freeze(['agi_hero', 'agi_banner', 'agi_footer', 'agi_cn_home', 'web3_banner', 'web3_footer', 'bpj_submit', 'bpj_claim', 'bpj_discover', 'bpj_launchpad', 'bpj_manju', 'bpj_drawer', 'bpj_status_lookup', 'inline']);
+export const SITEREADY_HOSTS = Object.freeze(['siteready-eu.com', 'siteready.agiscorecard.com']);
 export function sitereadySurface(surface, href) {
   const slot = surface === null || surface === undefined || surface === '' ? 'inline' : surface;
   if (typeof slot !== 'string' || !SITEREADY_SURFACES.includes(slot)) return '';
   try {
     const url = new URL(href);
-    return url.protocol === 'https:' && url.hostname === 'siteready.agiscorecard.com' && !url.username && !url.password ? slot : '';
+    return url.protocol === 'https:' && SITEREADY_HOSTS.includes(url.hostname) && !url.username && !url.password ? slot : '';
   } catch { return ''; }
 }
 // Unified GA4 net-funnel guard: block preview/local hosts, headless browsers, CI audit flags & opt-outs.

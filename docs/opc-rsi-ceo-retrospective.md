@@ -1,10 +1,10 @@
 # MOSS (Evolutionary Furnace V4 · Evergreen) RSI CEO 每日商业胜率复盘与基因进化报告
 
-- **复盘时间 (UTC)**：`2026-12-26T12:22:55Z` | **演化炉实时热加载源**：`embedded_v4_fallback` (`v0.3.0-embedded-v4`)
-- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **两层单调棘轮门禁**：`71/73 PASS` (`hard=50`, `soft=23`, `ossification_risk=False`)
+- **复盘时间 (UTC)**：`2026-12-26T15:38:24Z` | **演化炉实时热加载源**：`live_sibling_git:b3a009c96317` (`v0.3.0`)
+- **当前状态机阶段**：`PHASE_A_COLD_START_FUNNEL_STATE_MACHINE` | **两层单调棘轮门禁**：`76/76 PASS` (`hard=53`, `soft=23`, `ossification_risk=False`)
 - **真金白银基线（Vending-Bench 2 口径）**：Creem 实付 **`$0.00`** | Amazon.de 累计净佣 **`€30.83`**（28d `/dp/` 点击占比 `23.1%`）
 - **在途赌注 PPoS 序贯早停监控**：扫描 `31` 笔开放赌注 | 无望早停止损 `['cmo-3line-creem-partition-1227', 'bpj-creem-29-79-auto-fulfill-1228', 'v26-eco-clicked-guides-dp-share-1231', 'v26-bpj-submit-oauth-creem-paywall-1231', 'moss-eco-shorts-winner-0101', 'v33-rsi-e5-bpj-submit-proof-and-search-0102', 'moss-2026-12-21-e5-submit-badge-1click-dr96-0104']` | 零到达断桥告警 `[]` | 优效提前锁定 `['v27-bpj-search-recovery-1231', 'cro-bpj-post-submit-29-79-0101']`
-- **本轮已解决痛点数 / 观察冷却赌注数**：`6` 已代码闭环 / `1` 在途观察冷却 -> **下一主攻痛点**：`PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001`
+- **本轮已解决痛点数 / 观察冷却赌注数**：`7` 已代码闭环 / `1` 在途观察冷却 -> **下一主攻痛点**：`PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001`
 - **IDS 现金流速动态建议配权**：`{'E1_getecoback_de_au': 14, 'E2_siteready_b2b': 55, 'E3_thedollscout_us': 14, 'E4_buysomething_sourceradar': 6, 'E5_baipiaoji': 11}`
 
 ## 一、曝光时钟（Exposure-Clock）9 臂全动态胜率排行榜
@@ -23,13 +23,13 @@
 
 ## 二、V4 演化炉硬门禁（多传感器融合 `B_eff` + `L3→L2→L1` 断裂诊断 + 现金流速 `$/day` + 飞轮 $b_c$）
 
-- **实时热加载母框架**：`f-tiger/evolutionary-furnace` (`embedded_v4_fallback`)
+- **实时热加载母框架**：`f-tiger/evolutionary-furnace` (`live_sibling_git:b3a009c96317`)
 - **已锁死为纯分发/存量模式 (`DISTRIBUTION_AND_STOCK_ONLY`)**：`['E3_thedollscout_us', 'E4_buysomething_sourceradar']`（禁止微调按钮/文案/UI）
 
 | 引擎 | 14d 多传感器 `B_eff / B_min` | 允许变异模式 | 主断裂级 (`L3→L2→L1`) | 期望现金流速 (`$/day`) | `b_c_per_100` |
 | :--- | :-: | :--- | :--- | :-: | :-: |
 | `E1_getecoback_de_au` | `25.5 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `L2_TO_L1_CHECKOUT_CLOSING_LEAK` | `$0.0180` | `0.0` |
-| `E2_siteready_b2b` | `16.0 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `L2_TO_L1_CHECKOUT_CLOSING_LEAK` | `$1.5067` | `0.0` |
+| `E2_siteready_b2b` | `16.0 / 15.0` | `FAST_CLOCK_PIPE_REPAIR_ONLY` | `L2_TO_L1_CHECKOUT_CLOSING_LEAK` | `$1.5067` | `0.0` |
 | `E3_thedollscout_us` | `12.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$0.0009` | `16.667` |
 | `E4_buysomething_sourceradar` | `4.0 / 15.0` | `DISTRIBUTION_AND_STOCK_ONLY` | `STAGE_1_TRAFFIC_STARVED` | `$0.1430` | `50.0` |
 | `E5_baipiaoji` | `53.0 / 15.0` | `FULL_POLICY_AND_CONVERSION_EVOLUTION` | `L2_TO_L1_CHECKOUT_CLOSING_LEAK` | `$0.3187` | `10.377` |

@@ -755,6 +755,36 @@
       "check_type": "must_contain",
       "pattern": "d.submitter_class==='authenticated_founder'",
       "rationale": "Owner forensic directive 2026-12-26 (CASE-BOT-005): post-submit GA4 tool_submit_verified, live preflight, and D1 /biz/from-submit/view beacons must fire strictly for verified non-agent authenticated_founder so AI directory bots never inflate submitPostViews."
+    },
+    {
+      "rule_id": "RATCHET-074",
+      "tier": "hard",
+      "added_in_round": "moss-2026-12-26-1520-forensic-cap4-truth",
+      "engine_id": "E2_siteready_b2b",
+      "file": "tools/fleet/opc_cro_ops_audit.py",
+      "check_type": "must_contain",
+      "pattern": "sr_gtm.get(\"hardBounceRatePct\")",
+      "rationale": "opc_cro_ops_audit.py must fall back to top-level cmo.sitereadyGtm.hardBounceRatePct when cmo.outreach omits hardBounceRatePct so live 6.0% bounce triggers P0 honestly instead of false 0.0%."
+    },
+    {
+      "rule_id": "RATCHET-075",
+      "tier": "hard",
+      "added_in_round": "moss-2026-12-26-1520-forensic-cap4-truth",
+      "engine_id": "E2_siteready_b2b",
+      "file": "tools/fleet/opc_wakeup_gate.py",
+      "check_type": "must_contain",
+      "pattern": "cmo_latest.get(\"sitereadyGtm\")",
+      "rationale": "opc_wakeup_gate.py must read top-level cmo.sitereadyGtm before legacy d1.sitereadyGtm so breaker_ack tracks real sentRolling50/bouncedRolling50/complaintsTotal instead of 0:0:0."
+    },
+    {
+      "rule_id": "RATCHET-076",
+      "tier": "hard",
+      "added_in_round": "moss-2026-12-26-1520-forensic-cap4-truth",
+      "engine_id": "E5_baipiaoji",
+      "file": "tools/fleet/opc_rsi_pain_miner.py",
+      "check_type": "must_contain",
+      "pattern": "ga4_bpj_submit_7d",
+      "rationale": "CASE-BOT-005 guardrail: opc_rsi_pain_miner.py must cross-cap raw D1 submitPostViews against denoised GA4 v2 /submit humans so AI browser-agent submissions never trigger /submit UI surgery."
     }
   ],
   "two_tier_policy": {

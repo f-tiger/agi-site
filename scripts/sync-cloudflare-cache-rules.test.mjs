@@ -79,12 +79,12 @@ test('caches public HTML (15m), hibernated subsites (1h), and static/analytics a
   assert.equal(tdsMjs.edgeTtl, 86400);
 
   // Versioned analytics module with ?v= hash is cached 24h (and NOT bypassed!)
-  const analyticsJs = evaluateCacheDecision('getecoback.com', {path: '/analytics-assets/consent.mjs', query: 'v=6160451f437b'});
+  const analyticsJs = evaluateCacheDecision('getecoback.com', {path: '/analytics-assets/consent.mjs', query: 'v=d783217331d0'});
   assert.equal(analyticsJs.cache, true);
   assert.equal(analyticsJs.edgeTtl, 86400);
 
   // Analytics frame.html stays bypassed even with ?v=
-  const analyticsFrame = evaluateCacheDecision('getecoback.com', {path: '/analytics-assets/frame.html', query: 'v=6160451f437b'});
+  const analyticsFrame = evaluateCacheDecision('getecoback.com', {path: '/analytics-assets/frame.html', query: 'v=d783217331d0'});
   assert.equal(analyticsFrame.cache, false);
 });
 

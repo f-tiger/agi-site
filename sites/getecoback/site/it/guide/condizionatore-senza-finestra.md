@@ -68,8 +68,8 @@ Questi sono i portatili che questo sito consiglia con costanza — la via di sca
 | Modello | Ruolo | Punto di forza | Punto debole | Fascia di prezzo |
 | --- | --- | --- | --- | --- |
 | **De'Longhi Pinguino PAC EX105** | Tuttofare | Raffreddamento potente, buona efficienza; spesso nella linea dei vincitori dei test | Grande e pesante | Prezzo da verificare |
-| **Comfee MPPH-09CRN7** | Miglior prezzo | Economico e compatto, per camere e studi piccoli | Chiaramente udibile (~63 dB) | €€ · ca. 250–320 € |
-| **AEG ChillFlex Pro** | Il silenzioso | Molto silenzioso e ben equipaggiato, comodo in camera da letto | Prezzo più alto | €€€ · ca. 350–500 € |
+| **Comfee MPPH-09CRN7** | Miglior prezzo | Economico e compatto, per camere e studi piccoli | Chiaramente udibile (~63 dB) | €€ · Aktuellen Tagespreis prüfen |
+| **AEG ChillFlex Pro** | Il silenzioso | Molto silenzioso e ben equipaggiato, comodo in camera da letto | Prezzo più alto | €€€ · Aktuellen Tagespreis prüfen |
 | **De'Longhi PAC N90 ECO Silent** | Il più silenzioso | Vincitore del test monoblocco di Stiftung Warentest, modalità silent, refrigerante R290 | Più caro della scelta economica | Prezzo da verificare |
 | **Klarstein Kraftwerk Smart 12K** | Stanze grandi | Il raffreddamento più potente del suo gruppo nei confronti pubblici | Sensibilmente rumoroso | Prezzo da verificare |
 

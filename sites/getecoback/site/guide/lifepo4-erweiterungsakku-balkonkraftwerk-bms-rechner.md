@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/lifepo4-erweiterungsakku-balkonkraftwerk-bms-rechner.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/strom
+
 ## Netto-Nutzkapazität & ROI-Rechner (LiFePO4 + BMS)
 
 ## Richtwerte & Beispielrechnung 2027

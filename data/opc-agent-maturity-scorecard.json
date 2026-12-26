@@ -1,12 +1,12 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-26T14:10:06Z",
+  "generated_at": "2026-12-26T15:37:59Z",
   "maturity_level": "L3",
   "maturity_label": "Disciplined Closed-Loop Growth System",
-  "raw_score": 69.2,
+  "raw_score": 73.5,
   "score_ceiling": 74.9,
   "level_ceiling": "L3",
-  "final_score": 69.2,
+  "final_score": 73.5,
   "caps_triggered": [
     "CAP_L3_ZERO_VERIFIED_REVENUE_30D"
   ],
@@ -34,21 +34,21 @@
       }
     },
     "D2_true_chamber_autonomy": {
-      "score": 11.0,
+      "score": 15.0,
       "max": 15.0,
       "sub": {
         "d2a_zero_timestamp_forgery": 7.0,
-        "d2b_dual_track_sla_honesty": 4.0,
+        "d2b_dual_track_sla_honesty": 8.0,
         "timestamp_spoofing_detected": false
       }
     },
     "D3_anti_idle_spin_efficiency": {
-      "score": 18.5,
+      "score": 18.8,
       "max": 20.0,
       "sub": {
         "d3a_split_brain_and_watermarks": 6.0,
         "d3b_famine_onsite_lock_compliance": 8.0,
-        "d3c_offsite_acquisition_ratio": 4.5,
+        "d3c_offsite_acquisition_ratio": 4.8,
         "onsite_unpowered_commits_7d": 0
       }
     },

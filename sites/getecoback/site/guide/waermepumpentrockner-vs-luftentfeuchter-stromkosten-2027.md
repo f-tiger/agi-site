@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/waermepumpentrockner-vs-luftentfeuchter-stromkosten-2027.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
+
 ## Rechner: Trocknungskosten pro Ladung & Jahr
 
 ## Richtwerte & Beispielrechnung 2027

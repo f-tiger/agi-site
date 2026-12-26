@@ -51,7 +51,7 @@ Bevor du überhaupt einen Luftkühler kaufst, lohnt der ehrliche Vergleich mit d
 | Stromverbrauch | ~60–120 W | ~30–60 W | ~800–1.400 W |
 | Abluftschlauch nötig? | Nein | Nein | Ja |
 | Wartung | Tank & Filter reinigen | Gering | Filter, Kondensat |
-| Preis ab | ~60 € | ~30 € | ~250 € |
+| Preis ab | Aktuellen Tagespreis prüfen | Aktuellen Tagespreis prüfen | Aktuellen Tagespreis prüfen |
 
 Kurz: Für ein paar Euro mehr als ein Ventilator bekommst du mit einem Luftkühler etwas mehr Kühlgefühl bei trockener Hitze. Willst du dagegen einen Raum wirklich herunterkühlen — besonders bei Schwüle — führt kein Weg an einer Klimaanlage vorbei.
 

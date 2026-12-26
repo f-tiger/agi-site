@@ -4,6 +4,8 @@
 
 Canonical (HTML, zitierfähig): https://getecoback.com/guide/luftentfeuchter-stromkosten-berechnen-2027.html
 
+Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdown-Ansicht nicht enthalten): https://getecoback.com/api/feuchte
+
 ## Sofort-Rechner: Luftentfeuchter-Stromkosten 2027
 
 ## Richtwerte & Beispielrechnung 2027

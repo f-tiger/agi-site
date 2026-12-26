@@ -4,8 +4,8 @@
 Fixes two GA4 v2 funnel leaks on deep AI/compute articles (44s-78.9s dwell, 0 clicks):
   1. Injects a topic-matched, zero-cookie GET audit launcher & allowlisted cross-engine
      action strip above the first body <h2> ( strictly AFTER </h1>, never inside <header> ).
-  2. Backfills `data-siteready-cta="agi_footer"` on legacy footer links to siteready.agiscorecard.com
-     that previously omitted `data-siteready-cta`.
+  2. Canonicalizes legacy footer links from siteready.agiscorecard.com to siteready-eu.com
+     and backfills `data-siteready-cta="agi_footer"` when previously omitted.
 """
 from __future__ import annotations
 
@@ -78,14 +78,17 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         badge_pill_label = "嵌入实时 AGI 徽章与倒计时组件 →"
         nav_aria = "相关自检工具与可嵌入徽章"
         label_text = "输入要检测的公开网址"
+        more_tools_label = "更多合规工具、开源数据集与徽章（7）"
     elif lang == "ja":
         badge_pill_label = "ライブAGIバッジ＆カウントダウンを埋め込む →"
         nav_aria = "関連チェックツールと埋め込みバッジ"
         label_text = "診断したい公開サイトのURLを入力"
+        more_tools_label = "その他の診断ツール・データセット・バッジ（7）"
     else:
         badge_pill_label = "Embed Live AGI Badges &amp; Widget →"
         nav_aria = "Related verification tools and embeddable badges"
         label_text = "Public website URL to audit"
+        more_tools_label = "More tools, EU datasets &amp; embeddable badges (7)"
 
     badge_pill = (
         f'<a href="/badge" style="{pill_secondary_style}">{badge_pill_label}</a>'
@@ -101,7 +104,7 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         sr_demo_label = "1-Click Live Teardown Demo: tailwindcss.com ↗"
 
     demo_pill = (
-        '<a href="https://siteready.agiscorecard.com/check/tailwindcss.com?utm_source=agiscorecard&amp;utm_medium=article_bofu_demo" '
+        '<a href="https://siteready-eu.com/check/tailwindcss.com?utm_source=agiscorecard&amp;utm_medium=article_bofu_demo" '
         f'target="_blank" rel="noopener" data-siteready-cta="inline" style="{pill_secondary_style}">{sr_demo_label}</a>'
     )
 
@@ -149,19 +152,21 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             sr_dpp_label = "EU 2027-02-18 Battery DPP GS1 Checker ↗"
             disc = "Note: ~35% automated WCAG 2.2 AA DOM checks; technical pre-check only, not legal advice."
 
-        pills = (
+        primary_pills = (
             f'<a href="{tt_href}" target="_blank" rel="noopener" data-matrix-bridge="tradetwin" '
             f'style="{pill_primary_style}">{tt_label}</a>'
             + demo_pill
-            + '<a href="https://source.agiscorecard.com/tariff-shock-index" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
+            + '<a href="https://siteready-eu.com/vs/profound" target="_blank" rel="noopener" '
+            f'data-siteready-cta="inline" style="{pill_secondary_style}">{sr_vs_label}</a>'
+        )
+        secondary_pills = (
+            '<a href="https://source.agiscorecard.com/tariff-shock-index" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
             f'style="{pill_secondary_style}">{tsi_label}</a>'
             '<a href="https://source.agiscorecard.com/hts" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
             f'style="{pill_secondary_style}">{hts_label}</a>'
             '<a href="https://source.agiscorecard.com/packs/sample-2026-W52.csv" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
             f'style="{pill_secondary_style}">{csv_label}</a>'
-            '<a href="https://siteready.agiscorecard.com/vs/profound" target="_blank" rel="noopener" '
-            f'data-siteready-cta="inline" style="{pill_secondary_style}">{sr_vs_label}</a>'
-            '<a href="https://siteready.agiscorecard.com/eu-battery" target="_blank" rel="noopener" '
+            '<a href="https://siteready-eu.com/eu-battery" target="_blank" rel="noopener" '
             f'data-siteready-cta="inline" style="{pill_secondary_style}">{sr_dpp_label}</a>'
             + badge_pill
         )
@@ -209,13 +214,15 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
             ds_label = "273-Site AI-Search Dataset ↗"
             disc = "Note: ~35% automated WCAG 2.2 AA DOM checks; technical pre-check only, not legal advice."
 
-        pills = (
-            '<a href="https://siteready.agiscorecard.com/vs/profound" target="_blank" '
+        primary_pills = (
+            '<a href="https://siteready-eu.com/vs/profound" target="_blank" '
             f'rel="noopener" data-siteready-cta="inline" style="{pill_primary_style}">{sr_vs_label}</a>'
             + demo_pill
-            + '<a href="https://siteready.agiscorecard.com/woocommerce-ai-shopping-rescue" target="_blank" '
+            + '<a href="https://siteready-eu.com/woocommerce-ai-shopping-rescue" target="_blank" '
             f'rel="noopener" data-siteready-cta="inline" style="{pill_secondary_style}">{sr_woo_label}</a>'
-            '<a href="https://siteready.agiscorecard.com/benchmarks" target="_blank" '
+        )
+        secondary_pills = (
+            '<a href="https://siteready-eu.com/benchmarks" target="_blank" '
             f'rel="noopener" data-siteready-cta="inline" style="{pill_secondary_style}">{ds_label}</a>'
             '<a href="https://source.agiscorecard.com/tariff-shock-index" target="_blank" rel="noopener" data-matrix-bridge="sourceradar" '
             f'style="{pill_secondary_style}">{tsi_label}</a>'
@@ -237,8 +244,8 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         f'color:var(--accent,#8b5cf6);margin-bottom:4px;">{kicker}</div>'
         f'<div style="font-size:16px;font-weight:700;color:var(--text,#f8fafc);margin-bottom:6px;">{headline}</div>'
         f'<p style="margin:0 0 11px;font-size:13.5px;color:var(--muted,#94a3b8);">{sub}</p>'
-        '<form action="https://siteready.agiscorecard.com/ai-agent-readiness-checker" method="get" '
-        'target="_blank" data-siteready-cta="agi_banner" '
+        '<form action="https://siteready-eu.com/ai-agent-readiness-checker" method="get" '
+        'target="_blank" rel="noopener" data-siteready-cta="agi_banner" '
         'onsubmit="var i=this.querySelector(\'[name=url]\');if(i&amp;&amp;i.value.trim()&amp;&amp;!/^https?:\\/\\//i.test(i.value.trim()))i.value=\'https://\'+i.value.trim();" '
         'style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;">'
         f'<label for="agi-bofu-url" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">{label_text}</label>'
@@ -253,10 +260,15 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
         'background:var(--accent,#7c6af5);color:#ffffff;font-weight:700;font-size:13.5px;cursor:pointer;">'
         f"{btn_scan}</button>"
         "</form>"
-        f'<nav aria-label="{nav_aria}" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">'
-        f'<a href="{"/cn" if lang == "zh" else ("/ja/" if lang == "ja" else "/")}" style="{pill_primary_style}">'
+        '<div class="agi-bofu-primary-ctas" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;">'
+        f'{primary_pills}</div>'
+        '<details style="margin:0 0 10px;">'
+        f'<summary style="min-height:44px;line-height:44px;padding:0 4px;font-size:12.5px;font-weight:600;color:var(--muted,#94a3b8);cursor:pointer;">{more_tools_label}</summary>'
+        f'<nav aria-label="{nav_aria}" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:6px;">'
+        f'<a href="{"/cn" if lang == "zh" else ("/ja/" if lang == "ja" else "/")}" style="{pill_secondary_style}">'
         f'{"实证级 AI Agent 用例库 (40+ 可复制 Prompt) →" if lang == "zh" else ("検証済 AI エージェント事例集 (40件) →" if lang == "ja" else "Verified AI Agent Use Cases (40+ Prompts) →")}</a>'
-        f'{pills}</nav>'
+        f'{secondary_pills}</nav>'
+        '</details>'
         '<form data-article-weekly5="1" '
         'onsubmit="event.preventDefault();var f=this,i=f.querySelector(\'input[type=email]\'),s=f.nextElementSibling,em=(i&&i.value||\'\').trim();if(!em)return;fetch(\'/api/sub\',{method:\'POST\',headers:{\'content-type\':\'application/json\'},body:JSON.stringify({e:em,l:\'article_bridge\',t:\'weekly5_usecases\',p:location.pathname,g:document.documentElement.lang||\'en\'})}).then(function(r){return r.json();}).then(function(j){if(s)s.textContent=j&&j.ok?\'Subscribed — check your inbox for 5 starter agent prompts & confirmation link.\':\'Please enter a valid email.\';if(j&&j.ok&&i)i.value=\'\';}).catch(function(){if(s)s.textContent=\'Network error — retry shortly.\';});" '
         'style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px;padding-top:10px;border-top:1px dashed var(--border,rgba(148,163,184,.28));">'
@@ -278,18 +290,20 @@ def render_bridge(cluster: str, lang: str = "en") -> str:
 
 
 def backfill_footer_cta_attrs(html: str) -> str:
-    """Ensure every non-bridge <a href="https://siteready.agiscorecard.com/..."> carries data-siteready-cta."""
+    """Canonicalize legacy SiteReady links to siteready-eu.com and ensure data-siteready-cta."""
     parts = re.split(r"(<!-- agi-bofu-bridge:start -->.*?<!-- agi-bofu-bridge:end -->)", html, flags=re.S)
     out = []
     anchor_re = re.compile(
-        r'(<a\b(?![^>]*\bdata-siteready-cta=)[^>]*\bhref="https://siteready\.agiscorecard\.com/[^"]*"[^>]*)(>)',
+        r'(<a\b(?![^>]*\bdata-siteready-cta=)[^>]*\bhref="https://siteready(?:-eu\.com|\.agiscorecard\.com)/[^"]*"[^>]*)(>)',
         re.I,
     )
+    legacy_url_re = re.compile(r'(href|action)="https://siteready\.agiscorecard\.com/', re.I)
     for chunk in parts:
         if chunk.startswith("<!-- agi-bofu-bridge:start -->"):
             out.append(chunk)
         else:
-            out.append(anchor_re.sub(r'\1 data-siteready-cta="agi_footer"\2', chunk))
+            canonicalized = legacy_url_re.sub(r'\1="https://siteready-eu.com/', chunk)
+            out.append(anchor_re.sub(r'\1 data-siteready-cta="agi_footer"\2', canonicalized))
     return "".join(out)
 
 

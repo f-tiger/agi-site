@@ -12,10 +12,10 @@ Live-Daten auf dieser Seite (stündlich, JavaScript-gerendert, in dieser Markdow
 
 | Typ | Kühlt richtig? | Lautstärke | Preis | Für wen |
 | --- | --- | --- | --- | --- |
-| Monoblock (tragbar) | Ja | ~55–65 dB | ~250–600 € | Schnelle Lösung, ein Raum, Miete |
-| Quick-Connect-Split | Ja, am besten | ~35–42 dB | ~800–1.300 € | Jeden Sommer, Schlafzimmer, Balkon vorhanden |
-| Luftkühler (Verdunstung) | Nein, nur gefühlt | ~45–55 dB | ~60–150 € | Milde Tage, kleines Budget |
-| Ventilator | Nein | ~40–55 dB | ~30–120 € | Luft bewegen, ergänzend |
+| Monoblock (tragbar) | Ja | ~55–65 dB | Aktuellen Tagespreis prüfen | Schnelle Lösung, ein Raum, Miete |
+| Quick-Connect-Split | Ja, am besten | ~35–42 dB | Aktuellen Tagespreis prüfen | Jeden Sommer, Schlafzimmer, Balkon vorhanden |
+| Luftkühler (Verdunstung) | Nein, nur gefühlt | ~45–55 dB | Aktuellen Tagespreis prüfen | Milde Tage, kleines Budget |
+| Ventilator | Nein | ~40–55 dB | Aktuellen Tagespreis prüfen | Luft bewegen, ergänzend |
 
 Ehrlich: Wenn es bei 33 °C+ wirklich kühl werden soll, kommen nur Monoblock oder Split infrage. Luftkühler und Ventilatoren machen Hitze erträglicher, senken die Raumtemperatur aber nicht — Details im [Klimaanlage-vs-Luftkühler-Vergleich](https://getecoback.com/guide/klimaanlage-vs-luftkuehler.html).
 
@@ -33,7 +33,7 @@ Achte auf die Watt-Angabe und die Energieeffizienzklasse. Ein 9.000-BTU-Gerät z
 
 ## Kriterium 4: Fenster-Abdichtung (wird fast immer vergessen)
 
-Jeder Monoblock hat einen Abluftschlauch, der raus muss. Ohne dichte Fensterabdichtung strömt die warme Luft direkt zurück — bei den in Deutschland üblichen [Kippfenstern](https://getecoback.com/guide/klimaanlage-kippfenster.html) ist das Pflichtzubehör. Plan die ~20–30 € gleich mit ein.
+Jeder Monoblock hat einen Abluftschlauch, der raus muss. Ohne dichte Fensterabdichtung strömt die warme Luft direkt zurück — bei den in Deutschland üblichen [Kippfenstern](https://getecoback.com/guide/klimaanlage-kippfenster.html) ist das Pflichtzubehör. Prüfe, ob es im Lieferumfang ist.
 
 ## Fazit: So findest du dein Gerät in 2 Minuten
 
