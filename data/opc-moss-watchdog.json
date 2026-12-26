@@ -1,14 +1,16 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-26T07:58:31Z",
-  "severity": "RED",
+  "generated_at": "2026-12-26T08:14:59Z",
+  "severity": "YELLOW",
   "moss_wakeup_recommended": true,
-  "emergency_takeover_authorized": true,
+  "emergency_takeover_authorized": false,
   "summary_reasons": [
-    "CHAMBER_STALLED_48H: ['rainmaker_2100', 'ic_supervisor_2200']"
+    "OVERDUE_BETS:1",
+    "FAILED_WORKFLOWS:1",
+    "CRO_KPI_MISS_STREAK:streak=3,ceiling=C",
+    "STAGNATION_14D_AUTO_PIVOT:['E3_thedollscout_us', 'E4_buysomething_sourceradar']"
   ],
   "wakeup_reasons": [
-    "CHAMBER_STALLED_48H: ['rainmaker_2100', 'ic_supervisor_2200']",
     "CRO_KPI_MISS_STREAK:streak=3,ceiling=C",
     "STAGNATION_14D_AUTO_PIVOT:['E3_thedollscout_us', 'E4_buysomething_sourceradar']"
   ],
@@ -26,27 +28,24 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-23T23:18:04Z",
-        "age_hours": 56.67,
-        "status": "STALLED_48H"
+        "last_seen_utc": "2026-12-26T08:12:19Z",
+        "age_hours": 0.04,
+        "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
-        "last_seen_utc": "2026-12-23T09:05:56Z",
-        "age_hours": 70.88,
-        "status": "STALLED_48H"
+        "last_seen_utc": "2026-12-26T08:12:19Z",
+        "age_hours": 0.04,
+        "status": "HEALTHY"
       },
       "morning_cro_0700": {
         "last_seen_utc": "2026-12-26T05:57:31Z",
-        "age_hours": 2.02,
+        "age_hours": 2.29,
         "status": "HEALTHY"
       }
     },
     "stale_chambers_28h": [],
-    "stalled_chambers_48h": [
-      "rainmaker_2100",
-      "ic_supervisor_2200"
-    ],
-    "any_stalled_48h": true
+    "stalled_chambers_48h": [],
+    "any_stalled_48h": false
   },
   "schema_and_prompt_drift": {
     "drift_count": 0,
@@ -106,7 +105,7 @@
     "overdue_open_bets": [
       "eco-akku-heizluefter-1225"
     ],
-    "combat_desk_age_hours": 2.02,
+    "combat_desk_age_hours": 2.29,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
     "charter_regression_detail": "insufficient_elapsed_days"
@@ -163,7 +162,7 @@
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-26T07:58:26Z",
+    "generated_at": "2026-12-26T08:14:55Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
     "p1_high": 8,
@@ -171,7 +170,7 @@
   },
   "cro_coo_scorecard": {
     "checked": true,
-    "generated_at": "2026-12-26T07:58:26Z",
+    "generated_at": "2026-12-26T08:14:55Z",
     "final_kpi_score": 25.4,
     "final_grade": "F",
     "recommended_grade_ceiling": "C",

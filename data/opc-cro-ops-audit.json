@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "V34_STAGE_0_1_2_GROWTH_CRO_AUDITOR",
-  "generated_at": "2026-12-26T07:58:26Z",
+  "generated_at": "2026-12-26T08:14:55Z",
   "overall_status": "ACTION_NEEDED",
   "funnel_stages": {
     "E1_getecoback_de_au": "STAGE_2_CONVERSION_LEAK",
@@ -74,7 +74,7 @@
       "dp_share_pct_28d": 23.1,
       "post_short_deploy_failed": false,
       "shorts_public_metrics": {
-        "generated_at": "2026-12-26T07:58:10Z",
+        "generated_at": "2026-12-26T08:14:50Z",
         "live_video_count": 16,
         "unavailable_video_count": 7,
         "total_views_tracked": 2649,
@@ -130,7 +130,7 @@
   },
   "customer_ux_audit": {
     "checked": true,
-    "generated_at": "2026-12-26T07:57:13.678Z",
+    "generated_at": "2026-12-26T08:13:50.154Z",
     "mode": "live",
     "probe_status": "ok",
     "total_checks": 27,
