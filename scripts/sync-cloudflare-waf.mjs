@@ -49,11 +49,13 @@ export const RULE_SPECS = [
     ],
     queries: ['__probe=1'],
     pathPrefixes: [
-      '/api/webhooks/', '/api/mcp/', '/mcp/', '/.well-known/',
-      '/badge/', '/og-image', '/api/audit', '/api/preflight-preview'
+      '/api/webhooks/', '/api/internal/', '/api/mcp/', '/mcp/', '/.well-known/',
+      '/badge/', '/og-image', '/api/audit', '/api/preflight-preview',
+      '/01/', '/p/', '/api/public/', '/api/scorecard/badge/'
     ],
     paths: [
       '/api/mcp', '/mcp', '/llms.txt', '/llms-full.txt', '/robots.txt', '/sitemap.xml',
+      '/sitemap-eu-scorecards.xml', '/atom.xml', '/api/badge',
       '/skill.md', '/SKILL.md', '/for-agents.md', '/index.md', '/cn.md',
       '/use-cases.json', '/use-cases.md', '/use-cases-feed.xml', '/feed.xml',
       '/data.json', '/pricing.md', '/limits.json',

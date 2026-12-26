@@ -334,9 +334,16 @@ test('Built dist: /submit de-indexed & absent from sitemap, core comparison page
     assert.match(html, /<td\b[^>]*\bdata-label="[^"]+"/, `${rel} must stamp data-label onto comparison table cells`);
   }
 
-  // AGI Scorecard homepages fold non-core link walls and stamp data-label onto wide tables
+  // AGI Scorecard Use-Case homepages & moved Scorecard pages fold non-core walls into <details> and stamp data-label onto wide tables
   const agiRoot = join(bpjRoot, '..', 'agiscorecard');
   for (const rel of ['index.html', 'cn.html']) {
+    const html = readFileSync(join(agiRoot, rel), 'utf8');
+    assert.ok(
+      html.includes('class="uc-prompt-details"') || html.includes('class="agi-fold-wall"'),
+      `agiscorecard/${rel} must fold long-tail prompt/link walls into <details>`
+    );
+  }
+  for (const rel of ['scorecard.html', 'zh/scorecard.html']) {
     const html = readFileSync(join(agiRoot, rel), 'utf8');
     assert.ok(html.includes('class="agi-fold-wall"'), `agiscorecard/${rel} must fold long-tail walls into <details>`);
     assert.ok(html.includes('inputmode="url"'), `agiscorecard/${rel} scanner input must set inputmode="url"`);

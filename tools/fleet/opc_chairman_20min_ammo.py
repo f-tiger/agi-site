@@ -51,6 +51,30 @@ DEFAULT_MD_OUT = REPO_ROOT / "docs" / "opc-chairman-daily-20min-ammo.md"
 USER_AGENT = "SiteReady-Founder-Review-Probe/1.0 (read-only static check; +https://siteready.agiscorecard.com)"
 MAX_HTML_BYTES = 512 * 1024
 
+SITEREADY_HOST = "siteready.agiscorecard.com"
+SITEREADY_INDEXNOW_KEY = "e8a4f92c1b7d4e6a9c3f0b2d5e7a8c1f"
+SITEREADY_INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
+SITEREADY_CANONICAL_INDEXNOW_URLS: tuple[str, ...] = (
+    "https://siteready.agiscorecard.com/",
+    "https://siteready.agiscorecard.com/benchmark",
+    "https://siteready.agiscorecard.com/eu-battery",
+    "https://siteready.agiscorecard.com/bfsg-accessibility-checker",
+    "https://siteready.agiscorecard.com/ai-agent-readiness-checker",
+    "https://siteready.agiscorecard.com/vs/profound",
+    "https://siteready.agiscorecard.com/woocommerce-ai-shopping-rescue",
+    "https://siteready.agiscorecard.com/pricing",
+)
+SITEREADY_NOINDEX_PATH_PREFIXES: tuple[str, ...] = (
+    "/scorecard/eu-audit",
+    "/01/",
+    "/p/",
+    "/workspace",
+    "/unlock",
+    "/report",
+    "/api/",
+    "/submit",
+)
+
 NEGATIVE_ICP_PAT = re.compile(
     r"思格|\b(ecoflow|anker[\s-]*solix|anker\.com|sigenergy|jackery|bluetti|zendure|byd|huawei|"
     r"sungrow|growatt|goodwe|deye|catl|sonnen\.de|senec|tesla|bosch-ebike|shimano|"
@@ -1145,8 +1169,100 @@ def selftest() -> int:
     assert "89.1%" in md or "177" in md
     assert PII_OR_SECRET_PAT.search(json.dumps(pack, ensure_ascii=False)) is None
     assert not is_negative_icp(json.dumps(pack, ensure_ascii=False))
-    print("ok: opc_chairman_20min_ammo selftest passed (Red Lines B/C/D, SSRF, HTML/llms/robots analyzer & n=273 verbatim verified)")
+
+    # 6. IndexNow eligibility guard: allows canonical indexable hubs, rejects noindex /scorecard/eu-audit/* & /01/* & /p/*
+    assert is_indexnow_eligible_siteready_url("https://siteready.agiscorecard.com/benchmark")
+    assert is_indexnow_eligible_siteready_url("https://siteready.agiscorecard.com/vs/profound")
+    assert not is_indexnow_eligible_siteready_url("https://siteready.agiscorecard.com/scorecard/eu-audit/cowboy.com")
+    assert not is_indexnow_eligible_siteready_url("https://siteready.agiscorecard.com/01/04012345678903/21/SN01")
+    assert not is_indexnow_eligible_siteready_url("https://siteready.agiscorecard.com/p/brand/sku")
+    print("ok: opc_chairman_20min_ammo selftest passed (Red Lines B/C/D, SSRF, IndexNow guard, HTML/llms/robots analyzer & n=273 verbatim verified)")
     return 0
+
+
+def is_indexnow_eligible_siteready_url(raw_url: str) -> bool:
+    """Strictly allows only canonical indexable pages on siteready.agiscorecard.com (Crawl-Budget Diet)."""
+    text = str(raw_url or "").strip()
+    if not text or is_negative_icp(text):
+        return False
+    try:
+        parsed = urllib.parse.urlparse(text)
+    except ValueError:
+        return False
+    if parsed.scheme != "https" or (parsed.hostname or "").lower() != SITEREADY_HOST:
+        return False
+    if parsed.query or parsed.fragment or parsed.username or parsed.password:
+        return False
+    path = parsed.path or "/"
+    for prefix in SITEREADY_NOINDEX_PATH_PREFIXES:
+        if path == prefix or path.startswith(prefix):
+            return False
+    return True
+
+
+def submit_siteready_indexnow(
+    urls: list[str] | tuple[str, ...] | None = None,
+    *,
+    post_fn: Callable[[str, bytes, dict[str, str]], int] | None = None,
+) -> dict[str, Any]:
+    """Submits canonical indexable SiteReady commercial & benchmark URLs to IndexNow without human wait."""
+    candidates = list(urls) if urls is not None else list(SITEREADY_CANONICAL_INDEXNOW_URLS)
+    eligible: list[str] = []
+    seen: set[str] = set()
+    for u in candidates:
+        if is_indexnow_eligible_siteready_url(u) and u not in seen:
+            seen.add(u)
+            eligible.append(u)
+    if not eligible:
+        return {"ok": False, "submitted_count": 0, "http_status": None, "reason": "no_eligible_urls"}
+
+    payload = json.dumps(
+        {
+            "host": SITEREADY_HOST,
+            "key": SITEREADY_INDEXNOW_KEY,
+            "keyLocation": f"https://{SITEREADY_HOST}/{SITEREADY_INDEXNOW_KEY}.txt",
+            "urlList": eligible,
+        },
+        ensure_ascii=False,
+    ).encode("utf-8")
+    headers = {
+        "Content-Type": "application/json; charset=utf-8",
+        "User-Agent": USER_AGENT,
+    }
+
+    if post_fn is not None:
+        status = post_fn(SITEREADY_INDEXNOW_ENDPOINT, payload, headers)
+        return {
+            "ok": status in (200, 202),
+            "submitted_count": len(eligible),
+            "http_status": status,
+            "urls": eligible,
+        }
+
+    req = urllib.request.Request(SITEREADY_INDEXNOW_ENDPOINT, data=payload, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=8.0) as resp:
+            status = int(getattr(resp, "status", 200))
+            return {
+                "ok": status in (200, 202),
+                "submitted_count": len(eligible),
+                "http_status": status,
+                "urls": eligible,
+            }
+    except urllib.error.HTTPError as exc:
+        return {
+            "ok": int(exc.code) in (200, 202),
+            "submitted_count": len(eligible),
+            "http_status": int(exc.code),
+            "urls": eligible,
+        }
+    except OSError as exc:
+        return {
+            "ok": False,
+            "submitted_count": 0,
+            "http_status": None,
+            "reason": f"network_error:{type(exc).__name__}",
+        }
 
 
 def main(argv: list[str]) -> int:
@@ -1154,6 +1270,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--selftest", action="store_true", help="Run built-in deterministic self-tests")
     parser.add_argument("--live-scan", action="store_true", help="Run bounded read-only HTTP pre-scans on target domains")
     parser.add_argument("--offline", action="store_true", help="Force zero-network offline deterministic build")
+    parser.add_argument("--auto-indexnow", action="store_true", help="Automatically push canonical indexable SiteReady hub URLs to IndexNow")
     parser.add_argument("--url", default=None, help="Ad-hoc single target URL to pre-scan and draft a peer teardown for")
     parser.add_argument("--write", action="store_true", help="Write JSON and Markdown ammo artifacts to data/ and docs/")
     parser.add_argument("--json-out", default=str(DEFAULT_JSON_OUT))
@@ -1165,6 +1282,9 @@ def main(argv: list[str]) -> int:
 
     do_live = bool(args.live_scan and not args.offline)
     pack = generate_daily_ammo_pack(live_scan=do_live, ad_hoc_url=args.url)
+    indexnow_result: dict[str, Any] | None = None
+    if args.auto_indexnow and not args.offline:
+        indexnow_result = submit_siteready_indexnow()
     md_text = render_daily_ammo_markdown(pack)
 
     if args.write:
@@ -1174,19 +1294,21 @@ def main(argv: list[str]) -> int:
         md_path.parent.mkdir(parents=True, exist_ok=True)
         json_path.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         md_path.write_text(md_text, encoding="utf-8")
-        print(
-            json.dumps(
-                {
-                    "ok": True,
-                    "scan_mode": pack["scan_mode"],
-                    "cards": len(pack["slot_a_10min_pre_scanned_teardowns"]),
-                    "featured_arena": pack["slot_b_10min_featured_native_post"]["arena"],
-                    "json_out": str(json_path),
-                    "md_out": str(md_path),
-                },
-                ensure_ascii=False,
-            )
-        )
+        summary: dict[str, Any] = {
+            "ok": True,
+            "scan_mode": pack["scan_mode"],
+            "cards": len(pack["slot_a_10min_pre_scanned_teardowns"]),
+            "featured_arena": pack["slot_b_10min_featured_native_post"]["arena"],
+            "json_out": str(json_path),
+            "md_out": str(md_path),
+        }
+        if indexnow_result is not None:
+            summary["indexnow"] = {
+                "ok": indexnow_result.get("ok"),
+                "submitted_count": indexnow_result.get("submitted_count"),
+                "http_status": indexnow_result.get("http_status"),
+            }
+        print(json.dumps(summary, ensure_ascii=False))
         return 0
 
     if args.url:

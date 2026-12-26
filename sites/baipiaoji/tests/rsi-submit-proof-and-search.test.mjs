@@ -252,3 +252,17 @@ test('rsiPrefillSiteReady dynamically appends sanitized ?url= deep-link to #post
     );
   }
 });
+
+test('runLivePreflight surfaces visible bordered secondary #livePreflightInlineCta inside #livePreflightBox above collapsed <details>', () => {
+  assert.ok(
+    buildMjsSource.includes("inlineLink.id='livePreflightInlineCta'") &&
+      buildMjsSource.includes("inlineLink.className='receipt-btn-secondary'") &&
+      buildMjsSource.includes("inlineLink.setAttribute('data-siteready-cta','bpj_submit_inline')"),
+    'runLivePreflight must render bordered secondary #livePreflightInlineCta inside visible #livePreflightBox'
+  );
+  // Ensure #livePreflightBox sits outside and above collapsed <details class="post-submit-more-options">
+  const liveBoxIdx = buildMjsSource.indexOf('id="livePreflightBox"');
+  const detailsIdx = buildMjsSource.indexOf('<details class="post-submit-more-options">');
+  assert.ok(liveBoxIdx > 0 && detailsIdx > liveBoxIdx, '#livePreflightBox must sit above collapsed <details>');
+});
+
