@@ -243,13 +243,32 @@ def selftest():
     return 0 if all(ok for _, ok in checks) else 1
 
 
+FROZEN_D1_SKIP_SITES = frozenset({
+    "goldrush", "gridlings", "gamesledger",
+    "after35", "learn", "fanzha", "firstjob", "codeword", "powerbill",
+})
+
+
 def main(argv):
     if "--selftest" in argv:
         return selftest()
+    include_frozen = "--include-frozen-d1" in argv
     today = dt.datetime.now(dt.timezone.utc).date()
     last = load_last()
+    prev_by_site = {
+        r.get("site"): r
+        for r in ((last or {}).get("sites") or [])
+        if isinstance(r, dict) and r.get("site")
+    }
     sites, errors, via = [], [], {}
     for s in SITES:
+        if s[0] in FROZEN_D1_SKIP_SITES and not include_frozen:
+            cached = prev_by_site.get(s[0])
+            pv = int((cached or {}).get("human_pv") or 0)
+            ai = int((cached or {}).get("ai_ref") or 0)
+            by = dict((cached or {}).get("by_host") or {})
+            sites.append({"site": s[0], "human_pv": pv, "ai_ref": ai, "by_host": by, "via": "frozen-subsite-d1-skip"})
+            continue
         try:
             pv, ai, by = fetch_endpoint(s[0])
             sites.append({"site": s[0], "human_pv": pv, "ai_ref": ai, "by_host": by, "via": "endpoint"})

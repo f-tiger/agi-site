@@ -75,16 +75,11 @@ When delegating execution via Antigravity subagents, load `subagent_definition` 
 
 - **Active Single-Spearhead Allocation**: `E2_siteready_b2b (55%)` | **8-Layer Fleet Readiness**: `95.42/100`
 - **Active Anti-Goodhart Breakers**: `CAP_4_REPUTATION_ANTI_SLOP_BREAKER` (Ceiling `C`)
-- **Outcome-Verified Winning Levers (Compound Immediately)**:
-  - `v27-bpj-search-recovery-1231` (`SUPERIOR_PPOS_LOCK`): Proven high-signal operational lever — keep active & compound.
-  - `v26-eco-clicked-guides-dp-share-1231` (`SUPERIOR_PPOS_LOCK`): Proven high-signal operational lever — keep active & compound.
-  - `bpj-creem-29-79-auto-fulfill-1228` (`SUPERIOR_PPOS_LOCK`): Proven high-signal operational lever — keep active & compound.
-  - `cmo-3line-creem-partition-1227` (`SUPERIOR_PPOS_LOCK`): Proven high-signal operational lever — keep active & compound.
 - **Falsified Dead-Ends (`PPoS < 0.08` / `KILL` — Forbidden Engineer Reflexes)**:
-  - `v27-buysomething-creem-card-1231` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
-  - `v31-moss-buysomething-modal-0101` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
-  - `v33-rsi-e4-modal-direct-creem-0102` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
-  - `moss-2026-12-19-e4-hts-0hop-creem-0102` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
+  - `cmo-3line-creem-partition-1227` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
+  - `bpj-creem-29-79-auto-fulfill-1228` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
+  - `v26-eco-clicked-guides-dp-share-1231` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
+  - `v26-bpj-submit-oauth-creem-paywall-1231` (`PPoS < 0.08 FUTILITY_STOP`): Do NOT repeat isolated on-site modal/copy tweaks without external traffic injection.
 - **Live GA4 `v2` High-Dwell Zero-Click Assassination Queue**:
   - `E1_getecoback_de_au` `/guide/was-bedeutet-btu.html` (`7u`, `314s` dwell, `bing / organic`, `0` clicks): Inject above-fold `$9.90` Tripwire / 0-hop Creem / 5-gate `/dp/`.
   - `E4_buysomething_sourceradar` `/` (`7u`, `230s` dwell, `chatgpt.com / ai-assistant`, `0` clicks): Inject above-fold `$9.90` Tripwire / 0-hop Creem / 5-gate `/dp/`.

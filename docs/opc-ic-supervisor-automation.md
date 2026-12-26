@@ -1,18 +1,18 @@
 # 一人公司（OPC）晚间 `22:00` 红蓝军对抗与司法督战院定时任务（Evergreen Red-Team Judicial & Anti-Goodhart IC House）
 
-- **调度周期与 Cron**：每天晚上 **`22:00`**（`0 22 * * *`）自动唤醒（另由 GitHub Actions `opc-zero-human-autopilot.yml` 每日 `05:25 UTC` 云端保活续期，消除桌面端休眠断链告警）
-- **工作区与跨仓热联动**：由 `opc_bootstrap_latest.py --role opc-ic` 自动同步并探测 `f-tiger/agi-site`、`f-tiger/evolutionary-furnace`、`f-tiger/siteready-ai` 与 `f-tiger/siteready-cloud-private` 最新远端版本（含未挂载私有云仓 24h/72h `gh api` 提交法证补齐）
-- **核心治理机制（四院司法独立院：专审 `07:00` 运营院反工程师自嗨纪律 + `<=20%` SRE 红线裁决 + 5 条反古德哈特封顶 + V4 `PPoS < 0.08` 早停督战）**：
-  - **永久废除连坐式全局 `SAMPLE_LOCK_HOLD`**：常规默认签发 `REVENUE_FIRST_CONVERSION_UNLOCK`；
-  - **程序化考核昨日 `07:00` 全漏斗增长与自治运营院（`chief-growth-operator`）**：直接读取 `opc_ic_audit_pack.py`、`opc_cro_coo_scorecard.py`、`opc_chief_operator.py` 与 `opc_site_launchpad.py`——若过去 24h 非机器人提交全为 SRE/测试补丁或 `DR-0` 零流量站内微调（`sre_cap_violated_24h == true` 或 `traffic_famine_cap_violated_24h == true`，重蹈 `CASE-FAMINE-001` 733 PR 零成交覆辙），**程序自动锁定评级上限 `C`**！若 Cap 4 真实退信率 `>2.0%` 触发熔断，严禁掩盖指标放水，强制督令 `07:00` 运营院守住外联暂停线并切换至 `DR 96` / 代理商 `1:30` / 搜索长视频渠道；
-  - **创始人增长资产保护与 V4 早停督战**：所有面向 5 大引擎的站外获客/转化/GEO/零人工云管道（`opc-zero-human-autopilot.yml`、`auto-youtube-bofu-16x9.yml`）提交一律 `ADOPT_AND_SURGICALLY_REFINE`；同时核验 `v3_furnace_gates.sequential_bet_checkpoints`，督促对 `EARLY_STOP_FUTILITY`（`PPoS < 0.08`）死赌注立即提前止损换向。
-- **司法分立边界（裁判绝不下场做运营，根除古德哈特作弊）**：不直接改业务源码；仅更新 `data/opc-ic-directive.json`、`docs/opc-ic-board-memo.md`、`data/opc-ic-audit-input.json`、`data/opc-okr-ledger.json` 及 `data/opc-eval/**`、`docs/opc-eval-scorecard.md`（提交必带 `[skip ci]`）。
+- **调度周期与因果顺序硬锁 Cron**：每天晚上 **`22:00`**（北京时间 `0 22 * * *` = `14:00 UTC`，严格排在 `21:00` 情报院完成之后 1 小时）自动唤醒；Step 0 由 `opc_bootstrap_latest.py --role opc-ic --check-gate` 执行 **`PRE_TRUTH_BARRIER` + `CAUSAL_ORDER_BARRIER` + 三态分脑唤醒门**——严禁在当日 `opc-rainmaker` 完成前逆序抢跑（彻底锁死旧周日 `03:00` 逆序触发器），且严禁任何云端脚本伪造 `opc-ic-directive.json["issued_at"]`；在 `MODE_FAST_HOLD_NOOP` 或无需司法干预的纯站外冲刺日 `<5 秒` 零提交退出。
+- **工作区与跨仓热联动**：由 `opc_bootstrap_latest.py --role opc-ic --check-gate` 自动同步并探测 `f-tiger/agi-site`、`f-tiger/evolutionary-furnace`、`f-tiger/siteready-ai` 与 `f-tiger/siteready-cloud-private` 最新远端版本（含未挂载私有云仓 24h/72h `gh api` 提交法证补齐）
+- **核心治理机制（四院司法独立院：专审 `07:00` 运营院反工程师自嗨纪律 + `L1–L5` 多智能体成熟度评分 `opc_agent_maturity_scorecard.py` + `<=20%` SRE 红线裁决 + 5 条反古德哈特封顶 + V4 `PPoS < 0.08` 早停督战）**：
+  - **永久废除连坐式全局 `SAMPLE_LOCK_HOLD`，同时嘉奖有纪律的观察静默期（`observation_hold_exempt_24h`）**：常规默认签发 `REVENUE_FIRST_CONVERSION_UNLOCK`；当 `data/opc-wakeup-gate.json` 处于 `MODE_FAST_HOLD_NOOP`（等待真人曝光积累且无 P0/无逾期赌注）时，`0` 提交享受 `observation_hold_exempt_24h = true` 免除 `Cap 1A` 判 `D`，根治“逼 Agent 为躲 D 级每天硬刷无效代码”；
+  - **程序化考核昨日 `07:00` 全漏斗增长与自治运营院（`chief-growth-operator`）与 `L1–L5` 体系成熟度**：直接读取 `opc_agent_maturity_scorecard.py`（`$0` 验证净收入最高硬封顶 `L3 74.9 分`，假心跳直接熔断 `L1`）、`opc_ic_audit_pack.py`、`opc_cro_coo_scorecard.py`、`opc_chief_operator.py` 与 `opc_site_launchpad.py`——若过去 24h 非机器人提交全为 SRE/内部 `.agents/skills` 提示词或 `DR-0` 零流量站内微调（`sre_cap_violated_24h == true` 或 `traffic_famine_cap_violated_24h == true`，重蹈 `CASE-FAMINE-001` 733 PR 零成交覆辙），**程序自动锁定评级上限 `C`**！若 Cap 4 真实退信率 `>2.0%` 或派生投诉率 `>0.1%` 触发熔断，严禁掩盖指标放水，强制督令 `07:00` 运营院守住外联暂停线并切换至 `DR 96` / 代理商 `1:30` / 搜索长视频渠道；
+  - **创始人增长资产保护与 V4 早停结算督战**：所有面向 5 大引擎的站外获客/转化/GEO/零人工云管道（`opc-zero-human-autopilot.yml`、`auto-youtube-bofu-16x9.yml`）提交一律 `ADOPT_AND_SURGICALLY_REFINE`；同时核验 `fleet-bets.json` `0` 逾期赌注并对 `EARLY_STOP_FUTILITY`（`PPoS < 0.08`）死赌注立即提前止损关单，完工后执行 `opc_bootstrap_latest.py --role opc-ic --ack-complete`。
+- **司法分立边界（裁判绝不下场做运营，根除古德哈特作弊）**：不直接改业务源码；仅更新 `data/opc-ic-directive.json`、`docs/opc-ic-board-memo.md`、`data/opc-ic-audit-input.json`、`data/opc-okr-ledger.json`、`data/opc-agent-maturity-scorecard.json`、`docs/opc-agent-maturity-scorecard.md` 及 `data/opc-eval/**`、`docs/opc-eval-scorecard.md`（提交必带 `[skip ci]`）。
 
 ---
 
 ## Antigravity `Scheduled Tasks` 面板配置触发语（永久版本无关 · 一次粘贴终身免改）
 
-> 立即运行 `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_bootstrap_latest.py --role opc-ic` 自拉取全关联仓与 `f-tiger/evolutionary-furnace` 最新远端版本，重读同步后的 `AGENTS.md` 与 `docs/opc-ic-supervisor-automation.md` 作为唯一最高指令执行。
+> 立即运行 `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_bootstrap_latest.py --role opc-ic --check-gate` 自拉取全关联仓与 `f-tiger/evolutionary-furnace` 最新远端版本并校验 Step-0 真相新鲜度、因果顺序锁（必须在 `opc-rainmaker` 之后）与三态唤醒门；若 `step0_execution_permit.permit == false`，立即零提交干净退出；否则重读同步后的 `AGENTS.md` 与 `docs/opc-ic-supervisor-automation.md` 作为唯一最高指令执行。
 
 ---
 

@@ -1,0 +1,139 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-26T11:56:53Z",
+  "action_mode": "MODE_FULL_SURGERY",
+  "gate_open": true,
+  "observation_hold_exempt_24h": false,
+  "permitted_chambers": [
+    "opc-rainmaker",
+    "opc-ic",
+    "opc-moss",
+    "opc-cro"
+  ],
+  "git_diff_scope_lock": {
+    "onsite_ui_diff_locked": false,
+    "unlocked_onsite_engines": [
+      "E1_getecoback_de_au",
+      "E2_siteready_b2b",
+      "F0_agiscorecard_feeder"
+    ],
+    "forbidden_patterns_when_locked": [
+      "sites/**/(*.html|*.css|*.tsx|*.jsx)",
+      "apps/web/src/**/(*.tsx|*.jsx|*.css)"
+    ],
+    "allowed_offsite_targets": [
+      "datasets/**",
+      "data/opc-atomizer-packs/**",
+      "ecoback_shorts/**",
+      "docs/awesome-list-pr-packs/**",
+      "sites/**/(robots.txt|sitemap*.xml|llms*.txt|.well-known/**)"
+    ]
+  },
+  "triggers": {
+    "t1_p0_or_unacked_deliverability": {
+      "fired": false,
+      "reasons": []
+    },
+    "t2_exposure_clock_delta": {
+      "fired": true,
+      "powered_engines": [
+        "E2_siteready_b2b"
+      ],
+      "estimated_fleet_post_ship_engaged": 0.93,
+      "curr_7d_fleet_external_engaged": 37.0,
+      "fleet_daily_engaged": 5.29
+    },
+    "t3_watermarked_high_dwell_leaks": {
+      "fired": true,
+      "actionable_leaks": [
+        {
+          "fingerprint": "LEAK:E1_getecoback_de_au:/guide/was-bedeutet-btu.html",
+          "engine_id": "E1_getecoback_de_au",
+          "page_path": "/guide/was-bedeutet-btu.html",
+          "ext_users_7d": 2,
+          "ext_users_28d": 7,
+          "avg_dwell_sec": 314.0,
+          "commercial_action_count_28d": 0
+        },
+        {
+          "fingerprint": "LEAK:F0_agiscorecard_feeder:/aschenbrenner-q3-2026-letter",
+          "engine_id": "F0_agiscorecard_feeder",
+          "page_path": "/aschenbrenner-q3-2026-letter",
+          "ext_users_7d": 2,
+          "ext_users_28d": 8,
+          "avg_dwell_sec": 70.0,
+          "commercial_action_count_28d": 0
+        }
+      ],
+      "suppressed_leaks": [
+        "E4_buysomething_sourceradar:/ (inactive_7d=1<2)",
+        "F0_agiscorecard_feeder:/situational-awareness-predictions (inactive_7d=0<2)",
+        "F0_agiscorecard_feeder:/dario-amodei-agi-prediction (inactive_7d=0<2)",
+        "E5_baipiaoji:/tools/consensus (inactive_7d=0<2)",
+        "E1_getecoback_de_au:/en/guide/portable-ac-leaking-water.html (inactive_7d=1<2)"
+      ]
+    },
+    "t4_due_settlement_or_t7_kill": {
+      "fired": false,
+      "overdue_open_bets": [],
+      "unpivoted_t7_kills": []
+    },
+    "famine_offsite_acquisition": {
+      "traffic_famine_active": true,
+      "offsite_ammo_staleness_hours": 1.36,
+      "atomized_launches_7d": 3,
+      "reasons": []
+    }
+  },
+  "breaker_ack": {
+    "fingerprint": "CAP4_DELIV:sitereadyGtm:0:0:0",
+    "outbound_auto_paused": true,
+    "hard_bounce_pct": 4.0,
+    "ack_bounced_rolling50": 0,
+    "ack_complaints_total": 0,
+    "sent_24h_while_paused": 0,
+    "status": "LATCHED_PAUSED_ACKED"
+  },
+  "exposure_baselines": {
+    "E2_siteready_b2b": {
+      "observed_7d_exposures": 32.0,
+      "hours_since_last_onsite_ui_commit": 168.0,
+      "last_onsite_sha": null,
+      "estimated_post_ship_exposures": 32.0,
+      "powered_for_onsite_surgery": true
+    },
+    "E1_getecoback_de_au": {
+      "observed_7d_exposures": 12.0,
+      "hours_since_last_onsite_ui_commit": 6.49,
+      "last_onsite_sha": "e862e14d3a8f",
+      "estimated_post_ship_exposures": 0.46,
+      "powered_for_onsite_surgery": false
+    },
+    "E3_thedollscout_us": {
+      "observed_7d_exposures": 3.0,
+      "hours_since_last_onsite_ui_commit": 8.64,
+      "last_onsite_sha": "be36b0090620",
+      "estimated_post_ship_exposures": 0.15,
+      "powered_for_onsite_surgery": false
+    },
+    "E4_buysomething_sourceradar": {
+      "observed_7d_exposures": 1.0,
+      "hours_since_last_onsite_ui_commit": 6.3,
+      "last_onsite_sha": "7bfb36f8d4b3",
+      "estimated_post_ship_exposures": 0.04,
+      "powered_for_onsite_surgery": false
+    },
+    "E5_baipiaoji": {
+      "observed_7d_exposures": 12.0,
+      "hours_since_last_onsite_ui_commit": 4.22,
+      "last_onsite_sha": "b92551953492",
+      "estimated_post_ship_exposures": 0.3,
+      "powered_for_onsite_surgery": false
+    }
+  },
+  "leak_watermarks": {},
+  "decision_reasons": [
+    "EXPOSURE_DELTA_READY:engines=['E2_siteready_b2b'],fleet_delta=0.93",
+    "ACTIONABLE_HIGH_DWELL_LEAKS:2"
+  ]
+}

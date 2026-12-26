@@ -1,16 +1,14 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-26T08:14:59Z",
-  "severity": "YELLOW",
+  "generated_at": "2026-12-26T11:56:56Z",
+  "severity": "RED",
   "moss_wakeup_recommended": true,
-  "emergency_takeover_authorized": false,
+  "emergency_takeover_authorized": true,
   "summary_reasons": [
-    "OVERDUE_BETS:1",
-    "FAILED_WORKFLOWS:1",
-    "CRO_KPI_MISS_STREAK:streak=3,ceiling=C",
-    "STAGNATION_14D_AUTO_PIVOT:['E3_thedollscout_us', 'E4_buysomething_sourceradar']"
+    "CHAMBER_STALLED_48H: ['morning_cro_0700']"
   ],
   "wakeup_reasons": [
+    "CHAMBER_STALLED_48H: ['morning_cro_0700']",
     "CRO_KPI_MISS_STREAK:streak=3,ceiling=C",
     "STAGNATION_14D_AUTO_PIVOT:['E3_thedollscout_us', 'E4_buysomething_sourceradar']"
   ],
@@ -28,24 +26,112 @@
     "sla_stall_hours": 48.0,
     "chambers": {
       "rainmaker_2100": {
-        "last_seen_utc": "2026-12-26T08:12:19Z",
-        "age_hours": 0.04,
+        "last_seen_utc": "2026-12-26T11:56:51Z",
+        "age_hours": 0.0,
         "status": "HEALTHY"
       },
       "ic_supervisor_2200": {
-        "last_seen_utc": "2026-12-26T08:12:19Z",
-        "age_hours": 0.04,
+        "last_seen_utc": "2026-12-26T11:56:55Z",
+        "age_hours": 0.0,
         "status": "HEALTHY"
       },
       "morning_cro_0700": {
-        "last_seen_utc": "2026-12-26T05:57:31Z",
-        "age_hours": 2.29,
-        "status": "HEALTHY"
+        "last_seen_utc": "2026-12-23T23:18:00Z",
+        "age_hours": 60.65,
+        "status": "STALLED_48H"
       }
     },
     "stale_chambers_28h": [],
-    "stalled_chambers_48h": [],
+    "stalled_chambers_48h": [
+      "morning_cro_0700"
+    ],
+    "any_stalled_48h": true,
+    "cloud_autopilot_sla": {
+      "pipelines": {
+        "ga4_truth_0415": {
+          "last_seen_utc": "2026-12-26T10:57:27Z",
+          "age_hours": 0.99,
+          "status": "HEALTHY"
+        },
+        "cmo_monitor_0500": {
+          "last_seen_utc": "2026-12-26T06:02:00.685Z",
+          "age_hours": 5.92,
+          "status": "HEALTHY"
+        },
+        "wakeup_gate_0525": {
+          "last_seen_utc": "2026-12-26T11:56:53Z",
+          "age_hours": 0.0,
+          "status": "HEALTHY"
+        }
+      },
+      "stalled_48h": [],
+      "any_stalled_48h": false
+    },
+    "llm_chamber_sla": {
+      "action_mode": "MODE_FULL_SURGERY",
+      "gate_fresh": true,
+      "chambers": {
+        "rainmaker_2100": {
+          "last_seen_utc": "2026-12-26T11:56:51Z",
+          "age_hours": 0.0,
+          "status": "HEALTHY"
+        },
+        "ic_supervisor_2200": {
+          "last_seen_utc": "2026-12-26T11:56:55Z",
+          "age_hours": 0.0,
+          "status": "HEALTHY"
+        },
+        "morning_cro_0700": {
+          "last_seen_utc": "2026-12-23T23:18:00Z",
+          "age_hours": 60.65,
+          "status": "STALLED_48H"
+        }
+      },
+      "unanswered_wakeup_48h": true
+    }
+  },
+  "cloud_autopilot_sla": {
+    "pipelines": {
+      "ga4_truth_0415": {
+        "last_seen_utc": "2026-12-26T10:57:27Z",
+        "age_hours": 0.99,
+        "status": "HEALTHY"
+      },
+      "cmo_monitor_0500": {
+        "last_seen_utc": "2026-12-26T06:02:00.685Z",
+        "age_hours": 5.92,
+        "status": "HEALTHY"
+      },
+      "wakeup_gate_0525": {
+        "last_seen_utc": "2026-12-26T11:56:53Z",
+        "age_hours": 0.0,
+        "status": "HEALTHY"
+      }
+    },
+    "stalled_48h": [],
     "any_stalled_48h": false
+  },
+  "llm_chamber_sla": {
+    "action_mode": "MODE_FULL_SURGERY",
+    "gate_fresh": true,
+    "chambers": {
+      "rainmaker_2100": {
+        "last_seen_utc": "2026-12-26T11:56:51Z",
+        "age_hours": 0.0,
+        "status": "HEALTHY"
+      },
+      "ic_supervisor_2200": {
+        "last_seen_utc": "2026-12-26T11:56:55Z",
+        "age_hours": 0.0,
+        "status": "HEALTHY"
+      },
+      "morning_cro_0700": {
+        "last_seen_utc": "2026-12-23T23:18:00Z",
+        "age_hours": 60.65,
+        "status": "STALLED_48H"
+      }
+    },
+    "unanswered_wakeup_48h": true
   },
   "schema_and_prompt_drift": {
     "drift_count": 0,
@@ -102,10 +188,8 @@
         "web3_paid_orders": 0
       }
     },
-    "overdue_open_bets": [
-      "eco-akku-heizluefter-1225"
-    ],
-    "combat_desk_age_hours": 2.29,
+    "overdue_open_bets": [],
+    "combat_desk_age_hours": 0.99,
     "combat_desk_stale": false,
     "charter_regression_rollback_recommended": false,
     "charter_regression_detail": "insufficient_elapsed_days"
@@ -122,47 +206,12 @@
     "d1_telemetry_malformed": false,
     "d1_hard_quota_p0": false,
     "workflows": {
-      "checked": true,
-      "agi_site": {
-        "checked": true,
-        "workflows_checked": 8,
-        "failed_workflows": [
-          {
-            "repo": "f-tiger/agi-site",
-            "workflow": "fleet-heartbeat.yml",
-            "created_at": "2026-12-26T05:58:09Z",
-            "url": "https://github.com/f-tiger/agi-site/actions/runs/51906070205"
-          }
-        ]
-      },
-      "siteready_ai": {
-        "checked": true,
-        "workflows_checked": 2,
-        "cloud_private": {
-          "checked": false,
-          "workflows_checked": 0,
-          "failed_workflows": [],
-          "reason": "private_repo_token_missing_or_unauthorized"
-        },
-        "oss": {
-          "checked": true,
-          "workflows_checked": 2,
-          "failed_workflows": []
-        },
-        "failed_workflows": []
-      },
-      "failed_workflows": [
-        {
-          "repo": "f-tiger/agi-site",
-          "workflow": "fleet-heartbeat.yml",
-          "created_at": "2026-12-26T05:58:09Z",
-          "url": "https://github.com/f-tiger/agi-site/actions/runs/51906070205"
-        }
-      ]
+      "checked": false,
+      "failed_workflows": []
     }
   },
   "cro_ops_audit": {
-    "generated_at": "2026-12-26T08:14:55Z",
+    "generated_at": "2026-12-26T10:57:46Z",
     "overall_status": "ACTION_NEEDED",
     "p0_critical": 0,
     "p1_high": 8,
@@ -170,8 +219,8 @@
   },
   "cro_coo_scorecard": {
     "checked": true,
-    "generated_at": "2026-12-26T08:14:55Z",
-    "final_kpi_score": 25.4,
+    "generated_at": "2026-12-26T11:56:54Z",
+    "final_kpi_score": 21.6,
     "final_grade": "F",
     "recommended_grade_ceiling": "C",
     "kpi_miss_streak_days": 3,
@@ -209,15 +258,17 @@
       "commit_sha": null
     },
     "early_stop_futility_bets": [
-      "v27-buysomething-creem-card-1231",
-      "v31-moss-buysomething-modal-0101",
-      "v33-rsi-e4-modal-direct-creem-0102",
-      "moss-2026-12-19-e4-hts-0hop-creem-0102",
-      "cro-2026-12-19-e4-q1688-dataset-geo-0102"
+      "cmo-3line-creem-partition-1227",
+      "bpj-creem-29-79-auto-fulfill-1228",
+      "v26-eco-clicked-guides-dp-share-1231",
+      "v26-bpj-submit-oauth-creem-paywall-1231",
+      "moss-eco-shorts-winner-0101",
+      "v33-rsi-e5-bpj-submit-proof-and-search-0102",
+      "moss-2026-12-21-e5-submit-badge-1click-dr96-0104"
     ],
     "early_abort_zero_arrival_bets": [],
     "top_1_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
-    "resolved_in_code_count": 6,
-    "deferred_cooldown_count": 1
+    "resolved_in_code_count": 7,
+    "deferred_cooldown_count": 0
   }
 }

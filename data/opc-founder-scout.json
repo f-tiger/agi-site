@@ -1,6 +1,6 @@
 {
  "schema_version": 32,
- "generated_at": "2026-12-26T10:35:29Z",
+ "generated_at": "2026-12-26T11:56:51Z",
  "methodology": "V32 MOSS-Governed 5-Engine Anti-Bot, Automated CRO Ops Review & Zero-Registration Active Distribution Flywheel",
  "commercial_flywheel_6stage": {
   "S1_bleeding_neck_demand": {
@@ -221,7 +221,7 @@
     "cmo_monitor_generated_at": "2026-12-26T06:02:00.685Z",
     "d1_budget_generated_at": "2026-12-26T05:58:47Z",
     "live_verify_generated_at": "2026-12-26T08:13:28.407776+00:00",
-    "sr_benchmark_generated_at": null
+    "sr_benchmark_generated_at": "2026-12-25T19:21:25.158Z"
    },
    "cash_register_forensics": {
     "creem_verified_net_usd": 0.0,
@@ -455,8 +455,8 @@
     "mode": "ZERO_MANUAL_REGISTRATION_ACTIVE_DISTRIBUTION",
     "anti_ban_guardrail": "Strictly READ-ONLY community scanning — NEVER auto-post to Reddit/HN or create fake accounts; human CEO reviews Telegram/card drafts in 20-30s.",
     "community_combat_desk": {
-     "generated_at": "2026-12-26T05:57:28Z",
-     "qualified_cards": 9,
+     "generated_at": "2026-12-26T10:57:43Z",
+     "qualified_cards": 8,
      "golden_6h_count": 2,
      "active_48h_count": 3,
      "weekly_trojan_horse_engine": "GetEcoBack DE (Amazon.de /dp/ + EnWG § 20a)",
@@ -473,16 +473,16 @@
        "window": "GOLDEN_6H",
        "score": 70,
        "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
-       "title": "private を外して 0.0.1 を公開する",
-       "discuss_url": "https://github.com/nagashima-toru/kumiko/issues/74",
+       "title": "官网去掉「免费试用 14 天」：改为先订阅、14 天内全额退款，并给出自托管链接",
+       "discuss_url": "https://github.com/orbi-build/orbi-website/issues/1792",
        "landing_url": "https://siteready.agiscorecard.com/benchmarks"
       },
       {
        "window": "GOLDEN_6H",
        "score": 70,
        "cash_line": "SiteReady AI ($9.90-$99 GEO/llms)",
-       "title": "locodeck in many languages, Vietnamese first",
-       "discuss_url": "https://github.com/dan-tech-academy/locodeck/issues/81",
+       "title": "Aggiornare ruolo e descrizioni",
+       "discuss_url": "https://github.com/Allan-Nava/Allan-Nava.github.io/issues/218",
        "landing_url": "https://siteready.agiscorecard.com/benchmarks"
       }
      ],
@@ -564,7 +564,7 @@
     {
      "id": "INIT_DUE_BETS_SETTLE_D1_CHECK_AND_CMO_RAIL_SYNC",
      "blocked_from_s4_engineering": false,
-     "summary": "Verify mid-day D1 rollover (yesterday=33.4% pre-c9396c0 -> today_pace=69.6% at 5.98h; baipiaoji-hits=219,925 yday/175,499 today, ecoback-events=312,541 today, dollscout-events=19,407 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: eco-akku-heizluefter-1225 (2026-12-25, T--1d), cmo-3line-creem-partition-1227 (2026-12-27, T-1d), bpj-creem-29-79-auto-fulfill-1228 (2026-12-28, T-2d)."
+     "summary": "Verify mid-day D1 rollover (yesterday=33.4% pre-c9396c0 -> today_pace=69.6% at 5.98h; baipiaoji-hits=219,925 yday/175,499 today, ecoback-events=312,541 today, dollscout-events=19,407 today; do NOT churn tds cache), confirm all 7 cmo-monitor rails & BPJ Creem SKU bridge (/api/internal/bpj-creem-verify) stay green, refresh data/fleet-live-verify-report.json via verify_fleet_live.py --skip-checkout, and settle/precheck due bets without expanding frozen subsites: cmo-3line-creem-partition-1227 (2026-12-27, T-1d), bpj-creem-29-79-auto-fulfill-1228 (2026-12-28, T-2d)."
     },
     {
      "id": "INIT_ADOPTED_FOUNDER_GROWTH_GEO_OUTREACH_AND_BPJ_BRIDGE",
@@ -593,14 +593,6 @@
     }
    ],
    "due_soon_bets_within_3d": [
-    {
-     "id": "eco-akku-heizluefter-1225",
-     "site": "getecoback",
-     "due": "2026-12-25",
-     "days_remaining": -1,
-     "metric": "/guide/akku-heizluefter.html,28 天窗 11-28→12-25(覆盖 akku heizlüfter 的 11 月峰尾与 12 月),真人,剔 CI:① 搜索 + AI 引荐 ② page_view ③ watt_calc{source:akku} 事件 ④ 前提:bingbot 抓过该页(D1 crawl)。t0(2026-09-27):0 / 0 / 0 / 0(新页)。季节:5 年峰值 1,7(11 月),冬/九月 2,32",
-     "threshold": "④ 成立 且(① ≥5 或 ② ≥20 或 ③ ≥3)"
-    },
     {
      "id": "cmo-3line-creem-partition-1227",
      "site": "agiscorecard",
@@ -706,13 +698,38 @@
    },
    "bloomberg_empirical_benchmark_hook": {
     "source_file": "gh:f-tiger/siteready-cloud-private/apps/web/src/data/benchmark-snapshot.json",
-    "audited_at": null,
-    "sample_size": 0,
-    "sites_with_automated_wcag_dom_errors": 0,
-    "failure_rate_pct": 0.0,
-    "sites_missing_native_llms_txt": 0,
-    "notable_findings": [],
-    "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 0.0% (0/0) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
+    "audited_at": "2026-12-25T19:21:25.158Z",
+    "sample_size": 12,
+    "sites_with_automated_wcag_dom_errors": 7,
+    "failure_rate_pct": 58.3,
+    "sites_missing_native_llms_txt": 6,
+    "notable_findings": [
+     {
+      "domain": "nodejs.org",
+      "automated_wcag_errors": 7,
+      "warnings": 0,
+      "has_llms_txt": true
+     },
+     {
+      "domain": "react.dev",
+      "automated_wcag_errors": 6,
+      "warnings": 1,
+      "has_llms_txt": true
+     },
+     {
+      "domain": "vite.dev",
+      "automated_wcag_errors": 4,
+      "warnings": 0,
+      "has_llms_txt": true
+     },
+     {
+      "domain": "example.com",
+      "automated_wcag_errors": 2,
+      "warnings": 1,
+      "has_llms_txt": false
+     }
+    ],
+    "cite_worthy_headline": "Active BFSG / EN 301 549 V3.2.1 baseline + V4.1.1 forward-readiness (anticipated EU OJ window ~2026-12-16): 58.3% (7/12) of flagship web framework & standards homepages fail basic automated WCAG 2.2 AA DOM checks (~35% machine-testable subset).",
     "mandatory_legal_disclaimer": "Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice; manual assistive-technology testing is required for full conformance."
    }
   },

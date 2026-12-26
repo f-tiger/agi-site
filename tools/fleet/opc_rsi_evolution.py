@@ -628,7 +628,13 @@ def scan_open_bets_sequential_ppos(
         tot_win = max(7.0, float((due_d - start_d).days))
         rate = _safe_nonneg_float(daily_rate_by_engine.get(eid), 0.5)
         obs_exp = max(0, int(round(rate * min(elapsed, tot_win))))
-        obs_succ = min(obs_exp, max(0, int(round(_safe_nonneg_float(l2_count_by_engine_14d.get(eid), 0.0) * min(1.0, elapsed / 14.0)))))
+        metric_text = f"{b.get('metric', '')} {b.get('threshold', '')}"
+        requires_paid_order = bool(_re.search(r"paidOrders|verifiedPaidOrders|netUsd|Direct\s*订单|\$[1-9]\d*(?:\.\d+)?\s*(?:破零|paid|order)", metric_text, _re.I))
+        requires_dp_60 = bool(_re.search(r"dp.*60%|>=\s*60%", metric_text, _re.I))
+        if requires_paid_order:
+            obs_succ = 0
+        else:
+            obs_succ = min(obs_exp, max(0, int(round(_safe_nonneg_float(l2_count_by_engine_14d.get(eid), 0.0) * min(1.0, elapsed / 14.0)))))
 
         chk = furnace_v3.evaluate_sequential_bet_checkpoint(
             bet_id=bid,
@@ -642,6 +648,9 @@ def scan_open_bets_sequential_ppos(
             b_min=float(furnace_v3.DEFAULT_B_MIN_PHASE_A),
             fallback_daily_rate=rate,
         )
+        if (requires_paid_order or requires_dp_60) and chk["decision"] == "EARLY_COMMIT_SUPERIORITY":
+            chk = dict(chk)
+            chk["decision"] = "CONTINUE_OBSERVING"
         checkpoints.append(chk)
         dec = chk["decision"]
         if dec == "EARLY_STOP_FUTILITY":

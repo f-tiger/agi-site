@@ -122,9 +122,13 @@ GRADE_ORDER: tuple[str, ...] = (
     "A+",
 )
 
-BOT_AUTHOR_PAT = re.compile(r"github-actions\[bot\]|\Agithub-actions\Z|\Adependabot|\AClaude\Z", re.I)
+BOT_AUTHOR_PAT = re.compile(
+    r"github-actions\[bot\]|\Agithub-actions\Z|\Adependabot|\[bot\]\Z|(?:^|[-_])bot\Z|\AClaude\Z|\Atds-series-bot\Z",
+    re.I,
+)
 BOT_MSG_PAT = re.compile(
-    r"\Achore\((?:cmo-monitor|ga4-truth|fleet|trends|shorts|opc-ic|opc-rainmaker|opc-moss|benchmarks|agi|d1)\):|"
+    r"\Achore\((?:cmo-monitor|ga4-truth|fleet|trends|shorts|opc-ic|opc-rainmaker|opc-moss|"
+    r"benchmarks|agi|d1|tds|autopilot|bofu-16x9|skill-rsi|watchdog)\):|"
     r"\[skip ci\].*(?:refresh|snapshot|heartbeat|metrics|watchdog|daily-refresh)",
     re.I,
 )
@@ -137,12 +141,13 @@ EXCLUDED_TELEMETRY_FILE_PAT = re.compile(
     r"data/opc-(?!atomizer-packs/|moss-charter\.json\Z|eval/|experiment-ledger\.jsonl\Z)[^/]+\.json\Z|"
     r"data/rsi-company/(?!rsi-eval-ratchet\.json\Z)[^/]+\.json\Z|"
     r"docs/opc-[^/]+-review\.md\Z|"
-    r"docs/opc-(?:ga4-truth|cro-coo-scorecard|experiment-ledger)\.md\Z)",
+    r"docs/opc-(?:ga4-truth|cro-coo-scorecard|experiment-ledger|agent-maturity-scorecard|skill-evolution-report)\.md\Z)",
     re.I | re.S,
 )
 
 SRE_OR_MICRO_UI_ONLY_FILE_PAT = re.compile(
     r"(?:\.(?:css|scss)\Z|"
+    r"\A(?:\.agents/|\.claude/|\.cursor/|\.gemini/|(?:AGENTS|CLAUDE)\.md\Z)|"
     r"(?:^|/)\.(?:gitignore|editorconfig|prettierrc(?:\.[^/]*)?|eslintrc(?:\.[^/]*)?|npmrc|nvmrc)\Z|"
     r"(?:^|/)\.github/workflows/(?!daily_ecoback_short\.yml\Z|deploy-buysomething\.yml\Z|[^/]*indexnow[^/]*\.yml\Z)[^/]+\.ya?ml\Z|"
     r"(?:^|/)tools/verify_|(?:^|/)tools/fleet/d1_budget\.py\Z|(?:^|/)tools/fleet/d1_ttl_archive\.py\Z|"
@@ -187,7 +192,9 @@ ENGINE_CLASSIFIERS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "ENG_02_PROTOCOL_AGENT_DIST",
         re.compile(
-            r"(?:\.well-known/agent(?:-card)?\.json|agent-card|skill\.md|mcp-registry|agiscorecard-mcp|getecoback-mcp|"
+            r"(?:\.well-known/agent(?:-card)?\.json|agent-card|"
+            r"(?:^|[\s\"'])(?!\.agents/|\.claude/|\.cursor/|\.gemini/)(?:sites/[^/\s]+/(?:site/)?|skills/[^/\s]+/)?skill\.md\b|"
+            r"mcp-registry|agiscorecard-mcp|getecoback-mcp|"
             r"api/mcp|api/public/audit-json|action\.yml|awesome-list|pr-comment|@siteready/)",
             re.I | re.S,
         ),
@@ -673,6 +680,7 @@ def compute_cro_coo_scorecard(
     redline_breach: bool = False,
     stagnation_days_by_engine: dict[str, int] | None = None,
     scanned_repos: Sequence[str] = ("agi-site",),
+    observation_hold_exempt_24h: bool = False,
 ) -> dict[str, Any]:
     """Pure deterministic Anti-Goodhart CRO/COO KPI Scorecard evaluator."""
     now_utc = now.astimezone(dt.timezone.utc).replace(microsecond=0)
@@ -726,14 +734,14 @@ def compute_cro_coo_scorecard(
                 actions_7d[e] += 1
                 repos_by_engine[e].add(repo)
 
-    # Count experiment ledger campaigns shipped in 7d + closure rate + pivot experiments
+    # Count experiment ledger campaigns shipped in 7d + closure rate + anti-bulk-stamp pivot experiments
     due_t7_count = 0
     graded_due_t7_count = 0
     ledger_atomized_7d = 0
     pivot_engines_14d: set[str] = set()
-    for rec in _as_list(experiment_records):
-        if not isinstance(rec, dict):
-            continue
+    pending_pivots_per_engine: dict[str, int] = {}
+    exp_list = [r for r in _as_list(experiment_records) if isinstance(r, dict)]
+    for rec in reversed(exp_list):
         verdict = str(rec.get("verdict") or "PENDING").upper()
         shipped_s = str(rec.get("shipped_utc") or "")
         shipped_dt = None
@@ -758,8 +766,27 @@ def compute_cro_coo_scorecard(
                     or "ship_loudly" in str(rec.get("channel_pillar") or "").lower()
                 ):
                     ledger_atomized_7d += 1
-            if 0.0 <= age_h <= 336.0 and bool(rec.get("is_pivot_experiment")) and verdict != "KILL":
-                pivot_engines_14d.add(str(rec.get("engine_site") or ""))
+            if 0.0 <= age_h <= 336.0 and bool(rec.get("is_pivot_experiment")) and verdict not in ("KILL", "FLAT"):
+                eng_site = str(rec.get("engine_site") or "")
+                ops_e = str(rec.get("ops_engine_id") or "")
+                valid_pivot_engine = (not ops_e) or ops_e not in ("ENG_07_AI_VIDEO_SPOKE", "ENG_10_EXPERIMENTS_GOVERNANCE")
+                chk = _as_dict(rec.get("checkpoints"))
+                t3_doc = _as_dict(chk.get("t3")) if isinstance(chk.get("t3"), dict) else {}
+                # Once >=72h old, if T+3 checkpoint was evaluated and showed neither conversion nor promising lift, revoke pivot immunity
+                t3_verified = (
+                    True
+                    if (age_h < 72.0 or not t3_doc)
+                    else (
+                        _safe_nonneg_float(t3_doc.get("conversion_delta"), 0.0) >= 1.0
+                        or str(t3_doc.get("early_signal") or "") == "PROMISING"
+                    )
+                )
+                if valid_pivot_engine and t3_verified:
+                    if verdict == "WIN":
+                        pivot_engines_14d.add(eng_site)
+                    elif pending_pivots_per_engine.get(eng_site, 0) < 2:
+                        pending_pivots_per_engine[eng_site] = pending_pivots_per_engine.get(eng_site, 0) + 1
+                        pivot_engines_14d.add(eng_site)
 
     atomized_launches_7d = max(_safe_nonneg_int(atomized_packs_7d, 0), ledger_atomized_7d)
     if atomized_launches_7d > 0 and actions_7d["ENG_06_ATOMIZER_SHIP_LOUDLY"] == 0:
@@ -794,7 +821,8 @@ def compute_cro_coo_scorecard(
         )
     ]
 
-    zero_ops_output_24h = total_non_bot_commits_24h == 0
+    hold_exempt_active = bool(observation_hold_exempt_24h and total_non_bot_commits_24h == 0)
+    zero_ops_output_24h = (total_non_bot_commits_24h == 0) and (not hold_exempt_active)
     zero_micro_ui_cap_violated_24h = bool(total_non_bot_commits_24h > 0 and len(ext_rev_commits_24h) == 0)
     video_tunnel_vision_violated_24h = bool(
         total_non_bot_commits_24h > 0 and len(video_only_commits_24h) > 0 and len(non_video_ops_commits_24h) == 0
@@ -972,9 +1000,9 @@ def compute_cro_coo_scorecard(
     unpivoted_stagnation_engines = [e for e in stagnation_pivot_engines if e not in pivot_engines_14d]
     stagnation_repeating_without_pivot = len(unpivoted_stagnation_engines) > 0
 
-    # 7. Reputation & Anti-Slop Circuit Breaker (Cap 4 — fail-closed on non-null malformed bounce/complaint rates)
+    # 7. Reputation & Anti-Slop Circuit Breaker (Cap 4 — fail-closed on non-null malformed bounce/complaint rates & raw complaintsTotal)
     outreach = _as_dict(cmo_doc.get("outreach"))
-    sr_gtm = _as_dict(cmo_doc.get("sitereadyGtm"))
+    sr_gtm = _as_dict(cmo_doc.get("sitereadyGtm")) or _as_dict(d1_cmo.get("sitereadyGtm"))
     siteready_paused = bool(sr_gtm.get("systemPaused"))
     bpj_breaker = bool(outreach.get("circuitBreakerTripped"))
     bpj_outreach_mode = str(outreach.get("mode") or "")
@@ -999,6 +1027,19 @@ def compute_cro_coo_scorecard(
             vals.append(parsed)
         return (max(vals) if vals else 0.0), False
 
+    sr_raw_complaint_pct = sr_gtm.get("complaintRate14dPct")
+    if sr_raw_complaint_pct is None:
+        sr_complaints = _safe_nonneg_int(
+            sr_gtm.get("complaints14d") if sr_gtm.get("complaints14d") is not None else sr_gtm.get("complaintsTotal"),
+            0,
+        )
+        sr_sent_denom = max(
+            _safe_nonneg_int(sr_gtm.get("sent14d") or sr_gtm.get("sentTotal") or sr_gtm.get("sentRolling50"), 0),
+            1,
+        )
+        if sr_complaints > 0:
+            sr_raw_complaint_pct = round((sr_complaints / sr_sent_denom) * 100.0, 3)
+
     hard_bounce_pct, bounce_telemetry_malformed = _merge_rate_pct(
         hard_bounce_pct_override,
         outreach.get("hardBounceRatePct"),
@@ -1007,7 +1048,7 @@ def compute_cro_coo_scorecard(
     complaint_rate_pct, complaint_telemetry_malformed = _merge_rate_pct(
         complaint_rate_pct_override,
         outreach.get("complaintRatePct"),
-        sr_gtm.get("complaintRate14dPct"),
+        sr_raw_complaint_pct,
     )
 
     reputation_telemetry_malformed = bounce_telemetry_malformed or complaint_telemetry_malformed
@@ -1086,15 +1127,20 @@ def compute_cro_coo_scorecard(
         m_diversity = 0.70
 
     m_reputation = 1.00 if not reputation_anti_slop_breaker_tripped else 0.50
-    closure_rate_pct = round((graded_due_t7_count / due_t7_count) * 100.0, 1) if due_t7_count > 0 else 100.0
-    m_experiment_closure = 0.85 if (due_t7_count > 0 and (graded_due_t7_count / due_t7_count) < 0.80) else 1.00
+    if due_t7_count > 0:
+        closure_rate_pct: float | None = round((graded_due_t7_count / due_t7_count) * 100.0, 1)
+        m_experiment_closure = 0.85 if (graded_due_t7_count / due_t7_count) < 0.80 else 1.00
+    else:
+        closure_rate_pct = None
+        # Penalize stacking >12 unclosed pending campaigns without a single verified T+7 closure
+        m_experiment_closure = 0.85 if len(exp_list) > 12 else 1.00
 
     anti_goodhart_multiplier = round(max(0.0, min(1.0, m_diversity * m_reputation * m_experiment_closure)), 4)
     final_kpi_score = round(base_score * m_diversity * m_reputation * m_experiment_closure, 1)
 
     # 11. Apply ALL 5 Hard Grade Caps (lowest ceiling wins!)
     active_caps: list[dict[str, Any]] = []
-    ceilings: list[str] = ["A+"]
+    ceilings: list[str] = ["B" if hold_exempt_active else "A+"]
 
     if zero_ops_output_24h:
         ceilings.append("D")
@@ -1254,6 +1300,7 @@ def compute_cro_coo_scorecard(
         "kpi_miss_streak_days": streak,
         "hard_caps": hard_caps,
         "active_caps": active_caps,
+        "observation_hold_exempt_24h": hold_exempt_active,
         "zero_ops_output_24h": zero_ops_output_24h,
         "zero_micro_ui_cap_violated_24h": zero_micro_ui_cap_violated_24h,
         "single_channel_concentration_violated_7d": single_channel_concentration_violated_7d,
@@ -1364,12 +1411,25 @@ def build_live_scorecard(root: Path = ROOT, *, now: dt.datetime | None = None) -
     mcp_usage = _read_json(root / "data" / "fleet-mcp-usage.json")
     exp_records = _read_jsonl(root / "data" / "opc-experiment-ledger.jsonl")
     episodes = _read_jsonl(root / "data" / "opc-eval" / "results" / "episodes.jsonl")
+    wakeup_gate = _read_json(root / "data" / "opc-wakeup-gate.json")
+
+    hold_exempt_live = False
+    if isinstance(wakeup_gate, dict) and wakeup_gate.get("action_mode") == "MODE_FAST_HOLD_NOOP":
+        g_raw = str(wakeup_gate.get("generated_at") or "").strip()
+        if g_raw:
+            try:
+                g_dt = dt.datetime.fromisoformat(g_raw.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+                if 0.0 <= (now_dt - g_dt).total_seconds() <= 28 * 3600 and len(commits_7d) > 0:
+                    hold_exempt_live = True
+            except Exception:
+                pass
 
     # Optional fallback read of bounce rate from last CRO ops audit if absent in both cmo.outreach & cmo.sitereadyGtm
     bounce_override: float | None = None
     if (
         _as_dict(cmo.get("outreach")).get("hardBounceRatePct") is None
         and _as_dict(cmo.get("sitereadyGtm")).get("hardBounceRatePct") is None
+        and _as_dict(_as_dict(cmo.get("d1")).get("sitereadyGtm")).get("hardBounceRatePct") is None
     ):
         prev_cro = _read_json(root / "data" / "opc-cro-ops-audit.json")
         e2_b = _as_dict(_as_dict(prev_cro.get("engines")).get("E2_siteready_b2b")).get("hard_bounce_rate_pct")
@@ -1393,6 +1453,7 @@ def build_live_scorecard(root: Path = ROOT, *, now: dt.datetime | None = None) -
         hard_bounce_pct_override=bounce_override,
         shorts_locked_1700_utc=_check_shorts_1700_utc_lock(root),
         scanned_repos=scanned,
+        observation_hold_exempt_24h=hold_exempt_live,
     )
 
 

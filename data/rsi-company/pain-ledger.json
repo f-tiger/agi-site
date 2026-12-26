@@ -7,7 +7,7 @@
     "version": "0.3.0-embedded-v4",
     "commit_sha": null
   },
-  "generated_at": "2026-12-26T08:14:57Z",
+  "generated_at": "2026-12-26T11:56:50Z",
   "fleet_traffic_famine_emergency": true,
   "fleet_external_engaged_sessions_28d": 247.0,
   "fleet_traffic_famine_exit_target_28d": 1000.0,
@@ -94,9 +94,9 @@
     }
   },
   "min_expected_14d_human_exposures_gate": 15,
-  "accepted_count": 9,
-  "resolved_in_code_count": 6,
-  "deferred_cooldown_count": 1,
+  "accepted_count": 10,
+  "resolved_in_code_count": 7,
+  "deferred_cooldown_count": 0,
   "rejected_count": 0,
   "top_1_pain_id": "PAIN-FAMINE-E2-DR96-GITHUB-OSS-AND-GSC-UNBLOCK-001",
   "ranked_pains": [
@@ -576,6 +576,90 @@
       "ids_velocity_index": 57.1791
     },
     {
+      "pain_id": "PAIN-OPS-ENG10",
+      "engine_id": "E5_baipiaoji",
+      "bandit_arm": "E5_high_dwell_planner_and_search_gap",
+      "direction_id": "ops_eng10_experiment_closure_governance",
+      "specialist_agent_id": "ops-revenue-lifecycle-conversion",
+      "title": "ENG_10 Closed-Loop T+1/T+3/T+7 Experiment Attribution & Anti-Goodhart Governance Closure",
+      "buyer_pain": "Unregistered campaigns or ungraded due T+7 experiments degrade m_experiment_closure (0.85x) and hide WIN/KILL learning across all 10 engines.",
+      "attached_trafficked_hub": "https://agiscorecard.com/",
+      "expected_14d_human_exposures": 25,
+      "expected_delta_daily_arrival_rate": 0.4,
+      "expected_delta_stock": 1.2,
+      "action_kind": "policy_or_offer",
+      "traffic_signal_score": 80.0,
+      "checkout_proximity_score": 80.0,
+      "same_day_ship_score": 95.0,
+      "solution_summary": "Register every operational campaign in opc_experiment_ledger.py, grade due T+1/T+3/T+7 checkpoints (>=80% closure), and scale WINs while killing/pivoting stagnant channels.",
+      "target_files": [
+        "tools/fleet/opc_experiment_ledger.py",
+        "data/opc-experiment-ledger.jsonl"
+      ],
+      "verification_cmds": [
+        "python3 tools/fleet/opc_experiment_ledger.py --selftest --grade-due --write"
+      ],
+      "ops_engine_id": "ENG_10_EXPERIMENTS_GOVERNANCE",
+      "funnel_stage": "STAGE_2_CONVERSION_LEAK",
+      "tier": "TIER_P1_10ENGINE_OPS_ACTIVATION",
+      "scorecard_status_snapshot": {
+        "status": "DORMANT",
+        "actions_7d": 0,
+        "pts_awarded": 0.0
+      },
+      "bandit_win_prior": 0.4251,
+      "cash_ev_score": 74.0,
+      "ga4_live_sprouting_urls_7d": [
+        "/c/api (2u via (not set))",
+        "/submit (2u via (not set))",
+        "/tools/marscode (2u via cn.bing.com / referral)",
+        "/ (2u via bing / organic)"
+      ],
+      "ga4_live_high_dwell_leak_urls": [
+        "/tools/consensus (4u, 49.2s, 0 actions)",
+        "/manju/rankings (3u, 32.3s, 0 actions)"
+      ],
+      "traffic_famine_regime": {
+        "entity_id": "E5_baipiaoji",
+        "daily_arrival_rate": 3.7857,
+        "target_daily_arrival_rate": 3.5,
+        "min_viable_daily_rate": 1.0714,
+        "famine_severity_index": 0.0,
+        "regime": "TRAFFIC_HEALTHY_SCALE",
+        "forbid_on_site_micro_ui": false,
+        "arrival_gain_multiplier": 1.0,
+        "mandatory_action_classes": [
+          "joint_distribution_and_conversion_scale"
+        ],
+        "reason": "Arrival rate 3.79/day >= target 3.50/day: healthy scale regime."
+      },
+      "ex_ante_feasibility": {
+        "bet_or_pain_id": "PAIN-OPS-ENG10",
+        "entity_id": "E5_baipiaoji",
+        "action_kind": "conversion_or_offer",
+        "sensor_observable": true,
+        "estimated_daily_rate": 2.7086,
+        "expected_window_exposures": 37.92,
+        "b_min": 15.0,
+        "poisson_power_ge_b_min": 1.0,
+        "feasible": true,
+        "decision": "ALLOW_LAUNCH",
+        "reason": "Powered (expected=37.9, power=100.00%)."
+      },
+      "ids_velocity": {
+        "action_id": "PAIN-OPS-ENG10",
+        "entity_id": "E5_baipiaoji",
+        "expected_delta_usd_30d": 75.91,
+        "expected_delta_stock": 1.2,
+        "posterior_uncertainty_bits": 0.6406,
+        "expected_resolve_days": 7.66,
+        "value_velocity_per_day": 22.9626,
+        "info_velocity_per_day": 0.6693,
+        "ids_velocity_index": 23.6319
+      },
+      "ids_velocity_index": 23.6319
+    },
+    {
       "pain_id": "PAIN-E4-WEEKLY-DATASET-GEO-COMPOUND-002",
       "funnel_stage": "STAGE_1_TRAFFIC_STARVED",
       "tier": "TIER_P1_WINNER_CLONE",
@@ -873,6 +957,11 @@
       "proof": "build.mjs data-rsi-bpj-proof=1 + rsiPrefillSiteReady(?url=) + search-results.mjs 2026 agent/MCP synonyms present"
     },
     {
+      "pain_id": "PAIN-E2-GTM-14D-STATIC-LASTMOD-TRIPWIRE-001",
+      "engine_id": "E2_siteready_b2b",
+      "proof": "siteready-cloud-private: autonomy-controller.ts 14d rolling complaint self-heal + 1-Touch outbound + sitemap.ts STATIC_ROUTE_LASTMOD + $9.90 sample Tripwire present"
+    },
+    {
       "pain_id": "PAIN-E3-SERIES-CLICK-BEACON-001",
       "engine_id": "E3_thedollscout_us",
       "proof": "shopping-contract.mjs includes /series/ and /collection-tracker in SHOPPING_PATHS"
@@ -893,14 +982,7 @@
       "proof": "gen_hts_teardowns.py compiled 32 /hts/*.html Dataset pages with inline Creem checkout"
     }
   ],
-  "deferred_open_bet_cooldown": [
-    {
-      "pain_id": "PAIN-E2-GTM-14D-STATIC-LASTMOD-TRIPWIRE-001",
-      "engine_id": "E2_siteready_b2b",
-      "active_bet_id": "v34-growth-cro-5engine-autonomous-loops-0102",
-      "reason": "siteready-cloud-private unreadable in this environment (unverified; neither assumed pass nor false fail)."
-    }
-  ],
+  "deferred_open_bet_cooldown": [],
   "rejected_pains": [],
   "telemetry_snapshot": {
     "ecoback_dp_share_pct_28d": 23.1,
@@ -916,10 +998,10 @@
       "e5_badge_and_diet_ok": true,
       "e4_hts_teardowns_ok": true,
       "e4_hts_page_count": 32,
-      "e2_gtm_14d_ok": null,
-      "e2_static_lastmod_ok": null,
-      "e2_tripwire_990_ok": null,
-      "e2_all_ok": null
+      "e2_gtm_14d_ok": true,
+      "e2_static_lastmod_ok": true,
+      "e2_tripwire_990_ok": true,
+      "e2_all_ok": true
     },
     "creem_verified_net_usd": 0.0,
     "fleet_money_generated": "2026-12-26T05:58:59+00:00"

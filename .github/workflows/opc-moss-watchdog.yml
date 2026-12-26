@@ -1,11 +1,11 @@
 name: MOSS (L4 CEO) Deterministic Tri-Cameral Watchdog
 
 on:
-  # Suspended 2026-12-24 per owner directive: 4-house Automations are paused,
-  # so MOSS watchdog schedule is paused to stop Playwright runner & main commit churn.
-  # Re-enable schedule or run manually via workflow_dispatch when 4-house resumes.
-  # schedule:
-  #   - cron: '30 0 * * *'
+  schedule:
+    # Daily 06:15 UTC (14:15 Asia/Shanghai): runs strictly AFTER 04:15 GA4 truth,
+    # 05:00 CMO revenue monitor, and 05:25 zero-human autopilot + wakeup gate (>=6h UTC D1 window),
+    # with conditional Playwright UX & semantic-diff commit gating for zero empty [skip ci] churn.
+    - cron: '15 6 * * *'
   workflow_dispatch:
     inputs:
       force_telegram:
@@ -48,12 +48,41 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Playwright Chromium for real-browser live UX audit (via locked tools/revenue-studio)
+      - name: Decide whether live Playwright Chromium UX audit is required (sites tree SHA diff or >=72h canary)
+        id: ux_gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, pathlib, subprocess
+          tree_sha = subprocess.run(["git", "rev-parse", "HEAD:sites"], capture_output=True, text=True, check=False).stdout.strip()
+          ux_path = pathlib.Path("data/opc-customer-ux-audit.json")
+          need_ux = os.environ.get("EVENT_NAME") == "workflow_dispatch"
+          if not ux_path.is_file():
+              need_ux = True
+          else:
+              try:
+                  doc = json.loads(ux_path.read_text(encoding="utf-8"))
+                  prev_sha = str(doc.get("audited_sites_tree_sha") or "")
+                  gen_raw = str(doc.get("generated_at") or "").replace("Z", "+00:00")
+                  age_h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(gen_raw)).total_seconds() / 3600.0 if gen_raw else 999.0
+                  if prev_sha != tree_sha or age_h >= 72.0:
+                      need_ux = True
+              except Exception:
+                  need_ux = True
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"run_chromium={'true' if need_ux else 'false'}\n")
+              f.write(f"sites_tree_sha={tree_sha}\n")
+          print(f"UX Chromium needed={need_ux} (sites_tree_sha={tree_sha[:12]})")
+          PY
+
+      - name: Install Playwright Chromium for real-browser live UX audit (only when sites changed or >=72h canary)
+        if: ${{ steps.ux_gate.outputs.run_chromium == 'true' }}
         run: |
           npm --prefix tools/revenue-studio ci
           node tools/revenue-studio/node_modules/playwright/cli.js install --with-deps chromium --only-shell
 
-      - name: Run MOSS constitution, RSI Company-OS, Customer UX, D1 TTL, Shorts metrics, CRO ops auditor, watchdog & notifier self-tests
+      - name: Run MOSS constitution, RSI Company-OS, Customer UX, D1 TTL, Shorts metrics, CRO ops auditor, wakeup gate, maturity scorer, watchdog & notifier self-tests
         run: |
           python3 tools/fleet/opc_moss_constitution.py --selftest
           python3 tools/fleet/opc_furnace_v3_gates.py --selftest
@@ -70,45 +99,62 @@ jobs:
           python3 tools/fleet/opc_experiment_ledger.py --selftest
           python3 tools/fleet/opc_content_atomizer.py --selftest
           python3 tools/fleet/opc_cro_ops_audit.py --selftest
+          python3 tools/fleet/opc_wakeup_gate.py --selftest
+          python3 tools/fleet/opc_agent_maturity_scorecard.py --selftest
           python3 tools/fleet/opc_moss_watchdog.py --selftest
           python3 tools/fleet/opc_moss_notify.py --selftest
 
       - name: Validate active Tier-1 MOSS Charter
         run: python3 tools/fleet/opc_moss_constitution.py --validate-charter data/opc-moss-charter.json
 
-      - name: Refresh live production verifier (fleet-live-verify-report.json) & real-Chromium multi-viewport live UX audit
+      - name: Refresh live production verifier (fleet-live-verify-report.json) & conditional multi-viewport live UX audit
         env:
           PLAYWRIGHT_MODULE_PATH: ${{ github.workspace }}/tools/revenue-studio/node_modules/playwright
+          RUN_CHROMIUM: ${{ steps.ux_gate.outputs.run_chromium }}
+          SITES_TREE_SHA: ${{ steps.ux_gate.outputs.sites_tree_sha }}
         run: |
           python3 tools/verify_fleet_live.py --skip-checkout --json data/fleet-live-verify-report.json || echo "Non-fatal: live verify reported findings in data/fleet-live-verify-report.json"
-          python3 tools/fleet/opc_customer_ux_audit.py --mode live --write || echo "Non-fatal: live UX audit reported findings in data/opc-customer-ux-audit.json"
+          if [ "$RUN_CHROMIUM" = "true" ]; then
+            python3 tools/fleet/opc_customer_ux_audit.py --mode live --write || echo "Non-fatal: live UX audit reported findings in data/opc-customer-ux-audit.json"
+            python3 - <<'PY'
+            import json, os, pathlib
+            p = pathlib.Path("data/opc-customer-ux-audit.json")
+            if p.is_file():
+                d = json.loads(p.read_text(encoding="utf-8"))
+                d["audited_sites_tree_sha"] = os.environ.get("SITES_TREE_SHA", "")
+                p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            PY
+          fi
 
-      - name: Refresh zero-token public YouTube Shorts metrics, 5-engine CRO ops, RSI Company-OS & MOSS watchdog
+      - name: Refresh zero-token public YouTube Shorts metrics, 5-engine CRO ops, 3-way wakeup gate, RSI Company-OS, MOSS watchdog & L1-L5 Agent Maturity Scorecard
         id: wd
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FURNACE_READ_TOKEN: ${{ secrets.FURNACE_READ_TOKEN }}
+          SITEREADY_CLOUD_GH_TOKEN: ${{ secrets.SITEREADY_CLOUD_GH_TOKEN }}
           GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
         run: |
-          if [ -n "$GA4_SERVICE_ACCOUNT_JSON" ]; then python3 tools/fleet/opc_ga4_truth.py --write || echo "Non-fatal: keeping last-good data/opc-ga4-truth.json"; fi
           python3 ecoback_shorts/youtube_public_metrics.py --write || echo "Non-fatal: keeping last-good data/ecoback-shorts-metrics.json"
           python3 tools/fleet/opc_experiment_ledger.py --grade-due --write > /tmp/experiment_ledger.json
+          python3 tools/fleet/opc_wakeup_gate.py --write > /tmp/wakeup_gate.json
           python3 tools/fleet/opc_cro_coo_scorecard.py --write > /tmp/cro_coo_scorecard.json
           python3 tools/fleet/opc_cro_ops_audit.py --write --check-gh-runs > /tmp/cro_ops_audit.json
           python3 tools/fleet/opc_rsi_pain_miner.py --write > /tmp/rsi_pain_miner.json
           python3 tools/fleet/opc_rsi_evolution.py --evolve --write > /tmp/rsi_evolution.json
           python3 tools/fleet/opc_rsi_org_factory.py --sync-org --write > /tmp/rsi_org_factory.json
           python3 tools/fleet/opc_moss_watchdog.py --write --check-gh-runs > /tmp/moss_watchdog.json
+          python3 tools/fleet/opc_agent_maturity_scorecard.py --write --json > /tmp/agent_maturity.json
           python3 - <<'PY'
           import json, os
           d = json.load(open('/tmp/moss_watchdog.json'))
+          m = json.load(open('/tmp/agent_maturity.json'))
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
               out.write(f"severity={d.get('severity', 'UNKNOWN')}\n")
               out.write(f"wakeup={'true' if d.get('moss_wakeup_recommended') else 'false'}\n")
               out.write(f"takeover={'true' if d.get('emergency_takeover_authorized') else 'false'}\n")
               clean_reasons = '; '.join(' '.join(str(x).splitlines()).replace('\r', ' ').strip() for x in (d.get('summary_reasons') or [])[:6])
               out.write(f"reasons={clean_reasons}\n")
-          print(f"MOSS Watchdog Verdict: severity={d.get('severity')} wakeup={d.get('moss_wakeup_recommended')} takeover={d.get('emergency_takeover_authorized')}")
+          print(f"MOSS Watchdog Verdict: severity={d.get('severity')} wakeup={d.get('moss_wakeup_recommended')} maturity={m.get('maturity_level')}({m.get('final_score')}/100)")
           PY
 
       - name: Open, update, or close deduplicated MOSS CEO Watchdog Issue
@@ -123,7 +169,7 @@ jobs:
           TITLE="[MOSS CEO] Tri-Cameral Watchdog & SLA Alert"
           EXISTING=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty' || true)
           if [ "$SEV" = "RED" ] || [ "$WAKEUP" = "true" ]; then
-            BODY=$(printf "MOSS L4 deterministic watchdog flagged **%s** (wakeup_recommended=%s, emergency_takeover_authorized=%s).\n\n- Reasons: \`%s\`\n- Snapshot: \`data/opc-moss-watchdog.json\` & \`docs/opc-cro-ops-review.md\`\n- Run: %s/%s/actions/runs/%s\n" "$SEV" "$WAKEUP" "$TAKEOVER" "$REASONS" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+            BODY=$(printf "MOSS L4 deterministic watchdog flagged **%s** (wakeup_recommended=%s, emergency_takeover_authorized=%s).\n\n- Reasons: \`%s\`\n- Snapshot: \`data/opc-moss-watchdog.json\` & \`docs/opc-agent-maturity-scorecard.md\`\n- Run: %s/%s/actions/runs/%s\n" "$SEV" "$WAKEUP" "$TAKEOVER" "$REASONS" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
             if [ -n "$EXISTING" ]; then
               gh issue comment "$EXISTING" --body "$BODY" || true
             else
@@ -143,17 +189,59 @@ jobs:
           PROD_BASE_URL: ${{ vars.PROD_BASE_URL || 'https://siteready.agiscorecard.com' }}
         run: python3 tools/fleet/opc_moss_notify.py --watchdog data/opc-moss-watchdog.json
 
-      - name: Commit refreshed MOSS watchdog, live verify, Chromium UX, Shorts metrics, CRO ops & RSI Company-OS snapshots [skip ci]
+      - name: Commit refreshed MOSS watchdog, maturity scorecard, wakeup gate, live verify, UX, CRO ops & RSI snapshots (semantic-diff gated [skip ci])
         if: ${{ inputs.dry_run != true }}
         run: |
-          TRACKED="data/opc-ga4-truth.json docs/opc-ga4-truth.md data/fleet-live-verify-report.json data/opc-customer-ux-audit.json docs/opc-customer-ux-review.md data/opc-cro-coo-scorecard.json docs/opc-cro-coo-scorecard.md data/opc-experiment-ledger.jsonl docs/opc-experiment-ledger.md data/opc-moss-watchdog.json data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md data/ecoback-shorts-metrics.json data/rsi-company/ docs/opc-rsi-ceo-retrospective.md docs/opc-rsi-active-surgery.md"
+          TRACKED="data/fleet-live-verify-report.json data/opc-customer-ux-audit.json docs/opc-customer-ux-review.md data/opc-wakeup-gate.json data/opc-cro-coo-scorecard.json docs/opc-cro-coo-scorecard.md data/opc-experiment-ledger.jsonl docs/opc-experiment-ledger.md data/opc-moss-watchdog.json data/opc-agent-maturity-scorecard.json docs/opc-agent-maturity-scorecard.md data/opc-cro-ops-audit.json docs/opc-cro-ops-review.md data/ecoback-shorts-metrics.json data/rsi-company/ docs/opc-rsi-ceo-retrospective.md docs/opc-rsi-active-surgery.md"
           if [ -z "$(git status --porcelain -- $TRACKED)" ]; then
-            echo "No MOSS watchdog, live verify, UX, CRO ops, or RSI Company-OS diff to commit."
+            echo "No MOSS watchdog or maturity diff to commit."
+            exit 0
+          fi
+          SHOULD_COMMIT=$(python3 - <<'PY'
+          import datetime as dt, json, pathlib, subprocess
+          VOLATILE = {"generated_at", "evaluated_at", "checked_at", "age_hours", "combat_desk_age_hours", "last_seen_utc", "hours_elapsed"}
+          def scrub(o):
+              if isinstance(o, dict):
+                  return {k: scrub(v) for k, v in o.items() if k not in VOLATILE}
+              if isinstance(o, list):
+                  return [scrub(x) for x in o]
+              return o
+          # Always commit if HEAD's opc-moss-watchdog.json is >23h old or missing, or if semantic payload changed
+          need = False
+          for rel in ("data/opc-moss-watchdog.json", "data/opc-agent-maturity-scorecard.json", "data/opc-wakeup-gate.json", "data/opc-cro-coo-scorecard.json"):
+              p = pathlib.Path(rel)
+              if not p.is_file():
+                  continue
+              head_proc = subprocess.run(["git", "show", f"HEAD:{rel}"], capture_output=True, text=True, check=False)
+              if head_proc.returncode != 0:
+                  need = True
+                  break
+              try:
+                  cur_doc = json.loads(p.read_text(encoding="utf-8"))
+                  old_doc = json.loads(head_proc.stdout)
+                  if rel == "data/opc-moss-watchdog.json":
+                      old_ts = str(old_doc.get("generated_at") or "").replace("Z", "+00:00")
+                      if old_ts and (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(old_ts)).total_seconds() >= 23 * 3600:
+                          need = True
+                          break
+                  if scrub(cur_doc) != scrub(old_doc):
+                      need = True
+                      break
+              except Exception:
+                  need = True
+                  break
+          print("true" if need else "false")
+          PY
+          )
+          if [ "$SHOULD_COMMIT" != "true" ]; then
+            echo "Semantic state unchanged and last watchdog snapshot <23h old; skipping noisy [skip ci] commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add $TRACKED
-          git commit -m "chore(opc-moss): refresh L4 watchdog, live verify, Chromium UX, CRO ops & RSI snapshots [skip ci]" || exit 0
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git commit -m "chore(opc-moss): refresh L4 watchdog, L1-L5 maturity scorecard, wakeup gate & CRO ops snapshots [skip ci]" || exit 0
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 3
+          done

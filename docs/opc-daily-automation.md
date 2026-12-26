@@ -4,14 +4,17 @@
   - **`21:00` 情报验钞与痛点参谋院（[`docs/opc-rainmaker-automation.md`](file:///home/antigravity/f-tiger/agi-site/docs/opc-rainmaker-automation.md) · `0 21 * * *`）**：只读穿透 5 引擎 GA4 `v2`/D1/Creem 真值，按 V4 `$/day` 现金流速装填次日剧本（不碰业务源码，防自派低价值软柿子）；
   - **`22:00` 红蓝军对抗与司法督战院（[`docs/opc-ic-supervisor-automation.md`](file:///home/antigravity/f-tiger/agi-site/docs/opc-ic-supervisor-automation.md) · `0 22 * * *`）**：跨全仓独立考核 `cro_sre_cap_24h` `<=20%` 上限、5 条反古德哈特封顶、两层棘轮与 `PPoS < 0.08` 早停督战，签发 `data/opc-ic-directive.json`（裁判不下场做运营，防自己给自己打 `A`）；
   - **`23:00` 战略资本、基因进化与跨站复制总院 MOSS-CEO（[`docs/opc-moss-ceo-automation.md`](file:///home/antigravity/f-tiger/agi-site/docs/opc-moss-ceo-automation.md) · `0 23 * * *`）**：顶层 `70/30` 与单矛头（`55%`）资本配权、特遣 Agent 基因进化与新站 `8` 层标准复制工厂；
-  - **`07:00` 全漏斗增长与自治运营院（本文件 · `0 7 * * *` ★ 唯一法定运营院）**：驻扎专治「技术 `10/10`、运营卡脖子」的**最强反工程师惯性运营官 `chief-growth-operator`**（配套可跨站复制 Skills：`chief-growth-operator`、`opc-four-house-governance`、`zero-human-site-ops-launchpad`、`adversarial-traffic-breakout`）。用 `<=20%` 算力巡检自愈 8 条收银/联盟轨、Cloudflare WAF Rule 01、Cap 4 发信信誉与零人工云管道（`opc-zero-human-autopilot.yml` `05:25 UTC`、`auto-youtube-bofu-16x9.yml` 周二/六 `15:15 UTC`），将 **`>=80%` 主力算力** 100% 砸向站外 `DR 96` 借船、搜索长视频/IndexNow 获客破冰与 GA4 `v2` 高停留零点击页最后 `1cm` 收银闭环！
-- **工作区与跨仓热联动**：由 `opc_bootstrap_latest.py --role opc-cro` 自动同步或 `gh api` 直连 `f-tiger/agi-site`、`f-tiger/evolutionary-furnace`、`f-tiger/siteready-ai` 与 `f-tiger/siteready-cloud-private`
+  - **`07:00` 全漏斗增长与自治运营院（本文件 · `0 7 * * *` 北京时间 = `23:00 UTC` ★ 唯一法定运营院 · 三态分脑防空转）**：驻扎专治「技术 `10/10`、运营卡脖子」的**最强反工程师惯性运营官 `chief-growth-operator`**（配套可跨站复制 Skills：`chief-growth-operator`、`opc-four-house-governance`、`zero-human-site-ops-launchpad`、`adversarial-traffic-breakout`）。每次唤醒在 Step 0 运行 `opc_bootstrap_latest.py --role opc-cro --check-gate` 读取 `data/opc-wakeup-gate.json` 严格按三态执行：
+    1. **`MODE_FAST_HOLD_NOOP`（静默观察止损态）**：无 P0 故障、无逾期赌注、站外弹药 `<48h` 已发且在途页面尚在等待真人曝光积累（`Δ < 15`）时，Step 0 **`<5 秒` 零提交干净退出**（享受 `observation_hold_exempt_24h` 免除 `Cap 1A` 扣分，严禁为刷提交乱改页面破坏 7 天收录与实验期！）；
+    2. **`MODE_OFFSITE_DISTRIBUTION_ONLY`（流量饥荒纯站外获客态）**：**物理锁死站内 `sites/**/(*.html|*.css|*.tsx)` UI/文案修改**，100% 算力投向站外 `DR 96` 数据集/Action/npm 分发、代理商 `1:30` `/check/<domain>` 预扫描拆解、16:9 YouTube 搜索长视频与 0 曝光薄页 `noindex` 瘦身；
+    3. **`MODE_FULL_SURGERY`（全量转化手术与结算态）**：精准修复 P0 或已满曝光水位的高停留零点击 URL（修复上线后必须运行 `opc_wakeup_gate.py --ack-leak <ENGINE_ID> <PAGE_PATH> --sha <SHA> --write` 打上修复水位印章，防止 GA4 28 天滚动窗口重复假唤醒！），完工后执行 `opc_bootstrap_latest.py --role opc-cro --ack-complete`。
+- **工作区与跨仓热联动**：由 `opc_bootstrap_latest.py --role opc-cro --check-gate` 自动同步或 `gh api` 直连 `f-tiger/agi-site`、`f-tiger/evolutionary-furnace`、`f-tiger/siteready-ai` 与 `f-tiger/siteready-cloud-private`
 
 ---
 
 ## Antigravity `Scheduled Tasks` 面板配置触发语（永久版本无关 · 一次粘贴终身免改）
 
-> 立即运行 `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_bootstrap_latest.py --role opc-cro` 自拉取全关联仓与 `f-tiger/evolutionary-furnace` 最新远端版本，重读同步后的 `AGENTS.md` 与 `docs/opc-daily-automation.md` 作为唯一最高指令执行。
+> 立即运行 `python3 /home/antigravity/f-tiger/agi-site/tools/fleet/opc_bootstrap_latest.py --role opc-cro --check-gate` 自拉取全关联仓与 `f-tiger/evolutionary-furnace` 最新远端版本并校验 Step-0 三态分脑唤醒门；若 `step0_execution_permit.permit == false`，立即零提交干净退出；否则重读同步后的 `AGENTS.md` 与 `docs/opc-daily-automation.md`（严守 `git_diff_scope_lock`）作为唯一最高指令执行。
 
 ---
 

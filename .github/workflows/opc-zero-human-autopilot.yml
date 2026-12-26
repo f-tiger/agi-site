@@ -33,15 +33,16 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run zero-human autopilot & autonomous skill RSI selftests
+      - name: Run zero-human autopilot, wakeup gate, maturity scorer & autonomous skill RSI selftests
         run: |
           PYTHONPATH=. python3 -m unittest tools/fleet/test_opc_zero_human_autopilot.py
           PYTHONPATH=. python3 -m unittest tools/fleet/test_opc_site_launchpad.py
+          PYTHONPATH=. python3 -m unittest tools/fleet/test_opc_agent_maturity_scorecard.py
           PYTHONPATH=. python3 tools/fleet/opc_zero_human_autopilot.py --selftest
           PYTHONPATH=. python3 tools/fleet/opc_content_atomizer.py --selftest
           PYTHONPATH=. python3 tools/fleet/opc_skill_evolver.py --selftest
 
-      - name: Export 5 DR96 datasets, compile weekly 1-to-N pack, push 6-domain delta IndexNow + WebSub, refresh Tri-Cameral chambers & auto-evolve Skills
+      - name: Export 5 DR96 datasets, compile weekly 1-to-N pack, push 6-domain delta IndexNow + WebSub, refresh daily eval + 3-way wakeup gate & auto-evolve Skills
         env:
           PYTHONPATH: .
           FORCE_ATOMIZE: ${{ inputs.force_atomize || 'false' }}
@@ -52,10 +53,10 @@ jobs:
           fi
           python3 tools/fleet/opc_zero_human_autopilot.py --write --push-network "${EXTRA[@]}"
 
-      - name: Commit updated datasets, atomizer pack, Tri-Cameral chambers, auto-evolved Skills & 6-domain IndexNow ledger ([skip ci])
+      - name: Commit updated datasets, atomizer pack, honest cloud sync + wakeup gate, daily eval scorecard, auto-evolved Skills & 6-domain IndexNow ledger ([skip ci])
         run: |
           set -euo pipefail
-          git add datasets/ data/opc-atomizer-packs/ data/autopilot/six-domain-indexnow-ledger.json data/opc-experiment-ledger.jsonl docs/opc-experiment-ledger.md data/opc-founder-scout.json data/opc-founder-playbook.json data/opc-ic-audit-input.json data/opc-ic-directive.json .agents/skills/chief-growth-operator/SKILL.md .agents/skills/opc-four-house-governance/SKILL.md .agents/skills/zero-human-site-ops-launchpad/SKILL.md .agents/skills/adversarial-traffic-breakout/SKILL.md data/rsi-company/skill-evolution-ledger.json docs/opc-skill-evolution-report.md data/opc-chief-operator-brief.json docs/opc-chief-operator-playcard.md data/opc-site-launchpad-audit.json docs/opc-site-launchpad-matrix.md
+          git add datasets/ data/opc-atomizer-packs/ data/autopilot/six-domain-indexnow-ledger.json data/opc-experiment-ledger.jsonl docs/opc-experiment-ledger.md data/opc-cloud-autopilot-sync.json data/opc-wakeup-gate.json data/opc-eval/results/episodes.jsonl data/opc-eval/results/bet-outcomes.jsonl data/opc-eval/cases/candidates.json data/opc-eval/scorecard-latest.json docs/opc-eval-scorecard.md .agents/skills/chief-growth-operator/SKILL.md .agents/skills/opc-four-house-governance/SKILL.md .agents/skills/zero-human-site-ops-launchpad/SKILL.md .agents/skills/adversarial-traffic-breakout/SKILL.md data/rsi-company/skill-evolution-ledger.json docs/opc-skill-evolution-report.md data/opc-chief-operator-brief.json docs/opc-chief-operator-playcard.md data/opc-site-launchpad-audit.json docs/opc-site-launchpad-matrix.md
           if git diff --cached --quiet; then
             echo "No autopilot file diffs to commit."
             exit 0
@@ -63,7 +64,7 @@ jobs:
           git stash push --keep-index -m "autopilot-temp" >/dev/null 2>&1 || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(autopilot): autonomous DR96 open-data, skill RSI evolution & 6-domain delta IndexNow sync [skip ci]"
+          git commit -m "chore(autopilot): autonomous DR96 open-data, wakeup gate, skill RSI & 6-domain delta IndexNow sync [skip ci]"
           for attempt in 1 2 3 4 5; do
             if git pull --rebase origin main && git push origin HEAD:main; then
               break

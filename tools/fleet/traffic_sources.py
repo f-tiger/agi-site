@@ -257,12 +257,32 @@ def _raises(fn):
     return False
 
 
+FROZEN_D1_SKIP_SITES = frozenset({
+    "goldrush", "gridlings", "gamesledger",
+    "after35", "learn", "fanzha", "firstjob", "codeword", "powerbill",
+})
+
+
 def main(argv):
     if "--selftest" in argv:
         return selftest()
+    include_frozen = "--include-frozen-d1" in argv
     today = dt.date.today()
+    last = load_last()
+    prev_by_site = {
+        r.get("site"): r
+        for r in ((last or {}).get("sites") or [])
+        if isinstance(r, dict) and r.get("site")
+    }
     sites, errors = [], []
     for site in ENDPOINTS:
+        if site in FROZEN_D1_SKIP_SITES and not include_frozen:
+            cached = prev_by_site.get(site)
+            if isinstance(cached, dict) and isinstance(cached.get("by_source"), dict):
+                row = dict(cached)
+                row["via"] = "frozen-subsite-d1-skip"
+                sites.append(row)
+            continue
         try:
             sites.append(fetch(site))
         except Exception as e:
