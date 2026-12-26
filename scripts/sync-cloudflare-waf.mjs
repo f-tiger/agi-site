@@ -71,6 +71,7 @@ export const RULE_SPECS = [
       '/0f74dbb0390c418e07ceaf696f0aad88.txt',
       '/fdbfa4b38443d799aba748f3be1d5221.txt',
       '/api/account-fleet', '/api/public/audit-json',
+      '/api/checkout-link', '/api/creem/checkout',
       '/api/webhook', '/api/pack/webhook', '/api/tradetwin/webhook',
       '/api/skillshield/mcp', '/api/ai-mcp', '/api/startup-mcp', '/api/trade-mcp', '/api/video-mcp', '/api/home-mcp'
     ]
