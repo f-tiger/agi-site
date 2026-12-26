@@ -482,7 +482,7 @@ test('sitereadyGtm parses live DB_EU gtm_autonomy_state (1/147 -> 0.68%, 1/50 ->
   assert.equal(okRes.complaintRate14dPct, 0.68);
   assert.equal(okRes.systemPaused, true);
 
-  // Missing table / D1 HTTP error never throws
+  // Missing table / D1 HTTP error never throws when fallback is also unavailable
   const errRes = await collectSiteReadyGtmState({
     cfApiToken: 'cf_mock_token',
     fetchImpl: async () => new Response('no such table: gtm_autonomy_state', { status: 500 }),
@@ -490,6 +490,45 @@ test('sitereadyGtm parses live DB_EU gtm_autonomy_state (1/147 -> 0.68%, 1/50 ->
   assert.equal(errRes.configured, true);
   assert.equal(errRes.systemPaused, null);
   assert.match(errRes.error, /gtm_autonomy_state_unavailable/);
+
+  // Scoped D1 token (HTTP 403) recovers via zero-PII /api/public/gtm-health edge endpoint
+  const fallbackRes = await collectSiteReadyGtmState({
+    cfApiToken: 'cf_bpj_scoped_token',
+    fetchImpl: async (url) => {
+      const u = String(url);
+      if (u.includes('/d1/database/')) {
+        return new Response('{"success":false,"errors":[{"code":10000,"message":"Authentication error"}]}', {
+          status: 403,
+        });
+      }
+      if (u === 'https://siteready.agiscorecard.com/api/public/gtm-health') {
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            system_paused: 0,
+            pause_reason: null,
+            warmup_started_at: '2026-12-10T17:09:42.089Z',
+            sent_rolling_50: 48,
+            bounced_rolling_50: 0,
+            complaints_total: 0,
+            queued_count: 142,
+            sent_count: 152,
+            total_leads: 310,
+            warm_visited_count: 9,
+            updated_at: '2026-12-26T05:25:00.000Z',
+          }),
+          { status: 200 }
+        );
+      }
+      return new Response('{}', { status: 404 });
+    },
+  });
+  assert.equal(fallbackRes.configured, true);
+  assert.equal(fallbackRes.systemPaused, false);
+  assert.equal(fallbackRes.hardBounceRatePct, 0);
+  assert.equal(fallbackRes.source, 'edge_public_gtm_health');
+  assert.equal(fallbackRes.queuedCount, 142);
+  assert.equal(fallbackRes.warmVisitedCount, 9);
 
   // runCmoLoop attaches sitereadyGtm at top level
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cmo-sr-gtm-'));
