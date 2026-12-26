@@ -2,8 +2,8 @@ name: OPC Zero-Human Open-Data & 6-Domain Discovery Autopilot
 
 on:
   schedule:
-    # Mon/Wed/Fri 06:25 UTC (off :00 rush hour; zero-LLM, zero recurring cost, zero human dependency).
-    - cron: '25 6 * * 1,3,5'
+    # Daily 05:25 UTC (before 06:00 UTC opc-moss-watchdog.yml; keeps all 3 Tri-Cameral chambers HEALTHY 24/7 in GitHub's cloud with zero laptop/UI trigger dependency).
+    - cron: '25 5 * * *'
   workflow_dispatch:
     inputs:
       force_atomize:
@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -37,7 +39,7 @@ jobs:
           PYTHONPATH=. python3 tools/fleet/opc_zero_human_autopilot.py --selftest
           PYTHONPATH=. python3 tools/fleet/opc_content_atomizer.py --selftest
 
-      - name: Export 5 DR96 datasets, compile weekly 1-to-N pack, push 6-domain delta IndexNow + WebSub & grade experiments
+      - name: Export 5 DR96 datasets, compile weekly 1-to-N pack, push 6-domain delta IndexNow + WebSub & refresh Tri-Cameral chambers
         env:
           PYTHONPATH: .
           FORCE_ATOMIZE: ${{ inputs.force_atomize || 'false' }}
@@ -48,10 +50,10 @@ jobs:
           fi
           python3 tools/fleet/opc_zero_human_autopilot.py --write --push-network "${EXTRA[@]}"
 
-      - name: Commit updated datasets, atomizer pack & 6-domain IndexNow ledger ([skip ci])
+      - name: Commit updated datasets, atomizer pack, Tri-Cameral chambers & 6-domain IndexNow ledger ([skip ci])
         run: |
           set -euo pipefail
-          git add datasets/ data/opc-atomizer-packs/ data/autopilot/six-domain-indexnow-ledger.json data/opc-experiment-ledger.jsonl docs/opc-experiment-ledger.md
+          git add datasets/ data/opc-atomizer-packs/ data/autopilot/six-domain-indexnow-ledger.json data/opc-experiment-ledger.jsonl docs/opc-experiment-ledger.md data/opc-founder-scout.json data/opc-founder-playbook.json data/opc-ic-audit-input.json data/opc-ic-directive.json
           if git diff --cached --quiet; then
             echo "No autopilot file diffs to commit."
             exit 0
