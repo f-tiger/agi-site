@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "note": "由 scripts/trend-radar.mjs 每日聚合五路站内信号生成。只排队不写事实；核实动作按硬规则执行。分数是领先指标的相对排序，不是预测。",
   "counts": {
-    "candidate": 17,
+    "candidate": 16,
     "category_hot": 0,
     "stale": 5,
     "demand": 0
@@ -26,6 +26,18 @@
   },
   "items": [
     {
+      "id": "drift:deepl",
+      "type": "source_drift",
+      "title": "来源页变动：DeepL（2026-12-26 确认）",
+      "why": "官方来源页的数字令牌变了——新增 21b；消失 1mb。本站条目仍是 2026-09-21 的版本",
+      "action": "打开 https://www.deepl.com/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "deepl",
+        "https://www.deepl.com/pricing"
+      ],
+      "score": 75
+    },
+    {
       "id": "drift:ollama",
       "type": "source_drift",
       "title": "来源页变动：Ollama（2026-12-25 确认）",
@@ -40,16 +52,29 @@
     {
       "id": "aiflow:first",
       "type": "ai_referral",
-      "title": "AI 助手引流出现：chatgpt.com×6",
+      "title": "AI 助手引流出现：chatgpt.com×6、www.perplexity.ai×1",
       "why": "这是 AI 引用第一次转化为点击——哪些页面被引用、答的是什么问题，决定下一批内容怎么写",
       "action": "查快照中这些 ref 的落地页；把被引用页的模式（问题形、数据形、日期形）复制到同类页面",
       "refs": [
         "/coding-access/",
         "/en/tools/seaart",
         "/en/which-ai-tools-are-completely-free",
-        "/wall/google-flow"
+        "/wall/google-flow",
+        "/en/tools/wenxin"
       ],
       "score": 70
+    },
+    {
+      "id": "drift:elevenlabs",
+      "type": "source_drift",
+      "title": "来源页变动：ElevenLabs（2026-12-26 确认）",
+      "why": "官方来源页的数字令牌变了——新增 无；消失 10minutes / 250seconds / 5minutes。本站条目仍是 2026-08-02 的版本",
+      "action": "打开 https://elevenlabs.io/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
+      "refs": [
+        "elevenlabs",
+        "https://elevenlabs.io/pricing"
+      ],
+      "score": 65
     },
     {
       "id": "drift:deepinfra",
@@ -88,30 +113,6 @@
       "score": 65
     },
     {
-      "id": "drift:cloudflare-workers-ai",
-      "type": "source_drift",
-      "title": "来源页变动：Cloudflare Workers AI（2026-12-25 确认）",
-      "why": "官方来源页的数字令牌变了——新增 $0.000236 / $0.001146；消失 $0.000059 / $0.000287。本站条目仍是 2026-09-16 的版本",
-      "action": "打开 https://developers.cloudflare.com/workers-ai/platform/pricing 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "cloudflare-workers-ai",
-        "https://developers.cloudflare.com/workers-ai/platform/pricing"
-      ],
-      "score": 65
-    },
-    {
-      "id": "drift:windsurf",
-      "type": "source_drift",
-      "title": "来源页变动：Windsurf（2026-12-25 确认）",
-      "why": "官方来源页的数字令牌变了——新增 75m / 8k；消失 无。本站条目仍是 2026-08-03 的版本",
-      "action": "打开 https://windsurf.com 逐条核对，走 limits-edit.mjs 两步写入（数字没变也要刷新 checked，标记才会撤下）",
-      "refs": [
-        "windsurf",
-        "https://windsurf.com"
-      ],
-      "score": 65
-    },
-    {
       "id": "candidate:adriankrebs.ch",
       "type": "verify_candidate",
       "title": "核实候选：Tracking HN sentiment on AI labs and their models",
@@ -120,18 +121,6 @@
       "refs": [
         "https://www.adriankrebs.ch/hn-lab-sentiment/",
         "https://news.ycombinator.com/item?id=51026332"
-      ],
-      "score": 60
-    },
-    {
-      "id": "candidate:github.com",
-      "type": "verify_candidate",
-      "title": "核实候选：Get your coding agent off ~2019 JavaScript, onto modern web primitives",
-      "why": "HN 336 分 / 101 评论（2026-11-11 发现）——外部热度已验证，站内尚未收录",
-      "action": "按收录标准核实 https://github.com/GoogleChrome/modern-web-guidance；合格则中英同步入库，limits 走 limits-edit.mjs",
-      "refs": [
-        "https://github.com/GoogleChrome/modern-web-guidance",
-        "https://news.ycombinator.com/item?id=50443812"
       ],
       "score": 60
     },
@@ -148,9 +137,21 @@
       "score": 60
     },
     {
+      "id": "candidate:github.com",
+      "type": "verify_candidate",
+      "title": "核实候选：I built a game where you are an LLM's subagent",
+      "why": "HN 310 分 / 74 评论（2026-11-23 发现）——外部热度已验证，站内尚未收录",
+      "action": "按收录标准核实 https://github.com/gulivan/worker755；合格则中英同步入库，limits 走 limits-edit.mjs",
+      "refs": [
+        "https://github.com/gulivan/worker755",
+        "https://news.ycombinator.com/item?id=50599762"
+      ],
+      "score": 60
+    },
+    {
       "id": "stale:zhipu-glm",
       "type": "refresh",
-      "title": "复核过期：智谱开放平台（146 天未核实）",
+      "title": "复核过期：智谱开放平台（147 天未核实）",
       "why": "核实日期是判定的保质期，本站卖的就是新鲜度",
       "action": "复核官方页面，走 limits-edit.mjs 两步写入；数字未变也要刷新 checked",
       "refs": [
@@ -161,7 +162,7 @@
     {
       "id": "stale:nvidia-nim",
       "type": "refresh",
-      "title": "复核过期：NVIDIA NIM（146 天未核实）",
+      "title": "复核过期：NVIDIA NIM（147 天未核实）",
       "why": "核实日期是判定的保质期，本站卖的就是新鲜度",
       "action": "复核官方页面，走 limits-edit.mjs 两步写入；数字未变也要刷新 checked",
       "refs": [
